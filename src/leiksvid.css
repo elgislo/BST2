@@ -198,3 +198,8 @@ label.styrkur input { width: 100%; }
 @media (max-width: 760px) { .leiksvid:has(.thrystirit) .blad .aedaval { display: none; } .thrystirit { width: 100%; padding: 0 10px; box-sizing: border-box; } .thrystirit .maelir { display: none; } .thrystirit .throun > svg { height: 72px; } .thrystirit .skyr em, .thrystirit .tala { display: none; } .thrystirit .as button { font-size: 11px; height: 44px; padding: 2px 0; align-content: start; } }
 /* Merki sem bíður eftir smelli */
 .svidsmynd .merki.puls { background: #ffc45a; color: #3a1d00; animation: merkjapuls 1.85s ease-in-out infinite; } @keyframes merkjapuls { 50% { box-shadow: 0 0 0 7px rgba(255,196,90,.28); } } @media (prefers-reduced-motion: reduce) { .svidsmynd .merki.puls { animation: none; box-shadow: 0 0 0 4px rgba(255,196,90,.28); } }
+/* Frumulíffærin neðst í Frumunni, flokkuð eftir hlutverki */
+.hlutaval { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; max-width: min(1180px, calc(100vw - 64px)); pointer-events: auto; }
+.hlutaval span { display: block; margin: 0 0 5px 3px; font: 600 12.5px/1 var(--titill); color: #ffb9a2; } .hlutaval p { display: flex; gap: 5px; margin: 0; } .hlutaval button { min-height: 32px; padding: 4px 11px; font-size: 13.5px; white-space: nowrap; }
+@media (min-width: 761px) { .leiksvid:has(.hlutaval) .blad { bottom: 160px; } }
+@media (max-width: 760px) { .hlutaval { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; gap: 5px; padding: 0 16px; box-sizing: border-box; scrollbar-width: none; } .hlutaval span { display: none; } .hlutaval div { flex: none; } .hlutaval button { min-height: 44px; } }
