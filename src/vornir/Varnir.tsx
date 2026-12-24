@@ -13,37 +13,37 @@ const VEFUR: Horn = { fra: [0.8, 0.6, 16.5], a: [0, -0.2, 0] }, NODE: Horn = { f
 const MIDJA: Horn = { fra: [1.4, 0.5, 15.5], a: [0.6, 0, 0] }, LEITA: Horn = { fra: [0.4, 0.4, 16], a: [0, 0.1, 0] }, MIN: Horn = { fra: [0.4, -0.2, 21], a: [0, -0.9, 0] }
 const LEIDIR: Record<Leid, { n: string; s: Skref[] }> = {
   hud: { n: 'Skurður í húð', s: [
-    { id: 'rof', t: 'Húðin rofnar', x: 'Húð og slímhimnur eru fyrsta varnarlínan. Skurður opnar bakteríum leið inn í vefinn.', b: '411' },
-    { id: 'bolga', t: 'Bólga', x: 'Mastfrumur losa histamín. Æðar víkka og verða lekari. Svæðið roðnar, hitnar, bólgnar og verkjar.', b: '412' },
-    { id: 'dauf', t: 'Daufkyrningar koma fyrstir', x: 'Þeir smjúga út úr æðinni, elta bakteríurnar og éta þær. Þeir deyja fljótt sjálfir.', b: '412' },
-    { id: 'stor', t: 'Stórætur og þáttakerfi', x: 'Einkjörnungar verða að stórætum í vefnum. Þáttaprótein bora göt á bakteríur svo þær springa.', b: '411, 412' },
-    { id: 'hiti', t: 'Sótthiti', x: 'Interleukin-1 frá stórætum stillir hitastilli undirstúkunnar hærra. Hitinn hemur vöxt sumra sýkla og flýtir viðgerð.', b: '413' },
-    { id: 'syna', t: 'Sýnifruma kemur í eitilinn', x: 'Hún hefur étið bakteríu og sýnir bút af henni á MHC-próteini. T-frumur þekkja mótefnavaka aðeins þannig.', b: '417' },
-    { id: 'hjalp', t: 'T-hjálparfruma virkjast', x: 'Aðeins sú sem hefur réttan viðtaka binst. Hún fær annað boð, fjölgar sér og losar interleukin-2.', b: '418' },
-    { id: 'plasma', t: 'B-fruma verður að plasmafrumum', x: 'B-fruma með réttan viðtaka fær hjálp og fjölgar sér. Plasmafruma losar hundruð milljóna mótefna á dag í 4 til 5 daga.', b: '420' },
-    { id: 'motefni', t: 'Mótefnin að verki', x: 'Þau kekkja bakteríur saman, lama þær og merkja þær fyrir átfrumur. Þau ræsa líka þáttakerfið.', b: '420' },
-    { id: 'minni', t: 'Minnið verður eftir', x: 'Flestar virkar frumur deyja. Minnisfrumur geta lifað í áratugi.', b: '415' },
+    { id: 'rof', t: 'Húðin rofnar', x: 'Húð og slímhimnur eru fyrsta varnarlínan og halda sýklum utan við vefina. Þegar húðin rofnar komast bakteríur inn og ræsa meðfædda ónæmiskerfið strax.', b: 'Ja 5' },
+    { id: 'bolga', t: 'Bólga', x: 'Stórætur og mastfrumur losa boðefni og histamín sem víkka æðar og gera þær lekari. Meira blóð og vökvi streyma í vefinn, svo svæðið roðnar, hitnar, bólgnar og verkjar.', b: 'Gu 443; Ja 10' },
+    { id: 'dauf', t: 'Daufkyrningar koma fyrstir', x: 'Efnaáttaviti (kemókín) kallar daufkyrninga úr blóðinu. Þeir festast við æðavegginn, smjúga út í vefinn og gleypa bakteríurnar en deyja sjálfir skömmu síðar.', b: 'Gu 425, 430; Ja 10' },
+    { id: 'stor', t: 'Stórætur og þáttakerfi', x: 'Einkjörnungar fylgja fast á eftir og breytast í stórætur. Um leið merkja þáttaprótein (C3b) bakteríurnar fyrir átfrumur og mynda göng (C5b6789) sem rjúfa himnu þeirra.', b: 'Gu 425, 439; Ja 10' },
+    { id: 'hiti', t: 'Sótthiti', x: 'Boðefnin IL-1β, IL-6 og TNF-α frá stórætum stilla hitastilli undirstúkunnar hærra. Hærri líkamshiti hægir á fjölgun margra sýkla en eflir sérhæfða ónæmissvarið.', b: 'Ja 120' },
+    { id: 'syna', t: 'Sýnifruma kemur í eitilinn', x: 'Angafruma gleypir bakteríu í sárinu, flyst um sogæð til næsta eitils og sýnir próteinbút af henni á MHC-sameind. T-frumur þekkja mótefnavaka aðeins þannig bundna.', b: 'Gu 440; Ja 14, 18' },
+    { id: 'hjalp', t: 'T-hjálparfruma virkjast', x: 'Aðeins sú T-fruma sem ber réttan viðtaka binst. Hún fær samhliða örvunarboð frá sýnifrumunni, fjölgar sér og losar boðefni á borð við IL-2 sem vekja aðrar ónæmisfrumur.', b: 'Gu 440, 441; Ja 18, 372' },
+    { id: 'plasma', t: 'B-fruma verður að plasmafrumum', x: 'B-fruma sem þekkir sama sýkil fær hjálp frá T-hjálparfrumu og skiptir sér í stóran klón. Úr verða plasmafrumur sem framleiða um 2000 mótefni á sekúndu hver.', b: 'Gu 437, 441; Ja 20, 23' },
+    { id: 'motefni', t: 'Mótefnin að verki', x: 'Mótefnin berast á sýkingarstaðinn þar sem þau gera eiturefni óvirk, kekkja bakteríur saman, merkja þær fyrir átfrumur og ræsa þáttakerfið af fullum krafti.', b: 'Gu 438, 439; Ja 27' },
+    { id: 'minni', t: 'Minnið verður eftir', x: 'Þegar sýkingunni er hrundið deyja flestar virku frumurnar. Minnis-B- og T-frumur lifa þó áfram árum og áratugum saman tilbúnar næst.', b: 'Ja 23, 474' },
   ] },
   veira: { n: 'Veira í öndunarvegi', s: [
-    { id: 'slim', t: 'Slím og bifhár', x: 'Slímið fangar veirur. Bifhárin færa það upp að koki.', b: '411' },
-    { id: 'veira', t: 'Veira inni í frumu', x: 'Veira þarf að komast inn í frumu til að fjölga sér. Þar ná mótefni ekki til hennar.', b: '411, 415' },
-    { id: 'ifn', t: 'Interferón', x: 'Sýkt fruma losar interferón. Nágrannarnir mynda þá prótein sem trufla fjölgun veira.', b: '411' },
-    { id: 'nk', t: 'NK-fruma drepur', x: 'Af eitilfrumum í blóði eru 5–10% náttúrulegar drápsfrumur. Þær þurfa ekki að þekkja tiltekna veiru.', b: '412, 419' },
-    { id: 'syna', t: 'Sýnifruma kemur í eitilinn', x: 'Hún sýnir T-frumum bút af veirunni á MHC-próteini.', b: '417' },
-    { id: 'hjalp', t: 'T-hjálparfruma virkjast', x: 'Hún fjölgar sér og losar interleukin-2, sem örvar aðrar T-frumur og NK-frumur.', b: '418' },
-    { id: 'tdrap', t: 'T-drápsfrumur leggja af stað', x: 'T-drápsfruma með réttan viðtaka fjölgar sér. Afkomendurnir fara úr eitlinum að sýkingunni.', b: '418, 419' },
-    { id: 'drap', t: 'Sýktri frumu eytt', x: 'T-drápsfruman þekkir einmitt þessa veiru. Hún losar perforín sem gerir göt og gransým sem koma af stað stýrðum frumudauða.', b: '419' },
-    { id: 'minni', t: 'Minnið verður eftir', x: 'Minnis-T-frumur geta fjölgað sér hratt ef sama veira kemur aftur.', b: '418, 421' },
+    { id: 'slim', t: 'Slím og bifhár', x: 'Slímlag á þekju öndunarvegarins fangar veirur og ryk. Bifhárin slá stöðugt upp á við og færa slímið í kok svo það gleypist.', b: 'Gu 473; Ja 5' },
+    { id: 'veira', t: 'Veira inni í frumu', x: 'Veirur þurfa að brjótast inn í frumu til að fjölga sér. Inni í frumunni ná mótefni ekki lengur til þeirra, svo frumubundið ónæmi þarf að taka við.', b: 'Ja 3, 26' },
+    { id: 'ifn', t: 'Interferón', x: 'Sýkta fruman losar gerð I-interferón (IFN-α og IFN-β). Nágrannafrumurnar búa sig undir vörn sem hindrar fjölgun veirunnar og sýna fleiri MHC I-sameindir.', b: 'Ja 121, 124' },
+    { id: 'nk', t: 'NK-fruma drepur', x: 'Interferón virkja náttúrulegar drápsfrumur (NK-frumur), sem eru meðfæddar eitilfrumur án sértækra viðtaka. Þær eyða veirusýktum frumum strax áður en T-frumur ná að fjölga sér.', b: 'Ja 26, 124' },
+    { id: 'syna', t: 'Sýnifruma kemur í eitilinn', x: 'Angafruma tekur upp veiruleifar í vefnum, ferðast um sogæðar í eitilinn og sýnir T-frumum veirubúta á MHC-sameindum.', b: 'Ja 14, 18, 19' },
+    { id: 'hjalp', t: 'T-hjálparfruma virkjast', x: 'CD4 T-hjálparfruma þekkir veirubútinn á MHC II, eflir sýnifrumuna og losar IL-2 sem hjálpar dráps-T-frumum að virkjast og fjölga sér.', b: 'Gu 441; Ja 372' },
+    { id: 'tdrap', t: 'T-drápsfrumur leggja af stað', x: 'CD8 T-drápsfrumur sem passa við veiruna á MHC I skipta sér í stóran her á 4 til 5 dögum og berast svo með blóðinu til sýkta vefjarins.', b: 'Ja 19, 23, 372' },
+    { id: 'drap', t: 'Sýktri frumu eytt', x: 'T-drápsfruman þekkir veirubútinn á yfirborði sýktu frumunnar. Hún losar perforín sem myndar göng í himnuna og gransým sem ræsa stýrðan frumudauða.', b: 'Gu 441; Ja 390' },
+    { id: 'minni', t: 'Minnið verður eftir', x: 'Eftir að sýktu frumunum er eytt verða minnis-T-frumur eftir í líkamanum og geta svarað á mun styttri tíma komi sama veira aftur.', b: 'Gu 440; Ja 23, 474' },
   ] },
   aftur: { n: 'Sami sýkill aftur', s: [
-    { id: 'aftur', t: 'Sýkillinn snýr aftur síðar', x: 'Sömu bakteríur komast inn. Nú er ónæmiskerfið undirbúið.', b: '421' },
-    { id: 'muna', t: 'Minnisfrumur þekkja hann', x: 'Þúsundir minnisfrumna bíða. Þær skipta sér og verða virkar á nokkrum klukkustundum.', b: '421' },
-    { id: 'hratt', t: 'Hratt og sterkt svar', x: 'Mótefnin verða miklu fleiri og virka betur. Sýklinum er oft eytt áður en einkenni koma fram.', b: '422' },
+    { id: 'aftur', t: 'Sýkillinn snýr aftur síðar', x: 'Sömu bakteríur brjótast inn á ný. Nú þarf líkaminn ekki að byrja á byrjunarreit með örfáum óreyndum frumum.', b: 'Gu 437; Ja 23' },
+    { id: 'muna', t: 'Minnisfrumur þekkja hann', x: 'Langlífar minnisfrumur úr fyrri sýkingunni eru miklu fleiri og þurfa minna til að fara af stað. Þær ræsa svarið á fáeinum klukkustundum.', b: 'Gu 437; Ja 474' },
+    { id: 'hratt', t: 'Hratt og sterkt svar', x: 'Mótefnin streyma út í miklu meira magni, með sterkari bindingu, og haldast há mánuðum saman. Sýklinum er oft eytt áður en þú verður veik.', b: 'Gu 437; Ja 419, 474' },
   ] },
 }
 const FLOKKAR: [string, string, string, string][] = [
-  ['IgG', 'um 80%', 'Eini flokkurinn sem fer yfir fylgju og ver nýbura. Eykur agnaát og gerir eiturefni óvirk.', 'blóð, vessi, þarmar'], ['IgA', '10–15%', 'Ver slímhimnur. Er í svita, tárum, munnvatni, slími og brjóstamjólk.', 'seyti'],
-  ['IgM', '5–10%', 'Kemur fyrst í fyrsta svari. Kekkir sýkla og ræsir þáttakerfið.', 'blóð, vessi'], ['IgD', 'um 0,2%', 'Situr á B-frumum sem viðtaki og tekur þátt í virkjun þeirra.', 'yfirborð B-frumna'], ['IgE', 'innan við 0,1%', 'Situr á mastfrumum. Kemur við sögu í ofnæmi og vörn gegn sníkjuormum.', 'mastfrumur'],
+  ['IgG', 'um 75–80%', 'Eini flokkurinn sem berst yfir fylgju (um FcRn-viðtaka) og ver nýbura. Algengast í blóði og vefjavökva, merkir sýkla fyrir átfrumur og ræsir þáttakerfið.', 'blóð, vessi, vefir'], ['IgA', 'um 10–15%', 'Aðalvarnarmótefni slímhimna. Er í seyti öndunar- og meltingarvegar og í brjóstamjólk þar sem það gerir sýkla óvirka.', 'seyti'],
+  ['IgM', 'um 5–10%', 'Kemur fyrst í fyrsta svari. Myndar fimmstæðu með tíu bindistöðum sem kekkir sýkla og ræsir þáttakerfið afar vel.', 'blóð, vessi'], ['IgD', 'um 0,2%', 'Situr ásamt IgM á yfirborði óvirkra B-frumna sem mótefnavakaviðtaki en lítið finnst af því lausu í blóði.', 'yfirborð B-frumna'], ['IgE', 'innan við 0,1%', 'Bindst þétt við mastfrumur og basófíla undir húð og slímhimnum. Vekur losun histamíns í ofnæmi og hjálpar til við að hrekja sníkjudýr á brott.', 'mastfrumur'],
 ]
 const stokka = (a: number[]) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1])
 
@@ -71,8 +71,8 @@ function MinniBlad() {
   const [s, setS] = useState({ p: 0, man: false, veik: false, v: 0, hratt: false }), [sidast, setSidast] = useState<'' | 'sykill' | 'sprauta' | 'motefni'>('')
   useEffect(() => { nullaMinni(); const id = setInterval(() => setS({ p: MI.p, man: MI.minni > 0.3, veik: MI.veik > 0, v: MI.v, hratt: MI.hratt && MI.r >= 0 }), 200); return () => clearInterval(id) }, [])
   const g = (x: typeof sidast) => { setSidast(x); if (x === 'sykill') MI.p = Math.max(MI.p, 0.05); if (x === 'sprauta') MI.v = 1; if (x === 'motefni') MI.g += 0.7 }
-  const ord = s.veik ? ['Veikindi', 'Sýklarnir fjölga sér hraðar en mótefnin myndast. Fyrsta svarið þarf nokkra daga til að komast af stað.', '421'] : s.p > 0 ? (s.hratt ? ['Engin einkenni', 'Minnisfrumurnar svara strax með miklu af IgG. Þetta er seinna svarið.', '421, 422'] : ['Sýkillinn er kominn inn', 'Fáar frumur hafa rétta viðtakann. Þær þurfa fyrst að fjölga sér.', '421'])
-    : s.v > 0 ? ['Bólusetning', 'Veiklaður sýkill eða hlutar hans vekja svar og minni án þess að valda veikindum.', '422'] : sidast === 'motefni' && !s.man ? ['Lánuð mótefni', 'Þau vernda strax en eyðast og ekkert minni verður eftir. Þetta er óvirkt ónæmi, eins og nýburi fær frá móður.', '422'] : s.man ? ['Ónæmi', 'Hleyptu sama sýklinum aftur inn og berðu ferlana saman.', '421'] : ['Hvernig man líkaminn?', 'Hleyptu sýkli inn. Endurtaktu svo og sjáðu muninn. Prófaðu líka að bólusetja fyrst.', '421']
+  const ord = s.veik ? ['Veikindi', 'Sýklarnir fjölga sér hraðar en mótefnin myndast. Í fyrsta svari þurfa örfáar frumur 4 til 6 daga til að skipta sér og hefja vörnina.', 'Gu 437; Ja 19, 23'] : s.p > 0 ? (s.hratt ? ['Engin einkenni', 'Minnisfrumurnar vakna á fáeinum klukkustundum og skila miklu af sterkum IgG-mótefnum. Þetta er seinna svarið.', 'Gu 437; Ja 23, 474'] : ['Sýkillinn er kominn inn', 'Aðeins fáar óreyndar frumur bera rétta viðtakann. Þær þurfa fyrst að fjölga sér í klón.', 'Gu 435; Ja 23'])
+    : s.v > 0 ? ['Bólusetning', 'Veiklaður eða óvirkur sýkill (eða hlutar hans) vekur bæði B- og T-minnisfrumur án þess að valda sjúkdómi.', 'Gu 442; Ja 732'] : sidast === 'motefni' && !s.man ? ['Lánuð mótefni', 'Tilbúin mótefni vernda strax en brotna niður og skilja ekkert minni eftir. Þetta er óvirkt ónæmi, rétt eins og IgG og IgA frá móður.', 'Ja 426; 422'] : s.man ? ['Ónæmi', 'Hleyptu sama sýklinum aftur inn og berðu fyrra og seinna svarið saman.', 'Gu 437; Ja 474'] : ['Hvernig man líkaminn?', 'Hleyptu sýkli inn. Endurtaktu svo og sjáðu muninn á fyrra og seinna svari. Prófaðu líka að bólusetja fyrst.', 'Gu 437; Ja 23']
   return <><h2>{ord[0]}</h2><p className="meginmal">{ord[1]} <H b={ord[2]} /></p>
     <div className="takkar"><button type="button" className="adal" onClick={() => g('sykill')}>Hleypa sýkli inn</button><button type="button" onClick={() => g('sprauta')}>Bólusetja</button><button type="button" onClick={() => g('motefni')}>Gefa mótefni</button><button type="button" onClick={() => { nullaMinni(); setSidast('') }}>Byrja upp á nýtt</button></div>
     <p className="smatt">Einfaldað líkan. Lögun ferlanna fylgir mynd bókarinnar.</p></>
@@ -86,11 +86,11 @@ export default function Varnir({ heim }: { heim: () => void }) {
   useEffect(() => { if (kl.stig !== 'fjolgun') return; return bida(() => setKl((x) => ({ ...x, stig: 'motefni' })), 4200) }, [kl.stig])
   const nyrVaki = () => setKl({ vaki: (kl.vaki + 1 + Math.floor(Math.random() * 8)) % 9, rod: stokka([0, 1, 2, 3, 4, 5, 6, 7, 8]), stig: 'leita', rangt: null, fundin: kl.fundin })
   const KT: Record<KlonStig, [string, string, string]> = {
-    leita: [kl.rangt === null ? 'Finndu réttu B-frumuna' : 'Þessi passar ekki', kl.rangt === null ? 'Sýkillinn ber gulan mótefnavaka. Milljónir ólíkra B-frumna eru til og aðeins fáar hafa viðtaka sem passar. Smelltu á eina.' : `Viðtaki hennar er ${LOGUN[kl.rod[kl.rangt]][0]}. Leitaðu að sömu lögun og er á sýklinum.`, '415, 420'],
-    bundin: ['Rétt fruma fundin', 'Mótefnavakinn er bundinn. B-fruman þarf líka boð frá T-hjálparfrumu til að fara almennilega af stað.', '420'],
-    fjolgun: ['Klónval', 'Fruman skiptir sér aftur og aftur. Allir afkomendurnir þekkja sama mótefnavakann. Þeir verða plasmafrumur eða minnisfrumur.', '415, 420'],
-    motefni: ['Mótefnin eru komin', 'Plasmafrumurnar losa mótefni með sömu lögun og viðtakinn hafði. Minnisfrumurnar bíða eftir næstu heimsókn.', '420'],
-    bilud: ['Ekkert gerist', 'Án T-hjálparfrumna vantar boðið sem B-fruman þarf. HIV eyðir T-hjálparfrumum og þannig brestur líka mótefnasvarið.', '420, 424'],
+    leita: [kl.rangt === null ? 'Finndu réttu B-frumuna' : 'Þessi passar ekki', kl.rangt === null ? 'Sýkillinn ber gulan mótefnavaka. Milljónir ólíkra B-frumna eru til, hver með eina gerð viðtaka, og aðeins fáar passa. Smelltu á eina.' : `Viðtaki hennar er ${LOGUN[kl.rod[kl.rangt]][0]}. Leitaðu að sömu lögun og er á sýklinum.`, 'Gu 435, 436; Ja 16'],
+    bundin: ['Rétt fruma fundin', 'Mótefnavakinn er bundinn við viðtakann. Til að mynda öflugt mótefnasvar þarf B-fruman nú hjálp frá T-hjálparfrumu.', 'Gu 436, 441; Ja 18, 20'],
+    fjolgun: ['Klónval', 'Virkjaða B-fruman skiptir sér aftur og aftur í um 1000 eins afkomendur sem þekkja allir sama vakann. Þeir verða plasmafrumur eða minnisfrumur.', 'Gu 435, 437; Ja 16, 23'],
+    motefni: ['Mótefnin eru komin', 'Plasmafrumurnar losa mótefni með sömu bindisérhæfni og viðtakinn hafði. Minnisfrumurnar bíða næstu heimsóknar.', 'Gu 437; Ja 23, 419'],
+    bilud: ['Ekkert gerist', 'Án CD4 T-hjálparfrumna vantar örvunarboðin sem B-fruman þarf. HIV ræðst einmitt á T-hjálparfrumur og lamar bæði frumubundið og mótefnabundið ónæmi.', 'Gu 440, 441; Ja 576'],
   }
   const f = FLOKKAR[fl]
   const blad = ham === 'syking' ? (
@@ -102,10 +102,10 @@ export default function Varnir({ heim }: { heim: () => void }) {
       <div className="takkar">{kl.stig === 'bundin' && <button type="button" className="adal" onClick={() => setKl({ ...kl, stig: hiv ? 'bilud' : 'fjolgun', fundin: kl.fundin + (hiv ? 0 : 1) })}>Kalla á T-hjálparfrumu</button>}{(kl.stig === 'motefni' || kl.stig === 'bilud') && <button type="button" className="adal" onClick={nyrVaki}>Næsti sýkill</button>}
         <button type="button" aria-pressed={hiv} onClick={() => { setHiv(!hiv); if (kl.stig === 'bilud') setKl({ ...kl, stig: 'bundin' }) }}>Engar T-hjálparfrumur</button></div></>
   ) : ham === 'minni' ? <MinniBlad /> : ham === 'motefni' ? (
-    <><h2>Mótefni</h2><p className="meginmal">{hl === 'stofn' ? 'Stofninn ræður hvað mótefnið gerir, til dæmis hvort átfruma tekur við því.' : hl === 'bundid' ? 'Armarnir hreyfast, svo eitt mótefni getur bundist tveimur sýklum í einu. Þannig kekkjast þeir saman.' : 'Flest mótefni eru úr fjórum fjölpeptíðkeðjum. Endar armanna eru breytilegir og þar binst mótefnavakinn, eins og lykill í skrá.'} {hl === 'stofn' ? null : <H b={hl === 'bundid' ? '416, 420' : '416'} />}</p>
+    <><h2>Mótefni</h2><p className="meginmal">{hl === 'stofn' ? 'Fasti hlutinn í stofninum (Fc) ræður flokknum og hvaða verkefni mótefnið sinnir, til dæmis hvort átfruma tekur við því eða hvort það ræsir þáttakerfið.' : hl === 'bundid' ? 'Liðamótin leyfa örmunum að hreyfast, svo eitt mótefni getur bundist tveimur sýklum samtímis og kekkt þá saman.' : 'Dæmigert IgG-mótefni er úr fjórum keðjum: tveimur þungum og tveimur léttum. Breytilegir endar armanna mynda tvo eins bindistaði fyrir mótefnavaka.'} <H b={hl === 'bundid' ? 'Gu 438; Ja 141' : hl === 'stofn' ? 'Gu 438; Ja 27, 141' : 'Gu 437; Ja 141'} /></p>
       <div className="valkostir i-rod"><button type="button" aria-pressed={hl === 'endar'} onClick={() => setHl('endar')}>Bindistaðir</button><button type="button" aria-pressed={hl === 'bundid'} onClick={() => setHl('bundid')}>Tveir sýklar í einu</button></div>
       <h3 className="lidan">Flokkarnir fimm</h3><div className="valkostir i-rod">{FLOKKAR.map((x, i) => <button key={x[0]} type="button" aria-pressed={i === fl} onClick={() => setFl(i)}>{x[0]}</button>)}</div>
-      <p className="meginmal"><strong>{f[0]}, {f[1]} mótefna í blóði.</strong> {f[2]} <H b="416" /></p></>
+      <p className="meginmal"><strong>{f[0]}, {f[1]} mótefna í blóði.</strong> {f[2]} <H b="Gu 438; Ja 423, 424, 426" /></p></>
   ) : <Prof spurningar={SPURN} />
   return (
     <Leiksvid titill="Ónæmiskerfið" heim={heim} ham={ham} hamir={[['syking', 'Sýking kemur'], ['klon', 'Finndu frumuna'], ['minni', 'Minnið'], ['motefni', 'Mótefnið'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setK(0) }} lykill={ham === 'minni' || ham === 'prof' ? ham : `${ham}${leid}${k}${kl.stig}${kl.rangt}${fl}${hl}`} blad={blad} nidri={ham === 'minni' && <Minnisrit />}>

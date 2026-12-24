@@ -13,20 +13,20 @@ import { useMjukt, useNet, useTimi, useVef, type P3 } from '../sjukdomar/Senur'
 const V = '#7fe8a0', HA = '#ffb45a', E = '#c6ff9a'
 export interface Stadur extends Hlutur { skra: string; net: string[]; c: string; p: P3; hl: number }
 export const STADIR: Stadur[] = [
-  { id: 'eitlar_kjalki', n: 'Kjálkaeitlar', x: 'Undir neðri kjálkanum. Þeir sía vessa frá andliti og munni.', b: '407', skra: 'sogaedar', net: ['eitlar_kjalki'], c: E, p: [0.27, 5.78, 0.5], hl: 120 },
-  { id: 'eitlar_hals', n: 'Hálseitlar', x: 'Meðfram hálsbláæðunum. Þeir taka við vessa frá höfði og hálsi.', b: '407', skra: 'sogaedar', net: ['eitlar_hals'], c: E, p: [-0.44, 5.4, 0.12], hl: -120 },
-  { id: 'eitlar_holhond', n: 'Holhandareitlar', x: 'Í holhöndinni. Þar er mikið af eitlum og þeir taka við vessa frá handlegg og brjósti.', b: '407, 409, 410', skra: 'sogaedar', net: ['eitlar_holhond'], c: E, p: [1.4, 4.08, 0.1], hl: 110 },
-  { id: 'eitlar_nari', n: 'Náraeitlar', x: 'Í nára. Vessi úr fótleggjum fer hér í gegn.', b: '407, 409', skra: 'sogaedar', net: ['eitlar_nari'], c: E, p: [0.7, -0.3, 0.68], hl: 120 },
-  { id: 'eitlar_mjodm', n: 'Mjaðmareitlar', x: 'Djúpt í mjaðmagrindinni, á leiðinni frá nára upp í kvið.', b: '407', skra: 'sogaedar', net: ['eitlar_mjodm'], c: E, p: [-0.54, 0.28, 0.1], hl: -120 },
-  { id: 'eitlar_gorn', n: 'Garnaeitlar', x: 'Taka við vessa frá þörmunum. Í honum er fita og fituleysanleg vítamín úr fæðunni.', b: '406, 407', skra: 'sogaedar', net: ['eitlar_gorn'], c: E, p: [0.42, 1.0, 0.42], hl: 130 },
-  { id: 'cisterna', n: 'Cisterna chyli', x: 'Víkkun neðst á brjóstrásinni. Hér safnast vessi frá fótleggjum og þörmum.', b: '407', skra: 'sogaedar', net: ['cisterna'], c: V, p: [0.04, 2.1, -0.2], hl: -140 },
-  { id: 'brjostras', n: 'Brjóstrás', x: 'Stærsta sogæðin. Hún tekur við vessa frá öllum líkamanum nema efri hluta hægra megin.', b: '406', skra: 'sogaedar', net: ['brjostras'], c: V, p: [-0.05, 3.2, -0.32], hl: 150 },
-  { id: 'haegriras', n: 'Hægri sogæðarás', x: 'Stutt rás sem tekur við vessa frá efri hluta líkamans hægra megin.', b: '406', skra: 'sogaedar', net: ['haegriras'], c: HA, p: [-0.35, 5.0, 0.28], hl: -130 },
-  { id: 'hostarkirtill', n: 'Hóstarkirtill', x: 'Aftan við bringubeinið. T-frumur þroskast hér.', b: '409', skra: 'likami', net: ['hostarkirtill'], c: '#ffb0a0', p: [0.05, 4.44, 0.6], hl: 150 },
-  { id: 'milta', n: 'Milta', x: 'Milli maga og þindar. Það síar blóðið, ekki vessann.', b: '410', skra: 'likami', net: ['milta'], c: '#c07ac8', p: [0.95, 2.4, 0.1], hl: 110 },
-  { id: 'beinmergur', n: 'Rauður beinmergur', x: 'Í flötum beinum og endum langra beina. Allar eitilfrumur verða til hér og B-frumur þroskast hér.', b: '409, 414', skra: 'likami', net: ['beinmergur'], c: '#ff6a5a', p: [-1, 0.6, 0.2], hl: -110 },
-  { id: 'halskirtlar', n: 'Hálskirtlar', x: 'Fimm eitlingar í hring í kokinu: einn kokeitill, tveir gómeitlar og tveir tungueitlar.', b: '410', skra: 'sogaedar', net: ['halskirtlar'], c: '#ff9ad0', p: [-0.15, 5.98, 0.25], hl: -130 },
-  { id: 'botnlangi', n: 'Botnlangi', x: 'Í veggnum eru margir eitlingar.', b: '410', skra: 'atlas', net: ['botnlangi'], c: '#ffc46a', p: [-0.4, 0.22, 0.15], hl: -150 },
+  { id: 'eitlar_kjalki', n: 'Kjálkaeitlar', x: 'Undir neðri kjálkanum. Þeir sía vessa frá munni, tönnum og andliti og bólgna oft við háls- eða tannsýkingar.', b: 'Gr 30, 1040', skra: 'sogaedar', net: ['eitlar_kjalki'], c: E, p: [0.27, 5.78, 0.5], hl: 120 },
+  { id: 'eitlar_hals', n: 'Hálseitlar', x: 'Liggja meðfram innri hálsbláæðinni og taka við vessa frá höfði, koki og hálsi.', b: 'Gr 30, 1040, 1050', skra: 'sogaedar', net: ['eitlar_hals'], c: E, p: [-0.44, 5.4, 0.12], hl: -120 },
+  { id: 'eitlar_holhond', n: 'Holhandareitlar', x: 'Þéttur hópur eitla í holhöndinni sem tekur við vessa frá handlegg og brjósti.', b: 'Gr 30, 140, 141', skra: 'sogaedar', net: ['eitlar_holhond'], c: E, p: [1.4, 4.08, 0.1], hl: 110 },
+  { id: 'eitlar_nari', n: 'Náraeitlar', x: 'Liggja við nárabandið og taka við vessa úr fótleggjum og neðri kviðvegg.', b: 'Gr 30', skra: 'sogaedar', net: ['eitlar_nari'], c: E, p: [0.7, -0.3, 0.68], hl: 120 },
+  { id: 'eitlar_mjodm', n: 'Mjaðmareitlar', x: 'Djúpir eitlar meðfram mjaðmaræðum sem færa vessann áfram frá nára upp í kvið.', b: 'Gr 392', skra: 'sogaedar', net: ['eitlar_mjodm'], c: E, p: [-0.54, 0.28, 0.1], hl: -120 },
+  { id: 'eitlar_gorn', n: 'Garnaeitlar', x: 'Taka við vessa frá meltingarveginum, sem er mjólkurlitur af kílumíkrónum og fitu úr fæðunni.', b: 'Gu 187; Gr 29, 30', skra: 'sogaedar', net: ['eitlar_gorn'], c: E, p: [0.42, 1.0, 0.42], hl: 130 },
+  { id: 'cisterna', n: 'Cisterna chyli', x: 'Víkkun í kviðnum við neðsta enda brjóstrásarinnar þar sem vessi frá fótleggjum, mjaðmagrind og þörmum safnast saman.', b: 'Gu 186; Gr 227', skra: 'sogaedar', net: ['cisterna'], c: V, p: [0.04, 2.1, -0.2], hl: -140 },
+  { id: 'brjostras', n: 'Brjóstrás', x: 'Aðalrás sogæðakerfisins; tæmir allan neðri líkamann og vinstri efri helming og skilar vessanum í bláæðamótin vinstra megin.', b: 'Gu 186; Gr 227, 228', skra: 'sogaedar', net: ['brjostras'], c: V, p: [-0.05, 3.2, -0.32], hl: 150 },
+  { id: 'haegriras', n: 'Hægri sogæðarás', x: 'Mun styttri rás sem tekur við vessa frá hægri helmingi höfuðs, háls, brjósts og hægri handleggs.', b: 'Gu 186; Gr 30', skra: 'sogaedar', net: ['haegriras'], c: HA, p: [-0.35, 5.0, 0.28], hl: -130 },
+  { id: 'hostarkirtill', n: 'Hóstarkirtill', x: 'Tvíblaða líffæri aftan við bringubeinið. Stór í börnum en minnkar eftir kynþroska; hér þroskast T-frumur.', b: 'Gr 212; Ja 317', skra: 'likami', net: ['hostarkirtill'], c: '#ffb0a0', p: [0.05, 4.44, 0.6], hl: 150 },
+  { id: 'milta', n: 'Milta', x: 'Liggur efst vinstra megin við þindina og magann. Það tengist ekki sogæðum heldur síar blóðið og eyðir gömlum rauðkornum.', b: 'Gu 175; Gr 338; Ja 20', skra: 'likami', net: ['milta'], c: '#c07ac8', p: [0.95, 2.4, 0.1], hl: 110 },
+  { id: 'beinmergur', n: 'Rauður beinmergur', x: 'Í hryggjarliðum, bringubeini, rifjum og mjaðmarbeinum fullorðinna. Allar blóðfrumur verða til hér og B-frumur þroskast hér.', b: 'Gu 414, 434; Ja 3', skra: 'likami', net: ['beinmergur'], c: '#ff6a5a', p: [-1, 0.6, 0.2], hl: -110 },
+  { id: 'halskirtlar', n: 'Hálskirtlar', x: 'Eitilvefur í slímhúð koksins sem vaktar sýkla úr lofti og mat.', b: 'Gr 1041; Ja 22', skra: 'sogaedar', net: ['halskirtlar'], c: '#ff9ad0', p: [-0.15, 5.98, 0.25], hl: -130 },
+  { id: 'botnlangi', n: 'Botnlangi', x: 'Hluti af þarmaeitilvef (GALT) ásamt Peyer-blettum í smáþörmum.', b: 'Ja 22', skra: 'atlas', net: ['botnlangi'], c: '#ffc46a', p: [-0.4, 0.22, 0.15], hl: -150 },
 ]
 export type Nofnin = string[]
 function Hluti({ s, birta, onVelja }: { s: Stadur; birta: number; onVelja?: (id: string) => void }) {
