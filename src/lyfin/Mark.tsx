@@ -20,6 +20,8 @@ export interface MarkStill {
   y?: number; gangur?: number; leki?: number
   /** G-próteinið dregur úr boðefninu inni í frumunni í stað þess að auka það. */
   deyfir?: boolean
+  /** Kjarnaviðtakinn er bundinn fylgipróteinum og sest ekki á DNA fyrr en hormónið kemur. */
+  fylgd?: boolean
   /** Litir jóna og sameinda sem fara saman í hverri ferð (samferja). */
   farmur?: string[]
 }
@@ -206,15 +208,15 @@ function klumpur(r: number, fr: number) {
 const DNA = (u: number, o: THREE.Vector3) => { o.set(-8 + u * 16, -3.35 + 0.12 * Math.sin(u * 9), -0.2) }
 /** Viðtakinn situr á DNA í kjarnanum. Hormónið losar bælinn, virkjandi prótein tekur við og genið er lesið. */
 function Kjarnavidtaki({ L, T, m, lyf }: { L: React.RefObject<number>; T: React.RefObject<number>; m: MarkStill; lyf: boolean }) {
-  const ba = useRef<THREE.Group>(null), vi = useRef<THREE.Group>(null), gb = useMemo(() => klumpur(1.05, 1), []), gv = useMemo(() => klumpur(1.15, 4.2), []), gd = useMemo(() => klumpur(0.62, 2.6), []), eb = useVef({ a: '#b0688f', b: '#5c2a52', tid: 2.6, hryf: 0.03 }), ev = useVef({ a: '#4fb58a', b: '#1f5e4c', tid: 2.6, hryf: 0.03 }), ed = useVef({ a: m.litir[0], b: m.litir[1], tid: 2.6, hryf: 0.03 }), les = useRef(0)
+  const dn = useRef<THREE.Group>(null), ba = useRef<THREE.Group>(null), vi = useRef<THREE.Group>(null), gb = useMemo(() => klumpur(1.05, 1), []), gv = useMemo(() => klumpur(1.15, 4.2), []), gd = useMemo(() => klumpur(0.62, 2.6), []), eb = useVef({ a: '#b0688f', b: '#5c2a52', tid: 2.6, hryf: 0.03 }), ev = useVef({ a: '#4fb58a', b: '#1f5e4c', tid: 2.6, hryf: 0.03 }), ed = useVef({ a: m.litir[0], b: m.litir[1], tid: 2.6, hryf: 0.03 }), les = useRef(0)
   const rna = useMemo(() => new THREE.CatmullRomCurve3(([[1.9, -3.2, 0.5], [2.5, -2.5, 1.1], [3.3, -2.3, 1.3], [4, -1.5, 1.2], [4.1, -0.5, 1], [4.8, 0.5, 0.9], [4.6, 1.8, 0.7]] as P3[]).map((p) => new THREE.Vector3(...p))), [])
   useFrame(({ clock }) => {
-    const t = clock.elapsedTime, b = L.current * mjuk(1.2, 2.6, T.current), v = L.current * mjuk(2.4, 4, T.current); les.current = L.current * mjuk(3.8, 5, T.current)
+    const t = clock.elapsedTime, b = L.current * mjuk(1.2, 2.6, T.current), v = L.current * mjuk(2.4, 4, T.current); les.current = L.current * mjuk(3.8, 5, T.current); if (dn.current) dn.current.position.y = m.fylgd ? -1.15 * (1 - L.current * mjuk(1.8, 3, T.current)) : 0
     ba.current?.position.set(2.15 + b * 1.6, -1.35 + b * 5.2 + 0.05 * Math.sin(t * 1.2), 0.1 + b * 0.4); ba.current?.scale.setScalar(Math.max(0.001, 1 - mjuk(0.55, 1, b)))
     vi.current?.position.set(2.2 + (1 - v) * 4.2, -1.3 + (1 - v) * 1.6 + 0.05 * Math.cos(t * 1.1), 0.1); vi.current?.scale.setScalar(Math.max(0.001, mjuk(0, 0.3, v)))
   })
-  return <><Merki position={[-2.4, -2.75, 0.4]} texti="DNA" flokkur="daufur" />{lyf ? <Merki position={[2.9, -0.75, 0.9]} hlid={50} texti="Prótein sem virkja genið" flokkur="lina" /> : <Merki position={[2.8, -0.85, 0.9]} hlid={50} texti="Bælir" flokkur="lina" />}
-    <Helix f={DNA} n={190} snun={62} r={0.34} k={0.085} />
+  return <>{lyf ? <Merki position={[2.9, -0.75, 0.9]} hlid={50} texti="Prótein sem virkja genið" flokkur="lina" /> : <Merki position={[2.8, -0.85, 0.9]} hlid={50} texti={m.fylgd ? 'Fylgiprótein' : 'Bælir'} flokkur="lina" />}
+    <group ref={dn}><Merki position={[-2.4, -2.75, 0.4]} texti="DNA" flokkur="daufur" /><Helix f={DNA} n={190} snun={62} r={0.34} k={0.085} /></group>
     <mesh geometry={gd} material={ed} position={[-0.15, -2.7, 0]} raycast={() => null} />
     <group ref={ba}><mesh geometry={gb} material={eb} raycast={() => null} /></group><group ref={vi}><mesh geometry={gv} material={ev} raycast={() => null} /></group>
     <Agnir n={64} litur={m.inn[0]} ljos={0.22} f={(i, t, o) => { const u = (i / 64 + t * 0.035) % 1; if (u > les.current * 1.02) return false; rna.getPoint(u, o.position); o.position.x += 0.07 * Math.sin(u * 26 + t); o.position.z += 0.07 * Math.cos(u * 22 + t); o.scale.setScalar(Math.min(1, u * 14, (1 - u) * 8)) }}><sphereGeometry args={[0.095, 12, 10]} /></Agnir></>

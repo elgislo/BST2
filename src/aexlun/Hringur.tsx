@@ -49,10 +49,10 @@ function Eggbu({ p, r, hol, egg = 1 }: { p: P3; r: () => number; hol: () => numb
   </group>
 }
 /** Eggjastokkur, heiladingull og legslíma sem fylgja degi tíðahringsins. */
-export function Hringrasin({ d }: { d: number }) {
-  const g = useNet('sjuk'), k = useNet('kirtlar'), D = useMjukt(d, 5), st = useVef({ a: '#e2a890', b: '#a8604e', tid: 1.8, hryf: 0.04 }), gult = useMemo(() => new THREE.Color('#ffc93a'), []), folt = useMemo(() => new THREE.Color('#e8dccb'), [])
+export function Hringrasin({ d, pilla = false }: { d: number; /** Pillan heldur hormónum niðri og ekkert eggbú verður ríkjandi. */ pilla?: boolean }) {
+  const g = useNet('sjuk'), k = useNet('kirtlar'), D = useMjukt(d, 5), P = useMjukt(pilla ? 1 : 0, 2), st = useVef({ a: '#e2a890', b: '#a8604e', tid: 1.8, hryf: 0.04 }), gult = useMemo(() => new THREE.Color('#ffc93a'), []), folt = useMemo(() => new THREE.Color('#e8dccb'), [])
   const fr = useVef({ a: '#e8a08a', b: '#a85a4a', tid: 12, hryf: 0.01 }), af = useVef({ a: '#e8c8a8', b: '#b0805a', tid: 12, hryf: 0.01 }), stilk = useVef({ a: '#d8a890', tid: 14, hryf: 0.006 })
-  const V = (h: keyof typeof KURFUR) => gildi(KURFUR[h], D.current)
+  const V = (h: keyof typeof KURFUR) => gildi(KURFUR[h], D.current) * (1 - 0.62 * P.current)
   const gb = () => mjuk(14.3, 18.5, D.current) * (1 - 0.62 * mjuk(24, 28, D.current))
   const egg = useRef<THREE.Group>(null), gler = useGler('#ffe2c8', 1.1), skaf = useMemo(() => gull(22), [])
   useFrame(() => { const q = egg.current; if (!q) return; const u = (D.current - 13.9) / 1.7; q.visible = u > 0 && u < 1; q.position.set(lerp(ADAL[0] - 0.1, 2.35, u), lerp(1.2, 2.35, Math.sin(Math.min(1, u) * 1.5)), 0.3); q.scale.setScalar(Math.min(1, u * 5, (1 - u) * 5)) })
@@ -65,7 +65,7 @@ export function Hringrasin({ d }: { d: number }) {
         <group scale={[RX, RY, 1]}><mesh material={st} raycast={() => null}><circleGeometry args={[1, 90]} /></mesh></group>
         <Agnir n={46} litur="#f6e2c0" ljos={0.12} f={(i, _t, o) => { const a = i * 0.1366 * 1.02 + slembi(i) * 0.05, q = 0.88 + 0.06 * slembi(i, 1); if (a > 0.72 && a < 1.2) return false; o.position.set(Math.cos(a) * RX * q, Math.sin(a) * RY * q, 0.02); const r = 0.055 + 0.03 * slembi(i, 2); o.scale.set(r, r, 0.4 * r) }}><sphereGeometry args={[1, 14, 10]} /></Agnir>
         {SMA.map((p, i) => <Eggbu key={i} p={[p[0], p[1], 0]} r={() => p[2] * (0.35 + 0.65 * mjuk(0, 5.5, D.current) - 0.72 * mjuk(6, 10, D.current) + 0.37 * mjuk(25, 28, D.current))} hol={() => 0.7 * mjuk(2, 6, D.current) * (1 - mjuk(6, 10, D.current))} />)}
-        <Eggbu p={ADAL} r={() => (lerp(0.16, 0.8, mjuk(0, 13.4, D.current)) + 0.05 * mjuk(12, 13.8, D.current)) * (1 - mjuk(14, 14.9, D.current))} hol={() => mjuk(3, 11, D.current)} />
+        <Eggbu p={ADAL} r={() => (lerp(0.16, 0.8, mjuk(0, 13.4, D.current)) + 0.05 * mjuk(12, 13.8, D.current)) * (1 - mjuk(14, 14.9, D.current)) * (1 - 0.55 * P.current)} hol={() => mjuk(3, 11, D.current)} />
         {/* Gulbú og ljósabú */}
         <group position={[ADAL[0], ADAL[1] - 0.05, 0.06]}><Agnir n={54} litur="#fff" lita={(_i, c) => { c.copy(gult).lerp(folt, mjuk(25, 28, D.current)) }} f={(i, t, o) => { const q = gb(), R = Math.sqrt((i + 0.5) / 54) * 0.74 * q, a = i * 2.399; o.position.set(Math.cos(a) * R, Math.sin(a) * R, 0.05 * Math.cos(R * 3)); o.rotation.set(i, i * 2, 0.05 * t); o.scale.setScalar(0.135 * q) }}><primitive object={g.tfruma_sma} attach="geometry" /></Agnir></group>
         <Agnir n={16} litur="#efe8dc" ljos={0.05} f={(i, _t, o) => { const R = Math.sqrt((i + 0.5) / 16) * 0.3, a = i * 2.399; o.position.set(-1.05 + Math.cos(a) * R, -0.5 + Math.sin(a) * R * 0.8, 0.02); o.scale.set(0.1, 0.09, 0.05) }}><sphereGeometry args={[1, 14, 10]} /></Agnir>
@@ -77,12 +77,12 @@ export function Hringrasin({ d }: { d: number }) {
       {flaedi('est', 70, (u, i, o) => { o.set(lerp(0.4, 3.4 + slembi(i, 1) * 2.1, u), lerp(0.6, -0.9 + slembi(i, 2) * 0.5, u) + 1.1 * Math.sin(u * 3.14), 0.7) })}
       {flaedi('pro', 80, (u, i, o) => { o.set(lerp(0.4, 3.4 + slembi(i, 1) * 2.1, u), lerp(0.4, -1 + slembi(i, 2) * 0.5, u) + 0.8 * Math.sin(u * 3.14), 0.85) })}
       <Slima D={D} />
-      <Nofn d={d} />
+      <Nofn d={d} pilla={pilla} />
     </group>
   )
 }
-function Nofn({ d }: { d: number }) {
-  const eg = d < 13.9 ? (d < 6.5 ? 'Eggbú vaxa' : 'Ríkjandi eggbú') : d < 15.6 ? '' : d < 27 ? 'Gulbú' : 'Gulbúið rýrnar'
+function Nofn({ d, pilla }: { d: number; pilla: boolean }) {
+  const eg = pilla ? 'Ekkert ríkjandi eggbú' : d < 13.9 ? (d < 6.5 ? 'Eggbú vaxa' : 'Ríkjandi eggbú') : d < 15.6 ? '' : d < 27 ? 'Gulbú' : 'Gulbúið rýrnar'
   return <>{eg && <Merki position={[0.35, d < 13.9 ? 1.6 : 1.45, 0.3]} texti={eg} />}<Merki position={[-1.7, -0.95, 0.2]} texti="Ljósabú" flokkur="daufur" /><Merki position={[-1.35, 3.2, 0.2]} hlid={-26} texti="Heiladingull" flokkur="lina" /><Merki position={[4.45, -2.12, 0.6]} texti="Vöðvalag legsins" flokkur="daufur" /></>
 }
 /** Bútur af legslímu: kirtlar og hlykkjóttar slagæðar lengjast með þykktinni. */

@@ -94,6 +94,9 @@ if vill('escitalopram'):
     leit = [j for j in T[hr] if j not in h] + [j for j in T[c3a] if j not in h]; h += leit; h += [k for j in leit for k in T[j] if k not in h and any(k in T[i] for i in leit)]
     R0 = Q * [-1, 1, 1]; R, t = kabsch(R0[h], Q[h]); e = np.linalg.norm(R0 @ R + t - Q, axis=1); print('SPEGILL', len(a), 'atóm, hringur', len(h), 'frávik í hring', round(float(e[h].max()) * 17, 2), 'mest annars', round(float(e.max()) * 17, 2))
     d['speg'] = {'S': [[a[i][0], *np.round(Q[i] * 17, 3).tolist()] for i in range(len(a))], 'b': [[i, j] for i, j in d['lyf']['t']], 'M': np.round(R, 4).tolist(), 't': np.round(t * 17, 3).tolist(), 'h': sorted(int(i) for i in h)}; json.dump(d, open(p, 'w'), separators=(',', ':'))
+if vill('pillan'):
+    # Hormónabindihluti prógesterónviðtaka úr mönnum með levónorgestreli.
+    A = [a for a in lesa('3D90.pdb') if a[2] == 'A' and (a[5] or a[1] == 'NOG')]; gera('pillan', A, lambda a: a[1] == 'NOG', himna=False, skali=1.5, fram=0.4, auka=-40)
 if vill('prednisolon'):
     # Hormónabindihluti sykursteraviðtaka með prednisólóni. Próteinið er endurgerður forveri mannsviðtakans, stöðugri í kristal.
     A = [a for a in lesa('6W9K.pdb') if a[2] == 'A' and (a[5] or a[1] == 'TUA')]; gera('prednisolon', A, lambda a: a[1] == 'TUA', himna=False, skali=1.5, fram=0.4)
