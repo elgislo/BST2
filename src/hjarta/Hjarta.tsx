@@ -83,7 +83,7 @@ function Hringurinn() {
       <div className="maelar">
         <div className="blodmaelir"><span>Blóð í hvoru hvolfi</span><b>{Math.round(s.ml)} mL</b><i><u style={{ width: `${(s.ml / 130) * 100}%` }} /></i></div>
       </div>
-      <button type="button" className="adal" onClick={() => { klukka.stopp = !klukka.stopp; setS({ ...s, stopp: klukka.stopp }) }}>{s.stopp ? 'Spila' : 'Stöðva'}</button>
+      <div className="takkar"><button type="button" className="adal" onClick={() => { klukka.stopp = !klukka.stopp; setS({ ...s, stopp: klukka.stopp }) }}>{s.stopp ? 'Spila' : 'Stöðva'}</button></div>
       <p className="smatt">Dragðu eftir línuritinu neðst til að fara fram og til baka í slaginu. Rúmmálið milli mældra gilda bókarinnar er teiknað.</p>
     </>
   )
@@ -103,7 +103,7 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('flaedi')
   const [k, setK] = useState(-1)
   const [valid, setValid] = useState<string | null>(null)
-  const [opid, setOpid] = useState(false)
+  const [opidH, setOpid] = useState(false), [gegn, setGegn] = useState(false)
   const [flug, setFlug] = useState(false)
   const [hljod, setHljod] = useState(false)
   const [puls, setPuls] = useState(75)
@@ -144,8 +144,10 @@ export default function Hjarta({ heim }: { heim: () => void }) {
     setProf({ ...prof, rett: prof.rett + (rett ? 1 : 0), svar: { rett, n } }); setValid(rod[prof.i])
   }
   const naesta = () => { setProf({ ...prof, i: prof.i + 1, svar: null }); setValid(null) }
-  const s: SenuStada = useMemo(() => ({ ham, bil: ham === 'flaedi' && k >= 0 ? k : ham === 'prof' && gerd === 'naest' ? [0, 1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7][leid.i] : null, valid: ham === 'prof' && gerd === 'naest' ? LEID[leid.i] : nu ? nu.valid : valid, opid: ham === 'hringur' || (ham === 'prof' && gerd === 'finna') || (opid && ham !== 'prof'), allt: ham === 'flaedi' && opid, flug, hofn: ham === 'prof' && gerd === 'finna' && !prof.svar }), [ham, nu, valid, opid, flug, prof.svar, k, gerd, leid.i])
-  const horn = nu ? nu.horn : !opid && ham !== 'rafbod' && s.valid && ham !== 'hringur' && !(ham === 'prof' && gerd === 'finna') ? FLAEDI.find((x) => x.valid === s.valid)?.horn ?? YFIRLIT : ham === 'rafbod' || (!opid && (ham === 'hlutar' || ham === 'flaedi')) ? FRAMAN : YFIRLIT
+  // Gegnsætt sýnir öll hólfin í einu. Í „Hlutar“ má líka opna hjartað án þess að það verði gegnsætt.
+  const opid = gegn || (ham === 'hlutar' && opidH)
+  const s: SenuStada = useMemo(() => ({ ham, bil: ham === 'flaedi' && k >= 0 ? k : ham === 'prof' && gerd === 'naest' ? [0, 1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7][leid.i] : null, valid: ham === 'prof' && gerd === 'naest' ? LEID[leid.i] : nu ? nu.valid : valid, opid: ham === 'hringur' || (ham === 'prof' && gerd === 'finna') || opid, allt: gegn, flug, hofn: ham === 'prof' && gerd === 'finna' && !prof.svar }), [ham, nu, valid, opid, gegn, flug, prof.svar, k, gerd, leid.i])
+  const horn = nu ? nu.horn : !opid && ham !== 'rafbod' && s.valid && ham !== 'hringur' && !(ham === 'prof' && gerd === 'finna') ? FLAEDI.find((x) => x.valid === s.valid || x.holf === s.valid)?.horn ?? YFIRLIT : ham === 'rafbod' || (!opid && (ham === 'hlutar' || ham === 'flaedi')) ? FRAMAN : YFIRLIT
   const v = valid && !nu ? NOFN[valid] : null
 
   useEffect(() => {
@@ -166,18 +168,18 @@ export default function Hjarta({ heim }: { heim: () => void }) {
       <header className="topp"><button type="button" onClick={heim}><span aria-hidden="true">←</span> Líkaminn</button><h1>Hjartað</h1></header>
 
       <Blad lykill={`${ham}-${k}-${valid}-${flug}`}>
-        {ham === 'flaedi' && !nu && !v && <><h2>Fylgdu blóðinu</h2><p className="meginmal">{opid ? 'Hjartað er opnað um allar fjórar lokurnar.' : 'Veldu stað hér neðst eða smelltu á nafn. Þá opnast veggurinn þar fyrir framan.'} Blá blóðkorn eru súrefnissnauð og rauð súrefnisrík.</p><Nuna />
-          <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja leiðina</button><button type="button" onClick={() => { flugstada.current = 0; setFlug(true) }}>Fljúga með blóðinu</button><button type="button" aria-pressed={opid} onClick={() => setOpid(!opid)}>Sýna allt</button></div>
+        {ham === 'flaedi' && !nu && !v && <><h2>Fylgdu blóðinu</h2><p className="meginmal">{opid ? 'Hér sjást öll hólfin og lokurnar í einu.' : 'Smelltu á hjartað. Veggurinn opnast þar sem þú smellir.'} Blá blóðkorn eru súrefnissnauð og rauð súrefnisrík.</p><Nuna />
+          <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja leiðina</button><button type="button" onClick={() => { flugstada.current = 0; setFlug(true) }}>Fljúga með blóðinu</button><button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button></div>
           </>}
         {ham === 'rafbod' && !nu && <><h2>Rafboðið</h2><p className="meginmal">Um 1% hjartavöðvafrumna getur kveikt boðspennu aftur og aftur. Þær stilla taktinn og bera boðið um hjartað. <H b="359" /></p>
           <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja boðið</button></div>
           <p className="smatt">Sýnt á tíunda hluta hraðans. Leiðslukerfið er teiknað eftir lýsingu bókarinnar.</p></>}
         {nu && skref && <><p className="talning">{k + 1} / {skref.length}</p><h2>{nu.t}</h2><p className="meginmal">{nu.x} <H b={nu.b} /></p>{ham === 'flaedi' && !flug && <Nuna />}
-          <div className="takkar">{flug ? <button type="button" onClick={() => setFlug(false)}>Hætta flugi</button> : <><button type="button" onClick={() => setK(k - 1)}>{k === 0 ? 'Yfirlit' : 'Til baka'}</button><button type="button" className="adal" onClick={() => setK(k === skref.length - 1 ? -1 : k + 1)}>{k === skref.length - 1 ? 'Ljúka' : 'Áfram'}</button>{ham === 'flaedi' && <button type="button" aria-pressed={opid} onClick={() => setOpid(!opid)}>Sýna allt</button>}</>}</div></>}
+          <div className="takkar">{flug ? <button type="button" onClick={() => setFlug(false)}>Hætta flugi</button> : <><button type="button" onClick={() => setK(k - 1)}>{k === 0 ? 'Yfirlit' : 'Til baka'}</button><button type="button" className="adal" onClick={() => setK(k === skref.length - 1 ? -1 : k + 1)}>{k === skref.length - 1 ? 'Ljúka' : 'Áfram'}</button>{ham === 'flaedi' && <button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button>}</>}</div></>}
         {ham === 'hringur' && !v && <Hringurinn />}
-        {ham === 'hlutar' && !v && <><h2>Skoðaðu hjartað</h2><p className="meginmal">Snúðu því, opnaðu það og smelltu á hvað sem er.</p></>}
-        {v && ham !== 'prof' && <><h2>{v.nafn}</h2>{v.latina && <p className="latina">{v.latina}</p>}<p className="meginmal">{v.x} <H b={v.b} /></p>{ham !== 'hlutar' && <div className="takkar"><button type="button" onClick={() => setValid(null)}>Loka</button></div>}</>}
-        {ham === 'hlutar' && <div className="takkar"><button type="button" className="adal" onClick={() => { setOpid(!opid); setValid(null) }}>{opid ? 'Loka hjartanu' : 'Opna hjartað'}</button></div>}
+        {ham === 'hlutar' && !v && <><h2>Skoðaðu hjartað</h2><p className="meginmal">Snúðu því og smelltu á hvað sem er. Veggurinn opnast þar sem þú smellir.</p></>}
+        {v && ham !== 'prof' && <><h2>{v.nafn}</h2>{v.latina && <p className="latina">{v.latina}</p>}<p className="meginmal">{v.x} <H b={v.b} /></p>{ham !== 'hlutar' && <div className="takkar"><button type="button" onClick={() => setValid(null)}>Loka</button>{ham === 'flaedi' && <button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button>}</div>}</>}
+        {ham === 'hlutar' && <div className="takkar"><button type="button" className="adal" onClick={() => { setOpid(!opidH); setGegn(false); setValid(null) }}>{opidH ? 'Loka hjartanu' : 'Skera í tvennt'}</button><button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button></div>}
         {ham === 'prof' && <div className="takkar"><button type="button" aria-pressed={gerd === 'finna'} onClick={() => setGerd('finna')}>Finndu hlutann</button><button type="button" aria-pressed={gerd === 'naest'} onClick={() => setGerd('naest')}>Hvert næst?</button></div>}
         {ham === 'prof' && gerd === 'naest' && (leid.i < LEID.length - 1 ? <><p className="talning">{leid.i + 1} / {LEID.length - 1}, {leid.rett} rétt í fyrstu tilraun</p><h2>Blóðið er hér: {NOFN[LEID[leid.i]].nafn.toLowerCase()}</h2><p className="meginmal">Hvert fer það næst?</p>
           <div className="valkostir">{kostir.map((x) => <button key={x} type="button" className={x === leid.rangt ? 'svar-rangt' : ''} onClick={() => svaraLeid(x)}>{NOFN[x].nafn}</button>)}</div>{leid.rangt && <p className="domur rangt">Ekki þangað. Reyndu aftur.</p>}</>
@@ -195,7 +197,7 @@ export default function Hjarta({ heim }: { heim: () => void }) {
 
       <footer className="botn">
         {(ham === 'rafbod' || ham === 'hringur') && <Rit skrubba={ham === 'hringur'} />}
-        {ham === 'flaedi' && <ol className="leidarkort" aria-label="Leið blóðsins">{FLAEDI.map((x, i) => <li key={x.k} className={i < 3 ? 'blatt' : i === 3 ? 'skipti' : 'rautt'}><button type="button" aria-pressed={i === k} onClick={() => { setFlug(false); setValid(null); setK(i) }}>{x.k}</button></li>)}</ol>}
+        {ham === 'flaedi' && <ol className="leidarkort" aria-label="Leið blóðsins">{FLAEDI.map((x, i) => <li key={x.k} className={i < 3 ? 'blatt' : i === 3 ? 'skipti' : 'rautt'}><button type="button" aria-pressed={i === k || (k < 0 && !!valid && (x.valid === valid || x.holf === valid))} onClick={() => { setFlug(false); setValid(null); setK(i) }}>{x.k}</button></li>)}</ol>}
         <div className="hamir" role="group" aria-label="Sýn">{HAMIR.map(([h, t]) => <button key={h} type="button" aria-pressed={h === ham} onClick={() => skipta(h)}>{t}</button>)}</div>
       </footer>
     </div>

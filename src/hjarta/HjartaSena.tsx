@@ -65,6 +65,12 @@ const GOT: Record<string, [V3, number]> = {
 }
 const AEDASTADIR: Record<string, V3> = { osaed: [-0.02, 0.76, -0.2], lungnaslagaedar: [0.4, 0.36, -0.42], lungnablaaedar: [0.4, 0.27, -0.29], lungnastofn: [0.1, 0.46, 0.05], efriholaed: [-0.35, 0.72, -0.08], nedriholaed: [-0.35, -0.6, -0.12] }
 const gatFyrir = (s: SenuStada) => (s.valid && !s.opid && !s.flug && s.ham !== 'rafbod' ? GOT[s.valid] : undefined)
+/** Hólfið á bak við þann stað á veggnum sem smellt var á. */
+const holfUndir = (n: string, r: THREE.Ray) => {
+  if (n !== 'sleglaveggur') return n.replace('veggur', '')
+  const fj = (h: string) => r.distanceToPoint(new THREE.Vector3(...GOT[h][0]))
+  return fj('hslegill') < fj('vslegill') ? 'hslegill' : 'vslegill'
+}
 const klippa = new THREE.Plane(SKURDUR.clone().negate(), 1.2)
 
 function Hluti({ geo, n, s, onVelja }: { geo: THREE.BufferGeometry; n: string; s: SenuStada; onVelja?: (n: string) => void }) {
@@ -90,7 +96,8 @@ function Hluti({ geo, n, s, onVelja }: { geo: THREE.BufferGeometry; n: string; s
       e.stopPropagation()
       // Klipptur hluti veggjar og fremri hol mega ekki skyggja á lokur.
       const nofn = e.intersections.filter((x) => !(utlit(x.object.name, s).klippt && x.point.dot(SKURDUR) > klippa.constant) && !(['hold', 'aed'].includes(HLUTIR[x.object.name]?.gerd) && iGati(x.point))).map((x) => x.object.name)
-      onVelja(nofn.find((x) => HLUTIR[x]?.gerd === 'loka') ?? nofn[0] ?? n)
+      const mark = nofn.find((x) => HLUTIR[x]?.gerd === 'loka') ?? nofn[0] ?? n
+      onVelja(!s.opid && s.ham !== 'prof' && HLUTIR[mark]?.gerd === 'hold' ? holfUndir(mark, e.ray) : mark)
     },
     onPointerOver: (e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setYfir(true); document.body.style.cursor = 'pointer' },
     onPointerOut: () => { setYfir(false); document.body.style.cursor = '' },
