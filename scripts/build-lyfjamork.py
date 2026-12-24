@@ -103,6 +103,10 @@ if vill('oseltamivir'):
 if vill('digoxin'):
     # Natríum-kalíumdælan úr svínsnýra með dígoxíni.
     A = upp(lesa('opm_7ddh.pdb')); gera('digoxin', [a for a in A if a[5] or a[1] == 'DGX'], lambda a: a[1] == 'DGX', hyrn=24000, fram=0.4, auka=-60)
+if vill('dolutegravir'):
+    # Integrasi HIV-1 á endum veiru-DNA með dólútegravíri. Sýnt er annað af tveimur eins sætum lyfsins.
+    A = lesa('8FN7.cif'); kj = lambda c: [a for a in A if a[2] == c]; print({c: (len(kj(c)), kj(c)[0][1]) for c in sorted({a[2] for a in A})}); l = sorted({(a[2], a[3]) for a in A if a[1] == 'DLU'}); dna = [a for a in A if a[1] in ('DA', 'DC', 'DG', 'DT')]
+    gera('dolutegravir', [a for a in A if (a[5] and a not in dna) or (a[1] == 'DLU' and (a[2], a[3]) == l[0])], lambda a: a[1] == 'DLU', himna=False, hyrn=24000, skali=0.8, fram=0.6, auka=72, fylgja={'dna': dna})
 if vill('allopurinol'):
     # Xanþínoxídasi úr kúamjólk með oxýpúrínóli, virka formi allópúrínóls. Önnur af tveimur eins keðjum.
     A = [a for a in lesa('3BDJ.pdb') if a[2] == 'A' and (a[5] or a[1] == '141')]; gera('allopurinol', A, lambda a: a[1] == '141', himna=False, skali=0.85, fram=0.6, auka=80)

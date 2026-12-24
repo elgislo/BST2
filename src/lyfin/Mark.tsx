@@ -11,7 +11,7 @@ type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
 /** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid' | 'asetyl' | 'samferja' | 'nemi'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid' | 'asetyl' | 'samferja' | 'nemi' | 'innlimun'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
@@ -53,6 +53,7 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     {m.teg === 'blokki' && <Bodefni m={m} V={V} L={L} />}
     {m.teg === 'klorid' && <Klorid m={m} V={V} L={L} />}
     {m.teg === 'samferja' && <Samferja m={m} V={V} L={L} />}
+    {m.teg === 'innlimun' && <Innlimun g={g} m={m} V={V} L={L} lyf={lyf} />}
     {m.teg === 'sog' && <Sog m={m} V={V} L={L} />}
     {m.teg === 'ferja' && <Ferja m={m} V={V} L={L} lyf={lyf} />}
     {m.uti && <Merki position={[-2.9 / m.skali, 1.9 / m.skali, 0.4]} texti={m.uti} flokkur="daufur" />}{m.inni && <Merki position={[-2.9 / m.skali, -1.9 / m.skali, 0.4]} texti={m.inni} flokkur="daufur" />}
@@ -240,4 +241,19 @@ function Steravidtaki({ T, m, lyf }: { T: React.RefObject<number>; m: MarkStill;
     <Merki position={[-2.4, -5.1, 0.4]} texti="DNA" flokkur="daufur" /><Merki position={[1.7, -5, 0.7]} hlid={60} texti={lyf ? 'NF-κB, þaggað niður' : 'NF-κB kveikir á bólgugeni'} flokkur="lina" />
     {!lyf && <Merki position={[3.6, 1.1, 1.1]} texti={m.inn[1]} flokkur="daufur" />}
   </group>
+}
+/** Ensím veirunnar heldur um enda veiru-DNA og límir þá í DNA frumunnar. Með lyfi kemst DNA frumunnar ekki að. */
+function Innlimun({ g, m, V, L, lyf }: Hluti & { g: Record<string, THREE.BufferGeometry>; lyf: boolean }) {
+  const e = useVef({ a: m.inn[0], b: '#5a2a10', tid: 2, hryf: 0.02, gljai: 0.5 }), t = useRef(0)
+  useFrame((_, dt) => { t.current += Math.min(dt, 0.05) })
+  // Án lyfs leggst DNA frumunnar að hvarfstöðinni. Með lyfi hrekkur það frá aftur og aftur.
+  const f = (u: number, o: THREE.Vector3) => { const w = 0.5 + 0.5 * Math.sin(t.current * 0.9), fj = lerp(0.1, 0.95 + 0.5 * w, L.current), b = 1 - 0.75 * Math.exp(-(((u - 0.5) / 0.22) ** 2)); o.set(V[0] + 0.15 + fj * 0.75 + b * 0.75, V[1] + lerp(3.6, -3.6, u), V[2] + 0.55 + fj * 0.6 + b * 0.5) }
+  return <>
+    {g.dna && <mesh geometry={g.dna} material={e} raycast={() => null} />}
+    <Helix f={f} n={74} snun={34} r={0.26} k={0.075} litir={[m.ut![0], '#b4d6ff']} />
+    <Agnir n={18} litur="#ffe27a" ljos={1} r={0.05} f={(i, T, o) => { const u = (slembi(i, 570) + T * 0.7) % 1, a = slembi(i, 571) * 6.283, k = 1 - L.current; if (k < 0.1) return false; o.position.set(V[0] + 0.2 + Math.cos(a) * u * 0.6, V[1] + Math.sin(a) * u * 0.6, V[2] + 0.75); o.scale.setScalar(Math.sin(Math.PI * u) * k) }} />
+    <Merki position={[V[0] + (lyf ? 1.85 : 0.95), V[1] - 2, V[2] + 0.9]} hlid={90} texti={m.ut![1]} flokkur="lina" />
+    <Merki position={[-1.3, V[1] + 0.35, V[2] + 0.5]} hlid={-90} texti={m.inn[1]} flokkur="lina" />
+    {!lyf && <Merki position={[V[0] + 0.25, V[1], V[2] + 0.8]} hlid={80} texti="Hér límist DNA saman" flokkur="lina fremst" />}
+  </>
 }
