@@ -11,7 +11,7 @@ type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
 /** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
@@ -43,6 +43,7 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     {m.teg === 'daela' && <Daela m={m} V={V} L={L} />}
     {m.teg === 'orvi' && <Gprotein g={g} L={L} T={T} m={m} />}
     {m.teg === 'kjarni' && <Kjarnavidtaki L={L} T={T} m={m} lyf={lyf} />}
+    {m.teg === 'stera' && <Steravidtaki T={T} m={m} lyf={lyf} />}
     {m.teg === 'blokki' && <Bodefni m={m} V={V} L={L} />}
     {m.teg === 'sog' && <Sog m={m} V={V} L={L} />}
     {m.teg === 'ferja' && <Ferja m={m} V={V} L={L} lyf={lyf} />}
@@ -151,4 +152,24 @@ function Kjarnavidtaki({ L, T, m, lyf }: { L: React.RefObject<number>; T: React.
     <mesh geometry={gd} material={ed} position={[-0.15, -2.7, 0]} raycast={() => null} />
     <group ref={ba}><mesh geometry={gb} material={eb} raycast={() => null} /></group><group ref={vi}><mesh geometry={gv} material={ev} raycast={() => null} /></group>
     <Agnir n={64} litur={m.inn[0]} ljos={0.22} f={(i, t, o) => { const u = (i / 64 + t * 0.035) % 1; if (u > les.current * 1.02) return false; rna.getPoint(u, o.position); o.position.x += 0.07 * Math.sin(u * 26 + t); o.position.z += 0.07 * Math.cos(u * 22 + t); o.scale.setScalar(Math.min(1, u * 14, (1 - u) * 8)) }}><sphereGeometry args={[0.095, 12, 10]} /></Agnir></>
+}
+/** Sykursteraviðtakinn bíður í umfryminu. Með lyfi fer hann inn um kjarnagat og þaggar niður í bólgugeni. Viðtakinn er kyrr á myndinni og kjarninn kemur til hans. */
+function Steravidtaki({ T, m, lyf }: { T: React.RefObject<number>; m: MarkStill; lyf: boolean }) {
+  const kj = useRef<THREE.Group>(null), hv = useRef<THREE.Group>(null), em = useVef({ a: '#8f74c4', b: '#46307c', tid: 2.2, hryf: 0.03, gljai: 0.4 }), eg = useVef({ a: '#c9a2e6', b: '#6a4a9a', tid: 3, hryf: 0.03 }), eh = useVef({ a: '#f07a5a', b: '#8e2f24', tid: 2.6, hryf: 0.03 }), gh = useMemo(() => klumpur(0.8, 2.1), []), tek = useRef(0), st = useRef(0), hj = useRef<THREE.Group>(null), litur = useMemo(() => eh.color.clone(), [eh]), U = useMemo(() => new THREE.Vector3(), [])
+  const hjupur = useMemo(() => { const s = new THREE.Shape(); s.moveTo(-9, -2.6); s.lineTo(9, -2.6); s.lineTo(9, 4.4); s.lineTo(-9, 4.4); s.closePath(); for (const [x, y, r] of [[0.1, 0, 2.35], [-5.4, 0.9, 1.15], [5.6, 0.7, 1.15]]) { const p = new THREE.Path(); p.absarc(x, y, r, 0, Math.PI * 2, true); s.holes.push(p) } const g = new THREE.ExtrudeGeometry(s, { depth: 0.26, bevelEnabled: true, bevelSize: 0.07, bevelThickness: 0.07, bevelSegments: 4, curveSegments: 48 }); g.rotateX(-Math.PI / 2); return g }, [])
+  const rna = useMemo(() => new THREE.CatmullRomCurve3(([[2, -5.4, 0.3], [2.6, -4.7, 0.8], [2, -3.8, 1], [1.5, -2.9, 0.8], [2.4, -1.9, 0.9], [3.1, -0.9, 1], [2.9, 0.4, 1.1], [3.7, 1.6, 1]] as P3[]).map((p) => new THREE.Vector3(...p))), [])
+  useFrame(({ clock }, dt) => {
+    const t = clock.elapsedTime, mark = lyf && T.current > 1.7 ? 1 : 0; st.current += (mark - st.current) * Math.min(1, Math.min(dt, 0.05) * 1.5)
+    if (kj.current) kj.current.position.y = lerp(0, 3.4, mjuk(0, 1, st.current)); tek.current = mjuk(0.72, 0.98, st.current)
+    if (hv.current) { hv.current.position.set(0.95, -5.02 + 0.04 * Math.sin(t * 1.4), 0.1); hv.current.scale.setScalar(1 - 0.12 * tek.current) } eh.color.copy(litur).multiplyScalar(1 - 0.5 * tek.current); if (hj.current) hj.current.position.y = -2.55 + lerp(0, 2.55, mjuk(0, 1, st.current))
+  })
+  return <group ref={kj}>
+    <group ref={hj} rotation={[0.2, 0, 0]} position={[0, -2.55, 0]}><mesh geometry={hjupur} material={em} raycast={() => null} />
+      {[[0.1, 0, 2.35], [-5.4, 0.9, 1.15], [5.6, 0.7, 1.15]].map(([x, z, r], k) => <Agnir key={k} n={8} litur="#c9a2e6" ljos={0.1} f={(i, _t, o) => { const a = (i / 8) * 6.283 + 0.2; o.position.set(x + Math.cos(a) * r, 0.14, -z + Math.sin(a) * r); o.scale.set(1, 0.8, 1) }}><sphereGeometry args={[r * 0.17, 24, 16]} /></Agnir>)}<Merki position={[-3.4, 0.5, -0.6]} texti="Kjarnahjúpur" flokkur="daufur" /></group>
+    <group position={[0, -2.35, 0]}><Helix f={DNA} n={190} snun={62} r={0.34} k={0.085} /></group>
+    <group ref={hv}><mesh geometry={gh} material={eh} raycast={() => null} /></group>
+    <Agnir n={58} litur={m.inn[0]} ljos={0.35} f={(i, t, o) => { if (slembi(Math.floor(i / 6), 5) < tek.current * 0.95) return false; const u = (i / 58 + t * 0.045) % 1; rna.getPoint(u, U); o.position.set(U.x + 0.07 * Math.sin(u * 26 + t), U.y, U.z + 0.07 * Math.cos(u * 22 + t)); o.scale.setScalar(Math.min(1, u * 14, (1 - u) * 8)) }}><sphereGeometry args={[0.095, 12, 10]} /></Agnir>
+    <Merki position={[-2.4, -5.1, 0.4]} texti="DNA" flokkur="daufur" /><Merki position={[1.7, -5, 0.7]} hlid={60} texti={lyf ? 'NF-κB, þaggað niður' : 'NF-κB kveikir á bólgugeni'} flokkur="lina" />
+    {!lyf && <Merki position={[3.6, 1.1, 1.1]} texti={m.inn[1]} flokkur="daufur" />}
+  </group>
 }

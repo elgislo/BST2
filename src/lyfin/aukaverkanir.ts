@@ -23,6 +23,7 @@ const MUNN: P3 = [0.05, 6, 0.75], HOFUD: P3 = [0.1, 7.25, 0.7], MAGI: P3 = [0.5,
 const FANGAR = '200 karlar á aldrinum 16 til 25 ára í fangelsi, í 8 vikur. Þeir tóku aðeins um helming skammtanna.', FULLORDNIR = '159 fullorðnir með ADHD, í 10 vikur.', NYRU = '201 með langvinnan nýrnasjúkdóm og þunglyndi, í 12 vikur.', KRABB = '302 sjúklingar á ýmsum krabbameinslyfjum sögðu sjálfir frá. Enginn lyfleysuhópur var í rannsókninni.'
 const STEP = '3.379 fullorðnir með offitu eða ofþyngd, í 68 vikur.'
 const OPI = 'Fólk með langvinna verki sem tók ópíóíðalyf í töflum. Tölurnar eiga við slík lyf í heild, ekki kódeín eitt.'
+const BAK = '269 manns með brjósklos og verk niður í fót. Tveir af hverjum þremur fengu prednisón í 15 daga.'
 const BETA = 'Fólk með hjartabilun í 9 rannsóknum á betablokkum. Myndin sýnir þá sem bætast við miðað við lyfleysu.'
 const THURR = (n: string): Partial<Aukaverkun> => ({ h: 'Af hverju þornar munnurinn?', x: `${n} eykur noradrenalín, boðefni semjuhluta taugakerfisins. Þegar semjuhlutinn hefur yfirhöndina, til dæmis í streitu, þornar munnurinn.`, b: '272, 460' })
 const LYST = (n: string): Partial<Aukaverkun> => ({ h: 'Hungrið byrjar í heilanum', x: `Dópamín og noradrenalín hafa áhrif á hungur, seddu og hversu freistandi matur er. ${n} eykur bæði boðefnin.`, b: '251', r: ['vangestel'] })
@@ -156,6 +157,17 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'hals', n: 'Hálsbólga', p: [0.05, 5.5, 0.55], ley: 35, lyf: 27, af: 1000, hopur: 'Börn á aldrinum 6 til 11 ára með frjókornaofnæmi, í 14 daga.', rh: ['lorborn'], h: 'Algengari á lyfleysu', x: 'Hér voru tölurnar hærri á lyfleysu. Í rannsóknum er allt skráð sem kemur upp á meðan, líka venjulegt kvef. Þess vegna þarf samanburðarhóp.', r: ['lorborn'] },
     { id: 'sol', n: 'Viðkvæmari fyrir sól', p: [-0.75, 4.35, 0.75], tala: 'Tíðni ekki þekkt', h: 'Bókin nefnir sum ofnæmislyf', x: 'Sum lyf gera húðina næmari fyrir útfjólubláu ljósi og hún brennur þá fyrr. Bókin telur sum andhistamín þar með en tilgreinir ekki hver.', b: '106' },
     { id: 'lifur', n: 'Lifrarskaði', p: [-0.6, 2.5, 0.8], alv: true, tala: 'Einstök tilfelli', h: 'Örsjaldan lýst', x: 'Til er grein frá 1996 um alvarlegan lifrarskaða hjá fólki á lóratadíni. Slík tilfelli segja ekki hversu algengt þetta er.', r: ['lorlifur'] },
+  ],
+  prednisolon: [
+    { id: 'svefn', n: 'Svefnleysi', p: HOFUD, ley: 10, lyf: 26, heiti: 'Prednisón', hopur: BAK, rh: ['predbak'], h: 'Lyfið líkir eftir álagshormóni', x: 'Kortisól á þátt í viðbragði líkamans við álagi. Lyfið líkir eftir því og margir eiga þá erfiðara með svefn.', b: '327', r: ['predbak'] },
+    { id: 'lyst', n: 'Meiri matarlyst', p: MAGI, ley: 10, lyf: 22, heiti: 'Prednisón', hopur: BAK, rh: ['predbak'], h: 'Tvöfalt algengari en á lyfleysu', x: 'Rannsóknin sýnir að lystin eykst en skýrir ekki hvernig.', r: ['predbak'] },
+    { id: 'spenna', n: 'Taugaspenna', p: HOFUD, ley: 8, lyf: 18, heiti: 'Prednisón', hopur: BAK, rh: ['predbak'], h: 'Lyfið nær líka til heilans', x: 'Flestar frumur eru með viðtaka fyrir kortisól, líka taugafrumur. Sumir verða órólegir eða pirraðir.', r: ['predbak', 'gcfrumur'] },
+    { id: 'sykur', n: 'Hár blóðsykur', p: [-0.6, 2.5, 0.8], ley: 11, lyf: 19, heiti: 'Prednisón', hopur: '785 manns á sjúkrahúsi með lungnabólgu, í 7 daga. Talið er fólk sem þurfti insúlín.', rh: ['predlungna'], kort: 'sykur' },
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, ley: 15, lyf: 18, heiti: 'Prednisón', hopur: BAK, rh: ['predbak'], h: 'Lítill munur', x: 'Höfuðverkur var líka algengur hjá þeim sem fengu gervilyf.', r: ['predbak'] },
+    { id: 'andlit', n: 'Kringlótt andlit', p: [0.1, 6.5, 0.8], tala: 'Eftir langa notkun', h: 'Eins og í Cushing-heilkenni', x: 'Þegar of mikið er af kortisóli eða skyldu lyfi færist fita til. Andlitið verður kringlótt og fita safnast á maga og bak, en handleggir og fætur grennast.', b: '330' },
+    { id: 'bein', n: 'Beinbrot', kort: 'bein', alv: true, tala: 'Um 51 af 10.000', h: 'Hættan fylgir skammtinum', x: 'Eftir stutta meðferð brotnuðu 51 af hverjum 10.000 innan 90 daga en 39 af 10.000 hjá þeim sem fengu ekki stera. Við daglega notkun í marga mánuði þynnast beinin.', b: '151', r: ['sterastutt', 'sterabein'] },
+    { id: 'syking', n: 'Alvarleg sýking', kort: 'onaemi', alv: true, tala: 'Um 5 af 10.000', h: 'Sjaldgæft en algengara á sterum', x: 'Um 5 af hverjum 10.000 lögðust inn með blóðsýkingu innan 90 daga frá stuttri meðferð. Hjá öðrum voru það um 2 af 10.000. Rannsóknin sýnir tengsl, ekki örugga orsök.', r: ['sterastutt'] },
+    { id: 'haett', n: 'Kortisólskortur', kort: 'nyrnahettur', alv: true, h: 'Þegar lyfinu er hætt snögglega', x: 'Þá geta nýrnahetturnar verið of seinar í gang. Fólk verður slappt, missir lystina og fær ógleði. Hættan er mest eftir stóra skammta og langa meðferð.', b: '330', r: ['predhradi'] },
   ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
