@@ -23,3 +23,7 @@ if vill('afengi'):
         if a[1] == 'EOH': n.setdefault((a[2], a[3]), []).append(a)
     print({k: len(v) for k, v in n.items()}); l = [a for v in n.values() for a in v if a[2] in K]
     A = [a for a in A if a[5] and a[2] in K] + l; gera('afengi', leggja(A, B), lambda a: a[1] == 'EOH', hyrn=30000, fram=0.4, auka=-90, skali=0.8)
+if vill('fentanyl'):
+    # μ-ópíóíðviðtaki úr mönnum með fentanýli og G-próteini, 8EF5. Lega í himnu úr OPM.
+    A = upp(lesa('opm_8ef5.pdb')); print('KEDJUR', {k: sum(a[2] == k for a in A) for k in sorted(set(a[2] for a in A))}, '7V7', sum(a[1] == '7V7' for a in A))
+    gera('fentanyl', [a for a in A if a[2] == 'R' and (a[5] or a[1] == '7V7')], lambda a: a[1] == '7V7', fylgja=gprot(A, 'A', 'BC'))

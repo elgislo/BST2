@@ -4,8 +4,9 @@ import type { Efni } from './gerd'
 import { afengi } from './efni/afengi'
 import { kokain } from './efni/kokain'
 import { nikotin } from './efni/nikotin'
+import { opioidar } from './efni/opioidar'
 
-export const EFNI: Efni[] = [nikotin, afengi, kokain]
+export const EFNI: Efni[] = [nikotin, afengi, kokain, opioidar]
 export const lykill = (e: Efni, v: number, hluti = '') => `vima-${e.id}-${e.vorur[v].id}${hluti}`
 for (const e of EFNI) e.vorur.forEach((v, i) => {
   FERDIR[lykill(e, i)] = v.ferd
