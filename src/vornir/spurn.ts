@@ -12,5 +12,5 @@ export const SPURN: Spurn[] = [
   { q: 'Hvers konar ónæmi gefur bólusetning?', o: ['Virkt, áunnið með íhlutun', 'Óvirkt, áunnið með íhlutun', 'Virkt, náttúrulega áunnið', 'Óvirkt, náttúrulega áunnið'], x: 'Mótefnin og minnisfrumurnar eru þín eigin framleiðsla.', b: '422' },
   { q: 'Hvaða frumum eyðir HIV einkum?', o: ['T-hjálparfrumum', 'Rauðum blóðkornum', 'Plasmafrumum', 'Daufkyrningum'], x: 'Þegar þeim fækkar bregst bæði frumubundna og mótefnabundna svarið.', b: '424' },
   { q: 'Gegn hverju virka mótefni best?', o: ['Sýklum utan frumna', 'Veirum inni í frumum', 'Krabbameinsfrumum', 'Ígræddum líffærum'], x: 'Frumubundið ónæmi beinist að sýklum inni í frumum, sumum krabbameinsfrumum og ígræddum vef.', b: '415' },
-  { q: 'Hvert er annað boðið sem T-fruma þarf oft til að virkjast?', o: ['Interleukin-2', 'Histamín', 'Lýsósím', 'Insúlín'], x: 'Tvö boð þarf, líkt og lykil og gír í bíl. Það dregur líklega úr hættu á svari fyrir slysni.', b: '418' },
+  { q: 'Hvert er annað boðið sem T-fruma þarf oft til að virkjast?', o: ['Interleukin-2', 'Histamín', 'Lýsósím', 'Insúlín'], x: 'Fyrra boðið kemur þegar viðtakinn binst mótefnavakanum. Eitt og sér dugar það ekki til að virkja frumuna.', b: '418' },
 ]

@@ -4,7 +4,7 @@ export type Ham = 'flaedi' | 'rafbod' | 'hringur' | 'hlutar' | 'prof'
 export const NOFN: Record<string, { nafn: string; latina?: string; x: string; b: string }> = {
   sleglaveggur: { nafn: 'Veggur hvolfanna', latina: 'myocardium ventriculorum', x: 'Vinstra hvolf dælir blóði um allan líkamann en það hægra aðeins til lungna. Þess vegna er veggur vinstra hvolfs mun þykkari.', b: '355' },
   hgattveggur: { nafn: 'Veggur hægri gáttar', latina: 'atrium dextrum', x: 'Gáttirnar þurfa aðeins að koma blóði niður í hvolfin. Veggir þeirra eru því þunnir miðað við veggi hvolfanna.', b: '355' },
-  vgattveggur: { nafn: 'Veggur vinstri gáttar', latina: 'atrium sinistrum', x: 'Þunnur veggur, því gáttin dælir aðeins niður í hvolfið. Framan á hvorri gátt er hrukkóttur poki, gáttareyra, sem eykur rúmmál hennar örlítið.', b: '355' },
+  vgattveggur: { nafn: 'Veggur vinstri gáttar', latina: 'atrium sinistrum', x: 'Þunnur veggur, því gáttin dælir aðeins niður í hvolfið. Framan á gáttinni er útbungun sem heitir gáttareyra. Þar fær blóðið svolítið meira rými.', b: '355' },
   hgatt: { nafn: 'Hægri gátt', latina: 'atrium dextrum', x: 'Tekur við súrefnissnauðu blóði úr efri holæð, neðri holæð og kransstokki.', b: '355' },
   vgatt: { nafn: 'Vinstri gátt', latina: 'atrium sinistrum', x: 'Fjórar lungnabláæðar tæmast hingað með súrefnisríkt blóð.', b: '355' },
   hslegill: { nafn: 'Hægra hvolf', latina: 'ventriculus dexter', x: 'Dælir súrefnissnauðu blóði í lungnastofnæð og þaðan til lungna.', b: '355' },

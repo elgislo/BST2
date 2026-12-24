@@ -3,7 +3,7 @@ import type { Spurn } from '../svid/Prof'
 export const SPURN: Spurn[] = [
   { q: 'Hve mikill vökvi fer í sogæðarnar á dag?', o: ['Um 3 lítrar', 'Um 17 lítrar', 'Um 20 lítrar', 'Um 300 ml'], x: '20 lítrar síast út og 17 fara beint aftur í háræðarnar.', b: '406' },
   { q: 'Hvað heitir vökvinn þegar hann er kominn inn í sogæð?', o: ['Vessi', 'Millifrumuvökvi', 'Blóðvökvi', 'Sermi'], x: 'Þetta er sami vökvinn, nafnið fer eftir staðnum.', b: '406' },
-  { q: 'Hvers vegna lekur vessi ekki aftur út úr sogæðaháræð?', o: ['Þelfrumurnar skarast og lokast innan frá', 'Þar eru vöðvar', 'Veggurinn er þykkur', 'Þrýstingurinn er alltaf núll'], x: 'Þær virka eins og hurð sem opnast bara inn.', b: '406' },
+  { q: 'Hvers vegna lekur vessi ekki aftur út úr sogæðaháræð?', o: ['Þelfrumurnar skarast og lokast innan frá', 'Þar eru vöðvar', 'Veggurinn er þykkur', 'Þrýstingurinn er alltaf núll'], x: 'Þegar þrýstingurinn er hærri inni í háræðinni þrýstast frumurnar saman og bilin á milli þeirra lokast.', b: '406' },
   { q: 'Hvaðan tekur hægri sogæðarásin við vessa?', o: ['Frá efri hluta líkamans hægra megin', 'Frá báðum fótleggjum', 'Frá öllum hægri helmingnum', 'Frá þörmunum'], x: 'Brjóstrásin sér um allt annað.', b: '406' },
   { q: 'Hvar tæmist brjóstrásin?', o: ['Á mótum vinstri innri hálsbláæðar og neðanviðbeinsbláæðar', 'Í hægri gátt', 'Í neðri holæð', 'Í miltisbláæð'], x: 'Hægri rásin tæmist á sama stað hægra megin.', b: '406' },
   { q: 'Hvað knýr vessann áfram?', o: ['Vöðvadæla og öndunardæla', 'Hjartað', 'Bifhár', 'Eitlarnir'], x: 'Lokur koma í veg fyrir að hann renni til baka.', b: '406' },

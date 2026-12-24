@@ -8,9 +8,9 @@ const FASAR: { t: string; fra: number; x: string }[] = [
   { t: 'Interfasi', fra: 0, x: 'Fruman er ekki að skipta sér. Hún vex og afritar DNA-ið. Erfðaefnið sést sem flækja af litni innan kjarnahjúps.' },
   { t: 'Prófasi', fra: 0.16, x: 'Litnið þéttist í litninga, hvern úr tveimur systurlitningsþráðum. Spóla myndast milli geislaskautanna og ýtir þeim hvoru að sínum enda. Loks leysast kjarnakorn og kjarnahjúpur upp.' },
   { t: 'Metafasi', fra: 0.44, x: 'Þráðhöft litninganna raðast nákvæmlega í miðju spólunnar. Sú slétta heitir metafasaplata.' },
-  { t: 'Anafasi', fra: 0.57, x: 'Þráðhöftin klofna og systurlitningsþræðirnir dragast hvor að sínum enda. Þeir verða V-laga því þráðhaftið fer á undan. Seint í anafasa fer umfrymið að skiptast.' },
+  { t: 'Anafasi', fra: 0.57, x: 'Þráðhöftin klofna og systurlitningsþræðirnir dragast hvor að sínum enda. Spólan togar í þráðhaftið sjálft og því bognar litningurinn í V. Seint í anafasa fer umfrymið að skiptast.' },
   { t: 'Telófasi', fra: 0.74, x: 'Litningarnir rakna upp í litni. Nýr kjarnahjúpur myndast um hvort safn, kjarnakorn birtast og spólan leysist upp.' },
-  { t: 'Tvær frumur', fra: 0.92, x: 'Skoran hefur þrengt að frumunni eins og belti þar til hún skiptist í tvennt. Báðar frumurnar hafa eins litninga.' },
+  { t: 'Tvær frumur', fra: 0.92, x: 'Örþræðir í skorunni hertu að uns umfrymið skiptist í tvennt. Frumurnar tvær hafa eins litninga.' },
 ]
 const fasi = (p: number) => FASAR.reduce((r, f, i) => (p >= f.fra ? i : r), 0)
 const HORN: Horn = { fra: [1.5, 3.2, 17], a: [0, 0, 0] }

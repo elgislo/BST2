@@ -56,7 +56,7 @@ export const VODVAR: (Stod & { s: string; m: [string, string][] })[] = [
   { k: 'beinagr', s: 'Beinagrindar', n: 'Beinagrindarvöðvi', h: 'Þú stjórnar honum', x: 'Langar, sívalar frumur sem eru yfirleitt festar við bein með sinum.', st: '', b: '174, 189', m: [['Kjarnar', 'Margir, úti við kant'], ['Rákir', 'Já'], ['Stjórn', 'Viljastýrð'], ['Hraði', 'Hraður']] },
   { k: 'hjarta', s: 'Hjarta', n: 'Hjartavöðvi', h: 'Slær af sjálfu sér', x: 'Greinóttar frumur. Millidiskar festa þær saman og hleypa rafboðinu beint á milli.', st: '', b: '187, 189', m: [['Kjarnar', 'Oftast einn, í miðju'], ['Rákir', 'Já'], ['Stjórn', 'Ósjálfráð'], ['Hraði', 'Miðlungs']] },
   { k: 'slettur', s: 'Sléttur', n: 'Sléttur vöðvi', h: 'Vinnur hægt og lengi', x: 'Mjókkar til beggja enda. Er í veggjum æða, meltingarvegar, öndunarvegar og þvagblöðru.', st: '', b: '188, 189', m: [['Kjarnar', 'Einn, í miðju'], ['Rákir', 'Nei'], ['Stjórn', 'Ósjálfráð'], ['Hraði', 'Hægur']] },
-  { k: 'taug', s: 'Taugavefur', n: 'Taugavefur', h: 'Taugafrumur og taugatróð', x: 'Taugafrumur breyta áreiti í taugaboð og senda þau til annarra taugafrumna, vöðva eða kirtla. Taugatróð flytur ekki boð en ver og styður.', st: '', b: '88', m: [] },
+  { k: 'taug', s: 'Taugavefur', n: 'Taugavefur', h: 'Taugafrumur og taugatróð', x: 'Taugafrumur svara áreiti með rafboði og koma skilaboðum áfram til næstu frumu. Taugatróðið í kring sendir engin taugaboð en ver þær og styður.', st: '', b: '88', m: [] },
 ]
 export const HIMNUR: Tek[] = [
   { n: 'Slímhimna', h: 'Klæðir hol sem opnast út', x: 'Þekjan seytir slími svo holið þorni ekki. Laus bandvefur undir henni nærir hana.', st: 'Meltingarvegur, öndunarvegur, æxlunarvegur og mest af þvagfærum.', b: '86' },

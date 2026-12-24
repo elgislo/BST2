@@ -3,8 +3,8 @@ export type ParId = 'stjorn' | 'kirtlar' | 'ans' | 'aedar' | 'ondun' | 'onaemi' 
 export interface Par { id: ParId; n: string; a: string; b: string; ath: string; bls: string; r: [string, string, string][] }
 /** Hver röð: heiti, vinstri dálkur, hægri dálkur. */
 export const POR: Par[] = [
-  { id: 'stjorn', n: 'Stjórnkerfin', a: 'Taugakerfið', b: 'Innkirtlakerfið', ath: 'Símtal eða bréfpóstur. Bæði kerfin stýra líkamanum en á ólíkum hraða.', bls: '307', r: [
-    ['Boðleið', 'Taugaboð og taugaboðefni', 'Hormón í blóði'], ['Markfrumur', 'Vöðvar, kirtlar og aðrar taugafrumur', 'Frumur um allan líkamann'], ['Byrjar', 'Á millisekúndum', 'Á sekúndum upp í daga'], ['Varir', 'Yfirleitt stutt', 'Yfirleitt lengi']] },
+  { id: 'stjorn', n: 'Stjórnkerfin', a: 'Taugakerfið', b: 'Innkirtlakerfið', ath: 'Taugakerfið er yfirleitt fljótara til. Áhrif hormóna endast oftast lengur.', bls: '243, 305, 307, 320', r: [
+    ['Boðið berst', 'Eftir taugum og yfir taugamót', 'Með blóðinu um líkamann'], ['Svarið kemur', 'Oft á broti úr sekúndu', 'Eftir sekúndur, klukkustundir eða daga'], ['Áhrifin', 'Hverfa oftast fljótt', 'Vara þar til hormónið hreinsast úr blóðinu'], ['Dæmi', 'Þú kippir að þér hendinni', 'Insúlín lækkar blóðsykur']] },
   { id: 'kirtlar', n: 'Kirtlar', a: 'Útkirtlar', b: 'Innkirtlar', ath: 'Útkirtlar hafa gang. Innkirtlar treysta á blóðið.', bls: '306, 307', r: [
     ['Losa í', 'Gang', 'Millifrumuvökva og þaðan í blóð'], ['Afurð', 'Sviti, ensím eða slím', 'Hormón'], ['Endar', 'Á yfirborði eða í holi', 'Hjá markfrumum víða um líkamann'], ['Dæmi', 'Svitakirtill', 'Skjaldkirtill']] },
   { id: 'ans', n: 'Dultaugakerfið', a: 'Driftaugakerfið', b: 'Seftaugakerfið', ath: 'Bensíngjöf og bremsa. Flest líffæri fá boð frá báðum.', bls: '267 til 272', r: [

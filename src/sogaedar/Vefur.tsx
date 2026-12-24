@@ -60,7 +60,7 @@ export function Vefur({ orsok = 'engin', nofn = true }: { orsok?: Orsok; nofn?: 
     {nofn && <><Merki position={[-4.6, y0 + 0.62, 0.3]} hlid={40} texti="Slagæðarendi: út" flokkur="lina" /><Merki position={[4.2, y0 + 0.62, 0.3]} hlid={30} texti="Bláæðarendi: inn" flokkur="lina" /><Merki position={[4.6, -0.1, 1]} hlid={40} texti="Vefjafruma" flokkur="lina daufur" /></>}
   </group>
 }
-/** Nærmynd: frumurnar opnast eins og hurð sem gengur bara inn. */
+/** Nærmynd: frumurnar gliðna eða leggjast saman eftir þrýstingi. */
 export function Hurdin({ uti }: { uti: boolean }) {
   const o = useMjukt(uti ? 1 : 0, 2.6), st = useMemo(() => new Float32Array(110), [])
   return <group position={[0.8, 0.2, 0]} scale={1.65} rotation={[0.12, -0.18, 0]}>

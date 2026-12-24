@@ -57,7 +57,7 @@ const TRE: { k: string; d: number; n: string; synd: Partial<Record<Taugahopur, n
   { k: 'dul', d: 1, n: 'Dultaugakerfi', synd: { drift: 0.9, sef: 0.9 }, t: 'Ósjálfrátt. Stýrir sléttum vöðvum, hjarta og kirtlum. Tvær hreyfitaugafrumur í röð með hnoði á milli.', b: '224, 266' },
   { k: 'drift', d: 2, n: 'Driftaugakerfi', synd: { drift: 1, maena: 0.6 }, t: 'Kemur úr brjóst- og efsta lendarhluta mænu. Hnoðin eru nálægt hryggnum. Undirbýr átök.', b: '268, 271' },
   { k: 'sef', d: 2, n: 'Seftaugakerfi', synd: { sef: 1, maena: 0.4 }, t: 'Kemur úr heilastofni og spjaldhluta mænu. Flökkutaugin ber um 80% boðanna. Hnoðin eru við líffærin.', b: '269' },
-  { k: 'ens', d: 2, n: 'Þarmataugakerfi', synd: { ens: 1 }, t: 'Yfir 100 milljónir taugafrumna í vegg meltingarvegarins. Bókin telur það til dultaugakerfisins en í glósunum er það sérstakur flokkur.', b: '224' },
+  { k: 'ens', d: 2, n: 'Þarmataugakerfi', synd: { ens: 1 }, t: 'Yfir 100 milljónir taugafrumna í vegg meltingarvegarins. Það á þátt í að stýra sléttum vöðvum og kirtlum þar og telst þriðja grein dultaugakerfisins.', b: '224' },
 ]
 const AHRIF: Record<string, { d: string; s: string; q: string; dx: string; sx: string }> = {
   auga: { q: 'Hvað gerir sjáaldrið?', d: 'Víkkar', s: 'Þrengist', dx: 'Geislavöðvi lithimnunnar dregst saman.', sx: 'Hringvöðvi lithimnunnar dregst saman.' },

@@ -70,7 +70,7 @@ export default function Fruman({ heim }: { heim: () => void }) {
       const T: [string, string, string, string[]?, string?][] = [
         ['Inn í kornótta netið', 'Netkornið situr á frymisnetinu og þræðir keðjuna inn um göng í himnunni. Þar inni brotnar hún saman í rétta lögun og fær á sig sykrur.', '51, 52', ['lopez19'], 'Kornótta netið er líka kallað hrjúft. Netkornin gefa því áferðina.'],
         ['Flutningsbóla losnar', 'Fullgerð prótein safnast saman og himnan bungar út. Próteinhjúpur utan um bunguna mótar hana í bólu. Hjúpurinn fer af og bólan flýtur að Golgi-kerfinu.', '52', ['lopez19', 'day13'], 'Prótein sem eru ekki rétt samanbrotin fá ekki að fara með.'],
-        ['Golgi tekur við', 'Bólurnar renna saman á móttökuhliðinni og verða að nýjum sekk. Próteinin eru nú inni í honum.', '52', ['day13'], 'Í Golgi-kerfi eru 3 til 20 sekkir, staflaðir eins og pítubrauð.'],
+        ['Golgi tekur við', 'Bólurnar renna saman á móttökuhliðinni og verða að nýjum sekk. Próteinin eru nú inni í honum.', '52', ['day13'], 'Sekkirnir í Golgi-kerfi eru flatir, 3 til 20 talsins. Flestar frumur hafa nokkur slík kerfi.'],
         ['Gegnum sekkina', 'Ensím í hverjum sekk breyta sykrunum. Úr verða glýkóprótein og lípóprótein. Sekkirnir færast áfram og þroskast en ensímin fara til baka í litlum bólum.', '52', ['willett', 'day13'], 'Þetta líkan heitir sekkjaþroskun og er víða viðurkennt.'],
         ['Flokkað og pakkað', 'Á losunarhliðinni leysist sekkurinn upp í bólur. Próteinin raðast í þær eftir því hvert þau eiga að fara.', '52', ['day13'], 'Golgi-kerfið er stærra í frumum sem seyta próteinum.'],
       ]
