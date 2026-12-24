@@ -52,4 +52,9 @@ export const SPURN: Spurn[] = [
   { q: 'Hvaða húðkrabbamein er hættulegast?', o: ['Sortuæxli', 'Grunnfrumukrabbamein', 'Flöguþekjukrabbamein', 'Fæðingarblettur'], x: 'Það er aðeins um 2% en myndar hratt meinvörp.', b: '106' },
   { q: 'Hvað stendur A fyrir í ABCDE?', o: ['Ósamhverfa', 'Aldur', 'Útlínur', 'Litur'], x: 'A er asymmetry. B er útlínur, C litur, D þvermál og E breytingar.', b: '106' },
   { q: 'Hvers vegna myndast þrýstingssár?', o: ['Blóðflæði til vefjarins skerðist of lengi', 'Húðin er of rök', 'Of mikið melanín', 'Sýking kemur fyrst'], x: 'Oftast yfir útstæðum beinum hjá þeim sem liggja lengi í sömu stöðu.', b: '108' },
+  { q: 'Hvað veldur ólíkum húðlit fólks mest?', o: ['Hve mikið melanín sortufrumurnar mynda', 'Fjöldi sortufrumna', 'Þykkt leðurhúðar', 'Fjöldi svitakirtla'], x: 'Fjöldi sortufrumna er álíka mikill í öllum.', b: '96' },
+  { q: 'Hvað bendir gul húð og gul augnhvíta oftast til?', o: ['Lifrarsjúkdóms', 'Súrefnisskorts', 'Blóðleysis', 'Ofnæmis'], x: 'Gallrauði (bilirúbín) safnast fyrir.', b: '97' },
+  { q: 'Hvað er blámi (cyanosis)?', o: ['Bláleitur litur vegna súrefnisskorts í blóði', 'Mar eftir högg', 'Of mikið melanín', 'Æðahnútar'], x: 'Hann sést í slímhúð, naglbeði og húð.', b: '97' },
+  { q: 'Hvar myndast nýjar naglfrumur?', o: ['Í vaxtarsvæðinu undir naglrótinni', 'Við fremri brúnina', 'Í naglmánanum', 'Í naglbandinu'], x: 'Neglur fingra vaxa um 1 mm á viku.', b: '101' },
+  { q: 'Hvert er hlutverk eyrnamergs?', o: ['Hindra aðskotahluti, vatn, bakteríur og sveppi', 'Magna hljóð', 'Kæla hlustina', 'Smyrja heyrnarbeinin'], x: 'Hann er blanda úr eyrnamergskirtlum og fitukirtlum.', b: '100' },
 ]

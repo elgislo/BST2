@@ -4,11 +4,13 @@ import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { useNafnaleikur } from '../svid/Nafnaleikur'
 import { Prof } from '../svid/Prof'
 import type { P3 } from '../sjukdomar/Senur'
+import { Fingur, type Tilbrigdi } from './Fingur'
 import { FRUMUR, HLUTAR, LOG, SPURN } from './gogn'
 import { Blettir, haed, Reglan, Sneid, SVAEDI, type Skadi, type Stafur } from './Sneid'
 
-type Ham = 'skoda' | 'yfirhud' | 'hiti' | 'sol' | 'skadi' | 'prof'
+type Ham = 'skoda' | 'yfirhud' | 'hiti' | 'sol' | 'skadi' | 'litur' | 'prof'
 const HORN: Record<string, Horn> = {
+  fingur: innerWidth < 760 ? { fra: [0.3, 1, 11.5], a: [0, -1.15, 0] } : { fra: [0.3, 0.9, 10.5], a: [-0.9, -0.25, 0] },
   allt: { fra: [3.9, 0.7, 18.4], a: [-0.5, -2.1, 0] }, blokk: { fra: [4.4, 1.6, 16.4], a: [0.3, -2.1, 0] }, hiti: { fra: [2, 0.3, 13], a: [-0.3, -1.3, 0] }, sol: { fra: [0.9, 0.6, 9], a: [-0.6, -0.1, 0] }, frumur: { fra: [0.5, -0.3, 4.9], a: [0.1, -0.45, 0] }, aexli: { fra: [1.5, 0.2, 6.2], a: [0.6, -0.7, 0] }, sar: { fra: [3.9, 3.8, 14.6], a: [0.1, -2.5, 0] }, grunnt: { fra: [2.4, 2.2, 10.6], a: [0.1, -0.9, 0] }, madur: { fra: [1, 0.2, 37], a: [-0.4, -1.5, 0] }, blettir: { fra: [0.7, 0.2, 13], a: [0.7, 0, 0] },
 }
 const lagHorn: Horn[] = LOG.map((l) => { const y = haed(0.68, Math.min(1, l.u)); return { a: [0.55, y + (l.u > 1 ? 0.15 : 0), 0] as P3, fra: [0.85, y + 0.25, 3.1] as P3 } })
@@ -24,11 +26,15 @@ const SKADI: (null | { k: Skadi; h: string; t: string; x: string; b?: string; s:
   { k: 'sar4', h: 'Niður í vöðva og bein', t: 'Þrýstingssár, 4. stig', x: 'Vefurinn er dauður alla leið niður í vöðva og jafnvel bein.', s: 'Reynt er að koma í veg fyrir þau með því að skipta reglulega um stöðu, nota undirlag sem dreifir þrýstingi og næra sig vel.' },
 ]
 const AB: Record<Stafur, [string, string]> = { A: ['Ósamhverfa', 'Helmingarnir eru ólíkir. Venjulegur blettur er eins báðum megin.'], B: ['Útlínur', 'Brúnin er óregluleg, hökótt eða óskýr.'], C: ['Litur', 'Liturinn er ójafn og oft eru margir litir í sama bletti.'], D: ['Þvermál', 'Oftast stærra en 6 mm, eða breiðara en strokleður á blýanti.'], E: ['Breytingar', 'Stærð, lögun eða litur breytist með tímanum.'] }
+const TB: Record<Tilbrigdi, [string, string, string]> = {
+  edlilegt: ['Eðlilegt', 'Þrjú litarefni', 'Melanín, blóðrauði og karótín lita húðina. Sortufrumur eru álíka margar í öllum. Munurinn er hve mikið melanín þær mynda.'], blami: ['Blámi', 'Of lítið súrefni', 'Slímhúð, naglbeð og húð verða bláleit þegar blóðið fær ekki nóg súrefni í lungum.'],
+  gula: ['Gula', 'Of mikið gallrauða', 'Gallrauði (bilirúbín) safnast í húðina. Húð og augnhvíta gulna. Það bendir oftast til lifrarsjúkdóms.'], rodi: ['Roði', 'Háræðar fullar af blóði', 'Kemur af áverka, hita, sýkingu, bólgu eða ofnæmi.'], folvi: ['Fölvi', 'Húðin er föl', 'Getur sést í losti og við blóðleysi.'],
+}
 const KR = { grunn: ['Grunnfrumukrabbamein', 'Um 78% húðkrabbameina', 'Verður til í grunnlagi yfirhúðar og myndar sjaldan meinvörp.'], flogu: ['Flöguþekjukrabbamein', 'Um 20% húðkrabbameina', 'Verður til í þyrnalaginu. Misjafnt er hve oft það myndar meinvörp.'], sortu: ['Sortuæxli', 'Aðeins um 2% en hættulegast', 'Verður til úr sortufrumum og vex niður að æðunum. Það myndar hratt meinvörp, svo mestu skiptir að finna það snemma.'] } as const
 const NOFN = HLUTAR.filter((x) => x.leikur !== false).map((x) => x.id)
 
 export default function Hudin({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('skoda'), [i, setI] = useState(0), [valid, setValid] = useState<string | null>(null), [sja, setSja] = useState(() => innerWidth >= 760), [fr, setFr] = useState<string | null>(null), [hiti, setHiti] = useState<-1 | 0 | 1>(1), [sol, setSol] = useState(0.15), [st, setSt] = useState<Stafur>('A'), [br, setBr] = useState<string[]>(['bol_f']), [aftan, setAftan] = useState(false), [barn, setBarn] = useState(false), [gaes, setGaes] = useState(false)
+  const [ham, setHam] = useState<Ham>('skoda'), [i, setI] = useState(0), [valid, setValid] = useState<string | null>(null), [sja, setSja] = useState(() => innerWidth >= 760), [fr, setFr] = useState<string | null>(null), [hiti, setHiti] = useState<-1 | 0 | 1>(1), [sol, setSol] = useState(0.15), [st, setSt] = useState<Stafur>('A'), [br, setBr] = useState<string[]>(['bol_f']), [aftan, setAftan] = useState(false), [barn, setBarn] = useState(false), [gaes, setGaes] = useState(false), [mel, setMel] = useState(0.15), [tb, setTb] = useState<Tilbrigdi>('edlilegt'), [inn, setInn] = useState(false)
   const leikur = useNafnaleikur(HLUTAR.filter((x) => x.leikur !== false), { fjoldi: 12 }), fara = (n: number) => { setI(n); setFr(null); setGaes(false) }
   const strengur = (s: string[]) => <ol className="leidarkort">{s.map((x, n) => <li key={x} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{x}</button></li>)}</ol>
   let blad: ReactNode, sena: ReactNode, horn = HORN.allt, nidri: ReactNode = null, lyk = `${ham}${i}`, sk = 'sneid', min = 1.2
@@ -58,10 +64,14 @@ export default function Hudin({ heim }: { heim: () => void }) {
       sena = <Reglan brunnid={br} aftan={aftan} onSmella={(x) => setBr(br.includes(x) ? br.filter((y) => y !== x) : [...br, x])} />
       blad = <><h2>{String(sum).replace('.', ',')}% brunnin</h2><p className="meginmal">Smelltu á líkamann til að merkja bruna. Líkamanum er skipt í svæði sem eru 9% eða margfeldi af 9. <H b="107, 108" /></p>{br.length > 0 && <ul className="lykill">{br.slice(-3).map((x) => <li key={x}><i style={{ background: '#e0202c' }} />{SVAEDI[x][0]}: {String(SVAEDI[x][barn ? 2 : 1]).replace('.', ',')}%</li>)}</ul>}<div className="takkar"><button type="button" className="adal" onClick={() => setAftan(!aftan)}>Snúa við</button><button type="button" aria-pressed={barn} onClick={() => setBarn(!barn)}>Barn</button><button type="button" onClick={() => setBr([])}>Hreinsa</button></div><p className="smatt">3. stigs bruni á meira en 10%, 2. stigs á meira en 25% eða 3. stigs á andliti, höndum, fótum eða spöng telst alvarlegur. <H b="107" /></p></>
     }
+  } else if (ham === 'litur') {
+    const [n, h, x] = TB[tb]; sk = 'fingur'; horn = HORN.fingur; min = 4; lyk = `litur${tb}${inn}`; sena = <Fingur melanin={mel} t={inn ? 'edlilegt' : tb} inn={inn} nofn={sja} />
+    blad = inn ? <><h2>Nöglin vex</h2><p className="meginmal">Frumur í vaxtarsvæðinu undir naglrótinni skipta sér og verða að nöglinni. Hún er úr hörðum, dauðum og hyrndum frumum og vex um 1 mm á viku. <H b="100, 101" /></p><p className="smatt">Naglmáninn er hvítur því þykkt grunnlag felur æðarnar undir. Nöglin er annars bleik vegna háræðanna. <H b="101" /></p><div className="takkar"><button type="button" className="adal" onClick={() => setInn(false)}>Til baka</button></div></>
+      : <><p className="undirtitill">{n}</p><h2>{h}</h2><p className="meginmal">{x} <H b={tb === 'edlilegt' ? '96' : '97'} /></p><div className="takkar">{(Object.keys(TB) as Tilbrigdi[]).map((k) => <button key={k} type="button" aria-pressed={k === tb} onClick={() => setTb(k)}>{TB[k][0]}</button>)}</div><label className="styrkur"><span>Melanín</span><input type="range" min={0} max={1} step={0.01} value={mel} onChange={(e) => setMel(+e.target.value)} aria-label="Melanín" /></label><p className="smatt">{tb === 'edlilegt' ? <>Í albínisma myndast ekkert melanín. Í skjallbletti (vitiligo) hverfa sortufrumur af blettum. <H b="96" /></> : <>Breytingin sést verr á dökkri húð. Þá segja naglbeð og tannhold meira. <H b="97" /></>}</p><div className="takkar"><button type="button" onClick={() => setInn(true)}>Sjá undir nöglina</button><button type="button" aria-pressed={sja} onClick={() => setSja(!sja)}>Sýna nöfn</button></div></>
   } else { blad = <Prof spurningar={SPURN} />; sena = <Sneid />; horn = HORN.blokk }
   return (
-    <Leiksvid titill="Húðin" heim={heim} ham={ham} hamir={[['skoda', 'Í sneið'], ['yfirhud', 'Lög yfirhúðar'], ['hiti', 'Hitastjórnun'], ['sol', 'Sól og krabbamein'], ['skadi', 'Bruni og sár'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); fara(0); setValid(null); leikur.haetta() }} lykill={lyk} blad={blad} nidri={nidri}>
-      <Strigi horn={horn} hlidrun={0.1} ljomi={0.35} max={40} min={min} lysing="Þrívíddarmynd af húðinni í sneið"><Suspense fallback={null}><group key={sk}>{sena}</group></Suspense></Strigi>
+    <Leiksvid titill="Húðin" heim={heim} ham={ham} hamir={[['skoda', 'Í sneið'], ['yfirhud', 'Lög yfirhúðar'], ['hiti', 'Hitastjórnun'], ['sol', 'Sól og krabbamein'], ['skadi', 'Bruni og sár'], ['litur', 'Litur og neglur'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); fara(0); setValid(null); leikur.haetta() }} lykill={lyk} blad={blad} nidri={nidri}>
+      <Strigi horn={horn} hlidrun={0.1} ljomi={ham === 'litur' ? 0.12 : 0.35} max={40} min={min} lysing="Þrívíddarmynd af húðinni í sneið"><Suspense fallback={null}><group key={sk}>{sena}</group></Suspense></Strigi>
     </Leiksvid>
   )
 }
