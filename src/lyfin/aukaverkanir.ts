@@ -95,6 +95,11 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'svimi', n: 'Svimi og höfuðverkur', kort: 'svimi' },
     { id: 'fostur', n: 'Fósturskaði', kort: 'fostur', alv: true },
   ],
+  metformin: [
+    { id: 'melting', n: 'Magaóþægindi', p: KVID, lyf: 19, hopur: 'Fólk með sykursýki 2 sem hafði ekki tekið sykursýkislyf áður. Samantekt á 5 rannsóknum, enginn lyfleysuhópur í þessari tölu.', rh: ['dpp13'], h: 'Ógleði, magaverkir og niðurgangur', x: 'Samantektum ber saman um að ógleði og magaverkir séu algengari en á lyfleysu. Í einni þeirra var ógleði um þrefalt algengari. Þeim ber ekki saman um niðurgang.', r: ['gimet', 'szym'], yfir: 'Oftast. Einkennin koma helst í byrjun og minnka yfirleitt þegar skammturinn er aukinn rólega eða lyfið losnar hægt úr töflunni.', ry: ['domopt'] },
+    { id: 'b12', n: 'B12-skortur', p: [-0.35, 0.35, 0.8], ley: 3, lyf: 10, hopur: '390 manns með sykursýki 2 sem voru líka á insúlíni, í rúm 4 ár.', rh: ['dejager'], h: 'Kemur hægt', x: 'B12 í blóðinu minnkar smám saman á meðan lyfið er tekið. Líkaminn þarf B12 til að mynda rauð blóðkorn.', b: '497', r: ['dejager'] },
+    { id: 'laktat', n: 'Mjólkursýrublóðsýring', p: [-0.6, 2.9, 0.7], lyf: 1, af: 1000, tala: '1 af 10.000 á ári', alv: true, hopur: '77.601 á metformíni í Bretlandi. Enginn samanburðarhópur. Myndin sýnir 1.000 manns, svo jafnvel einn er of mikið.', rh: ['richy'], h: 'Mjög sjaldgæft en alvarlegt', x: 'Mjólkursýra safnast upp og blóðið súrnar. Hættan eykst ef lyfið safnast upp vegna nýrnabilunar og eitthvað annað bætist við, til dæmis blóðeitrun, hjartabilun eða lifrarbilun.', r: ['domopt'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

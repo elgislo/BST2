@@ -11,7 +11,7 @@ type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
 /** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
@@ -42,6 +42,7 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     {m.teg === 'orvi' && <Gprotein g={g} L={L} T={T} m={m} />}
     {m.teg === 'kjarni' && <Kjarnavidtaki L={L} T={T} m={m} lyf={lyf} />}
     {m.teg === 'blokki' && <Bodefni m={m} V={V} L={L} />}
+    {m.teg === 'ferja' && <Ferja m={m} V={V} L={L} lyf={lyf} />}
     {m.uti && <Merki position={[-2.9 / m.skali, 1.9 / m.skali, 0.4]} texti={m.uti} flokkur="daufur" />}{m.inni && <Merki position={[-2.9 / m.skali, -1.9 / m.skali, 0.4]} texti={m.inni} flokkur="daufur" />}
     <Merki position={m.n[1]} hlid={m.n[2]} texti={m.n[0]} flokkur="lina" />
     {lyf && <Merki position={[V[0], V[1], V[2] + 0.15]} hlid={m.lyf[1]} texti={m.lyf[0]} flokkur="lina fremst" />}
@@ -84,6 +85,16 @@ function Daela({ m, V, L }: Hluti) {
   }
   return <><Agnir n={30} litur={m.inn[0]} ljos={0.8} r={0.1} f={fall(ut, A)} /><Agnir n={16} litur={m.ut![0]} ljos={0.5} r={0.13} f={fall(inn, [-2, 2.5, z + 0.4])} />
     <Merki position={[A[0], A[1] - 0.9, A[2]]} texti={m.inn[1]} flokkur="daufur" /><Merki position={[-2.3, 3.1, z]} texti={m.ut![1]} flokkur="daufur" /></>
+}
+/** Flutningsprótein sem hleypir efnum inn í frumuna. Lyfið notar sömu leið og efni líkamans. */
+function Ferja({ m, V, L, lyf }: Hluti & { lyf: boolean }) {
+  const z = V[2] + 0.36, kr = useMemo(() => new THREE.CatmullRomCurve3(([[0.3, 4.6, z + 0.9], [0.2, 3.1, z + 0.5], [V[0], 1.3, z], [V[0], V[1], z], [V[0] - 0.1, -1.2, z], [-0.5, -2.4, z + 0.5]] as P3[]).map((p) => new THREE.Vector3(...p))), [z])
+  // Hver sameind bíður augnablik í vasanum áður en hún losnar inni í frumunni.
+  const ferd = (i: number, n: number, t: number, o: THREE.Object3D) => { const w = (i / n + t * 0.075) % 1, u = w < 0.45 ? 0.6 * mjuk(0, 0.45, w) : w < 0.55 ? 0.6 : 0.6 + 0.4 * mjuk(0.55, 1, w), d = 1.5 * mjuk(0.3, 0, u) + 1.5 * mjuk(0.75, 1, u); kr.getPoint(u, o.position); o.position.x += (slembi(i, 1) - 0.5) * 2 * d; o.position.y += (slembi(i, 2) - 0.5) * 0.6 * d; o.rotation.set(0.3, 0, i + t * 0.8); return Math.min(1, w * 9, (1 - w) * 9) }
+  return <><Agnir n={12} litur={m.inn[0]} ljos={0.5} r={0.13} f={(i, t, o) => { if (slembi(i, 6) < L.current * 0.8) return false; o.scale.setScalar(ferd(i, 12, t, o)) }} />
+    <Agnir n={22} litur="#5fd0ff" ljos={0.6} f={(i, t, o) => { if (L.current < 0.05) return false; o.scale.setScalar(ferd(i, 22, t + 3, o) * L.current) }}><capsuleGeometry args={[0.085, 0.2, 8, 14]} /></Agnir>
+    <Agnir n={26} litur={lyf ? '#5fd0ff' : m.inn[0]} ljos={0.5} r={0.1} f={(i, t, o) => { const inni = i % 2, k = inni ? (lyf ? 1 : 0.4) : 0.8; if (slembi(i, 7) > k) return false; o.position.set((slembi(i, 1) - 0.5) * 6.4 + 0.12 * Math.sin(t + i), inni ? -2.2 - slembi(i, 2) * 1.1 : 3 + slembi(i, 2) * 1.6, z + slembi(i, 3)); o.position.y += 0.1 * Math.cos(t * 1.3 + i) }} />
+    {!lyf && <Merki position={[1.9, 3.9, z]} texti={m.inn[1]} flokkur="daufur" />}</>
 }
 /** Lyfið virkjar viðtakann. Þá sest G-próteinið á hann, klofnar og sendir boðið áfram inn í frumuna. */
 function Gprotein({ g, m, L, T }: { g: Record<string, THREE.BufferGeometry>; m: MarkStill; L: React.RefObject<number>; T: React.RefObject<number> }) {

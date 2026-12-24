@@ -65,3 +65,6 @@ if vill('t3'):
 if vill('omeprazol'):
     A = upp(lesa('opm_5ylu.pdb')); g = [a for a in A if a[2] == 'A' and a[3] == 813 and a[0] == 'SG'][0]; h = [a for a in A if a[1] == 'HKT']; print('Cys813', g[6], 'vonoprazan', X(h).mean(0)); o = [a for a in lesa('4KEW.cif') if a[1] == '1C6']; e = o[0]; o = [a for a in o if a[2] == e[2] and a[3] == e[3]]
     o = med(o, X(o) - X(o).mean(0) + X(h).mean(0)); A = [a for a in A if a[5]] + [a[:1] + ('OME',) + a[2:] for a in o]; gera('omeprazol', A, lambda a: a[1] == 'OME', hyrn=24000)
+if vill('metformin'):
+    # OCT1 með metformíni. Lega í himnu er tekin af náskyldri OCT-byggingu í OPM.
+    B = [a for a in upp(lesa('opm_8et8.pdb')) if a[2] == 'A']; A = [a for a in lesa('8SC4.cif') if a[5] or a[1] == 'MF8']; gera('metformin', leggja(A, B), lambda a: a[1] == 'MF8')
