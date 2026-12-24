@@ -135,6 +135,8 @@ export default function Lyfin({ heim }: { heim: () => void }) {
         const V = VEFIR[s.sena ?? 'ldl'], Vefur = V.S
         if (s.g === 'mark') { horn = HORN.ferja; sena = <Mark key={ham} m={NY[ham].mark!} lyf={lyf} /> } else { horn = V.horn; sena = <Vefur key={ham} lyf={lyf} /> }
         blad = <>{blad}{s.lykill && <ul className="lykill i-rod">{s.lykill.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul>}{s.smatt && <p className="smatt">{s.smatt}</p>}</>
+      } else if (s.g === 'hiti') {
+        horn = HORN.hofud; sena = <Likami lysa={[{ id: 'undirstuka', texti: lyf ? 'Hitastillir á 37 °C' : 'Hitastillir á 39 °C', hlid: 110 }]} />
       } else if (s.g === 'verkur') {
         const tx = lyf ? VERKUR.med : VERKUR.an
         horn = HORN_VERKUR; sena = <Verkjaleid lyf={lyf} />; blad = <><h2>{tx.h}</h2>{Rofi}<p className="meginmal">{tx.x} <H b={tx.b} r={tx.r} /></p><p className="smatt">Fjöldi boða á myndinni er einfaldaður.</p></>
