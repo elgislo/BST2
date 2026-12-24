@@ -61,7 +61,7 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
       blad = <><h2>Stóra prófið</h2><p className="meginmal">{POTTUR.length} spurningar úr öllum köflum. Veldu kafla hér fyrir neðan eða taktu allt.</p>
         <div className="takkar">{[10, 20, 40].map((n) => <button key={n} type="button" aria-pressed={fj === n} onClick={() => setFj(n)}>{n}</button>)}<button type="button" className="adal" onClick={() => setP(stokka(M).slice(0, fj))}>Byrja</button></div>
         <div className="kaflaval">{PKAFLAR.map((k) => { const S = POTTUR.filter((s) => s.k === k), n = S.filter((s) => a[s.q] === 1).length; return <button key={k} type="button" aria-pressed={valdir.includes(k)} onClick={() => setValdir(valdir.includes(k) ? valdir.filter((x) => x !== k) : [...valdir, k])}><span>{nafnKafla(k)}</span><i><u style={{ width: `${(n / S.length) * 100}%` }} /></i></button> })}</div>
-        <p className="smatt">Þú hefur svarað {kann} af {POTTUR.length} rétt. Stikan sýnir hvern kafla.</p>{vill.length > 0 && <div className="takkar"><button type="button" onClick={() => setP(stokka(vill).slice(0, 40))}>Æfa villurnar ({vill.length})</button></div>}</>
+        <p className="smatt">Þú hefur svarað {kann} af {POTTUR.length} rétt. Stikan sýnir hvern kafla. <a href="https://suno.com/album/63127d25-aff7-4e88-b014-3455abc1e625" target="_blank" rel="noreferrer">Hlusta á lögin um efnið</a></p>{vill.length > 0 && <div className="takkar"><button type="button" onClick={() => setP(stokka(vill).slice(0, 40))}>Æfa villurnar ({vill.length})</button></div>}</>
     }
   } else if (ham === 'par') {
     const p = POR[pi]; nidri = strengur(POR.map((x) => x.n), pi, (n) => { setPi(n); setG(null) }); lyk += pi

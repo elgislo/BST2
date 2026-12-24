@@ -12,4 +12,6 @@ export const SPURN: Spurn[] = [
   { q: 'Hvar liggja æðahnoðrarnir?', o: ['Í nýrnaberki', 'Í nýrnaskjóðu', 'Í nýrnabikurum', 'Í þvagleiðara'], x: 'Henle-lykkjurnar og safnpíplurnar ná niður í merginn.', b: '508' },
   { q: 'Hvaða vöðva stjórnar þú sjálfviljugt við þvaglát?', o: ['Ytri þvagrásarhringvöðva', 'Innri þvagrásarhringvöðva', 'Vegg þvagblöðrunnar', 'Vegg þvagleiðarans'], x: 'Ytri hringvöðvinn er rákóttur. Hinir eru sléttir.', b: '517, 518' },
   { q: 'Hvað hindrar bakflæði úr blöðru í þvagleiðara?', o: ['Full blaðra þrýstir á endana á þeim', 'Hjartalokur', 'Ytri hringvöðvinn', 'Nýrnaskjóðan'], x: 'Þegar blaðran fyllist lokast þvagleiðararnir af sjálfu sér.', b: '517' },
+  { q: 'Hvenær fer þvaglátaviðbragðið af stað?', o: ['Þegar þvagið fer yfir 200 til 400 ml', 'Þegar blaðran er alveg full', 'Þegar þvagið fer yfir 50 ml', 'Aðeins þegar þú ákveður það'], x: 'Tognemar í blöðruveggnum senda þá boð til mænunnar.', b: '518' },
+  { q: 'Hvað gera sefboðin frá mænunni í þvaglátum?', o: ['Draga blöðruvegginn saman og slaka á innri hringvöðvanum', 'Slaka á blöðruveggnum og loka innri hringvöðvanum', 'Loka þvagleiðurunum', 'Auka þvagmyndun í nýrum'], x: 'Ytri hringvöðvinn slaknar um leið því mænan hemur hreyfitaugar hans.', b: '518' },
 ]
