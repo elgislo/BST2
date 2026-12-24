@@ -77,3 +77,6 @@ if vill('metoprolol'):
     A = [a for a in A if a[1] != 'CAU' or a[0] in halda] + [(n, 'CAU', 'A', m[3], e, False, tuple(x)) for n, e, x in zip(('CX1', 'CX2', 'OX', 'CX3'), 'CCOC', q)]
     pr = X([a for a in A if a[5]]); print('NÆST', [round(float(np.linalg.norm(pr - x, axis=1).min()), 1) for x in q])
     gera('metoprolol', A, lambda a: a[1] == 'CAU', auka=80, fram=0.4)
+if vill('lisinopril'):
+    A = [a for a in lesa('1O86.pdb') if a[2] == 'A' and (a[5] or a[1] == 'LPR')]; gera('lisinopril', A, lambda a: a[1] == 'LPR', himna=False, hyrn=24000, fram=0.4, auka=-60)
+    print('LPR', X([a for a in A if a[1] == 'LPR']).std(0))
