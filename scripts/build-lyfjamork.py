@@ -118,6 +118,9 @@ if vill('loperamid'):
 if vill('venlafaxin'):
     # LeuBAT (sjá fluoxetin) með desvenlafaxíni, virka niðurbrotsefninu sem lifrin býr til úr venlafaxíni.
     gera('venlafaxin', [a for a in upp(lesa('opm_4mm7.pdb')) if a[2] == 'A' and (a[5] or a[1] == '29J')], lambda a: a[1] == '29J', hyrn=24000, fram=0.4, auka=-30)
+if vill('bupropion'):
+    # Noradrenalínferja úr mönnum (8WTX) með búprópíóni, opin inn á við. Himnumiðjan er sett við miðvasann því OPM-lega fannst ekki.
+    A = [a for a in lesa('8WTX.pdb') if a[2] == 'A' and (a[5] or a[1] == 'Y60')]; A = upp(med(A, X(A) - np.array([0, 0, 127]))); gera('bupropion', A, lambda a: a[1] == 'Y60', hyrn=24000, fram=0.4, auka=-10)
 if vill('litium'):
     # Inósítólmónófosfatasi úr mönnum (4AS4), tvíliða, með magnesíumjónum og fosfati. Litíum er sett á magnesíumstað II þar sem kjarnsegulgreining sýndi að það binst (Asp90, Asp93 og Asp220).
     A = [a for a in lesa('4AS4.pdb') if a[5] or (a[1] == 'MG' and a[2] == 'A' and str(a[3]) == '502')]; A = [a if a[5] else ('LI', 'LI', a[2], a[3], 'LI') + tuple(a[5:]) for a in A]; gera('litium', A, lambda a: a[1] == 'LI', himna=False, skali=1.0, fram=0.8, auka=0)
