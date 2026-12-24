@@ -15,7 +15,7 @@ export const FL = { th: '#4fa8ff', tc: '#ff5a55', b: '#b98aff', plasma: '#e07ae0
 export const EITILL = 24
 
 /** Hópur frumna með himnu og kjarna. f skilar stærð, 0 felur frumuna. */
-function Hopur({ n, litur, r = 0.42, f, bungur = false }: { n: number; litur: string; r?: number; f: (i: number, t: number, p: THREE.Vector3) => number; bungur?: boolean }) {
+export function Hopur({ n, litur, r = 0.42, f, bungur = false }: { n: number; litur: string; r?: number; f: (i: number, t: number, p: THREE.Vector3) => number; bungur?: boolean }) {
   const st = useMemo(() => new Float32Array(n), [n])
   const leggja = (i: number, t: number, o: THREE.Object3D, dt: number) => { const s = f(i, t, o.position); st[i] += (s - st[i]) * Math.min(1, dt * 4); if (st[i] < 0.02) return false; o.rotation.set(t * 0.2 + i, i * 2, 0); o.scale.setScalar(st[i] * r) }
   return <>

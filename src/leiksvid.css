@@ -128,3 +128,5 @@
 @media (prefers-reduced-motion: reduce) { .klippir, .klippir path { animation: none; } }
 .matarval { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .leiksvid .matarval button { display: grid; gap: 4px; padding: 13px 14px; border-radius: 14px; text-align: left; font: 14px/1.35 var(--titill); color: #d9bcb6; align-content: start; } .matarval b { font-size: 19px; color: #fff; } .matarval span { display: flex; gap: 5px; } .matarval i { width: 15px; height: 15px; border-radius: 50%; }
 .stillingar:has(.staekkun) { right: 22px; top: 22px; } .staekkun { padding: 12px 14px; border-radius: 20px; background: rgba(18, 8, 14, .82); } @media (max-width: 760px) { .staekkun { padding: 6px; } }
+
+.leiksvid .stillingar label input[type='checkbox'] { width: auto; margin: 0; }
