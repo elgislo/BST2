@@ -1,6 +1,7 @@
 export interface Kaflaheiti { slod: string; nafn: string; x: string; hluti: string[] }
 export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   { hopur: 'Líffæri og kerfi', k: [
+    { slod: 'grunnur', nafn: 'Grunnurinn', x: 'Áttir, snið, líkamshol, samvægi og öldrun', hluti: [] },
     { slod: 'liffaerin', nafn: 'Líffærin', x: 'Lærðu nöfnin á öllum helstu líffærunum', hluti: [] },
     { slod: 'hjarta', nafn: 'Hjartað', x: 'Opnaðu það, fylgdu rafboðinu og fljúgðu með blóðinu', hluti: ['hjarta'] },
     { slod: 'blodras', nafn: 'Blóðrásin', x: 'Vertu blóðkorn og rataðu um æðarnar', hluti: ['aedar'] },

@@ -18,7 +18,7 @@ export function Ljomi({ styrkur = 0.45, throskuldur = 0.75 }: { styrkur?: number
     return () => { scene.environment = null; rt.dispose(); g.dispose() }
   }, [gl, scene])
   const c = useMemo(() => {
-    const c = new EffectComposer(gl, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }))
+    const c = new EffectComposer(gl, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4, stencilBuffer: true }))
     const ljomi = new UnrealBloomPass(new THREE.Vector2(4, 4), styrkur, 0.6, throskuldur)
     c.addPass(new RenderPass(scene, camera)); c.addPass(ljomi); c.addPass(new OutputPass())
     return { c, ljomi }
