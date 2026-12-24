@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/leyfi.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/leyfi.mjs && tsc --noEmit && vite build && node scripts/sw.mjs",
     "preview": "vite preview",
     "models": "node scripts/build-models.mjs",
     "thjappa": "node scripts/thjappa.mjs"

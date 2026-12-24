@@ -1,6 +1,7 @@
 import { Suspense, useMemo, useRef, useState } from 'react'
 import { Strigi, type Horn } from '../svid/Leiksvid'
 import Kroppur, { HEITI, type KroppStada } from './Kroppur'
+import { Uppsetning } from './Uppsetning'
 import { forsaekja } from './forsott'
 import { KAFLAR, SLOD_LIFFAERIS, type Kaflaheiti } from './kaflar'
 
@@ -38,6 +39,7 @@ export default function Heim({ fara }: { fara: (s: string) => void }) {
         </Strigi>
       </div>
       <header className="topp"><h1>Líkaminn</h1></header>
+      {!synd && !kafa && <Uppsetning />}
       <button type="button" className="valmynd" aria-expanded={synd} onClick={() => setSynd(!synd)}>{synd ? 'Loka' : 'Kaflar'}</button>
       <nav className={`efnisyfirlit ${synd ? 'opid' : ''}`} aria-label="Kaflar">
         {KAFLAR.map((h) => (

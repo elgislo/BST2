@@ -5,6 +5,7 @@ import '@fontsource-variable/literata'
 import './style.css'
 import './leiksvid.css'
 import Heim from './heim/Heim'
+import { raesaApp } from './heim/Uppsetning'
 import { KAFLAR } from './heim/kaflar'
 import { SAEKJA } from './heim/forsott'
 import { Heimildagluggi } from './components/Smatt'
@@ -49,4 +50,5 @@ function Sida() {
   if (FLIPAR[slod]) return <Lestur slod={slod} flipi={Number(undir) || 0} heim={heim} />
   return <Heim fara={(s) => { location.hash = '/' + s }} />
 }
+raesaApp()
 createRoot(document.getElementById('root')!).render(<StrictMode><Sida /><Heimildagluggi /></StrictMode>)

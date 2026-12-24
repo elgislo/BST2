@@ -203,3 +203,10 @@ label.styrkur input { width: 100%; }
 .hlutaval span { display: block; margin: 0 0 5px 3px; font: 600 12.5px/1 var(--titill); color: #ffb9a2; } .hlutaval p { display: flex; gap: 5px; margin: 0; } .hlutaval button { min-height: 32px; padding: 4px 11px; font-size: 13.5px; white-space: nowrap; }
 @media (min-width: 761px) { .leiksvid:has(.hlutaval) .blad { bottom: 160px; } }
 @media (max-width: 760px) { .hlutaval { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; gap: 5px; padding: 0 16px; box-sizing: border-box; scrollbar-width: none; } .hlutaval span { display: none; } .hlutaval div { flex: none; } .hlutaval button { min-height: 44px; } }
+
+/* Uppsetning sem app */
+.appid { position: absolute; right: 32px; top: 30px; z-index: 2; display: grid; justify-items: end; gap: 10px; }
+.appspjald { width: min(300px, calc(100vw - 32px)); padding: 18px 20px 20px; border-radius: 20px; background: rgba(24, 11, 18, .94); border: 1px solid rgba(255, 225, 215, .18); display: grid; gap: 10px; justify-items: start; }
+.appspjald h2 { margin: 0; font: 700 18px/1.2 var(--titill); } .appspjald h2:not(:first-child) { margin-top: 10px; } .appspjald p { margin: 0; font: 15px/1.45 var(--titill); color: #e2c8c2; }
+.appmaelir { display: block; width: 100%; height: 6px; border-radius: 3px; background: rgba(255, 225, 215, .16); overflow: hidden; } .appmaelir u { display: block; height: 100%; background: #ffc45a; transition: width .3s; }
+@media (max-width: 760px) { .appid { right: 16px; top: 76px; } }
