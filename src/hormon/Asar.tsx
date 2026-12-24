@@ -1,9 +1,11 @@
-import { useMemo, useRef } from 'react'
+import { Suspense, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
+import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 import { useGler } from './Ahrif'
 
 export type As = 'skjald' | 'kortisol'
@@ -25,10 +27,18 @@ function tif(dt: number, i: Inngrip) {
 }
 
 const Y = [3, 0.6, -2]
-function Kula({ y, litur, r, gildi }: { y: number; litur: string; r: number; gildi: () => number }) {
-  const m = useRef<THREE.Mesh>(null), e = useRef<THREE.MeshPhysicalMaterial>(null)
-  useFrame(({ clock }) => { const g = gildi(); m.current?.scale.setScalar(r * (0.82 + g * 0.18 + 0.02 * Math.sin(clock.elapsedTime * 3 * g))); if (e.current) e.current.emissiveIntensity = 0.05 + g * 0.3 })
-  return <mesh ref={m} position={[0, y, 0]}><icosahedronGeometry args={[1, 24]} /><meshPhysicalMaterial ref={e} color={litur} emissive={litur} roughness={0.35} clearcoat={0.6} envMapIntensity={0.35} /></mesh>
+const HLUTAR: Record<string, { skra: string; h: [string, Vefjagerd][]; mid: [number, number, number]; k: number; sn?: [number, number, number] }> = {
+  undirstuka: { skra: 'likami', h: [['undirstuka', { a: '#c9925e', b: '#94583a', tid: 20, hryf: 0.006 }]], mid: [0, 6.92, 0.11], k: 8.4, sn: [0.1, -0.9, 0] },
+  dingull: { skra: 'kirtlar', h: [['framhluti', { a: '#c4506a', b: '#8c2c46', tid: 45, hryf: 0.003, blodrur: 0.8, btid: 170 }], ['afturhluti', { a: '#d6ae86', b: '#b17c58', tid: 40, hryf: 0.003 }], ['stilkur', { a: '#d0a17c', tid: 60, hryf: 0.002 }], ['portnet', { a: '#7d4fd0', b: '#4c2c98', tid: 40, hryf: 0.002 }], ['framaedar', { a: '#7d4fd0', b: '#4c2c98', tid: 40, hryf: 0.002 }]], mid: [0, 6.79, 0.155], k: 9.5, sn: [0.05, -0.95, 0] },
+  skjald: { skra: 'kirtlar', h: [['skjaldkirtill', { a: '#a8402f', b: '#741f1f', tid: 14, hryf: 0.005, blodrur: 0.6, btid: 46, gljai: 0.35 }], ['skjaldaedar', { a: '#b3262c', b: '#7c141c', tid: 40, hryf: 0.002 }]], mid: [0, 5.27, 0.1], k: 3.5, sn: [0, -0.25, 0] },
+  kortisol: { skra: 'likami', h: [['nyrnahettur', { a: '#d6942c', b: '#a05c18', tid: 12, hryf: 0.012, blodrur: 0.5, btid: 40 }]], mid: [0.06, 2.27, -0.07], k: 1.9 },
+}
+/** Kirtillinn sjálfur. Hann þrútnar og lýsir eftir því hve mikið hann losar. */
+function Kirtilmynd({ y, n, gildi }: { y: number; n: string; gildi: () => number }) {
+  const H = HLUTAR[n], { scene } = useGLTF(`./models/${H.skra}.glb`, false, false), m = useRef<THREE.Group>(null)
+  const hl = useMemo(() => H.h.map(([k, e]) => ({ g: (scene.getObjectByName(k) as THREE.Mesh).geometry, m: vefjaefni(e) })), [H, scene])
+  useFrame(({ clock }) => { const g = gildi(); m.current?.scale.setScalar(H.k * (0.86 + g * 0.14 + 0.015 * Math.sin(clock.elapsedTime * 3 * g))); if (m.current) m.current.rotation.y = (H.sn?.[1] ?? 0) + 0.18 * Math.sin(clock.elapsedTime * 0.35); for (const x of hl) x.m.emissiveIntensity = 0.02 + g * 0.13 })
+  return <group position={[0, y, 0]}><group ref={m} rotation={H.sn}><group position={[-H.mid[0], -H.mid[1], -H.mid[2]]}>{hl.map((x, i) => <mesh key={i} geometry={x.g} material={x.m} />)}</group></group></group>
 }
 export default function Asasena({ as, inngrip }: { as: As; inngrip: Inngrip }) {
   const g = useGler('#ff8fa8', 0.8), h = useGler('#9fb4ff', 0.75), l = ASAR[as]
@@ -39,7 +49,7 @@ export default function Asasena({ as, inngrip }: { as: As; inngrip: Inngrip }) {
   const nidur = (y0: number, y1: number, k: () => number) => (i: number, t: number, o: THREE.Object3D) => { if (slembi(i, 3) * 2.2 > k()) return false; const u = (slembi(i) + t * 0.28) % 1; o.position.set((slembi(i, 1) - 0.5) * 0.4, y0 + (y1 - y0) * u, (slembi(i, 2) - 0.5) * 0.4); o.scale.setScalar(mjuk(0, 0.1, u) * (1 - mjuk(0.9, 1, u))) }
   return (
     <group position={[0.2, -0.2, 0]}>
-      <Kula y={Y[0]} litur="#d99a30" r={0.95} gildi={() => LIKAN.a} /><Kula y={Y[1]} litur="#d8588a" r={0.7} gildi={() => LIKAN.b} /><Kula y={Y[2]} litur={as === 'skjald' ? '#c9623a' : '#d08a1c'} r={1} gildi={() => (inngrip === 'skemmd' ? 0.1 : Math.min(2.2, inngrip === 'graves' ? 2.3 : LIKAN.b))} />
+      <Suspense fallback={null}><Kirtilmynd y={Y[0]} n="undirstuka" gildi={() => LIKAN.a} /><Kirtilmynd y={Y[1]} n="dingull" gildi={() => LIKAN.b} /><Kirtilmynd key={as} y={Y[2]} n={as} gildi={() => (inngrip === 'skemmd' ? 0.1 : Math.min(2.2, inngrip === 'graves' ? 2.3 : LIKAN.b))} /></Suspense>
       {[[1.8, 1.7], [-0.7, 1.7]].map(([y, s]) => <mesh key={y} position={[0, y, 0]} material={g} renderOrder={4}><cylinderGeometry args={[0.32, 0.32, s, 32, 1, true]} /></mesh>)}
       {ror.map((x, i) => <mesh key={i} geometry={x} material={h} renderOrder={4} />)}
       <Agnir n={40} litur="#ffc45a" r={0.1} ljos={0.9} f={nidur(2.4, 1, () => LIKAN.a)} />

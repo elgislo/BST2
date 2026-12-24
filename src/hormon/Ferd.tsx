@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef } from 'react'
-import { useFrame, useThree } from '@react-three/fiber'
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import Kroppur, { type KroppStada } from '../heim/Kroppur'
 import { glerefni, mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
+import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 import LEIDIR from '../data/leidir.json'
 import { KIRTLAR, MARK, type Hormon, type Kirtill, type Mark } from './gogn'
 
@@ -111,24 +111,27 @@ export function Straumur({ k, h, onFasi, onKomid }: { k: Kirtill; h: Hormon; onF
   )
 }
 
-const kula = (x: number, y: number, z: number, a: number, b: number, c: number) => new THREE.SphereGeometry(1, 28, 20).scale(a, b, c).translate(x, y, z)
-/** Líffæri sem vantar í BodyParts3D eru teiknuð hér: skjaldkirtill, kalkkirtlar, blöð heiladinguls, leg, eggjastokkar og brjóstkirtlar. */
-const TEIKNAD: Record<string, { l: string; g: () => THREE.BufferGeometry; kirtill?: string }> = {
-  skjaldkirtill: { l: '#e0714a', kirtill: 'skjaldkirtill', g: () => mergeGeometries([kula(0.18, 5.26, 0.1, 0.1, 0.24, 0.11), kula(-0.18, 5.26, 0.1, 0.1, 0.24, 0.11), kula(0, 5.16, 0.23, 0.16, 0.07, 0.035)])! },
-  kalkkirtlar: { l: '#ffe27a', kirtill: 'kalkkirtlar', g: () => mergeGeometries([[0.17, 5.38], [-0.17, 5.38], [0.17, 5.13], [-0.17, 5.13]].map(([x, y]) => kula(x, y, 0, 0.035, 0.045, 0.03)))! },
-  framhluti: { l: '#ff7fb0', kirtill: 'framhluti', g: () => kula(0, 6.77, 0.2, 0.075, 0.055, 0.05) },
-  afturhluti: { l: '#8ed0ff', kirtill: 'afturhluti', g: () => kula(0, 6.775, 0.115, 0.055, 0.045, 0.034) },
-  stilkur: { l: '#e9b0a0', g: () => new THREE.CylinderGeometry(0.02, 0.028, 0.1, 16).rotateX(-0.2).translate(0, 6.835, 0.135) },
-  eggjastokkar: { l: '#ff9ccf', kirtill: 'eggjastokkar', g: () => mergeGeometries([kula(0.5, 0.05, 0.1, 0.14, 0.1, 0.08), kula(-0.5, 0.05, 0.1, 0.14, 0.1, 0.08)])! },
-  leg: { l: '#d4577c', g: () => mergeGeometries([kula(0, -0.02, 0.12, 0.2, 0.2, 0.13), kula(0, -0.24, 0.08, 0.1, 0.18, 0.09), kula(0.26, 0.1, 0.1, 0.2, 0.03, 0.03), kula(-0.26, 0.1, 0.1, 0.2, 0.03, 0.03)])! },
-  brjost: { l: '#ff9ccf', g: () => mergeGeometries([0.75, -0.75].flatMap((x) => [0, 1, 2, 3, 4, 5, 6].map((i) => { const a = (i / 7) * 6.283; return kula(x + Math.cos(a) * 0.13, 3.75 + Math.sin(a) * 0.13, 1.02, 0.07, 0.07, 0.06) })))! },
+type Teikning = { l: string; kirtill?: string; h: { n: string; e: Vefjagerd }[]; skra?: string; f?: (o: THREE.Group) => void }
+const AEDALITUR: Vefjagerd = { a: '#b3262c', b: '#7c141c', tid: 40, hryf: 0.002, gljai: 0.7 }
+const legstada = (o: THREE.Group) => { o.position.set(0, 0.02, 0.16); o.rotation.set(0.62, 0, 0); o.scale.setScalar(0.082) }
+/** Líffæri sem vantar í BodyParts3D eru mótuð í Blender (scripts/build-kirtlar.py): skjaldkirtill, kalkkirtlar, heiladingull, leg og eggjastokkar. */
+const TEIKNAD: Record<string, Teikning> = {
+  skjaldkirtill: { l: '#c4523c', kirtill: 'skjaldkirtill', h: [{ n: 'skjaldkirtill', e: { a: '#a8402f', b: '#741f1f', tid: 14, hryf: 0.005, blodrur: 0.6, btid: 46, gljai: 0.35 } }, { n: 'skjaldaedar', e: AEDALITUR }] },
+  kalkkirtlar: { l: '#dba03c', kirtill: 'kalkkirtlar', h: [{ n: 'kalkkirtlar', e: { a: '#dba03c', b: '#a9641f', tid: 50, hryf: 0.003, blodrur: 0.6, btid: 160 } }, { n: 'kalkaedar', e: AEDALITUR }] },
+  framhluti: { l: '#c9536e', kirtill: 'framhluti', h: [{ n: 'framhluti', e: { a: '#cf5f76', b: '#96324c', tid: 45, hryf: 0.003, blodrur: 0.8, btid: 170 } }, { n: 'framaedar', e: { ...AEDALITUR, a: '#7d4fd0', b: '#4c2c98' } }] },
+  afturhluti: { l: '#d9b48c', kirtill: 'afturhluti', h: [{ n: 'afturhluti', e: { a: '#dcb893', b: '#b98662', tid: 40, hryf: 0.003 } }, { n: 'afturaedar', e: AEDALITUR }] },
+  stilkur: { l: '#d8ab88', h: [{ n: 'stilkur', e: { a: '#d8ab88', b: '#b57f60', tid: 60, hryf: 0.002 } }, { n: 'hylki', e: { a: '#cf5f76', b: '#96324c', tid: 60, hryf: 0.002 } }, { n: 'portnet', e: { ...AEDALITUR, a: '#7d4fd0', b: '#4c2c98' } }] },
+  eggjastokkar: { l: '#e6a9a4', kirtill: 'eggjastokkar', skra: 'kona', f: legstada, h: [{ n: 'eggjastokkar', e: { a: '#ecd3b8', b: '#cf9c86', tid: 1.6, hryf: 0.06, blodrur: 0.5, btid: 2.2 } }, { n: 'stokkaedar', e: { ...AEDALITUR, tid: 4 } }, { n: 'stokkbond', e: { a: '#d9a08e', tid: 3, hryf: 0.04 } }] },
+  leg: { l: '#c8606a', skra: 'kona', f: legstada, h: [{ n: 'leg', e: { a: '#cf6a70', b: '#a03c4a', tid: 1.4, hryf: 0.09 } }, { n: 'legaedar', e: { ...AEDALITUR, tid: 4 } }, { n: 'eggjaleidarar', e: { a: '#d97f7c', b: '#b14d58', tid: 2.4, hryf: 0.05 } }, { n: 'kogur', e: { a: '#e58d92', b: '#b8505f', tid: 3, hryf: 0.05 } }, { n: 'leggong', e: { a: '#c4666c', b: '#94404c', tid: 2, hryf: 0.07 } }] },
 }
-function Teikn({ n, birta, valid, onVelja }: { n: string; birta: number; valid: boolean; onVelja?: () => void }) {
-  const t = TEIKNAD[n], g = useMemo(() => t.g(), [t])
-  const m = useMemo(() => new THREE.MeshPhysicalMaterial({ color: t.l, emissive: t.l, emissiveIntensity: 0.1, roughness: 0.4, clearcoat: 0.5, envMapIntensity: 0.35, transparent: true, opacity: 0 }), [t])
-  const ref = useRef<THREE.Mesh>(null), smell = !!onVelja && birta > 0.1
-  useFrame((_, dt) => { const a = 1 - Math.exp(-dt * 7); m.opacity += (birta - m.opacity) * a; m.depthWrite = m.opacity > 0.6; m.emissiveIntensity += ((valid ? 0.3 : 0.08) - m.emissiveIntensity) * a; if (ref.current) ref.current.visible = m.opacity > 0.01 })
-  return <mesh ref={ref} key={smell ? 's' : 'o'} geometry={g} material={m} renderOrder={1} {...(smell ? { onClick: (e) => { if (e.delta < 6) { e.stopPropagation(); onVelja!() } }, onPointerOver: () => { document.body.style.cursor = 'pointer' }, onPointerOut: () => { document.body.style.cursor = '' } } : { raycast: () => null })} />
+const mot = (o: THREE.Object3D) => { const u: Record<string, THREE.BufferGeometry> = {}; o.traverse((x) => { if ((x as THREE.Mesh).isMesh) u[x.name] = (x as THREE.Mesh).geometry }); return u }
+export function Teikn({ n, birta, valid, onVelja }: { n: string; birta: number; valid: boolean; onVelja?: () => void }) {
+  const t = TEIKNAD[n], { scene } = useGLTF(`./models/${t.skra ?? 'kirtlar'}.glb`, false, false), g = useMemo(() => mot(scene), [scene])
+  const m = useMemo(() => t.h.map((x) => { const m = vefjaefni({ ...x.e, gegn: 0.99 }); m.opacity = 0; return m }), [t])
+  const ref = useRef<THREE.Group>(null), smell = !!onVelja && birta > 0.1
+  useEffect(() => { if (ref.current) t.f?.(ref.current) }, [t])
+  useFrame((_, dt) => { const a = 1 - Math.exp(-dt * 7); for (const x of m) { x.opacity += (birta - x.opacity) * a; x.depthWrite = x.opacity > 0.6; x.emissiveIntensity += ((valid ? 0.1 : 0.03) - x.emissiveIntensity) * a } if (ref.current) ref.current.visible = m[0].opacity > 0.01 })
+  return <group ref={ref} key={smell ? 's' : 'o'}>{t.h.map((x, i) => <mesh key={x.n} geometry={g[x.n]} material={m[i]} renderOrder={1} {...(smell ? { onClick: (e: ThreeEvent<MouseEvent>) => { if (e.delta < 6) { e.stopPropagation(); onVelja!() } }, onPointerOver: () => { document.body.style.cursor = 'pointer' }, onPointerOut: () => { document.body.style.cursor = '' } } : { raycast: () => null })} />)}</group>
 }
 /** Vefir sem teygja sig um allan líkamann og lýsast upp þegar hormónið nær þeim. */
 function Vefir({ synd }: { synd: string[] }) {
@@ -140,7 +143,7 @@ function Vefir({ synd }: { synd: string[] }) {
   return <>{Object.keys(m).map((n) => g[n] && <mesh key={n} geometry={g[n]} material={m[n]} renderOrder={3} raycast={() => null} />)}</>
 }
 export const KIRTILL_LIFFAERIS: Record<string, string> = { undirstuka: 'undirstuka', heiladingull: 'framhluti', heilakongull: 'heilakongull', hostarkirtill: 'hostarkirtill', bris: 'bris', nyrnahettur: 'borkur', eistu: 'eistu', nyru: 'nyru', hjarta: 'hjarta', magi: 'melting' }
-const LIF: Record<string, string[]> = { undirstuka: ['undirstuka'], heilakongull: ['heilakongull'], hostarkirtill: ['hostarkirtill'], bris: ['bris'], borkur: ['nyrnahettur', 'nyru'], mergur: ['nyrnahettur', 'nyru'], eistu: ['eistu'], nyru: ['nyru'], hjarta: ['hjarta'], melting: ['magi'] }
+const LIF: Record<string, string[]> = { skjaldkirtill: ['berkjur'], undirstuka: ['undirstuka'], heilakongull: ['heilakongull'], hostarkirtill: ['hostarkirtill'], bris: ['bris'], borkur: ['nyrnahettur', 'nyru'], mergur: ['nyrnahettur', 'nyru'], eistu: ['eistu'], nyru: ['nyru'], hjarta: ['hjarta'], melting: ['magi'] }
 const nafnKirtils = (id: string) => (id === 'borkur' ? 'Nýrnahettur' : KIRTLAR.find((x) => x.id === id)!.n)
 /** Merkimiðar í yfirlitinu, til skiptis hægra og vinstra megin svo þeir skarist ekki. */
 const YFIRLIT: [string, 1 | -1, P3][] = [['heilakongull', -1, [0, 7.15, -0.25]], ['undirstuka', 1, [0, 7.15, 0.1]], ['framhluti', 1, [0, 6.6, 0.2]], ['skjaldkirtill', 1, [0.2, 5.4, 0.1]], ['kalkkirtlar', -1, [-0.17, 5.2, 0]], ['hostarkirtill', 1, [0.15, 4.6, 0.5]], ['hjarta', -1, [0, 3.8, 0.4]], ['melting', 1, [0.7, 2.85, 0.5]], ['borkur', -1, [-0.45, 2.4, 0]], ['bris', 1, [0.6, 2, 0.3]], ['nyru', -1, [-0.7, 1.55, 0]], ['eggjastokkar', 1, [0.5, 0.05, 0.1]], ['eistu', -1, [-0.15, -1.46, 0.6]]]
@@ -159,7 +162,8 @@ export function Kroppsvid({ k, h, fasi, komid, onKirtill, onFasi, onKomid, mork,
   }, [k, h, fasi, lysa])
   const teikn = (n: string) => {
     const kt = TEIKNAD[n].kirtill, min = !!kt && k?.id === kt, mark = lysa.includes(n as Mark) || ((n === 'framhluti' || n === 'stilkur') && lysa.includes('heiladingull')), dingull = ['framhluti', 'afturhluti', 'stilkur'].includes(n) && (!k || k.hopur === 'stjorn')
-    return { b: min || mark || dingull ? 1 : k ? 0.06 : kt ? 0.95 : 0.2, v: min || mark }
+    const med = n === 'skjaldkirtill' && k?.id === 'kalkkirtlar' && !h ? 1 : n === 'leg' && k?.id === 'eggjastokkar' && (!h || fasi === 0) ? 1 : 0
+    return { b: min || mark || dingull ? 1 : med || (k ? 0.06 : kt ? 0.95 : 0.2), v: min || mark }
   }
   return (
     <>

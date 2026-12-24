@@ -17,21 +17,21 @@ export const SV = { s: 0, snun: 0 }
 const HD = 7, RD = 1
 export type Lag = 'vokvi' | 'hvit' | 'raud'
 export function Skilvinda({ hct, keyrsla, valid, onVelja }: { hct: number; keyrsla: number; valid: Lag | null; onVelja: (l: Lag) => void }) {
-  const g = useGeo(), hop = useRef<THREE.Group>(null), arm = useRef<THREE.Group>(null), gler = useGler('#cfe4ff', 0.85), ha = useRef(hct)
+  const g = useGeo(), hop = useRef<THREE.Group>(null), arm = useRef<THREE.Group>(null), gler = useGler('#cfe4ff', 0.42), ha = useRef(hct)
   const lathe = useMemo(() => { const p: THREE.Vector2[] = []; for (let i = 0; i <= 24; i++) { const w = (i / 24) * Math.PI / 2; p.push(new THREE.Vector2(Math.sin(w) * 0.9, -HD / 2 + 0.9 - Math.cos(w) * 0.9)) } p.push(new THREE.Vector2(0.9, HD / 2 - 0.55), new THREE.Vector2(0, HD / 2 - 0.55)); return new THREE.LatheGeometry(p, 72) }, [])
   const skel = useMemo(() => { const p: THREE.Vector2[] = []; for (let i = 0; i <= 24; i++) { const w = (i / 24) * Math.PI / 2; p.push(new THREE.Vector2(Math.sin(w) * RD, -HD / 2 + 0.9 - Math.cos(w) * RD)) } p.push(new THREE.Vector2(RD, HD / 2 + 0.2), new THREE.Vector2(RD + 0.14, HD / 2 + 0.26), new THREE.Vector2(RD + 0.14, HD / 2 + 0.38), new THREE.Vector2(RD - 0.06, HD / 2 + 0.38)); return new THREE.LatheGeometry(p, 72) }, [])
   const u = useMemo(() => ({ s: { value: 0 }, h: { value: hct }, val: { value: -1 }, t: { value: 0 } }), [])
   const m = useMemo(() => {
-    const m = new THREE.MeshPhysicalMaterial({ color: '#fff', roughness: 0.28, clearcoat: 0.8, envMapIntensity: 0.5, transparent: true })
+    const m = new THREE.MeshPhysicalMaterial({ color: '#fff', roughness: 0.55, clearcoat: 0.35, envMapIntensity: 0.18, transparent: true })
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 hp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nhp=position;')
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 hp;uniform float s,h,val,t;').replace('#include <color_fragment>', `#include <color_fragment>
         float y=(hp.y+3.5)/6.45, w=.006*sin(atan(hp.z,hp.x)*3.+t)*(1.-s);
         float ofan=1.-(1.-h)*s, a=h+(1.-h)*(1.-s)*.0; float k1=mix(1.,h,s)+w, k2=mix(1.,h+.022,s)+w;
-        vec3 raud=mix(vec3(.55,.035,.04),vec3(.34,.012,.022),s), hv=vec3(.93,.86,.76), gul=vec3(.95,.72,.3);
+        vec3 raud=mix(vec3(.55,.035,.04),vec3(.34,.012,.022),s), hv=vec3(.93,.86,.76), gul=vec3(.86,.5,.09);
         float inn=smoothstep(k1-.004,k1+.004,y), upp=smoothstep(k2-.004,k2+.004,y); vec3 c=mix(raud,mix(hv,gul,upp),inn);
         float l=y>k2?0.:y>k1?1.:2.; float dimm=(val>-.5&&s>.95&&abs(l-val)>.5)?.35:1.;
-        diffuseColor.rgb=c*dimm; diffuseColor.a=mix(1.,.8,inn*upp);`).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*.22;')
+        diffuseColor.rgb=c*dimm; diffuseColor.a=mix(1.,.8,inn*upp);`).replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*.12;')
     }
     return m
   }, [u])
@@ -119,8 +119,8 @@ export function Storknun({ tr }: { tr: Truflun }) {
     }
     return [lag(RA, RA + 0.1, true), lag(RA + 0.1, RA + 0.5, false), lag(RA + 0.5, RA + 0.68, false)]
   }, [])
-  const efni = useMemo(() => ([['#e8919a', 0.35], ['#b0433f', 0.55], ['#dccbb4', 0.7]] as const).map(([c, r], k) => {
-    const m = new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: k ? 0.2 : 0.7, envMapIntensity: 0.35, side: THREE.DoubleSide })
+  const efni = useMemo(() => ([['#c4545c', 0.72], ['#b0433f', 0.55], ['#dccbb4', 0.7]] as const).map(([c, r], k) => {
+    const m = new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: k ? 0.15 : 0.12, envMapIntensity: k ? 0.3 : 0.12, side: THREE.DoubleSide })
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 hp;uniform float sp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nhp=position;transformed.yz*=1.-sp*exp(-position.x*position.x/5.);')
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 hp;uniform float sar;').replace('#include <color_fragment>', `#include <color_fragment>

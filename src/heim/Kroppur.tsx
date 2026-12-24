@@ -4,8 +4,15 @@ import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { astand, klukka, lengd, tif } from '../hjarta/hringur'
 import { hreinsa, Merki } from '../svid/Merki'
+import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 
 const LITIR: Record<string, string> = { hjarta: '#d8343a', berkjur: '#c4b07f', heili: '#c98882', thvagbladra: '#e2c25a', smatharmar: '#c96f60', ristill: '#a95845', lifur: '#8a2f2a', magi: '#c45f5a', bris: '#f0b45c', nyru: '#b9483f', milta: '#8e4a78', hostarkirtill: '#8fd0c3', nyrnahettur: '#ffc14d', undirstuka: '#f0b84d', heiladingull: '#ef7f9c', heilakongull: '#b9a2ff', eistu: '#d8b4e8' }
+/** Áferð hvers líffæris. tid og btid eru á hverja einingu líkansins, sem er 10 cm. */
+const GERD: Record<string, Partial<Vefjagerd>> = {
+  hjarta: { b: '#7c1a22', tid: 7, hryf: 0.02 }, lifur: { b: '#5a1a1a', tid: 6, hryf: 0.01, blodrur: 0.25, btid: 34 }, bris: { b: '#c07f38', tid: 9, hryf: 0.02, blodrur: 1, btid: 24 }, nyru: { b: '#7e2a28', tid: 7, hryf: 0.012 }, milta: { b: '#5c2850', tid: 8, hryf: 0.014 },
+  heili: { b: '#8e4a48', tid: 5, hryf: 0.012 }, magi: { b: '#93373a', tid: 6, hryf: 0.02 }, smatharmar: { b: '#9d4038', tid: 8, hryf: 0.018 }, ristill: { b: '#7c3a2c', tid: 7, hryf: 0.018 }, hostarkirtill: { a: '#d9b6a4', b: '#b07a70', tid: 9, hryf: 0.016, blodrur: 0.9, btid: 22 },
+  nyrnahettur: { a: '#e0a03c', b: '#a9661e', tid: 12, hryf: 0.012, blodrur: 0.5, btid: 40 }, undirstuka: { a: '#d8a878', b: '#a9704c', tid: 20, hryf: 0.006 }, heilakongull: { b: '#7a5fc0', tid: 40, hryf: 0.003, blodrur: 0.6, btid: 90 }, eistu: { a: '#e3bcb0', b: '#b9807c', tid: 9, hryf: 0.01 }, thvagbladra: { b: '#b78a34', tid: 7, hryf: 0.014 }, berkjur: { b: '#9c8350', tid: 12, hryf: 0.008 },
+}
 export const HEITI: Record<string, string> = { hjarta: 'Hjartað', berkjur: 'Berkjur', heili: 'Heilinn', thvagbladra: 'Þvagblaðra', smatharmar: 'Smáþarmar', ristill: 'Ristill', lifur: 'Lifrin', magi: 'Maginn', bris: 'Brisið', nyru: 'Nýrun', milta: 'Miltað', hostarkirtill: 'Hóstarkirtill', nyrnahettur: 'Nýrnahettur', undirstuka: 'Undirstúka', heiladingull: 'Heiladingull', heilakongull: 'Heilaköngull', eistu: 'Eistu' }
 const AEDAR: Record<string, [string, number]> = { slagaedar: ['#ff3b34', 1], blaaedar: ['#3f7dff', -1], lungnaslagaedar: ['#3f7dff', 1], lungnablaaedar: ['#ff3b34', -1] }
 const HJARTA = new THREE.Vector3(0.15, 3.85, 0.3)
@@ -42,7 +49,7 @@ const geo = (url: string) => {
 function Liffaeri({ n, g, birta, valid, merki, onVelja, onYfir }: { n: string; g: THREE.BufferGeometry; birta: number; valid: boolean; merki: boolean; onVelja?: (n: string) => void; onYfir?: (n: string | null) => void }) {
   const ref = useRef<THREE.Mesh>(null)
   const [yfir, setYfir] = useState(false)
-  const m = useMemo(() => new THREE.MeshPhysicalMaterial({ color: LITIR[n], roughness: 0.4, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.35, transparent: true, opacity: 0, emissive: LITIR[n], emissiveIntensity: 0 }), [n])
+  const m = useMemo(() => { const m = vefjaefni({ a: LITIR[n], ...GERD[n], gegn: 0.99 }); m.opacity = 0; return m }, [n])
   const mid = useMemo(() => { g.computeBoundingBox(); return g.boundingBox!.getCenter(new THREE.Vector3()) }, [g])
   useFrame((_, dt) => {
     const k = 1 - Math.exp(-dt * 7), o = ref.current
@@ -50,7 +57,7 @@ function Liffaeri({ n, g, birta, valid, merki, onVelja, onYfir }: { n: string; g
     m.opacity += ((valid || yfir ? Math.max(1, birta) : birta) - m.opacity) * k
     m.depthWrite = m.opacity > 0.6
     o.visible = m.opacity > 0.015
-    m.emissiveIntensity += ((valid || yfir ? 0.3 : 0.05) - m.emissiveIntensity) * k
+    m.emissiveIntensity += ((valid || yfir ? 0.22 : 0.03) - m.emissiveIntensity) * k
     const a = n === 'hjarta' ? 1 - 0.07 * astand().hvolf : n === 'berkjur' ? 1 + 0.018 * Math.sin(performance.now() / 1000 * 1.5) : 1
     o.scale.setScalar(a); o.position.copy(mid).multiplyScalar(1 - a)
   })
