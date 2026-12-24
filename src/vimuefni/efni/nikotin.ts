@@ -116,7 +116,7 @@ const pudi: Vara = {
 }
 
 export const nikotin: Efni = {
-  id: 'nikotin', n: 'Nikótín', virkt: 'Nikótín', lina: 'Örvandi', litur: '#ffd24a', stadir: [AN, NU, LANGT],
+  id: 'nikotin', n: 'Nikótín', virkt: 'Nikótín', flokkur: 'orvandi', lina: 'Sígaretta, veip og púði', leit: 'tóbak sígarettur vape rafretta munntóbak nikótínpúðar', litur: '#ffd24a', stadir: [AN, NU, LANGT],
   vorur: [sigaretta, veip, pudi],
   mark: { skra: 'nikotin', teg: 'klorid', skali: 0.86, y: -1.15, himna: 1.35, litir: ['#7fa6d8', '#34517f', '#b4c8e6'], n: ['Nikótínviðtaki', [1.5, 1.7, 0.3], 60], inn: ['#7ee0a0', 'Natríum'], ut: ['#ff9d4a', 'Asetýlkólín'], lyf: ['Nikótín', -100], uti: 'Utan frumu', inni: 'Inni í taugafrumu' },
   spurn: [

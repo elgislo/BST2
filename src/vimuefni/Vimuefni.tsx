@@ -1,4 +1,4 @@
-import { Suspense, useState, type ReactNode } from 'react'
+import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
@@ -8,13 +8,14 @@ import { Folk, HORN_FOLK } from '../lyfin/Folk'
 import { Mark } from '../lyfin/Mark'
 import { AN, LANGT, VIMA, type Efni } from './gerd'
 import { EFNI, lykill } from './skra'
-import { SENUR as GRUNN } from './Senur'
 import { SENUR_AF } from './SenurAf'
 import { SENUR_AMF } from './SenurAmf'
+import { SENUR_KOK } from './SenurKok'
 import { SENUR_NIK } from './SenurNik'
 import { SENUR_OP } from './SenurOp'
+import { Skapur } from './Skapur'
 
-const SENUR = { ...GRUNN, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF }
+const SENUR = { ...SENUR_KOK, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF }
 const HORN_MOT: Horn = { fra: [1.5, 2.4, 15], a: [0.2, 0.55, 0] }, HORN_FERJA: Horn = { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }, DOP = '#ff9ad0'
 const SPURN = EFNI.flatMap((e) => e.spurn)
 const LIKAMI = [['Líkaminn án efnisins', 'Smelltu á stað til að sjá hvernig hann vinnur þegar allt er eðlilegt.'], ['Efnið fer alls staðar', 'Merkin sýna hvað breytist. Smelltu á stað til að sjá af hverju.'], ['Skaðinn sem situr eftir', 'Þetta getur gerst eftir langvarandi neyslu. Smelltu á stað til að sjá af hverju.']]
@@ -26,10 +27,24 @@ function Val({ n, valid, velja, heiti }: { n: { id: string; n: string }[]; valid
   return <div className="valkostir i-rod" role="group" aria-label={heiti}>{n.map((y) => <button key={y.id} type="button" aria-pressed={y.id === valid} onClick={() => velja(y.id)}>{y.n}</button>)}</div>
 }
 
+/** Efnið í slóðinni: #/vimuefni/<id>. Skilar null ef ekkert þekkt efni er þar og þá er skápurinn opinn. */
+const PROF = 'prof'
+const lesa = () => { const id = location.hash.split('/')[2]; return id === PROF || EFNI.some((e) => e.id === id) ? id : null }
+const opna = (id: string) => { location.hash = `/vimuefni/${id}` }
+
 export default function Vimuefni({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState(EFNI[0].id), [vara, setVara] = useState(0), [i, setI] = useState(0), [stt, setSt] = useState(0), [stod, setStod] = useState(0), [val, setVal] = useState<string | null>(null), [k, setK] = useState(1)
+  const [ham, setHam] = useState(() => lesa() ?? EFNI[0].id), [opinn, setOpinn] = useState(() => !lesa()), nu = useRef(ham), [vara, setVara] = useState(0), [i, setI] = useState(0), [stt, setSt] = useState(0), [stod, setStod] = useState(0), [val, setVal] = useState<string | null>(null), [k, setK] = useState(1)
   const e: Efni | undefined = EFNI.find((x) => x.id === ham), v = e?.vorur[vara], s = v?.skref[i]
-  const fara = (n: number) => { setI(n); setSt(0); setStod(0); setVal(null); setK(k + 1) }
+  const fara = (n: number) => { setI(n); setSt(0); setStod(0); setVal(null); setK((x) => x + 1) }
+  // Slóðin ræður hvaða efni er opið, svo Til baka í vafranum og beinir tenglar virka. Staðan helst ef sama efnið er opnað aftur úr skápnum.
+  useEffect(() => {
+    const f = () => {
+      if (location.hash.split('/')[1] !== 'vimuefni') return
+      const id = lesa(); setOpinn(!id)
+      if (id && id !== nu.current) { nu.current = id; setHam(id); setVara(0); fara(0) }
+    }
+    addEventListener('hashchange', f); return () => removeEventListener('hashchange', f)
+  }, [])
   const stada = (j: number) => { setSt(j); setVal(null); setK(k + 1) }
   // Á skrefinu Hraðinn stýrir vöruvalið myndinni og því er enginn annar rofi.
   const st = s?.sena?.startsWith('hradi') ? vara : stt
@@ -86,16 +101,17 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
     }
     if (s.g !== 'ferd') blad = <>{blad}<div className="takkar afram">
       <button type="button" disabled={i === 0} onClick={() => fara(i - 1)}>Til baka</button>
-      {i < v.skref.length - 1 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {v.skref[i + 1].t}</button> : <button type="button" className="adal" onClick={() => { setHam('prof'); fara(0) }}>Prófa mig</button>}
+      {i < v.skref.length - 1 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {v.skref[i + 1].t}</button> : <button type="button" className="adal" onClick={() => opna(PROF)}>Prófa mig</button>}
     </div></>
     if (e.vorur.length > 1) blad = <><Val n={e.vorur} valid={v.id} velja={(id) => { const j = e.vorur.findIndex((y) => y.id === id); setVara(j); fara(i && Math.max(0, e.vorur[j].skref.findIndex((y) => y.t === s.t))) }} heiti="Vara" />{blad}</>
   }
-  const hamir: [string, string][] = [...EFNI.map((y) => [y.id, y.n] as [string, string]), ['prof', 'Prófa mig']]
+  const hamir: [string, string][] = [['', 'Öll efni'], ...(e ? [[e.id, e.n] as [string, string]] : []), [PROF, 'Prófa mig']]
   return (
-    <Leiksvid titill="Vímuefnin" heim={heim} ham={ham} hamir={hamir} onHam={(h) => { setHam(h); setVara(0); fara(0) }} lykill={`${ham}${vara}${i}${st}${stod}${val}`} blad={blad}
+    <Leiksvid titill="Vímuefnin" heim={heim} ham={ham} hamir={hamir} onHam={opna} lykill={`${ham}${vara}${i}${st}${stod}${val}`} blad={blad}
       nidri={v && <ol className="leidarkort">{v.skref.map((x, n) => <li key={x.t} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{x.t}</button></li>)}</ol>}>
       <Strigi horn={horn} hlidrun={0.1} ljomi={0.35} lysing="Þrívíddarmynd af því hvað vímuefnið gerir í líkamanum"><Suspense fallback={null}>{sena}</Suspense></Strigi>
       <p className="heimildarlina">Fræðsla um skaðsemi. Í neyð: 112.</p>
+      {opinn && <Skapur nu={ham} velja={opna} loka={() => opna(ham)} />}
     </Leiksvid>
   )
 }

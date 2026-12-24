@@ -103,7 +103,7 @@ const sterkt: Vara = {
 }
 
 export const afengi: Efni = {
-  id: 'afengi', n: 'Áfengi', virkt: 'Etanól', lina: 'Róandi', litur: '#c79bff', stadir: [AN, NU, LANGT],
+  id: 'afengi', n: 'Áfengi', virkt: 'Etanól', flokkur: 'roandi', lina: 'Bjór, rauðvín og sterkt', leit: 'alkóhól vín', litur: '#c79bff', stadir: [AN, NU, LANGT],
   vorur: [bjor, raudvin, sterkt],
   mark: { skra: 'afengi', teg: 'klorid', skali: 0.86, y: -1.15, himna: 1.35, litir: ['#d89a6a', '#7f4a2a', '#e8c4a0'], n: ['Skyld jónagöng', [1.5, 1.9, 0.3], 60], inn: ['#7ee0a0', 'Jónir'], ut: ['#ffd24a', 'Vetnisjón'], lyf: ['Etanól', -100], uti: 'Utan frumu', inni: 'Inni í frumu' },
   spurn: [

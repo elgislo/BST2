@@ -84,7 +84,7 @@ const fentanyl: Vara = {
 }
 
 export const opioidar: Efni = {
-  id: 'opioidar', n: 'Ópíóíðar', virkt: 'Ópíóíði', lina: 'Heróín og fentanýl', litur: '#ffc23d', stadir: [AN, VIMA, LANGT],
+  id: 'opioidar', n: 'Ópíóíðar', virkt: 'Ópíóíði', flokkur: 'opioidar', lina: 'Heróín og fentanýl', leit: 'morfín', litur: '#ffc23d', stadir: [AN, VIMA, LANGT],
   vorur: [heroin, fentanyl],
   mark: { skra: 'fentanyl', teg: 'orvi', deyfir: true, skali: 0.72, y: 0.8, himna: 1.6, litir: ['#6f8fd6', '#2c3a72', '#cdd8f6'], n: ['μ-viðtaki', [1.1, 1.3, 0.3], 60], inn: ['#ffe27a', 'cAMP'], lyf: ['Fentanýl', -120], uti: 'Utan frumu', inni: 'Inni í taugafrumu' },
   spurn: [

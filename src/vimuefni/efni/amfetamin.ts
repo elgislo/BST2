@@ -74,7 +74,7 @@ const met: Vara = {
 }
 
 export const amfetamin: Efni = {
-  id: 'amfetamin', n: 'Amfetamín', virkt: 'Amfetamín', lina: 'Örvandi', litur: '#b6ff4a', stadir: [AN, VIMA, LANGT],
+  id: 'amfetamin', n: 'Amfetamín', virkt: 'Amfetamín', flokkur: 'orvandi', lina: 'Amfetamín og metamfetamín', leit: 'spítt', litur: '#b6ff4a', stadir: [AN, VIMA, LANGT],
   vorur: [amf, met],
   mark: { skra: 'metamfetamin', teg: 'sog', skali: 0.98, y: -0.25, himna: 1.9, litir: ['#5fa38a', '#2b5a4a', '#bfe6d6'], n: ['Dópamínferja', [1.35, -0.9, 0.3], 60], inn: ['#ff9ad0', 'Dópamín'], lyf: ['Metamfetamín', -120], uti: 'Taugamótabil', inni: 'Inni í taugaendanum' },
   spurn: [

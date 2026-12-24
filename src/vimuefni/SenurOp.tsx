@@ -8,11 +8,10 @@ import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import { useLikanskra } from '../svid/net'
-import { skifa, useVaegi, type Senulisti } from './Senur'
+import { skifa, useMjor, useVaegi, type Senulisti } from './Senur'
 
 type P3 = [number, number, number]
 const lerp = THREE.MathUtils.lerp
-const useMjor = () => useThree((s) => s.size.width < s.size.height)
 export const OPI = '#ffc23d', NAL = '#5fd0ff', DOPA = '#ff9ad0', GABA = '#7ee0a0', CO2 = '#b7c0d8'
 
 /* ---------- Öndunin: heilastofninn stýrir þindinni ---------- */

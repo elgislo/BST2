@@ -4,7 +4,7 @@ import { AN, LANGT, VIMA, type Efni } from '../gerd'
 const HOFUD: [number, number, number] = [0.1, 7.5, 0.4], NEF: [number, number, number] = [0.05, 6.38, 1.5], HJ: [number, number, number] = [0.25, 3.8, 0.6]
 
 export const kokain: Efni = {
-  id: 'kokain', n: 'Kókaín', virkt: 'Kókaín', lina: 'Örvandi', litur: '#7fe8ff',
+  id: 'kokain', n: 'Kókaín', virkt: 'Kókaín', flokkur: 'orvandi', lina: 'Hjartað, nefið og fíknin', leit: 'kók', litur: '#7fe8ff',
   vorur: [{
     id: 'kokain', n: 'Kókaín',
     ferd: [

@@ -9,11 +9,8 @@ import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import { useLikanskra } from '../svid/net'
-import { skifa, useVaegi, type Senulisti } from './Senur'
-import { Ferlar, type Ferilgerd } from './SenurNik'
+import { Ferlar, skifa, useMjor, useVaegi, type Ferilgerd, type Senulisti } from './Senur'
 
-/** Síminn er mjór, þá eru senurnar minnkaðar svo ekkert lendi utan við. */
-const useMjor = () => useThree((s) => s.size.width < s.size.height)
 type P3 = [number, number, number]
 const lerp = THREE.MathUtils.lerp
 export const ETOH = '#c79bff', ALD = '#ff5548', ACE = '#7ee0a0'

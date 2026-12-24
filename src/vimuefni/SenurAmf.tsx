@@ -8,58 +8,13 @@ import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import { useLikanskra } from '../svid/net'
-import { skifa, useVaegi, type Senulisti } from './Senur'
+import { breyting, form, Losun, skifa, useMjor, useVaegi, type Losunargerd, type Senulisti } from './Senur'
 
 type P3 = [number, number, number]
 const lerp = THREE.MathUtils.lerp
-const useMjor = () => useThree((s) => s.size.width < s.size.height)
-export const AMF = '#b6ff4a', DOPA = '#ff9ad0'
+const AMF = '#b6ff4a', DOPA = '#ff9ad0'
+const DOPLOSUN: Losunargerd = { bod: DOPA, efni: AMF, bladra: ['Blöðrur með dópamíni', 'Blöðrurnar leka', 'Litlar birgðir'] }
 const V3 = (p: P3) => new THREE.Vector3(...p)
-/** Bætir við formbreytingu sem er stýrt með morphTargetInfluences. */
-function breyting(g: THREE.BufferGeometry, f: ((v: THREE.Vector3, i: number) => void)[]) {
-  const p = g.attributes.position, v = new THREE.Vector3(), o = new THREE.Vector3()
-  g.morphTargetsRelative = true
-  g.morphAttributes.position = f.map((q) => { const a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { o.fromBufferAttribute(p, i); v.copy(o); q(v, i); v.sub(o).toArray(a, i * 3) } return new THREE.BufferAttribute(a, 3) })
-  return g
-}
-
-/** Stillir formbreytingu j. Lögunin kemur á eftir möskvanum og því þarf að uppfæra hann í fyrsta sinn. */
-function form(m: THREE.Mesh | null, j: number, w: number) { if (!m?.geometry.morphAttributes.position) return; if (!m.morphTargetInfluences) m.updateMorphTargets(); m.morphTargetInfluences![j] = w }
-
-/* ---------- Taugaendinn: ferjan snýst við ---------- */
-const FERJUR: [number, boolean][] = [[-2.25, false], [-1.45, true], [-0.72, false], [0.72, true], [1.45, false], [2.25, true]]
-const BOTN = (x: number) => -0.95 + 0.075 * x * x
-const BLODRUR = Array.from({ length: 13 }, (_, i) => { const a = i * 2.4, r = 0.42 + 0.36 * Math.sqrt(i); return [Math.cos(a) * r * 1.25, 0.75 + Math.sin(a) * r * 0.72, (slembi(i, 3) - 0.5) * 1.1] as P3 })
-function Losun({ st }: { st: number }) {
-  const mjor = useMjor(), v = useVaegi(st), W = () => [v.a.current, v.b.current, v.c.current], him = useGler('#9f8cf0', 0.55), kul = useGler('#8fd0ff', 0.5), klukka = useRef(0), vid = useVef({ a: '#4a5fa8', b: '#26305e', tid: 1.7, hryf: 0.05 }), s = useMemo(() => new THREE.Vector3(), [])
-  useFrame((_, dt) => { klukka.current += Math.min(dt, 0.05) * 0.28 })
-  const poki = useMemo(() => { const g = new THREE.LatheGeometry(new THREE.SplineCurve([[0.001, -0.95], [0.8, -0.9], [1.7, -0.75], [2.55, -0.4], [2.95, 0.35], [2.7, 1.25], [1.8, 2], [0.85, 2.45], [0.5, 3], [0.46, 4.6]].map(([r, y]) => new THREE.Vector2(r, y))).getPoints(90), 72), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) * 0.62); g.computeVertexNormals(); return g }, [])
-  const nedri = useMemo(() => { const g = new THREE.BoxGeometry(7.4, 0.55, 2.9, 90, 4, 36), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + 0.03 * p.getX(i) ** 2 + 0.05 * Math.sin(p.getX(i) * 2 + p.getZ(i))); g.computeVertexNormals(); return g }, [])
-  const opid = (i: number) => (FERJUR[i][1] ? 1 - v.c.current : 1)
-  // Dópamín út um ferjur: úr umfrymi, gegnum ferjuna og niður í taugamótin.
-  const gegnum = (i: number, u: number, inn: boolean, o: THREE.Object3D) => { const x = FERJUR[i % 6][0], q = inn ? 1 - u : u, y = lerp(0.35, -1.75, q) + 0.075 * x * x, d = Math.abs(q - 0.5) * 2; o.position.set(x + (slembi(i, 1) - 0.5) * 1.3 * d * d, y, 0.75 + (slembi(i, 2) - 0.5) * 0.9 * d * d) }
-  return (
-    <group position={[mjor ? 0.1 : 0.8, mjor ? 1.05 : 0.42, 0]} scale={mjor ? 0.52 : 0.86}>
-      <mesh geometry={poki} material={him} renderOrder={5} raycast={() => null} />
-      <mesh geometry={nedri} material={vid} position={[0, -2.75, 0]} raycast={() => null} />
-      {BLODRUR.map((b, i) => <mesh key={i} position={b} material={kul} renderOrder={4} raycast={() => null}><sphereGeometry args={[0.31, 28, 20]} /></mesh>)}
-      {/* Dópamín í blöðrum. Það lekur út í umfrymið í vímu og birgðirnar eru litlar eftir langa notkun. */}
-      <Agnir n={BLODRUR.length * 9} litur={DOPA} ljos={0.35} r={0.062} f={(i, t, o) => { const k = Math.floor(i / 9), w = W(); if (slembi(i, 4) > w[0] + 0.45 * w[1] + 0.35 * w[2]) return false; const b = BLODRUR[k], a = Math.acos(1 - 2 * slembi(i, 5)), c = slembi(i, 6) * 6.283 + t * 0.2, r = 0.19; o.position.set(b[0] + r * Math.sin(a) * Math.cos(c), b[1] + r * Math.cos(a), b[2] + r * Math.sin(a) * Math.sin(c)) }} />
-      <Agnir n={60} litur={DOPA} ljos={0.45} r={0.065} f={(i, t, o) => { if (slembi(i, 7) > v.b.current) return false; const b = BLODRUR[i % BLODRUR.length], u = (slembi(i, 8) + t * 0.25) % 1, x = FERJUR[i % 6][0]; o.position.set(lerp(b[0], x, u), lerp(b[1], BOTN(x) + 0.8, u) + 0.2 * Math.sin(u * 3.1), lerp(b[2] + 0.3, 0.75, u)); o.scale.setScalar(Math.min(1, u * 6, (1 - u) * 6)) }} />
-      {/* Ferjurnar. Annar helmingurinn hverfur eftir langa notkun. */}
-      <Agnir n={36} litur="#5f8ee0" ljos={0.12} f={(i, _t, o) => { const k = Math.floor(i / 6), j = i % 6, q = opid(k); if (q < 0.03) return false; const x = FERJUR[k][0], a = (j / 6) * 6.283; o.position.set(x + Math.cos(a) * 0.2, BOTN(x) + 0.1, 0.75 + Math.sin(a) * 0.2); o.rotation.set(0.12 * Math.sin(a), 0, -0.12 * Math.cos(a)); o.scale.setScalar(q) }}><capsuleGeometry args={[0.1, 0.55, 8, 14]} /></Agnir>
-      {/* Venjulegt boð: gusa niður í taugamótin og svo aftur inn um ferjurnar. */}
-      <Agnir n={54} litur={DOPA} ljos={0.6} r={0.075} f={(i, _t, o) => { const w = W(), m = w[0] + 0.28 * w[2]; if (slembi(i, 9) > m) return false; const f = (klukka.current + 0.04 * slembi(i, 10)) % 1; if (f < 0.4) { const u = f / 0.4; s.set((slembi(i, 11) - 0.5) * 4.2 * mjuk(0, 1, u), lerp(-0.95, -2.2, mjuk(0, 0.7, u)), 0.55 + (slembi(i, 12) - 0.3) * 0.9 * u); o.position.copy(s) } else { const k = i % 6; if (opid(k) < 0.5) return false; gegnum(i, mjuk(0.45, 0.85, f), true, o); s.set((slembi(i, 11) - 0.5) * 4.2, -2.2, 0.55 + (slembi(i, 12) - 0.3) * 0.9); o.position.lerp(s, 1 - mjuk(0.4, 0.58, f)); if (f > 0.9) o.scale.setScalar((1 - f) * 10) } }} />
-      <Agnir n={120} litur={DOPA} ljos={0.6} r={0.075} f={(i, t, o) => { if (slembi(i, 13) > v.b.current) return false; const u = (slembi(i, 14) + t * 0.3) % 1; if (i % 3) { gegnum(i, u, false, o) } else o.position.set((slembi(i, 15) - 0.5) * 6 + 0.1 * Math.sin(t + i), -2 + 0.45 * (slembi(i, 16) - 0.5) + 0.05 * Math.cos(t * 2 + i), 0.5 + slembi(i, 17)); o.scale.setScalar(i % 3 ? Math.min(1, u * 7, (1 - u) * 5) : 1) }} />
-      {/* Efnið fer inn um sömu ferjur. */}
-      <Agnir n={26} litur={AMF} ljos={0.6} f={(i, t, o) => { if (slembi(i, 18) > v.b.current) return false; const u = (slembi(i, 19) + t * 0.13) % 1; gegnum(i, u, true, o); o.position.z += 0.18; if (u > 0.6) o.position.y += (u - 0.6) * 3; o.rotation.set(t + i, i, 0); o.scale.setScalar(Math.min(1, u * 7, (1 - u) * 6)) }}><octahedronGeometry args={[0.12, 0]} /></Agnir>
-      <Merki position={[-1.6, 1.7, 0.6]} hlid={mjor ? -10 : -80} texti={['Blöðrur með dópamíni', 'Blöðrurnar leka', 'Litlar birgðir'][st]} flokkur={st ? 'lina fremst' : 'lina'} />
-      <Merki position={[2.35, BOTN(2.25) + 0.15, 0.9]} hlid={mjor ? 0 : 70} texti={['Ferjan sýgur upp', 'Ferjan gengur öfugt', 'Færri ferjur'][st]} flokkur={st ? 'lina fremst' : 'lina'} />
-      <Merki position={[2.4, -2.45, 1.3]} hlid={mjor ? 0 : 90} texti="Næsta taugafruma" flokkur="lina daufur" />
-    </group>
-  )
-}
-
 /* ---------- Hitinn: vöðvar framleiða varma sem kemst ekki út ---------- */
 const AEDAR = [-0.85, 0, 0.85].map((z, k) => new THREE.CatmullRomCurve3([[-3.7, 0.15, z], [-2.4, 0.55, z], [-1.2, 1.15 + 0.1 * k, z + 0.1], [0, 1.0, z], [1.2, 1.2, z - 0.1], [2.4, 0.6, z], [3.7, 0.2, z]].map((p) => V3(p as P3))))
 const lag = (y: number, h: number, alda: number) => { const g = new THREE.BoxGeometry(7.4, h, 3, 90, 6, 36), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, p.getY(i) + y + alda * (Math.sin(x * 2.3) * 0.5 + Math.sin(x * 1.1 + z * 2) * 0.5)) } g.computeVertexNormals(); return g }
@@ -167,7 +122,7 @@ function Tennur({ st }: { st: number }) {
 }
 
 export const SENUR_AMF: Senulisti = {
-  losun: { S: Losun, horn: { fra: [1, 0.9, 13.4], a: [0.7, 0.1, 0] } },
+  losun: { S: ({ st }) => <Losun st={st} m={DOPLOSUN} />, horn: { fra: [1, 0.9, 13.4], a: [0.7, 0.1, 0] } },
   hiti: { S: Hiti, horn: { fra: [1.2, 2.6, 13], a: [0.7, 0.1, 0] } },
   hjartad: { S: Hjartad, horn: { fra: [0.9, 0.6, 13.2], a: [0.6, 0, 0] } },
   tennur: { S: Tennur, horn: { fra: [0.8, 0.2, 13], a: [0.6, 0, 0] } },

@@ -7,7 +7,7 @@ import { useMjukt, useVef } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
-import { skifa, useVaegi, type Senulisti } from './Senur'
+import { Ferlar, skifa, useVaegi, type Ferilgerd, type Senulisti } from './Senur'
 
 type P3 = [number, number, number]
 const lerp = THREE.MathUtils.lerp, NIK = '#ffd24a', ACH = '#ff9d4a', NA = '#7ee0a0', DOP = '#ff9ad0'
@@ -33,43 +33,7 @@ export function Reykur({ magn, litur, y = [2.75, 4.1], n = 90 }: { magn: { curre
 const VARA = [{ n: 'Sígaretta', c: '#ff7a5c', T: 6 }, { n: 'Veip', c: '#7fd0ff', T: 8 }, { n: 'Púði', c: '#8fe08a', T: 42 }]
 /** Einfaldaður ferill: hámark í T mínútum, svo dreifing út í vefi og um tveggja tíma helmingunartími. */
 const magn = (t: number, T: number) => (t < T ? Math.sin((Math.PI / 2) * (t / T)) ** 1.2 : (T < 20 ? 0.5 * Math.exp(-(t - T) / 14) + 0.5 * Math.exp((-(t - T) * Math.LN2) / 120) : 0.12 * Math.exp(-(t - T) / 14) + 0.88 * Math.exp((-(t - T) * Math.LN2) / 120)))
-/** Lýsing á ferlum: vörur, tímaás í mínútum og fall sem gefur hlutfallslegt magn. */
-export interface Ferilgerd { V: { n: string; c: string }[]; TX: number; tikk: number[]; titill: string; f: (t: number, k: number) => number; hamark: (k: number) => number; merki: string[] }
 const NIKF: Ferilgerd = { V: VARA, TX: 120, tikk: [0, 30, 60, 90, 120], titill: 'Nikótín í blóði', f: (t, k) => magn(t, VARA[k].T), hamark: (k) => VARA[k].T, merki: ['Hámark eftir nokkrar mínútur', 'Hámark örlítið seinna', 'Hámark eftir 22 til 65 mínútur'] }
-const HX = (t: number, TX: number) => -3.3 + (t / TX) * 7.4, HY = (m: number) => -2 + m * 3.7
-function Ferill({ k, valid, g: G }: { k: number; valid: boolean; g: Ferilgerd }) {
-  const q = G.V[k], TX = G.TX, z = 0.9 - k * 0.9, kula = useRef<THREE.Mesh>(null), efni = useRef<THREE.MeshPhysicalMaterial>(null), b = useMjukt(valid ? 1 : 0, 3)
-  const { rod, veggur } = useMemo(() => {
-    const p = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) ** 1.6 * TX; return new THREE.Vector3(HX(t, TX), HY(G.f(t, k)), 0) })
-    const s = new THREE.Shape([new THREE.Vector2(HX(0, TX), HY(0) - 0.12), ...p.map((v) => new THREE.Vector2(v.x, v.y)), new THREE.Vector2(HX(TX, TX), HY(0) - 0.12)])
-    return { rod: new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p, false, 'centripetal'), 300, 0.055, 10), veggur: new THREE.ExtrudeGeometry(s, { depth: 0.34, bevelEnabled: false }).translate(0, 0, -0.17) }
-  }, [G, k, TX])
-  const t = useRef(0)
-  useFrame((_, dt) => {
-    t.current = (t.current + Math.min(dt, 0.05) * TX * 0.075) % (TX * 1.12); const u = Math.min(t.current, TX)
-    kula.current?.position.set(HX(u, TX), HY(G.f(u, k)), 0)
-    if (efni.current) { efni.current.opacity = lerp(0.12, 0.42, b.current); efni.current.emissiveIntensity = lerp(0.02, 0.06, b.current) }
-  })
-  return (
-    <group position={[0, 0, z]}>
-      <mesh geometry={veggur} renderOrder={3 + k} raycast={() => null}><meshPhysicalMaterial ref={efni} color={q.c} emissive={q.c} transparent opacity={0.3} depthWrite={false} roughness={0.4} side={THREE.DoubleSide} /></mesh>
-      <mesh geometry={rod} position={[0, 0, 0.17]} raycast={() => null}><meshPhysicalMaterial color={q.c} emissive={q.c} emissiveIntensity={valid ? 0.35 : 0.1} roughness={0.4} /></mesh>
-      <mesh ref={kula} raycast={() => null}><sphereGeometry args={[valid ? 0.19 : 0.11, 24, 18]} /><meshPhysicalMaterial color="#fff" emissive={q.c} emissiveIntensity={valid ? 1.1 : 0.4} /></mesh>
-    </group>
-  )
-}
-export function Ferlar({ st, g }: { st: number; g: Ferilgerd }) {
-  const mjor = useThree((s) => s.size.width < s.size.height)
-  return (
-    <group position={mjor ? [0.1, 0.5, 0] : [0.6, 0.3, 0]} rotation={[0.1, -0.18, 0]} scale={mjor ? 0.55 : 0.95}>
-      {g.V.map((_, k) => <Ferill key={k} k={k} g={g} valid={k === st} />)}
-      <mesh position={[HX(g.TX / 2, g.TX), -2.2, 0]} raycast={() => null}><boxGeometry args={[7.9, 0.08, 3]} /><meshPhysicalMaterial color="#3a2440" roughness={0.6} /></mesh>
-      {g.tikk.map((t) => <Merki key={t} position={[HX(t, g.TX), -2.55, 1.5]} texti={t ? `${t} mín.` : '0'} flokkur="daufur" />)}
-      <Merki key={st} position={[HX(g.hamark(st), g.TX), HY(g.f(g.hamark(st), st)) + 0.42, 0.9 - st * 0.9]} texti={g.merki[st]} flokkur="fremst" />
-      <Merki position={[HX(g.TX * 0.93, g.TX), HY(0.8), 0]} texti={g.titill} flokkur="daufur" />
-    </group>
-  )
-}
 
 /* ---------- Viðtakarnir á dópamínfrumunni ---------- */
 const VID: P3[] = [[-2.7, 0, 0.55], [-0.9, 0, 0.7], [0.9, 0, 0.7], [2.7, 0, 0.55], [-1.8, 0, -0.75], [0, 0, -0.65], [1.8, 0, -0.75], [-3.5, 0, -0.55], [3.5, 0, -0.55], [-2.7, 0, -1.7], [0, 0, -1.9], [2.6, 0, -1.7]], FAIR = 7
