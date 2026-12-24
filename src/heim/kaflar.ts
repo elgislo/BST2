@@ -5,6 +5,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'hjarta', nafn: 'Hjartað', x: 'Opnaðu það, fylgdu rafboðinu og fljúgðu með blóðinu', hluti: ['hjarta'] },
     { slod: 'blodras', nafn: 'Blóðrásin', x: 'Vertu blóðkorn og rataðu um æðarnar', hluti: ['aedar'] },
     { slod: 'blodid', nafn: 'Blóðið', x: 'Settu það í skilvindu, stöðvaðu blæðingu og gefðu blóð', hluti: ['aedar'] },
+    { slod: 'hudin', nafn: 'Húðin', x: 'Lögin, kirtlarnir, sól, bruni og sár', hluti: [] },
     { slod: 'sogaedar', nafn: 'Sogæðar og eitlar', x: 'Fylgdu vessanum úr vefnum aftur í blóðið', hluti: ['hostarkirtill', 'milta'] },
     { slod: 'ondun', nafn: 'Öndunin', x: 'Andaðu, fylgdu loftinu og sjáðu hvað fer úrskeiðis', hluti: ['berkjur'] },
     { slod: 'taugar', nafn: 'Taugafruman', x: 'Sendu boð, opnaðu göngin og fylgdu boðefninu', hluti: ['heili'] },
