@@ -130,3 +130,7 @@
 .stillingar:has(.staekkun) { right: 22px; top: 22px; } .staekkun { padding: 12px 14px; border-radius: 20px; background: rgba(18, 8, 14, .82); } @media (max-width: 760px) { .staekkun { padding: 6px; } }
 
 .leiksvid .stillingar label input[type='checkbox'] { width: auto; margin: 0; }
+
+.dagarit { justify-self: end; width: min(1000px, 66vw); height: 176px; overflow: visible; cursor: ew-resize; touch-action: none; } .dagarit path { fill: none; stroke-width: 2.6; } .dagarit path[fill] { fill: #c8303c; } .dagarit text { font: 600 13px var(--titill); fill: #d9bcb6; } .dagarit .dagur { font-weight: 500; font-size: 12px; }
+@media (min-width: 761px) { .leiksvid:has(.dagarit) .blad { bottom: 90px; } } @media (max-width: 760px) { .dagarit { width: 100%; height: 88px; padding: 0 10px; box-sizing: border-box; } .leiksvid:has(.dagarit) .blad { bottom: 164px; } }
+label.styrkur input { width: 100%; }
