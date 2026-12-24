@@ -2,6 +2,10 @@ import * as THREE from 'three'
 import { SLAG_GLSL, U } from './hringur'
 
 export type Hopur = 'gatt' | 'hvolf' | 'aed'
+/** Kringlótt gat á vegginn fyrir framan það sem er valið. s er stefnan út að áhorfanda. inni: myndavélin er inni í hjartanu. */
+export const GAT = { uGat: { value: new THREE.Vector3() }, uGatS: { value: new THREE.Vector3(0.62, -0.02, 0.78).normalize() }, uGatR: { value: 0 }, uInni: { value: 0 } }
+const d = new THREE.Vector3()
+export const iGati = (p: THREE.Vector3) => { d.copy(p).sub(GAT.uGat.value); const h = d.dot(GAT.uGatS.value); return h > 0 && d.addScaledVector(GAT.uGatS.value, -h).length() < GAT.uGatR.value }
 const HAVADI = /* glsl */ `
 float ha(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float suð(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.-2.*f);
@@ -43,7 +47,7 @@ export function hold(litur: string, afl: number, hopur: Hopur, o: { klippa?: THR
   m.userData = eigin
   m.customProgramCacheKey = () => `hold-${!!o.vodvi}-${o.loka?.gerd ?? ''}-${!!o.klippa}`
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, U, eigin)
+    Object.assign(s.uniforms, U, eigin, GAT)
     const loka = o.loka ? `
       { vec3 r=p0-lMid; float h=dot(r,lAs); vec3 t=r-lAs*h; float w=smoothstep(0.,1.,clamp(h/lLen,0.,1.));
         ${o.loka.gerd === 'av' ? 'float k=uAv; t*=mix(mix(1.,.1,w),1.,k); h*=mix(.62,1.,k);' : 'float k=uHalfmana; t*=mix(mix(1.,.18,w),mix(1.,1.12,w),k); h*=mix(.7,1.05,k);'}
@@ -52,10 +56,10 @@ export function hold(litur: string, afl: number, hopur: Hopur, o: { klippa?: THR
       .replace('#include <common>', `#include <common>\n${SLAG_GLSL}${VIRKJUN}\nuniform float uAfl,uHopur,lLen; uniform vec3 lMid,lAs; varying vec3 vP; varying float vB;`)
       .replace('#include <begin_vertex>', `vec3 p0=position;${loka} vec3 transformed=slag(p0,uAfl); vP=position; vB=uHopur<1.5?bod(bodtimi(position,uHopur))*uRaf:0.;`)
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\n${HAVADI}\nuniform float uValid; uniform vec3 uSkurdur; varying vec3 vP; varying float vB;`)
-      .replace('#include <color_fragment>', `#include <color_fragment>\n${o.vodvi ? 'float trefjar=sud(vec3(vP.x*9.+vP.y*16.,vP.y*7.-vP.x*13.,vP.z*20.))*.6+sud(vP*46.)*.4; diffuseColor.rgb*=.7+.55*trefjar; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.66,.38),smoothstep(.62,.8,sud(vP*5.+3.))*.22);' : ''}`)
+      .replace('#include <common>', `#include <common>\n${HAVADI}\nuniform float uValid,uGatR,uInni; uniform vec3 uSkurdur,uGat,uGatS; varying vec3 vP; varying float vB;`)
+      .replace('#include <color_fragment>', `#include <color_fragment>\nif(uInni>.5){ if(length(vViewPosition)<.085) discard; float rakir=sud(vec3(vP.x*34.,vP.y*60.,vP.z*34.))*.5+sud(vP*110.)*.25; diffuseColor.rgb*=.55+.6*rakir; }\n${o.klippa ? '{ vec3 gd=vP-uGat; float gh=dot(gd,uGatS); if(uGatR>.01 && gh>0. && length(gd-gh*uGatS)<uGatR*(1.+.1*(sud(vP*9.)-.5))) discard; }' : ''}\n${o.vodvi ? 'float trefjar=sud(vec3(vP.x*9.+vP.y*16.,vP.y*7.-vP.x*13.,vP.z*20.))*.6+sud(vP*46.)*.4; diffuseColor.rgb*=.7+.55*trefjar; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.66,.38),smoothstep(.62,.8,sud(vP*5.+3.))*.22);' : ''}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*uValid*${o.loka ? '.22' : '.6'}+vec3(1.,.72,.25)*vB*1.3;`)
-      .replace('#include <opaque_fragment>', `${o.klippa ? 'if(!gl_FrontFacing){ float g=sud(vP*30.)*.16+sud(vP*vec3(70.,24.,50.))*.12; outgoingLight=uSkurdur*(.42+g)+vec3(1.,.72,.25)*vB*.7; }' : ''}\n#include <opaque_fragment>`)
+      .replace('#include <opaque_fragment>', `${o.klippa ? 'if(!gl_FrontFacing && uInni<.5){ float g=sud(vP*30.)*.16+sud(vP*vec3(70.,24.,50.))*.12; outgoingLight=uSkurdur*(.42+g)+vec3(1.,.72,.25)*vB*.7; }' : ''}\noutgoingLight*=mix(1.,.05+1.25*exp(-length(vViewPosition)*2.1),uInni);\n#include <opaque_fragment>`)
   }
   return m
 }

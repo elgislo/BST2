@@ -4,7 +4,7 @@ import { CameraControls } from '@react-three/drei'
 import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { klukka, tif, U, astand } from './hringur'
-import { gler, hold, type Hopur, type Loka } from './efni'
+import { GAT, gler, hold, iGati, type Hopur, type Loka } from './efni'
 import { leidir, N, stadur, type Leid } from './blod'
 import { Ljomi, SKERPA } from './Ljomi'
 import { Klukkan, rauntimi } from '../svid/hradi'
@@ -32,13 +32,21 @@ const HLUTIR: Record<string, Hlutur> = {
   vkransaed: { gerd: 'aed', litur: '#e2382a', hopur: 'aed', afl: 0.13 }, hkransaed: { gerd: 'aed', litur: '#e2382a', hopur: 'aed', afl: 0.13 }, kransstokkur: { gerd: 'aed', litur: '#2c4f9c', hopur: 'aed', afl: 0.13 }, hjartablaaedar: { gerd: 'aed', litur: '#2c4f9c', hopur: 'aed', afl: 0.13 },
 }
 
-export interface SenuStada { ham: Ham; valid: string | null; opid: boolean; flug: boolean; hofn: boolean; bil: number | null }
+export interface SenuStada { ham: Ham; valid: string | null; opid: boolean; /** Allt glært í einu, eins og röntgenmynd. */ allt: boolean; flug: boolean; hofn: boolean; bil: number | null }
 type Synt = { hold: boolean; klippt: boolean; gler: number }
 function utlit(n: string, s: SenuStada): Synt {
   const h = HLUTIR[n], opid = s.opid
   const krans = /krans|hjartabla/.test(n)
-  if (s.flug) return { hold: false, klippt: false, gler: krans ? 0 : h.gerd === 'hold' ? 0.3 : h.gerd === 'loka' ? 1 : h.gerd === 'vodvi' ? 0.7 : 0.75 }
+  // Á flugi eru veggirnir heilir. Aðeins æðin sem blóðið er í núna sést, svo leiðin er eins og göng.
+  if (s.flug) return { hold: h.gerd === 'hold' || h.gerd === 'loka' || h.gerd === 'vodvi' || (h.gerd === 'aed' && !krans && (AEDAR[s.bil ?? 0] ?? []).includes(n)), klippt: false, gler: 0 }
   if (s.ham === 'rafbod') return h.gerd === 'hold' ? { hold: false, klippt: false, gler: 0.5 } : { hold: false, klippt: false, gler: h.gerd === 'aed' && !krans ? 0.16 : 0 }
+  if (!s.allt) {
+    const lung = /lungnasl|lungnabl/.test(n), gat = !opid && gatFyrir(s)
+    if (h.gerd === 'hol') return { hold: false, klippt: false, gler: opid ? 0.2 : gat && s.valid === n ? 0.18 : 0 }
+    if (h.gerd === 'loka' || h.gerd === 'vodvi') return { hold: opid || !!gat, klippt: opid && h.gerd === 'vodvi', gler: 0 }
+    if (lung) return { hold: false, klippt: false, gler: s.bil === 3 || /lungnasl|lungnabl/.test(s.valid ?? '') ? 0.7 : s.valid === 'vgatt' && n === 'lungnablaaedar' ? 0.7 : s.ham === 'hlutar' && !s.valid ? 0.3 : 0 }
+    return { hold: true, klippt: opid, gler: 0 }
+  }
   if (h.gerd === 'hold') return { hold: true, klippt: opid, gler: opid ? 0.1 : 0 }
   if (h.gerd === 'hol') return { hold: false, klippt: false, gler: opid ? (s.ham === 'hlutar' ? 0.3 : 0.1) : 0 }
   if (h.gerd === 'vodvi') return { hold: opid, klippt: opid, gler: 0 }
@@ -49,6 +57,14 @@ function utlit(n: string, s: SenuStada): Synt {
   return { hold: true, klippt: opid, gler: opid ? 0.14 : 0 }
 }
 
+const AEDAR: Record<number, string[]> = { 0: ['efriholaed', 'nedriholaed'], 2: ['lungnastofn'], 3: ['lungnastofn', 'lungnaslagaedar', 'lungnablaaedar'], 4: ['lungnablaaedar'], 6: ['osaed'], 7: ['osaed'] }
+/** Miðja og stærð gatsins fyrir hvern innri hluta. */
+const GOT: Record<string, [V3, number]> = {
+  hgatt: [[-0.33, 0.1, -0.02], 0.27], vgatt: [[0.04, 0.13, -0.3], 0.24], hslegill: [[-0.02, -0.16, 0.16], 0.31], vslegill: [[0.24, -0.23, 0.0], 0.3], nabbavodvar: [[0.16, -0.24, 0.06], 0.36],
+  thriblodka: [[-0.22, -0.13, 0.05], 0.27], miturloka: [[0.1, -0.03, -0.18], 0.26], lungnaloka: [[0.06, 0.12, 0.2], 0.25], osaedarloka: [[0.02, 0.12, -0.05], 0.2],
+}
+const AEDASTADIR: Record<string, V3> = { osaed: [-0.02, 0.76, -0.2], lungnaslagaedar: [0.4, 0.36, -0.42], lungnablaaedar: [0.4, 0.27, -0.29], lungnastofn: [0.1, 0.46, 0.05], efriholaed: [-0.35, 0.72, -0.08], nedriholaed: [-0.35, -0.6, -0.12] }
+const gatFyrir = (s: SenuStada) => (s.valid && !s.opid && !s.flug && s.ham !== 'rafbod' ? GOT[s.valid] : undefined)
 const klippa = new THREE.Plane(SKURDUR.clone().negate(), 1.2)
 
 function Hluti({ geo, n, s, onVelja }: { geo: THREE.BufferGeometry; n: string; s: SenuStada; onVelja?: (n: string) => void }) {
@@ -62,8 +78,9 @@ function Hluti({ geo, n, s, onVelja }: { geo: THREE.BufferGeometry; n: string; s
   const valid = s.valid === n
   useFrame((_, dt) => {
     const k = 1 - Math.exp(-dt * 6), g1 = g.uniforms
-    g1.uStyrkur.value += (Math.max(u.gler, valid && !u.hold ? (h.gerd === 'hol' ? 0.5 : 0.8) : 0) - g1.uStyrkur.value) * k
-    const m = valid ? 1 : yfir ? 0.45 : 0
+    const gat = !s.allt && !s.opid && s.ham !== 'rafbod'
+    g1.uStyrkur.value += (Math.max(u.gler, valid && !u.hold && !gat ? (h.gerd === 'hol' ? 0.5 : 0.8) : 0) - g1.uStyrkur.value) * k
+    const m = valid ? (gat ? (h.gerd === 'hol' || s.flug ? 0 : 0.2) : 1) : yfir ? 0.45 : 0
     g1.uValid.value += (m - g1.uValid.value) * k
     if (a) a.userData.uValid.value += (m - a.userData.uValid.value) * k
   })
@@ -72,7 +89,7 @@ function Hluti({ geo, n, s, onVelja }: { geo: THREE.BufferGeometry; n: string; s
       if (e.delta > 6) return
       e.stopPropagation()
       // Klipptur hluti veggjar og fremri hol mega ekki skyggja á lokur.
-      const nofn = e.intersections.filter((x) => !(utlit(x.object.name, s).klippt && x.point.dot(SKURDUR) > klippa.constant)).map((x) => x.object.name)
+      const nofn = e.intersections.filter((x) => !(utlit(x.object.name, s).klippt && x.point.dot(SKURDUR) > klippa.constant) && !(['hold', 'aed'].includes(HLUTIR[x.object.name]?.gerd) && iGati(x.point))).map((x) => x.object.name)
       onVelja(nofn.find((x) => HLUTIR[x]?.gerd === 'loka') ?? nofn[0] ?? n)
     },
     onPointerOver: (e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setYfir(true); document.body.style.cursor = 'pointer' },
@@ -82,7 +99,7 @@ function Hluti({ geo, n, s, onVelja }: { geo: THREE.BufferGeometry; n: string; s
     <group>
       {a && <mesh key={smell.onClick ? 's' : 'o'} name={n} geometry={geo} material={a} visible={u.hold} {...(u.hold ? smell : { raycast: () => null })} />}
       <mesh key={'g' + (!u.hold && 'onClick' in smell)} name={n} geometry={geo} material={g} renderOrder={h.gerd === 'hold' ? 3 : 2} {...(u.hold ? { raycast: () => null } : smell)} />
-      {valid && !s.flug && !s.hofn && <Merki position={midja} texti={NOFN[n]?.nafn ?? ''} />}
+      {valid && !s.flug && !s.hofn && <Merki position={s.allt || s.opid ? midja : GOT[n]?.[0] ?? AEDASTADIR[n] ?? midja} hlid={s.allt || s.opid ? 0 : /^v|mitur|osaed|lungnas|lungnab/.test(n) ? 130 : -130} flokkur={s.allt || s.opid ? '' : 'lina'} texti={NOFN[n]?.nafn ?? ''} />}
     </group>
   )
 }
@@ -107,7 +124,7 @@ function Blod({ s }: { s: SenuStada }) {
   useFrame((state, dt) => {
     const m = ref.current
     if (!m) return
-    styrkur.current += ((s.ham === 'rafbod' ? 0 : s.opid || s.flug ? 1 : 0.0) - styrkur.current) * (1 - Math.exp(-dt * 5))
+    styrkur.current += ((s.ham === 'rafbod' ? 0 : s.opid || s.flug || s.bil !== null || gatFyrir(s) ? 1 : 0.0) - styrkur.current) * (1 - Math.exp(-dt * 5))
     m.visible = styrkur.current > 0.02
     if (!m.visible) return
     const a = astand(), d = klukka.stopp ? 0 : Math.min(dt, 0.05) * klukka.hradi * 100
@@ -136,7 +153,9 @@ function Blod({ s }: { s: SenuStada }) {
       const mk = s.bil === null || s.flug ? null : BIL(l, s.bil), virkt = !mk || (k.i >= mk[0] && k.i < mk[1])
       ljos[j] += ((virkt ? 1 : 0) - ljos[j]) * (1 - Math.exp(-dt * 6))
       const nand = s.flug ? 0.42 * THREE.MathUtils.smoothstep(o.position.distanceTo(state.camera.position), 0.025, 0.07) : 1
-      o.scale.setScalar(0.0135 * (0.55 + 0.6 * ljos[j]) * nand * styrkur.current * Math.min(1, k.i / 12, (N - 1 - k.i) / 12))
+      // Þegar lungnaæðarnar eru faldar hverfur blóðið í þeim líka.
+      const lungu = s.allt || s.flug || s.bil === 3 || (s.bil === 4 && k.i > g.lunga) || o.position.z > -0.2 ? 1 : 1 - THREE.MathUtils.smoothstep(Math.abs(o.position.x), 0.24, 0.34)
+      o.scale.setScalar(0.0135 * (0.55 + 0.6 * ljos[j]) * nand * lungu * styrkur.current * Math.min(1, k.i / 12, (N - 1 - k.i) / 12))
       o.updateMatrix(); m.setMatrixAt(j, o.matrix)
       const sur = Math.min(1, Math.max(0, (k.i - g.lunga + 14) / 28))
       m.setColorAt(j, lit.copy(bl).lerp(ra, sur).multiplyScalar(0.12 + 0.88 * ljos[j]))
@@ -197,10 +216,11 @@ function Leidslukerfi({ syna, valid }: { syna: boolean; valid: string | null }) 
 /** Nöfn hólfa og æða utan við hjartað með línu að staðnum, og lokur sem segja hvort þær eru opnar. */
 const HOLF: [string, V3, number][] = [['efriholaed', [-0.35, 0.72, -0.08], -60], ['hgatt', [-0.33, 0.1, 0.0], -90], ['hslegill', [-0.08, -0.26, 0.2], -120], ['nedriholaed', [-0.35, -0.6, -0.12], -50], ['osaed', [0.03, 0.7, -0.42], 60], ['lungnastofn', [0.1, 0.46, 0.05], 120], ['vgatt', [0.08, 0.14, -0.3], 110], ['vslegill', [0.27, -0.27, 0.02], 100]]
 const LOKUR: [string, V3, 'av' | 'halfmana', number][] = [['thriblodka', [-0.24, -0.14, 0.05], 'av', -52], ['lungnaloka', [0.073, 0.2, 0.22], 'halfmana', -74], ['osaedarloka', [0.02, 0.13, -0.05], 'halfmana', 170], ['miturloka', [0.08, -0.03, -0.18], 'av', 150]]
-function Nofn({ s }: { s: SenuStada }) {
+function Nofn({ s, onVelja }: { s: SenuStada; onVelja?: (n: string) => void }) {
   const lok = s.ham === 'hringur'
+  if (!s.allt && !lok && s.valid) return null
   return <>
-    {!lok && HOLF.filter(([n]) => n !== s.valid).map(([n, p, hl]) => <Merki key={n} position={p} hlid={hl} texti={NOFN[n].nafn} flokkur="daufur lina" />)}
+    {!lok && HOLF.filter(([n]) => n !== s.valid).map(([n, p, hl]) => <Merki key={n} position={p} hlid={hl} texti={NOFN[n].nafn} flokkur="daufur lina" onSmell={onVelja && (() => onVelja(n))} />)}
     {lok && LOKUR.map(([n, p, g, hl]) => <Merki key={n} position={p} hlid={hl} texti={NOFN[n].nafn.replace(' (tvíblöðkuloka)', '')} flokkur="lina loka" breyta={(e) => { const o = astand()[g] > 0.5; if (e.dataset.o !== String(o)) { e.dataset.o = String(o); e.textContent = `${NOFN[n].nafn.replace(' (tvíblöðkuloka)', '')}: ${o ? 'opin' : 'lokuð'}` } }} />)}
   </>
 }
@@ -210,7 +230,7 @@ function Stjorn({ s, sjonarhorn, flug, faersla }: { s: SenuStada; sjonarhorn: Sj
   const cc = useRef<CameraControls>(null)
   const { camera, size } = useThree()
   const fyrst = useRef(true)
-  const p = useMemo(() => new THREE.Vector3(), []), m = useMemo(() => new THREE.Vector3(), []), upp = useMemo(() => new THREE.Vector3(0, 1, 0), [])
+  const p = useMemo(() => new THREE.Vector3(), []), m = useMemo(() => new THREE.Vector3(), []), upp = useMemo(() => new THREE.Vector3(0, 1, 0), []), q0 = useMemo(() => new THREE.Vector3(), [])
   const mjo = size.width < 760
   useEffect(() => rauntimi(cc.current), [])
   useEffect(() => {
@@ -222,8 +242,15 @@ function Stjorn({ s, sjonarhorn, flug, faersla }: { s: SenuStada; sjonarhorn: Sj
   }, [sjonarhorn, s.flug, mjo])
   const sidast = useRef(-1)
   const eigin = useRef<{ p: THREE.Vector3; q: THREE.Quaternion } | null>(null)
+  const ljos = useRef<THREE.PointLight>(null)
   useFrame((_, dt) => {
     tif(dt)
+    // Gatið opnast við staðinn og lokast áður en það færist annað.
+    const G = gatFyrir(s), R = GAT.uGatR, stadur0 = G && GAT.uGat.value.distanceToSquared(q0.set(...G[0])) < 1e-6
+    if (G && !stadur0 && R.value < 0.02) { GAT.uGat.value.set(...G[0]); GAT.uGatS.value.set(...sjonarhorn.fra).sub(q0.set(...sjonarhorn.a)).normalize() }
+    R.value += ((stadur0 ? G[1] : 0) - R.value) * (1 - Math.exp(-dt * (stadur0 ? 3.2 : 9))); if (!stadur0 && R.value < 0.02) R.value = 0
+    GAT.uInni.value = s.flug ? 1 : 0
+    if (ljos.current) { ljos.current.intensity = s.flug ? 0.55 : 0; ljos.current.position.copy(camera.position) }
     const mark = s.opid && !s.flug && s.ham !== 'rafbod' ? 0.0 : 1.2
     klippa.constant += (mark - klippa.constant) * (1 - Math.exp(-dt * 3.2))
     if (cc.current) cc.current.enabled = !s.flug
@@ -246,7 +273,7 @@ function Stjorn({ s, sjonarhorn, flug, faersla }: { s: SenuStada; sjonarhorn: Sj
     const r = Math.round(flug.current / 4)
     if (r !== sidast.current) { sidast.current = r; faersla(flug.current) }
   })
-  return <CameraControls ref={cc} makeDefault minDistance={0.8} maxDistance={7} smoothTime={0.55} draggingSmoothTime={0.12} />
+  return <><CameraControls ref={cc} makeDefault minDistance={0.8} maxDistance={7} smoothTime={0.55} draggingSmoothTime={0.12} /><pointLight ref={ljos} distance={2.4} decay={1.1} color="#fff0e2" intensity={0} /></>
 }
 
 function Likan({ s, onVelja }: { s: SenuStada; onVelja?: (n: string) => void }) {
@@ -264,7 +291,7 @@ export default function HjartaSena({ s, sjonarhorn, onVelja, flug, faersla, tilb
       <directionalLight position={[2.5, 4, 5]} intensity={1.9} color="#fff1e6" />
       <directionalLight position={[-5, 1, -3]} intensity={1.5} color="#8fa6ff" />
       <directionalLight position={[3, -4, -2]} intensity={0.8} color="#ff6a5c" />
-      <Suspense fallback={null}><Likan s={s} onVelja={onVelja} /><Blod s={s} />{!s.flug && (s.ham === 'flaedi' || s.ham === 'hringur') && s.opid && <Nofn s={s} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} /><Tilbuid lata={tilbuid} /></Suspense>
+      <Suspense fallback={null}><Likan s={s} onVelja={onVelja} /><Blod s={s} />{!s.flug && (s.ham === 'flaedi' || s.ham === 'hringur') && <Nofn s={s} onVelja={onVelja} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} /><Tilbuid lata={tilbuid} /></Suspense>
       <Stjorn s={s} sjonarhorn={sjonarhorn} flug={flug} faersla={faersla} />
       <Ljomi styrkur={s.ham === 'rafbod' ? 0.7 : 0.22} throskuldur={1} />
     </Canvas>

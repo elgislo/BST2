@@ -34,12 +34,12 @@ export const FRAMAN = horn([0, 0.02, 0], 3.9, [0.12, 0.06, 1])
 
 export interface Skref { k?: string; t: string; x: string; b: string; valid: string | null; horn: Sjonarhorn; i?: keyof import('./blod').Leid['hlid'] | 'upphaf' | 'ut' }
 export const FLAEDI: Skref[] = [
-  { k: 'Hægri gátt', t: 'Inn í hægri gátt', x: 'Súrefnissnautt blóð kemur um efri og neðri holæð og um kransstokk, sem tæmir hjartavöðvann sjálfan.', b: '355', valid: 'hgatt', horn: horn([-0.1, 0.12, 0], 3.3), i: 'gatt' },
-  { k: 'Þríblöðkuloka', t: 'Gegnum þríblöðkuloku', x: 'Þegar þrýstingur í gáttinni er hærri en í hvolfinu opnast lokan og blóðið rennur niður.', b: '356, 358', valid: 'thriblodka', horn: horn([-0.08, -0.05, 0], 2.7), i: 'thri' },
+  { k: 'Hægri gátt', t: 'Inn í hægri gátt', x: 'Súrefnissnautt blóð kemur um efri og neðri holæð og um kransstokk, sem tæmir hjartavöðvann sjálfan.', b: '355', valid: 'hgatt', horn: horn([-0.1, 0.1, 0], 3, [-0.35, 0.08, 0.93]), i: 'gatt' },
+  { k: 'Þríblöðkuloka', t: 'Gegnum þríblöðkuloku', x: 'Þegar þrýstingur í gáttinni er hærri en í hvolfinu opnast lokan og blóðið rennur niður.', b: '356, 358', valid: 'thriblodka', horn: horn([-0.08, -0.05, 0], 2.7, [-0.1, 0.02, 1]), i: 'thri' },
   { k: 'Hægra hvolf', t: 'Hægra hvolf dælir', x: 'Hvolfið dregst saman. Þríblöðkulokan lokast, lungnastofnæðarlokan opnast og blóðið fer í lungnastofnæð.', b: '356, 358', valid: 'lungnaloka', horn: horn([-0.02, 0.02, 0], 2.9), i: 'lungna' },
   { k: 'Lungun', t: 'Um lungun', x: 'Í háræðum lungnanna losar blóðið koltvísýring og tekur upp súrefni.', b: '355', valid: 'lungnaslagaedar', horn: horn([0, 0.12, -0.1], 5.6), i: 'lunga' },
-  { k: 'Vinstri gátt', t: 'Inn í vinstri gátt', x: 'Súrefnisríkt blóð kemur úr lungum um fjórar lungnabláæðar.', b: '355', valid: 'vgatt', horn: horn([0.06, 0.08, -0.1], 3.2), i: 'vgatt' },
-  { k: 'Míturloka', t: 'Gegnum míturloku', x: 'Míturlokan hefur tvær blöðkur. Hún opnast þegar þrýstingur í gáttinni er hærri en í hvolfinu.', b: '356, 358', valid: 'miturloka', horn: horn([0.06, -0.02, -0.1], 2.7), i: 'mitur' },
+  { k: 'Vinstri gátt', t: 'Inn í vinstri gátt', x: 'Súrefnisríkt blóð kemur úr lungum um fjórar lungnabláæðar.', b: '355', valid: 'vgatt', horn: horn([0.06, 0.08, -0.1], 3.2, [0.72, 0.16, -0.68]), i: 'vgatt' },
+  { k: 'Míturloka', t: 'Gegnum míturloku', x: 'Míturlokan hefur tvær blöðkur. Hún opnast þegar þrýstingur í gáttinni er hærri en í hvolfinu.', b: '356, 358', valid: 'miturloka', horn: horn([0.06, -0.02, -0.1], 2.7, [0.95, 0.1, 0.3]), i: 'mitur' },
   { k: 'Vinstra hvolf', t: 'Vinstra hvolf dælir', x: 'Veggur þess er mun þykkari en þess hægra, því það dælir blóði um allan líkamann.', b: '355', valid: 'osaedarloka', horn: horn([0.05, 0, 0], 2.9), i: 'osaed' },
   { k: 'Ósæð', t: 'Út um ósæð', x: 'Blóðið fer upp rishluta ósæðar, um ósæðarboga og til allra hluta líkamans.', b: '355', valid: 'osaed', horn: horn([0, 0.2, -0.1], 3.8), i: 'ut' },
 ]
