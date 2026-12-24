@@ -1,0 +1,1 @@
+import{r as e}from"./aedar-Db4mhR-O.js";import{rt as t}from"./index-D_oguqrJ.js";var n=t(),r=({lyf:t})=>n.jsx(e,{lyf:t,innan:!0,lyfl:`#7ce08a`,agnir:`#ff8fb0`,n:[`Angíótensín II herpir vöðvann`,`Angíótensín II kemst ekki að`],vidd:[`Æðin er þröng`,`Æðin víkkar`]});export{r as Angio};
