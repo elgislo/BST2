@@ -1,5 +1,6 @@
 # Innri kynfæri konu. Mótað hér frá grunni eftir lýsingu bókarinnar, engin mynd eða líkan að baki.
-# kven.glb: skorið í miðju og horft framan á. kona.glb: sömu líffæri heil, fyrir líkamann.
+# kven.glb: heil líffæri og sömu líffæri skorin í miðju, í sömu hnitum. kona.glb: heil líffæri fyrir líkamann, gisnara net.
+# Stærðir: snípbolur 2,5 cm, armar og forgarðsklumbur 5,2 cm (Longhurst o.fl. 2023).
 # blender -b -P scripts/build-kven.py -- likon
 # Eining er 1 cm. Botn legs efst í y = 0, leggangaop í y = -14,8. z vísar að áhorfanda og skorið er í z = 0.
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,74 +36,96 @@ def bolga(s, Z, R, q):
     h = q * (R - e) / np.maximum(1e-3, np.sqrt(np.maximum(0, e * (2 * R - e)))); k = np.sqrt(1 + h * h)  # deilt með halla svo fallið nálgist fjarlægð
     return np.where(s[..., None] < 0, (np.abs(Z) - t[..., None]) / k[..., None], np.sqrt(np.maximum(s, 0)[..., None] ** 2 + Z ** 2))
 
-LEG = spegla([(1.3, -.08), (2.1, -.5), (2.42, -1.15), (2.3, -1.95), (1.92, -2.9), (1.5, -3.8), (1.2, -4.6), (1.13, -5.2), (1.24, -5.9), (1.3, -6.6), (1.22, -7.1), (.85, -7.45), (.32, -7.5)], (0, .03), (0, -7.42))
+LEG = spegla([(.7, .36), (1.4, .1), (2.05, -.4), (2.48, -1.15), (2.58, -1.95), (2.36, -2.8), (1.9, -3.65), (1.42, -4.45), (1.18, -5.2), (1.2, -5.9), (1.28, -6.6), (1.18, -7.1), (.8, -7.42)], (0, .45), (0, -7.52))
 HOL = spegla([(.7, -1.36), (1.28, -1.28), (1.5, -1.22), (1.36, -1.5), (.98, -2.1), (.6, -2.95), (.31, -3.8), (.13, -4.45), (.085, -4.8), (.16, -5.3), (.235, -6.0), (.18, -6.75), (.1, -7.2), (.13, -7.7)], (0, -1.42), (0, -7.75))
 UTAN = spegla([(1.2, -5.95), (1.6, -6.05), (1.86, -6.6), (1.86, -7.4), (1.7, -8.4), (1.54, -9.8), (1.46, -11.4), (1.36, -13), (1.2, -14.2), (1.08, -14.8), (1.05, -15.8)], (0, -5.9), (0, -16.2))
 INNAN = spegla([(1.32, -6.22), (1.54, -6.42), (1.58, -6.95), (1.5, -7.6), (1.36, -8.5), (1.22, -9.9), (1.15, -11.5), (1.05, -13), (.88, -14.1), (.74, -14.8), (.72, -15.9)], (0, -6.2), (0, -16.4))
 
-# ---------- Eggjaleiðari: miðlína í z = 0 ----------
-LEID = [(1.42, -1.2), (1.8, -1.04), (2.15, -.9), (2.9, -.52), (3.75, -.05), (4.6, .5), (5.2, .98), (5.85, 1.02), (6.45, 1.3), (7.15, 1.22), (7.7, .82), (8.22, .32), (8.3, -.35), (8.32, -1.0), (7.98, -1.62), (7.55, -2.1), (7.2, -2.45)]
-ML = ferill(LEID, 14); SL = np.concatenate([[0], np.cumsum(np.hypot(*(ML[1:] - ML[:-1]).T))]); ENDI = SL[14 * 14]
-print('LEID', [[round(float(c), 2) for c in ML[i]] for i in range(0, len(ML), 14)], 'lengd', round(float(ENDI - SL[28]), 1))
-gy = lambda s: bland([(0, .24), (1.2, .24), (3.2, .27), (4.6, .36), (6, .46), (8, .52), (9.6, .56), (ENDI - .9, .6), (ENDI, .86), (ENDI + 1, 1.0)], s)
-gi = lambda s: bland([(0, .06), (1.2, .075), (3, .1), (4.4, .19), (6, .31), (8, .37), (9.6, .41), (ENDI - .9, .46), (ENDI, .76), (ENDI + 1, .95)], s)
-def leidari(X, Y):
-    """Fjarlægð frá miðlínu, lengd eftir henni og hliðarfrávik (spegluð hlið fyrir x < 0)."""
-    x = np.abs(X); d = np.full(X.shape, 1e9); s = np.zeros(X.shape); h = np.zeros(X.shape)
-    for i in range(len(ML) - 1):
-        a, b = ML[i], ML[i + 1]; e = b - a; l = e @ e; t = np.clip(((x - a[0]) * e[0] + (Y - a[1]) * e[1]) / l, 0, 1); qx = x - a[0] - e[0] * t; qy = Y - a[1] - e[1] * t; n = qx * qx + qy * qy; m = n < d
-        d = np.where(m, n, d); s = np.where(m, SL[i] + t * math.sqrt(l), s); h = np.where(m, np.sign(e[0] * qy - e[1] * qx), h)
-    return np.sqrt(d), s, h
-def rorut(X, Y, Z):
-    d, s, h = leidari(X[..., 0], Y[..., 0]); r = np.sqrt(d[..., None] ** 2 + Z ** 2); return np.maximum(r - gy(s)[..., None] * (1 + .035 * np.sin(s * 5.1) + .02 * np.sin(s * 11))[..., None], (s - ENDI)[..., None])
-def rorinni(X, Y, Z):
-    # Slímhúðin liggur í löngum fellingum sem stækka út í víða hlutann.
-    d, s, h = leidari(X[..., 0], Y[..., 0]); r = np.sqrt(d[..., None] ** 2 + Z ** 2); a = np.arctan2(Z, (h * d)[..., None]); A = (stig(3.4, 6.2, s) * .3)[..., None]
-    return r - gi(s)[..., None] * (1 - A * (.5 + .5 * np.sin(a * 11 + .8 * np.sin(s * 1.7)[..., None])) * (.75 + .25 * np.sin(s * 3.1)[..., None]))
+# ---------- Eggjaleiðari: miðlína í þrívídd, upp og yfir eggjastokkinn ----------
+LEID = [(1.42, -1.2, 0), (1.85, -1.1, 0), (2.35, -1.02, 0), (3.2, -1.0, -.1), (4.1, -.85, -.25), (5.0, -.35, -.38), (5.72, .55, -.42), (5.98, 1.65, -.32), (5.62, 2.7, -.1), (4.85, 3.3, .1), (3.95, 3.35, .3), (3.25, 2.85, .4), (2.98, 2.15, .4)]
+def ferill3(P, n): return np.concatenate([ferill([p[:2] for p in P], n), ferill([(p[2], 0) for p in P], n)[:, :1]], 1)
+ML = ferill3(LEID, 14); ML[:, :2] += .05 * np.sin(np.arange(len(ML)) * .33)[:, None] * np.clip((np.arange(len(ML)) - 50) / 40, 0, 1)[:, None]
+SL = np.concatenate([[0], np.cumsum(np.linalg.norm(ML[1:] - ML[:-1], axis=1))]); ENDI = float(SL[-1])
+ein = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True)
+TL = ein(np.gradient(ML, axis=0)); NL = ein(np.array([0, 0, 1.]) - TL * TL[:, 2:3]); BL = np.cross(TL, NL)  # NL snýr að áhorfanda
+print('LEID', [[round(float(c), 2) for c in ML[i]] for i in range(0, len(ML), 14)], 'lengd', round(ENDI, 1))
+gy = lambda s: bland([(0, .24), (1.4, .24), (3.4, .27), (5, .36), (7, .46), (9, .5), (ENDI - 1, .5), (ENDI, .72)], s)
+gi = lambda s: bland([(0, .06), (1.4, .075), (3.2, .1), (4.8, .2), (7, .32), (9, .36), (ENDI - 1, .38), (ENDI, .6)], s)
+def ror(nafn, geisli, a0, a1, m, s0=0., s1=1e9, inn=False):
+    """Rör eða hálft rör eftir miðlínunni, báðum megin."""
+    v, f = [], []; I = [i for i in range(len(ML)) if s0 <= SL[i] <= s1]
+    for s in (1, -1):
+        b0 = len(v)
+        for i in I:
+            for j in range(m + 1): a = a0 + (a1 - a0) * j / m; p = ML[i] + (BL[i] * math.cos(a) + NL[i] * math.sin(a)) * geisli(SL[i], a); v.append((s * p[0], p[1], p[2]))
+        for i in range(len(I) - 1):
+            for j in range(m): q = (b0 + i * (m + 1) + j, b0 + i * (m + 1) + j + 1, b0 + (i + 1) * (m + 1) + j + 1, b0 + (i + 1) * (m + 1) + j); f.append(q if (s > 0) == inn else q[::-1])
+    return net(nafn, v, f)
+def rond(nafn, s0, s1):
+    """Skurðfletir beggja vegna við opna rörið."""
+    v, f = [], []; I = [i for i in range(len(ML)) if s0 <= SL[i] <= s1]
+    for s in (1, -1):
+        for h, a in ((1, 0.), (-1, math.pi)):
+            b0 = len(v)
+            for i in I:
+                for g in (gin(SL[i], a), gut(SL[i], a)): p = ML[i] + BL[i] * h * g; v.append((s * p[0], p[1], p[2]))
+            for i in range(len(I) - 1): q = (b0 + 2 * i, b0 + 2 * i + 1, b0 + 2 * i + 3, b0 + 2 * i + 2); f.append(q if s * h < 0 else q[::-1])
+    return net(nafn, v, f)
+gut = lambda s, a: float(gy(s)) * (1 + .035 * math.sin(s * 5.1) + .02 * math.sin(s * 11 + a * 2))
+def gin(s, a): A = .32 * float(stig(3.6, 6.4, s)); return float(gi(s)) * (1 - A * (.5 + .5 * math.sin(a * 11 + .8 * math.sin(s * 1.7))) * (.75 + .25 * math.sin(s * 3.1)))
+def leidari(X, Y, Z, fra=0, skref=2):
+    """Fjarlægð frá miðlínu og lengd eftir henni."""
+    x = np.abs(X); d = np.full(np.broadcast(X, Y, Z).shape, 1e9); s = np.zeros(d.shape); K = list(range(fra, len(ML), skref)); K += [len(ML) - 1] * (K[-1] != len(ML) - 1)
+    for i, j in zip(K, K[1:]):
+        a, b = ML[i], ML[j]; e = b - a; l = e @ e; t = np.clip(((x - a[0]) * e[0] + (Y - a[1]) * e[1] + (Z - a[2]) * e[2]) / l, 0, 1); n = (x - a[0] - e[0] * t) ** 2 + (Y - a[1] - e[1] * t) ** 2 + (Z - a[2] - e[2] * t) ** 2; m = n < d
+        d = np.where(m, n, d); s = np.where(m, SL[i] + t * math.sqrt(l), s)
+    return np.sqrt(d), s
 
-RL = lambda Y: bland([(0, 2.1), (-2, 2.1), (-3.5, 1.7), (-4.8, 1.18), (-7.6, 1.24)], Y)
+def bolur(P, q):
+    """Ávalt form úr útlínu: sporaskja í hverju þversniði og því engin brún þar sem miðlínan er. q er dýpt á móti breidd."""
+    H = P[P[:, 0] > -1e-6]; H = H[np.argsort(H[:, 1])]; T = np.linspace(H[0, 1], H[-1, 1], 400); W = np.interp(T, H[:, 1], H[:, 0]) ** 2; W = np.convolve(np.pad(W, 4, mode='edge'), np.ones(9) / 9, 'valid'); W[0] = W[-1] = 0; G = np.gradient(W, T)
+    def f(X, Y, Z):
+        y = np.clip(Y, T[0], T[-1]); w = np.interp(y, T, W); g = np.interp(y, T, G); ut = np.abs(Y - y); F = X ** 2 + (Z / q) ** 2 - w; return F / np.sqrt(4 * X ** 2 + 4 * Z ** 2 / q ** 4 + g ** 2 + .25) + ut
+    return f
+LEGB = bolur(LEG, .78); GONGB = bolur(UTAN, .66)
 def legform(X, Y, Z):
-    x, y = X[..., 0], Y[..., 0]; f = bolga(fjarl(x, y, LEG), Z, RL(y), .64); d, s, _ = leidari(x, y)
-    k = np.maximum(np.sqrt(d[..., None] ** 2 + Z ** 2) - .27, (s - 1.35)[..., None]); return smin(f, k, .5)
+    A = np.abs(X); k = np.sqrt(np.maximum(0, A - 2.35) ** 2 + (Y + 1.02 + .12 * np.maximum(0, 2.35 - A)) ** 2 + Z ** 2) - .27; return smin(LEGB(X, Y, Z), k, .55)
 def holform(X, Y, Z):
     x, y = X[..., 0], Y[..., 0]; s = fjarl(x, y, HOL); R = bland([(-1, .7), (-2.4, .6), (-3.8, .3), (-4.8, .09), (-6, .22), (-7.2, .1)], y)
     # Fellingar í leghálsgöngum ganga skáhallt út frá miðju.
     f = bolga(s, Z, R, np.where(y > -4.5, .5, .95)); f = f + (.028 * stig(-4.9, -5.3, y) * (.5 + .5 * np.sin((y - np.abs(x) * 1.1) * 26)))[..., None]
-    d, q, _ = leidari(x, y); return np.minimum(f, np.sqrt(d[..., None] ** 2 + Z ** 2) - .06)
+    A = np.abs(X); d = np.sqrt((Y - np.interp(A, [1.42, 1.85, 2.35, 2.9], [-1.2, -1.1, -1.02, -1.0])) ** 2 + Z ** 2); return np.minimum(f, np.where(A > 1.3, d - .065, 9))
 def slimform(X, Y, Z):
     # Legslíman er þykkust í botninum og endar við leghálsinn.
     x, y = X[..., 0], Y[..., 0]; th = .33 * stig(-4.75, -3.2, y) * (1 - .75 * stig(1.05, 1.6, np.abs(x))) + .012; return bolga(fjarl(x, y, HOL) - th, Z, np.full(y.shape, .9), .62)
 RG = lambda y: bland([(-6, 1.7), (-8, 1.6), (-12, 1.35), (-15, 1.0)], y)
-def gongutan(X, Y, Z): x, y = X[..., 0], Y[..., 0]; return np.maximum(bolga(fjarl(x, y, UTAN), Z, RG(y), .62), -14.8 - Y)
+def gongutan(X, Y, Z): return np.maximum(GONGB(X, Y, Z), -14.8 - Y)
 def gonginnan(X, Y, Z):
     x, y = X[..., 0], Y[..., 0]; n = np.sin(x * 2.1 + 1.3 * np.sin(y * 1.1)) * .5; rif = (.5 + .5 * np.sin((y + n * .3) * 7.6)) ** 1.6 * (.65 + .35 * np.sin(x * 4.6 + y * 1.9)); A = stig(-7.7, -8.6, y) * (1 - .5 * stig(-13.4, -14.6, y)) * (1 - stig(.95, 1.4, np.abs(x)))
     return bolga(fjarl(x, y, INNAN), Z, RG(y) * .86, .56) + (A * rif * .16)[..., None]
 
 # ---------- Eggjastokkur með eggbúum ----------
-OX, OY, OH = 5.35, -1.55, -.2; oc, os_ = math.cos(OH), math.sin(OH)
+OX, OY, OH = 4.3, 1.15, 1.66; oc, os_ = math.cos(OH), math.sin(OH)
 o2h = lambda a, b: (OX + a * oc - b * os_, OY + a * os_ + b * oc)
 # (langs, þvers, dýpt, geisli, veggur): frumeggbú yst, stærri með holi, eitt þroskað við yfirborðið
-BU = [(-.95, .38, -.05, .1, .04), (-.55, .52, -.02, .13, .05), (-.1, .5, -.05, .17, .055), (.42, .36, -.04, .25, .06), (-1.0, -.08, -.04, .15, .05), (-.2, -.5, -.03, .12, .045)]
-THR = (1.02, .3, 0, .42, .07); GUL = (-.42, -.12, -.06, .36)
+BU = [(-1.1, .3, -.05, .1, .04), (-.75, .52, -.02, .13, .05), (-.25, .62, -.05, .17, .055), (.8, -.42, -.04, .22, .06), (-1.1, -.15, -.04, .14, .05), (.25, -.62, -.03, .13, .045), (-.35, -.6, -.03, .11, .04)]
+THR = (.72, .42, 0, .43, .07); GUL = (-.35, -.05, -.06, .4)
 def kula(X, Y, Z, s, a, b, z, r): x, y = o2h(a, b); return np.sqrt((X - s * x) ** 2 + (Y - y) ** 2 + (Z - z) ** 2) - r
 def stokkur(s, X, Y, Z):
-    x = s * X - OX; y = Y - OY; a = x * oc + y * os_; b = -x * os_ + y * oc; w = .82 * (1 - .1 * a); f = (np.sqrt((a / 1.55) ** 2 + (b / w) ** 2 + (Z / .72) ** 2) - 1) * .75
-    hr = .035 * np.sin(a * 5.3 + 1.7 * np.sin(b * 3.1)) * np.sin(b * 6.1 + 2 * np.sin(Z * 4) + a) ; return smin(f + hr, kula(X, Y, Z, s, *THR[:3], .4), .25)
+    x = s * X - OX; y = Y - OY; a = x * oc + y * os_; b = -x * os_ + y * oc; w = .92 * (1 - .1 * a); f = (np.sqrt((a / 1.55) ** 2 + (b / w) ** 2 + (Z / .82) ** 2) - 1) * .8
+    hr = .03 * np.sin(a * 9 + 2 * np.sin(Z * 5)) * np.sin(b * 8 + Z * 7 + a * 2) + .055 * np.sin(a * 5.3 + 1.7 * np.sin(b * 3.1)) * np.sin(b * 6.1 + 2 * np.sin(Z * 4) + a) ; return smin(f + hr, kula(X, Y, Z, s, *THR[:3], .4), .25)
 
 # ---------- Kögur: blöð sem breiða úr sér frá opi trektarinnar ----------
 def fingur(s):
-    e = np.array([*ML[14 * 14], 0]); t = ML[14 * 14] - ML[14 * 14 - 6]; t = np.array([*(t / np.hypot(*t)), 0]); m = np.array([-t[1], t[0], 0]); z = np.array([0, 0, 1.]); u = []; n = 19
+    e, t, m, z = ML[-1], TL[-1], BL[-1], NL[-1]; u = []; n = 17
     for i in range(n):
-        w = i / n * 2 * math.pi + .1; r = m * math.cos(w) + z * math.sin(w);
-        if r[2] > .5: continue
-        l = .75 + .5 * random.random(); sv = random.random() * 6; lang = r @ np.array([-1, .1, 0]) > .8
-        P = [e - t * .5 + r * .5, e + r * .74, e + t * .3 * l + r * (.95 + .1 * l), e + t * .72 * l + r * (1.08 + .12 * math.sin(sv)), e + t * 1.12 * l + r * (1.0 + .2 * math.sin(sv + 1)) + np.array([0, .08 * math.sin(sv), -.12])]
-        if lang: P = [e - t * .5 + r * .5, e + r * .74, np.array([6.95, -1.75, -.1]), np.array([6.6, -1.62, -.1])]  # eggjastokkskögrið nær að stokknum
-        hlid = np.cross(t, r); u.append((ferill([p * np.array([s, 1, 1]) for p in P], 6), hlid * np.array([s, 1, 1]), .5 + .5 * random.random()))
+        w = i / n * 2 * math.pi + .1; r = m * math.cos(w) + z * math.sin(w); l = .7 + .55 * random.random(); sv = random.random() * 6; hall = np.array([.3, -.1, 0])  # hallast að eggjastokknum
+        P = [e - t * .5 + r * .42, e + r * .62, e + t * .32 * l + r * (.86 + .1 * l), e + t * .74 * l + r * (1.0 + .12 * math.sin(sv)) + hall * .4, e + t * 1.12 * l + r * (.95 + .2 * math.sin(sv + 1)) + hall]
+        hlid = np.cross(t, r); u.append((ferill3([tuple(p) for p in P], 6) * np.array([s, 1, 1]), hlid * np.array([s, 1, 1]), .5 + .5 * random.random()))
     return u
 FG = {s: fingur(s) for s in (1, -1)}
 def kogurform(s, X, Y, Z):
-    f = np.maximum(rorut(X, Y, Z), -rorinni(X, Y, Z)); d2, q, _ = leidari(X[..., 0], Y[..., 0]); f = np.maximum(f, (ENDI - .75 - q)[..., None]); f = np.where(s * X > 0, f, 9)
+    d, q = leidari(X, Y, Z, 126, 3); f = np.maximum(np.maximum(d - gy(q), gi(q) - d), ENDI - 1.0 - q); e, t = ML[-1], TL[-1]; f = np.maximum(f, (s * X - e[0]) * t[0] + (Y - e[1]) * t[1] + (Z - e[2]) * t[2]); f = np.where(s * X > 0, f, 9)
     for P, h, k in FG[s]:
         n = len(P) - 1
         for i in range(n):
@@ -128,54 +151,75 @@ def skipta(o, nafn):
 def halft(nafn, f, mn, mx, h, hyrn): return skipta(svid(nafn, f, mn, (*mx[:2], .2), h, hyrn), nafn)
 frad = lambda f, *g: (lambda X, Y, Z: np.maximum.reduce([f(X, Y, Z)] + [-k(X, Y, Z) for k in g]))
 E = .012
-halft('leg', frad(legform, slimform, holform), (-3.3, -7.9, -1.6), (3.3, .4, 0), .04, 34000)
+halft('leg', frad(legform, slimform, holform), (-3.3, -7.9, -2.3), (3.3, .8, 0), .04, 34000)
 halft('slima', frad(slimform, holform), (-2.1, -5.4, -1), (2.1, -.7, 0), .028, 20000)
 halft('leggong', frad(gongutan, gonginnan, lambda X, Y, Z: legform(X, Y, Z) - E), (-2.3, -15.1, -1.4), (2.3, -5.5, 0), .04, 44000)
-halft('leidarar', frad(rorut, rorinni, lambda X, Y, Z: legform(X, Y, Z) - E, lambda X, Y, Z: (ENDI - .74 - leidari(X[..., 0], Y[..., 0])[1])[..., None] + Z * 0), (-9.3, -3.0, -1.1), (9.3, 2.1, 0), .036, 70000)
+SB = 1.02; SE = ENDI - .9
+ror('leidarar', gut, math.pi, 2 * math.pi, 18, SB, SE); o = ror('leidarar_inn', gin, math.pi, 2 * math.pi, 44, SB, SE, True); rond('leidarar_flotur', SB, SE)
+ror('leidarar_heilir', gut, 0, 2 * math.pi, 30, .75, SE)
 def baedi(nafn, f, mn, mx, h, hyrn, skorid=True):
     u = []
     for s in (1, -1):
         a, b = sorted((s * mn[0], s * mx[0])); u.append(svid(nafn + str(s), lambda X, Y, Z: f(s, X, Y, Z), (a, mn[1], mn[2]), (b, mx[1], .45 if skorid else mx[2]), h, hyrn))
     return sameina(nafn, u)
 hol = lambda s, X, Y, Z: np.minimum.reduce([kula(X, Y, Z, s, *q[:4]) for q in BU + [THR]] + [kula(X, Y, Z, s, *GUL)])
-skipta(baedi('stokkur', lambda s, X, Y, Z: np.maximum(stokkur(s, X, Y, Z), -hol(s, X, Y, Z)), (3.5, -2.8, -1.1), (7.4, -.3, 0), .032, 12000), 'stokkur')
-skipta(baedi('eggbu', lambda s, X, Y, Z: np.minimum.reduce([np.maximum(kula(X, Y, Z, s, *q[:4]), -kula(X, Y, Z, s, *q[:3], q[3] - q[4])) for q in BU + [THR]]), (3.5, -2.8, -.7), (7.4, -.3, 0), .02, 9000), 'eggbu')
+skipta(baedi('stokkur', lambda s, X, Y, Z: np.maximum(stokkur(s, X, Y, Z), -hol(s, X, Y, Z)), (2.8, -.8, -1.1), (5.7, 3.1, 0), .032, 12000), 'stokkur')
+skipta(baedi('eggbu', lambda s, X, Y, Z: np.minimum.reduce([np.maximum(kula(X, Y, Z, s, *q[:4]), -kula(X, Y, Z, s, *q[:3], q[3] - q[4])) for q in BU + [THR]]), (2.8, -.8, -.7), (5.7, 3.1, 0), .02, 9000), 'eggbu')
 def gulbu(s, X, Y, Z): x, y = o2h(GUL[0], GUL[1]); a = np.arctan2(Y - y, s * X - x); return kula(X, Y, Z, s, *GUL), kula(X, Y, Z, s, *GUL[:3], .17) + .05 * np.sin(a * 7)
-skipta(baedi('gulbu', lambda s, X, Y, Z: np.maximum(gulbu(s, X, Y, Z)[0], -gulbu(s, X, Y, Z)[1]), (4.3, -2.3, -.6), (5.6, -1.0, 0), .02, 3000), 'gulbu')
-baedi('kogur', lambda s, X, Y, Z: np.maximum(kogurform(s, X, Y, Z), Z - .3 * stig(ENDI - .1, ENDI + .3, leidari(X[..., 0], Y[..., 0])[1])[..., None]), (5.9, -4.2, -1.7), (9.7, -.2, .5), .034, 26000, False)
+skipta(baedi('gulbu', lambda s, X, Y, Z: np.maximum(gulbu(s, X, Y, Z)[0], -gulbu(s, X, Y, Z)[1]), (3.6, .1, -.7), (5.1, 1.6, 0), .02, 3000), 'gulbu')
+KG = ((1.2, -.2, -1.1), (4.9, 3.9, 1.9))
+baedi('kogur', kogurform, *KG, .034, 30000, False)
 
-# Bönd og æðar aftan við. Breiðbandið er þunn himna frá legi út að mjaðmagrind.
-U, F = [], []; NA, NB = 90, 34
-for s in (1, -1):
-    b0 = len(U); T = ferill([(1.9, -1.0), (3.2, -.35), (4.7, .5), (6.3, 1.15), (7.5, .85), (8.1, .2), (8.25, -.9)], 20); B = ferill([(1.0, -5.7), (1.7, -5.9), (2.9, -5.6), (4.4, -4.9), (6.0, -4.0), (7.4, -2.9), (8.2, -1.6)], 20)
-    for i in range(NA + 1):
-        p, q = [K[int(round(i / NA * (len(K) - 1)))] for K in (T, B)]
-        for j in range(NB + 1): t = j / NB; x, y = p + (q - p) * t; U.append((s * x, y, -.62 - .3 * math.sin(t * 3.14) - .07 * math.sin(x * 2.3 + y * 1.4)))
-    F += [tuple(b0 + k for k in ((i * (NB + 1) + j), (i * (NB + 1) + j + 1), ((i + 1) * (NB + 1) + j + 1), ((i + 1) * (NB + 1) + j))[::s]) for i in range(NA) for j in range(NB)]
-net('breidband', U, F)
-def aedar(nafn, z, r, faersla, frae):
-    random.seed(frae); L0 = []; q = lambda P: [(s * (x + faersla), y - faersla * .4, z - .05 * math.sin(x * 3)) for x, y in P]
+# ---------- Heil líffæri, æðar og snípur ----------
+def heilt(h, n):
+    leg = svid('leg_heilt', legform, (-3.6, -7.9, -2.4), (3.6, .9, 2.4), h, n)
+    svid('leggong_heil', frad(lambda X, Y, Z: gongutan(X, Y, Z) + .03 * np.sin(Y * 5 + np.sin(X * 3)) * stig(-7, -8.5, Y), gonginnan), (-2.3, -15.1, -1.5), (2.3, -5.5, 1.5), h, n)
+    return leg, baedi('stokkur_heill', stokkur, (2.8, -.8, -1.2), (5.7, 3.1, 1.2), h, n, False)
+leg, stk = heilt(.05, 26000)
+def hylki(X, Y, Z, P):
+    """Mjúk samsetning kúluhylkja með breytilegum geisla: (x, y, z, r)."""
+    f = np.full(X.shape, 9.)
+    for (*a, ra), (*b, rb) in zip(P, P[1:]):
+        a, b = np.array(a), np.array(b); e = b - a; t = np.clip(((X - a[0]) * e[0] + (Y - a[1]) * e[1] + (Z - a[2]) * e[2]) / (e @ e), 0, 1); f = smin(f, np.sqrt((X - a[0] - e[0] * t) ** 2 + (Y - a[1] - e[1] * t) ** 2 + (Z - a[2] - e[2] * t) ** 2) - (ra + (rb - ra) * t * t * (3 - 2 * t)), .12)
+    return f
+ARMUR = [(0, -13.3, 1.2, .4), (.8, -13.35, 1.05, .43), (2.0, -13.8, .55, .4), (3.1, -14.5, -.05, .32), (4.1, -15.4, -.7, .16)]
+BOLUR = [(0, -13.3, 1.2, .42), (0, -13.15, 1.75, .45), (0, -13.7, 2.15, .43), (0, -14.5, 2.1, .33), (0, -14.72, 2.05, .3)]
+KLUMBA = [(.22, -13.95, 1.35, .16), (.85, -14.1, 1.15, .32), (1.5, -14.7, .8, .5), (1.7, -15.5, .3, .54), (1.4, -16.2, -.05, .42), (1.05, -16.5, -.15, .22)]
+svid('snipur', lambda X, Y, Z: smin(hylki(np.abs(X), Y, Z, ARMUR), hylki(X, Y, Z, BOLUR), .2), (-4.7, -16, -1.3), (4.7, -12.4, 2.9), .045, 14000)
+svid('klumbur', lambda X, Y, Z: hylki(np.abs(X), Y, Z, KLUMBA), (-2.6, -17.1, -1), (2.6, -13.5, 2), .045, 8000)
+
+def yfirbord(o): T = tre(o); return lambda p, r: (lambda c, n: c + n * r)(*T.find_nearest(Vector(p))[:2])
+def aedar(nafn, frae, r, hlidrun, net_r):
+    """Stofnar beggja vegna og net yfir legbolnum."""
+    random.seed(frae); L0, L1, h = [], [], hlidrun; K = yfirbord(leg)
     for s in (1, -1):
-        # Legæð hlykkjast upp með leginu og mætir eggjastokksæðinni undir eggjaleiðaranum.
-        LA = [(3.6, -5.35), (2.6, -5.3), (1.75, -5.15)] + [(bland([(-5, 1.45), (-4, 1.72), (-3, 2.2), (-2, 2.62), (-1.4, 2.7)], y) + .13 * math.sin(y * 7.5), y) for y in np.linspace(-4.8, -1.5, 22)] + [(3.1, -1.2), (3.9, -.95), (4.6, -.55), (5.5, -.2), (6.4, -.1), (7.3, -.55), (7.9, -1.5), (8.6, -2.0), (9.2, -1.75)]
-        L0.append(rofi('a', q(LA), lambda u: r * (1 - .35 * math.sin(u * 3.14)) * min(1, .1 + u * 9, .1 + (1 - u) * 9), 8, 4))
-        for x, y, x1, y1 in [(3.4, -1.1, 3.5, -.35), (4.2, -.8, 4.35, .15), (5.0, -.38, 5.1, .7), (5.8, -.15, 6.0, .85), (6.6, -.15, 6.8, .95), (7.3, -.55, 7.85, .35), (4.3, -.75, 4.7, -1.1), (5.3, -.25, 5.3, -.9), (6.2, -.1, 6.0, -.85), (2.2, -3, 1.7, -2.8), (2.55, -2.1, 2.0, -1.8), (1.7, -4, 1.3, -3.9)]:
-            m = ((x + x1) / 2 + .12 * (random.random() - .5), (y + y1) / 2 + .1 * random.random()); L0.append(rofi('a', q([(x, y), m, (x1, y1)]), lambda u: r * (.55 - .25 * u), 6, 5))
-    return sameina(nafn, L0)
-aedar('slagaedar', -.42, .075, 0, 1); aedar('blaaedar', -.5, .1, .2, 2)
-sameina('stokkbond', [rofi('b', [(s * 2.2, -1.5, -.35), (s * 2.7, -1.68, -.3), (s * 3.4, -1.6, -.28), (s * 4.0, -1.35, -.3)], .13, 14) for s in (1, -1)])
+        q = lambda P, d=0: [(s * x, y, z) for x, y, z in P]
+        # Legæð kemur inn við leghálsinn og hlykkjast upp með hlið legsins að eggjaleiðaranum.
+        LA = [(5.6, -2.6 - h, -.9), (4.3, -4.2 - h, -.7), (2.9, -5.25 - h, -.45), (1.75, -5.3 - h, -.25)]
+        for i in range(24): y = -4.9 + i * .155; c = K((s * 4, y, -.12), r * .9); LA.append((abs(c.x) + h * .55 + .09 * math.sin(i * 1.45 + h * 9), y, -.14 - h * .5 + .1 * math.cos(i * 1.45)))
+        LA += [(2.95, -1.42 - h * .5, -.2), (3.7, -1.3 - h * .5, -.3), (4.6, -.95 - h * .5, -.4)]; L0.append(rofi('a', q(LA), lambda u: r * (1 - .45 * u) * min(1, .5 + u * 60), 9, 4))
+        # Eggjastokksæð kemur að ofan og utan, með hlykkjum til stokksins og leiðarans.
+        ES = [(7.4 + h, 4.6, -1.1), (7.0 + h, 3.2, -1.0), (6.75 + h, 1.8, -.95), (6.3 + h, .6, -.9), (5.6 + h * .5, -.1, -.75), (4.9, -.5 - h * .6, -.55), (4.6, -.95 - h * .5, -.4)]; ES = [tuple(p) for p in ferill3(ES, 5)]; ES = [(x + .1 * math.sin(i * 1.3), y, z + .08 * math.cos(i * 1.3)) for i, (x, y, z) in enumerate(ES)]; L0.append(rofi('a', q(ES), lambda u: r * .85 * min(1, .15 + u * 10), 8, 3))
+        for i in range(13):
+            a = ES[6 + int(i * 1.7)]; b = ML[int(40 + (13 - i) * 6)] if i % 2 else np.array([4.95 + .25 * random.random(), .1 + (13 - i) * .15, -.35]); m = [(a[k] + b[k]) / 2 + .22 * (random.random() - .5) for k in range(3)]; m2 = [(m[k] + b[k]) / 2 + .16 * (random.random() - .5) for k in range(3)]; L0.append(rofi('a', q([a, m, m2, tuple(b)]), lambda u: r * (.45 - .2 * u), 6, 6))
+        L1.append(rofi('a', q([(1.75, -5.3 - h, -.25)] + [(1.98 + h * .6 - .05 * i + .07 * math.sin(i * 1.7 + h * 9), -6.1 - h * .5 - i * .62, -.3 + .06 * math.cos(i * 1.7)) for i in range(13)]), lambda u: r * (.55 - .35 * u), 7, 4))
+    stofn = sameina(nafn, L0)
+    U = [((s * 2.6, y, z), (-s, .25 * math.sin(y * 5 + z), 0)) for s in (-1, 1) for z in (.35, -.35) for y in [.35 * z / .35 - .95 - h, -1.35 - h, -2.0 - h, -2.7 - h, -3.4 - h, -4.2 - h]]
+    GU = [((s * 1.9, y - h, z), (-s, -.3, 0)) for s in (-1, 1) for z in (.3, -.3) for y in (-6.6, -8.4, -10.2, -12)]
+    # Greinar framan á leggöngum fylgja netinu því þær eiga ekki við í skorna líkaninu.
+    sameina(nafn + '_net', [aedanet(nafn + '_n', leg, U, net_r, .15, 24, 2, .95, .25), aedanet(nafn + '_g', D.objects['leggong_heil'], GU, net_r * .7, .14, 13, 2, 1.0, .25)] + L1); return stofn
+aedar('slagaedar', 1, .1, 0, .05); aedar('blaaedar', 2, .125, .26, .072)
+sameina('stokkbond', [rofi('b', [(s * 2.3, -1.45, -.35), (s * 3.0, -1.35, -.32), (s * 3.75, -.9, -.2), (s * 4.25, -.25, -.05)], .15, 14) for s in (1, -1)])
 bpy.ops.export_scene.gltf(filepath=UT + '/kven.glb', export_format='GLB', export_yup=False, export_materials='NONE', export_texcoords=False); print('BUID kven', sum(len(o.data.polygons) for o in D.objects), [(o.name, len(o.data.polygons)) for o in D.objects])
 
 # ---------- Heil líffæri fyrir líkamann ----------
+HALDA = {'stokkbond': 'stokkbond', 'leidarar_heilir': 'eggjaleidarar'}
 for o in list(D.objects):
-    if o.name != 'stokkbond': D.objects.remove(o)
-for v in D.objects['stokkbond'].data.vertices: v.co.z += .28
-random.seed(8)
-leg = svid('leg', legform, (-3.3, -7.9, -1.6), (3.3, .4, 1.6), .06, 14000); fraga(leg, [(.03, 1.3)], 14000)
-svid('leggong', frad(gongutan, gonginnan, lambda X, Y, Z: legform(X, Y, Z) - E), (-2.3, -15.1, -1.4), (2.3, -5.5, 1.4), .07, 12000)
-leid = svid('eggjaleidarar', frad(rorut, rorinni, lambda X, Y, Z: legform(X, Y, Z) - E, lambda X, Y, Z: (ENDI - .74 - leidari(X[..., 0], Y[..., 0])[1])[..., None] + Z * 0), (-9.3, -3.0, -1.1), (9.3, 2.1, 1.1), .06, 16000)
-kog = baedi('kogur', kogurform, (5.9, -4.2, -1.7), (9.7, -.2, 1.4), .05, 7000, False)
-stk = baedi('eggjastokkar', stokkur, (3.5, -2.8, -1.1), (7.4, -.3, 1.1), .05, 7000, False)
-aedanet('legaedar', leg, [((s * 1.2, -5.6, .3 * k), (s * .1, 1, .2 * k)) for s in (-1, 1) for k in (-1, 1)] + [((s * 2.2, -1.8, .3), (-s * .6, -.5, .4)) for s in (-1, 1)], .06, .17, 26, 3)
-aedanet('stokkaedar', stk, [((s * 4.4, -1.5, .3), (s, .2, .3)) for s in (-1, 1)] + [((s * 4.4, -1.5, -.3), (s, .2, -.3)) for s in (-1, 1)], .035, .09, 20, 3)
+    if o.name not in HALDA: D.objects.remove(o)
+for a, b in HALDA.items(): D.objects[a].name = b
+random.seed(8); leg, stk = heilt(.075, 11000)
+for a, b in (('leg_heilt', 'leg'), ('leggong_heil', 'leggong'), ('stokkur_heill', 'eggjastokkar')): D.objects[a].name = b
+baedi('kogur', kogurform, *KG, .055, 8000, False)
+aedanet('legaedar', leg, [((s * 1.2, -5.6, .3 * k), (s * .1, 1, .2 * k)) for s in (-1, 1) for k in (-1, 1)] + [((s * 2.5, -1.8, .3), (-s * .6, -.5, .4)) for s in (-1, 1)], .055, .17, 24, 3)
+aedanet('stokkaedar', stk, [((s * 4.5, -.3, .3 * k), (0, 1, .1)) for s in (-1, 1) for k in (-1, 1)], .035, .1, 20, 3)
 vista(UT + '/kona.glb')

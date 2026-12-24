@@ -210,3 +210,5 @@ label.styrkur input { width: 100%; }
 .appspjald h2 { margin: 0; font: 700 18px/1.2 var(--titill); } .appspjald h2:not(:first-child) { margin-top: 10px; } .appspjald p { margin: 0; font: 15px/1.45 var(--titill); color: #e2c8c2; }
 .appmaelir { display: block; width: 100%; height: 6px; border-radius: 3px; background: rgba(255, 225, 215, .16); overflow: hidden; } .appmaelir u { display: block; height: 100%; background: #ffc45a; transition: width .3s; }
 @media (max-width: 760px) { .appid { right: 16px; top: 76px; } }
+/* Í síma er smellt beint á heitin á líkaninu og listinn hylur þá ekki myndina. */
+@media (max-width: 759px) { .kirtlaval.breidur { display: none; } }

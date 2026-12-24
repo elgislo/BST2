@@ -14,6 +14,23 @@ export const SAD: T[] = [
   { t: 'Leg', h: 'Þröngt í gegnum leghálsinn', x: 'Sáðfrumurnar synda með halanum. Samdrættir í leginu hjálpa þeim upp. Flestar deyja á leiðinni.', b: '565' },
   { t: 'Eggjaleiðari', h: 'Um 200 ná alla leið', x: 'Hér verður frjóvgun, oftast innan 12 til 24 klukkustunda eftir egglos. Aðeins ein sáðfruma kemst inn í eggið.', b: '565, 566' },
 ]
+type P = [number, number, number]
+/** Hlutar kvenlíffæranna. u: merki á heila líkaninu, s: merki á því skorna, h: hliðrun merkis. */
+export const KVEN: { id: string; n: string; x: string; b: string; r?: string[]; u?: [P, number]; s?: [P, number] }[] = [
+  { id: 'leg', n: 'Leg', x: 'Eins og pera á hvolfi, milli þvagblöðru og endaþarms. Botninn er hvelfingin ofan við eggjaleiðarana. Bolurinn mjókkar niður að leghálsinum. Fóstrið vex hér.', b: '548', u: [[-0.9, -2.2, 1.3], -150], s: [[-1.9, -2.6, 0.1], -120] },
+  { id: 'slima', n: 'Legslíma', x: 'Slímhúðin innst í leginu. Kirtlar í henni næra sáðfrumur og okfrumu. Hún nærir fóstur en losnar annars við blæðingar.', b: '548', s: [[0.75, -1.75, 0.1], 150] },
+  { id: 'vodvi', n: 'Vöðvalag', x: 'Sléttur vöðvi sem er megnið af legveggnum. Samdrættir hans hjálpa til við að ýta barninu út í fæðingu.', b: '548', s: [[-1.35, -4, 0.1], -130] },
+  { id: 'leghals', n: 'Legháls', x: 'Þröngi hlutinn neðst á leginu. Hann opnast út í leggöngin.', b: '548', u: [[0.75, -5.9, 0.6], 150], s: [[0.75, -6.6, 0.1], 130] },
+  { id: 'leidari', n: 'Eggjaleiðari', x: 'Tengist efra horni legsins og sveigir út að eggjastokknum. Ysti hlutinn er eins og trekt. Bifhár og vöðvar flytja eggið í átt að leginu.', b: '546', u: [[5.75, 2.3, 0.2], 40], s: [[5.25, 3.3, 0.1], 60] },
+  { id: 'kogur', n: 'Kögur', x: 'Fingur á trektinni sem lykja um þroskaða eggbúið rétt fyrir egglos. Hreyfing þeirra sópar egginu inn í eggjaleiðarann.', b: '546', u: [[-2.7, 1.9, 0.8], -110], s: [[-2.7, 1.9, 0.8], -110] },
+  { id: 'stokkur', n: 'Eggjastokkur', x: 'Á stærð og í laginu eins og mandla. Einn er hvorum megin í mjaðmagrindinni. Hér þroskast eggin og kvenhormónin myndast.', b: '544, 546', u: [[4.5, 0.6, 0.6], 110], s: [[-4.75, 0.35, 0.1], -120] },
+  { id: 'eggbu', n: 'Eggbú', x: 'Hvert eggbú geymir eina eggmóðurfrumu. Oftast nær aðeins eitt fullum þroska í hverjum hring og springur við egglos.', b: '546', s: [[3.85, 1.95, 0.1], 160] },
+  { id: 'gulbu', n: 'Gulbú', x: 'Tómt eggbúið verður að gulbúi eftir egglos. Það myndar prógesterón, estrógen, relaxín og inhibín.', b: '553', s: [[4.45, 0.75, 0.1], 110] },
+  { id: 'bond', n: 'Eggjastokksband', x: 'Bönd halda eggjastokkunum á sínum stað. Þetta tengir eggjastokkinn við legið.', b: '544', u: [[-3.1, -1.3, -0.1], -150] },
+  { id: 'aedar', n: 'Æðar', x: 'Slagæðar eru rauðar og bláæðar bláar. Legslagæðin kemur oftast úr innri mjaðmarslagæð (a. iliaca interna). Þegar prógesterón og estrógen falla herpast slagæðar legsins og blæðingar hefjast.', b: '553', r: ['ostrowski'], u: [[-2.6, -3.9, -0.1], -110] },
+  { id: 'leggong', n: 'Leggöng', x: 'Göng úr vöðva og slímhúð frá leghálsinum út úr líkamanum. Hvelfing þeirra lykur um leghálsinn. Súrt umhverfi hamlar bakteríum.', b: '548', u: [[1.2, -10.4, 0.6], 110], s: [[1.3, -10.8, 0.1], 110] },
+  { id: 'snipur', n: 'Snípur', x: 'Úr risvef sem stækkar við örvun. Aðeins fremsti hlutinn (glans) sést utan frá. Inni í líkamanum eru tveir armar (crura), um 5 cm hvor. Tvær klumbur (bulbi vestibuli) liggja til hliðar við þvagrás og leggöng.', b: '548, 549', r: ['longhurst', 'oconnell'], u: [[0.35, -14, 2.4], 130] },
+]
 export const EGG: T[] = [
   { t: 'Ævin', h: '', x: '', b: '' },
   { t: 'Egglos', h: 'Kögrið grípur eggið', x: 'Eggbúið springur og eggið losnar. Kögrið sópar því inn í eggjaleiðarann. Bifhár og vöðvar flytja það áfram.', b: '546' },

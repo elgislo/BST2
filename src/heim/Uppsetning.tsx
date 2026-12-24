@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 interface Bod extends Event { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
 let bod: Bod | null = null
 /** Heildarstærð efnisins í MB. */
-const STAERD = 25
+const STAERD = 26
 const hlusta = new Set<() => void>()
 const app = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true
 
