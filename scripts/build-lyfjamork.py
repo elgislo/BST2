@@ -115,6 +115,10 @@ if vill('ondansetron'):
 if vill('loperamid'):
     # P-glýkóprótein úr mönnum, dælan sem hendir lóperamíði út úr æðaveggnum í heilanum. Aðeins sneitt af framhliðinni. Merkta sameindin er ATP, ekki lyfið.
     A = [a for a in upp(lesa('opm_6c0v.pdb')) if a[2] == 'A' and (a[5] or a[1] == 'ATP')]; gera('loperamid', A, lambda a: a[1] == 'ATP', fram=14, skali=0.6)
+if vill('levodopa'):
+    # DOPA-dekarboxýlasi úr mönnum með karbídópa. Virka einingin er tvíliða og hvarfstaðurinn á mótum keðjanna. Skráin er líffræðileg samsetning 9GNS með seinni keðjuna nefnda B.
+    A = [a for a in lesa('9GNS_ab.pdb') if a[5] or (a[1] in ('142', 'PLP'))]; er = lambda a: a[1] == '142' and a[2] == 'A'
+    gera('levodopa', [a for a in A if a[5] or er(a)], er, himna=False, skali=0.75, fram=0.6, auka=-70)
 if vill('famotidin'):
     # H2-viðtaki úr mönnum með famótidíni, í óvirkri lögun. Mótefnisbútarnir (C, H, L) voru hjálpartæki í tilrauninni.
     A = [a for a in upp(lesa('opm_7ul3.pdb')) if a[2] == 'A' and (a[5] or a[1] == 'FO9')]; gera('famotidin', A, lambda a: a[1] == 'FO9', auka=0)
