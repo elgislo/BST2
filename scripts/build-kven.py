@@ -1,4 +1,4 @@
-# Innri kynfæri konu. Mótað hér frá grunni eftir lýsingu bókarinnar, engin mynd eða líkan að baki.
+# Innri kynfæri konu. Mótað hér frá grunni eftir lýsingu bókarinnar og mældum hlutföllum. Heila útlitið er eigin uppsetning: leiðarar og stokkar halla út og eru ekki spegilmynd, æðarnar liggja í bogum.
 # kven.glb: heil líffæri og sömu líffæri skorin í miðju, í sömu hnitum. kona.glb: heil líffæri fyrir líkamann, gisnara net.
 # Stærðir: snípbolur 2,5 cm, armar og forgarðsklumbur 5,2 cm (Longhurst o.fl. 2023).
 # blender -b -P scripts/build-kven.py -- likon
@@ -210,9 +210,9 @@ hlid('endatharmur_h', lambda X, Y, Z: np.maximum(np.maximum(np.maximum(hylki(X, 
 hlid('sambryskja_h', lambda X, Y, Z: kulubolur(X, Y, Z, (0, -11.4, 4.75), (1.9, 1.95, .8), .45), (-2.2, -13.8, 3), (0, -9, 6.6), .06, 5000)
 
 def yfirbord(o): T = tre(o); return lambda p, r: (lambda c, n: c + n * r)(*T.find_nearest(Vector(p))[:2])
-def aedar(nafn, frae, r, hlidrun, net_r):
-    """Stofnar beggja vegna og net yfir legbolnum."""
-    random.seed(frae); L0, L1, h = [], [], hlidrun; K = yfirbord(leg)
+def aedar(nafn, frae, r, hlidrun):
+    """Stofnar beggja vegna, fyrir skorna líkanið."""
+    random.seed(frae); L0, h = [], hlidrun; K = yfirbord(leg)
     for s in (1, -1):
         q = lambda P, d=0: [(s * x, y, z) for x, y, z in P]
         # Legæð kemur inn við leghálsinn og hlykkjast upp með hlið legsins að eggjaleiðaranum.
@@ -223,26 +223,67 @@ def aedar(nafn, frae, r, hlidrun, net_r):
         ES = [(7.4 + h, 4.6, -1.1), (7.0 + h, 3.2, -1.0), (6.75 + h, 1.8, -.95), (6.3 + h, .6, -.9), (5.6 + h * .5, -.1, -.75), (4.9, -.5 - h * .6, -.55), (4.6, -.95 - h * .5, -.4)]; ES = [tuple(p) for p in ferill3(ES, 5)]; ES = [(x + .1 * math.sin(i * 1.3), y, z + .08 * math.cos(i * 1.3)) for i, (x, y, z) in enumerate(ES)]; L0.append(rofi('a', q(ES), lambda u: r * .85 * min(1, .15 + u * 10), 8, 3))
         for i in range(13):
             a = ES[6 + int(i * 1.7)]; b = ML[int(40 + (13 - i) * 6)] if i % 2 else np.array([4.95 + .25 * random.random(), .1 + (13 - i) * .15, -.35]); m = [(a[k] + b[k]) / 2 + .22 * (random.random() - .5) for k in range(3)]; m2 = [(m[k] + b[k]) / 2 + .16 * (random.random() - .5) for k in range(3)]; L0.append(rofi('a', q([a, m, m2, tuple(b)]), lambda u: r * (.45 - .2 * u), 6, 6))
-        L1.append(rofi('a', q([(1.75, -5.3 - h, -.25)] + [(1.98 + h * .6 - .05 * i + .07 * math.sin(i * 1.7 + h * 9), -6.1 - h * .5 - i * .62, -.3 + .06 * math.cos(i * 1.7)) for i in range(13)]), lambda u: r * (.55 - .35 * u), 7, 4))
-    stofn = sameina(nafn, L0)
-    U = [((s * 2.6, y, z), (-s, .25 * math.sin(y * 5 + z), 0)) for s in (-1, 1) for z in (.35, -.35) for y in [.35 * z / .35 - .95 - h, -1.35 - h, -2.0 - h, -2.7 - h, -3.4 - h, -4.2 - h]]
-    GU = [((s * 1.9, y - h, z), (-s, -.3, 0)) for s in (-1, 1) for z in (.3, -.3) for y in (-6.6, -8.4, -10.2, -12)]
-    # Greinar framan á leggöngum fylgja netinu því þær eiga ekki við í skorna líkaninu.
-    sameina(nafn + '_net', [aedanet(nafn + '_n', leg, U, net_r, .15, 24, 2, .95, .25), aedanet(nafn + '_g', D.objects['leggong_heil'], GU, net_r * .7, .14, 13, 2, 1.0, .25)] + L1); return stofn
-aedar('slagaedar', 1, .1, 0, .05); aedar('blaaedar', 2, .125, .26, .072)
+    return sameina(nafn, L0)
+aedar('slagaedar', 1, .1, 0); aedar('blaaedar', 2, .125, .26)
+
+# ---------- Heila útlitið ----------
+HALLUR = {1: (math.radians(-20), math.radians(16), .93), -1: (math.radians(-31), math.radians(26), .9)}   # niður og út, aftur, stærð. Hliðarnar eru ekki eins
+def utstada(P):
+    """Leiðari og stokkur sveigja út og aftur frá legshorninu. Ekkert breytist næst leginu."""
+    P = np.asarray(P, float).copy()
+    for s, (a, b, k) in HALLUR.items():
+        m = s * P[:, 0] > 2.3; x, y, z = s * P[m, 0] - 2.4, P[m, 1] + 1.05, P[m, 2]; w = stig(2.3, 3.3, x + 2.4); a_, b_, k_ = a * w, b * w, 1 + (k - 1) * w
+        x1, y1 = x * np.cos(a_) - y * np.sin(a_), x * np.sin(a_) + y * np.cos(a_); x2, z2 = x1 * np.cos(b_) + z * np.sin(b_), z * np.cos(b_) - x1 * np.sin(b_); P[m] = np.stack([s * (x2 * k_ + 2.4), y1 * k_ - 1.05, z2 * k_], 1)
+    return P
+def faera(o, f):
+    n = len(o.data.vertices); c = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('co', c); o.data.vertices.foreach_set('co', f(c.reshape(-1, 3)).astype(np.float32).ravel()); o.data.update(); return o
+def bogaaedar(nafn, K, r, frae, bil_, hl=1., s_=(1, -1)):
+    """Bogaæðar: hver grein fer þvert yfir legið frá hliðinni og þynnist að miðju, bæði framan og aftan á."""
+    random.seed(frae); L0 = []
+    for s in s_:
+        for m, fi in enumerate((-62, -28, 8, 44) if s > 0 else (-48, -10, 30, 64)):   # greinar yfir hvelfinguna
+            fi = math.radians(fi); lengd = random.uniform(.7, 1.02); fas = random.random() * 6; pt = []
+            for j in range(13): w = .12 + j / 12 * lengd * 1.4; b = .1 * math.sin(j * 1.3 + fas); pt.append(tuple(K((s * 3 * math.cos(w), -1.15 + 2.9 * math.sin(w) * math.cos(fi + b * .6), 3 * math.sin(w) * math.sin(fi + b * .6)), r * .3)))
+            L0.append(rofi('a', pt, lambda u: r * (1 - .68 * u), 7, 4))
+            for k in (4, 7, 9): a, b = Vector(pt[k]), Vector(pt[k + 1]); t = (b - a).normalized(); n = Vector(K(pt[k], 1.)) - Vector(K(pt[k], 0.)); h = n.cross(t) * (1 if (k + m) % 2 else -1); L0.append(rofi('a', [tuple(K(tuple(a + t * .16 * e + h * (.13 * e + .012 * e * e)), r * .12)) for e in range(5)], lambda u: r * (.5 - .3 * u), 6, 4))
+        for fr in (1, -1):
+            for i, y0 in enumerate(bil_):
+                y = y0 + (.1 if s > 0 else -.12) + random.uniform(-.07, .07); lengd = random.uniform(.6, .92); pt = []; fas = random.random() * 6
+                for j in range(12):
+                    u = j / 11 * lengd; w = u * math.pi / 2; x = 3 * math.cos(w); z = fr * 3 * math.sin(w); yy = y + .28 * math.sin(u * 2.4) * (1 if y > -3 else .5) + .035 * math.sin(j * 1.9 + fas); pt.append(tuple(K((s * x, yy, z), r * .18 * (1 - u))))
+                L0.append(rofi('a', pt, lambda u: r * (1 - .72 * u), 7, 4))
+                for g in range(2):   # stuttar hliðargreinar
+                    k = 3 + g * 4 + random.randrange(2); a, b = Vector(pt[k]), Vector(pt[k + 1]); t = (b - a).normalized(); upp = 1 if (i + g) % 2 else -1; gr = [tuple(K(tuple(a + t * .17 * e + Vector((0, upp * (.13 * e + .012 * e * e), 0))), r * .1)) for e in range(5)]; L0.append(rofi('a', gr, lambda u: r * (.5 - .3 * u), 6, 4))
+    return sameina(nafn, L0)
+def hlidaraedar(nafn, K, r, h, frae):
+    """Legæð upp með hliðinni og grein með leiðaranum, dregin sem ein samfelld æð."""
+    random.seed(frae); L0 = []
+    for s in (1, -1):
+        f = 1.9 if s > 0 else 2.6; LA = [(3.9, -6.6 - h, -1.0), (3.0, -6.1 - h, -.75), (2.1, -5.7 - h, -.45)]
+        for i in range(34): y = -5.35 + i * .118; c = K((s * 4, y, -.1), r * .8); LA.append((abs(c.x) + h * .5 + .07 * math.sin(i * f * .62 + h * 7), y, -.12 - h * .55 + .08 * math.cos(i * f * .62)))
+        L0.append(rofi('a', [(s * x, y, z) for x, y, z in LA], lambda u: r * (1 - .4 * u) * min(1, .4 + u * 40), 9, 4))
+        BR = [(2.55, -1.35 - h * .5, -.3), (3.2, -1.42 - h * .5, -.42), (4.0, -1.3 - h * .4, -.6), (4.9, -.85 - h * .3, -.75), (5.55, -.1, -.8), (5.75, .8 - h, -.75), (5.5, 1.7 - h, -.55)]; L0.append(rofi('a', [(s * x, y, z) for x, y, z in BR], lambda u: r * (.62 - .4 * u), 7, 6))
+        for x, y in ((3.9, -.55), (4.5, -.2), (4.95, .6), (4.9, 1.5)): b = min(BR, key=lambda p: (p[0] - x) ** 2 + (p[1] - y) ** 2); L0.append(rofi('a', [(s * b[0], b[1], b[2]), (s * (b[0] * .5 + x * .5), (b[1] + y) / 2 + .08, -.62), (s * x, y, -.42)], lambda u: r * (.34 - .16 * u), 6, 5))
+    return sameina(nafn, L0)
+YB = [-1.35, -1.95, -2.55, -3.2, -3.95]
+K = yfirbord(leg); sameina('slagaedar_net', [hlidaraedar('h', K, .095, 0, 3), bogaaedar('b', K, .058, 4, YB)]); sameina('blaaedar_net', [hlidaraedar('h', K, .115, .24, 5), bogaaedar('b', K, .05, 6, [-1.68, -2.9, -4.35])])
+o = breyta(afrit(D.objects['kogur'], 'kogur_ut'), 'DECIMATE', ratio=.6)
 sameina('stokkbond', [rofi('b', [(s * 2.3, -1.45, -.35), (s * 3.0, -1.35, -.32), (s * 3.75, -.9, -.2), (s * 4.25, -.25, -.05)], .15, 14) for s in (1, -1)])
+afrit(D.objects['stokkbond'], 'stokkbond_ut')
+for x in ('leidarar', 'stokkur'): o = afrit(D.objects[{'leidarar': 'leidarar_heilir', 'stokkur': 'stokkur_heill'}[x]], x + '_hlid')   # hliðarsýnin notar óhreyfðu stöðuna, annars hverfa þeir bak við legið
+for x in ('kogur_ut', 'stokkbond_ut', 'leidarar_heilir', 'stokkur_heill', 'slagaedar_net', 'blaaedar_net'): faera(D.objects[x], utstada)
+MP = [(5.75, 2.3, .2), (-2.7, 1.9, .8), (4.5, .6, .6), (-3.1, -1.3, -.1), (-4.6, 3.35, 0), (-2.8, 1.8, .8), (-4.75, 1, .35)]; print('MERKI', [[round(float(c), 2) for c in p] for p in utstada(MP)])
 bpy.ops.export_scene.gltf(filepath=UT + '/kven.glb', export_format='GLB', export_yup=False, export_materials='NONE', export_texcoords=False); print('BUID kven', sum(len(o.data.polygons) for o in D.objects), [(o.name, len(o.data.polygons)) for o in D.objects])
 
 # ---------- Heil líffæri fyrir líkamann ----------
-HALDA = {'stokkbond': 'stokkbond', 'leidarar_heilir': 'eggjaleidarar'}
+HALDA = {'stokkbond': 'stokkbond', 'leidarar_heilir': 'eggjaleidarar'}   # leiðararnir eru þegar færðir út
 for o in list(D.objects):
     if o.name not in HALDA: D.objects.remove(o)
 for a, b in HALDA.items(): D.objects[a].name = b
 random.seed(8); leg, stk = heilt(.075, 11000)
 for a, b in (('leg_heilt', 'leg'), ('leggong_heil', 'leggong'), ('stokkur_heill', 'eggjastokkar')): D.objects[a].name = b
 baedi('kogur', kogurform, *KG, .055, 8000, False)
-aedanet('legaedar', leg, [((s * 1.2, -5.6, .3 * k), (s * .1, 1, .2 * k)) for s in (-1, 1) for k in (-1, 1)] + [((s * 2.5, -1.8, .3), (-s * .6, -.5, .4)) for s in (-1, 1)], .055, .17, 24, 3)
+K = yfirbord(leg); bogaaedar('legaedar', K, .06, 4, YB)
 aedanet('stokkaedar', stk, [((s * 4.5, -.3, .3 * k), (0, 1, .1)) for s in (-1, 1) for k in (-1, 1)], .035, .1, 20, 3)
-for o in D.objects:
-    n = len(o.data.vertices); c = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('co', c); o.data.vertices.foreach_set('co', beygja(c.reshape(-1, 3)).astype(np.float32).ravel()); o.data.update()
+for o in D.objects: faera(o, beygja if o.name == 'eggjaleidarar' else lambda P: beygja(utstada(P)))
 vista(UT + '/kona.glb')

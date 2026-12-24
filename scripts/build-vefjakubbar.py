@@ -1,4 +1,4 @@
-# Vefjasýni í kubbum: fita, brjósk, bein, vöðvar, liður, barki og magaveggur. Eftir töflum 4.3 til 4.5 og mynd 4.3 í bókinni.
+# Vefjasýni í kubbum: fita, brjósk, bein, vöðvar, liður, barki og magaveggur. Eftir töflum 4.3 til 4.5 og mynd 4.3 í bókinni. Beinið er eigin uppsetning.
 # blender -b -P scripts/build-vefjakubbar.py -- likon
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mota; from mota import *
 hreint(); ut = sys.argv[sys.argv.index('--') + 1]; random.seed(4); pi = math.pi
@@ -56,54 +56,56 @@ rif = lambda X, Y, Z: .05 * np.abs(np.sin((Y + .12 * np.sin(X * 1.7 + Z)) * 9.5)
 brjosk('thrad', holur(bil(20, .8, -1.3, 1.25), (.2, .11, .14), False), Y0, rif)
 brjosk('teygi', holur(bil(46, .52, -1.35, 1.1), (.18, .17, .19), False), 1.22)
 svid('brjoskhimna', lambda X, Y, Z: smax(kassi(X, Y, Z, .05, 1.52, 1.26), 0 * X - 1, .01) + .018 * np.sin(Y * 60 + np.sin(X * 2) * 2), *B, .035, 12000)
-# --- bein: beineiningar standa lóðrétt, ein þeirra dregin upp í lögum
-OS = [(-1.35, 0., .82), (.55, -.05, .86), (2.35, -.3, .75), (-.4, -1.35, .74), (1.45, -1.45, .74), (-2.35, -1.35, .7)]; LG = 5
+# --- bein: kubburinn liggur eftir endilöngu beini. Beineiningar sjást langsum að framan og þversum á endanum, göng koma skáhallt inn frá yfirborðinu
+STADA = random.getstate()
+OS = [(.42, -.05, .8), (-1.02, -.3, .62), (.5, -1.62, .74), (-.88, -1.7, .66)]; LG = 5; BY = 1.32   # (y, z, geisli), beinhimnumegin er upp
+INN = [(-1.5, 1.6, -.02), (-1.05, .95, -.03), (-.35, .42, -.05)]                                  # göng frá yfirborðinu inn í efstu beineininguna
+def ylag(X, Z): return BY + .05 * np.sin(X * 1.3 + Z) + .03 * np.sin(X * 3.1 - Z * 2.3)
+def pipa(X, Y, Z, P, r):
+    f = np.full(X.shape, 9.)
+    for a, b in zip(P, P[1:]):
+        a, b = np.array(a), np.array(b); e = b - a; k = np.clip(((X - a[0]) * e[0] + (Y - a[1]) * e[1] + (Z - a[2]) * e[2]) / (e @ e), 0, 1); f = np.minimum(f, sq((X - a[0] - e[0] * k) ** 2 + (Y - a[1] - e[1] * k) ** 2 + (Z - a[2] - e[2] * k) ** 2) - r)
+    return f
 def bein(X, Y, Z):
-    ytop = np.full(X.shape, .72); g = np.zeros(X.shape); canal = np.full(X.shape, 9.)
-    for i, (a, c, r) in enumerate(OS):
-        q = sq((X - a) ** 2 + (Z - c) ** 2) / r; inni = q < 1; k = np.clip(np.floor(q * LG), 0, LG - 1)
-        if i == 1: ytop = np.where(inni, .84 + (LG - 1 - k) * .2, ytop)
-        else: ytop = np.where(inni, .76, ytop)
-        g = np.where(inni | (q < 1.03), .035 * np.exp(-((q * LG - np.round(q * LG)) * 9) ** 2), g); canal = np.minimum(canal, q * r - .13)
-    d = smax(smax(np.abs(X) - W, np.maximum(Y - ytop, -Y0 - Y), .03), smax(Z, -D_ - Z, .03), .03) + g
-    volk = np.maximum(sq((Y + .55) ** 2 + (Z + .04) ** 2) - .1, np.maximum(-1.35 - X, X - .55))
-    return smax(smax(d, -canal, .03), -volk, .03)
-svid('bein_efni', bein, (-W - .1, -Y0 - .1, -D_ - .1), (W + .1, 1.85, .12), 0.034, 24000)
-BF, BL = [], []
-for i, (a, c, r) in enumerate(OS):
+    g = np.zeros(X.shape); canal = np.full(X.shape, 9.); inn = np.zeros(X.shape, bool)
+    for a, c, r in OS:
+        q = sq((Y - a) ** 2 + (Z - c) ** 2) / r; m = q < 1.03; inn |= m; g = np.where(m, .035 * np.exp(-((q * LG - np.round(q * LG)) * 9) ** 2), g); canal = np.minimum(canal, q * r - .13)
+    yt = ylag(X, Z); ytri = (yt - Y) / .1; g = np.where(~inn & (ytri > 0) & (ytri < 3.5), .025 * np.exp(-((ytri - np.round(ytri)) * 5) ** 2), g)   # ytri beinlög samsíða yfirborðinu
+    d = smax(smax(np.abs(X) - W, np.maximum(Y - yt, -Y0 - Y), .03), smax(Z, -D_ - Z, .03), .03) + g
+    return smax(smax(d, -canal, .03), -pipa(X, Y, Z, INN, .1), .03)
+svid('bein_efni', bein, (-W - .1, -Y0 - .1, -D_ - .1), (W + .1, 1.55, .12), 0.034, 26000)
+BE, BL = [], []
+for a, c, r in OS:   # þversnið á hægri endanum
     for k in range(1, LG):
         n = int(5 + k * 2.4)
         for j in range(n):
-            w = (j + R(-.25, .25) + (k % 2) * .5) / n * 2 * pi; q = r * k / LG; x, z = a + math.cos(w) * q, c + math.sin(w) * q; y = .77 if i != 1 else .85 + (LG - 1 - k) * .2
-            if abs(x) > W - .06 or z > -.06 or z < -D_ + .06: continue
-            BF.append((x, y + .005, z, w))
-for i in (0, 1):
-    a, c, r = OS[i]
+            w = (j + R(-.25, .25) + (k % 2) * .5) / n * 2 * pi; q = r * k / LG; y, z = a + math.cos(w) * q, c + math.sin(w) * q
+            if -Y0 + .06 < y < BY - .06 and -D_ + .06 < z < -.06: BE.append((W + .005, y, z, w))
+for a, c, r in OS[:2]:   # langskurður að framan
     for k in range(1, LG):
+        h = math.sqrt(max(0, (r * k / LG) ** 2 - c * c))
+        if h < .17: continue
         for s in (-1, 1):
-            for j in range(5):
-                y = -1.35 + j * .46 + (k % 2) * .2 + R(-.06, .06); x = a + s * r * k / LG
-                if abs(x) < W - .05: BL.append((x, y, .008))
-P = []; v0 = [((x, y, z), (.032, .018, .085), 0) for x, y, z, w in BF]
-o1 = []
-for x, y, z, w in BF: o1.append(((x, y, z), (.035, .02, .085), w))
+            for j in range(10):
+                x = -2.4 + j * .52 + (k % 2) * .24 + R(-.07, .07); y = a + s * h
+                if abs(x) < W - .1 and -Y0 + .08 < y < BY - .1 and min(math.hypot(x - u[0], y - u[1]) for u in [tuple(L(INN[i][m], INN[i + 1][m], f / 6) for m in (0, 1)) for i in (0, 1) for f in range(7)]) > .2: BL.append((x, y, .008))
+P = []
 bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1); k_ = C.object; V = [v.co.copy() for v in k_.data.vertices]; F = [tuple(p.vertices) for p in k_.data.polygons]; bpy.data.objects.remove(k_); vv, ff = [], []
-for x, y, z, w in BF:
-    n = len(vv); M = Matrix.Rotation(-w, 3, 'Y'); vv += [M @ Vector((q.x * .035, q.y * .02, q.z * .085)) + Vector((x, y, z)) for q in V]; ff += [tuple(i + n for i in p) for p in F]
-for x, y, z in BL: n = len(vv); vv += [Vector((q.x * .035, q.y * .095, q.z * .02)) + Vector((x, y, z)) for q in V]; ff += [tuple(i + n for i in p) for p in F]
+for x, y, z, w in BE:
+    n = len(vv); cw, sw = math.cos(w), math.sin(w); vv += [Vector((x + q.x * .02, y + q.y * .035 * cw - q.z * .085 * sw, z + q.y * .035 * sw + q.z * .085 * cw)) for q in V]; ff += [tuple(i + n for i in p) for p in F]
+for x, y, z in BL: n = len(vv); vv += [Vector((q.x * .095, q.y * .035, q.z * .02)) + Vector((x, y, z)) for q in V]; ff += [tuple(i + n for i in p) for p in F]
 net('bein_frumur', vv, ff)
-for x, y, z, w in BF:
-    for s in range(6): t = s / 6 * 2 * pi + .4; dx, dz = math.cos(t) * .11, math.sin(t) * .12; P.append(rofi('g', [(x, y, z), (x + dx * .5 + .01, y, z + dz * .55), (x + dx, y, z + dz)], .0055, 4, 1, False))
+for x, y, z, w in BE:
+    for s in range(6): t = s / 6 * 2 * pi + .4; dy, dz = math.cos(t) * .11, math.sin(t) * .12; P.append(rofi('g', [(x, y, z), (x, y + dy * .5 + .01, z + dz * .55), (x, y + dy, z + dz)], .0055, 4, 1, False))
 for x, y, z in BL:
-    for s in range(6): t = s / 6 * 2 * pi; P.append(rofi('g', [(x, y, z), (x + math.cos(t) * .12, y + math.sin(t) * .13, z)], .0055, 4, 1, False))
+    for s in range(6): t = s / 6 * 2 * pi; P.append(rofi('g', [(x, y, z), (x + math.cos(t) * .13, y + math.sin(t) * .12, z)], .0055, 4, 1, False))
 sameina('bein_gong', P)
-for nafn, dx, r in (('bein_slag', -.045, .035), ('bein_bla', .04, .042), ('bein_taug', .0, .018)):
+for nafn, dy, r in (('bein_slag', .045, .035), ('bein_bla', -.042, .042), ('bein_taug', .0, .018)):
     L0 = []
-    for i, (a, c, r_) in enumerate(OS):
-        yt = 1.95 if i == 1 else .95; z = c + (.03 if dx else .05); z = min(z, -.02) if i > 1 else .0
-        L0.append(rofi('a', [(a + dx, -Y0 + .01, z), (a + dx * 1.2, -.4, z), (a + dx, yt, z)], r, 10, 6))
-    if dx: L0.append(rofi('a', [(-1.35 + dx, -.55 + dx, .0), (-.4, -.56 + dx, .0), (.55 + dx, -.55 + dx, .0)], r * .8, 8, 6))
+    for i, (a, c, r_) in enumerate(OS): z = c + (0 if dy else .05); L0.append(rofi('a', [(-W + .01, a + dy, z), (-.6, a + dy * 1.2, z), (.9, a + dy * .9, z), (W + .07, a + dy, z)], r, 10, 6))
+    if dy: L0.append(rofi('a', [(-1.95 - dy * .6, 1.62 + dy * .2, -.02), (-1.52 + dy * .7, 1.5 + dy, -.02), (-1.05 + dy * .8, .95 + dy * .5, -.02), (-.62 + dy * .8, .62 + dy * .4, -.03), (-.3, .42 + dy, -.05)], r * .85, 9, 6))
     sameina(nafn, L0)
+random.setstate(STADA); [random.random() for _ in range(332)]   # svo kubbarnir hér á eftir haldist óbreyttir
 # --- vöðvar: þverrákóttar trefjar, greinóttur hjartavöðvi og spólulaga sléttar frumur
 def trefjar(X, Y, Z, L0, bil_):
     d1 = np.full(X.shape, 9.); d2 = np.full(X.shape, 9.)
