@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
@@ -669,6 +669,60 @@ function Stofninn({ lyf }: { lyf: boolean }) {
   </group>
 }
 
+/* ---------- Blóðtappi í bláæð ---------- */
+const TR = 1.62, TX = 1.05
+const TGROP = (x: number, z: number) => -Math.sqrt(Math.max(0.05, (TR - 0.05) ** 2 - z * z)) + 0 * x
+interface Eind { p: THREE.Vector3; losnar: boolean; m: number }
+const TKULA = (i: number, k: number) => { const a = slembi(i, k) * 6.283, y = slembi(i, k + 1), r = Math.sqrt(1 - y * y) * Math.sqrt(slembi(i, k + 2)); return new THREE.Vector3(Math.cos(a) * r, y * Math.cbrt(slembi(i, k + 3)), Math.sin(a) * r) }
+const TTHR = Array.from({ length: 150 }, (_, i) => { const a = TKULA(i, 120), b = TKULA(i, 130); if (a.distanceTo(b) < 0.6) b.multiplyScalar(-0.6).setY(Math.abs(b.y)); const m = a.clone().lerp(b, 0.5); m.x += (slembi(i, 140) - 0.5) * 0.5; m.y = Math.min(0.95, m.y + 0.25 * slembi(i, 141)); m.z += (slembi(i, 142) - 0.5) * 0.5; const k = new THREE.QuadraticBezierCurve3(a, m, b); return { p: k.getPoints(9), losnar: a.x + b.x > 0.35, m: slembi(i, 143) } })
+const TKORN: Eind[] = Array.from({ length: 58 }, (_, i) => { const p = TKULA(i, 150); if (i % 2) p.normalize().multiplyScalar(0.94); p.z = Math.abs(p.z) * (i % 3 ? 1 : -1); return { p, losnar: p.x > 0.18, m: slembi(i, 155) } })
+const TFEST: Eind[] = Array.from({ length: 22 }, (_, i) => { const a = slembi(i, 160) * 6.283, y = 0.25 + 0.7 * slembi(i, 161), r = Math.sqrt(1 - y * y); return { p: new THREE.Vector3(Math.cos(a) * r, y, Math.abs(Math.sin(a) * r)), losnar: Math.cos(a) * r > 0.18, m: slembi(i, 162) } })
+/** Tappinn vex, bútur losnar og berst burt. Með lyfi verður hann aðeins að litlum vísi. vorn segir hvernig lyfið stöðvar storkuþættina. */
+function Tappinn({ lyf, vorn }: { lyf: boolean; vorn: 'klaer' | 'lok' }) {
+  const T = useRef(0), sl = useRef(lyf), S = useRef({ g: 0, e: 0 }), g = useNet('blodfrumur'), v = useMemo(() => [0, 1, 2].map(() => new THREE.Vector3()), []), upp = useMemo(() => new THREE.Vector3(0, 1, 0), []), [laus, setLaus] = useState(false), lf = useRef(false), lo = useRef<(THREE.Mesh | null)[]>([])
+  const e1 = useVef({ a: '#b0688f', b: '#6b3560', tid: 2.6, hryf: 0.012, gljai: 0.7, tvihlida: true }), e2 = useVef({ a: '#8d5470', b: '#54304a', tid: 5, hryf: 0.02, gljai: 0.2, tvihlida: true }), e3 = useVef({ a: '#e2a8b8', b: '#b4688a', tid: 3, hryf: 0.01, gljai: 0.6, tvihlida: true })
+  const geo = useMemo(() => { const lag = (r0: number, r1: number) => { const s = new THREE.Shape(), a0 = THREE.MathUtils.degToRad(222), a1 = THREE.MathUtils.degToRad(462); s.absarc(0, 0, r1, a0, a1, false); s.absarc(0, 0, r0, a1, a0, true); const q = new THREE.ExtrudeGeometry(s, { depth: 11, bevelEnabled: false, curveSegments: 70, steps: 40 }); q.translate(0, 0, -5.5); q.rotateY(Math.PI / 2); return q }; const l = new THREE.SphereGeometry(1, 40, 26, Math.PI * 0.5, Math.PI, 0, Math.PI); return { inn: lag(TR, TR + 0.12), ut: lag(TR + 0.12, TR + 0.42), l } }, [])
+  useFrame((_, dt) => { if (sl.current !== lyf) { sl.current = lyf; T.current = 0 } T.current += Math.min(dt, 0.05); const t = T.current % 17, e = S.current; if (lyf) { e.g = 0.3 * mjuk(0, 5, T.current); e.e = 0 } else { e.g = mjuk(0, 8.5, t) * (1 - mjuk(16, 17, t)); e.e = mjuk(10, 14.5, t) } const n = e.e > 0.03 && e.e < 0.97; if (n !== lf.current) { lf.current = n; setLaus(n) } lo.current.forEach((m, i) => { if (m) m.rotation.z = (i ? -1 : 1) * (0.1 + 0.07 * Math.sin(T.current * 2.6)) }) })
+  const vaxid = (m: number) => mjuk(m * 0.75, m * 0.75 + 0.25, S.current.g)
+  /** Úr einingakúlu í stað í æðinni. */
+  const stad = (p: THREE.Vector3, losnar: boolean, o: THREE.Vector3) => { const G = 0.35 + 0.65 * S.current.g, z = p.z * 1.15 * G, x = TX + p.x * 1.75 * G; o.set(x, TGROP(x, z) + p.y * 1.95 * G, z); if (losnar && S.current.e) { o.x += 7 * S.current.e; o.y += 0.75 * Math.min(1, S.current.e * 4) * (p.y > 0.4 ? 0.3 : 1) } return o }
+  const haed = (x: number) => { const q = (x - TX) / (1.75 * (0.35 + 0.65 * S.current.g)); return Math.abs(q) < 1 ? Math.sqrt(1 - q * q) * 1.95 * (0.35 + 0.65 * S.current.g) * Math.min(1, S.current.g * 4) * (q > 0.2 ? 1 - S.current.e : 1) : 0 }
+  const flaedi = (i: number, t: number, o: THREE.Vector3, h: number, r: number) => { const u = (slembi(i, 170) + t * h * (0.8 + 0.4 * slembi(i, 171))) % 1, a = slembi(i, 172) * 6.283, q = Math.sqrt(slembi(i, 173)) * (TR - r), x = -5.4 + u * 10.8; let y = Math.sin(a) * q, z = Math.cos(a) * q; const k = 1 - 0.45 * Math.exp(-(((x + 1.1) / 0.8) ** 2)); y *= k; z *= k; if (z > 0.95) z = 0.95; const m = TGROP(x, z) + haed(x) + r; if (y < m) y = Math.min(TR - r, m + (y + TR) * 0.12); o.set(x, y, z); return Math.min(1, u * 14, (1 - u) * 14) }
+  const veik = vorn === 'klaer' && lyf
+  return <group position={[0.75, 0.4, 0]} rotation={[0.12, -0.2, 0]}>
+    <mesh geometry={geo.inn} material={e1} raycast={() => null} /><mesh geometry={geo.ut} material={e2} raycast={() => null} />
+    {[-1, 1].map((s, i) => <mesh key={s} ref={(m) => { lo.current[i] = m }} geometry={geo.l} material={e3} position={[-0.75, s * 0.98, -0.1]} scale={[1.15, 0.62, 1.3]} raycast={() => null} />)}
+    <Agnir n={130} litur="#b81a26" ljos={0.2} f={(i, t, o) => { const k = flaedi(i, t, o.position, 0.06, 0.24); o.rotation.set(t * 0.6 + i, i, t * 0.4); o.scale.setScalar(0.23 * k) }}><primitive object={g.raudkorn_ein} attach="geometry" /></Agnir>
+    <Agnir n={TKORN.length} litur="#8f1420" ljos={0.15} f={(i, _t, o) => { const q = TKORN[i], k = vaxid(q.m); if (k <= 0 || (lyf && i % 3)) return false; stad(q.p, q.losnar, o.position); o.rotation.set(i, i * 1.7, 0); o.scale.setScalar(0.22 * k) }}><primitive object={g.raudkorn_ein} attach="geometry" /></Agnir>
+    <Agnir n={TTHR.length * 9} litur="#e2c690" ljos={0.1} f={(i, _t, o) => { const q = TTHR[Math.floor(i / 9)], j = i % 9; if (vaxid(q.m) * 9 < j + 0.5 || (lyf && Math.floor(i / 9) % 3)) return false; stad(q.p[j], q.losnar, v[0]); stad(q.p[j + 1], q.losnar, v[1]); v[2].subVectors(v[1], v[0]); const d = v[2].length(); o.position.addVectors(v[0], v[1]).multiplyScalar(0.5); o.quaternion.setFromUnitVectors(upp, v[2].normalize()); o.scale.set(1, d, 1) }}><cylinderGeometry args={[0.019, 0.019, 1.08, 7]} /></Agnir>
+    {[0, 1, 2, 3].map((c) => <Agnir key={c} n={48} litur={c ? '#7df0d0' : '#a77cf5'} ljos={c ? 0.7 : 0.35} f={(i, t, o) => { let k = 1; if (i < TFEST.length) { const q = TFEST[i]; k = lyf ? 0 : vaxid(q.m); if (k <= 0) return false; stad(q.p, q.losnar, o.position); o.position.addScaledVector(v[2].copy(q.p).setY(q.p.y * 0.8), 0.1); o.rotation.set(0.6, 0, i) } else { k = flaedi(i + 300, t, o.position, 0.05, 0.16); o.rotation.set(t * 0.5 + i, i, t * 0.3) } if (c) { if (veik && i % 6) return false; v[0].set(Math.cos(c * 2.094) * 0.07, -0.13, Math.sin(c * 2.094) * 0.07).applyEuler(o.rotation); o.position.add(v[0]) } o.scale.setScalar(k) }}>{c ? <sphereGeometry args={[0.038, 10, 8]} /> : <icosahedronGeometry args={[0.115, 3]} />}</Agnir>)}
+    {vorn === 'lok' && <Agnir n={26} litur="#ffe15a" ljos={0.9} f={(i, t, o) => { if (!lyf) return false; const k = flaedi(i + TFEST.length + 300, t, o.position, 0.05, 0.16); o.rotation.set(t * 0.5 + i + TFEST.length, i + TFEST.length, t * 0.3); v[0].set(0, 0.13, 0).applyEuler(o.rotation); o.position.add(v[0]); o.scale.setScalar(k * mjuk(0.3, 1.6, T.current)) }}><capsuleGeometry args={[0.045, 0.1, 6, 12]} /></Agnir>}
+    <Merki position={[-1.1, 1.15, 0.2]} hlid={-50} texti="Bláæðaloka" flokkur="lina" />
+    <Merki position={lyf ? [1.0, -0.95, 0.5] : [1.05, 0.25, 0.6]} hlid={40} texti={lyf ? 'Aðeins lítill vísir myndast' : laus ? 'Bútur losnar og berst burt' : 'Blóðtappi vex'} flokkur="lina fremst" />
+  </group>
+}
+const TappiWar = ({ lyf }: { lyf: boolean }) => <Tappinn lyf={lyf} vorn="klaer" />
+/* ---------- Birgðir storkuþátta fyrstu dagana ---------- */
+/** Nafn, helmingunartími í klukkustundum, jafnvægi á warfaríni og litur. */
+const STORKUTH: [string, number, number, string][] = [['VII', 5, 0.48, '#ff9d5c'], ['IX', 25, 0.61, '#ffd25a'], ['X', 38, 0.15, '#7fd8ff'], ['II', 57, 0.27, '#c49bff']]
+const stMagn = (k: number, h: number) => STORKUTH[k][2] + (1 - STORKUTH[k][2]) * Math.pow(0.5, h / STORKUTH[k][1])
+const SKN = 63, SKK = Array.from({ length: SKN }, (_, i) => { const l = Math.floor(i / 7), j = i % 7, a = (j / 6) * Math.PI * 2 + l * 0.52; return [j < 6 ? Math.cos(a) * 0.35 : 0, -1.72 + l * 0.315 + (j === 6 ? 0.08 : 0), j < 6 ? Math.sin(a) * 0.35 : 0] as P3 })
+function Thaettir({ lyf }: { lyf: boolean }) {
+  const sima = useThree((s) => s.size.width < s.size.height)
+  const T = useRef(0), sl = useRef(lyf), [dagur, setDagur] = useState(0), df = useRef(0), gler = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#cfe0ff', transparent: true, opacity: 0.13, roughness: 0.08, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), [])
+  useFrame((_, dt) => { if (sl.current !== lyf) { sl.current = lyf; T.current = 0 } T.current += Math.min(dt, 0.05); const d = lyf ? Math.min(7, Math.floor(Math.max(0, T.current - 1) / 1.6)) : 0; if (d !== df.current) { df.current = d; setDagur(d) } })
+  const klst = () => (lyf ? Math.min(168, (Math.max(0, T.current - 1) / 1.6) * 24) : 0)
+  return <group position={sima ? [0.45, 0.95, 0] : [0.85, -0.1, 0]} rotation={[0.08, -0.16, 0]} scale={sima ? 0.62 : 1}>
+    {STORKUTH.map(([n, h, , c], k) => <group key={n} position={[-2.7 + k * 1.8, 0, 0]}>
+      <mesh material={gler} raycast={() => null} renderOrder={4}><cylinderGeometry args={[0.62, 0.62, 3.9, 56, 1, true]} /></mesh>
+      <mesh position={[0, -1.98, 0]} raycast={() => null}><cylinderGeometry args={[0.7, 0.74, 0.12, 56]} /><meshPhysicalMaterial color="#3a2a48" roughness={0.4} clearcoat={0.6} /></mesh><mesh position={[0, 1.95, 0]} rotation={[Math.PI / 2, 0, 0]} raycast={() => null}><torusGeometry args={[0.62, 0.025, 10, 60]} /><meshPhysicalMaterial color="#dfe8ff" roughness={0.2} /></mesh>
+      <Agnir n={SKN} litur={c} ljos={0.28} f={(i, t, o) => { const m = stMagn(k, klst()) * SKN, u = Math.min(1, Math.max(0, m - i)); if (u <= 0) return false; const q = SKK[i]; o.position.set(q[0], q[1] + (1 - u) * 0.5 + 0.012 * Math.sin(t * 2 + i), q[2]); o.rotation.set(i, i * 2, 0); o.scale.setScalar(u) }}><icosahedronGeometry args={[0.165, 3]} /></Agnir>
+      <Merki position={[0, sima ? -2.65 : 2.35, 0]} texti={`${sima ? '' : 'Þáttur '}${n}: ${Math.round(stMagn(k, lyf ? dagur * 24 : 0) * 100)}%`} flokkur="fremst" />{!sima && <Merki position={[0, -2.35, 0]} texti={h < 24 ? 'Helmingast á um 5 klst.' : `Helmingast á um ${h === 25 ? 1 : h === 38 ? '1½' : '2½'} ${h === 25 ? 'degi' : 'dögum'}`} flokkur="daufur" />}
+    </group>)}
+    <Merki position={sima ? [1.6, 2.65, 0] : [0, 2.95, 0]} texti={dagur ? `Dagur ${dagur}` : 'Áður en lyfið byrjar'} flokkur="daufur" />
+  </group>
+}
+
 export const VEFIR: Record<Vefsena, { S: (p: { lyf: boolean }) => React.ReactNode; horn: { fra: P3; a: P3 } }> = {
   ldl: { S: Ldl, horn: { fra: [1.2, 1.6, 15.5], a: [0.4, -0.45, 0] } },
   kalsiumaed: { S: Kalsiumaed, horn: { fra: [1.6, 1.4, 13.5], a: [0.5, -0.2, 0] } },
@@ -687,6 +741,8 @@ export const VEFIR: Record<Vefsena, { S: (p: { lyf: boolean }) => React.ReactNod
   endurkast: { S: Endurkast, horn: { fra: [2.6, 1.5, 12.8], a: [0.45, 0, 0] } },
   veggur: { S: Veggur, horn: { fra: [1.4, 1.2, 13], a: [0.4, -0.15, 0] } },
   stofninn: { S: Stofninn, horn: { fra: [1.2, 0.8, 13], a: [0.45, -0.3, 0] } },
+  tappiwar: { S: TappiWar, horn: { fra: [1.4, 1.8, 14.2], a: [0.4, -0.1, 0] } },
+  thaettir: { S: Thaettir, horn: { fra: [1, 1, 13.5], a: [0.4, 0.05, 0] } },
   slattur: { S: Slattur, horn: { fra: [1.2, 1, 14.5], a: [0.4, -0.2, 0] } },
   verkjamot: { S: Verkjamot, horn: { fra: [2.4, 1.6, 15], a: [0.45, -0.1, 0] } },
   napqi: { S: Napqi, horn: { fra: [1.2, 1.3, 15.5], a: [0.4, -0.35, 0] } },

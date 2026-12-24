@@ -184,6 +184,14 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'onaemi', n: 'Ónæmar bakteríur', p: [0, 0.6, 0.85], tala: 'Líkurnar meira en tvöfaldast', hopur: 'Fólk sem fékk sýklalyf á heilsugæslu, tveimur mánuðum síðar.', rh: ['onaemimeta'], h: 'Næmu bakteríurnar deyja fyrst', x: 'Þær ónæmu lifa af og fjölga sér. Þetta á við um sýklalyf almennt, ekki bara amoxicillín.', r: ['onaemimeta'] },
     { id: 'lost', n: 'Ofnæmislost', p: [0.05, 5.5, 0.55], alv: true, tala: 'Einn af rúmlega 1.000 í einni rannsókn', h: 'Ónæmiskerfið bregst við penisillíni', x: 'Mastfrumur losa þá efni um allan líkamann. Öndunarvegir þrengjast og blóðþrýstingur fellur. Þetta er bráðatilfelli og þá er hringt í 112. Yfir 90% þeirra sem eru skráð með penisillínofnæmi reynast þó ekki vera með það við nánari skoðun.', b: '425', r: ['amoxlungu', 'penofnaemi'] },
   ],
+  warfarin: [
+    { id: 'blaeding', n: 'Alvarleg blæðing', p: KVID, lyf: 3, tala: '3 af 100 á ári', hopur: 'Um 9.000 manns með gáttatif sem fengu warfarín, í tæp tvö ár. Enginn lyfleysuhópur.', rh: ['aristotle'], h: 'Verkunin er líka hættan', x: 'Sama hemlun og ver fólk fyrir tappa lætur sár blæða lengur. Þess vegna er storkan mæld reglulega.', b: '344', r: ['fiix'] },
+    { id: 'heili', n: 'Heilablæðing', p: HOFUD, alv: true, lyf: 5, af: 1000, tala: '5 af 1.000 á ári', hopur: 'Sami hópur. Hér eru aðeins talin heilaslög sem stafa af blæðingu.', rh: ['aristotle'], h: 'Æð í heila rofnar', x: 'Þegar storknunin er hæg stöðvast blæðingin seinna. Í heila er lítið pláss og blóðið þrýstir á vefinn í kring.', b: '344', r: ['aristotle'] },
+    { id: 'lyfin', n: 'Önnur lyf trufla', p: [-0.6, 2.5, 0.8], h: 'Sama ensím brýtur mörg lyf niður', x: 'Ensímið CYP2C9 í lifrinni eyðir warfaríni. Sum sveppalyf og sýklalyf hægja á því. Þá safnast warfarín upp og blæðingarhætta eykst.', r: ['warfyf'] },
+    { id: 'faeda', n: 'K-vítamín í mat', p: MAGI, h: 'Meira K-vítamín vinnur á móti lyfinu', x: 'Grænt kál og spínat eru rík af K-vítamíni. Þegar neyslan sveiflast mikið sveiflast storkan líka.', b: '498', r: ['warflora'] },
+    { id: 'hud', n: 'Húðdrep', p: [-0.75, 4.35, 0.75], alv: true, tala: 'Örsjaldgæft', h: 'Lyfið lækkar líka náttúrulega hemla', x: 'Prótein C hemur storknun og þarf líka K-vítamín. Það hverfur á undan flestum storkuþáttum. Í örfáum tilfellum stíflast þá smáæðar í húð fyrstu dagana.', r: ['warhud'] },
+    { id: 'fostur', n: 'Fósturskaði', p: [0, -0.4, 0.85], alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Lyfið fer yfir fylgjuna', x: 'Það getur skaðað fóstrið og valdið blæðingum hjá því.', r: ['warfyf'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

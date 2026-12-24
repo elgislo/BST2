@@ -104,3 +104,6 @@ if vill('xylometazolin'):
 if vill('amoxicillin'):
     # PBP3, ensím sem setur krosstengin í vegg bakteríunnar. Amoxicillín er fast tengt við serínið í virka setinu.
     gera('amoxicillin', [a for a in lesa('6I1E.pdb') if a[2] == 'A' and (a[5] or a[1] == 'AXL')], lambda a: a[1] == 'AXL', himna=False, fram=0.4, auka=0)
+if vill('warfarin'):
+    # VKOR í himnu frymisnetsins. GFP var skeytt við próteinið til að fá það til að kristallast og er sleppt hér.
+    A = upp(lesa('opm_6wv3.pdb')); gera('warfarin', [a for a in A if (a[5] and 146 <= int(a[3]) <= 299) or a[1] == 'SWF'], lambda a: a[1] == 'SWF', fram=0.4, skali=1.5, auka=45)
