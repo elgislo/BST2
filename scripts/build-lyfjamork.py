@@ -80,6 +80,10 @@ if vill('metoprolol'):
 if vill('lisinopril'):
     A = [a for a in lesa('1O86.pdb') if a[2] == 'A' and (a[5] or a[1] == 'LPR')]; gera('lisinopril', A, lambda a: a[1] == 'LPR', himna=False, hyrn=24000, fram=0.4, auka=-60)
     print('LPR', X([a for a in A if a[1] == 'LPR']).std(0))
+if vill('loratadin'):
+    # H1-viðtaki með deslóratadíni, virka efninu sem lóratadín verður að. BRIL-bútnum er sleppt. Lega í himnu er tekin af sama viðtaka með histamíni.
+    B = [a for a in upp(lesa('opm_7dfl.pdb')) if a[2] == 'R' and a[5]]; A = [a for a in lesa('8X64.pdb') if a[2] == 'B' and ((a[5] and not 300 < a[3] < 405) or a[1] == 'Y5R')]
+    gera('loratadin', leggja(A, B), lambda a: a[1] == 'Y5R', fram=0.4, auka=0)
 if vill('escitalopram'):
     A = [a for a in upp(lesa('opm_5i71.pdb')) if a[2] == 'A' and (a[5] or a[1] == '68P')]; gera('escitalopram', A, lambda a: a[1] == '68P', hyrn=24000, fram=0.4, auka=0)
     # Spegilmyndin R: sama sameind með x snúið við. Snúningurinn leggur flata hringakerfið í R ofan á það sama í S svo hinir armarnir lendi hvor á öðrum stað.

@@ -150,6 +150,13 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'natrium', n: 'Of lítið natríum', p: HOFUD, alv: true, kort: 'skap', h: 'Sést helst í blóðprufu', x: 'Í danskri rannsókn á 638.352 manns tengdust nær öll þunglyndislyf lágu natríum í blóði. Tengslin voru sterkust við sítalópram, sem inniheldur escítalópram.', r: ['natrium'] },
     { id: 'sjalf', n: 'Sjálfsvígshegðun', kort: 'skap', alv: true, h: 'Aldurinn skiptir máli', x: 'Hjá fólki undir 25 ára var sjálfsvígshegðun algengari á þunglyndislyfjum en á lyfleysu. Engin aukning sást hjá 25 til 64 ára og hjá 65 ára og eldri var hún fátíðari. Hjálparsími Rauða krossins er 1717.', r: ['stone09'] },
   ],
+  loratadin: [
+    { id: 'syfja', n: 'Syfja', p: HOFUD, ley: 8, lyf: 10, hopur: '317 manns með frjókornaofnæmi í 14 daga. Þriðjungur fékk lóratadín.', rh: ['lor89'], h: 'Nær sama tala á lyfleysu', x: 'Munurinn á hópunum var ekki marktækur. Lyfið kemst illa inn í heilann og nær aðeins til fárra histamínviðtaka þar.', b: '245', r: ['lorpet', 'lorsedbmj'] },
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, ley: 31, lyf: 36, af: 1000, hopur: 'Börn á aldrinum 6 til 11 ára með frjókornaofnæmi, í 14 daga.', rh: ['lorborn'], h: 'Líka algengur án lyfs', x: 'Munurinn er 5 börn af hverjum 1.000. Höfuðverkur er algengur hvort sem fólk tekur lyf eða ekki.' },
+    { id: 'hals', n: 'Hálsbólga', p: [0.05, 5.5, 0.55], ley: 35, lyf: 27, af: 1000, hopur: 'Börn á aldrinum 6 til 11 ára með frjókornaofnæmi, í 14 daga.', rh: ['lorborn'], h: 'Algengari á lyfleysu', x: 'Hér voru tölurnar hærri á lyfleysu. Í rannsóknum er allt skráð sem kemur upp á meðan, líka venjulegt kvef. Þess vegna þarf samanburðarhóp.', r: ['lorborn'] },
+    { id: 'sol', n: 'Viðkvæmari fyrir sól', p: [-0.75, 4.35, 0.75], tala: 'Tíðni ekki þekkt', h: 'Bókin nefnir sum ofnæmislyf', x: 'Sum lyf gera húðina næmari fyrir útfjólubláu ljósi og hún brennur þá fyrr. Bókin telur sum andhistamín þar með en tilgreinir ekki hver.', b: '106' },
+    { id: 'lifur', n: 'Lifrarskaði', p: [-0.6, 2.5, 0.8], alv: true, tala: 'Einstök tilfelli', h: 'Örsjaldan lýst', x: 'Til er grein frá 1996 um alvarlegan lifrarskaða hjá fólki á lóratadíni. Slík tilfelli segja ekki hversu algengt þetta er.', r: ['lorlifur'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

@@ -7,6 +7,7 @@ import { escitalopram } from './lyf/escitalopram'
 import { lisinopril } from './lyf/lisinopril'
 import { atorvastatin } from './lyf/atorvastatin'
 import { levotyroxin } from './lyf/levotyroxin'
+import { loratadin } from './lyf/loratadin'
 import { losartan } from './lyf/losartan'
 import { metformin } from './lyf/metformin'
 import { metoprolol } from './lyf/metoprolol'
@@ -16,7 +17,7 @@ import { parkodin } from './lyf/parkodin'
 import { salbutamol } from './lyf/salbutamol'
 import { semaglutid } from './lyf/semaglutid'
 
-export type Vefsena = 'ldl' | 'kalsiumaed' | 'syra' | 'astmi' | 'napqi' | 'bruni' | 'angio' | 'nysykur' | 'beta' | 'verkjamot' | 'slattur' | 'acelungu' | 'spegill'
+export type Vefsena = 'ldl' | 'kalsiumaed' | 'syra' | 'astmi' | 'napqi' | 'bruni' | 'angio' | 'nysykur' | 'beta' | 'verkjamot' | 'slattur' | 'acelungu' | 'spegill' | 'ofnaemi'
 /** g er ný gerð skrefs, o er númer eldri senu og ked vísar í keðju orsaka og afleiðinga. */
 export interface T { t: string; h: string; x: string; b?: string; r?: string[]; an?: [string, string, string?, string[]?]; g?: 'ferd' | 'heili' | 'ahrif' | 'verkur' | 'mark' | 'vefur' | 'hiti' | 'auka'; o?: number; ked?: string; sena?: Vefsena; lykill?: [string, string][]; smatt?: string; rofi?: [string, string] }
 export type Flokkur = 'heili' | 'verkir' | 'hjarta' | 'melting' | 'hormon' | 'ondun' | 'krabbi'
@@ -27,7 +28,7 @@ export interface NyttLyf extends Skraning { litur: string; ferd: Stod[]; skref: 
   /** Nafn á formi lyfsins ef almenna heitið á ekki við. */
   form?: Partial<Record<Form, string>> }
 
-const NYJU: NyttLyf[] = [atorvastatin, amlodipin, omeprazol, salbutamol, parasetamol, levotyroxin, losartan, metformin, semaglutid, parkodin, metoprolol, lisinopril, escitalopram]
+const NYJU: NyttLyf[] = [atorvastatin, amlodipin, omeprazol, salbutamol, parasetamol, levotyroxin, losartan, metformin, semaglutid, parkodin, metoprolol, lisinopril, escitalopram, loratadin]
 export const NY: Record<string, NyttLyf> = Object.fromEntries(NYJU.map((l) => [l.id, l]))
 for (const l of NYJU) { FERDIR[l.id] = l.ferd; AHRIF[l.id] = l.ahrif; LYFLITUR[l.id] = l.litur; VIRKTEFNI[l.id] = l.efni; Object.assign(KEDJUR, l.kedjur) }
 
