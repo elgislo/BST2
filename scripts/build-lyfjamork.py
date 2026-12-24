@@ -68,3 +68,12 @@ if vill('omeprazol'):
 if vill('metformin'):
     # OCT1 með metformíni. Lega í himnu er tekin af náskyldri OCT-byggingu í OPM.
     B = [a for a in upp(lesa('opm_8et8.pdb')) if a[2] == 'A']; A = [a for a in lesa('8SC4.cif') if a[5] or a[1] == 'MF8']; gera('metformin', leggja(A, B), lambda a: a[1] == 'MF8')
+if vill('metoprolol'):
+    # β1-viðtakinn var leystur með karasólóli. Metóprólól hefur sömu keðju og sama fyrsta hring og er byggt ofan á þau atóm.
+    A = [a for a in upp(lesa('opm_7bvq.pdb')) if a[2] == 'A' and ((a[5] and a[3] > 1053) or a[1] == 'CAU')]; c = {a[0]: np.array(a[6]) for a in A if a[1] == 'CAU'}
+    ut = snid(c['C10'] - c['C13']); hl = snid(np.cross(np.cross(c['C12'] - c['C13'], c['C9'] - c['C13']), ut)); s60, c60 = math.sin(math.radians(35)), math.cos(math.radians(35)); q = [c['C10'] + ut * 1.51]
+    for k, d in enumerate((1.52, 1.42, 1.41)): q.append(q[-1] + (ut * s60 + hl * c60 * (1 if k % 2 == 0 else -1)) * d)
+    m = next(a for a in A if a[1] == 'CAU'); halda = 'O17 C16 C18 N19 C20 C21 C22 C15 O14 C13 C12 C11 C10 C8 C9'.split()
+    A = [a for a in A if a[1] != 'CAU' or a[0] in halda] + [(n, 'CAU', 'A', m[3], e, False, tuple(x)) for n, e, x in zip(('CX1', 'CX2', 'OX', 'CX3'), 'CCOC', q)]
+    pr = X([a for a in A if a[5]]); print('NÆST', [round(float(np.linalg.norm(pr - x, axis=1).min()), 1) for x in q])
+    gera('metoprolol', A, lambda a: a[1] == 'CAU', auka=80, fram=0.4)
