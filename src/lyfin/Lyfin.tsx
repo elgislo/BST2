@@ -6,11 +6,13 @@ import { SPURN } from './spurn'
 import { Taugamot } from '../taugar/Senur'
 import { Aras, Cox, Ferja, gefa, KM, Likami, Magaslim, Medferd, nullaKM, Sar, type Krabbalyf } from './Senur'
 import { AMF, Blodferill, Ferjur, Forlyf, Leidir, LYS, TveirDagar } from './Elvanse'
-import { AHRIF, BRAUTIR, FERDIR, KEDJUR, VERKUR, VIRKTEFNI, type Form, type Lyf } from './gogn'
+import { AHRIF, BRAUTIR, FERDIR, KEDJUR, LYFLITUR, VERKUR, VIRKTEFNI, type Form, type Lyf } from './gogn'
 import { NY, SKRA, type T } from './skra'
 import { Mark } from './Mark'
 import { Skapur } from './Skapur'
 import { VEFIR } from './Vefir'
+import { AUKA } from './aukaverkanir'
+import { Folk, HORN_FOLK, LYFLEYSA } from './Folk'
 import { Ahrifakort, Ferd, FORMLITUR, Heilabrautir, hornAhrifa, hornStodvar, HORN_BRAUT, HORN_VERKUR, Verkjaleid } from './Ferdin'
 
 type Ham = string
@@ -64,6 +66,8 @@ const S: Record<string, T[]> = {
     { t: 'Meðferðin', o: 1, h: '', x: '' },
   ],
 }
+// Aukaverkanir koma sjálfkrafa á eftir Áhrifunum í hverju lyfi.
+for (const l in S) S[l] = S[l].flatMap((s) => (s.g === 'ahrif' ? [s, { t: 'Aukaverkanir', h: '', x: '', g: 'auka' } as T] : [s]))
 const KL: Record<Krabbalyf, { n: string; an: string; x: string; r: string[] }> = {
   paklitaxel: { n: 'Paklítaxel', an: 'Frumuspólan er með tvö skaut. Hvor dótturfruma fær eitt eintak af hverjum litningi.', x: 'Spólan fær aukaskaut. Litningarnir dreifast ójafnt og dótturfrumurnar deyja.', r: ['zasadil'] },
   cisplatin: { n: 'Cisplatín', an: 'DNA er heilt og fruman getur afritað það fyrir næstu skiptingu.', x: 'Platína tengir saman púrínbasa í DNA. Viðgerð truflast og fruman fer í stýrðan frumudauða.', r: ['dasari'] },
@@ -107,7 +111,7 @@ export default function Lyfin({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('concerta'), [opinn, setOpinn] = useState(true), [i, setI] = useState(0), [lyf, setLyf] = useState(false), [k, setK] = useState(1), [kl, setKl] = useState(0), [vika, setVika] = useState(0), [teg, setTeg] = useState<Krabbalyf>('paklitaxel'), [st0, setSt0] = useState(0), [val, setVal] = useState<string | null>(null), [, tik] = useState(0)
   const skref = ham === 'prof' ? undefined : S[ham][i], j = skref?.o ?? (skref?.g ? -1 : i), med = ham === 'krabbalyf' && j === 1
   useEffect(() => { if (!med) return; const id = setInterval(() => tik((n) => n + 1), 120); return () => clearInterval(id) }, [med])
-  const fara = (n: number) => { setI(n); setLyf(false); setK(k + 1); setSt0(0); setVal(null) }
+  const fara = (n: number) => { setI(n); setLyf(S[ham]?.[n]?.g === 'auka'); setK(k + 1); setSt0(0); setVal(null) }
   const Lyfjaval = ham === 'krabbalyf' && <div className="kirtlaval"><h3>Veldu lyf</h3><div>{(Object.keys(KL) as Krabbalyf[]).map((t) => <button key={t} type="button" aria-pressed={t === teg} onClick={() => { setTeg(t); setVal(null); if (j === 0) setLyf(true) }}>{KL[t].n}</button>)}</div></div>
   const [an, meds] = skref?.rofi ?? ['Án lyfs', 'Með lyfi'], Rofi = <div className="takkar" role="group" aria-label="Lyf"><button type="button" aria-pressed={!lyf} onClick={() => { setLyf(false); setK(k + 1) }}>{an}</button><button type="button" aria-pressed={lyf} onClick={() => { setLyf(true); setK(k + 1) }}>{meds}</button></div>
   const opna = (id: Ham) => { setHam(id); setOpinn(false); fara(0); setKl(0); setVika(0) }
@@ -140,6 +144,16 @@ export default function Lyfin({ heim }: { heim: () => void }) {
       } else if (s.g === 'verkur') {
         const tx = lyf ? VERKUR.med : VERKUR.an
         horn = HORN_VERKUR; sena = <Verkjaleid lyf={lyf} />; blad = <><h2>{tx.h}</h2>{Rofi}<p className="meginmal">{tx.x} <H b={tx.b} r={tx.r} /></p><p className="smatt">Fjöldi boða á myndinni er einfaldaður.</p></>
+      } else if (s.g === 'auka') {
+        const A = AUKA[l], a = A.find((y) => y.id === val) ?? A[0], K = AHRIF[l].find((y) => y.id === a.kort)?.med, tx = { h: a.h ?? K?.h, x: a.x ?? K?.x, b: a.x ? a.b : K?.b, r: a.x ? a.r : K?.r }, af = a.af ?? 100, sLyf = lyf || a.ley === undefined
+        const tala = (n: number) => `${n} af ${af === 1000 ? '1.000' : af}`, nafnLyfs = ham === 'krabbalyf' ? 'Krabbalyf' : SKRA.find((y) => y.id === ham)!.n, mest = Math.max(a.lyf ?? 0, a.ley ?? 0), st = af === 1000 ? Math.max(20, mest) : mest <= 25 ? 25 : mest <= 50 ? 50 : 100
+        const Stika = ({ n, t, m, onSmell }: { n: number; t: string; m: boolean; onSmell?: () => void }) => { const I = <><b>{t}</b><span>{m && a.tala ? a.tala : tala(n)}</span><i><u style={{ width: `${(n / st) * 100}%`, background: m ? LYFLITUR[l] : LYFLEYSA }} /></i></>; return onSmell ? <button type="button" aria-pressed={lyf === m} onClick={onSmell}>{I}</button> : <div>{I}</div> }
+        if (a.lyf !== undefined) { horn = HORN_FOLK; sena = <Folk key={l} a={a} lyf={sLyf} litur={LYFLITUR[l]} merki={sLyf && a.tala ? a.tala : tala(sLyf ? a.lyf : a.ley!)} /> } else { horn = hornAhrifa(l, a.kort!); sena = <Ahrifakort key={l + 'k'} lyf={l} medLyfi valid={a.kort!} merki={a.n} onVelja={() => {}} /> }
+        const Flokkur = ({ alv }: { alv: boolean }) => { const F = A.filter((y) => !!y.alv === alv); return F.length > 0 && <div className="aukaval"><h3>{alv ? 'Sjaldgæft en alvarlegt' : 'Algengara'}</h3><div className="valkostir i-rod">{F.map((y) => <button key={y.id} type="button" aria-pressed={y === a} onClick={() => setVal(y.id)}>{y.n}</button>)}</div></div> }
+        blad = <><h2>{tx.h}</h2>
+          {a.lyf !== undefined ? <><div className="aukastikur" role="group" aria-label="Hve margir">{a.ley !== undefined && <Stika n={a.ley} t="Lyfleysa, gervilyf" m={false} onSmell={() => setLyf(false)} />}<Stika n={a.lyf} t={nafnLyfs} m onSmell={a.ley !== undefined ? () => setLyf(true) : undefined} /></div><p className="smatt">{a.hopur} {!a.tala && "Námundað að heilu fólki."} <H r={a.rh} /></p></> : <p className="smatt">Engin áreiðanleg tala fannst um hve margir fá þetta.</p>}
+          <p className="meginmal">{tx.x} <H b={tx.b} r={tx.r} /></p>{a.yfir && <p className="meginmal"><b>Gengur þetta yfir?</b> {a.yfir} <H r={a.ry} /></p>}
+          <div className="aukaflokkar"><Flokkur alv={false} /><Flokkur alv /></div>{Lyfjaval}</>
       } else {
         const A = AHRIF[l], a = A.find((y) => y.id === val), tx = a && (lyf ? a.med : a.an ?? { h: a.n, x: 'Hér er allt eins og það á að sér án lyfsins. Kveiktu á lyfinu til að sjá muninn.' })
         horn = hornAhrifa(l, a?.id ?? null); sena = <Ahrifakort key={l} lyf={l} medLyfi={lyf} valid={a?.id ?? null} onVelja={setVal} />

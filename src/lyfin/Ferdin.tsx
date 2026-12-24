@@ -182,7 +182,7 @@ function Harid({ lyf }: { lyf: boolean }) {
   return <Korn n={HAR.length} r={0.01} litur="#8a5638" f={(i, _t, o) => { const { n, d } = HAR[i], f = lyf ? Math.max(0, s.current - slembi(i, 4) * 5) : 0; if (f > 2.2) return false; o.position.set(n.x * 0.79, 6.98 + n.y * 0.95, -0.12 + n.z * 1.02); o.position.y -= f * f * 0.55; o.position.x += n.x * f * 0.25; q.setFromUnitVectors(Y, d); o.quaternion.copy(q); o.rotation.x += f; o.scale.setScalar(1 - f / 2.2) }}><capsuleGeometry args={[0.0065, 0.3, 3, 5]} /></Korn>
 }
 const HENDUR: P3[] = [[2.88, -1.35, 0.45], [-2.88, -1.35, 0.45], [1.1, -8.8, 0.5], [-1.1, -8.8, 0.5]]
-export function Ahrifakort({ lyf: l, medLyfi, valid, onVelja }: { lyf: Lyf; medLyfi: boolean; valid: string | null; onVelja: (id: string | null) => void }) {
+export function Ahrifakort({ lyf: l, medLyfi, valid, merki, onVelja }: { lyf: Lyf; medLyfi: boolean; valid: string | null; merki?: string; onVelja: (id: string | null) => void }) {
   const A = AHRIF[l], v = A.find((x) => x.id === valid), sv = (n: Ahrif['sv']) => A.some((x) => x.sv === n), virkt = (n: Ahrif['sv']) => !!sv(n) && (!v || v.sv === n)
   const kv = [...new Set(A.flatMap((x) => x.lif ?? []))].filter((x) => x !== 'hjarta'), lif = Object.fromEntries([...DAUF.filter((x) => x !== 'hjarta').map((x) => [x, 0.08]), ...kv.map((x) => [x, v ? (v.lif?.includes(x) ? 0.95 : 0.12) : medLyfi ? 0.85 : 0.35])])
   const hj = A.some((x) => x.lif?.includes('hjarta')), flaedi = useMemo(() => new Leid(L.slag.laerih.slice(34), 200), []), litur = LYFLITUR[l]
@@ -197,7 +197,7 @@ export function Ahrifakort({ lyf: l, medLyfi, valid, onVelja }: { lyf: Lyf; medL
     {A.filter((x) => x.sv === 'blettur').map((x) => <Bolga key={x.id + 'b'} p={x.p} s={medLyfi && (!v || v === x) ? 0.7 : 0.08} />)}
     {sv('taugar') && <Korn n={120} r={0.035} litur={medLyfi ? '#ffb03a' : '#7a6a4a'} f={(i, t, o) => { const p = HENDUR[i % 4]; const f = 0.5 + 0.5 * Math.sin(t * 6 + slembi(i, 4) * 6.3); o.position.set(p[0] + (slembi(i, 1) - 0.5) * 0.5, p[1] + (slembi(i, 2) - 0.5) * 0.7, p[2] + (slembi(i, 3) - 0.5) * 0.5); o.scale.setScalar(medLyfi ? 0.4 + f : 0.5) }} />}
     {sv('flogur') && <Korn n={90} r={0.04} litur="#f0dca8" f={(i, t, o) => { if (v && v.sv !== 'flogur') return false; const u = (slembi(i) + t * 0.05) % 1; flaedi.a(u, o.position); if (!medLyfi && i % 2) flaedi.a(0.35 + 0.02 * slembi(i, 5), o.position); o.position.x += (slembi(i, 1) - 0.5) * 0.2; o.position.y += (slembi(i, 4) - 0.5) * 0.24; o.position.z += (slembi(i, 2) - 0.5) * 0.2; o.rotation.set(t + i, i, 0); o.scale.set(1, 0.45, 1) }} />}
-    {(v ? [v] : A).map((x) => <Merki key={x.id} position={x.p} hlid={x.hl} texti={medLyfi ? x.m : x.n} flokkur={v ? 'lina fremst' : 'lina'} onSmell={() => onVelja(v ? null : x.id)} />)}
+    {(v ? [v] : A).map((x) => <Merki key={x.id} position={x.p} hlid={x.hl} texti={v && merki ? merki : medLyfi ? x.m : x.n} flokkur={v ? 'lina fremst' : 'lina'} onSmell={() => onVelja(v ? null : x.id)} />)}
   </group>
 }
 const STRAUMAR = ['heili', 'halsh', 'magi', 'nyrah', 'nyrav', 'tharmar', 'laeriv', 'laerih', 'handv', 'handh', 'lifur'].map((n) => new Leid(L.slag[n], 200))

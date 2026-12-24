@@ -224,3 +224,18 @@ label.styrkur input { width: 100%; }
 @media (max-width: 760px) { .skapur { padding: 14px 16px; gap: 12px; } .skaphaus { flex-wrap: wrap; gap: 10px; } .skaphaus h2 { font-size: 30px; flex: 1; } .skaphaus input { order: 3; flex: 1 0 100%; max-width: none; } .hillur { columns: 1; }
   .blad .afram { position: sticky; bottom: -14px; z-index: 2; margin: 0 -16px -14px; padding: 8px 16px 14px; background: linear-gradient(transparent, #1c0b12 9px); } .blad .afram button { padding: 9px 15px; } .blad.fellt .afram { display: none; } }
 .leiksvid:has(.skapur) > :not(.svidsmynd), .svidsmynd:has(> .skapur) .merki { visibility: hidden !important; }
+
+/* Aukaverkanir: lyfleysa og lyf hlið við hlið með stikum. */
+.aukastikur { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.aukastikur > div, .leiksvid .aukastikur button { display: grid; gap: 3px; padding: 9px 14px 12px; border-radius: 14px; text-align: left; min-width: 0; }
+.aukastikur > div { border: 1px solid rgba(255,225,215,.28); background: rgba(38,16,24,.72); }
+.aukastikur b { font: 500 15px/1.2 var(--titill); } .aukastikur span { font: 700 20px/1.2 var(--titill); }
+.aukastikur i { height: 8px; margin-top: 4px; border-radius: 4px; background: rgba(255,225,215,.16); overflow: hidden; } .aukastikur button[aria-pressed='true'] i { background: rgba(58,15,24,.18); }
+.aukastikur u { display: block; height: 100%; border-radius: 4px; } .aukastikur button[aria-pressed='true'] u { box-shadow: 0 0 0 1.5px rgba(58,15,24,.55) inset; }
+.aukaflokkar { display: grid; gap: 11px; min-width: 0; } .blad:has(.aukaflokkar) { gap: 11px; } .blad:has(.aukaflokkar) .meginmal { font-size: 16px; line-height: 1.45; } .aukaval { display: grid; gap: 7px; } .aukaval h3 { margin: 0; font: 600 15px/1.2 var(--titill); color: #ffb7a6; }
+@media (max-width: 760px) {
+  .aukastikur { order: 1; } .aukaflokkar { order: -1; display: flex; gap: 16px; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; --v: 0px; --h: 0px; mask-image: linear-gradient(90deg, transparent, #000 var(--v), #000 calc(100% - var(--h)), transparent); } .aukaflokkar.fyrir { --v: 44px; } .aukaflokkar.meira { --h: 64px; }
+  .aukaval { display: flex; align-items: center; flex: none; gap: 9px; } .blad .aukaflokkar .valkostir { overflow: visible; margin: 0; padding: 0; mask-image: none; } .aukaval h3 { white-space: nowrap; font-size: 14px; }
+  .blad:has(.aukaflokkar) > .aukastikur ~ *:not(.aukaflokkar) { order: 2; } .blad:has(.aukaflokkar) > .afram { order: 3; } .blad > .grip { order: -2; }
+  .aukastikur > div, .leiksvid .aukastikur button { padding: 7px 12px 10px; } .aukastikur span { font-size: 18px; }
+}

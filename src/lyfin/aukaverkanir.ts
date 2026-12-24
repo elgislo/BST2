@@ -1,0 +1,98 @@
+/** Algengar og alvarlegar aukaverkanir hvers lyfs. Tölur eru úr rannsóknum (rh) og skýringar úr bók (b) eða greinum (r). */
+export interface Aukaverkun {
+  id: string; n: string
+  /** Glóandi staður á líkamanum, í sömu hnitum og AHRIF. */
+  p?: [number, number, number]
+  /** Fjöldi með einkennið á lyfleysu og á lyfi, af hverjum af (100 eða 1000). */
+  ley?: number; lyf?: number; af?: 100 | 1000
+  /** Texti í stað „x af 100“, til dæmis „Færri en 5 af 1.000“. */
+  tala?: string
+  hopur?: string; rh?: string[]
+  /** Fyrirsögn og skýring. Ef þær vantar kemur textinn úr AHRIF færslunni kort. */
+  h?: string; x?: string; b?: string; r?: string[]
+  /** Gengur þetta yfir? */
+  yfir?: string; ry?: string[]
+  alv?: boolean
+  /** AHRIF-id sem er sýnt á líkamanum þegar engin tala er til. */
+  kort?: string
+}
+type P3 = [number, number, number]
+const MUNN: P3 = [0.05, 6, 0.75], HOFUD: P3 = [0.1, 7.25, 0.7], MAGI: P3 = [0.5, 2.6, 0.8], KVID: P3 = [0, 1, 0.9], ENNI: P3 = [0, 7.45, 0.75], LAERI: P3 = [0.85, -2.6, 0.5]
+const FANGAR = '200 karlar á aldrinum 16 til 25 ára í fangelsi, í 8 vikur. Þeir tóku aðeins um helming skammtanna.', FULLORDNIR = '159 fullorðnir með ADHD, í 10 vikur.', NYRU = '201 með langvinnan nýrnasjúkdóm og þunglyndi, í 12 vikur.', KRABB = '302 sjúklingar á ýmsum krabbameinslyfjum sögðu sjálfir frá. Enginn lyfleysuhópur var í rannsókninni.'
+const THURR = (n: string): Partial<Aukaverkun> => ({ h: 'Af hverju þornar munnurinn?', x: `${n} eykur noradrenalín, boðefni semjuhluta taugakerfisins. Þegar semjuhlutinn hefur yfirhöndina, til dæmis í streitu, þornar munnurinn.`, b: '272, 460' })
+const LYST = (n: string): Partial<Aukaverkun> => ({ h: 'Hungrið byrjar í heilanum', x: `Dópamín og noradrenalín hafa áhrif á hungur, seddu og hversu freistandi matur er. ${n} eykur bæði boðefnin.`, b: '251', r: ['vangestel'] })
+const HJARTALANGT: Aukaverkun = { id: 'hjarta', n: 'Hjarta og æðar', alv: true, kort: 'hjarta', h: 'Tengsl við háþrýsting eftir langa notkun', x: 'Í sænskri rannsókn á fólki með ADHD var háþrýstingur algengari hjá þeim sem höfðu notað ADHD-lyf í mörg ár. Slík rannsókn sýnir tengsl en sannar ekki að lyfin séu orsökin.', r: ['zhang24'] }
+const gedrof = (n: number, t: string): Aukaverkun => ({ id: 'gedrof', n: 'Geðrof', p: HOFUD, lyf: n, af: 1000, alv: true, hopur: `110.923 á aldrinum 13 til 25 ára á ${t}. Enginn lyfleysuhópur.`, rh: ['moran'], h: 'Mjög sjaldgæft en alvarlegt', x: 'Í geðrofi missir fólk tengsl við raunveruleikann, sér til dæmis eða heyrir það sem er ekki til staðar. Tölurnar segja hve margir greindust. Þær sanna ekki að lyfið hafi valdið því.' })
+
+export const AUKA: Record<string, Aukaverkun[]> = {
+  concerta: [
+    { id: 'lyst', n: 'Minni matarlyst', p: MAGI, ley: 19, lyf: 35, hopur: FANGAR, rh: ['asherson'], ...LYST('Metýlfenídat') },
+    { id: 'munnur', n: 'Munnþurrkur', p: MUNN, ley: 10, lyf: 20, hopur: FANGAR, rh: ['asherson'], ...THURR('Metýlfenídat') },
+    { id: 'sviti', n: 'Sviti', p: ENNI, ley: 8, lyf: 20, hopur: FANGAR, rh: ['asherson'], h: 'Svitakirtlar hlýða bara semjuhlutanum', x: 'Flest líffæri fá boð frá bæði semjuhluta og utansemjuhluta. Svitakirtlar fá þau aðeins frá semjuhlutanum. Lyf sem ýta undir hann geta því aukið svita.', b: '271, 272' },
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, ley: 10, lyf: 18, hopur: FANGAR, rh: ['asherson'], h: 'Höfuðverkur er líka algengur án lyfs', x: 'Tíu af hverjum 100 fengu höfuðverk þótt þeir tækju gervilyf. Munurinn á hópunum sýnir hvað lyfið bætir við. Rannsóknin svarar ekki af hverju verkurinn kemur.', r: ['asherson'] },
+    { id: 'svefn', n: 'Svefnvandi', kort: 'svefn' },
+    gedrof(1, 'metýlfenídati'), HJARTALANGT,
+  ],
+  elvanse: [
+    { id: 'lyst', n: 'Minni matarlyst', p: MAGI, ley: 6, lyf: 33, hopur: FULLORDNIR, rh: ['adler13'], ...LYST('Dexamfetamín'), yfir: 'Hjá börnum og unglingum varði lystarleysið oft lengi. Miðgildið var 169 dagar.', ry: ['coghill17'] },
+    { id: 'munnur', n: 'Munnþurrkur', p: MUNN, ley: 8, lyf: 32, hopur: FULLORDNIR, rh: ['adler13'], ...THURR('Dexamfetamín') },
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, ley: 3, lyf: 25, hopur: FULLORDNIR, rh: ['adler13'], h: 'Miklu algengari en á lyfleysu', x: 'Fjórði hver fékk höfuðverk á lyfinu en aðeins þrír af hverjum 100 á gervilyfi. Rannsóknin svarar ekki af hverju.', r: ['adler13'], yfir: 'Oftast fljótt. Hjá börnum og unglingum varði hann í 2 daga að miðgildi.', ry: ['coghill17'] },
+    { id: 'eird', n: 'Eirðarleysi', p: [0, 3.8, 0.9], ley: 0, lyf: 13, hopur: FULLORDNIR, rh: ['adler13'], h: 'Líkaminn er í viðbragðsstöðu', x: 'Noradrenalín vekur og undirbýr líkamann fyrir átök. Þegar það eykst getur fólki fundist það vera á iði.', b: '234, 272' },
+    { id: 'svefn', n: 'Svefnleysi', p: ENNI, ley: 4, lyf: 13, hopur: FULLORDNIR, rh: ['adler13'], h: 'Vakan er hluti af verkuninni', x: 'Lyfið eykur noradrenalín, sem á þátt í að halda þér vakandi. Dexamfetamín er enn í blóðinu um kvöldið.', b: '234', r: ['pennick13'], yfir: 'Hjá börnum og unglingum varði svefnleysið í um 43 daga að miðgildi.', ry: ['coghill17'] },
+    { id: 'pirr', n: 'Pirringur', p: HOFUD, ley: 4, lyf: 10, hopur: FULLORDNIR, rh: ['adler13'], h: 'Boðefnin stýra líka skapinu', x: 'Dópamín tekur þátt í tilfinningum. Lyfið breytir því ekki bara í brautum athyglinnar.', b: '235' },
+    gedrof(2, 'amfetamínlyfjum'), HJARTALANGT,
+  ],
+  zoloft: [
+    { id: 'ogledi', n: 'Ógleði', p: KVID, ley: 10, lyf: 23, hopur: `${NYRU} Uppköst talin með.`, rh: ['hedayati'], h: 'Mest af serótóníninu er í þörmunum', x: 'Yfir 90% af serótóníni líkamans er í meltingarveginum. Lyfið lokar ferjunum þar líka. Þá verður meira serótónín við taugarnar í þarmaveggnum.', r: ['guzel', 'acharekar'], yfir: 'Líklega. Hjá börnum og unglingum á sertralíni minnkaði ógleðin á 12 vikum.', ry: ['strawn'] },
+    { id: 'nidur', n: 'Niðurgangur', p: [0, 0.6, 0.85], ley: 3, lyf: 13, hopur: NYRU, rh: ['hedayati'], h: 'Þarmarnir hreyfast meira', x: 'Serótónín eykur hreyfingar þarmanna. Þegar ferjurnar lokast staldrar það lengur við í þarmaveggnum.', r: ['acharekar', 'guzel'], yfir: 'Óvíst. Hjá börnum og unglingum breyttist niðurgangur ekki marktækt á 12 vikum.', ry: ['strawn'] },
+    { id: 'kyn', n: 'Kynlífsvandi', kort: 'kyn', h: 'Algengt en sjaldan nefnt', x: 'Fólk segir oft ekki frá þessu nema það sé spurt. Í samantekt voru tölurnar frá 26 til 80% á þeim þunglyndislyfjum sem höfðu þessi áhrif, og sertralín var þar efst. Seinkuð fullnæging er algengust.', r: ['serretti', 'ferguson'] },
+    { id: 'haett', n: 'Þegar hætt er', p: HOFUD, ley: 17, lyf: 31, hopur: 'Samantekt á mörgum þunglyndislyfjum, ekki bara sertralíni. Fólk hætti ýmist á lyfi eða lyfleysu.', rh: ['henssler'], h: 'Heilinn hafði lagað sig að lyfinu', x: 'Taugafrumurnar laga sig að lyfinu á nokkrum vikum. Fyrstu dagana eftir að því er hætt geta komið einkenni eins og svimi, ógleði og taugaspenna. Svimi er algengastur.', r: ['blier', 'kalfas'] },
+    { id: 'sjalf', n: 'Sjálfsvígshegðun', kort: 'skap', alv: true, h: 'Aldurinn skiptir máli', x: 'Hjá fólki undir 25 ára var sjálfsvígshegðun algengari á þunglyndislyfjum en á lyfleysu. Engin aukning sást hjá 25 til 64 ára og hjá 65 ára og eldri var hún fátíðari. Hjálparsími Rauða krossins er 1717.', r: ['stone09'] },
+    { id: 'blaed', n: 'Blæðingar', kort: 'flogur', alv: true },
+  ],
+  ibufen: [
+    { id: 'melting', n: 'Meltingaróþægindi', p: MAGI, ley: 11, lyf: 12, hopur: '2.187 manns í 1 til 10 daga, á skömmtum sem fást án lyfseðils.', rh: ['kellstein'], h: 'Nær enginn munur við stutta notkun', x: 'Íbúfen veikir vörnina í magaslímhúðinni. Við litla skammta í fáa daga urðu þó næstum jafn margir varir við óþægindi á gervilyfi.', r: ['ouellet', 'kellstein'] },
+    { id: 'einhver', n: 'Einhver aukaverkun', p: [0, 3.8, 0.9], ley: 32, lyf: 27, hopur: '2.187 manns í 1 til 10 daga, á skömmtum sem fást án lyfseðils.', rh: ['kellstein'], h: 'Fleiri kvörtuðu á lyfleysu', x: 'Fólk fær höfuðverk, þreytu og magaverk hvort sem það tekur lyf eða ekki. Þess vegna þarf alltaf að bera lyfið saman við lyfleysu.', r: ['kellstein'] },
+    { id: 'blaeding', n: 'Magablæðing', p: MAGI, lyf: 5, af: 1000, tala: 'Færri en 5 af 1.000', alv: true, hopur: 'Fólk sem tók bólgueyðandi lyf af þessari gerð í heilt ár.', rh: ['bjarnason'], h: 'Hættan vex með skammtinum', x: 'COX-1 lokast og slímhúðin missir vörn. Stórir skammtar til langs tíma fjórfalda um það bil hættu á alvarlegum kvillum eins og blæðingu.', r: ['bhala', 'ouellet'] },
+    { id: 'hjarta', n: 'Hjarta', kort: 'hjarta', alv: true }, { id: 'nyru', n: 'Nýru', kort: 'nyru', alv: true },
+  ],
+  atorvastatin: [
+    { id: 'vodvar', n: 'Vöðvaverkir', p: LAERI, ley: 5, lyf: 4, hopur: '2.838 með sykursýki 2, í tæp 4 ár.', rh: ['newman08'], h: 'Verkirnir eru sjaldnast af lyfinu', x: 'Hér voru vöðvaverkir álíka algengir á gervilyfi. Stærsta samantektin fann um 11 fleiri tilfelli á hverja 1.000 á fyrsta ári. Svo lítill munur sést ekki á 100 manns.', r: ['newman08', 'reith'], yfir: 'Eftir fyrsta árið var munurinn á lyfi og lyfleysu lítill sem enginn.', ry: ['reith'] },
+    { id: 'melting', n: 'Melting', p: KVID, ley: 10, lyf: 9, hopur: '2.838 með sykursýki 2, í tæp 4 ár. Aðeins það sem læknar töldu geta tengst lyfinu.', rh: ['newman08'], h: 'Enginn munur á maga og þörmum', x: 'Óþægindi í meltingarvegi voru algengasta kvörtunin í báðum hópum. Lyfið bætti engu við þau.', r: ['newman08'] },
+    { id: 'skemmd', n: 'Vöðvaskemmd', p: LAERI, lyf: 1, af: 1000, tala: '1 af 1.000 til 10.000', alv: true, hopur: 'Mat evrópskra sérfræðinga á venjulegum skömmtum af statínum.', rh: ['stroes'], h: 'Vöðvafrumur leka', x: 'Skaddaðar vöðvafrumur missa ensímið kreatínkínasa út í blóðið. Þar er hægt að mæla það. Tilraunir benda til að statín trufli hvatbera í vöðvum.', r: ['stroes'] },
+    { id: 'sykur', n: 'Sykursýki 2', p: [0.2, 2.3, 0.7], lyf: 4, af: 1000, tala: '4 fleiri af 1.000', alv: true, hopur: 'Samantekt á 13 rannsóknum með 91.140 manns, í 4 ár. Myndin sýnir þá sem bætast við.', rh: ['sattar', 'gastaldi'], h: 'Lítil viðbót við þekkta hættu', x: 'Næmi fyrir insúlíni og losun þess virðast minnka lítillega. Í sömu rannsóknum fækkaði hjartaáföllum og dauðsföllum meira en sykursýkistilfellum fjölgaði.', r: ['gastaldi'] },
+  ],
+  amlodipin: [
+    { id: 'okklar', n: 'Bjúgur á ökklum', p: [0.75, -7.6, 0.3], ley: 6, lyf: 17, hopur: '7.226 manns í 22 rannsóknum, oftast í um 8 vikur.', rh: ['vukadin'], h: 'Vökvi síast út úr háræðunum', x: 'Lyfið víkkar slagæðlingana svo hærri þrýstingur nær niður í háræðar fótanna. Þá síast vökvi út í vefinn. Þetta er algengara á 10 mg en á 2,5 til 5 mg.', b: '406', r: ['pedrinelli', 'vukadin'] },
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, ley: 11, lyf: 8, hopur: '7.226 manns í 22 rannsóknum, oftast í um 8 vikur.', rh: ['vukadin'], h: 'Færri fá höfuðverk á lyfinu', x: 'Í lítilli rannsókn var höfuðverkur algengasta aukaverkunin. Stór samantekt sýnir annað: færri fengu höfuðverk en á lyfleysu. Mögulega er það vegna lægri blóðþrýstings.', r: ['williams88', 'vukadin'] },
+    { id: 'tann', n: 'Bólgið tannhold', p: MUNN, lyf: 3, hopur: '115 tannlæknasjúklingar sem höfðu tekið lyfið í meira en 3 mánuði. Þetta sást ekki hjá þeim sem tóku það ekki.', rh: ['tejnani'], h: 'Tannholdið vex', x: 'Tannholdið þykknar á milli framtannanna. Bólga vegna tannsýklu og stærri skammtar tengdust þessu.', r: ['tejnani'], yfir: 'Já, ofvöxturinn minnkaði eða hvarf þegar lyfinu var hætt.', ry: ['tejnani'] },
+  ],
+  omeprazol: [
+    { id: 'syking', n: 'Þarmasýking', p: KVID, ley: 10, lyf: 14, af: 1000, hopur: '17.598 manns í 3 ár. Lyfið var pantóprazól, sem er náskylt ómeprazóli.', rh: ['moayyedi'], h: 'Minni sýra, veikari vörn', x: 'Saltsýran drepur margar örverur sem berast með mat. Með minni sýru komast fleiri áfram niður í þarma.', b: '464', r: ['moayyedi'] },
+    { id: 'ogledi', n: 'Ógleði og höfuðverkur', kort: 'magi', h: 'Oftast vægt og stutt', x: 'Ógleði, höfuðverkur, svimi og niðurgangur hafa komið fyrir. Þetta byggir á gögnum um meira en 19.000 manns, en þar er engin tala um hvert einkenni.', r: ['solvell'], yfir: 'Já, einkennin voru oftast tímabundin.', ry: ['solvell'] },
+    { id: 'haett', n: 'Þegar hætt er', kort: 'haett' }, { id: 'b12', n: 'B12-vítamín', kort: 'b12', alv: true },
+  ],
+  salbutamol: [
+    { id: 'hjarta', n: 'Hraður hjartsláttur', p: [0.25, 3.8, 0.9], lyf: 16, hopur: '58 rannsóknir með 12.961 manns á öllum formum lyfsins, líka í æð. Tölurnar eru því hærri en af innúða.', rh: ['ma23'], h: 'Hjartað er líka með beta-viðtaka', x: 'Lyfið er ætlað berkjunum en hluti þess fer í blóðið og nær til hjartans. Í rannsókn á innöndunarlyfi fengu 1% eða færri einkenni af þessu tagi, bæði á lyfi og lyfleysu.', b: '272', r: ['fowler', 'raphael'] },
+    { id: 'skjalfti', n: 'Skjálfti', p: [2.85, -1.3, 0.5], lyf: 9, hopur: '58 rannsóknir með 12.961 manns á öllum formum lyfsins, líka í æð.', rh: ['ma23'], h: 'Vöðvarnir fá líka boð', x: 'Í beinagrindarvöðvum eru beta-2-viðtakar eins og í berkjunum. Því meira sem fer í blóðið, því meiri verður skjálftinn.', r: ['fowler'], yfir: 'Já, hann hverfur yfirleitt þegar lyfið er ekki lengur tekið.', ry: ['ma23'] },
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, ley: 6, lyf: 4, hopur: '654 með astma á innöndunarlyfi, í 12 vikur.', rh: ['raphael'], h: 'Ekki algengari en á lyfleysu', x: 'Höfuðverkur var einn algengasti kvillinn í rannsókninni. Hann var samt aðeins fátíðari hjá þeim sem fengu lyfið.', r: ['raphael'] },
+    { id: 'kalium', n: 'Lágt kalíum', kort: 'kalium', alv: true },
+  ],
+  parasetamol: [
+    { id: 'melting', n: 'Meltingaróþægindi', p: MAGI, lyf: 13, hopur: '8.633 manns tóku eitt af þremur verkjalyfjum í 1 til 7 daga. Enginn lyfleysuhópur.', rh: ['rampal'], h: 'Svipað og á öðrum verkjalyfjum', x: 'Á íbúprófeni voru þetta 12 af 100 og 19 á aspiríni. Í samantekt 13 annarra rannsókna voru aukaverkanir í heild jafn algengar á parasetamóli og lyfleysu.', r: ['rampal', 'machado'] },
+    { id: 'prof', n: 'Lifrarpróf', kort: 'lifur', h: 'Lifrargildi í blóði hækka stundum', x: 'Óeðlileg lifrarpróf voru nær fjórum sinnum algengari en á lyfleysu. Óvíst er hvort það skiptir máli fyrir heilsuna.', r: ['machado'] },
+    { id: 'ofskammtur', n: 'Of stór skammtur', kort: 'lifur', alv: true, h: 'Lifrin getur eyðilagst', x: 'Þá verður til meira af efninu NAPQI en lifrin ræður við. Fyrsta sólarhringinn finna margir lítið sem ekkert þótt skaðinn sé hafinn. Meðferð virkar vel ef hún byrjar snemma. Ef grunur er um of stóran skammt á því að hringja strax í 112.', r: ['ramach', 'humphries'] },
+  ],
+}
+const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
+  { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },
+  { id: 'bragd', n: 'Breytt bragð', p: MUNN, lyf: 58, hopur: KRABB, rh: ['vardy'], h: 'Matur bragðast öðruvísi', x: 'Meira en helmingur sagði bragðskynið hafa dofnað eða breyst.', r: ['vardy'] },
+  { id: 'ogledi', n: 'Ógleði', p: MAGI, lyf: 58, hopur: KRABB, rh: ['vardy'], h: 'Þarmar og heilastofn senda boð', x: 'Frumur í þörmum losa serótónín sem kveikir á uppkastaviðbragðinu. Síðar tekur efnið P í heilastofni við. Uppköst eru þó mun sjaldgæfari en áður.', b: '248', r: ['darmani', 'vardy'] },
+  { id: 'threyta', n: 'Þreyta', p: [0, 3.8, 0.9], lyf: 56, hopur: KRABB, rh: ['vardy'], h: 'Oft tengd blóðleysi', x: 'Beinmergurinn myndar færri rauð blóðkorn. Þá berst minna súrefni til vefjanna.', b: '63, 338', r: ['carelle'] },
+  { id: 'svefn', n: 'Svefnvandi', p: ENNI, lyf: 52, hopur: KRABB, rh: ['vardy'], h: 'Annar hver sefur illa', x: 'Áhyggjur af framtíðinni og fjölskyldunni voru líka meðal þess sem fólki fannst erfiðast.', r: ['vardy'] },
+  { id: 'syking', n: 'Hiti og sýking', p: [-0.6, 0.6, 0.6], lyf: 13, alv: true, hopur: '7.449 með brjóstakrabbamein í Singapúr. Enginn lyfleysuhópur.', rh: ['lim23'], h: 'Hiti í lyfjameðferð er neyðartilvik', x: 'Lyfin fækka hvítum blóðkornum. Líkaminn ræður þá illa við sýkingu og hiti er stundum eina merkið.', b: '63', r: ['gwak', 'zimmer'] },
+  sidast,
+]
+AUKA.paklitaxel = krabb({ id: 'serstakt', n: 'Dofi', kort: 'taugar', alv: true })
+AUKA.cisplatin = krabb({ id: 'serstakt', n: 'Nýrnaskaði', kort: 'nyru', alv: true })
+AUKA.doxorubisin = krabb({ id: 'serstakt', n: 'Hjartaskaði', kort: 'hjarta', alv: true })

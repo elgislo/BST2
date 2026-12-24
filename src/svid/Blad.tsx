@@ -24,7 +24,7 @@ export function Blad({ lykill, children }: { lykill: string; children: ReactNode
   )
 }
 
-const RADIR = '.hamir, .leidarkort, .flipar, .skrefalisti, .valkostir.i-rod'
+const RADIR = '.hamir, .leidarkort, .flipar, .skrefalisti, .valkostir.i-rod, .aukaflokkar'
 const meira = (r: Element) => { r.classList.toggle('meira', r.scrollLeft + r.clientWidth < r.scrollWidth - 8); r.classList.toggle('fyrir', r.scrollLeft > 8) }
 /** Mælir hæð neðstu stikunnar fyrir spjaldið og sýnir hvort hnapparaðir halda áfram út af skjánum. */
 export function useSimavidmot(rot: RefObject<HTMLDivElement | null>, lykill: string) {

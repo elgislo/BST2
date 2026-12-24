@@ -10,7 +10,7 @@ import { salbutamol } from './lyf/salbutamol'
 
 export type Vefsena = 'ldl' | 'kalsiumaed' | 'syra' | 'astmi' | 'napqi'
 /** g er ný gerð skrefs, o er númer eldri senu og ked vísar í keðju orsaka og afleiðinga. */
-export interface T { t: string; h: string; x: string; b?: string; r?: string[]; an?: [string, string, string?, string[]?]; g?: 'ferd' | 'heili' | 'ahrif' | 'verkur' | 'mark' | 'vefur' | 'hiti'; o?: number; ked?: string; sena?: Vefsena; lykill?: [string, string][]; smatt?: string; rofi?: [string, string] }
+export interface T { t: string; h: string; x: string; b?: string; r?: string[]; an?: [string, string, string?, string[]?]; g?: 'ferd' | 'heili' | 'ahrif' | 'verkur' | 'mark' | 'vefur' | 'hiti' | 'auka'; o?: number; ked?: string; sena?: Vefsena; lykill?: [string, string][]; smatt?: string; rofi?: [string, string] }
 export type Flokkur = 'heili' | 'verkir' | 'hjarta' | 'melting' | 'hormon' | 'ondun' | 'krabbi'
 export const FLOKKAR: [Flokkur, string][] = [['heili', 'Heili og taugar'], ['verkir', 'Verkir og hiti'], ['hjarta', 'Hjarta og æðar'], ['melting', 'Meltingarvegur'], ['hormon', 'Hormón og efnaskipti'], ['ondun', 'Öndun og ofnæmi'], ['krabbi', 'Krabbamein']]
 export interface Skraning { id: string; n: string; efni: string; flokkur: Flokkur; lina: string }
