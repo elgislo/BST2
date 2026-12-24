@@ -7,19 +7,13 @@ import { Agnir } from '../../svid/Agnir'
 import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
 import { type P3, OpinFruma, Kjarni, lerp } from './sameiginlegt/grunnur'
+import { SELLA, veggur } from './sameiginlegt/saltsyrufruma'
 
 /* ---------- Saltsýrufruma í maga ---------- */
-/** Veggur sem fylgir opinni línu, með þykkt og dýpt. */
-function veggur(pts: P3[], d: number, th = 0.13) {
-  const c = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, 'centripetal').getSpacedPoints(160), ut: THREE.Vector2[] = [], inn: THREE.Vector2[] = []
-  c.forEach((p, i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(c.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = -(b.y - a.y) / l, ny = (b.x - a.x) / l; ut.push(new THREE.Vector2(p.x + nx * th / 2, p.y + ny * th / 2)); inn.push(new THREE.Vector2(p.x - nx * th / 2, p.y - ny * th / 2)) })
-  return new THREE.ExtrudeGeometry(new THREE.Shape([...ut, ...inn.reverse()]), { depth: d, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 3 })
-}
-const UTL: P3[] = ([[-0.62, 1.95], [-0.68, 1], [-0.62, 0], [-0.45, -0.75], [0, -1.05], [0.45, -0.75], [0.62, 0], [0.68, 1], [0.62, 1.95], [0.95, 2.2], [1.9, 2.25], [2.9, 1.95], [3.15, 0.8], [2.95, -1.2], [2.3, -2.5], [0, -2.75], [-2.3, -2.5], [-2.95, -1.2], [-3.15, 0.8], [-2.9, 1.95], [-1.9, 2.25], [-0.95, 2.2], [-0.62, 1.95]] as [number, number][]).map(([x, y]) => [x, y, 0] as P3)
 const DAELUR: { p: P3; a: number }[] = [...[1.45, 0.65, -0.15].flatMap((y) => [{ p: [-0.78, y, -0.3] as P3, a: -Math.PI / 2 }, { p: [0.78, y, -0.3] as P3, a: Math.PI / 2 }]), { p: [-0.36, -1.02, -0.3], a: -0.5 }, { p: [0.36, -1.02, -0.3], a: 0.5 }]
 export function Syra({ lyf }: { lyf: boolean }) {
   const g = useNet('mark-omeprazol'), L = useMjukt(lyf ? 1 : 0, 0.7), hm = useVef({ a: '#e0a0b8', b: '#a5567a', tid: 3, hryf: 0.012, gljai: 0.6 }), um = useVef({ a: '#7c3a58', b: '#4a1f3a', tid: 1.4, hryf: 0.03, gljai: 0.2 }), da = useVef({ a: '#f0c25a', b: '#9a6a1e', tid: 2.4, hryf: 0.03 }), litur = useMemo(() => [new THREE.Color('#f0c25a'), new THREE.Color('#75707e')], [])
-  const vg = useMemo(() => veggur(UTL, 1.5), []), bak = useMemo(() => new THREE.ShapeGeometry(new THREE.Shape(new THREE.CatmullRomCurve3(UTL.map((p) => new THREE.Vector3(...p)), false, 'centripetal').getSpacedPoints(160).map((p) => new THREE.Vector2(p.x, p.y)))), [])
+  const vg = useMemo(() => veggur(SELLA, 1.5), []), bak = useMemo(() => new THREE.ShapeGeometry(new THREE.Shape(new THREE.CatmullRomCurve3(SELLA.map((p) => new THREE.Vector3(...p)), false, 'centripetal').getSpacedPoints(160).map((p) => new THREE.Vector2(p.x, p.y)))), [])
   useFrame(() => { da.color.copy(litur[0]).lerp(litur[1], L.current) })
   return <group position={[0.75, -0.15, 0]}>
     <mesh geometry={bak} material={um} position={[0, 0, -1.45]} raycast={() => null} /><mesh geometry={vg} material={hm} position={[0, 0, -1.5]} raycast={() => null} />

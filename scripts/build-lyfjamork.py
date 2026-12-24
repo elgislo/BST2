@@ -112,6 +112,9 @@ if vill('ondansetron'):
     A = [a for a in upp(lesa('opm_6w1m.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] == 'S87')]; er = lambda a: a[1] == 'S87' and a[2] == 'A'
     gera('ondansetron', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-112, skali=0.8, fylgja={'mitt': [a for a in A if a[5] and a[0] == 'CA' and abs(a[6][2]) < 8]})
     v = np.array([v.co for v in D.objects['mitt'].data.vertices]); print('MITT', np.round(v.mean(0), 2).tolist()); D.objects.remove(D.objects['mitt'])
+if vill('famotidin'):
+    # H2-viðtaki úr mönnum með famótidíni, í óvirkri lögun. Mótefnisbútarnir (C, H, L) voru hjálpartæki í tilrauninni.
+    A = [a for a in upp(lesa('opm_7ul3.pdb')) if a[2] == 'A' and (a[5] or a[1] == 'FO9')]; gera('famotidin', A, lambda a: a[1] == 'FO9', auka=0)
 if vill('fingolimod'):
     # S1P1-viðtaki úr mönnum með virka formi fingólímóðs og Gi-próteini. Mótefnisbúturinn (keðja E) var hjálpartæki í tilrauninni.
     A = upp(lesa('opm_7eo2.pdb')); gera('fingolimod', [a for a in A if a[2] == 'A' and (a[5] or a[1] == 'J89')], lambda a: a[1] == 'J89', auka=-40, fylgja=gprot(A, 'B', 'CD'))
