@@ -105,7 +105,7 @@ export const VERKUR: { an: Texti; med: Texti } = {
 }
 
 /* ---------- Áhrif á líffærin ---------- */
-export interface Ahrif { id: string; n: string; p: P3; hl: number; lif?: string[]; sv?: 'aedar' | 'har' | 'taugar' | 'bolga' | 'heilastofn' | 'flogur' | 'blettur'; d?: number; m: string; an?: Texti; med: Texti }
+export interface Ahrif { id: string; n: string; p: P3; hl: number; lif?: string[]; sv?: 'aedar' | 'har' | 'taugar' | 'bolga' | 'heilastofn' | 'flogur' | 'blettur'; d?: number; blettur?: number; m: string; an?: Texti; med: Texti }
 export const HJ: P3 = [0.25, 3.8, 0.6], GONG: P3 = [0.6, 1.1, 0.9]
 const athygli = (r: string[]): Ahrif => ({ id: 'athygli', n: 'Athygli', p: [0.3, 7.25, 0.6], hl: 90, lif: ['heili'], m: 'Betri athygli', an: { h: 'Athyglin', x: 'Framhluti ennisbarkar sér um áætlanir, dómgreind og rökhugsun.', b: '255' }, med: { h: 'Einkenni ADHD minnka', x: 'Meira dópamín og noradrenalín í framheila styrkir athyglina. Í rannsóknum minnka einkennin að meðaltali meira en með lyfleysu.', r } })
 const svefn: Ahrif = { id: 'svefn', n: 'Svefn', p: [0, 6.75, -0.6], hl: -90, lif: ['heili'], sv: 'heilastofn', m: 'Lengur að sofna', an: { h: 'Svefn og vaka', x: 'Noradrenalín á þátt í að vekja þig úr djúpum svefni.', b: '234' }, med: { h: 'Erfiðara að sofna', x: 'Lyfið eykur noradrenalín, sem heldur manni vakandi. Börn og unglingar á örvandi lyfjum voru lengur að sofna og sváfu skemur.', b: '234', r: ['kidwell'] } }

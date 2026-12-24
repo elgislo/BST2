@@ -65,6 +65,7 @@ const VEGIR: Record<string, Vegur> = {
   hjarta: { l: ['heili', 'halsh', 'tharmar', 'nyrav', 'handh', 'laerih'].map((u, i) => [...L.blaa.lifur.slice(4), ...lunga(['v', 'vo', 'ho'][i % 3]), ...L.slag[u].slice(0, 30)]), horn: { fra: [1.6, 4.6, 10], a: [0.05, 3.85, 0.2] }, p: [0.3, 3.65, 0.75], hl: 110, dreif: 0.07, hr: 1.4, auka: [{ p: [-0.9, 3.9, 0.4], t: 'Lungu', hl: -70 }, { p: [0.2, 2.5, 0], t: 'Ósæð', hl: 110 }] },
   heili: { l: ([['heili', [0.35, 6.4, 0.05], [0.35, 7.1, 0.3]], ['heili', [0.33, 6.5, -0.1], [0.3, 7.3, -0.4]], ['heiladingull', [-0.35, 6.4, 0.05], [-0.35, 7.1, 0.25]], ['heiladingull', [-0.33, 6.5, -0.1], [-0.2, 7.45, -0.1]]] as [string, P3, P3][]).map(([s, a, b]) => [...L.slag[s].slice(6), a, b]), horn: { fra: [2.4, 7, 7.6], a: [0, 6.45, 0] }, p: [0.5, 7.3, 0.3], hl: 80, dreif: 0.14, auka: [{ p: [0.33, 5.7, -0.4], t: 'Slagæð til heilans', hl: 80 }] },
   loft: { l: (Object.values(BERKJUR) as P3[][]).map((p) => [[0, 6.12, 1.5], [0, 6.12, 0.8], [0, 6.05, 0.35], [0.01, 5.6, 0.12], [0.03, 5.1, 0.05], [0.05, 4.7, 0], ...p] as P3[]), horn: { fra: [2.4, 5.2, 10.5], a: [0, 4.6, 0.2] }, p: [-0.95, 3.9, 0.4], hl: -70, dreif: 0.05, hr: 1.6, auka: [{ p: [0.06, 5.2, 0.15], t: 'Barki', hl: 80 }] },
+  lungu: { l: ['h', 'v', 'ho', 'vo'].flatMap((n) => { const e = L.lungut[n][L.lungut[n].length - 1], s = n[0] === 'h' ? -1 : 1; return [-1, 0, 1].map((k) => [...L.blaa.lifur.slice(4), HG, [0.17, 3.65, 0.54], ...L.lungut[n], [e[0] + s * (0.12 + 0.08 * k), e[1] + 0.32 * k, e[2] + 0.12], [e[0] + s * 0.22, e[1] + 0.6 * k - 0.1, e[2] + 0.2 - 0.1 * k]] as P3[]) }), horn: { fra: [2, 4.6, 9.2], a: [0, 4, 0.2] }, p: [-0.95, 3.9, 0.4], hl: -70, dreif: 0.1, hr: 1.2, auka: [{ p: [0.3, 3.65, 0.75], t: 'Hjarta', hl: 110 }] },
   nef: { l: [-1, 1].flatMap((s) => [0, 1, 2].map((k) => [[s * 0.05, 6.02, 1.75], [s * 0.07, 6.28, 1.12], [s * 0.09, 6.45 + k * 0.06, 0.82], [s * 0.1, 6.5 + k * 0.08, 0.5], [s * 0.08, 6.48 + k * 0.05, 0.22]] as P3[])), horn: { fra: [2.8, 6.7, 6.8], a: [0, 6.45, 0.3] }, p: [0.1, 6.5, 0.6], hl: 80, dreif: 0.07, hr: 0.9 },
   kok: { l: [-1, 1].map((s) => [[s * 0.09, 6.5, 0.5], [s * 0.05, 6.45, 0.2], [0, 6.15, 0.1], ...MELTING.velinda.p.slice(1)] as P3[]), horn: { fra: [2.8, 6.1, 8], a: [0, 5.6, 0.1] }, p: [0.03, 6.1, 0.12], hl: 80, dreif: 0.05, hr: 0.5, auka: [{ p: [0.06, 4.9, 0], t: 'Vélinda', hl: 80 }] },
   magaaed: { l: [[0.75, 2.9, 0.35], [0.95, 2.6, 0.4], [0.7, 2.45, 0.6], [0.4, 2.35, 0.6]].map((m) => [...L.slag.magi, m as P3]), horn: { fra: [1.5, 3.2, 7], a: [0.45, 2.7, 0.35] }, p: [0.95, 2.6, 0.5], hl: 80, dreif: 0.13 },
@@ -78,7 +79,7 @@ const VEGIR: Record<string, Vegur> = {
   vefir: { l: [[...L.slag.laerih.slice(0, 44), [-0.7, 0, 0], [-0.9, 0.45, 0]], [...L.slag.tharmar, [0.4, 1.1, 0.6]], [...L.slag.heili, [0.4, 6.5, 0.1], [0.35, 7.6, 0.2]], [...L.slag.magi, [0.6, 2.6, 0.4]]], horn: { fra: [1.4, 4.6, 16], a: [0, 3.4, 0] }, p: [-0.95, 0.6, 0.1], hl: -60, dreif: 0.09, hr: 1.4, auka: [{ p: [0.75, 1.2, 0.85], t: 'Meltingarvegur', hl: 90 }, { p: [0.4, 7.75, 0], t: 'Hársekkir', hl: 80 }] },
 }
 export const hornStodvar = (s: Stod) => VEGIR[s.vegur].horn
-const HEITI: Record<string, string> = { munnur: 'Munnur', nef: 'Nef', kok: 'Kok', magi: 'Magi', tharmar: 'Smáþarmar', lifur: 'Lifur', lifurslag: 'Lifur', hjarta: 'Hjarta', heili: 'Heili', loft: 'Lungu', magaaed: 'Magi', gall: 'Lifur', nyru: 'Nýru', hne: 'Bólga í hné', handleggur: 'Lyfjagjöf í bláæð', kvidur: 'Fitan undir húðinni', vefir: 'Beinmergur', frumur: 'Vöðvar', heiladingull: 'Heiladingull' }
+const HEITI: Record<string, string> = { munnur: 'Munnur', nef: 'Nef', kok: 'Kok', magi: 'Magi', tharmar: 'Smáþarmar', lifur: 'Lifur', lifurslag: 'Lifur', hjarta: 'Hjarta', heili: 'Heili', loft: 'Lungu', lungu: 'Lungu', magaaed: 'Magi', gall: 'Lifur', nyru: 'Nýru', hne: 'Bólga í hné', handleggur: 'Lyfjagjöf í bláæð', kvidur: 'Fitan undir húðinni', vefir: 'Beinmergur', frumur: 'Vöðvar', heiladingull: 'Heiladingull' }
 const NK = 150
 export function Ferd({ lyf, stodvar, i, onStod }: { lyf: Lyf; stodvar: Stod[]; i: number; onStod: (n: number) => void }) {
   const s = stodvar[i], v = VEGIR[s.vegur], le = useMemo(() => v.l.map((p) => new Leid(p, 220)), [v]), pi = useMemo(() => (v.pilla || (lyf === 'concerta' && s.vegur === 'tharmar') ? new Leid(v.pilla ?? GORN, 200) : null), [v, lyf, s])
@@ -111,10 +112,10 @@ export function Ferd({ lyf, stodvar, i, onStod }: { lyf: Lyf; stodvar: Stod[]; i
 }
 function Blaaedar({ s }: { s: number }) { const { g } = useLikan(); return <Gler g={g['aedar/blaaedar']} litur="#4a80ff" s={s} rod={4} /> }
 /** Rauð glóð sem sýnir bólgu. */
-function Bolga({ p, s }: { p: P3; s: number }) {
+function Bolga({ p, s, r = 0.55 }: { p: P3; s: number; r?: number }) {
   const m = useMemo(() => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { s: { value: 0 } }, vertexShader: 'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform float s;varying vec3 n,v;void main(){float f=pow(max(0.,dot(normalize(n),normalize(v))),2.2);gl_FragColor=vec4(vec3(1.,.2,.12)*f*s,1.);}' }), []), t = useRef(0)
   useFrame((_, dt) => { t.current += dt; m.uniforms.s.value += (s * (0.85 + 0.2 * Math.sin(t.current * 3)) - m.uniforms.s.value) * Math.min(1, dt * 3) })
-  return <mesh position={p} material={m} renderOrder={8} raycast={() => null}><sphereGeometry args={[0.55, 32, 24]} /></mesh>
+  return <mesh position={p} material={m} renderOrder={8} raycast={() => null}><sphereGeometry args={[r, 32, 24]} /></mesh>
 }
 
 /* ---------- Brautir í heilanum ---------- */
@@ -205,7 +206,7 @@ export function Ahrifakort({ lyf: l, medLyfi, valid, merki, auka, onVelja }: { l
     {sv('heilastofn') && <Korn n={1} r={0.11} litur={medLyfi ? '#7fd4ff' : '#5a7a9a'} f={(_i, t, o) => { if (v && v.sv !== 'heilastofn') return false; o.position.set(0, v?.id === 'ogledi' || (!v && l !== 'concerta' && l !== 'elvanse') ? 6.4 : 6.75, -0.2); o.scale.setScalar(medLyfi ? 0.85 + 0.2 * Math.sin(t * 5) : 0.6) }} />}
     {sv('har') && <Harid lyf={medLyfi && (!v || v.sv === 'har')} />}
     {sv('bolga') && <Bolga p={[0.82, -4.5, 0.05]} s={medLyfi ? 0.3 : 1} />}
-    {A.filter((x) => x.sv === 'blettur').map((x) => <Bolga key={x.id + 'b'} p={x.p} s={medLyfi && (!v || v === x) ? 0.7 : 0.08} />)}
+    {A.filter((x) => x.sv === 'blettur').map((x) => <Bolga key={x.id + 'b'} p={x.p} s={medLyfi && (!v || v === x) ? 0.7 : 0.08} r={x.blettur} />)}
     {sv('taugar') && <Korn n={120} r={0.035} litur={medLyfi ? '#ffb03a' : '#7a6a4a'} f={(i, t, o) => { const p = HENDUR[i % 4]; const f = 0.5 + 0.5 * Math.sin(t * 6 + slembi(i, 4) * 6.3); o.position.set(p[0] + (slembi(i, 1) - 0.5) * 0.5, p[1] + (slembi(i, 2) - 0.5) * 0.7, p[2] + (slembi(i, 3) - 0.5) * 0.5); o.scale.setScalar(medLyfi ? 0.4 + f : 0.5) }} />}
     {sv('flogur') && <Korn n={90} r={0.04} litur="#f0dca8" f={(i, t, o) => { if (v && v.sv !== 'flogur') return false; const u = (slembi(i) + t * 0.05) % 1; flaedi.a(u, o.position); if (!medLyfi && i % 2) flaedi.a(0.35 + 0.02 * slembi(i, 5), o.position); o.position.x += (slembi(i, 1) - 0.5) * 0.2; o.position.y += (slembi(i, 4) - 0.5) * 0.24; o.position.z += (slembi(i, 2) - 0.5) * 0.2; o.rotation.set(t + i, i, 0); o.scale.set(1, 0.45, 1) }} />}
     {(v ? [v] : A).map((x) => <Merki key={x.id} position={x.p} hlid={x.hl} texti={v && merki ? merki : medLyfi ? x.m : x.n} flokkur={v ? 'lina fremst' : 'lina'} onSmell={() => onVelja(v ? null : x.id)} />)}

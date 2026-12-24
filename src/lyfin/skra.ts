@@ -17,13 +17,14 @@ import { parkodin } from './lyf/parkodin'
 import { prednisolon } from './lyf/prednisolon'
 import { salbutamol } from './lyf/salbutamol'
 import { semaglutid } from './lyf/semaglutid'
+import { amoxicillin } from './lyf/amoxicillin'
 import { xylometazolin } from './lyf/xylometazolin'
 
-export type Vefsena = 'ldl' | 'kalsiumaed' | 'syra' | 'astmi' | 'napqi' | 'bruni' | 'angio' | 'nysykur' | 'beta' | 'verkjamot' | 'slattur' | 'acelungu' | 'spegill' | 'ofnaemi' | 'lidur' | 'nyrnahetta' | 'nefskeljar' | 'endurkast'
+export type Vefsena = 'ldl' | 'kalsiumaed' | 'syra' | 'astmi' | 'napqi' | 'bruni' | 'angio' | 'nysykur' | 'beta' | 'verkjamot' | 'slattur' | 'acelungu' | 'spegill' | 'ofnaemi' | 'lidur' | 'nyrnahetta' | 'nefskeljar' | 'endurkast' | 'veggur' | 'stofninn'
 /** g er ný gerð skrefs, o er númer eldri senu og ked vísar í keðju orsaka og afleiðinga. */
 export interface T { t: string; h: string; x: string; b?: string; r?: string[]; an?: [string, string, string?, string[]?]; g?: 'ferd' | 'heili' | 'ahrif' | 'verkur' | 'mark' | 'vefur' | 'hiti' | 'auka'; o?: number; ked?: string; sena?: Vefsena; lykill?: [string, string][]; smatt?: string; rofi?: [string, string] }
-export type Flokkur = 'heili' | 'verkir' | 'hjarta' | 'melting' | 'hormon' | 'ondun' | 'krabbi'
-export const FLOKKAR: [Flokkur, string][] = [['heili', 'Heili og taugar'], ['verkir', 'Verkir og hiti'], ['hjarta', 'Hjarta og æðar'], ['melting', 'Meltingarvegur'], ['hormon', 'Hormón og efnaskipti'], ['ondun', 'Öndun og ofnæmi'], ['krabbi', 'Krabbamein']]
+export type Flokkur = 'heili' | 'verkir' | 'hjarta' | 'melting' | 'hormon' | 'ondun' | 'syking' | 'krabbi'
+export const FLOKKAR: [Flokkur, string][] = [['heili', 'Heili og taugar'], ['verkir', 'Verkir og hiti'], ['hjarta', 'Hjarta og æðar'], ['melting', 'Meltingarvegur'], ['hormon', 'Hormón og efnaskipti'], ['ondun', 'Öndun og ofnæmi'], ['syking', 'Sýkingar'], ['krabbi', 'Krabbamein']]
 export interface Skraning { id: string; n: string; efni: string; flokkur: Flokkur; lina: string }
 /** Lyf sem fylgir almenna sniðinu: ferð, mark, vefur og áhrif. */
 export interface NyttLyf extends Skraning { litur: string; ferd: Stod[]; skref: T[]; ahrif: Ahrif[]; mark?: MarkStill; kedjur?: Record<string, [string[], string[]]>; spurn: Spurn[]
@@ -32,7 +33,7 @@ export interface NyttLyf extends Skraning { litur: string; ferd: Stod[]; skref: 
   /** Nafn á formi lyfsins ef almenna heitið á ekki við. */
   form?: Partial<Record<Form, string>> }
 
-const NYJU: NyttLyf[] = [atorvastatin, amlodipin, omeprazol, salbutamol, parasetamol, levotyroxin, losartan, metformin, semaglutid, parkodin, metoprolol, lisinopril, escitalopram, loratadin, prednisolon, xylometazolin]
+const NYJU: NyttLyf[] = [atorvastatin, amlodipin, omeprazol, salbutamol, parasetamol, levotyroxin, losartan, metformin, semaglutid, parkodin, metoprolol, lisinopril, escitalopram, loratadin, prednisolon, xylometazolin, amoxicillin]
 export const NY: Record<string, NyttLyf> = Object.fromEntries(NYJU.map((l) => [l.id, l]))
 for (const l of NYJU) { FERDIR[l.id] = l.ferd; AHRIF[l.id] = l.ahrif; LYFLITUR[l.id] = l.litur; VIRKTEFNI[l.id] = l.efni; Object.assign(KEDJUR, l.kedjur) }
 

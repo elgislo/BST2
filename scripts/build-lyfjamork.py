@@ -101,3 +101,6 @@ if vill('prednisolon'):
 if vill('xylometazolin'):
     # Alfa-2A-viðtaki með oxýmetazólíni. Xýlómetazólín er sama sameind án OH-hópsins, svo súrefnið er tekið burt.
     A = upp(lesa('opm_7ejk.pdb')); print('OXY', [a[0] for a in A if a[1] == 'J5C']); gera('xylometazolin', [a for a in A if a[2] == 'R' and (a[5] or (a[1] == 'J5C' and a[4] != 'O'))], lambda a: a[1] == 'J5C', fylgja=gprot(A, 'A', 'BG'), fram=0.4, auka=60)
+if vill('amoxicillin'):
+    # PBP3, ensím sem setur krosstengin í vegg bakteríunnar. Amoxicillín er fast tengt við serínið í virka setinu.
+    gera('amoxicillin', [a for a in lesa('6I1E.pdb') if a[2] == 'A' and (a[5] or a[1] == 'AXL')], lambda a: a[1] == 'AXL', himna=False, fram=0.4, auka=0)
