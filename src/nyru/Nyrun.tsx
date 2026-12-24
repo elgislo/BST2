@@ -4,7 +4,8 @@ import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
 import { BL, Bladra, hosta, nullaBl } from './Bladra'
-import { EFNI, HLUTAR, NYRA, Nyrungur, PARTAR, Sneid, Thrystisvid, type EfniId, type Hluti } from './Senur'
+import { EFNI, HLUTAR, NYRA, Nyrungur, type EfniId, type Hluti } from './Nyrungur'
+import { PARTAR, Sneid, Thrystisvid } from './Senur'
 
 type Ham = 'efni' | 'vatn' | 'thryst' | 'sneid' | 'bladra' | 'prof'
 const SPA: Record<EfniId, { rett: number; t: string; tala: string; b: string }> = {
@@ -33,7 +34,7 @@ const TILVIK: { n: string; q: string; o: [string, number][]; rett: number; adh: 
 ]
 interface Skref { q: string; rett: string; t: string; b: string; str?: { fra: string; til: string; litur: string; n: string }[]; bth: number }
 const KEDJA: Record<'lagur' | 'har', { n: string; x: string; s: Skref[]; lok: string }> = {
-  lagur: { n: 'Of lágur', x: 'Þú hefur misst blóð. Smelltu á rétt líffæri í hverju skrefi til að ná þrýstingnum upp.', lok: 'Taugarnar brugðust við strax. Hormónin og nýrun halda þrýstingnum uppi til lengri tíma.', s: [
+  lagur: { n: 'Of lágur', x: 'Þú hefur misst blóð. Náðu þrýstingnum upp.', lok: 'Taugarnar brugðust við strax. Hormónin og nýrun halda þrýstingnum uppi til lengri tíma.', s: [
     { q: 'Þrýstinemar í hálsi og ósæð teygjast minna. Hvert berast boðin?', rett: 'heili', t: 'Stillistöð hjarta og æða er í mænukylfu. Hún eykur driftaugaboð og minnkar sefboð.', b: '376', str: [{ fra: 'heili', til: 'hjarta', litur: '#ffd34d', n: 'Driftaugaboð' }], bth: 0.34 },
     { q: 'Minna blóð rennur um eitt líffærið og það losar renín. Hvaða?', rett: 'nyru', t: 'Renín er ensím. Það kemur af stað hvarfi í blóðinu sem myndar óvirkt angíótensín I.', b: '322, 377', str: [{ fra: 'nyru', til: 'berkjur', litur: '#ff9a4d', n: 'Renín og angíótensín I' }], bth: 0.38 },
     { q: 'Hvar breytir ACE angíótensíni I í angíótensín II?', rett: 'berkjur', t: 'Það gerist þegar blóðið rennur um lungun. Angíótensín II þrengir slagæðlinga.', b: '322, 377', str: [{ fra: 'berkjur', til: 'nyrnahettur', litur: '#ff5a55', n: 'Angíótensín II' }], bth: 0.55 },
@@ -45,15 +46,18 @@ const KEDJA: Record<'lagur' | 'har', { n: string; x: string; s: Skref[]; lok: st
     { q: 'Gáttir eins líffæris losa hormón sem lækkar þrýsting. Hvaða líffæri?', rett: 'hjarta', t: 'Frumur í gáttunum losa ANP. Það víkkar æðar.', b: '377', str: [{ fra: 'hjarta', til: 'nyru', litur: '#b98aff', n: 'ANP' }], bth: 0.98 },
     { q: 'Hvar veldur ANP því að salt og vatn tapast?', rett: 'nyru', t: 'Síunin eykst og minna natríum er tekið upp. Blóðmagnið minnkar.', b: '377, 511, 513', bth: 0.84 }] },
 }
+const TOMT: NonNullable<Skref['str']> = []
 const NOFN: Record<string, string> = { nyru: 'Nýrun', lifur: 'Lifrin', berkjur: 'Lungun', nyrnahettur: 'Nýrnahetturnar', heiladingull: 'Heiladingullinn', hjarta: 'Hjartað', heili: 'Heilinn' }
-const LANGT: Horn = { fra: [0.6, 0.2, 21], a: [0.4, 0, 0] }, VATN: Horn = { fra: [4.2, -2.9, 18.5], a: [2.2, -3, 0] }, SN: Horn = { fra: [1.6, 0.6, 14.6], a: [0.3, 0, 0] }, KR: Horn = { fra: [0.4, 4.3, 14.5], a: [0.15, 4.3, 0] }
+/** Myndavélin fer að hlutanum sem er valinn. */
+const NAER: Record<Hluti, Horn> = { hnodri: { fra: [-2.6, 4.7, 7.2], a: [-3.5, 3.6, 0.2] }, bnaer: { fra: [-0.2, 5, 8.5], a: [-0.8, 3.9, 0] }, nidur: { fra: [1.2, -0.6, 11], a: [0.7, -1.4, 0] }, upp: { fra: [2, -0.6, 11], a: [1.1, -1, 0] }, bfjaer: { fra: [2.8, 5, 8.5], a: [2.3, 3.9, 0] }, safn: { fra: [4.8, -0.4, 10.5], a: [4.1, -1, 0] } }
+const LANGT: Horn = innerWidth < 760 ? { fra: [-0.1, 0.9, 32], a: [-0.2, -0.1, 0] } : { fra: [0.6, 0.2, 21], a: [0.4, 0, 0] }, VATN: Horn = { fra: [4.2, -2.9, 18.5], a: [2.2, -3, 0] }, SN: Horn = { fra: [1.6, 0.6, 14.6], a: [0.3, 0, 0] }, KR: Horn = { fra: [0.4, 4.3, 14.5], a: [0.15, 4.3, 0] }
 const BLH: Horn = innerWidth < 760 ? { fra: [0.4, 0.4, 15.5], a: [0, -0.7, 0] } : { fra: [0.8, 0.9, 15.5], a: [0.5, 0.35, 0] }
 const magn = (a: number) => (a > 0.85 ? 'um 0,5 l á dag' : a < 0.2 ? 'mikið og þunnt' : '1 til 2 l á dag')
 
 export default function Nyrun({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('efni'), [efni, setEfni] = useState<EfniId>('vatn'), [spa, setSpa] = useState<number | null>(null), [syki, setSyki] = useState(false), [hl, setHl] = useState<Hluti | null>(null), [buid, setBuid] = useState<EfniId[]>([])
   const [adh, setAdh] = useState(0.5), [til, setTil] = useState<number | null>(null), [sv, setSv] = useState<number | null>(null), [part, setPart] = useState('borkur')
-  const [ked, setKed] = useState<'lagur' | 'har' | null>(null), [k, setK] = useState(0), [sm, setSm] = useState('')
+  const [ked, setKed] = useState<'lagur' | 'har' | null>(null), [k, setK] = useState(0), [sm, setSm] = useState(''), [vill, setVill] = useState(0)
   NYRA.adh = ham === 'vatn' ? adh : 0.5; NYRA.syki = syki
   const E = SPA[efni], nyttEfni = (e: EfniId) => { setEfni(e); setSpa(null); setSyki(false); setHl(null) }
   const eBlad = (
@@ -74,15 +78,16 @@ export default function Nyrun({ heim }: { heim: () => void }) {
   )
   const K = ked ? KEDJA[ked] : null, S = K?.s[k], rett = !!S && sm === S.rett, bth = !K ? 0.8 : S && !rett ? (k ? K.s[k - 1].bth : ked === 'lagur' ? 0.3 : 1.25) : (S ?? K.s.at(-1)!).bth
   const mael = <div className="maelistikur"><div><span>Blóðþrýstingur{bth < 0.7 ? ', of lágur' : bth > 0.92 ? ', of hár' : ', eðlilegur'}</span><i className="bth"><u style={{ width: `${bth * 64}%`, background: bth < 0.7 || bth > 0.92 ? '#ffc45a' : '#7fe0b0' }} /></i></div></div>
-  const byrja = (x: 'lagur' | 'har') => { setKed(x); setK(0); setSm('') }
+  const byrja = (x: 'lagur' | 'har') => { setKed(x); setK(0); setSm(''); setVill(0) }
   const kveikja = <div className="takkar"><button type="button" className={ked ? '' : 'adal'} onClick={() => byrja('lagur')}>Of lágur</button><button type="button" className={ked ? '' : 'adal'} onClick={() => byrja('har')}>Of hár</button></div>
   const kBlad = !K ? <><h2>Náðu jafnvægi</h2><p className="meginmal">Taugar, hormón og nýru halda blóðþrýstingnum réttum. Hvernig er hann núna?</p>{kveikja}</>
     : !S ? <><h2>Aftur í jafnvægi</h2>{mael}<p className="meginmal">{K.lok}</p>{kveikja}</> : (
       <><p className="talning">{K.n}, {k + 1} / {K.s.length}</p>{mael}<h2>{S.q}</h2>{k === 0 && !sm && <p className="meginmal">{K.x}</p>}
-        {sm && !rett && <p className="domur rangt">{NOFN[sm]} er ekki rétt svar. Reyndu aftur.</p>}
-        {rett && <><p className="domur rett">{NOFN[S.rett]}</p><p className="meginmal">{S.t} <H b={S.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setK(k + 1); setSm('') }}>Áfram</button></div></>}</>
+        {sm && !rett && <p className="domur rangt">{NOFN[sm]} er ekki rétt svar. {vill > 1 ? 'Rétta líffærið blikkar núna.' : 'Reyndu aftur.'}</p>}
+        {!sm && <p className="smatt">Líffærin sem blikka eru svarmöguleikarnir. Smelltu á eitt þeirra.</p>}
+        {rett && <><p className="domur rett">{NOFN[S.rett]}</p><p className="meginmal">{S.t} <H b={S.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setK(k + 1); setSm(''); setVill(0) }}>Áfram</button></div></>}</>
     )
-  const P = PARTAR[part], sBlad = <><h2>{P.n}</h2><p className="meginmal">{P.x} <H b={P.b} /></p><div className="valkostir i-rod">{Object.entries(PARTAR).map(([n, x]) => <button key={n} type="button" aria-pressed={n === part} onClick={() => setPart(n)}>{x.n}</button>)}</div></>
+  const P = PARTAR[part], sBlad = <><h2>{P.n}</h2><p className="meginmal">{P.x} <H b={P.b} /></p><div className="maelar"><div><span>Blóð inn</span><b>um 1,2 l á mínútu</b></div><div><span>Þvag út</span><b>1 til 2 l á dag</b></div></div><div className="valkostir i-rod">{Object.entries(PARTAR).map(([n, x]) => <button key={n} type="button" aria-pressed={n === part} onClick={() => setPart(n)}>{x.n}</button>)}</div></>
   const [, tikk] = useState(0)
   useEffect(() => { if (ham !== 'bladra') return; nullaBl(); const id = setInterval(() => tikk((x) => x + 1), 120); return () => clearInterval(id) }, [ham])
   const B = BL, sk = B.laeti ? 3 : B.v < 200 ? 0 : B.v < 420 ? 1 : 2
@@ -96,10 +101,10 @@ export default function Nyrun({ heim }: { heim: () => void }) {
   const lyst = ['nyru', 'lifur', 'berkjur', 'nyrnahettur', 'heiladingull', 'hjarta', 'heili']
   return (
     <Leiksvid titill="Nýrun" heim={heim} ham={ham} hamir={[['efni', 'Fylgdu efninu'], ['vatn', 'Stýrðu vatninu'], ['thryst', 'Blóðþrýstingur'], ['sneid', 'Nýrað í sneið'], ['bladra', 'Þvagblaðran'], ['prof', 'Prófa mig']]} onHam={setHam} lykill={ham + (ham === 'efni' ? `${efni}${spa}${hl}` : ham === 'vatn' ? `${til}${sv}` : ham === 'thryst' ? `${ked}${k}${rett}` : ham === 'sneid' ? part : '')} blad={ham === 'efni' ? eBlad : ham === 'vatn' ? vBlad : ham === 'thryst' ? kBlad : ham === 'sneid' ? sBlad : ham === 'bladra' ? blBlad : <Prof spurningar={SPURN} />}>
-      {ham === 'thryst' ? <Strigi key="t" horn={KR} hlidrun={0.12} ljomi={0.35} lysing="Líffærin sem stýra blóðþrýstingi"><Suspense fallback={null}><Thrystisvid lyst={lyst} onVelja={(n) => { if (S && !rett && NOFN[n]) setSm(n) }} straumar={rett ? S!.str ?? [] : []} /></Suspense></Strigi>
+      {ham === 'thryst' ? <Strigi key="t" horn={KR} hlidrun={0.12} ljomi={0.35} lysing="Líffærin sem stýra blóðþrýstingi"><Suspense fallback={null}><Thrystisvid lyst={lyst} bida={!!S && !rett} hjalp={S && !rett && vill > 1 ? S.rett : undefined} onVelja={(n) => { if (S && !rett && NOFN[n]) { setSm(n); if (n !== S.rett) setVill(vill + 1) } }} straumar={rett ? S!.str ?? TOMT : TOMT} /></Suspense></Strigi>
         : ham === 'bladra' ? <Strigi key="b" horn={BLH} hlidrun={0.12} ljomi={0.35} lysing="Þvagblaðra í sneið með taugum og hringvöðvum"><Suspense fallback={null}><Bladra /></Suspense></Strigi>
         : ham === 'sneid' ? <Strigi key="s" horn={SN} hlidrun={0.1} ljomi={0.3} lysing="Nýra skorið í tvennt"><Suspense fallback={null}><Sneid valid={part} onVelja={setPart} /></Suspense></Strigi>
-          : <Strigi key="n" horn={ham === 'vatn' ? VATN : LANGT} hlidrun={0.13} ljomi={0.35} lysing="Nýrungur með vökva og blóði á ferð"><Nyrungur efni={ham === 'efni' ? [efni] : ham === 'vatn' ? ['vatn'] : ['vatn', 'natrium', 'glukosi', 'urea', 'protein']} merktur={hl} vatnslag={ham === 'vatn'} /></Strigi>}
+          : <Strigi key="n" horn={ham === 'vatn' ? VATN : hl ? NAER[hl] : LANGT} hlidrun={0.13} ljomi={0.35} lysing="Nýrungur með vökva og blóði á ferð"><Nyrungur efni={ham === 'efni' ? [efni] : ham === 'vatn' ? ['vatn'] : ['vatn', 'natrium', 'glukosi', 'urea', 'protein']} merktur={hl} vatnslag={ham === 'vatn'} /></Strigi>}
     </Leiksvid>
   )
 }

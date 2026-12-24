@@ -3,3 +3,4 @@ dist/
 *.pdf
 *.log
 scripts/__pycache__/
+*.tsbuildinfo

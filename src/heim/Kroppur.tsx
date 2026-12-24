@@ -46,9 +46,9 @@ const geo = (url: string) => {
   return useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = o.name === 'lungnaslagaedar' ? hreinsa((o as THREE.Mesh).geometry, 2.4) : (o as THREE.Mesh).geometry }); return u }, [scene])
 }
 
-function Liffaeri({ n, g, birta, valid, merki, onVelja, onYfir }: { n: string; g: THREE.BufferGeometry; birta: number; valid: boolean; merki: boolean; onVelja?: (n: string) => void; onYfir?: (n: string | null) => void }) {
+function Liffaeri({ n, g, birta, valid, puls, merki, onVelja, onYfir }: { n: string; g: THREE.BufferGeometry; birta: number; valid: boolean; puls?: boolean; merki: boolean; onVelja?: (n: string) => void; onYfir?: (n: string | null) => void }) {
   const ref = useRef<THREE.Mesh>(null)
-  const [yfir, setYfir] = useState(false)
+  const [yfir, setYfir] = useState(false), tp = useRef(0)
   const m = useMemo(() => { const m = vefjaefni({ a: LITIR[n], ...GERD[n], gegn: 0.99 }); m.opacity = 0; return m }, [n])
   const mid = useMemo(() => { g.computeBoundingBox(); return g.boundingBox!.getCenter(new THREE.Vector3()) }, [g])
   useFrame((_, dt) => {
@@ -57,7 +57,8 @@ function Liffaeri({ n, g, birta, valid, merki, onVelja, onYfir }: { n: string; g
     m.opacity += ((valid || yfir ? Math.max(1, birta) : birta) - m.opacity) * k
     m.depthWrite = m.opacity > 0.6
     o.visible = m.opacity > 0.015
-    m.emissiveIntensity += ((valid || yfir ? 0.22 : 0.03) - m.emissiveIntensity) * k
+    if (puls) tp.current += dt; else tp.current = 0
+    m.emissiveIntensity += ((yfir ? 0.6 : puls ? 0.12 + 0.42 * (0.5 - 0.5 * Math.cos(tp.current * 3.4)) : valid ? 0.22 : 0.03) - m.emissiveIntensity) * (puls ? Math.min(1, k * 2) : k)
     const a = n === 'hjarta' ? 1 - 0.07 * astand().hvolf : n === 'berkjur' ? 1 + 0.018 * Math.sin(performance.now() / 1000 * 1.5) : 1
     o.scale.setScalar(a); o.position.copy(mid).multiplyScalar(1 - a)
   })
@@ -77,7 +78,7 @@ function Aed({ g, efni, s, fl }: { g: THREE.BufferGeometry; efni: THREE.ShaderMa
   return <mesh geometry={g} material={efni} renderOrder={2} raycast={() => null} />
 }
 
-export interface KroppStada { birta: (n: string) => number; valid: string[]; aed: (n: string) => [number, number]; portaed?: boolean; vagga?: boolean; merki?: boolean; hud?: number }
+export interface KroppStada { birta: (n: string) => number; valid: string[]; puls?: string[]; aed: (n: string) => [number, number]; portaed?: boolean; vagga?: boolean; merki?: boolean; hud?: number }
 export default function Kroppur({ s, onVelja, onYfir }: { s: KroppStada; onVelja?: (n: string) => void; onYfir?: (n: string | null) => void }) {
   const lik = geo('./models/likami.glb'), lif = geo('./models/liffaeri.glb'), aed = geo('./models/aedar.glb')
   const hopur = useRef<THREE.Group>(null)
@@ -97,7 +98,7 @@ export default function Kroppur({ s, onVelja, onYfir }: { s: KroppStada; onVelja
   return (
     <group ref={hopur}>
       <mesh geometry={lik.hud} material={skinn} renderOrder={4} raycast={() => null} />
-      {Object.keys(LITIR).filter((n) => oll[n]).map((n) => <Liffaeri key={n} n={n} g={oll[n]} birta={s.birta(n)} valid={s.valid.includes(n)} merki={s.merki !== false} onVelja={onVelja} onYfir={onYfir} />)}
+      {Object.keys(LITIR).filter((n) => oll[n]).map((n) => <Liffaeri key={n} n={n} g={oll[n]} birta={s.birta(n)} valid={s.valid.includes(n)} puls={s.puls?.includes(n)} merki={s.merki !== false} onVelja={onVelja} onYfir={onYfir} />)}
       {Object.keys(AEDAR).map((n) => { const [a, b] = s.aed(n); return <Aed key={n} g={aed[n]} efni={efni[n]} s={a} fl={b} /> })}
       {s.portaed && <Portaed />}
     </group>
