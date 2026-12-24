@@ -25,7 +25,7 @@ export function Merki({ position, texti, flokkur = '', hlid = 0, breyta, onSmell
     // Merkið er dregið inn fyrir jaðar skjásins og línan styttist um leið. Á síma víkur það fyrir titlinum.
     const w = br.current, px = ((v.x + 1) / 2) * size.width, py = ((1 - v.y) / 2) * size.height, fra = hlid > 0 ? 0 : hlid < 0 ? w : w / 2, vill = px + hl - fra, x = Math.max(4, Math.min(size.width - w - 4, vill))
     if (hl) { const l = Math.max(0, hl > 0 ? x - px : px - x - w); if (Math.abs(l - lina.current) > 0.5) { lina.current = l; e.style.setProperty('--l', `${l}px`) } }
-    e.style.transform = `translate(${x + fra}px,${py}px) translate(${hlid > 0 ? '0' : hlid < 0 ? '-100%' : '-50%'},-50%)`
+    e.style.transform = `translate(${x + fra}px,${mjo && x + w > size.width - 160 ? Math.max(py, 72) : py}px) translate(${hlid > 0 ? '0' : hlid < 0 ? '-100%' : '-50%'},-50%)`
     let synt = v.z <= 1 && px > -12 && px < size.width + 12 && !(mjo && py < 104 && x < 205)
     for (let o: THREE.Object3D | null = g.current; o && synt; o = o.parent) synt = o.visible
     e.style.visibility = synt ? 'visible' : 'hidden'
