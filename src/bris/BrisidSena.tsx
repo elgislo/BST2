@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import LEIDIR from '../data/brisleidir.json'
 import { BRISHLUTAR } from '../data/organs'
@@ -20,9 +20,8 @@ const SAFI = [...L.bris, INNI], GALL = [...L.bladra, INNI]
 const V = (id: string) => LIFFAERI.find((l) => l.id === id)!.e as Vefjagerd
 const AE = (id: string): Vefjagerd => { const h = BRISHLUTAR.find((x) => x.id === id)!; return { a: h.litur, b: h.flokkur === 'Bláæðar' ? '#22407a' : '#9c2622', tid: 9, hryf: 0.004 } }
 const EFNI = (id: string): Vefjagerd => ['bris', 'milta', 'magi', 'lifur', 'gallbladra', 'nyru', 'skeifugorn'].includes(id) ? V(id) : id === 'brisras' ? { a: '#ffe08a', b: '#d8a040', tid: 8, hryf: 0.003 } : id === 'gallras' ? { a: '#a8c04a', b: '#6a8a2a', tid: 8, hryf: 0.003 } : id === 'hryggur' ? { a: '#e8dcc0', b: '#c0a880', tid: 6, hryf: 0.008 } : AE(id)
-useGLTF.preload('./models/bris.glb', false, false)
 function useBris() {
-  const { scene } = useGLTF('./models/bris.glb', false, false)
+  const { scene } = useLikanskra('./models/bris.glb')
   return useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene])
 }
 function Hlutur({ id, geo, birta, valid, onVelja, efni }: { id: string; geo: THREE.BufferGeometry; birta: number; valid?: boolean; onVelja?: (id: string) => void; efni?: (m: THREE.MeshPhysicalMaterial) => void }) {

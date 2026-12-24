@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useGLTF, type CameraControls } from '@react-three/drei'
+import type { CameraControls } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import LEIDIR from '../data/leidir.json'
 import { ferill } from '../blodras/Ferdalag'
@@ -95,7 +96,7 @@ const SKIN: Record<Stod, Record<string, number>> = {
 export const FAERI = LIFFAERI.filter((l) => l.k.includes('melting'))
 /** Meltingarfærin úr BodyParts3D, hvert með sína birtu. */
 function Faeri({ birta, valid = '', onVelja }: { birta: (id: string) => number; valid?: string; onVelja?: (id: string) => void }) {
-  const a = useGLTF('./models/atlas.glb', false, false).scene, b = useGLTF('./models/likami.glb', false, false).scene
+  const a = useLikanskra('./models/atlas.glb').scene, b = useLikanskra('./models/likami.glb').scene
   const g = useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; for (const [n, s] of [['atlas', a], ['likami', b]] as const) s.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[`${n}/${o.name}`] = (o as THREE.Mesh).geometry }); u['atlas/fallristill>'] = helmingur(u['atlas/fallristill'], true); u['atlas/fallristill<'] = helmingur(u['atlas/fallristill'], false); return u }, [a, b])
   return <>{FAERI.map((l) => <Eitt key={l.id} l={l} g={g} birta={birta(l.id)} valid={valid === l.id} onVelja={onVelja} />)}</>
 }

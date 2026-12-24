@@ -1,3 +1,4 @@
+import { nu } from '../svid/hradi'
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
@@ -20,7 +21,7 @@ function tif(dt: number) {
   if (!B.halda && B.v > 110) B.laeti = true
   if (B.laeti && (B.v < 12 || (B.halda && !B.barn))) { if (B.v < 12) B.bunur++; B.laeti = false; B.halda = true }
   const n = (x: number, m: number, t: number) => x + (m - x) * Math.min(1, dt / t)
-  B.k = n(B.k, B.laeti ? 1 : B.v > 380 ? 0.16 + 0.12 * Math.sin(performance.now() / 500) : 0, 0.5); B.i = n(B.i, B.laeti ? 1 : 0, 0.4)
+  B.k = n(B.k, B.laeti ? 1 : B.v > 380 ? 0.16 + 0.12 * Math.sin(nu() * 2) : 0, 0.5); B.i = n(B.i, B.laeti ? 1 : 0, 0.4)
   B.hosti = Math.max(0, B.hosti - dt * 0.9); const leki = B.veik && B.hosti > 0.35 && B.v > 120
   B.e = n(B.e, B.laeti ? 1 : leki ? 0.35 : 0, 0.18); if (leki) B.i = Math.max(B.i, 0.4)
   B.fl = Math.min(B.i, B.e); B.v = Math.max(0, B.v - B.fl * 150 * dt)

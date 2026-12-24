@@ -1,0 +1,11 @@
+#!/bin/sh
+# Setur dist/ á greinina gh-pages sem GitHub Pages les. Keyrt eftir npm run build.
+set -e
+cd "$(dirname "$0")/.."
+T=$(mktemp -d)
+git fetch -q origin gh-pages
+git worktree add -q -B gh-pages "$T/v" origin/gh-pages
+( cd "$T/v" && git rm -rqf . && cp -r "$OLDPWD/dist/." . && touch .nojekyll && git add -A && git commit -qm "Birta síðuna
+
+Co-Authored-By: Claude Code <noreply@anthropic.com>" && git push -q origin gh-pages )
+git worktree remove --force "$T/v"

@@ -1,6 +1,6 @@
 import { Suspense, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
@@ -35,7 +35,7 @@ const HLUTAR: Record<string, { skra: string; h: [string, Vefjagerd][]; mid: [num
 }
 /** Kirtillinn sjálfur. Hann þrútnar og lýsir eftir því hve mikið hann losar. */
 function Kirtilmynd({ y, n, gildi }: { y: number; n: string; gildi: () => number }) {
-  const H = HLUTAR[n], { scene } = useGLTF(`./models/${H.skra}.glb`, false, false), m = useRef<THREE.Group>(null)
+  const H = HLUTAR[n], { scene } = useLikanskra(`./models/${H.skra}.glb`), m = useRef<THREE.Group>(null)
   const hl = useMemo(() => H.h.map(([k, e]) => ({ g: (scene.getObjectByName(k) as THREE.Mesh).geometry, m: vefjaefni(e) })), [H, scene])
   useFrame(({ clock }) => { const g = gildi(); m.current?.scale.setScalar(H.k * (0.86 + g * 0.14 + 0.015 * Math.sin(clock.elapsedTime * 3 * g))); if (m.current) m.current.rotation.y = (H.sn?.[1] ?? 0) + 0.18 * Math.sin(clock.elapsedTime * 0.35); for (const x of hl) x.m.emissiveIntensity = 0.02 + g * 0.13 })
   return <group position={[0, y, 0]}><group ref={m} rotation={H.sn}><group position={[-H.mid[0], -H.mid[1], -H.mid[2]]}>{hl.map((x, i) => <mesh key={i} geometry={x.g} material={x.m} />)}</group></group></group>

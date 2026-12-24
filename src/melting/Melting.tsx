@@ -1,3 +1,4 @@
+import { bida } from '../svid/hradi'
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
@@ -61,8 +62,8 @@ export default function Melting({ heim }: { heim: () => void }) {
   const fara = (n: number) => { setI(n); setFerd(!spyrja); setKomid(false); setGert(false); setRangt([]) }
   const byrja = (m: Matur, sp = spyrja) => { setMatur(m); setSpyrja(sp); setBid(false); setI(0); setFerd(!sp); setKomid(false); setGert(false); setRangt([]); setVillur(0) }
   // Sameindin klofnar þegar maturinn er kominn vel á veg, og í sjálfspilun heldur ferðin áfram eftir lestur.
-  useEffect(() => { if (!ferd || gert) return; const id = setTimeout(() => setGert(true), 2100); return () => clearTimeout(id) }, [ferd, gert, i, matur])
-  useEffect(() => { if (spyrja || !komid || bid || !s) return; const id = setTimeout(() => fara(i + 1), 5200); return () => clearTimeout(id) }, [komid, bid, spyrja, i, s])
+  useEffect(() => { if (!ferd || gert) return; return bida(() => setGert(true), 2100) }, [ferd, gert, i, matur])
+  useEffect(() => { if (spyrja || !komid || bid || !s) return; return bida(() => fara(i + 1), 5200) }, [komid, bid, spyrja, i, s])
   const val = <div className="matarval">{(Object.keys(MATUR) as Matur[]).map((m) => <button key={m} type="button" onClick={() => byrja(m)}><span aria-hidden="true">{(m === 'samloka' ? ['kolvetni', 'protein', 'fita'] as const : [m]).map((e) => <i key={e} style={{ background: EFNI[e] }} />)}</span><b>{MATUR[m].n}</b>{MATUR[m].x}</button>)}</div>
   const hamur = <div className="takkar" role="group" aria-label="Aðferð"><button type="button" aria-pressed={!spyrja} onClick={() => setSpyrja(false)}>Horfa</button><button type="button" aria-pressed={spyrja} onClick={() => setSpyrja(true)}>Svara á leiðinni</button></div>
   const maltid = !M ? <><h2>Hvað viltu senda í gegn?</h2>{hamur}{val}</>

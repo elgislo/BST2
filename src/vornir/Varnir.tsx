@@ -1,3 +1,4 @@
+import { bida } from '../svid/hradi'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn, type V3 } from '../svid/Leiksvid'
@@ -82,7 +83,7 @@ export default function Varnir({ heim }: { heim: () => void }) {
   const [kl, setKl] = useState(() => ({ vaki: 3, rod: stokka([0, 1, 2, 3, 4, 5, 6, 7, 8]), stig: 'leita' as KlonStig, rangt: null as number | null, fundin: 0 })), [hiv, setHiv] = useState(false)
   const [fl, setFl] = useState(0), [hl, setHl] = useState<'heild' | 'endar' | 'stofn' | 'bundid'>('endar')
   const L = LEIDIR[leid], s = L.s[k], node = ['syna', 'hjalp', 'plasma', 'tdrap', 'minni', 'muna'].includes(s.id)
-  useEffect(() => { if (kl.stig !== 'fjolgun') return; const id = setTimeout(() => setKl((x) => ({ ...x, stig: 'motefni' })), 4200); return () => clearTimeout(id) }, [kl.stig])
+  useEffect(() => { if (kl.stig !== 'fjolgun') return; return bida(() => setKl((x) => ({ ...x, stig: 'motefni' })), 4200) }, [kl.stig])
   const nyrVaki = () => setKl({ vaki: (kl.vaki + 1 + Math.floor(Math.random() * 8)) % 9, rod: stokka([0, 1, 2, 3, 4, 5, 6, 7, 8]), stig: 'leita', rangt: null, fundin: kl.fundin })
   const KT: Record<KlonStig, [string, string, string]> = {
     leita: [kl.rangt === null ? 'Finndu réttu B-frumuna' : 'Þessi passar ekki', kl.rangt === null ? 'Sýkillinn ber gulan mótefnavaka. Milljónir ólíkra B-frumna eru til og aðeins fáar hafa viðtaka sem passar. Smelltu á eina.' : `Viðtaki hennar er ${LOGUN[kl.rod[kl.rangt]][0]}. Leitaðu að sömu lögun og er á sýklinum.`, '415, 420'],

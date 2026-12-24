@@ -1,3 +1,4 @@
+import { hr } from '../svid/hradi'
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
@@ -70,7 +71,7 @@ export default function Blodid({ heim }: { heim: () => void }) {
     : <><h2>{fr ? FR[fr].n : 'Allar frá einni stofnfrumu'}</h2><p className="meginmal lagmark">{fr ? <>{FT[fr].t} <H b={FT[fr].b} /></> : <>Smelltu á frumu til að sjá hvað hún gerir og hvaðan hún kemur. <H b="335, 336" /></>}</p>{fr && FT[fr].f && <p className="undirtitill">{FT[fr].f}</p>}<div className="takkar"><button type="button" className="adal" onClick={() => { setLeit(sam(LEIT)); setLi(0); setLr(false); setRangt(null); setFr(null) }}>Finndu frumuna</button></div></>
   const s = stSkref(), buid = ST.t > 14, T = TRF[tr], X = STX[s]
   const hefja = () => { ST.t = 0; ST.tap = 0; ST.leyst = 0 }
-  useEffect(() => { if (ham !== 'storkna') return; let id = 0; const f = () => { if (ST.leyst > 0 && ST.leyst < 1) ST.leyst = Math.min(1, ST.leyst + 0.006); id = requestAnimationFrame(f) }; f(); return () => cancelAnimationFrame(id) }, [ham])
+  useEffect(() => { if (ham !== 'storkna') return; let id = 0; const f = () => { if (ST.leyst > 0 && ST.leyst < 1) ST.leyst = Math.min(1, ST.leyst + 0.006 * hr()); id = requestAnimationFrame(f) }; f(); return () => cancelAnimationFrame(id) }, [ham])
   const cBlad = (
     <><h2>{buid && !ST.leyst ? (tr === 'engin' ? 'Blæðingin er stöðvuð' : spa === T.s ? 'Rétt spá' : `Það var skref ${T.s} sem brást`) : X[0]}</h2><p className="meginmal lagmark">{buid && !ST.leyst ? <>{T.x} <H b={T.b} /></> : <>{X[1]} <H b={X[2]} /></>}</p>
       <div className="maelistikur"><div><span>Blóðtap</span><i className="an-striks"><u style={{ width: `${Math.min(100, ST.tap * 13)}%`, background: '#ff4a42', transition: 'none' }} /></i></div></div>

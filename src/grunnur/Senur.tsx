@@ -134,16 +134,16 @@ const LEID: Record<Kerfi, { nemi: P3; svar: P3[]; inn: P3[]; ut: P3[][]; n: stri
   bth: { nemi: [0.22, 4.65, 0.2], svar: [[0.25, 3.8, 0.5]], inn: [[0.22, 4.65, 0.2], [0.42, 5.4, 0], [0.2, 6.1, -0.2], [0, 6.35, -0.2]], ut: [[[0, 6.35, -0.2], [-0.35, 5.6, -0.1], [-0.3, 4.5, 0.2], [0.1, 3.9, 0.5]]], n: 'Þrýstinemar í æðavegg' },
 }
 export function SamvaegiSena({ k }: { k: Kerfi }) {
-  const m = useLikan(), D = LEID[k], hud = useMemo(() => glerefni('#a98ac8', 0.75), []), vod = useMemo(() => glerefni('#ff6a5a', 0), []), aed = useMemo(() => glerefni('#ff4a42', 0.5), []), hj = useRef<THREE.Group>(null), fasi = useRef(0), sk = useRef<THREE.Group>(null), c = useMemo(() => ({ k: new THREE.Color('#5a9aff'), n: new THREE.Color('#a98ac8'), h: new THREE.Color('#ff5a3a') }), [])
+  const m = useLikan(), D = LEID[k], hud = useMemo(() => glerefni('#a98ac8', 0.75), []), vod = useMemo(() => glerefni('#ff6a5a', 0), []), aed = useMemo(() => glerefni('#ff4a42', 0.5), []), hj = useRef<THREE.Group>(null), fasi = useRef(0), c = useMemo(() => ({ k: new THREE.Color('#5a9aff'), n: new THREE.Color('#a98ac8'), h: new THREE.Color('#ff5a3a') }), [])
   const K = useMemo(() => ({ inn: new THREE.CatmullRomCurve3(D.inn.map(V)), ut: D.ut.map((p) => new THREE.CatmullRomCurve3(p.map(V))) }), [k]), T = useMemo(() => [K.inn, ...K.ut].map((q) => new THREE.TubeGeometry(q, 80, 0.028, 8)), [K])
   useFrame(({ clock }, dt0) => {
     const dt = Math.min(dt0, 0.05), S = SAM; samSkref(dt); const W = VIDMID[S.k], e = (S.x - W.m) / (W.as[1] - W.m)
-    if (k === 'hiti') { hud.uniforms.c.value.copy(c.n).lerp(e > 0 ? c.h : c.k, Math.min(1, Math.abs(e) * 1.5)); const s = Math.max(0, -S.u); vod.uniforms.s.value = s * (1 + 0.3 * Math.sin(clock.elapsedTime * 40)); if (sk.current) sk.current.position.set(0.02 * s * Math.sin(clock.elapsedTime * 58), 0, 0.012 * s * Math.sin(clock.elapsedTime * 47)) }
+    if (k === 'hiti') { hud.uniforms.c.value.copy(c.n).lerp(e > 0 ? c.h : c.k, Math.min(1, Math.abs(e) * 1.5)); const s = Math.max(0, -S.u); vod.uniforms.s.value = s * (1.15 + 0.25 * Math.sin(clock.elapsedTime * 9)) }
     else { const hr = 1.2 - 0.55 * S.u; fasi.current = (fasi.current + dt * hr) % 1; const b = Math.exp(-(((fasi.current - 0.15) / 0.08) ** 2)); hj.current?.scale.setScalar(1 - 0.09 * b); aed.uniforms.s.value = 0.45 + 0.5 * Math.max(0, e) + 0.25 * b }
   })
   const bod = (q: THREE.CatmullRomCurve3, hvada: 'inn' | 'ut', key: string, l: string) => <Agnir key={key} n={9} litur={l} ljos={2.2} r={0.085} f={(i, t, o) => { const S = SAM, W = VIDMID[S.k], s = hvada === 'inn' ? Math.min(1, Math.abs(S.x - W.m) / ((W.bil[1] - W.m) * 1.2)) : Math.min(1, Math.abs(S.u) * 1.6); if (hvada === 'ut' && S.rofin) return false; if (slembi(i, 3) > s * 1.05 || s < 0.12) return false; const u = (i / 9 + t * 0.5) % 1; q.getPoint(u, o.position); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 8)) }} />
   const hv = m.kassi.hjarta.getCenter(new THREE.Vector3()).toArray() as P3
-  return <group ref={sk}>
+  return <group>
     <mesh geometry={m.g['likami/hud']} material={hud} renderOrder={6} raycast={() => null} />{k === 'hiti' && <mesh geometry={m.g['vefir/vodvar']} material={vod} renderOrder={5} raycast={() => null} />}
     <Eitt l={L('heili')} g={m.g} birta={1} valid={false} />
     {k === 'bth' && <><mesh geometry={m.g['aedar/slagaedar']} material={aed} renderOrder={4} raycast={() => null} /><group position={hv}><group ref={hj}><group position={[-hv[0], -hv[1], -hv[2]]}><Eitt l={L('hjarta')} g={m.g} birta={1} valid /></group></group></group><Eitt l={L('osaed')} g={m.g} birta={0.8} valid={false} /></>}

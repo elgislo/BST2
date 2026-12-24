@@ -1,4 +1,4 @@
-# Mótar frumur, veirur og lungnavef fyrir sjúkdómakaflann. blender -b -P scripts/build-sjukdomar.py -- public/models
+# Mótar frumur, veirur og lungnavef fyrir sjúkdómakaflann. blender -b -P scripts/build-sjukdomar.py -- likon
 import sys, os; sys.path.insert(0, os.path.dirname(__file__)); import mota; from mota import *
 hreint(); D, C = bpy.data, bpy.context; UT = sys.argv[sys.argv.index('--') + 1]; random.seed(11)
 GA = 2.399963

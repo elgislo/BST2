@@ -1,6 +1,6 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import stodvar from '../data/hvarfstodvar.json'
 import { useGler } from '../hormon/Ahrif'
@@ -41,7 +41,7 @@ function useEnsimefni(id: EnsimId) {
   }, [id])
 }
 export function useProtein(n: string) {
-  const { scene } = useGLTF('./models/protein.glb', false, false)
+  const { scene } = useLikanskra('./models/protein.glb')
   return useMemo(() => { let g: THREE.BufferGeometry | null = null; scene.traverse((o) => { if (o.name === n && (o as THREE.Mesh).isMesh) g = (o as THREE.Mesh).geometry }); return g as unknown as THREE.BufferGeometry }, [scene, n])
 }
 

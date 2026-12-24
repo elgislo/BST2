@@ -1,6 +1,7 @@
+import { nu } from '../svid/hradi'
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { Agnir, Fruma } from '../svid/Agnir'
 import { glerefni, mjuk, slembi, Slanga } from '../svid/Leiksvid'
@@ -278,7 +279,7 @@ function Hlid({ x, opin }: { x: number; opin: () => number }) {
 }
 
 export function geoUr(u: string, n: string) {
-  const { scene } = useGLTF(u, false, false)
+  const { scene } = useLikanskra(u)
   return useMemo(() => { const r: Record<string, THREE.BufferGeometry> = {}, m: Record<string, THREE.Vector3> = {}; scene.traverse((o) => { if (n.split(' ').includes(o.name)) { const g = (o as THREE.Mesh).geometry; g.computeBoundingBox(); r[o.name] = g; m[o.name] = g.boundingBox!.getCenter(new THREE.Vector3()) } }); return { g: r, mid: m } }, [scene, n])
 }
 // Sól og tungl yfir heilakönglinum.
@@ -407,7 +408,7 @@ function Melting({ litur, p }: S) {
 
 // T-frumur þroskast í hóstarkirtli.
 function Tfruma({ litur }: S) {
-  const m = useGler('#8fd0c3', 0.9), u = (i: number) => (slembi(i) + performance.now() * 0.00004) % 1
+  const m = useGler('#8fd0c3', 0.9), u = (i: number) => (slembi(i) + nu() * 0.04) % 1
   return (
     <group position={[0.4, 0.2, 0]}>
       <mesh scale={[3.4, 2.6, 1.6]} material={m} renderOrder={5}><sphereGeometry args={[1, 64, 40]} /></mesh>

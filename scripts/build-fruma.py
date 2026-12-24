@@ -1,5 +1,5 @@
 # Fruman í sundurskurði með öllum helstu frumulíffærum. Uppbygging eftir myndum 3.1 og 3.12 til 3.17 í bókinni.
-# blender -b -P scripts/build-fruma.py -- public/models
+# blender -b -P scripts/build-fruma.py -- likon
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mota; from mota import *
 hreint(); D, C = mota.D, mota.C; ut = sys.argv[sys.argv.index('--') + 1]; random.seed(5)
 def alda(X, Y, Z, t, s=0): return (np.sin(X * t + s) * np.cos(Y * t * 1.13 + s * 2) + np.sin(Y * t * .9 + 1.7 + s) * np.cos(Z * t * 1.21) + np.sin(Z * t + s) * np.cos(X * t * .87 + 2)) / 3

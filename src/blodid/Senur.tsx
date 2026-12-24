@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { useGler } from '../hormon/Ahrif'
@@ -9,7 +9,7 @@ import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 
 type P3 = [number, number, number]
-const useGeo = () => { const { scene } = useGLTF('./models/blodfrumur.glb', false, false); return useMemo(() => { const m: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) m[o.name] = (o as THREE.Mesh).geometry }); return m }, [scene]) }
+const useGeo = () => { const { scene } = useLikanskra('./models/blodfrumur.glb'); return useMemo(() => { const m: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) m[o.name] = (o as THREE.Mesh).geometry }); return m }, [scene]) }
 const lerp = THREE.MathUtils.lerp
 
 /* ---------- Skilvindan ---------- */

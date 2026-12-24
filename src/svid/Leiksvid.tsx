@@ -3,6 +3,8 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { CameraControls } from '@react-three/drei'
 import * as THREE from 'three'
 import { Ljomi } from '../hjarta/Ljomi'
+import { Hradastilling, Klukkan, rauntimi } from './hradi'
+import { Hledsla } from './Hledsla'
 
 export type V3 = [number, number, number]
 export interface Horn { fra: V3; a: V3 }
@@ -21,6 +23,7 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
   return (
     <div className="leiksvid">
       <div className={`svidsmynd ${inn ? 'inn' : ''}`}>{children}</div>
+      <Hledsla /><Hradastilling />
       <header className="topp"><button type="button" onClick={heim}><span aria-hidden="true">←</span> Líkaminn</button><h1 className={titill.length > 9 ? 'langt' : ''}>{titill}</h1></header>
       <section className="blad" aria-live="polite" key={lykill}>{blad}</section>
       {stillingar && <aside className="stillingar">{stillingar}</aside>}
@@ -34,6 +37,7 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
 
 function Vel({ horn, hlidrun, min, max }: { horn: Horn; hlidrun: number; min: number; max: number }) {
   const cc = useRef<CameraControls>(null), fyrst = useRef(true)
+  useEffect(() => rauntimi(cc.current), [])
   const { size } = useThree()
   const mjo = size.width < 760
   useEffect(() => {
@@ -50,6 +54,7 @@ export function Strigi({ horn, bakgrunnur = '#100a18', ljomi = 0.35, hlidrun = 0
   const [upphaf] = useState(horn)
   return (
     <Canvas dpr={[1, 1.75]} camera={{ fov: 32, near: 0.05, far: 120, position: upphaf.fra }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }} scene={{ environmentIntensity: 0.55 }} role="img" aria-label={lysing}>
+      <Klukkan />
       <color attach="background" args={[bakgrunnur]} />
       <directionalLight position={[4, 8, 9]} intensity={1.35} color="#fff1e6" />
       <directionalLight position={[-8, 2, -5]} intensity={1.1} color="#8fa6ff" />

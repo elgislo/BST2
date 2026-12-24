@@ -1,0 +1,45 @@
+import type { ComponentType } from 'react'
+import { saekja } from '../svid/net'
+
+type Kafli = () => Promise<{ default: ComponentType<{ heim: () => void }> }>
+export const SAEKJA: Record<string, Kafli> = {
+  bris: () => import('../bris/Brisid'),
+  hjarta: () => import('../hjarta/Hjarta'),
+  blodras: () => import('../blodras/Blodras'),
+  himna: () => import('../fruman/Himna'),
+  kirtlar: () => import('../hormon/Hormonar'),
+  hormon: () => import('../bris/Blodsykur'),
+  ensim: () => import('../melting/Ensim'),
+  varnir: () => import('../vornir/Varnir'),
+  meiosa: () => import('../fruman/Meiosa'),
+  melting: () => import('../melting/Melting'),
+  nyrun: () => import('../nyru/Nyrun'),
+  ondun: () => import('../ondun/Ondun'),
+  taugar: () => import('../taugar/Taugar'),
+  heili: () => import('../heili/Heili'),
+  blodid: () => import('../blodid/Blodid'),
+  liffaerin: () => import('../liffaerin/Liffaerin'),
+  sjukdomar: () => import('../sjukdomar/Sjukdomar'),
+  lyf: () => import('../lyfin/Lyfin'),
+  aexlun: () => import('../aexlun/Aexlun'),
+  sogaedar: () => import('../sogaedar/Sogaedar'),
+  fruman: () => import('../fruman/Fruman'),
+  grunnur: () => import('../grunnur/Grunnur'),
+  upprifjun: () => import('../upprifjun/Upprifjun'),
+  jafnvaegi: () => import('../jafnvaegi/Jafnvaegi'),
+  vefir: () => import('../vefir/Vefir'),
+  hudin: () => import('../hudin/Hudin'),
+  mitosa: () => import('../fruman/Mitosa'),
+}
+/** Líkönin sem fyrsti flipi hvers kafla notar. */
+const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
+const LIKON: Record<string, string[]> = {
+  grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'],
+  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['aexlun'], bris: ['bris'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], hormon: ['liffaeri', 'likami'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], fruman: ['fruma'], vefir: ['vefjakubbar'],
+}
+const buid = new Set<string>()
+/** Byrjar að sækja kafla um leið og músin fer yfir hann eða fingur snertir hann. */
+export function forsaekja(slod: string) {
+  if (buid.has(slod) || !SAEKJA[slod]) return
+  buid.add(slod); SAEKJA[slod]().catch(() => buid.delete(slod)); LIKON[slod]?.forEach(saekja)
+}

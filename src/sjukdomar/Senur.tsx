@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { Aedabutur } from '../hormon/Ahrif'
 import { Agnir, Fljot } from '../svid/Agnir'
 import { glerefni, mjuk, slembi } from '../svid/Leiksvid'
+import { HR } from '../svid/hradi'
 import { Merki } from '../svid/Merki'
 import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 import { useProtein } from '../melting/EnsimSenur'
@@ -12,12 +13,12 @@ import { useProtein } from '../melting/EnsimSenur'
 export type P3 = [number, number, number]
 const lerp = THREE.MathUtils.lerp
 export function useNet(skra: string) {
-  const { scene } = useGLTF(`./models/${skra}.glb`, false, false)
+  const { scene } = useLikanskra(`./models/${skra}.glb`)
   return useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene])
 }
 export const useVef = (v: Vefjagerd) => useMemo(() => vefjaefni(v), [])
-/** Gildi sem eltir markgildi mjúklega. */
-export function useMjukt(mark: number, hradi = 1.4) { const r = useRef(mark); useFrame((_, dt) => { r.current += (mark - r.current) * Math.min(1, Math.min(dt, 0.05) * hradi) }); return r }
+/** Gildi sem eltir markgildi mjúklega. Það gengur líka í pásu svo smellir skili sér. */
+export function useMjukt(mark: number, hradi = 1.4) { const r = useRef(mark); useFrame((_, dt) => { r.current += (mark - r.current) * Math.min(1, Math.min(HR.stopp ? HR.raun : dt, 0.05) * hradi) }); return r }
 /** Tími síðan lykill breyttist. */
 export function useTimi(lykill: unknown) { const r = useRef(0), s = useRef(lykill); useFrame((_, dt) => { if (s.current !== lykill) { s.current = lykill; r.current = 0 } r.current += Math.min(dt, 0.05) }); return r }
 /** DNA eða RNA eftir ferli: f(u) gefur miðlínu. */

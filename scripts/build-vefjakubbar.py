@@ -1,5 +1,5 @@
 # Vefjasýni í kubbum: fita, brjósk, bein, vöðvar, liður, barki og magaveggur. Eftir töflum 4.3 til 4.5 og mynd 4.3 í bókinni.
-# blender -b -P scripts/build-vefjakubbar.py -- public/models
+# blender -b -P scripts/build-vefjakubbar.py -- likon
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mota; from mota import *
 hreint(); ut = sys.argv[sys.argv.index('--') + 1]; random.seed(4); pi = math.pi
 W, Y0, D_ = 2.6, 1.55, 2.3; R = random.uniform; sq = np.sqrt

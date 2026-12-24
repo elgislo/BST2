@@ -1,5 +1,5 @@
 # Gegnheill líkami og lungu fyrir sneiðmyndirnar: húðin í BodyParts3D er skel, hér er hún fyllt að innan.
-# blender -b -P scripts/build-snid.py -- public/models
+# blender -b -P scripts/build-snid.py -- likon
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mota; from mota import *
 import pyopenvdb as vdb
 hreint(); ut = sys.argv[sys.argv.index('--') + 1]

@@ -93,11 +93,12 @@ export default function Heili({ heim }: { heim: () => void }) {
     <div className="valkostir i-rod">{Object.keys(HLUTAR).filter((k) => syn === 'utan' ? !HLUTAR[k].syn || HLUTAR[k].syn === 'utan' : syn === 'midja' ? HLUTAR[k].syn === 'midja' : HLUTAR[k].syn === 'sundur' || HLUTAR[k].syn === 'midja').map((k) => <button key={k} type="button" aria-pressed={val === k} onClick={() => setVal(val === k ? null : k)}>{HLUTAR[k].n}</button>)}</div></>
   // Leikurinn
   const L = rod[li], lVelja = (n: string) => { if (rett || !L) return; if (L.s.includes(n)) { setRett(true); setRangt(null) } else { setRangt(n); setVillur(villur + 1) } }
-  useEffect(() => { if (ham === 'leikur' && L) setSyn(L.syn) }, [ham, li, rod])
+  const [visb, setVisb] = useState(false), kostir = useMemo(() => (L ? sam([L.s[0], ...sam([...new Set(LEIKUR.filter((x) => x.syn === L.syn).map((x) => x.s[0]))].filter((x) => !L.s.includes(x))).slice(0, 2)]) : []), [L])
+  useEffect(() => { setVisb(false); if (ham === 'leikur' && L) setSyn(L.syn) }, [ham, li, rod])
   const lBlad = !L ? <><h2>Þú fannst allt</h2><p className="meginmal">Villur á leiðinni: {villur}.</p><div className="takkar"><button type="button" className="adal" onClick={() => { setRod(sam(LEIKUR)); setLi(0); setVillur(0); setRett(false) }}>Aftur</button></div></> : (
-    <><p className="talning">{li + 1} / {rod.length}. Smelltu á réttan stað</p><h2>{L.q}</h2>
-      <div className="lagmark">{rett ? <><p className="domur rett">{nofn[L.s[0]]}</p><p className="meginmal">{L.x} <H b={L.b} r={L.r} /></p></> : rangt ? <p className="domur rangt">Þetta er {nofn[rangt].toLowerCase()}. Reyndu aftur.</p> : null}</div>
-      <div className="takkar">{rett ? <button type="button" className="adal" onClick={() => { setLi(li + 1); setRett(false); setRangt(null) }}>Næsta</button> : <button type="button" onClick={() => { setRett(true); setVillur(villur + 1); setRangt(null) }}>Sýna svarið</button>}</div>{!rett && synTakkar}</>
+    <><p className="talning">{li + 1} / {rod.length}</p><h2>{L.q}</h2>{!rett && <p className="undirtitill">Hvaða hluti heilans sér um þetta? Smelltu á hann á myndinni.</p>}
+      <div className="lagmark">{rett ? <><p className="domur rett">{nofn[L.s[0]]}</p><p className="meginmal">{L.x} <H b={L.b} r={L.r} /></p></> : rangt ? <p className="domur rangt">Þetta er {nofn[rangt].toLowerCase()}. Reyndu aftur.</p> : null}{!rett && visb && <div className="valkostir i-rod">{kostir.map((k) => <button key={k} type="button" onClick={() => lVelja(k)}>{nofn[k]}</button>)}</div>}</div>
+      <div className="takkar">{!rett && !visb && <button type="button" className="adal" onClick={() => setVisb(true)}>Vísbending</button>}{rett ? <button type="button" className="adal" onClick={() => { setLi(li + 1); setRett(false); setRangt(null) }}>Næsta</button> : <button type="button" onClick={() => { setRett(true); setVillur(villur + 1); setRangt(null) }}>Sýna svarið</button>}</div></>
   )
   const T = TRE.find((x) => x.k === tre)!
   const kBlad = <><h2>{T.n}</h2><p className="meginmal">{T.t} <H b={T.b} /></p><div className="taugatre">{TRE.map((x) => <button key={x.k} type="button" style={{ marginLeft: x.d * 22 }} aria-pressed={x.k === tre} onClick={() => setTre(x.k)}>{x.n}</button>)}</div></>

@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { astand, klukka, lengd, tif } from '../hjarta/hringur'
 import { hreinsa, Merki } from '../svid/Merki'
@@ -42,7 +42,7 @@ function hud() {
 }
 
 const geo = (url: string) => {
-  const { scene } = useGLTF(url, false, false)
+  const { scene } = useLikanskra(url)
   return useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = o.name === 'lungnaslagaedar' ? hreinsa((o as THREE.Mesh).geometry, 2.4) : (o as THREE.Mesh).geometry }); return u }, [scene])
 }
 

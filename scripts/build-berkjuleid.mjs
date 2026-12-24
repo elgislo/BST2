@@ -1,6 +1,6 @@
 import { NodeIO } from '@gltf-transform/core'
 import fs from 'node:fs'
-const io=new NodeIO(),d=await io.read('public/models/ondun.glb'),l=await io.read('public/models/likami.glb')
+const io=new NodeIO(),d=await io.read('likon/ondun.glb'),l=await io.read('likon/likami.glb')
 const m=(D,n)=>{const p=D.getRoot().listNodes().find(x=>x.getName()===n).getMesh().listPrimitives()[0];return{P:p.getAttribute('POSITION').getArray(),I:p.getIndices().getArray()}}
 const h=m(l,'hud').P;for(let y=5.6;y<7.6;y+=.1){let z=-9;for(let i=0;i<h.length;i+=3)if(Math.abs(h[i+1]-y)<.06&&Math.abs(h[i])<.12)z=Math.max(z,h[i+2]);process.stdout.write(y.toFixed(1)+':'+z.toFixed(2)+' ')}
 const {P,I}=m(d,'berkjur'),n=P.length/3,nag=Array.from({length:n},()=>new Set());for(let i=0;i<I.length;i+=3)for(let a=0;a<3;a++){nag[I[i+a]].add(I[i+(a+1)%3]);nag[I[i+a]].add(I[i+(a+2)%3])}

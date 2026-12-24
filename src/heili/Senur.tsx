@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import leidir from '../data/leidir.json'
 import Kroppur, { type KroppStada } from '../heim/Kroppur'
@@ -10,7 +10,7 @@ import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 
 type P3 = [number, number, number]
-const useGeo = (u: string) => { const { scene } = useGLTF(u, false, false); return useMemo(() => { const m: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) m[o.name] = (o as THREE.Mesh).geometry }); return m }, [scene]) }
+const useGeo = (u: string) => { const { scene } = useLikanskra(u); return useMemo(() => { const m: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) m[o.name] = (o as THREE.Mesh).geometry }); return m }, [scene]) }
 
 /* ---------- Heilinn ---------- */
 export type Syn = 'utan' | 'midja' | 'sundur'

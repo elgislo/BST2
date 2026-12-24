@@ -58,6 +58,7 @@ export function Heimildir() {
           <ul>{REFS.map((r, i) => r.tegund === t && <li key={r.id} id={`heimild-${r.id}`}><b>{i + 1}</b><span>{r.texti} {r.url && <a href={r.url} target="_blank" rel="noreferrer">{r.url.replace('https://', '')}</a>}</span></li>)}</ul>
         </div>
       ))}
+      <p>Síðan er fræðsluefni og kemur ekki í stað ráðgjafar hjá lækni eða lyfjafræðingi. <a href="./leyfi.txt" target="_blank" rel="noreferrer">Leyfi kóðasafnanna</a></p>
     </Kafli>
   )
 }

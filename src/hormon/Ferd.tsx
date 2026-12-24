@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import Kroppur, { type KroppStada } from '../heim/Kroppur'
 import { glerefni, mjuk, slembi } from '../svid/Leiksvid'
@@ -126,7 +126,7 @@ const TEIKNAD: Record<string, Teikning> = {
 }
 const mot = (o: THREE.Object3D) => { const u: Record<string, THREE.BufferGeometry> = {}; o.traverse((x) => { if ((x as THREE.Mesh).isMesh) u[x.name] = (x as THREE.Mesh).geometry }); return u }
 export function Teikn({ n, birta, valid, onVelja }: { n: string; birta: number; valid: boolean; onVelja?: () => void }) {
-  const t = TEIKNAD[n], { scene } = useGLTF(`./models/${t.skra ?? 'kirtlar'}.glb`, false, false), g = useMemo(() => mot(scene), [scene])
+  const t = TEIKNAD[n], { scene } = useLikanskra(`./models/${t.skra ?? 'kirtlar'}.glb`), g = useMemo(() => mot(scene), [scene])
   const m = useMemo(() => t.h.map((x) => { const m = vefjaefni({ ...x.e, gegn: 0.99 }); m.opacity = 0; return m }), [t])
   const ref = useRef<THREE.Group>(null), smell = !!onVelja && birta > 0.1
   useEffect(() => { if (ref.current) t.f?.(ref.current) }, [t])
@@ -135,7 +135,7 @@ export function Teikn({ n, birta, valid, onVelja }: { n: string; birta: number; 
 }
 /** Vefir sem teygja sig um allan líkamann og lýsast upp þegar hormónið nær þeim. */
 function Vefir({ synd }: { synd: string[] }) {
-  const { scene } = useGLTF('./models/vefir.glb', false, false), hud = useGLTF('./models/likami.glb', false, false).scene
+  const { scene } = useLikanskra('./models/vefir.glb'), hud = useLikanskra('./models/likami.glb').scene
   const g = useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); hud.traverse((o) => { if (o.name === 'hud') u.hud = (o as THREE.Mesh).geometry }); return u }, [scene, hud])
   const m = useMemo<Record<string, THREE.ShaderMaterial>>(() => ({ vodvar: glerefni('#ff6a5a', 0), bein: glerefni('#ffe9c4', 0), hud: glerefni('#ffb08a', 0) }), [])
   const t = useRef(0)

@@ -1,7 +1,7 @@
 # Miðlínur brisrásar og gallrása úr bris.glb. Skrifar src/data/brisleidir.json. Keyrt í Blender: blender -b -P scripts/brisleidir.py
 import json, struct, numpy as np
 import heapq
-d = open('public/models/bris.glb', 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; J = json.loads(d[20:20 + n]); B = d[28 + n:]
+d = open('likon/bris.glb', 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; J = json.loads(d[20:20 + n]); B = d[28 + n:]
 T = {5126: ('<f4', 4), 5125: ('<u4', 4), 5123: ('<u2', 2)}
 def lesa(i, k):
     a = J['accessors'][i]; v = J['bufferViews'][a['bufferView']]; t, s = T[a['componentType']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); st = v.get('byteStride', s * k)

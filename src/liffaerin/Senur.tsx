@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { glerefni, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
@@ -19,7 +19,7 @@ export function helmingur(g: THREE.BufferGeometry, ofan: boolean) {
   const n = g.clone(); n.setIndex(u); return n
 }
 export function useLikan() {
-  const s = SKRAR.map((n) => useGLTF(`./models/${n}.glb`, false, false).scene)
+  const s = SKRAR.map((n) => useLikanskra(`./models/${n}.glb`).scene)
   return useMemo(() => {
     const u: Record<string, THREE.BufferGeometry> = {}
     s.forEach((sc, i) => sc.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[`${SKRAR[i]}/${o.name}`] = (o as THREE.Mesh).geometry }))

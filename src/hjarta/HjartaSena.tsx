@@ -1,11 +1,13 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
-import { CameraControls, useGLTF } from '@react-three/drei'
+import { CameraControls } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { klukka, tif, U, astand } from './hringur'
 import { gler, hold, type Hopur, type Loka } from './efni'
 import { leidir, N, stadur, type Leid } from './blod'
 import { Ljomi } from './Ljomi'
+import { Klukkan, rauntimi } from '../svid/hradi'
 import { hreinsa, Merki } from '../svid/Merki'
 import { NOFN, type Ham } from './gogn'
 
@@ -210,6 +212,7 @@ function Stjorn({ s, sjonarhorn, flug, faersla }: { s: SenuStada; sjonarhorn: Sj
   const fyrst = useRef(true)
   const p = useMemo(() => new THREE.Vector3(), []), m = useMemo(() => new THREE.Vector3(), []), upp = useMemo(() => new THREE.Vector3(0, 1, 0), [])
   const mjo = size.width < 760
+  useEffect(() => rauntimi(cc.current), [])
   useEffect(() => {
     if (s.flug) return
     const { fra, a } = sjonarhorn, k = mjo ? 1.45 : 1
@@ -247,7 +250,7 @@ function Stjorn({ s, sjonarhorn, flug, faersla }: { s: SenuStada; sjonarhorn: Sj
 }
 
 function Likan({ s, onVelja }: { s: SenuStada; onVelja?: (n: string) => void }) {
-  const { scene } = useGLTF('./models/hjarta.glb', false, false)
+  const { scene } = useLikanskra('./models/hjarta.glb')
   const hl = useMemo(() => { const u: [string, THREE.BufferGeometry][] = []; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u.push([o.name, o.name === 'lungnaslagaedar' ? hreinsa((o as THREE.Mesh).geometry, -1.4) : (o as THREE.Mesh).geometry]) }); return u }, [scene])
   return <>{hl.filter(([n]) => HLUTIR[n]).map(([n, g]) => <Hluti key={n} n={n} geo={g} s={s} onVelja={onVelja} />)}</>
 }
@@ -256,6 +259,7 @@ function Tilbuid({ lata }: { lata: () => void }) { useEffect(() => lata(), [lata
 export default function HjartaSena({ s, sjonarhorn, onVelja, flug, faersla, tilbuid }: { s: SenuStada; sjonarhorn: Sjonarhorn; onVelja?: (n: string) => void; flug: React.RefObject<number>; faersla: (i: number) => void; tilbuid: () => void }) {
   return (
     <Canvas dpr={[1, 1.75]} camera={{ fov: 32, near: 0.01, far: 40, position: [1.6, 0.6, 4.4] }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }}>
+      <Klukkan />
       <color attach="background" args={['#160a10']} />
       <directionalLight position={[2.5, 4, 5]} intensity={1.9} color="#fff1e6" />
       <directionalLight position={[-5, 1, -3]} intensity={1.5} color="#8fa6ff" />
@@ -266,4 +270,3 @@ export default function HjartaSena({ s, sjonarhorn, onVelja, flug, faersla, tilb
     </Canvas>
   )
 }
-useGLTF.preload('./models/hjarta.glb', false, false)

@@ -1,3 +1,4 @@
+import { bida } from '../svid/hradi'
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
@@ -28,7 +29,7 @@ export default function Jafnvaegi({ heim }: { heim: () => void }) {
   const [e, setE] = useState(0), [k, setK] = useState(0), [spila, setSpila] = useState(false), [R, setR] = useState<{ r: number[]; n: number; villur: number; rangt: number | null } | null>(null), [, tikk] = useState(0)
   useEffect(() => { Object.assign(BTH, { taug, horm }); Object.assign(SY, { lungu, nyru }) }, [taug, horm, lungu, nyru])
   useEffect(() => { if (ham !== 'bth' && ham !== 'syra') return; const id = setInterval(() => tikk((x) => x + 1), 150); return () => clearInterval(id) }, [ham])
-  useEffect(() => { if (!spila) return; const id = setTimeout(() => { if (k < EF[e].s.length - 1) setK(k + 1); else setSpila(false) }, 6000); return () => clearTimeout(id) }, [spila, k, e])
+  useEffect(() => { if (!spila) return; return bida(() => { if (k < EF[e].s.length - 1) setK(k + 1); else setSpila(false) }, 6000) }, [spila, k, e])
   useEffect(() => { nullaBth(); nullaSyra('edl') }, [])
   const skipta = (h: Ham) => { setHam(h); setA('ekkert'); nullaBth(); setS('edl'); nullaSyra('edl'); Object.assign(SY, { co2: 40, hco3: 24, vent: 1, ph: 7.4, saga: [] }); setTaug(true); setHorm(true); setLungu(true); setNyru(true); setFlokkar(false); setE(0); setK(0); setSpila(false); setR(null) }
   const strengur = (l: string[], nu: number, f: (n: number) => void) => <ol className="leidarkort">{l.map((x, n) => <li key={x} className={n < nu ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === nu} onClick={() => f(n)}>{x}</button></li>)}</ol>

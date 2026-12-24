@@ -1,3 +1,4 @@
+import { tifa } from '../svid/hradi'
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
@@ -29,7 +30,7 @@ export default function Aexlun({ heim }: { heim: () => void }) {
   const [vika, setVika] = useState(6), [efni, setEfni] = useState<Efni>('sur'), [vorn, setVorn] = useState(0), [lh, setLh] = useState(true), [fsh, setFsh] = useState(true), [frumur, setFrumur] = useState(true)
   const lif = (ham === 'sad' && i === 1) || (ham === 'medganga' && i > 1)
   useEffect(() => { if (!lif) return; const id = setInterval(() => tik((n) => n + 1), 120); return () => clearInterval(id) }, [lif])
-  useEffect(() => { if (!spilar || ham !== 'hringur') return; const id = setInterval(() => setD((x) => (x >= 28 ? 0 : Math.min(28, x + 0.08))), 40); return () => clearInterval(id) }, [spilar, ham])
+  useEffect(() => { if (!spilar || ham !== 'hringur') return; return tifa(() => setD((x) => (x >= 28 ? 0 : Math.min(28, x + 0.08))), 40) }, [spilar, ham])
   const fara = (n: number) => { setI(n); setLota(lota + 1); setKlo(0); nullaFae(); MJOLK.t = 99; MJOLK.n = 0 }
   let blad: ReactNode, sena: ReactNode, horn = HORN.karl, nidri: ReactNode = null, lyk = `${ham}${i}`
   if (ham === 'sad') {

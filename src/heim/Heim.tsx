@@ -1,6 +1,7 @@
 import { Suspense, useMemo, useRef, useState } from 'react'
 import { Strigi, type Horn } from '../svid/Leiksvid'
 import Kroppur, { HEITI, type KroppStada } from './Kroppur'
+import { forsaekja } from './forsott'
 import { KAFLAR, SLOD_LIFFAERIS, type Kaflaheiti } from './kaflar'
 
 const HEILL: Horn = { fra: [0, 0.6, 32.5], a: [0, -0.7, 0] }
@@ -16,9 +17,9 @@ export default function Heim({ fara }: { fara: (s: string) => void }) {
   const timi = useRef(0)
   const opna = (slod: string) => {
     if (kafa) return
-    setKafa(slod); setSynd(false)
+    forsaekja(slod); setKafa(slod); setSynd(false)
     clearTimeout(timi.current)
-    timi.current = window.setTimeout(() => fara(slod), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900)
+    timi.current = window.setTimeout(() => fara(slod), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180)
   }
   const s: KroppStada = useMemo(() => {
     const h = yfir?.hluti ?? [], aedar = h.includes('aedar')
@@ -41,7 +42,7 @@ export default function Heim({ fara }: { fara: (s: string) => void }) {
       <nav className={`efnisyfirlit ${synd ? 'opid' : ''}`} aria-label="Kaflar">
         {KAFLAR.map((h) => (
           <section key={h.hopur}><h2>{h.hopur}</h2>
-            <ul>{h.k.map((k) => <li key={k.slod}><button type="button" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setYfir(k) }} onPointerLeave={() => setYfir(null)} onFocus={() => setYfir(k)} onBlur={() => setYfir(null)} onClick={() => opna(k.slod)}><b>{k.nafn}</b><span>{k.x}</span></button></li>)}</ul>
+            <ul>{h.k.map((k) => <li key={k.slod}><button type="button" onPointerDown={() => forsaekja(k.slod)} onPointerEnter={(e) => { forsaekja(k.slod); if (e.pointerType === 'mouse') setYfir(k) }} onPointerLeave={() => setYfir(null)} onFocus={() => { forsaekja(k.slod); setYfir(k) }} onBlur={() => setYfir(null)} onClick={() => opna(k.slod)}><b>{k.nafn}</b><span>{k.x}</span></button></li>)}</ul>
           </section>
         ))}
       </nav>

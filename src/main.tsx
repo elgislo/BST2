@@ -6,37 +6,13 @@ import './style.css'
 import './leiksvid.css'
 import Heim from './heim/Heim'
 import { KAFLAR } from './heim/kaflar'
+import { SAEKJA } from './heim/forsott'
+import { Heimildagluggi } from './components/Smatt'
+import { Villuvorn } from './svid/Hledsla'
 import { Heimildir, Profun } from './heim/Profun'
 
-const Brisid = lazy(() => import('./bris/Brisid'))
-const Hjarta = lazy(() => import('./hjarta/Hjarta'))
-const Blodras = lazy(() => import('./blodras/Blodras'))
-const Himna = lazy(() => import('./fruman/Himna'))
-const Hormonar = lazy(() => import('./hormon/Hormonar'))
-const Blodsykur = lazy(() => import('./bris/Blodsykur'))
-const Ensim = lazy(() => import('./melting/Ensim'))
-const Varnir = lazy(() => import('./vornir/Varnir'))
-const Meiosa = lazy(() => import('./fruman/Meiosa'))
-const Melting = lazy(() => import('./melting/Melting'))
-const Nyrun = lazy(() => import('./nyru/Nyrun'))
-const Ondun = lazy(() => import('./ondun/Ondun'))
-const Taugar = lazy(() => import('./taugar/Taugar'))
-const Heili = lazy(() => import('./heili/Heili'))
-const Blodid = lazy(() => import('./blodid/Blodid'))
-const Liffaerin = lazy(() => import('./liffaerin/Liffaerin'))
-const Sjukdomar = lazy(() => import('./sjukdomar/Sjukdomar'))
-const Lyfin = lazy(() => import('./lyfin/Lyfin'))
-const Aexlun = lazy(() => import('./aexlun/Aexlun'))
-const Sogaedar = lazy(() => import('./sogaedar/Sogaedar'))
-const Fruman = lazy(() => import('./fruman/Fruman'))
-const Grunnur = lazy(() => import('./grunnur/Grunnur'))
-const Upprifjun = lazy(() => import('./upprifjun/Upprifjun'))
-const Jafnvaegi = lazy(() => import('./jafnvaegi/Jafnvaegi'))
-const Vefir = lazy(() => import('./vefir/Vefir'))
-const Hudin = lazy(() => import('./hudin/Hudin'))
-const Mitosa = lazy(() => import('./fruman/Mitosa'))
 
-const SVID: Record<string, React.ComponentType<{ heim: () => void }>> = { bris: Brisid, grunnur: Grunnur, jafnvaegi: Jafnvaegi, upprifjun: Upprifjun, vefir: Vefir, hudin: Hudin, fruman: Fruman, sogaedar: Sogaedar, aexlun: Aexlun, lyf: Lyfin, sjukdomar: Sjukdomar, hjarta: Hjarta, blodras: Blodras, himna: Himna, mitosa: Mitosa, liffaerin: Liffaerin, blodid: Blodid, heili: Heili, taugar: Taugar, ondun: Ondun, nyrun: Nyrun, melting: Melting, meiosa: Meiosa, kirtlar: Hormonar, hormon: Blodsykur, ensim: Ensim, varnir: Varnir }
+const SVID = Object.fromEntries(Object.entries(SAEKJA).map(([s, f]) => [s, lazy(f)]))
 /** Eldri kaflarnir, einn flipi í einu í stað eins langs skrunvegar. */
 const FLIPAR: Record<string, [string, () => ReactNode][]> = {
   spjold: [['Æfingaspjöld', () => <Profun />]],
@@ -69,8 +45,8 @@ function Sida() {
   }, [slod, undir])
   const heim = useCallback(() => { location.hash = '/' }, [])
   const S = SVID[slod]
-  if (S) return <Suspense fallback={<div className="leiksvid"><p className="hledsla">Sæki kaflann</p></div>}><S heim={heim} /></Suspense>
+  if (S) return <Villuvorn key={slod} heim={heim}><Suspense fallback={<div className="leiksvid"><p className="hledsla">Sæki kaflann</p></div>}><S heim={heim} /></Suspense></Villuvorn>
   if (FLIPAR[slod]) return <Lestur slod={slod} flipi={Number(undir) || 0} heim={heim} />
   return <Heim fara={(s) => { location.hash = '/' + s }} />
 }
-createRoot(document.getElementById('root')!).render(<StrictMode><Sida /></StrictMode>)
+createRoot(document.getElementById('root')!).render(<StrictMode><Sida /><Heimildagluggi /></StrictMode>)

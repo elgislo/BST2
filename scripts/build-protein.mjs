@@ -1,4 +1,4 @@
-// Reiknar slétt yfirborð próteina úr atómhnitum í Protein Data Bank og skrifar public/models/protein.glb og src/data/hvarfstodvar.json.
+// Reiknar slétt yfirborð próteina úr atómhnitum í Protein Data Bank og skrifar likon/protein.glb og src/data/hvarfstodvar.json.
 // Notkun: node scripts/build-protein.mjs <mappa með 1PSN.pdb, 1HNY.pdb, 1TRN.pdb, 1LPB.pdb, 1IGT.pdb frá files.rcsb.org>
 import fs from 'node:fs'
 import path from 'node:path'
@@ -95,5 +95,5 @@ for (const [nafn, { f, k, stod }] of Object.entries(P)) {
   console.log(nafn, atom.length, 'atóm', i2.length / 3, 'þríhyrningar', site ? ut[nafn] : '')
 }
 fs.writeFileSync('src/data/hvarfstodvar.json', JSON.stringify({ stefna: STEFNA.toArray().map((x) => +x.toFixed(4)), ...ut }))
-await new NodeIO().write('public/models/protein.glb', doc)
-console.log((fs.statSync('public/models/protein.glb').size / 1e6).toFixed(2), 'MB')
+await new NodeIO().write('likon/protein.glb', doc)
+console.log((fs.statSync('likon/protein.glb').size / 1e6).toFixed(2), 'MB')

@@ -1,3 +1,4 @@
+import { bida, tifa } from '../svid/hradi'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
@@ -76,7 +77,7 @@ function Nuna() {
 }
 
 const LENGD = 60
-const VIDBURDIR = [['Máltíð', () => { S.matur += 0.75 }], ['Hlaup', () => { S.hlaup = true; setTimeout(() => { S.hlaup = false }, 6500) }], ['Sætur drykkur', () => { S.matur += 0.5 }], ['Langt á milli máltíða', () => { S.fasta = 7 }]] as const
+const VIDBURDIR = [['Máltíð', () => { S.matur += 0.75 }], ['Hlaup', () => { S.hlaup = true; bida(() => { S.hlaup = false }, 6500) }], ['Sætur drykkur', () => { S.matur += 0.5 }], ['Langt á milli máltíða', () => { S.fasta = 7 }]] as const
 function Leikur() {
   const [s, setS] = useState({ gangur: false, t: LENGD, inni: 0, alls: 0, nu: '', buid: false })
   const met = Number(localStorage.getItem('sykurmet') ?? 0)
@@ -85,12 +86,12 @@ function Leikur() {
   useEffect(() => {
     if (!s.gangur) return
     let t = LENGD, inni = 0, alls = 0, i = 0, naest = LENGD - 4, nu = 'Haltu línunni í græna beltinu'
-    const id = setInterval(() => {
+    const haetta = tifa(() => {
       t -= 0.1; alls++; if (S.g < EFRI && S.g > NEDRI) inni++
       if (t < naest) { const v = VIDBURDIR[i === 0 ? 0 : Math.floor(Math.random() * 4)]; v[1](); nu = v[0]; i++; naest -= 9 }
-      if (t <= 0) { clearInterval(id); const p = Math.round((inni / alls) * 100); if (p > Number(localStorage.getItem('sykurmet') ?? 0)) localStorage.setItem('sykurmet', String(p)); setS({ gangur: false, t: 0, inni, alls, nu, buid: true }) } else setS({ gangur: true, t, inni, alls, nu, buid: false })
+      if (t <= 0) { haetta(); const p = Math.round((inni / alls) * 100); if (p > Number(localStorage.getItem('sykurmet') ?? 0)) localStorage.setItem('sykurmet', String(p)); setS({ gangur: false, t: 0, inni, alls, nu, buid: true }) } else setS({ gangur: true, t, inni, alls, nu, buid: false })
     }, 100)
-    return () => clearInterval(id)
+    return haetta
   }, [s.gangur])
   const gefa = (h: 'i' | 'k') => { S[h] = Math.min(1, S[h] + 0.22) }
   useEffect(() => { const f = (e: KeyboardEvent) => { if (e.repeat) return; if (e.key === 'ArrowLeft') gefa('i'); if (e.key === 'ArrowRight') gefa('k') }; addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [])

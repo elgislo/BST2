@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { useGLTF, useTexture } from '@react-three/drei'
+import { useTexture } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import nyra from '../data/nyra.json'
 import Kroppur, { type KroppStada } from '../heim/Kroppur'
@@ -106,7 +107,7 @@ export const PARTAR: Record<string, { n: string; x: string; b: string; p: P3; h:
 const hylja = { value: -1 }, styrk = { value: 0 }
 /** Nýra í sneið. Teiknað eftir mynd 21.2 í bókinni. Áferð og hæð eru reiknaðar í scripts/build-nyra.py. */
 export function Sneid({ valid, onVelja }: { valid: string; onVelja: (n: string) => void }) {
-  const { scene } = useGLTF('./models/nyra.glb', false, false), [lit, vig, sv] = useTexture(['./myndir/nyra-litur.webp', './myndir/nyra-vigur.webp', './myndir/nyra-svaedi.png'])
+  const { scene } = useLikanskra('./models/nyra.glb'), [lit, vig, sv] = useTexture(['./myndir/nyra-litur.webp', './myndir/nyra-vigur.webp', './myndir/nyra-svaedi.png'])
   const g = useMemo(() => {
     const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry })
     lit.colorSpace = THREE.SRGBColorSpace; sv.magFilter = sv.minFilter = THREE.NearestFilter; sv.generateMipmaps = false

@@ -166,5 +166,5 @@ def net(nafn, verts, faces, uvs=None):
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 net('snid', [v[:3] for v in V], F, UV)
 bak = [(v[0], v[1], -1.32 * math.sqrt(max(0, 1 - (1 - min(1, v[3] / 1.75)) ** 2.2)) + (0 if v[3] > 0 else 0)) for v in V]; net('bak', bak, [f[::-1] for f in F], UV)
-bpy.ops.export_scene.gltf(filepath=os.path.join(UT, 'models', 'nyra.glb'), export_yup=False, export_materials='NONE', export_apply=True)
+bpy.ops.export_scene.gltf(filepath=os.path.join(UT, '..', 'likon', 'nyra.glb'), export_yup=False, export_materials='NONE', export_apply=True)
 print('net', len(V), len(F))

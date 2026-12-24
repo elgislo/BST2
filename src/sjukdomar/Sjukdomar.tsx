@@ -1,3 +1,4 @@
+import { tifa } from '../svid/hradi'
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
@@ -75,7 +76,7 @@ const Maelir = ({ t, v }: { t: string; v: number }) => <div className="maelar bl
 
 export default function Sjukdomar({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('krabbi'), [i, setI] = useState(0), [hogg, setHogg] = useState<{ teg: Hogg; n: number } | null>(null), [lyf, setLyf] = useState<Hivlyf | null>(null), [arin, setArin] = useState(false), [ar, setAr] = useState(0), [haart, setHaart] = useState<number | null>(null), [spilar, setSpilar] = useState(false), [med, setMed] = useState(''), [bol, setBol] = useState(false), [adr, setAdr] = useState(false)
-  useEffect(() => { if (!spilar) return; const id = setInterval(() => setAr((a) => { if (a >= 12) { setSpilar(false); return 12 } return Math.min(12, a + 0.05) }), 60); return () => clearInterval(id) }, [spilar])
+  useEffect(() => { if (!spilar) return; return tifa(() => setAr((a) => { if (a >= 12) { setSpilar(false); return 12 } return Math.min(12, a + 0.05) }), 60) }, [spilar])
   const fara = (n: number) => { setI(n); setHogg(null); setMed(''); setAdr(false) }
   const kafli = (h: Ham) => { setHam(h); fara(0); setLyf(null); setArin(false); setAr(0); setHaart(null); setSpilar(false); setBol(false) }
   const texti = (s: Skref) => <><h2>{s.h}</h2><p className="meginmal">{s.x} <H b={s.b} r={s.r} /></p></>

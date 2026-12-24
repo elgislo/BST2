@@ -1,5 +1,5 @@
 # Æxlunarfæri karls í miðlínuskurði, fósturvísir og fóstur. Mótað hér frá grunni eftir lýsingu bókarinnar.
-# blender -b -P scripts/build-aexlun.py -- public/models/aexlun.glb
+# blender -b -P scripts/build-aexlun.py -- likon/aexlun.glb
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mota import *
 import mota, bmesh

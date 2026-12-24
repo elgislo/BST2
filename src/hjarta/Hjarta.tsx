@@ -1,3 +1,5 @@
+import { Hledsla } from '../svid/Hledsla'
+import { Hradastilling } from '../svid/hradi'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
 import { astand, ekg, GATTASLAG, hlustendur, klukka, lengd, rummal, slokun, TAKKAR, type Fasi } from './hringur'
@@ -103,7 +105,6 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   const [flug, setFlug] = useState(false)
   const [hljod, setHljod] = useState(false)
   const [puls, setPuls] = useState(75)
-  const [haegt, setHaegt] = useState(false)
   const [tilbuid, setTilbuid] = useState(false)
   const [rod, setRod] = useState(() => stokka(PROFHLUTAR))
   const [prof, setProf] = useState({ i: 0, rett: 0, svar: null as null | { rett: boolean; n: string } })
@@ -113,14 +114,14 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   const flugstada = useRef(0)
   useHljod(hljod)
   useEffect(() => { klukka.pulsslog = puls }, [puls])
-  useEffect(() => { klukka.hradi = haegt ? (ham === 'rafbod' ? 0.1 : 0.25) : flug ? 0.6 : ham === 'flaedi' || ham === 'prof' ? 0.5 : 1 }, [haegt, ham, flug])
+  useEffect(() => { klukka.hradi = flug ? 0.6 : ham === 'rafbod' ? 0.1 : ham === 'hringur' ? 0.25 : ham === 'hlutar' ? 1 : 0.5 }, [ham, flug])
   useEffect(() => () => { klukka.stopp = false; klukka.hradi = 1 }, [])
 
   const skref = ham === 'flaedi' ? FLAEDI : ham === 'rafbod' ? RAFBOD : null
   const nu = skref && k >= 0 ? skref[k] : null
   const skipta = (h: Ham) => {
     setHam(h); setK(-1); setValid(null); setFlug(false); klukka.stopp = false
-    setHaegt(h === 'rafbod' || h === 'hringur'); setOpid(h !== 'hlutar')
+    setOpid(h !== 'hlutar')
     if (h === 'prof') { setLeid({ i: 0, rett: 0, rangt: '' }); setRod(stokka(PROFHLUTAR)); setProf({ i: 0, rett: 0, svar: null }) }
   }
   const faersla = useCallback((i: number) => {
@@ -182,9 +183,9 @@ export default function Hjarta({ heim }: { heim: () => void }) {
           : <><h2>{prof.rett} af {rod.length} rétt</h2><div className="takkar"><button type="button" className="adal" onClick={() => skipta('prof')}>Aftur</button></div></>)}
       </section>
 
+      <Hledsla /><Hradastilling />
       <aside className="stillingar">
         <label htmlFor="puls"><span>Púls</span><b>{puls}</b><input id="puls" type="range" min="50" max="120" value={puls} onChange={(e) => setPuls(+e.target.value)} /></label>
-        <button type="button" aria-pressed={haegt} onClick={() => setHaegt(!haegt)}>Hægt</button>
         <button type="button" aria-pressed={hljod} onClick={() => setHljod(!hljod)}>Hljóð</button>
       </aside>
 

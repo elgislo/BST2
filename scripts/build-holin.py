@@ -1,5 +1,5 @@
 # Líkamsholin: reiknuð út frá líffærunum sjálfum (BodyParts3D) sem mjúkur hjúpur utan um þau. Skipting eftir myndum 1.9 og 1.10 í bókinni.
-# blender -b -P scripts/build-holin.py -- public/models
+# blender -b -P scripts/build-holin.py -- likon
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mota; from mota import *
 import pyopenvdb as vdb
 hreint(); ut = sys.argv[sys.argv.index('--') + 1]; H = .035

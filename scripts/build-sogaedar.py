@@ -1,5 +1,5 @@
 # Sogæðakerfið: æðanet reiknað sem stystu leiðir eftir húðinni að eitlastöðvum, rásirnar tvær, eitill í sundurskurði og miltavefur.
-# Uppbygging eftir myndum 17.1 til 17.4 í bókinni. blender -b -P scripts/build-sogaedar.py -- public/models <BodyParts3D-mappa>
+# Uppbygging eftir myndum 17.1 til 17.4 í bókinni. blender -b -P scripts/build-sogaedar.py -- likon <BodyParts3D-mappa>
 import sys, os, json, heapq; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mota; from mota import *
 import numpy as np
 hreint(); D, C = bpy.data, bpy.context

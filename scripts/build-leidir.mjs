@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import { NodeIO } from '@gltf-transform/core'
 const io = new NodeIO()
-const lesa = async (f, n, o = [0, 0, 0]) => { const d = await io.read(`public/models/${f}.glb`); const m = d.getRoot().listNodes().find((x) => x.getName() === n).getMesh().listPrimitives()[0]; const a = m.getAttribute('POSITION').getArray(); return { p: Float32Array.from(a, (x, i) => x + o[i % 3]), i: m.getIndices().getArray() } }
+const lesa = async (f, n, o = [0, 0, 0]) => { const d = await io.read(`likon/${f}.glb`); const m = d.getRoot().listNodes().find((x) => x.getName() === n).getMesh().listPrimitives()[0]; const a = m.getAttribute('POSITION').getArray(); return { p: Float32Array.from(a, (x, i) => x + o[i % 3]), i: m.getIndices().getArray() } }
 const saman = (...m) => { const p = [], i = []; for (const x of m) { const b = p.length / 3; for (const v of x.p) p.push(v); for (const v of x.i) i.push(v + b) } return { p: Float32Array.from(p), i } }
 const R = 0.09
 function net({ p, i }) {

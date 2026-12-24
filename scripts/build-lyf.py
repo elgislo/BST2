@@ -1,4 +1,4 @@
-# Reiknar yfirborð lyfjamarka og veirupróteina úr atómhnitum. Skrifar public/models/lyf.glb og src/data/lyf.json.
+# Reiknar yfirborð lyfjamarka og veirupróteina úr atómhnitum. Skrifar likon/lyf.glb og src/data/lyf.json.
 # blender -b -P scripts/build-lyf.py -- <mappa með opm_6awo.pdb, 8Y2G.cif, opm_4ph9.pdb, 6VSB.pdb, opm_6m17.pdb>
 import sys, os, json; sys.path.insert(0, os.path.dirname(__file__)); import mota; from mota import *
 import numpy as np
@@ -85,4 +85,4 @@ for k in 'ABC':
 sam = [i for i in best[2] if i in rbd]; R, t = kabsch(np.array([best[2][i] for i in sam]), np.array([rbd[i] for i in sam])); e = np.linalg.norm(np.array([best[2][i] for i in sam]) @ R + t - np.array([rbd[i] for i in sam]), axis=1); print('RBD', best[1], len(sam), 'rmsd', round(float(np.sqrt((e ** 2).mean())), 2))
 ac = [a for a in A if a[2] in 'BD' and a[5]]; m0 = X([a for a in ac if a[2] == 'B']).mean(0); m0[1] = 0; ac = med(ac, X(ac) - m0); yfirbord('ace2', [a for a in ac if a[2] == 'B'], 9000, h=1.4, sig=2)
 UT['gaddur'] = {'R': [[round(float(q), 5) for q in r] for r in R.T], 't': [round(float(q) * S, 4) for q in (t - m0)], 'haed': round(float(X(G)[:, 1].max() * S), 3)}
-vista(os.path.abspath('public/models/lyf.glb')); json.dump(UT, open('src/data/lyf.json', 'w'), separators=(',', ':'))
+vista(os.path.abspath('likon/lyf.glb')); json.dump(UT, open('src/data/lyf.json', 'w'), separators=(',', ':'))

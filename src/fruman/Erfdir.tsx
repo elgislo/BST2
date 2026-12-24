@@ -24,7 +24,7 @@ export function Umritun({ n }: { n: number }) {
   const bak = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-3.75, -0.95, 0], [0, -0.95, 0], [3.75, -0.95, 0]].map((p) => new THREE.Vector3(...p as [number, number, number]))), 120, 0.085, 12), [])
   const bk = useRef<THREE.Mesh>(null)
   useFrame(({ clock }) => {
-    const t = clock.elapsedTime, k = lok.current; if (pol.current) { pol.current.position.set(x.current + k * 3, 0.35 + 0.03 * Math.sin(t * 2) + k * 3, -1.5 - k * 2); pol.current.scale.setScalar(1.75 * (1 - 0.6 * k)); pol.current.rotation.y = 0.05 * Math.sin(t) }
+    const t = clock.elapsedTime, k = lok.current; if (pol.current) { pol.current.position.set(x.current + k * 3, 0.35 + 0.03 * Math.sin(t * 2) + k * 3, -2.65 - k * 2); pol.current.scale.setScalar(1.85 * (1 - 0.6 * k)); pol.current.rotation.y = 0.05 * Math.sin(t) }
     if (rna.current) rna.current.position.set(0, -k * 0.9 + 0.05 * k * Math.sin(t * 1.4), k * 0.5); if (bk.current) bk.current.geometry.setDrawRange(0, Math.floor(120 * Math.min(1, n / 12)) * 72)
   })
   return <group position={[0.9, -0.1, 0]}>

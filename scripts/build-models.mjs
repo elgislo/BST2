@@ -192,7 +192,7 @@ function lungu() {
   return Object.fromEntries(Object.entries(ut).map(([n, i]) => [n, { pos: P, idx: new Uint32Array(i) }]))
 }
 const ADEINS = process.argv[3]?.split(',')
-const smida = (p, o, n) => (!ADEINS || ADEINS.includes(n) ? build(typeof p === 'function' ? p() : p, o, `public/models/${n}.glb`) : 0)
+const smida = (p, o, n) => (!ADEINS || ADEINS.includes(n) ? build(typeof p === 'function' ? p() : p, o, `likon/${n}.glb`) : 0)
 const ONDUN = () => ({ ...lungu(), thind: hopur('diaphragm'), rif: [...new Set([...hopur('rib cage'), ...hopur('costal cartilage')])], hryggur: HRYGGUR, barki: hopur('trachea'), berkjur: an(hopur('tracheobronchial tree'), hopur('trachea')), barkakyli: hopur('thyroid cartilage', 'cricoid cartilage', 'arytenoid cartilage'), speldi: hopur('epiglottis') })
 // Einingar: 1 = 100 mm
 await smida(BRIS, [12, 1045, 120], 'bris')

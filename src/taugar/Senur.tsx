@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { lipid } from '../fruman/HimnaSena'
 import { useGler } from '../hormon/Ahrif'
@@ -96,7 +96,7 @@ const Stokk = () => {
   return <mesh ref={m}><sphereGeometry args={[0.1, 20, 14]} /><meshBasicMaterial color={[3.2, 1.7, 0.4]} toneMapped={false} /></mesh>
 }
 export function Taugafruma({ slidur, nofn = true }: { slidur: Slidur; nofn?: boolean }) {
-  const { scene } = useGLTF('./models/taug.glb', false, false)
+  const { scene } = useLikanskra('./models/taug.glb')
   const g = useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene])
   const m = useMemo(taugaefni, []), sl = useMemo(slidurefni, []), hop = useRef<THREE.Group>(null), nal = useMemo(() => simi(1.05), [])
   useEffect(() => { TF.slidur = slidur; TF.bod = [] }, [slidur])

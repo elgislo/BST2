@@ -1,5 +1,5 @@
 # Húðin í sneið: lögin, hár, kirtlar, nemar og æðar. Uppbygging eftir myndum 5.1 til 5.3 í bókinni. Yfirhúðin er teiknuð þykkari en hún er.
-# blender -b -P scripts/build-hud.py -- public/models
+# blender -b -P scripts/build-hud.py -- likon
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mota; from mota import *
 hreint(); ut = sys.argv[sys.argv.index('--') + 1]; random.seed(8); pi = math.pi
 XM, ZM = 3.4, 3.0

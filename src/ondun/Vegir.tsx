@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import { Agnir } from '../svid/Agnir'
 import { glerefni, mjuk, slembi, type Horn } from '../svid/Leiksvid'
@@ -21,7 +21,7 @@ export const VEGIR: Vegur[] = [
   { id: 'sytra', n: 'Blöðrusytra', x: 'Gangur sem lungnablöðrur opnast út í. Tvær eða fleiri blöðrur um eitt op heita blöðrusekkur.', b: '435', net: ['opinn'], stort: false, horn: { fra: [3.2, 0.6, 9], a: [2, 0.1, 0.2] }, p: [2.42, -0.1, 0.62], hl: 110, brjosk: '', vodvi: 0.08, thekja: 'Einföld flöguþekja', har: 0, hed: 0.15, hluti: 'Öndunarhluti' },
   { id: 'blodrur', n: 'Lungnablöðrur', x: 'Um 300 milljónir örþunnra blaðra í háræðaneti. Súrefni flæðir inn í blóðið og koltvísýringur út. Yfirborðsspennuefni heldur þeim opnum.', b: '435, 436', net: ['blodrur', 'haraedar', 'opinn'], stort: false, horn: { fra: [0.8, 0.9, 15], a: [0.1, 0.9, 0] }, p: [-3.3, -0.05, 0.9], hl: -60, brjosk: '', vodvi: 0, thekja: 'Einföld flöguþekja, frumur af gerð I', har: 0, hed: 0.1, hluti: 'Öndunarhluti' },
 ]
-const mot = (url: string) => { const { scene } = useGLTF(url, false, false); return useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene]) }
+const mot = (url: string) => { const { scene } = useLikanskra(url); return useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene]) }
 const LITUR: Record<string, string> = { barki: '#e8b45c', adal: '#ff8a4c', blad: '#ff5f78', geira: '#b678ff', berkl: '#58b4ff' }
 const lifa = (m: THREE.MeshPhysicalMaterial, o: number, e: number, k: number) => { m.opacity += (o - m.opacity) * k; m.depthWrite = m.opacity > 0.5; m.emissiveIntensity += (e - m.emissiveIntensity) * k; m.visible = m.opacity > 0.02 }
 
