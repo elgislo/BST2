@@ -21,15 +21,15 @@ const HORN_EYJA: Horn = { fra: [1, 1.5, 13.5], a: [0, 0, 0] }
 
 const FYRST: Record<Sjonarhorn, string> = { allt: 'bris', gangar: 'brisras', slag: 'miltisslagaed', blaa: 'portaed' }
 const BIL: Record<Bilun, { n: string; x: string; b?: string; r?: string[]; y: string; yb?: string; yr?: string[] }> = {
-  steinn: { n: 'Gallsteinn', x: 'Kólesteról getur kristallast í gallinu. Steinninn stíflar rásina og gallið kemst ekki niður.', b: '470', y: 'Gallsteinar (38%) og áfengi (36%) eru algengustu orsakir bráðrar brisbólgu í þróuðum löndum.', yr: ['walk'] },
-  bolga: { n: 'Brisbólga', x: 'Trypsín virkjast inni í brisinu og varnir þess gegn eigin ensímum ráða ekki við það.', r: ['walk'], y: 'Greining krefst tveggja af þremur: dæmigerðra kviðverkja, lípasa eða amýlasa yfir þreföldum efri mörkum, eða einkennandi myndar.', yr: ['wang19'] },
+  steinn: { n: 'Gallsteinn', x: 'Kólesteról getur fallið út í gallblöðrunni og myndað steina. Stífli steinn sameiginlega opið við skeifugörn kemst hvorki gall né brissafi niður.', b: 'Gu 786, 801', y: 'Gallsteinar (38%) og áfengi (36%) eru algengustu orsakir bráðrar brisbólgu í þróuðum löndum.', yr: ['walk'] },
+  bolga: { n: 'Brisbólga', x: 'Trypsínógen safnast upp og yfirbugar trypsínhemilinn inni í brisinu svo ensímin fara að melta sjálfan kirtilinn.', b: 'Gu 781, 801', r: ['walk'], y: 'Greining krefst tveggja af þremur: dæmigerðra kviðverkja, lípasa eða amýlasa yfir þreföldum efri mörkum, eða einkennandi myndar.', yr: ['wang19'] },
   krabbi: { n: 'Krabbamein', x: 'Algengast eftir fimmtugt og oftar í körlum. Einkenni eru fá þar til það er langt gengið, oft komið í eitla, lifur eða lungu.', b: '467', y: 'Tengist feitum mat, miklu áfengi, erfðum, reykingum og langvinnri brisbólgu.', yb: '467' },
   hring: { n: 'Hringbris', x: 'Meðfæddur galli. Brisvefur umlykur skeifugörnina og getur þrengt að henni. Um eitt af hverjum 12.000 til 15.000 börnum.', r: ['ojo', 'takase'], y: 'Algengara er klofið bris, sem fannst hjá 4,5% af 8.260 manns. Þar renna gangar fósturbrumanna tveggja ekki saman.', yr: ['ojo', 'takase'] },
 }
 const FOLK: [Madur, string, string, string][] = [
-  ['heill', 'Heilbrigt bris', 'Beta-frumur losa insúlín þegar blóðsykur er hár. Alfa-frumur losa glúkagon þegar hann er lágur.', '320, 321'],
-  ['t1', 'Sykursýki 1', 'Ónæmiskerfið eyðir beta-frumum. Þegar einkenni koma fram eru 80–90% þeirra horfin, svo insúlín vantar. Prófaðu að gefa mat og sprauta svo insúlíni.', '321'],
-  ['t2', 'Sykursýki 2', 'Insúlín bankar á dyrnar en frumurnar opna varla. Brisið þarf að losa meira og beta-frumurnar skemmast með tímanum. Hreyfing og lyf sem auka næmið hjálpa.', '321'],
+  ['heill', 'Heilbrigt bris', 'Beta-frumur losa insúlín þegar blóðsykur hækkar og alfa-frumur losa glúkagon þegar hann fellur, svo fastandi gildi haldist við 80–90 mg/dl.', 'Gu 939, 949'],
+  ['t1', 'Sykursýki 1', 'Eyðing beta-frumna (oft vegna sjálfsofnæmis) veldur algerum insúlínskorti; þetta eru um 5–10% sykursýkitilfella. Prófaðu að gefa mat og sprauta svo insúlíni.', 'Gu 950'],
+  ['t2', 'Sykursýki 2', 'Algengasta formið (90–95%). Vefir verða ónæmir fyrir insúlíni svo brisið losar æ meira þar til beta-frumurnar örmagnast. Hreyfing, megrun og lyf auka næmið.', 'Gu 951, 952'],
 ]
 const HRING = {
   hatt: ['Blóðsykur er of hár', 'Beta-frumur losa insúlín', 'Glúkósi fer inn í vöðva. Lifur og vöðvar mynda glýkógen', 'Blóðsykur lækkar'],
@@ -46,10 +46,10 @@ const SKREF: { t: string; x: string; r: string[]; g: number }[] = [
   { t: 'Insúlín losnar', x: 'Ca²⁺ kemur af stað útfrymun. Seytikorn með insúlíni renna saman við himnuna og tæmast.', r: ['rorsman'], g: 1 },
 ]
 const FRUMUR: Record<Teg, { n: string; h: string; x: string; b?: string; r?: string[] }> = {
-  b: { n: 'Beta-fruma', h: 'Insúlín', x: 'Lækkar blóðsykur. Hár blóðsykur örvar losunina.', b: '317, 321' },
-  a: { n: 'Alfa-fruma', h: 'Glúkagon', x: 'Hækkar blóðsykur. Lágur blóðsykur örvar losunina.', b: '317, 321' },
-  d: { n: 'Delta-fruma', h: 'Sómatóstatín', x: 'Hamlar losun glúkagons. Það hefur verið sýnt í brisi rottu.', b: '467', r: ['xu'] },
-  x: { n: 'Aðrar frumur', h: 'M.a. sómatóstatín og brisfjölpeptíð', x: 'Það sem eftir stendur af 100%. Delta-frumur eru taldar með.', b: '467', r: ['cabrera'] },
+  b: { n: 'Beta-fruma', h: 'Insúlín', x: 'Lækkar blóðsykur. Hár blóðsykur örvar losunina (um 60% frumna í eyjum).', b: 'Gu 939, 941' },
+  a: { n: 'Alfa-fruma', h: 'Glúkagon', x: 'Hækkar blóðsykur. Lágur blóðsykur örvar losunina (um 25% frumna í eyjum).', b: 'Gu 939, 948' },
+  d: { n: 'Delta-fruma', h: 'Sómatóstatín', x: 'Hamlar staðbundið losun bæði insúlíns og glúkagons (um 10% frumna í eyjum).', b: 'Gu 939, 949', r: ['xu'] },
+  x: { n: 'Aðrar frumur', h: 'M.a. sómatóstatín og brisfjölpeptíð', x: 'Það sem eftir stendur af 100%, m.a. delta- og PP-frumur.', b: 'Gu 939', r: ['cabrera'] },
 }
 
 function Sykurrit() {
@@ -114,7 +114,7 @@ function Leikur() {
   const gefa = (h: 'i' | 'k') => { S[h] = Math.min(1, S[h] + 0.22) }
   useEffect(() => { const f = (e: KeyboardEvent) => { if (e.repeat) return; if (e.key === 'ArrowLeft') gefa('i'); if (e.key === 'ArrowRight') gefa('k') }; addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [])
   const p = s.alls ? Math.round((s.inni / s.alls) * 100) : 0
-  if (!s.gangur) return <>{s.buid ? <><p className="talning">Besti árangur {Math.max(met, p)}%</p><h2>{p}% tímans í jafnvægi</h2><p className="meginmal">Bris í heilbrigðum líkama gerir þetta allan sólarhringinn með neikvæðri afturvirkni. <H b="320, 321" /></p></> : <><h2>Vertu brisið</h2><p className="meginmal">Matur og hreyfing breyta blóðsykrinum. Þú losar hormónin. Haltu grænu línunni í beltinu í eina mínútu.</p><p className="smatt">Tvö hormón togast á: insúlín niður á við og glúkagon upp á við. Örvatakkarnir virka líka.</p></>}
+  if (!s.gangur) return <>{s.buid ? <><p className="talning">Besti árangur {Math.max(met, p)}%</p><h2>{p}% tímans í jafnvægi</h2><p className="meginmal">Bris í heilbrigðum líkama gerir þetta allan sólarhringinn með neikvæðri afturvirkni. <H b="Gu 949" /></p></> : <><h2>Vertu brisið</h2><p className="meginmal">Matur og hreyfing breyta blóðsykrinum. Þú losar hormónin. Haltu grænu línunni í beltinu í eina mínútu.</p><p className="smatt">Tvö hormón togast á: insúlín niður á við og glúkagon upp á við. Örvatakkarnir virka líka.</p></>}
     <div className="takkar"><button type="button" className="adal" onClick={byrja}>{s.buid ? 'Aftur' : 'Byrja'}</button></div></>
   return <><p className="talning">{Math.ceil(s.t)} sekúndur eftir, {p}% í jafnvægi</p><h2>{s.nu}</h2>
     <div className="hormonatakkar"><button type="button" style={{ ['--c' as string]: LIT.i }} onPointerDown={() => gefa('i')} onClick={(e) => { if (e.detail === 0) gefa('i') }}><b>Insúlín</b><span>lækkar</span></button><button type="button" style={{ ['--c' as string]: LIT.k }} onPointerDown={() => gefa('k')} onClick={(e) => { if (e.detail === 0) gefa('k') }}><b>Glúkagon</b><span>hækkar</span></button></div></>
@@ -159,10 +159,10 @@ export default function Brisid({ heim }: { heim: () => void }) {
       <div className="takkar">{([['allt', 'Yfirlit'], ['gangar', 'Gangar'], ['slag', 'Slagæðar'], ['blaa', 'Bláæðar']] as [Sjonarhorn, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={k === syn} onClick={() => { setSyn(k); setValid(FYRST[k]) }}>{t}</button>)}</div>
       <div className="takkar"><button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Sýna nöfn</button></div></>
   ) : ham === 'safi' ? (
-    <><h2>{bordar ? 'Eftir máltíð' : 'Milli mála'}</h2><p className="meginmal">{bordar ? <>Mauk úr maga kemur í skeifugörn. Hún losar CCK og sekretín. Gallblaðran dregst saman og brissafinn streymir. <H b="480" /></> : <>Hringvöðvinn við skeifugörn er lokaður. Gallið frá lifrinni leitar upp í gallblöðruna og bíður þar. <H b="469" /></>}</p>
+    <><h2>{bordar ? 'Eftir máltíð' : 'Milli mála'}</h2><p className="meginmal">{bordar ? <>Súrt mauk og fita koma í skeifugörn. Hún losar CCK og sekretín; Oddi-hringvöðvinn slakar á, gallblaðran tæmist og basískur brissafi streymir út. <H b="Gu 782, 783, 785" /></> : <>Oddi-hringvöðvinn við skeifugörn er lokaður. Gallið frá lifrinni safnast í gallblöðruna og þykknar þar 5- til 20-falt. <H b="Gu 784, 785" /></>}</p>
       <div className="takkar"><button type="button" className="adal" onClick={() => setBordar(!bordar)}>{bordar ? 'Fasta' : 'Borða'}</button><button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Sýna nöfn</button></div>
-      <ul className="lykill i-rod"><li><i style={{ background: '#7ce0ff' }} />Brissafi, pH 7,1 til 8,2</li><li><i style={{ background: '#c8f03a' }} />Gall</li></ul>
-      <p className="smatt">Brissafinn stöðvar pepsín og flytur ensím. Gallsölt dreifa fitunni í örsmáa dropa. <H b="467, 469" /></p></>
+      <ul className="lykill i-rod"><li><i style={{ background: '#7ce0ff' }} />Brissafi, pH um 8,0 (8,0–8,3)</li><li><i style={{ background: '#c8f03a' }} />Gall</li></ul>
+      <p className="smatt">Brissafinn hlutleysir magasýru, stöðvar pepsín og flytur ensím. Gallsölt og lesitín sundra fitunni í örsmáa dropa. <H b="Gu 775, 783, 792" /></p></>
   ) : ham === 'stjorn' ? (
     <><div className="valkostir i-rod" role="group" aria-label="Hver">{FOLK.map(([m, t]) => <button key={m} type="button" aria-pressed={m === hver} onClick={() => velja(m)}>{t}</button>)}</div>
       <p className="meginmal">{f[2]} <H b={f[3]} /></p>
@@ -183,7 +183,7 @@ export default function Brisid({ heim }: { heim: () => void }) {
       ) : (
         <><div className="valkostir i-rod" role="group" aria-label="Tegund"><button type="button" aria-pressed={teg === 'madur'} onClick={() => { setTeg('madur'); setValin(null) }}>Maður</button><button type="button" aria-pressed={teg === 'mus'} onClick={() => { setTeg('mus'); setValin(null) }}>Mús</button></div>
           <ul className="hormonaval">{hl.map(([t, h]) => <li key={t}><button type="button" aria-pressed={t === valin} onClick={() => setValin(t === valin ? null : t)}><i style={{ background: TLIT[t] }} /><b>{FRUMUR[t].n} {h}</b><span>{FRUMUR[t].h}</span></button></li>)}</ul>
-          {fr ? <p className="meginmal">{fr.x} <H b={fr.b} r={fr.r} /></p> : <p className="meginmal">{teg === 'madur' ? <>Um 1% kirtilfrumna brissins er í briseyjum. Í manni eru frumugerðirnar dreifðar um eyjuna. <H b="467" r={['cabrera']} /></> : <>Í nagdýrum mynda beta-frumur kjarna með möttli úr öðrum frumum. Sneiddu eyjuna til að sjá það. <H r={['cabrera']} /></>}</p>}
+          {fr ? <p className="meginmal">{fr.x} <H b={fr.b} r={fr.r} /></p> : <p className="meginmal">{teg === 'madur' ? <>Í brisinu eru 1 til 2 milljónir Langerhans-eyja (um 1% kirtilfrumnanna). Í manni eru frumugerðirnar dreifðar um eyjuna. <H b="Gu 939" r={['cabrera']} /></> : <>Í nagdýrum mynda beta-frumur kjarna með möttli úr öðrum frumum. Sneiddu eyjuna til að sjá það. <H r={['cabrera']} /></>}</p>}
           <div className="styrkur"><label><span>Sneiða eyjuna</span><input type="range" min="0" max="1" step="0.01" value={sneid} onChange={(e) => setSneid(+e.target.value)} /></label></div>
           <p className="smatt">{teg === 'madur' ? <>Hlutföll úr brisi eins heilbrigðs gjafa. <H r={['ionescu']} /> Þau eru breytileg milli eyja. </> : null}Skýringarmynd.</p></>
       )}

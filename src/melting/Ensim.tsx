@@ -8,10 +8,10 @@ import { ELIT, hradi, HR, Hradasena, Lassena, PASSAR, SK, sviptN, virkni, Virkju
 type Ham = 'las' | 'hradi' | 'virkjun' | 'prof'
 const HORN: Horn = { fra: [1, 1.2, 12.5], a: [0.4, 0, 0] }, VITT: Horn = { fra: [1.5, 1.4, 18.5], a: [0, -0.1, 0] }
 const ENSIM: Record<EnsimId, { n: string; x: string; b: string; ph: number }> = {
-  pepsin: { n: 'Pepsín', x: 'Pepsín bútar próteinkeðjuna niður í styttri peptíð. Kjörsýrustig þess er pH 2, eins og í maganum.', b: '467, 474', ph: 2 },
-  amylasi: { n: 'Brisamýlasi', x: 'Brisamýlasi styttir sterkjukeðjuna. Eftir verða maltósi, maltótríósi og dextrín.', b: '473, 474', ph: 7.5 },
-  trypsin: { n: 'Trypsín', x: 'Trypsín heldur áfram með próteinin sem pepsín byrjaði á og klýfur þau í peptíð.', b: '473, 474', ph: 7.5 },
-  lipasi: { n: 'Brislípasi', x: 'Brislípasi tekur tvær fitusýrur af þríglýseríði. Eftir verður einglýseríð.', b: '474', ph: 7.5 },
+  pepsin: { n: 'Pepsín', x: 'Pepsín vatnsrýfur próteinkeðjur (m.a. kollagen) í styttri peptíð. Það vinnur best við pH 2–3 í maganum og óvirkjast yfir pH 5.', b: 'Gu 778, 791', ph: 2 },
+  amylasi: { n: 'Brisamýlasi', x: 'Brisamýlasi klýfur sterkju hratt í maltósa og stuttar glúkósakeðjur (3–9 einingar) í skeifugörn.', b: 'Gu 781, 790', ph: 7.5 },
+  trypsin: { n: 'Trypsín', x: 'Algengasta próteinensím brissins; klýfur prótein og peptíð áfram í smærri peptíð í basískum brissafa.', b: 'Gu 781, 783, 791', ph: 7.5 },
+  lipasi: { n: 'Brislípasi', x: 'Brislípasi tekur tvær fitusýrur af þríglýseríði svo eftir verða fríar fitusýrur og 2-einglýseríð.', b: 'Gu 781, 792', ph: 7.5 },
 }
 const EFNI: Record<Efni, string> = { sterkja: 'Sterkja', protein: 'Prótein', fita: 'Fita', mjolk: 'Mjólkursykur' }
 const VIRK: [string, string, string[]?][] = [
@@ -41,9 +41,9 @@ export default function Ensim({ heim }: { heim: () => void }) {
   const onKl = useCallback(() => { tal.current++; setKl(tal.current) }, [])
   const spurning = useCallback((i: number, svarad: boolean) => { setQi(i); setU((a) => a + 1); stilla(svarad && i === 5 ? 1 : 0.5, ENSIM[SPURN[i].e].ph) }, [stilla])
   const sv = sviptN(e, hiti, ph), pass = PASSAR[e] === f, gott = pass && sv < 0.5, en = ENSIM[e], sp = SPURN[qi]
-  const stada: [string, string, string] = sv > 0.5 ? ['Ensímið er eðlissvipt', 'Próteinið hefur raknað upp og hvarfstöðin er horfin. Ekkert hvarfefni passar lengur.', '34']
-    : !pass ? ['Passar ekki', f === 'mjolk' ? 'Ekkert þessara ensíma klýfur mjólkursykur (laktósa). Til þess þarf laktasa af yfirborði frásogsfrumna í smáþörmum. Þegar hann vantar er það laktósaóþol.' : 'Hvert ensím vinnur aðeins á sínu hvarfefni. Prófaðu annan mat eða annað ensím.', f === 'mjolk' ? '473' : '34']
-      : virkni(e, hiti, ph) < 0.35 ? ['Hægir á', 'Skilyrðin eru langt frá því besta, svo hvarfið gengur hægt.', '34, 467'] : [`Passar, ${kl} klofnar`, en.x + ' Ensímið sjálft er óbreytt á eftir.', '34, ' + en.b]
+  const stada: [string, string, string] = sv > 0.5 ? ['Ensímið er eðlissvipt', 'Próteinið hefur raknað upp og misst þrívíddarform hvarfstöðvarinnar. Ekkert hvarfefni passar lengur.', 'Al 127']
+    : !pass ? ['Passar ekki', f === 'mjolk' ? 'Ekkert þessara ensíma klýfur mjólkursykur (laktósa). Til þess þarf laktasa á örtotum þekjufrumna smáþarmanna.' : 'Hvert ensím er sértækt fyrir sitt hvarfefni og lækkar virkjunarorku eins tiltekins hvarfs. Prófaðu annan mat eða annað ensím.', f === 'mjolk' ? 'Gu 790' : 'Al 92, 93']
+      : virkni(e, hiti, ph) < 0.35 ? ['Hægir á', 'Skilyrðin eru langt frá kjörsýrustigi eða líkamshita, svo hvarfið gengur hægt.', 'Gu 778, 783'] : [`Passar, ${kl} klofnar`, en.x + ' Ensímið sjálft er óbreytt á eftir og klýfur næstu sameind.', 'Al 93; ' + en.b]
   const val = (x: Ham) => { setHam(x); setV(0); if (x === 'las') velja(e); else if (x === 'prof') spurning(0, false); else stilla(0.5, 7.5) }
   const blad = ham === 'las' ? (
     <><h3 className="lidan">Veldu ensím</h3>
@@ -58,7 +58,7 @@ export default function Ensim({ heim }: { heim: () => void }) {
       <Ferill s={s} n={n} />
       <div className="styrkur"><label><span>Hvarfefni</span><input type="range" min="0" max="20" step="0.5" value={s} onChange={(x) => { HR.s = +x.target.value; setS(HR.s) }} /></label><label><span>Fjöldi ensíma: {n}</span><input type="range" min="2" max="16" step="1" value={n} onChange={(x) => { HR.n = +x.target.value; setN(HR.n) }} /></label></div></>
   ) : ham === 'virkjun' ? (
-    <><p className="talning">{v + 1} / 3</p><h2>{VIRK[v][0]}</h2><p className="meginmal">{VIRK[v][1]} <H b="467" r={VIRK[v][2]} /></p>
+    <><p className="talning">{v + 1} / 3</p><h2>{VIRK[v][0]}</h2><p className="meginmal">{VIRK[v][1]} <H b="Gu 781" r={VIRK[v][2]} /></p>
       <div className="takkar"><button type="button" disabled={!v} onClick={() => setV(v - 1)}>Til baka</button><button type="button" className="adal" onClick={() => setV((v + 1) % 3)}>{v === 2 ? 'Byrja aftur' : 'Áfram'}</button></div></>
   ) : <Prof spurningar={SPURN} onStada={spurning} />
   return (
