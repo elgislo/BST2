@@ -225,6 +225,12 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'reye', n: 'Reye-heilkenni', p: HOFUD, alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Tengist salisýlötum hjá börnum', x: 'Heilkennið kemur eftir veirusýkingu, oftast hjá börnum og unglingum sem hafa tekið aspirín. Það veldur uppköstum og truflar heilann. Pepto-Bismol inniheldur skylt efni.', b: '262', r: ['pepsal'] },
     { id: 'heili', n: 'Bismúteitrun', p: HOFUD, alv: true, tala: 'Örsjaldgæft', h: 'Aðeins þekkt eftir langa notkun', x: 'Kona sem hafði tekið lyfið í um 20 ár varð rugluð og fékk vöðvakippi. Mikið bismút mældist í blóðinu. Hún náði sér á nokkrum vikum eftir að hún hætti.', r: ['pepheili'] },
   ],
+  magnyl: [
+    { id: 'blaed', n: 'Alvarleg blæðing', p: MAGI, alv: true, ley: 5, lyf: 7, af: 1000, hopur: '95.000 manns án hjarta- eða æðasjúkdóms, fylgt í tæp 7 ár. Samanburðarhópurinn tók lyfleysu eða ekkert.', rh: ['att09'], h: 'Sárin lokast hægar', x: 'Flögurnar festast verr saman og slímhúð magans missir hluta af vörn sinni. Flestar þessara blæðinga eru því í meltingarvegi.', b: '342, 482', r: ['att09', 'ouellet'] },
+    { id: 'heilabl', n: 'Heilablæðing', p: HOFUD, alv: true, tala: 'Um 4 á móti 3 af hverjum 10.000 á ári', hopur: 'Sami hópur. Fyrri talan er á lyfinu.', rh: ['att09'], h: 'Blæðing og stífla togast á', x: 'Lyfið fækkar slögum vegna stíflu en fjölgar aðeins þeim sem verða vegna blæðingar.', b: '255', r: ['att09'] },
+    { id: 'astmi', n: 'Versnandi astmi', p: [0.75, 4.3, 0.6], tala: 'Um 7 af hverjum 100 með astma', hopur: 'Samantekt á 27 rannsóknum á fullorðnum.', rh: ['aerd'], h: 'Sumir þola lyfið ekki', x: 'Hjá litlum hópi fólks með astma getur aspirín komið af stað kasti. Þetta fólk er oft líka með sepa í nefi.', b: '435', r: ['aerd'] },
+    { id: 'reye', n: 'Reye-heilkenni', p: HOFUD, alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Kemur helst hjá börnum og unglingum', x: 'Heilkennið kemur eftir veirusýkingu, oftast hjá þeim sem hafa tekið aspirín. Það veldur uppköstum og truflar heilann.', b: '262' },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

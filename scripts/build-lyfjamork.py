@@ -122,3 +122,7 @@ if vill('zolpidem'):
     A = [a for a in upp(lesa('opm_8dd2.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('R5R', 'ABU'))]; n = len(X([a for a in A if a[1] == 'ABU']))
     P = [a for a in A if a[5] or (a[1] == 'R5R' and a[2] == 'D')]; gera('zolpidem', P, lambda a: a[1] == 'R5R', hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'gaba': [a for a in A if a[1] == 'ABU']})
     v = np.array([v.co for v in D.objects['gaba'].data.vertices]); print('GABA', v[:3], [np.round(v[v[:, 0] * s > 0].mean(0), 2).tolist() for s in (-1, 1) if (v[:, 0] * s > 0).any()])
+if vill('magnyl'):
+    # COX-1 (sauðfé) eftir að lyfið setti asetýlhópinn sinn á Ser530. Salisýlatið er hinn helmingur lyfsins. Heme-hópurinn fylgir. Keðja B, því í keðju A er annað lyf.
+    er = lambda a: a[1] == 'SAL' or (a[1] == 'OAS' and a[0] in ('C2A', 'C1A', 'OAC'))
+    A = [a for a in lesa('3N8Y.pdb') if a[2] == 'B']; gera('magnyl', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=24000, fram=0.4, auka=30, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'HEM']})

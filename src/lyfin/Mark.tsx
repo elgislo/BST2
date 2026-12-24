@@ -11,7 +11,7 @@ type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
 /** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid' | 'asetyl'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
@@ -36,9 +36,10 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
   })
   return <group position={[0.8, m.y ?? 0, 0]} scale={m.skali}>
     <group ref={w}><mesh geometry={g.mark} material={e} raycast={() => null} /><mesh geometry={g.mark_flotur} raycast={() => null}><Flotur c={c} /></mesh></group>
-    <group ref={s}><Lyfjasameind m={D.lyf} r={0.075} /></group>
+    <group ref={s}>{m.teg === 'asetyl' ? <Asetyl m={D.lyf} T={T} lyf={lyf} /> : <Lyfjasameind m={D.lyf} r={0.075} />}</group>
     {m.himna && <Himna r={5.4 / m.skali} gat={m.himna} h={0.9} />}
-    {m.teg === 'ensim' && <Hvarf m={m} V={V} L={L} />}
+    {m.teg === 'asetyl' && g.heme && <mesh geometry={g.heme} raycast={() => null}><meshPhysicalMaterial color="#e2483a" roughness={0.35} clearcoat={0.6} emissive="#e2483a" emissiveIntensity={0.2} /></mesh>}
+    {(m.teg === 'ensim' || m.teg === 'asetyl') && <Hvarf m={m} V={V} L={L} />}
     {m.teg === 'gong' && <Gong m={m} V={V} L={L} />}
     {m.teg === 'daela' && <Daela m={m} V={V} L={L} />}
     {m.teg === 'orvi' && <Gprotein g={g} L={L} T={T} m={m} />}
@@ -52,6 +53,17 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     <Merki position={m.n[1]} hlid={m.n[2]} texti={m.n[0]} flokkur="lina" />
     {lyf && <Merki position={[V[0], V[1], V[2] + 0.15]} hlid={m.lyf[1]} texti={m.lyf[0]} flokkur="lina fremst" />}
   </group>
+}
+/** Fyrstu þrjú atómin eru asetýlhópurinn. Hann færist af lyfinu yfir á ensímið og salisýlatið fer burt. */
+function Asetyl({ m, T, lyf }: { m: Sameind; T: React.RefObject<number>; lyf: boolean }) {
+  const hluti = (a: number, b: number): Sameind => ({ ...m, a: m.a.slice(a, b), t: m.t.filter(([i, j]) => i >= a && i < b && j >= a && j < b).map(([i, j]) => [i - a, j - a]) as Sameind['t'] })
+  const [as, sal] = useMemo(() => [hluti(0, 3), hluti(3, m.a.length)], [m]), ga = useRef<THREE.Group>(null), gs = useRef<THREE.Group>(null)
+  const byrjun = useMemo(() => { const O = m.a[12], c = m.a[7], n = m.a[1], d = new THREE.Vector3(O[1] - c[1], O[2] - c[2], O[3] - c[3]).normalize().multiplyScalar(0.085); return new THREE.Vector3(O[1] - n[1], O[2] - n[2], O[3] - n[3]).add(d) }, [m])
+  useFrame(() => {
+    const k = lyf ? mjuk(2.6, 4, T.current) : 1, f = lyf ? mjuk(4.6, 7.4, T.current) : 1
+    ga.current?.position.copy(byrjun).multiplyScalar(1 - k); if (gs.current) { gs.current.position.set(1.1 * f, -2.6 * f, 1.5 * Math.sin(f * Math.PI * 0.5)); gs.current.rotation.z = f * 0.8; gs.current.scale.setScalar(Math.max(0.001, 1 - mjuk(0.75, 1, f))) }
+  })
+  return <><group ref={ga}><Lyfjasameind m={as} r={0.085} kol="#ff8a3c" /></group><group ref={gs}><Lyfjasameind m={sal} r={0.075} /></group></>
 }
 /** Hvarfefni fer í vasann og myndefni kemur út. Með lyfi kemst ekkert að. */
 function Hvarf({ m, V, L }: { m: MarkStill; V: P3; L: React.RefObject<number> }) {
