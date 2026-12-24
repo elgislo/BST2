@@ -49,6 +49,8 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
   // Hormónakort
   const [th, setTh] = useState('dingull'), [val, setVal] = useState<Val>(null), [hp, setHp] = useState<Spurn[] | null>(null)
   const skipta = (h: Ham) => { setHam(h); setP(null); setG(null); setTl(null); setOp(null); setHp(null); setVal(null); setTa(null); setOrd(null); setNuk(null) }
+  // Slóðin og flipinn fylgjast að svo Til baka í vafranum virki.
+  useEffect(() => { const f = () => { const [, k, u] = location.hash.split('/'); if (k === 'upprifjun') skipta(HAMIR.some(([x]) => x === u) ? (u as Ham) : 'prof') }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   const skra = useCallback((i: number, sv: boolean, rett: boolean) => { if (!P) return; setNuk(P[i].k); setSvarad(sv); if (sv) setA((x) => { const n = { ...x, [P[i].q]: (rett ? 1 : 0) as 1 | 0 }; geymaArangur(n); return n }) }, [P])
   useEffect(() => { if (!G || G.svar === null || G.svar !== G.r[G.n][2] || G.n >= G.r.length) return; const id = setTimeout(() => setG((g) => g && { ...g, n: g.n + 1, svar: null }), 1100); return () => clearTimeout(id) }, [G])
   const strengur = (l: string[], nu: number, f: (n: number) => void) => <ol className="leidarkort">{l.map((x, n) => <li key={x} className="skipti"><button type="button" aria-pressed={n === nu} onClick={() => f(n)}>{x}</button></li>)}</ol>
@@ -103,5 +105,5 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
       : k ? <><h2>{k.n}</h2><p className="meginmal">{k.hvar} <H b={k.b} /></p></> : m ? <><h2>{m.n}</h2><p className="meginmal">{T.h.map(finna).filter((x) => x.h.mark.includes(val!.id as Mark)).map((x) => `${x.h.n}: ${x.h.gerir}`).join(' ')}</p></>
       : <><h2>Hormónakortið</h2><p className="meginmal">Veldu kirtil, hormón eða marklíffæri. Þræðirnir sýna hvaðan hormónið kemur og hvert það fer.</p><div className="takkar"><button type="button" className="adal" onClick={() => setHp(stokka(hormonaspurn()).slice(0, 12))}>Pörunarpróf</button></div></>
   }
-  return <Leiksvid titill="Upprifjun" heim={heim} ham={ham} hamir={HAMIR} onHam={skipta} lykill={lyk} blad={blad} nidri={nidri}><Suspense fallback={null}>{svid}</Suspense></Leiksvid>
+  return <Leiksvid titill="Upprifjun" heim={heim} ham={ham} hamir={HAMIR} onHam={(h) => { location.hash = `/upprifjun/${h}` }} lykill={lyk} blad={blad} nidri={nidri}><Suspense fallback={null}>{svid}</Suspense></Leiksvid>
 }
