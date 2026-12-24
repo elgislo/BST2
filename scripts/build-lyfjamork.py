@@ -115,6 +115,9 @@ if vill('ondansetron'):
 if vill('loperamid'):
     # P-glýkóprótein úr mönnum, dælan sem hendir lóperamíði út úr æðaveggnum í heilanum. Aðeins sneitt af framhliðinni. Merkta sameindin er ATP, ekki lyfið.
     A = [a for a in upp(lesa('opm_6c0v.pdb')) if a[2] == 'A' and (a[5] or a[1] == 'ATP')]; gera('loperamid', A, lambda a: a[1] == 'ATP', fram=14, skali=0.6)
+if vill('donepezil'):
+    # Asetýlkólínesterasi úr mönnum með dónepezíli í djúpri gróf niður að hvarfstaðnum. Önnur af tveimur eins keðjum.
+    A = [a for a in lesa('4EY7.pdb') if a[2] == 'A' and (a[5] or a[1] == 'E20')]; gera('donepezil', A, lambda a: a[1] == 'E20', himna=False, skali=1.05, fram=0.5, auka=-60)
 if vill('levodopa'):
     # DOPA-dekarboxýlasi úr mönnum með karbídópa. Virka einingin er tvíliða og hvarfstaðurinn á mótum keðjanna. Skráin er líffræðileg samsetning 9GNS með seinni keðjuna nefnda B.
     A = [a for a in lesa('9GNS_ab.pdb') if a[5] or (a[1] in ('142', 'PLP'))]; er = lambda a: a[1] == '142' and a[2] == 'A'
