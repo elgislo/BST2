@@ -33,7 +33,7 @@ export const donepezil: Lyfjagogn = {
   mark: { skra: 'donepezil', teg: 'ensim', skali: 1.04, litir: ['#5fa08c', '#23554a', '#bfe6da'], n: ['Asetýlkólínesterasi', [1.75, 1.75, 0.4], 50], inn: ['#7fe0c0', 'Asetýlkólín'], ut: ['#e8895a', 'Kólín og asetat'], lyf: ['Dónepezíl', -120], fra: [-2.9, 1.9, 0.8], til: [3.2, 0.2, 0.9] },
   ahrif: [
     { id: 'minni', n: 'Minni og hugsun', p: HOFUD, hl: 90, lif: ['heili'], d: 8, m: 'Aðeins betra', med: { h: 'Lítill en mælanlegur munur', x: 'Eftir 26 vikur var munurinn á lyfi og lyfleysu um 1 stig af 30 á einföldu minnisprófi og 2,7 stig af 70 á ítarlegra prófi.', r: ['doncoch'] } },
-    { id: 'dagur', n: 'Daglegt líf', p: [1.75, -0.4, 0.3], hl: 90, sv: 'blettur', d: 9, m: 'Færni helst lengur', an: { h: '35 af 100 héldu færninni', x: 'Þetta eru líkurnar á að daglegri færni hefði ekki hrakað greinilega eftir 48 vikur á lyfleysu.', r: ['donar'] }, med: { h: '51 af 100 hélt færninni', x: 'Færninni hrakaði líka með lyfinu, en að miðgildi um fimm mánuðum seinna.', r: ['donar'] } },
+    { id: 'dagur', n: 'Daglegt líf', p: [2.3, -0.75, 0.3], hl: 90, sv: 'blettur', d: 9, m: 'Færni helst lengur', an: { h: '35 af 100 héldu færninni', x: 'Þetta eru líkurnar á að daglegri færni hefði ekki hrakað greinilega eftir 48 vikur á lyfleysu.', r: ['donar'] }, med: { h: '51 af 100 hélt færninni', x: 'Færninni hrakaði líka með lyfinu, en að miðgildi um fimm mánuðum seinna.', r: ['donar'] } },
     { id: 'sjukdomur', n: 'Sjúkdómurinn', p: [0.1, 6.9, 0.24], hl: -90, lif: ['heili'], m: 'Heldur áfram', med: { h: 'Áhrifin hverfa með lyfinu', x: 'Eftir 24 vikna meðferð og 6 vikur á lyfleysu var enginn munur lengur á hópunum. Lyfið styrkir boðin en stöðvar ekki sjúkdóminn.', r: ['don24'] } },
   ],
   auka: [
