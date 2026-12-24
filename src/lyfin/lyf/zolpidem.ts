@@ -1,7 +1,8 @@
 import { hjarta, munnur, SMA, THVAG } from '../gogn'
-import type { NyttLyf } from '../skra'
+import { HOFUD, ENNI } from '../aukaverkanir'
+import type { Lyfjagogn } from '../gerd'
 
-export const zolpidem: NyttLyf = {
+export const zolpidem: Lyfjagogn = {
   id: 'zolpidem', n: 'Zolpidem', efni: 'Zolpidem', flokkur: 'heili', lina: 'Svefnlyf', litur: '#ffd24a',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
@@ -12,11 +13,11 @@ export const zolpidem: NyttLyf = {
     { id: 'nyru', n: 'Út aftur', h: 'Að mestu farið að morgni', x: 'Magnið í blóði helmingast á um 3 tímum. Niðurbrotsefnin eru óvirk.', r: ['zolkyn', 'zolpk'], vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
   ],
   skref: [
-    { t: 'Ferðin', h: '', x: '', g: 'ferd' },
+    { t: 'Ferðin', g: 'ferd' },
     { t: 'Viðtakinn', g: 'mark', h: 'Göngin opnast oftar', x: 'Zolpidem sest á milli tveggja eininga í viðtakanum, á öðrum stað en GABA. Það opnar ekki göngin sjálft. Það styrkir áhrif GABA og meira klóríð kemst inn.', b: '234', r: ['zolbygg'], an: ['GABA opnar klóríðgöng', 'GABA er helsta boðefnið sem róar taugafrumur. Þegar það sest á viðtakann opnast göng í miðjunni og klóríð streymir inn.', '234', ['zolbygg']], lykill: [['#6fe08a', 'Klóríð'], ['#ff8ad0', 'GABA'], ['#ffd24a', 'Zolpidem']], smatt: 'Raunveruleg bygging GABA-A-viðtaka úr mönnum með zolpidemi, skorin í tvennt. Sætin fyrir GABA eru aftar og sjást ekki í skurðinum.' },
-    { t: 'Fruman', g: 'vefur', sena: 'rofrumur', ked: 'rofrumur', h: 'Fruman sendir færri boð', x: 'Klóríð er neikvætt hlaðið. Þegar meira af því kemst inn þarf sterkari hvatningu til að fruman sendi boð. Þegar margar frumur róast sígur svefninn á.', b: '234', r: ['zolbygg'], an: ['Hvatning og hömlun takast á', 'Taugafruma fær stöðugt boð frá öðrum frumum. Sum hvetja hana og önnur letja. GABA letur.', '234'], lykill: [['#fff0a8', 'Hvatning'], ['#6fe08a', 'Klóríð'], ['#ffd24a', 'Taugaboð'], ['#ffe15a', 'Zolpidem']], smatt: 'Einfölduð mynd. Viðtakarnir eru teiknaðir miklu stærri en þeir eru.' },
-    { t: 'Nóttin', g: 'vefur', sena: 'nottin', ked: 'nottin', rofi: ['Karlar', 'Konur'], h: 'Meira situr eftir hjá konum', x: 'Sami skammtur gaf konum um þriðjungi meira lyf í blóði yfir nóttina. Að morgni var enn meira eftir hjá þeim að meðaltali. Þá getur fólk verið syfjað og með hægari viðbrögð.', r: ['zolkyn'], an: ['Fellur hratt yfir nóttina', 'Mest er af lyfinu fyrsta klukkutímann. Átta tímum eftir töku var rúmlega tíundi hluti eftir hjá körlum.', undefined, ['zolkyn']], lykill: [['#7fb8ff', 'Karlar'], ['#ff9ac0', 'Konur']], smatt: 'Teiknað eftir meðaltölum hjá 15 körlum og 15 konum sem fengu eina 10 mg töflu. Munur milli einstaklinga var mikill.' },
-    { t: 'Áhrifin', h: '', x: '', g: 'ahrif' },
+    { t: 'Fruman', g: 'vefur', sena: 'Rofrumur', horn: { fra: [0.8, 0.8, 12.8], a: [0.4, 0.05, 0] }, ked: 'rofrumur', h: 'Fruman sendir færri boð', x: 'Klóríð er neikvætt hlaðið. Þegar meira af því kemst inn þarf sterkari hvatningu til að fruman sendi boð. Þegar margar frumur róast sígur svefninn á.', b: '234', r: ['zolbygg'], an: ['Hvatning og hömlun takast á', 'Taugafruma fær stöðugt boð frá öðrum frumum. Sum hvetja hana og önnur letja. GABA letur.', '234'], lykill: [['#fff0a8', 'Hvatning'], ['#6fe08a', 'Klóríð'], ['#ffd24a', 'Taugaboð'], ['#ffe15a', 'Zolpidem']], smatt: 'Einfölduð mynd. Viðtakarnir eru teiknaðir miklu stærri en þeir eru.' },
+    { t: 'Nóttin', g: 'vefur', sena: 'Nottin', horn: { fra: [0.9, 1.1, 12.4], a: [0.4, 0, 0] }, ked: 'nottin', rofi: ['Karlar', 'Konur'], h: 'Meira situr eftir hjá konum', x: 'Sami skammtur gaf konum um þriðjungi meira lyf í blóði yfir nóttina. Að morgni var enn meira eftir hjá þeim að meðaltali. Þá getur fólk verið syfjað og með hægari viðbrögð.', r: ['zolkyn'], an: ['Fellur hratt yfir nóttina', 'Mest er af lyfinu fyrsta klukkutímann. Átta tímum eftir töku var rúmlega tíundi hluti eftir hjá körlum.', undefined, ['zolkyn']], lykill: [['#7fb8ff', 'Karlar'], ['#ff9ac0', 'Konur']], smatt: 'Teiknað eftir meðaltölum hjá 15 körlum og 15 konum sem fengu eina 10 mg töflu. Munur milli einstaklinga var mikill.' },
+    { t: 'Áhrifin', g: 'ahrif' },
   ],
   kedjur: {
     rofrumur: [['Boð frá öðrum frumum hvetja frumuna.', 'GABA hleypir inn svolitlu klóríði.', 'Hvatningin hefur yfirhöndina.', 'Fruman sendir boð áfram.'], ['Zolpidem situr á viðtökunum.', 'Hvert GABA-boð hleypir inn meira klóríði.', 'Fruman verður neikvæðari að innan.', 'Sama hvatning dugar sjaldnar.']],
@@ -28,6 +29,14 @@ export const zolpidem: NyttLyf = {
     { id: 'minni', n: 'Minni', p: [-0.27, 6.8, 0.45], hl: -90, lif: ['dreki'], m: 'Minnisgloppur', an: { h: 'Drekinn geymir nýjar minningar', x: 'Drekinn er hluti af randkerfinu og tekur þátt í að festa minningar.', b: '253' }, med: { h: 'Það sem gerist eftir töku getur gleymst', x: 'Sumir muna ekki eftir því sem þeir gerðu eftir að lyfið fór að virka.', r: ['zolauka', 'zolkedj'] } },
     { id: 'jafnvaegi', n: 'Jafnvægi', p: [0.05, 6.6, -0.1], hl: 90, lif: ['litliheili'], m: 'Óstöðugleiki', an: { h: 'Litli heilinn samhæfir hreyfingar', x: 'Hann ber saman það sem við ætlum að gera og það sem gerist, og leiðréttir. Hann sér líka um jafnvægið.', b: '259' }, med: { h: 'Svimi og reikult göngulag', x: 'GABA-viðtakar eru um allan heilann og lyfið nær líka til þeirra sem stýra hreyfingum. Það skiptir máli ef farið er fram úr um nóttina.', r: ['zolbygg', 'sunrise'] } },
     { id: 'morgunn', n: 'Morguninn eftir', p: [-0.2, 7.6, 0.6], hl: -90, lif: ['heili'], m: 'Hægari viðbrögð', an: { h: 'Úthvíldur eftir svefn', x: 'Þegar svefninn er nægur er athyglin skörp að morgni.', r: ['zolakst'] }, med: { h: 'Akstur versnaði', x: 'Fólk á aldrinum 55 til 65 ára ók í hermi morguninn eftir 10 mg. Það rásaði meira og fór oftar út af en eftir lyfleysu.', r: ['zolakst'] } },
+  ],
+  auka: [
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, ley: 6, lyf: 5, hopur: '472 manns, 55 ára og eldri, með langvarandi svefnleysi. Forðatafla eða lyfleysa í einn mánuð.', rh: ['sunrise'], h: 'Jafn algengur á lyfleysu', x: 'Munurinn á hópunum er innan skekkjumarka. Höfuðverkur er algengur hjá fólki almennt.', r: ['sunrise'] },
+    { id: 'svimi', n: 'Svimi', p: HOFUD, ley: 2, lyf: 3, hopur: '472 manns, 55 ára og eldri, með langvarandi svefnleysi. Forðatafla eða lyfleysa í einn mánuð.', rh: ['sunrise'], h: 'Lyfið róar líka jafnvægiskerfin', x: 'GABA-viðtakar eru um allan heilann. Þegar frumur sem stýra jafnvægi róast verður fólk óstöðugt.', b: '259', r: ['zolbygg', 'sunrise'] },
+    { id: 'syfja', n: 'Syfja daginn eftir', p: ENNI, h: 'Leifar af lyfinu að morgni', x: 'Fólk er misfljótt að brjóta lyfið niður. Akstur í hermi var verri morguninn eftir 10 mg en eftir lyfleysu.', r: ['zolakst', 'zolkyn'] },
+    { id: 'minni', n: 'Minnisgloppur', p: HOFUD, h: 'Eyður í minninu', x: 'Sumir muna ekki eftir því sem gerðist eftir að lyfið fór að virka. Hættan vex með skammtinum.', r: ['zolauka'] },
+    { id: 'ganga', n: 'Athafnir í svefni', p: [0, 3.8, 0.9], alv: true, lyf: 5, tala: 'Um 5 af 100 í þremur rannsóknum', hopur: '1.454 manns sem tóku zolpidem. Enginn lyfleysuhópur, svo talan er óviss.', rh: ['zolkedj'], h: 'Líkaminn vakir en hugurinn ekki', x: 'Fólk hefur gengið, borðað eða ekið sofandi og ekki munað eftir því. Ganga og át í svefni eru algengust.', r: ['zolkedj'] },
+    { id: 'ofskyn', n: 'Ofskynjanir', p: HOFUD, alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Sjaldgæft en þekkt', x: 'Fólk sér eða heyrir það sem er ekki til staðar. Hættan er meiri þegar mikið er af lyfinu í blóðinu.', r: ['zolauka'] },
   ],
   spurn: [
     { q: 'Hvað gerist þegar GABA sest á GABA-A-viðtaka?', o: ['Klóríðgöng opnast og fruman róast', 'Natríumgöng opnast og fruman sendir boð', 'Kalsíum losnar úr frymisneti', 'Viðtakinn fer inn í kjarnann'], x: 'Klóríð er neikvætt og gerir frumuna ólíklegri til að senda boð.', b: '234', r: ['zolbygg'] },

@@ -1,7 +1,10 @@
 import { hjarta, munnur, SMA, THVAG } from '../gogn'
-import type { NyttLyf } from '../skra'
+import { HOFUD, MAGI } from '../aukaverkanir'
+import type { Lyfjagogn } from '../gerd'
 
-export const prednisolon: NyttLyf = {
+const BAK = '269 manns með brjósklos og verk niður í fót. Tveir af hverjum þremur fengu prednisón í 15 daga.'
+
+export const prednisolon: Lyfjagogn = {
   id: 'prednisolon', n: 'Prednisólón', efni: 'Prednisólón', flokkur: 'hormon', lina: 'Bólga og ofnæmi', litur: '#d6a8ff',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
@@ -12,11 +15,11 @@ export const prednisolon: NyttLyf = {
     { id: 'nyru', n: 'Út aftur', h: 'Fljótt farið en áhrifin endast', x: 'Lifrin brýtur lyfið niður og nýrun skola niðurbrotsefnunum út. Það er stutt í blóðinu. Áhrifin vara lengur því það tekur tíma að breyta því hvaða prótein fruman býr til.', r: ['sterapk', 'predpk'], vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
   ],
   skref: [
-    { t: 'Ferðin', h: '', x: '', g: 'ferd' },
+    { t: 'Ferðin', g: 'ferd' },
     { t: 'Viðtakinn', g: 'mark', h: 'Viðtakinn fer inn í kjarnann', x: 'Lyfið sest í viðtakann og saman fara þau inn um kjarnagat. Þar þagga þau niður í NF-κB. Færri bólguboð eru lesin af DNA og ný bólguprótein hætta að myndast.', b: '308', r: ['gcbarnes', 'gcfrumur'], an: ['Viðtakinn bíður í umfryminu', 'Í bólgu situr próteinið NF-κB á DNA og kveikir á genum fyrir bólguboð. RNA með uppskriftinni streymir út um kjarnagötin.', undefined, ['gcbarnes']], lykill: [['#ffd24a', 'Prednisólón'], ['#ff8f7a', 'RNA með bólguboðum']], smatt: 'Raunveruleg bygging þess hluta viðtakans sem heldur í lyfið. Próteinið er endurgerð útgáfa af forvera viðtakans í mönnum. Kjarninn og NF-κB eru einfölduð.' },
-    { t: 'Liðurinn', g: 'vefur', sena: 'lidur', ked: 'lidur', h: 'Bólgan hjaðnar', x: 'Færri hvít blóðkorn fá boð um að koma. Í samantekt voru aumir liðir að meðaltali 12 færri á prednisólóni en á lyfleysu, innan mánaðar frá byrjun.', b: '323', r: ['predra'], an: ['Iktsýki í lið', 'Ónæmiskerfið ræðst á klæðningu liðarins. Liðhimnan bólgnar og hvít blóðkorn safnast þar fyrir.', '170, 412'], lykill: [['#e6dcff', 'Hvít blóðkorn'], ['#ffb45a', 'Bólguboð'], ['#d6a8ff', 'Lyfið']], smatt: 'Liður skorinn langsum. Stærð frumna og æða er ýkt.' },
-    { t: 'Nýrnahettur', g: 'vefur', sena: 'nyrnahetta', ked: 'nyrnahetta', h: 'Líkaminn býr til minna kortisól', x: 'Heilinn þekkir ekki lyfið frá kortisóli. Hann heldur að nóg sé til og dregur úr boðunum til nýrnahettnanna.', b: '323', r: ['predhradi'], an: ['Kortisól heldur sjálfu sér í skefjum', 'Undirstúka losar CRH, heiladingull losar ACTH og nýrnahettubörkur losar kortisól. Þegar kortisól hækkar dregur það úr losun hinna tveggja.', '323'], lykill: [['#ffc45a', 'CRH'], ['#ff7fb0', 'ACTH'], ['#ff9a5a', 'Kortisól og lyfið']], smatt: 'Myndin sýnir í hvaða átt magnið breytist, ekki mæld gildi.' },
-    { t: 'Áhrifin', h: '', x: '', g: 'ahrif' },
+    { t: 'Liðurinn', g: 'vefur', sena: 'Lidur', horn: { fra: [1.4, 1.2, 12.5], a: [0.4, -0.1, 0] }, ked: 'lidur', h: 'Bólgan hjaðnar', x: 'Færri hvít blóðkorn fá boð um að koma. Í samantekt voru aumir liðir að meðaltali 12 færri á prednisólóni en á lyfleysu, innan mánaðar frá byrjun.', b: '323', r: ['predra'], an: ['Iktsýki í lið', 'Ónæmiskerfið ræðst á klæðningu liðarins. Liðhimnan bólgnar og hvít blóðkorn safnast þar fyrir.', '170, 412'], lykill: [['#e6dcff', 'Hvít blóðkorn'], ['#ffb45a', 'Bólguboð'], ['#d6a8ff', 'Lyfið']], smatt: 'Liður skorinn langsum. Stærð frumna og æða er ýkt.' },
+    { t: 'Nýrnahettur', g: 'vefur', sena: 'Nyrnahetta', horn: { fra: [0.8, 0.8, 15.5], a: [0.3, -0.35, 0] }, ked: 'nyrnahetta', h: 'Líkaminn býr til minna kortisól', x: 'Heilinn þekkir ekki lyfið frá kortisóli. Hann heldur að nóg sé til og dregur úr boðunum til nýrnahettnanna.', b: '323', r: ['predhradi'], an: ['Kortisól heldur sjálfu sér í skefjum', 'Undirstúka losar CRH, heiladingull losar ACTH og nýrnahettubörkur losar kortisól. Þegar kortisól hækkar dregur það úr losun hinna tveggja.', '323'], lykill: [['#ffc45a', 'CRH'], ['#ff7fb0', 'ACTH'], ['#ff9a5a', 'Kortisól og lyfið']], smatt: 'Myndin sýnir í hvaða átt magnið breytist, ekki mæld gildi.' },
+    { t: 'Áhrifin', g: 'ahrif' },
   ],
   kedjur: {
     lidur: [['Ónæmiskerfið ræðst á liðinn.', 'Frumur í liðhimnunni losa bólguboð.', 'Hvít blóðkorn streyma úr æðunum inn í liðinn.', 'Liðhimnan þykknar og liðurinn verður aumur.'], ['Lyfið fer inn í frumurnar og slekkur á bólgugenum.', 'Minna losnar af bólguboðum.', 'Færri hvít blóðkorn koma í liðinn.', 'Bólgan hjaðnar en sjúkdómurinn sjálfur er enn til staðar.']],
@@ -29,6 +32,17 @@ export const prednisolon: NyttLyf = {
     { id: 'sykur', n: 'Lifur', p: [-0.6, 2.5, 0.6], hl: -100, lif: ['lifur'], m: 'Blóðsykur hækkar', an: { h: 'Kortisól sér um eldsneyti', x: 'Milli mála örvar kortisól lifrina til að búa til glúkósa úr amínósýrum.', b: '323, 490' }, med: { h: 'Lifrin býr til meiri sykur', x: 'Lyfið gerir það sama og kortisól en af meiri krafti. Prótein í vöðvum eru brotin niður og amínósýrurnar notaðar í glúkósa.', b: '323', r: ['predlungna'] } },
     { id: 'bein', n: 'Bein', p: [-0.72, 0.35, 0.25], hl: -80, sv: 'blettur', d: 10, m: 'Bein geta þynnst', an: { h: 'Bein er alltaf í smíðum', x: 'Beinátfrumur brjóta niður gamalt bein og beinkímfrumur byggja nýtt.', b: '151' }, med: { h: 'Minna er byggt af nýju beini', x: 'Hætta á beinbroti eykst innan 3 til 6 mánaða á daglegri meðferð og minnkar aftur þegar lyfinu er hætt.', b: '151', r: ['sterabein', 'predheil'] } },
     { id: 'nyrnahettur', n: 'Nýrnahettur', p: [0.55, 2, 0.1], hl: 80, lif: ['nyrnahettur'], m: 'Eigið kortisól minnkar', an: { h: 'Tvær litlar húfur á nýrunum', x: 'Miðlag nýrnahettubarkar býr til kortisól þegar ACTH kemur frá heiladingli.', b: '323' }, med: { h: 'Kirtillinn fer í hvíld', x: 'Hann getur verið lengi að vakna aftur. Því er skammturinn oft minnkaður í þrepum eftir langa meðferð.', b: '323', r: ['predhradi'] } },
+  ],
+  auka: [
+    { id: 'svefn', n: 'Svefnleysi', p: HOFUD, ley: 10, lyf: 26, heiti: 'Prednisón', hopur: BAK, rh: ['predbak'], h: 'Lyfið líkir eftir álagshormóni', x: 'Kortisól á þátt í viðbragði líkamans við álagi. Lyfið líkir eftir því og margir eiga þá erfiðara með svefn.', b: '327', r: ['predbak'] },
+    { id: 'lyst', n: 'Meiri matarlyst', p: MAGI, ley: 10, lyf: 22, heiti: 'Prednisón', hopur: BAK, rh: ['predbak'], h: 'Tvöfalt algengari en á lyfleysu', x: 'Rannsóknin sýnir að lystin eykst en skýrir ekki hvernig.', r: ['predbak'] },
+    { id: 'spenna', n: 'Taugaspenna', p: HOFUD, ley: 8, lyf: 18, heiti: 'Prednisón', hopur: BAK, rh: ['predbak'], h: 'Lyfið nær líka til heilans', x: 'Flestar frumur eru með viðtaka fyrir kortisól, líka taugafrumur. Sumir verða órólegir eða pirraðir.', r: ['predbak', 'gcfrumur'] },
+    { id: 'sykur', n: 'Hár blóðsykur', p: [-0.6, 2.5, 0.8], ley: 11, lyf: 19, heiti: 'Prednisón', hopur: '785 manns á sjúkrahúsi með lungnabólgu, í 7 daga. Talið er fólk sem þurfti insúlín.', rh: ['predlungna'], kort: 'sykur' },
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, ley: 15, lyf: 18, heiti: 'Prednisón', hopur: BAK, rh: ['predbak'], h: 'Lítill munur', x: 'Höfuðverkur var líka algengur hjá þeim sem fengu gervilyf.', r: ['predbak'] },
+    { id: 'andlit', n: 'Kringlótt andlit', p: [0.1, 6.5, 0.8], tala: 'Eftir langa notkun', h: 'Eins og í Cushing-heilkenni', x: 'Þegar of mikið er af kortisóli eða skyldu lyfi færist fita til. Andlitið verður kringlótt og fita safnast á maga og bak, en handleggir og fætur grennast.', b: '330' },
+    { id: 'bein', n: 'Beinbrot', kort: 'bein', alv: true, tala: 'Um 51 af 10.000', h: 'Hættan fylgir skammtinum', x: 'Eftir stutta meðferð brotnuðu 51 af hverjum 10.000 innan 90 daga en 39 af 10.000 hjá þeim sem fengu ekki stera. Við daglega notkun í marga mánuði þynnast beinin.', b: '151', r: ['sterastutt', 'sterabein'] },
+    { id: 'syking', n: 'Alvarleg sýking', kort: 'onaemi', alv: true, tala: 'Um 5 af 10.000', h: 'Sjaldgæft en algengara á sterum', x: 'Um 5 af hverjum 10.000 lögðust inn með blóðsýkingu innan 90 daga frá stuttri meðferð. Hjá öðrum voru það um 2 af 10.000. Rannsóknin sýnir tengsl, ekki örugga orsök.', r: ['sterastutt'] },
+    { id: 'haett', n: 'Kortisólskortur', kort: 'nyrnahettur', alv: true, h: 'Þegar lyfinu er hætt snögglega', x: 'Þá geta nýrnahetturnar verið of seinar í gang. Fólk verður slappt, missir lystina og fær ógleði. Hættan er mest eftir stóra skammta og langa meðferð.', b: '330', r: ['predhradi'] },
   ],
   spurn: [
     { q: 'Hvar er viðtakinn sem prednisólón sest á?', o: ['Inni í frumunni', 'Utan á frumuhimnunni', 'Í blóðvökvanum', 'Í taugamótum'], x: 'Sterar eru fituleysanlegir og komast sjálfir gegnum himnuna.', b: '307, 308' },

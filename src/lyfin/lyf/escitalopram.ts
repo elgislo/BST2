@@ -1,7 +1,8 @@
 import { GONG, hjarta, munnur, SMA, THVAG } from '../gogn'
-import type { NyttLyf } from '../skra'
+import { HOFUD, KVID } from '../aukaverkanir'
+import type { Lyfjagogn } from '../gerd'
 
-export const escitalopram: NyttLyf = {
+export const escitalopram: Lyfjagogn = {
   id: 'escitalopram', n: 'Escítalópram', efni: 'Escítalópram', flokkur: 'heili', lina: 'Þunglyndi og kvíði', litur: '#8fb8ff',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
@@ -12,10 +13,10 @@ export const escitalopram: NyttLyf = {
     { id: 'nyru', n: 'Út aftur', h: 'Rúman sólarhring að helmingast', x: 'Magnið í blóði helmingast á 27 til 33 tímum. Þess vegna safnast lyfið upp fyrstu dagana og nær jafnvægi eftir 7 til 10 daga.', r: ['escferd'], vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
   ],
   skref: [
-    { t: 'Ferðin', h: '', x: '', g: 'ferd' },
+    { t: 'Ferðin', g: 'ferd' },
     { t: 'Ferjan', g: 'mark', h: 'Ferjan festist opin út á við', x: 'Lyfið sest í miðja serótónínferjuna, þar sem serótónín ætti að vera. Ferjan getur þá ekki lokað sér og snúið inn. Serótónín safnast upp í taugamótunum.', b: '234', r: ['sertescit'], an: ['Ferjan tekur til eftir boðin', 'Serótónín ber boð yfir taugamótin. Svo sýgur ferjan það aftur inn í taugaendann og boðið þagnar.', '234', ['sertescit']], lykill: [['#ff8ad0', 'Serótónín'], ['#ffd24a', 'Escítalópram']], smatt: 'Raunveruleg bygging serótónínferjunnar úr mönnum með escítalóprami, skorin í tvennt.' },
-    { t: 'Spegilmyndin', g: 'vefur', sena: 'spegill', rofi: ['Hlið við hlið', 'Ofan á hvor aðra'], h: 'Þær passa ekki saman', x: 'Þótt hringirnir falli saman lenda armarnir hvor á sínum stað. Vasinn í ferjunni finnur þennan mun. Í tilraunaglasi var S-myndin 167 sinnum öflugri við að stöðva upptökuna.', r: ['eudis'], an: ['Eins og hægri og vinstri hönd', 'Eldra lyfið sítalópram er jöfn blanda tveggja spegilmynda, R og S. Atómin eru þau sömu og tengd eins. Escítalópram er aðeins S-myndin.', undefined, ['rcital', 'eudis']], lykill: [['#8fb8ff', 'S-mynd'], ['#ff9d5c', 'R-mynd'], ['#5a8cff', 'Nitur'], ['#ff4a4a', 'Súrefni'], ['#6be06b', 'Flúor']], smatt: 'S-myndin er með hnitum úr kristalbyggingu. R-myndin er sama sameind spegluð. Vetni er ekki sýnt.' },
-    { t: 'Áhrifin', h: '', x: '', g: 'ahrif' },
+    { t: 'Spegilmyndin', g: 'vefur', sena: 'Spegill', horn: { fra: [1.4, 1, 14], a: [0.45, -0.25, 0] }, rofi: ['Hlið við hlið', 'Ofan á hvor aðra'], h: 'Þær passa ekki saman', x: 'Þótt hringirnir falli saman lenda armarnir hvor á sínum stað. Vasinn í ferjunni finnur þennan mun. Í tilraunaglasi var S-myndin 167 sinnum öflugri við að stöðva upptökuna.', r: ['eudis'], an: ['Eins og hægri og vinstri hönd', 'Eldra lyfið sítalópram er jöfn blanda tveggja spegilmynda, R og S. Atómin eru þau sömu og tengd eins. Escítalópram er aðeins S-myndin.', undefined, ['rcital', 'eudis']], lykill: [['#8fb8ff', 'S-mynd'], ['#ff9d5c', 'R-mynd'], ['#5a8cff', 'Nitur'], ['#ff4a4a', 'Súrefni'], ['#6be06b', 'Flúor']], smatt: 'S-myndin er með hnitum úr kristalbyggingu. R-myndin er sama sameind spegluð. Vetni er ekki sýnt.' },
+    { t: 'Áhrifin', g: 'ahrif' },
   ],
   mark: { skra: 'escitalopram', teg: 'sog', skali: 0.98, y: -0.35, himna: 1.7, litir: ['#6f86c8', '#33407e', '#b9c6ea'], n: ['Serótónínferja', [1.45, -0.9, 0.3], 60], inn: ['#ff8ad0', 'Serótónín'], lyf: ['Escítalópram', -120], uti: 'Taugamótabil', inni: 'Inni í taugaendanum' },
   ahrif: [
@@ -24,6 +25,17 @@ export const escitalopram: NyttLyf = {
     { id: 'tharmar', n: 'Þarmar', p: GONG, hl: 100, lif: SMA, m: 'Ógleði í byrjun', an: { h: 'Serótónín er líka í þörmunum', x: 'Þar eykur það hreyfingar þarmanna. Serótónínferjur í þarmaveggnum fjarlægja það svo aftur.', r: ['acharekar'] }, med: { h: 'Ferjurnar þar lokast líka', x: 'Lyfið velur ekki á milli heila og þarma. Ógleði kemur helst fyrstu vikurnar.', r: ['acharekar', 'escauka2'] } },
     { id: 'hjarta', n: 'Hjarta', p: [0.25, 3.8, 0.7], hl: 90, lif: ['hjarta'], d: 7, m: 'QT-bil getur lengst', an: { h: 'Hjartað hleður sig milli slaga', x: 'Sleglarnir afskautast, dragast saman og endurskautast svo fyrir næsta slag. Á hjartalínuriti heitir þessi tími QT-bil.', b: '360, 361' }, med: { h: 'Hleðslan tekur örlítið lengri tíma', x: 'Á SSRI-lyfjum lengist QT-bilið að meðaltali um 6 millisekúndur og meira á stærri skömmtum. Mest var lengingin á sítalóprami, blöndunni sem escítalópram er unnið úr.', r: ['qtssri', 'qtemr'] } },
     { id: 'kyn', n: 'Kynlíf', p: [0, -0.75, 0.55], hl: 100, d: 7, m: 'Kynlífsvandi', med: { h: 'Kynlífsvandi', x: 'Seinkuð fullnæging er algengust á SSRI-lyfjum en minni kynlöngun sést líka. Ekki er vitað nákvæmlega hvernig lyfin valda þessu.', r: ['ferguson'] } },
+  ],
+  auka: [
+    { id: 'ogledi', n: 'Ógleði', p: KVID, lyf: 17, hopur: '23 rannsóknir á þunglyndi og kvíða, fyrstu 8 vikurnar.', rh: ['escauka2', 'escauka'], h: 'Stendur upp úr í samanburði við lyfleysu', x: 'Þetta var eina algenga aukaverkunin þar sem munurinn á lyfi og lyfleysu var yfir 5 af hverjum 100. Serótónín er líka í þörmunum og lyfið lokar ferjunum þar.', r: ['escauka', 'acharekar'], yfir: 'Oftast. Eftir um 30 daga var ógleði orðin álíka algeng og á lyfleysu.', ry: ['escauka2'] },
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, lyf: 18, hopur: '23 rannsóknir á þunglyndi og kvíða, fyrstu 8 vikurnar.', rh: ['escauka2'], h: 'Algengur, en líka á lyfleysu', x: 'Höfuðverkur er algengur hjá fólki almennt. Munurinn á lyfi og lyfleysu var innan við 5 af hverjum 100.', r: ['escauka'] },
+    { id: 'kyn', n: 'Kynlífsvandi', p: [0, -0.75, 0.55], lyf: 10, hopur: '23 rannsóknir á þunglyndi og kvíða, fyrstu 8 vikurnar.', rh: ['escauka2'], h: 'Líklega vantalið', x: 'Fólk segir oft ekki frá þessu nema það sé spurt. Þegar spurt er beint verða tölurnar hærri.', r: ['serretti', 'ferguson'] },
+    { id: 'svefn', n: 'Svefnleysi og þreyta', p: HOFUD, lyf: 8, hopur: '23 rannsóknir á þunglyndi og kvíða, fyrstu 8 vikurnar. Um 8 af 100 nefndu svefnleysi og álíka margir þreytu.', rh: ['escauka2'], h: 'Getur farið í báðar áttir', x: 'Serótónín tekur þátt í að stjórna svefni. Sumir sofa verr en aðrir verða þreyttir.', b: '235', r: ['escauka2'] },
+    { id: 'gafust', n: 'Hættu á lyfinu', p: [0, 3.8, 0.9], ley: 3, lyf: 7, hopur: 'Fólk sem hætti á fyrstu 8 vikunum vegna aukaverkana.', rh: ['escauka'], h: 'Hversu margir gáfust upp?', x: 'Þessi tala segir oft meira en listi af einkennum. Flestir á lyfinu héldu áfram.', r: ['escauka'] },
+    { id: 'haett', n: 'Þegar hætt er', p: HOFUD, ley: 17, lyf: 31, heiti: 'Þunglyndislyf', hopur: 'Samantekt á mörgum þunglyndislyfjum. Fólk hætti ýmist á lyfi eða lyfleysu.', rh: ['henssler'], h: 'Heilinn hafði lagað sig að lyfinu', x: 'Fyrstu dagana eftir að lyfinu er hætt geta komið svimi, ógleði og taugaspenna. Svimi er algengastur.', r: ['blier', 'kalfas'] },
+    { id: 'qt', n: 'Hjartsláttartruflun', kort: 'hjarta', alv: true, h: 'Lengra QT-bil', x: 'Lengingin er lítil hjá flestum. Ef QT-bilið verður mjög langt eykst hætta á alvarlegum takttruflunum. Hún vex með skammtinum.', r: ['qtssri', 'qtemr'] },
+    { id: 'natrium', n: 'Of lítið natríum', p: HOFUD, alv: true, kort: 'skap', h: 'Sést helst í blóðprufu', x: 'Í danskri rannsókn á 638.352 manns tengdust nær öll þunglyndislyf lágu natríum í blóði. Tengslin voru sterkust við sítalópram, sem inniheldur escítalópram.', r: ['natrium'] },
+    { id: 'sjalf', n: 'Sjálfsvígshegðun', kort: 'skap', alv: true, h: 'Aldurinn skiptir máli', x: 'Hjá fólki undir 25 ára var sjálfsvígshegðun algengari á þunglyndislyfjum en á lyfleysu. Engin aukning sást hjá 25 til 64 ára og hjá 65 ára og eldri var hún fátíðari. Hjálparsími Rauða krossins er 1717.', r: ['stone09'] },
   ],
   spurn: [
     { q: 'Hvað gerir escítalópram?', o: ['Lokar ferjunni sem tekur serótónín aftur upp', 'Brýtur niður serótónín', 'Sest á viðtaka serótóníns og kveikir á þeim', 'Býr til meira serótónín'], x: 'SSRI stendur fyrir lyf sem hindra endurupptöku serótóníns. Boðefnið staldrar þá lengur við í taugamótunum.', b: '234', r: ['sertescit'] },
