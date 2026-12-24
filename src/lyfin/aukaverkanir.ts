@@ -237,6 +237,11 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'kalium', n: 'Lágt kalíum', p: LAERI, lyf: 4, hopur: '585 sjúklingar á sjúkrahúsi sem fengu fúrósemíð. Enginn lyfleysuhópur.', rh: ['lowe79'], h: 'Vöðvar og hjarta finna fyrir því', x: 'Kalíum tapast með þvaginu. Þá geta komið vöðvaþreyta, slappleiki og truflanir á hjartalínuriti.', b: '529', r: ['jcmdiu'] },
     { id: 'heyrn', n: 'Suð eða heyrnartap', p: HOFUD, alv: true, tala: 'Sjaldgæft', h: 'Helst við stóra skammta í æð', x: 'Heyrnin kemur oftast aftur en tapið getur í sjaldgæfum tilfellum orðið varanlegt. Hættan er meiri ef nýrun starfa illa.', r: ['jcmdiu', 'baldwin08'] },
   ],
+  empagliflozin: [
+    { id: 'kynfaeri', n: 'Sýking í kynfærum', p: [0, -0.4, 0.8], ley: 1, lyf: 4, hopur: 'Um 12.600 manns með sykursýki 2. Fjöldi á einu ári, á tveimur styrkleikum.', rh: ['kohler17'], h: 'Sveppir nærast á sykrinum', x: 'Lyfið færir sykur út í þvagið. Hann situr eftir á húð og slímhúð og þar þrífast sveppir betur.', b: '516', r: ['wanner24', 'kohler17'] },
+    { id: 'vokvi', n: 'Vökvaskortur', p: HOFUD, tala: 'Um 3 á móti 2 af hverjum 100 á ári', hopur: 'Fólk 75 ára og eldra. Fyrri talan er á lyfinu. Hjá öllum hópnum var enginn munur.', rh: ['kohler17'], h: 'Sykurinn tekur vatn með sér', x: 'Sykur í þvagvökva heldur vatni í pípunum. Þvagið verður meira og blóðrúmmálið minnkar aðeins.', b: '513', r: ['wanner24'] },
+    { id: 'keton', n: 'Ketónblóðsýring', p: KVID, alv: true, tala: '15 af 10.472 á lyfinu, 7 af 10.461 á lyfleysu', hopur: 'Fjórar stórar rannsóknir. Munurinn gæti verið tilviljun.', rh: ['wanner24'], h: 'Líkaminn brennir meiri fitu', x: 'Þegar fita er brotin niður í miklum mæli verða til ketónar sem sýra blóðið. Það er lífshættulegt ef ekkert er gert.', b: '321', r: ['wanner24'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

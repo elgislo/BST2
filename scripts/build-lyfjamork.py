@@ -131,3 +131,6 @@ if vill('furosemid'):
     er = lambda a: a[1] in ('FUN', 'K') and not a[0].startswith('H'); hl = lambda a: a[5] and 275 <= int(a[3]) <= 755
     B = [a for a in upp(lesa('opm_7sfl.pdb')) if a[2] == 'A' and hl(a)]; A = [a for a in lesa('9C0E.cif') if a[2] == 'A' and (hl(a) or er(a))]; print('ATOM', [a[:4] for a in A if er(a)][:25])
     gera('furosemid', leggja(A, B), er, hyrn=24000, fram=0.4, auka=60, skali=1.35)
+if vill('empagliflozin'):
+    # SGLT2 úr mönnum með empagliflózíni. Hjálparpróteinið MAP17 (keðja B) fylgir með.
+    gera('empagliflozin', [a for a in upp(lesa('opm_7vsi.pdb')) if a[5] or a[1] == '7R3'], lambda a: a[1] == '7R3', hyrn=24000, fram=0.4, auka=-40, skali=1.1)

@@ -20,8 +20,8 @@ export const EFNI: Record<EfniId, { n: string; litur: string; siast: boolean; up
   kalium: { n: 'Kalíum', litur: '#b98aff', siast: true, upp: { bnaer: 0.65, upp: 0.35 }, seyting: 'safn' },
   kreatinin: { n: 'Kreatínín', litur: '#8fe0b0', siast: true, upp: {} },
 }
-/** adh 0 til 1, syki: blóðsykur of hár, stifla 0 til 1: ferjan í hækkandi armi stífluð (Lyfin, fúrósemíð). */
-export const NYRA = { adh: 0.5, a: 0.5, syki: false, stifla: 0 }
+/** adh 0 til 1, syki: blóðsykur of hár, stifla 0 til 1: ferjan í hækkandi armi stífluð (Lyfin, fúrósemíð), sykur 0 til 1: sykurferjan í bugapíplu nær stífluð (empagliflózín). */
+export const NYRA = { adh: 0.5, a: 0.5, syki: false, stifla: 0, sykur: 0 }
 
 /* ---------- Lögun ---------- */
 const v3 = (p: P3) => new THREE.Vector3(...p), TAU = Math.PI * 2, lerp = THREE.MathUtils.lerp
@@ -178,7 +178,7 @@ export function Nyrungur({ efni, merktur, vatnslag }: { efni: EfniId[]; merktur?
     NYRA.a += (NYRA.adh - NYRA.a) * Math.min(1, dt * 2); uDauf.value += ((merktur ? 1 : 0) - uDauf.value) * Math.min(1, dt * 5)
     if (merktur) { const [a, b] = merktur === 'hnodri' ? [-1, -0.005] : B[merktur]; uMerkt.value.set(a, b) }
     if (sid.current !== lykill) { sid.current = lykill; e.forEach((x) => { x.id = -1 }) }
-    if (glas.current) { const h = lerp(1.9, 0.3, NYRA.a * (1 - 0.85 * NYRA.stifla)); glas.current.scale.y += (h - glas.current.scale.y) * Math.min(1, dt); glas.current.position.y = -7.15 + glas.current.scale.y / 2; gm.color.lerp(lg.setRGB(1, lerp(0.82, 0.2, NYRA.a * (1 - NYRA.stifla)), lerp(0.3, 0, NYRA.a * (1 - NYRA.stifla))), Math.min(1, dt * 1.5)) }
+    if (glas.current) { const h = lerp(1.9, 0.3, NYRA.a * (1 - 0.85 * NYRA.stifla) * (1 - 0.45 * NYRA.sykur)); glas.current.scale.y += (h - glas.current.scale.y) * Math.min(1, dt); glas.current.position.y = -7.15 + glas.current.scale.y / 2; gm.color.lerp(lg.setRGB(1, lerp(0.82, 0.2, NYRA.a * (1 - NYRA.stifla)), lerp(0.3, 0, NYRA.a * (1 - NYRA.stifla))), Math.min(1, dt * 1.5)) }
   })
   const veljaOrlog = (x: (typeof e)[0], i: number, lota: number) => {
     const r = (k: number) => slembi(i * 7 + lota * 131, k), E = EFNI[x.ef = efni[i % efni.length]]
@@ -188,6 +188,7 @@ export function Nyrungur({ efni, merktur, vatnslag }: { efni: EfniId[]; merktur?
       let m = E.upp[h] ?? 0
       if (x.ef === 'glukosi' && NYRA.syki) m *= 0.6
       if (x.ef === 'vatn' && vatnslag) m = h === 'safn' ? 0.3 * NYRA.a * 1.02 : h === 'bfjaer' ? 0.1 : m * 0.75
+      if (NYRA.sykur && x.ef !== 'vatn' && h === 'bnaer') m *= x.ef === 'glukosi' ? 1 - 0.45 * NYRA.sykur : 1 - 0.1 * NYRA.sykur
       if (NYRA.stifla) m *= x.ef === 'vatn' ? (h === 'safn' ? 1 - 0.85 * NYRA.stifla : h === 'nidur' ? 1 - 0.5 * NYRA.stifla : 1) : h === 'upp' ? 1 - 0.92 * NYRA.stifla : 1
       if (a < m) { x.ut = 'upp'; x.s0 = B[h][0] + (B[h][1] - B[h][0]) * (0.1 + 0.8 * r(3)); return }
       a -= m
