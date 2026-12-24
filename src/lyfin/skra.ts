@@ -1,23 +1,26 @@
 /** Skrá yfir öll lyf kaflans. Nýtt lyf er ein skrá í lyf/ og ein lína hér. */
 import type { Spurn } from '../svid/Prof'
 import type { MarkStill } from './Mark'
-import { AHRIF, FERDIR, KEDJUR, LYFLITUR, VIRKTEFNI, type Ahrif, type Stod } from './gogn'
+import { AHRIF, FERDIR, KEDJUR, LYFLITUR, VIRKTEFNI, type Ahrif, type Form, type Stod } from './gogn'
 import { amlodipin } from './lyf/amlodipin'
 import { atorvastatin } from './lyf/atorvastatin'
+import { levotyroxin } from './lyf/levotyroxin'
 import { omeprazol } from './lyf/omeprazol'
 import { parasetamol } from './lyf/parasetamol'
 import { salbutamol } from './lyf/salbutamol'
 
-export type Vefsena = 'ldl' | 'kalsiumaed' | 'syra' | 'astmi' | 'napqi'
+export type Vefsena = 'ldl' | 'kalsiumaed' | 'syra' | 'astmi' | 'napqi' | 'bruni'
 /** g er ný gerð skrefs, o er númer eldri senu og ked vísar í keðju orsaka og afleiðinga. */
 export interface T { t: string; h: string; x: string; b?: string; r?: string[]; an?: [string, string, string?, string[]?]; g?: 'ferd' | 'heili' | 'ahrif' | 'verkur' | 'mark' | 'vefur' | 'hiti' | 'auka'; o?: number; ked?: string; sena?: Vefsena; lykill?: [string, string][]; smatt?: string; rofi?: [string, string] }
 export type Flokkur = 'heili' | 'verkir' | 'hjarta' | 'melting' | 'hormon' | 'ondun' | 'krabbi'
 export const FLOKKAR: [Flokkur, string][] = [['heili', 'Heili og taugar'], ['verkir', 'Verkir og hiti'], ['hjarta', 'Hjarta og æðar'], ['melting', 'Meltingarvegur'], ['hormon', 'Hormón og efnaskipti'], ['ondun', 'Öndun og ofnæmi'], ['krabbi', 'Krabbamein']]
 export interface Skraning { id: string; n: string; efni: string; flokkur: Flokkur; lina: string }
 /** Lyf sem fylgir almenna sniðinu: ferð, mark, vefur og áhrif. */
-export interface NyttLyf extends Skraning { litur: string; ferd: Stod[]; skref: T[]; ahrif: Ahrif[]; mark?: MarkStill; kedjur?: Record<string, [string[], string[]]>; spurn: Spurn[] }
+export interface NyttLyf extends Skraning { litur: string; ferd: Stod[]; skref: T[]; ahrif: Ahrif[]; mark?: MarkStill; kedjur?: Record<string, [string[], string[]]>; spurn: Spurn[]
+  /** Nafn á formi lyfsins ef almenna heitið á ekki við. */
+  form?: Partial<Record<Form, string>> }
 
-const NYJU: NyttLyf[] = [atorvastatin, amlodipin, omeprazol, salbutamol, parasetamol]
+const NYJU: NyttLyf[] = [atorvastatin, amlodipin, omeprazol, salbutamol, parasetamol, levotyroxin]
 export const NY: Record<string, NyttLyf> = Object.fromEntries(NYJU.map((l) => [l.id, l]))
 for (const l of NYJU) { FERDIR[l.id] = l.ferd; AHRIF[l.id] = l.ahrif; LYFLITUR[l.id] = l.litur; VIRKTEFNI[l.id] = l.efni; Object.assign(KEDJUR, l.kedjur) }
 

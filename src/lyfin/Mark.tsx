@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { useMjukt, useNet, useTimi, useVef } from '../sjukdomar/Senur'
+import { Helix, useMjukt, useNet, useTimi, useVef } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
@@ -11,7 +11,7 @@ type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
 /** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
@@ -40,6 +40,7 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     {m.teg === 'gong' && <Gong m={m} V={V} L={L} />}
     {m.teg === 'daela' && <Daela m={m} V={V} L={L} />}
     {m.teg === 'orvi' && <Gprotein g={g} L={L} T={T} m={m} />}
+    {m.teg === 'kjarni' && <Kjarnavidtaki L={L} T={T} m={m} lyf={lyf} />}
     {m.teg === 'blokki' && <Bodefni m={m} V={V} L={L} />}
     {m.uti && <Merki position={[-2.9 / m.skali, 1.9 / m.skali, 0.4]} texti={m.uti} flokkur="daufur" />}{m.inni && <Merki position={[-2.9 / m.skali, -1.9 / m.skali, 0.4]} texti={m.inni} flokkur="daufur" />}
     <Merki position={m.n[1]} hlid={m.n[2]} texti={m.n[0]} flokkur="lina" />
@@ -103,4 +104,26 @@ function Bodefni({ m, V, L }: Hluti) {
     }}><capsuleGeometry args={[0.1, 0.32, 6, 14]} /></Agnir>
     <Agnir n={44} litur={m.ut![0]} ljos={0.9} f={(i, t, o) => { if (slembi(i, 6) < L.current * 0.94) return false; const u = (slembi(i) + t * 0.2) % 1, a = (slembi(i, 1) - 0.5) * 2.2; o.position.set(Math.sin(a) * (0.3 + u * 2.6), -1.9 - Math.cos(a) * u * 1.9, 0.5 + slembi(i, 2) * 0.8); o.rotation.set(t, i, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }}><octahedronGeometry args={[0.1, 0]} /></Agnir>
     <Merki position={[2.4, 3.1, z]} texti={m.inn[1]} flokkur="daufur" />{<Merki position={[1.9, -2.7, 0.8]} texti={m.ut![1]} flokkur="daufur" />}</>
+}
+/** Ójafn klumpur sem líkist próteini. */
+function klumpur(r: number, fr: number) {
+  const g = new THREE.IcosahedronGeometry(r, 24), p = g.attributes.position, v = new THREE.Vector3()
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); const k = 1 + 0.16 * Math.sin(v.x * 4.1 + fr) * Math.cos(v.y * 3.7 - fr) + 0.09 * Math.sin(v.z * 8 + v.x * 6 + fr * 2) + 0.045 * Math.sin(v.y * 17 + v.z * 13); p.setXYZ(i, v.x * r * k * 1.1, v.y * r * k * 0.92, v.z * r * k * 0.8) }
+  g.computeVertexNormals(); return g
+}
+const DNA = (u: number, o: THREE.Vector3) => { o.set(-8 + u * 16, -3.35 + 0.12 * Math.sin(u * 9), -0.2) }
+/** Viðtakinn situr á DNA í kjarnanum. Hormónið losar bælinn, virkjandi prótein tekur við og genið er lesið. */
+function Kjarnavidtaki({ L, T, m, lyf }: { L: React.RefObject<number>; T: React.RefObject<number>; m: MarkStill; lyf: boolean }) {
+  const ba = useRef<THREE.Group>(null), vi = useRef<THREE.Group>(null), gb = useMemo(() => klumpur(1.05, 1), []), gv = useMemo(() => klumpur(1.15, 4.2), []), gd = useMemo(() => klumpur(0.62, 2.6), []), eb = useVef({ a: '#b0688f', b: '#5c2a52', tid: 2.6, hryf: 0.03 }), ev = useVef({ a: '#4fb58a', b: '#1f5e4c', tid: 2.6, hryf: 0.03 }), ed = useVef({ a: m.litir[0], b: m.litir[1], tid: 2.6, hryf: 0.03 }), les = useRef(0)
+  const rna = useMemo(() => new THREE.CatmullRomCurve3(([[1.9, -3.2, 0.5], [2.5, -2.5, 1.1], [3.3, -2.3, 1.3], [4, -1.5, 1.2], [4.1, -0.5, 1], [4.8, 0.5, 0.9], [4.6, 1.8, 0.7]] as P3[]).map((p) => new THREE.Vector3(...p))), [])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime, b = L.current * mjuk(1.2, 2.6, T.current), v = L.current * mjuk(2.4, 4, T.current); les.current = L.current * mjuk(3.8, 5, T.current)
+    ba.current?.position.set(2.15 + b * 1.6, -1.35 + b * 5.2 + 0.05 * Math.sin(t * 1.2), 0.1 + b * 0.4); ba.current?.scale.setScalar(Math.max(0.001, 1 - mjuk(0.55, 1, b)))
+    vi.current?.position.set(2.2 + (1 - v) * 4.2, -1.3 + (1 - v) * 1.6 + 0.05 * Math.cos(t * 1.1), 0.1); vi.current?.scale.setScalar(Math.max(0.001, mjuk(0, 0.3, v)))
+  })
+  return <><Merki position={[-2.4, -2.75, 0.4]} texti="DNA" flokkur="daufur" />{lyf ? <Merki position={[2.9, -0.75, 0.9]} hlid={50} texti="Prótein sem virkja genið" flokkur="lina" /> : <Merki position={[2.8, -0.85, 0.9]} hlid={50} texti="Bælir" flokkur="lina" />}
+    <Helix f={DNA} n={190} snun={62} r={0.34} k={0.085} />
+    <mesh geometry={gd} material={ed} position={[-0.15, -2.7, 0]} raycast={() => null} />
+    <group ref={ba}><mesh geometry={gb} material={eb} raycast={() => null} /></group><group ref={vi}><mesh geometry={gv} material={ev} raycast={() => null} /></group>
+    <Agnir n={64} litur={m.inn[0]} ljos={0.22} f={(i, t, o) => { const u = (i / 64 + t * 0.035) % 1; if (u > les.current * 1.02) return false; rna.getPoint(u, o.position); o.position.x += 0.07 * Math.sin(u * 26 + t); o.position.z += 0.07 * Math.cos(u * 22 + t); o.scale.setScalar(Math.min(1, u * 14, (1 - u) * 8)) }}><sphereGeometry args={[0.095, 12, 10]} /></Agnir></>
 }

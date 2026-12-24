@@ -83,6 +83,12 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'prof', n: 'Lifrarpróf', kort: 'lifur', h: 'Lifrargildi í blóði hækka stundum', x: 'Óeðlileg lifrarpróf voru nær fjórum sinnum algengari en á lyfleysu. Óvíst er hvort það skiptir máli fyrir heilsuna.', r: ['machado'] },
     { id: 'ofskammtur', n: 'Of stór skammtur', kort: 'lifur', alv: true, h: 'Lifrin getur eyðilagst', x: 'Þá verður til meira af efninu NAPQI en lifrin ræður við. Fyrsta sólarhringinn finna margir lítið sem ekkert þótt skaðinn sé hafinn. Meðferð virkar vel ef hún byrjar snemma. Ef grunur er um of stóran skammt á því að hringja strax í 112.', r: ['ramach', 'humphries'] },
   ],
+  levotyroxin: [
+    { id: 'einhver', n: 'Einhver aukaverkun', p: [0, 3.8, 0.9], ley: 29, lyf: 30, hopur: '251 manns, 80 ára og eldri, með vægan hormónaskort. Fylgt eftir í að minnsta kosti eitt ár.', rh: ['mooijaart'], h: 'Nær enginn munur á lyfi og lyfleysu', x: 'Lyfið er sama sameind og hormón líkamans. Aukaverkanir koma því helst ef skammturinn er of stór. Þá fá frumurnar meira hormón en þær þurfa.', r: ['mooijaart', 'mammen'] },
+    { id: 'skammtur', n: 'Of mikið hormón', p: [0.05, 5.25, 0.6], lyf: 10, hopur: '1.450 manns í bandarískri rannsókn, ekki lyfleysurannsókn. TSH var of lágt hjá 10 af 100 á lyfinu en 1 af 100 án þess.', rh: ['mammen'], h: 'Lágt TSH er viðvörunin', x: 'Þá er meira hormón í blóðinu en líkaminn þarf. Einkennin eru þau sömu og í ofvirkum skjaldkirtli: hraður og þungur hjartsláttur og taugaspenna.', b: '314', r: ['mammen'], yfir: 'Ekki alltaf af sjálfu sér. Hjá þriðjungi var TSH enn of lágt eftir tvö ár.', ry: ['mammen'] },
+    { id: 'gattatif', n: 'Gáttatif', p: [0.25, 3.8, 0.9], lyf: 5, alv: true, hopur: '21.035 manns á lyfinu, frá 2012 til 2019. Enginn hópur án lyfsins.', rh: ['kravchenko'], h: 'Hjartað missir taktinn', x: 'Gáttir hjartans slá þá óreglulega. Hættan var meiri hjá þeim sem voru með mest af T4 í blóðinu. Talan segir hve margir greindust en sannar ekki að lyfið sé orsökin.', r: ['kravchenko'] },
+    { id: 'bein', n: 'Beinþynning', kort: 'bein', alv: true },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

@@ -128,7 +128,7 @@ export default function Lyfin({ heim }: { heim: () => void }) {
         const F = FERDIR[l], n = Math.min(st0, F.length - 1), x1 = F[n], form = [...new Set([x1.fra === 'tafla' ? x1.til : x1.fra, x1.til])].filter((f) => f !== 'tafla'), beint = x1.vegur === 'heili' ? S[ham as 'concerta'].findIndex((y) => y.t === 'Taugamótin') : -1
         horn = hornStodvar(x1); sena = <Ferd key={l} lyf={l} stodvar={F} i={n} onStod={setSt0} />
         blad = <><p className="stodvanumer">{x1.n} · {n + 1} af {F.length}</p><h2>{x1.h}</h2><p className="meginmal">{x1.x} <H b={x1.b} r={x1.r} /></p>
-          {form.length > 0 && <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(l, f) }} />{f === 'virkt' ? VIRKTEFNI[l] : FORM[f]}</li>)}</ul>}
+          {form.length > 0 && <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(l, f) }} />{NY[l]?.form?.[f] ?? (f === 'virkt' ? VIRKTEFNI[l] : FORM[f])}</li>)}</ul>}
           <div className="takkar afram"><button type="button" disabled={n === 0} onClick={() => setSt0(n - 1)}>Til baka</button>{n < F.length - 1 ? <button type="button" className="adal" onClick={() => setSt0(n + 1)}>Áfram: {F[n + 1].n}</button> : <button type="button" className="adal" onClick={() => fara(i + 1)}>Næst: {S[ham][i + 1].t}</button>}{beint > 0 && <button type="button" onClick={() => fara(beint)}>Skoða taugamótin</button>}</div>
           <div className="valkostir i-rod stodvar">{F.map((y, m) => <button key={y.id} type="button" aria-pressed={m === n} onClick={() => setSt0(m)}>{y.n}</button>)}</div>{Lyfjaval}</>
       } else if (s.g === 'heili') {
