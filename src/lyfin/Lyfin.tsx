@@ -7,14 +7,18 @@ import { Taugamot } from '../taugar/Senur'
 import { Aras, Cox, Ferja, gefa, KM, Likami, Magaslim, Medferd, nullaKM, Sar, type Krabbalyf } from './Senur'
 import { AMF, Blodferill, Ferjur, Forlyf, Leidir, LYS, TveirDagar } from './Elvanse'
 import { AHRIF, BRAUTIR, FERDIR, KEDJUR, VERKUR, VIRKTEFNI, type Form, type Lyf } from './gogn'
+import { NY, SKRA, type T } from './skra'
+import { Mark } from './Mark'
+import { Skapur } from './Skapur'
+import { VEFIR } from './Vefir'
 import { Ahrifakort, Ferd, FORMLITUR, Heilabrautir, hornAhrifa, hornStodvar, HORN_BRAUT, HORN_VERKUR, Verkjaleid } from './Ferdin'
 
-type Ham = 'concerta' | 'elvanse' | 'samanburdur' | 'zoloft' | 'ibufen' | 'krabbalyf' | 'prof'
-/** g er ný gerð skrefs, o er númer eldri senu og ked vísar í keðju orsaka og afleiðinga. */
-interface T { t: string; h: string; x: string; b?: string; r?: string[]; an?: [string, string, string?, string[]?]; g?: 'ferd' | 'heili' | 'ahrif' | 'verkur'; o?: number; ked?: string }
+type Ham = string
 const FERD: T = { t: 'Ferðin', h: '', x: '', g: 'ferd' }, AHR: T = { t: 'Áhrifin', h: '', x: '', g: 'ahrif' }, HEILI: T = { t: 'Heilinn', h: '', x: '', g: 'heili' }
+const ALLAR = [...SPURN, ...Object.values(NY).flatMap((l) => l.spurn)]
 const DOP = '#ff9ad0', SER = '#ffc24a'
-const S: Record<Exclude<Ham, 'prof'>, T[]> = {
+const S: Record<string, T[]> = {
+  ...Object.fromEntries(Object.values(NY).map((l) => [l.id, l.skref])),
   concerta: [
     FERD,
     { t: 'Taugamótin', o: 0, ked: 'dop', h: 'Dópamínið staldrar lengur við', x: 'Lyfið býr ekki til ný boð. Það magnar þau sem taugafrumurnar senda hvort sem er.', r: ['volkow'], an: ['Venjuleg endurupptaka', 'Dópamín tekur þátt í tilfinningum, ánægju og stjórn vöðva. Endurupptakan ræður hve lengi hvert boð varir.', '234, 235'] },
@@ -100,15 +104,16 @@ function Medferdargraf() {
 }
 
 export default function Lyfin({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('concerta'), [i, setI] = useState(0), [lyf, setLyf] = useState(false), [k, setK] = useState(1), [kl, setKl] = useState(0), [vika, setVika] = useState(0), [teg, setTeg] = useState<Krabbalyf>('paklitaxel'), [st0, setSt0] = useState(0), [val, setVal] = useState<string | null>(null), [, tik] = useState(0)
+  const [ham, setHam] = useState<Ham>('concerta'), [opinn, setOpinn] = useState(true), [i, setI] = useState(0), [lyf, setLyf] = useState(false), [k, setK] = useState(1), [kl, setKl] = useState(0), [vika, setVika] = useState(0), [teg, setTeg] = useState<Krabbalyf>('paklitaxel'), [st0, setSt0] = useState(0), [val, setVal] = useState<string | null>(null), [, tik] = useState(0)
   const skref = ham === 'prof' ? undefined : S[ham][i], j = skref?.o ?? (skref?.g ? -1 : i), med = ham === 'krabbalyf' && j === 1
   useEffect(() => { if (!med) return; const id = setInterval(() => tik((n) => n + 1), 120); return () => clearInterval(id) }, [med])
   const fara = (n: number) => { setI(n); setLyf(false); setK(k + 1); setSt0(0); setVal(null) }
   const Lyfjaval = ham === 'krabbalyf' && <div className="kirtlaval"><h3>Veldu lyf</h3><div>{(Object.keys(KL) as Krabbalyf[]).map((t) => <button key={t} type="button" aria-pressed={t === teg} onClick={() => { setTeg(t); setVal(null); if (j === 0) setLyf(true) }}>{KL[t].n}</button>)}</div></div>
-  const Rofi = <div className="takkar" role="group" aria-label="Lyf"><button type="button" aria-pressed={!lyf} onClick={() => { setLyf(false); setK(k + 1) }}>Án lyfs</button><button type="button" aria-pressed={lyf} onClick={() => { setLyf(true); setK(k + 1) }}>Með lyfi</button></div>
+  const [an, meds] = skref?.rofi ?? ['Án lyfs', 'Með lyfi'], Rofi = <div className="takkar" role="group" aria-label="Lyf"><button type="button" aria-pressed={!lyf} onClick={() => { setLyf(false); setK(k + 1) }}>{an}</button><button type="button" aria-pressed={lyf} onClick={() => { setLyf(true); setK(k + 1) }}>{meds}</button></div>
+  const opna = (id: Ham) => { setHam(id); setOpinn(false); fara(0); setKl(0); setVika(0) }
   const Klukka = <label className="styrkur"><span>Klukkan {Math.floor(8 + kl)}:{kl % 1 ? '30' : '00'}</span><input type="range" min={0} max={15.5} step={0.5} value={kl} onChange={(e) => setKl(+e.target.value)} aria-label="Tími dags" /></label>
   let blad: ReactNode, sena: ReactNode, horn = HORN.mot
-  if (ham === 'prof') { blad = <Prof spurningar={SPURN} />; sena = <Ferja hver="sert" lyf={false} litur={SER} />; horn = HORN.ferja }
+  if (ham === 'prof') { blad = <Prof spurningar={ALLAR} />; sena = <Ferja hver="sert" lyf={false} litur={SER} />; horn = HORN.ferja }
   else {
     const s = S[ham][i], [h, x, b, r] = !lyf && s.an ? s.an : [s.h, s.x, s.b, s.r]
     blad = <><h2>{h}</h2>{x && <p className="meginmal">{x} <H b={b} r={r} /></p>}{s.an && Rofi}</>
@@ -120,12 +125,16 @@ export default function Lyfin({ heim }: { heim: () => void }) {
         horn = hornStodvar(x1); sena = <Ferd key={l} lyf={l} stodvar={F} i={n} onStod={setSt0} />
         blad = <><p className="stodvanumer">{x1.n} · {n + 1} af {F.length}</p><h2>{x1.h}</h2><p className="meginmal">{x1.x} <H b={x1.b} r={x1.r} /></p>
           {form.length > 0 && <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(l, f) }} />{f === 'virkt' ? VIRKTEFNI[l] : FORM[f]}</li>)}</ul>}
-          <div className="takkar"><button type="button" disabled={n === 0} onClick={() => setSt0(n - 1)}>Til baka</button>{n < F.length - 1 ? <button type="button" className="adal" onClick={() => setSt0(n + 1)}>Áfram: {F[n + 1].n}</button> : <button type="button" className="adal" onClick={() => fara(i + 1)}>Næst: {S[ham][i + 1].t}</button>}{beint > 0 && <button type="button" onClick={() => fara(beint)}>Skoða taugamótin</button>}</div>
+          <div className="takkar afram"><button type="button" disabled={n === 0} onClick={() => setSt0(n - 1)}>Til baka</button>{n < F.length - 1 ? <button type="button" className="adal" onClick={() => setSt0(n + 1)}>Áfram: {F[n + 1].n}</button> : <button type="button" className="adal" onClick={() => fara(i + 1)}>Næst: {S[ham][i + 1].t}</button>}{beint > 0 && <button type="button" onClick={() => fara(beint)}>Skoða taugamótin</button>}</div>
           <div className="valkostir i-rod stodvar">{F.map((y, m) => <button key={y.id} type="button" aria-pressed={m === n} onClick={() => setSt0(m)}>{y.n}</button>)}</div>{Lyfjaval}</>
       } else if (s.g === 'heili') {
         const B = BRAUTIR[l]!, b1 = B.find((y) => y.id === val) ?? B[0], tx = lyf ? b1.med : b1.an
         horn = HORN_BRAUT; sena = <Heilabrautir brautir={B} valin={b1.id} lyf={lyf} onVelja={setVal} />
         blad = <><h2>{tx.h}</h2><div className="valkostir i-rod">{B.map((y) => <button key={y.id} type="button" aria-pressed={y === b1} onClick={() => setVal(y.id)}>{y.n}</button>)}</div>{Rofi}<p className="meginmal">{tx.x} <H b={tx.b} r={tx.r} /></p><ul className="lykill i-rod"><li><i style={{ background: b1.litur }} />{b1.efni}</li><li><i style={{ background: '#fff6d8' }} />Taugaboð</li></ul><p className="smatt">Lega brautanna er einfölduð. Fjöldi punkta sýnir breytingu en ekki mælt magn.</p></>
+      } else if (s.g === 'mark' || s.g === 'vefur') {
+        const V = VEFIR[s.sena ?? 'ldl'], Vefur = V.S
+        if (s.g === 'mark') { horn = HORN.ferja; sena = <Mark key={ham} m={NY[ham].mark!} lyf={lyf} /> } else { horn = V.horn; sena = <Vefur key={ham} lyf={lyf} /> }
+        blad = <>{blad}{s.lykill && <ul className="lykill i-rod">{s.lykill.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul>}{s.smatt && <p className="smatt">{s.smatt}</p>}</>
       } else if (s.g === 'verkur') {
         const tx = lyf ? VERKUR.med : VERKUR.an
         horn = HORN_VERKUR; sena = <Verkjaleid lyf={lyf} />; blad = <><h2>{tx.h}</h2>{Rofi}<p className="meginmal">{tx.x} <H b={tx.b} r={tx.r} /></p><p className="smatt">Fjöldi boða á myndinni er einfaldaður.</p></>
@@ -136,7 +145,7 @@ export default function Lyfin({ heim }: { heim: () => void }) {
       }
     } else if (ham === 'concerta' || ham === 'zoloft') {
       const con = ham === 'concerta', c = con ? DOP : SER
-      if (j === 0) { sena = <Taugamot litur={c} ahrif={1} brottnam="upptaka" hindrad={lyf} keyrsla={k} />; blad = <>{blad}<div className="takkar"><button type="button" className="adal" onClick={() => setK(k + 1)}>Senda boð aftur</button></div><ul className="lykill i-rod"><li><i style={{ background: c }} />{con ? 'Dópamín' : 'Serótónín'}</li><li><i style={{ background: '#e8d24a' }} />Ferja</li>{lyf && <li><i style={{ background: '#ff4a5a' }} />Lyfið</li>}</ul></> }
+      if (j === 0) { sena = <Taugamot litur={c} ahrif={1} brottnam="upptaka" hindrad={lyf} keyrsla={k} />; blad = <>{blad}<div className="takkar"><button type="button" onClick={() => setK(k + 1)}>Senda boð aftur</button></div><ul className="lykill i-rod"><li><i style={{ background: c }} />{con ? 'Dópamín' : 'Serótónín'}</li><li><i style={{ background: '#e8d24a' }} />Ferja</li>{lyf && <li><i style={{ background: '#ff4a5a' }} />Lyfið</li>}</ul></> }
       else if (j === 1) { sena = <Ferja hver={con ? 'dat' : 'sert'} lyf={lyf} litur={c} />; horn = HORN.ferja; blad = <>{blad}<ul className="lykill i-rod"><li><i style={{ background: c }} />{con ? 'Dópamín' : 'Serótónín'}</li><li><i style={{ background: '#b98cff' }} />Jónir</li></ul><p className="smatt">Raunveruleg bygging, skorin í tvennt.</p></> }
       else if (con) {
         const v = kl >= 1 && kl <= 12
@@ -148,7 +157,7 @@ export default function Lyfin({ heim }: { heim: () => void }) {
       }
     } else if (ham === 'elvanse') {
       if (j === 0) { horn = HORN.forlyf; sena = <Forlyf klippt={lyf} />; blad = <><h2>{h}</h2><p className="meginmal">{x} <H r={r} /></p><div className="takkar" role="group" aria-label="Staða lyfsins"><button type="button" aria-pressed={!lyf} onClick={() => setLyf(false)}>Heilt</button><button type="button" aria-pressed={lyf} onClick={() => setLyf(true)}>Klippa</button></div><ul className="lykill i-rod"><li><i style={{ background: LYS }} />Lýsín</li><li><i style={{ background: AMF }} />Dexamfetamín</li></ul><p className="smatt">Raunveruleg lögun sameindarinnar. Vetni er sleppt og ensímið er einfaldað.</p></> }
-      else if (j === 1) { sena = <Taugamot litur={DOP} ahrif={1} brottnam="upptaka" hindrad={lyf} ofug keyrsla={k} />; blad = <>{blad}<div className="takkar"><button type="button" className="adal" onClick={() => setK(k + 1)}>Senda boð aftur</button></div><ul className="lykill i-rod"><li><i style={{ background: DOP }} />Dópamín</li><li><i style={{ background: '#e8d24a' }} />Ferja</li>{lyf && <li><i style={{ background: AMF, transform: 'rotate(45deg)', borderRadius: 2 }} />Dexamfetamín</li>}</ul></> }
+      else if (j === 1) { sena = <Taugamot litur={DOP} ahrif={1} brottnam="upptaka" hindrad={lyf} ofug keyrsla={k} />; blad = <>{blad}<div className="takkar"><button type="button" onClick={() => setK(k + 1)}>Senda boð aftur</button></div><ul className="lykill i-rod"><li><i style={{ background: DOP }} />Dópamín</li><li><i style={{ background: '#e8d24a' }} />Ferja</li>{lyf && <li><i style={{ background: AMF, transform: 'rotate(45deg)', borderRadius: 2 }} />Dexamfetamín</li>}</ul></> }
       else if (j === 2) { sena = <Ferja hver="dat" lyf={lyf} ofug litur={DOP} />; horn = HORN.ferja; blad = <>{blad}<ul className="lykill i-rod"><li><i style={{ background: DOP }} />Dópamín</li><li><i style={{ background: AMF }} />Dexamfetamín</li><li><i style={{ background: '#b98cff' }} />Jónir</li></ul><p className="smatt">Raunveruleg bygging ferjunnar, skorin í tvennt. Ferð efnanna er einfölduð.</p></> }
       else {
         const v = kl >= 2 && kl <= 14
@@ -182,10 +191,13 @@ export default function Lyfin({ heim }: { heim: () => void }) {
         <div className="takkar">{st === 'gengur' ? <button type="button" className="adal" onClick={() => gefa()}>Gefa skammt</button> : <button type="button" className="adal" onClick={() => nullaKM()}>Reyna aftur</button>}<button type="button" aria-pressed={KM.tvo} disabled={st !== 'gengur' || n > 0} onClick={() => { KM.tvo = !KM.tvo }}>Tvö lyf saman</button></div><p className="smatt">Leikur með tilbúnum tölum.</p></>
     }
   }
+  if (skref && skref.g !== 'ferd') blad = <>{blad}<div className="takkar afram">{i > 0 && <button type="button" onClick={() => fara(i - 1)}>Til baka</button>}{i < S[ham].length - 1 ? <button type="button" className={med ? '' : 'adal'} onClick={() => fara(i + 1)}>Áfram: {S[ham][i + 1].t}</button> : <button type="button" className={med ? '' : 'adal'} onClick={() => setOpinn(true)}>Velja næsta lyf</button>}</div></>
+  const nafn = SKRA.find((x) => x.id === ham)?.n, hamir: [Ham, string][] = [['skapur', 'Öll lyf'], ...(nafn ? [[ham, nafn] as [Ham, string]] : []), ...(['concerta', 'elvanse', 'samanburdur'].includes(ham) ? [...(ham === 'samanburdur' ? [['concerta', 'Concerta'], ['elvanse', 'Elvanse']] as [Ham, string][] : []), ['samanburdur', 'Samanburður'] as [Ham, string]] : []), ['prof', 'Prófa mig']]
   return (
-    <Leiksvid titill="Lyfin" heim={heim} ham={ham} hamir={[['concerta', 'Concerta'], ['elvanse', 'Elvanse'], ['samanburdur', 'Samanburður'], ['zoloft', 'Zoloft'], ['ibufen', 'Íbúfen'], ['krabbalyf', 'Krabbameinslyf'], ['prof', 'Prófa mig']]} onHam={(h) => { setHam(h); fara(0); setKl(0); setVika(0) }} lykill={`${ham}${i}${lyf}${teg}${st0}${val}`} blad={blad} nidri={ham !== 'prof' && <Strengur s={S[ham]} i={i} fara={fara} />}>
+    <Leiksvid titill="Lyfin" heim={heim} ham={ham} hamir={hamir} onHam={(h) => { if (h === 'skapur') setOpinn(true); else opna(h) }} lykill={`${ham}${i}${lyf}${teg}${st0}${val}`} blad={blad} nidri={ham !== 'prof' && <Strengur s={S[ham]} i={i} fara={fara} />}>
       <Strigi horn={horn} hlidrun={0.1} ljomi={0.35} lysing="Þrívíddarmynd af því hvernig lyfið verkar"><Suspense fallback={null}>{sena}</Suspense></Strigi>
       <p className="heimildarlina">Fræðsla, ekki læknisráð.</p>
+      {opinn && <Skapur nu={ham} velja={opna} loka={() => setOpinn(false)} />}
     </Leiksvid>
   )
 }

@@ -1,6 +1,7 @@
 /** Texti fyrir ferð lyfsins, brautir heilans og áhrif á líffærin. Allt er úr bókinni (b) eða ritrýndum greinum (r). */
 type P3 = [number, number, number]
-export type Lyf = 'concerta' | 'elvanse' | 'zoloft' | 'ibufen' | 'paklitaxel' | 'cisplatin' | 'doxorubisin'
+/** Heiti lyfs. Lyf í möppunni lyf/ bætast við þessar töflur í skra.ts. */
+export type Lyf = string
 export type Form = 'virkt' | 'ovirkt' | 'forlyf' | 'tafla'
 export interface Texti { h: string; x: string; b?: string; r?: string[] }
 /** Stöð á ferð lyfsins. vegur vísar í leiðir í Ferdin.tsx. hlut segir hve stór hluti breytist úr fra í til á leiðinni. */
@@ -8,9 +9,9 @@ export interface Stod extends Texti { id: string; n: string; vegur: string; fra:
 export const LYFLITUR: Record<Lyf, string> = { concerta: '#ff6a78', elvanse: '#ffd24a', zoloft: '#ff5a8a', ibufen: '#ff7a9a', paklitaxel: '#5ff0e0', cisplatin: '#cfe2ff', doxorubisin: '#ff6a3a' }
 export const VIRKTEFNI: Record<Lyf, string> = { concerta: 'Metýlfenídat', elvanse: 'Dexamfetamín', zoloft: 'Sertralín', ibufen: 'Íbúprófen', paklitaxel: 'Paklítaxel', cisplatin: 'Cisplatín', doxorubisin: 'Doxórúbisín' }
 
-const SMA = ['skeifugorn', 'asgorn', 'dausgorn'], THVAG = ['nyru', 'thvagleidarar', 'thvagbladra']
-const hjarta = (x = '', r?: string[]): Stod => ({ id: 'hjarta', n: 'Hjarta og lungu', h: 'Út um allan líkamann', x: `Blóðið fer í hægri hlið hjartans, gegnum lungun og þaðan með ósæðinni af stað. Lyfið fer því alls staðar, ekki bara þangað sem það á að virka.${x}`, b: '367', r, vegur: 'hjarta', fra: 'virkt', til: 'virkt', lif: ['hjarta', 'lungu'] })
-const munnur = (h: string, x: string, r?: string[]): Stod => ({ id: 'munnur', n: 'Munnur', h, x, b: '462', r, vegur: 'munnur', fra: 'tafla', til: 'tafla', lif: ['tunga', 'velinda'] })
+export const SMA = ['skeifugorn', 'asgorn', 'dausgorn'], THVAG = ['nyru', 'thvagleidarar', 'thvagbladra']
+export const hjarta = (x = '', r?: string[]): Stod => ({ id: 'hjarta', n: 'Hjarta og lungu', h: 'Út um allan líkamann', x: `Blóðið fer í hægri hlið hjartans, gegnum lungun og þaðan með ósæðinni af stað. Lyfið fer því alls staðar, ekki bara þangað sem það á að virka.${x}`, b: '367', r, vegur: 'hjarta', fra: 'virkt', til: 'virkt', lif: ['hjarta', 'lungu'] })
+export const munnur = (h: string, x: string, r?: string[]): Stod => ({ id: 'munnur', n: 'Munnur', h, x, b: '462', r, vegur: 'munnur', fra: 'tafla', til: 'tafla', lif: ['tunga', 'velinda'] })
 const krabba = (sidast: Stod): Stod[] => [
   { id: 'aed', n: 'Bláæð', h: 'Beint í blóðið', x: 'Lyfið rennur í bláæð. Þannig sleppur það við meltingarveginn og fer ekki fyrst um portæð til lifrar eins og efni sem frásogast úr þörmum.', b: '396', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: ['hjarta'] },
   hjarta(),
@@ -104,8 +105,8 @@ export const VERKUR: { an: Texti; med: Texti } = {
 }
 
 /* ---------- Áhrif á líffærin ---------- */
-export interface Ahrif { id: string; n: string; p: P3; hl: number; lif?: string[]; sv?: 'aedar' | 'har' | 'taugar' | 'bolga' | 'heilastofn' | 'flogur'; d?: number; m: string; an?: Texti; med: Texti }
-const HJ: P3 = [0.25, 3.8, 0.6], GONG: P3 = [0.6, 1.1, 0.9]
+export interface Ahrif { id: string; n: string; p: P3; hl: number; lif?: string[]; sv?: 'aedar' | 'har' | 'taugar' | 'bolga' | 'heilastofn' | 'flogur' | 'blettur'; d?: number; m: string; an?: Texti; med: Texti }
+export const HJ: P3 = [0.25, 3.8, 0.6], GONG: P3 = [0.6, 1.1, 0.9]
 const athygli = (r: string[]): Ahrif => ({ id: 'athygli', n: 'Athygli', p: [0.3, 7.25, 0.6], hl: 90, lif: ['heili'], m: 'Betri athygli', an: { h: 'Athyglin', x: 'Framhluti ennisbarkar sér um áætlanir, dómgreind og rökhugsun.', b: '255' }, med: { h: 'Einkenni ADHD minnka', x: 'Meira dópamín og noradrenalín í framheila styrkir athyglina. Í rannsóknum minnka einkennin að meðaltali meira en með lyfleysu.', r } })
 const svefn: Ahrif = { id: 'svefn', n: 'Svefn', p: [0, 6.75, -0.6], hl: -90, lif: ['heili'], sv: 'heilastofn', m: 'Lengur að sofna', an: { h: 'Svefn og vaka', x: 'Noradrenalín á þátt í að vekja þig úr djúpum svefni.', b: '234' }, med: { h: 'Erfiðara að sofna', x: 'Lyfið eykur noradrenalín, sem heldur manni vakandi. Börn og unglingar á örvandi lyfjum voru lengur að sofna og sváfu skemur.', b: '234', r: ['kidwell'] } }
 const HJAN: Texti = { h: 'Venjulegur hjartsláttur', x: 'Driftaugar losa noradrenalín. Það sest á beta-viðtaka og lætur hjartað slá hraðar og fastar.', b: '272' }

@@ -2,7 +2,7 @@ import { hlustaSkrif, naGogn, sameina, taka, lesaGogn, type Gogn } from './geyms
 import { docx, type Kafli } from './skjal'
 
 /** Opinbert auðkenni úr Google Cloud (OAuth, Web application). Tómt þýðir að Google-tengingin sést ekki. */
-export const AUDKENNI: string = ''
+export const AUDKENNI: string = '1067454433507-pvfi0l4mftu1nsbhon7ksia56luk47it.apps.googleusercontent.com'
 // Aðeins skrár sem síðan býr til sjálf og falin gagnamappa hennar. Önnur skjöl notandans sjást aldrei.
 const LEYFI = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.appdata'
 const LYKILL = 'bst2.google', TOKI = 'bst2.google.toki', DRIF = 'https://www.googleapis.com/drive/v3/files', UPP = 'https://www.googleapis.com/upload/drive/v3/files'

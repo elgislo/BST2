@@ -1,0 +1,63 @@
+# Lyfjamörk úr atómhnitum: hvert prótein skorið í sundur við lyfið. Skrifar likon/mark-<nafn>.glb og src/data/mork/<nafn>.json.
+# blender -b -P scripts/build-lyfjamork.py -- <mappa með hnitaskrám> [nafn ...]
+# Hnit: RCSB PDB (CC0). Lega í himnu: OPM.
+import sys, os, json, re; sys.path.insert(0, os.path.dirname(__file__))
+K = open(os.path.join(os.path.dirname(__file__), 'build-lyf.py'), encoding='utf8').read()
+exec(K[:K.index('# Serótónínferja með')])          # sömu lesarar og yfirborðsreikningur og í build-lyf.py
+VAL = sys.argv[sys.argv.index('--') + 2:]
+AA = dict(ALA='A', ARG='R', ASN='N', ASP='D', CYS='C', GLN='Q', GLU='E', GLY='G', HIS='H', ILE='I', LEU='L', LYS='K', MET='M', PHE='F', PRO='P', SER='S', THR='T', TRP='W', TYR='Y', VAL='V')
+def lesa(f): return pdb(f) if f.endswith('.pdb') else cif(f)
+def leggja(A, B):
+    """Leggur A ofan á B eftir röðun amínósýra."""
+    ca = lambda A: [(AA.get(a[1], 'X'), a[6]) for a in A if a[0] == 'CA' and a[5]]
+    p, q = ca(A), ca(B); n, m = len(p), len(q); s = np.array([[5 if x[0] == y[0] else -2 for y in q] for x in p]); F = np.zeros((n + 1, m + 1)); F[:, 0] = -6 * np.arange(n + 1); F[0] = -6 * np.arange(m + 1)
+    for i in range(n):
+        d = np.maximum(F[i, :-1] + s[i], F[i, 1:] - 6)
+        for j in range(m): F[i + 1, j + 1] = max(d[j], F[i + 1, j] - 6)
+    i, j, par = n, m, []
+    while i and j:
+        if F[i, j] == F[i - 1, j - 1] + s[i - 1, j - 1]: par.append((i - 1, j - 1)); i -= 1; j -= 1
+        elif F[i, j] == F[i - 1, j] - 6: i -= 1
+        else: j -= 1
+    a = np.array([p[i][1] for i, _ in par]); b = np.array([q[j][1] for _, j in par]); ok = np.ones(len(a), bool)
+    for _ in range(10): R, t = kabsch(a[ok], b[ok]); e = np.linalg.norm(a @ R + t - b, axis=1); ok = e < 4
+    print('LEGA', ok.sum(), 'af', len(a), 'rmsd', round(float(np.sqrt((e[ok] ** 2).mean())), 2)); return med(A, X(A) @ R + t)
+def sidur(A, l):
+    """Snýr um lóðréttan ás svo lyfið snúi að áhorfanda og miðjar próteinið."""
+    P = X([a for a in A if a[5]]); m = P.mean(0); d = X(l).mean(0) - m; return m, math.atan2(-d[0], d[2]) if math.hypot(d[0], d[2]) > 2 else 0
+def gera(nafn, A, lyf, himna=True, hyrn=20000, fram=1.2, snu=None, miy=None, natt=None, skali=1, auka=0):
+    """A er próteinið með lyfinu. lyf er fall sem velur atóm lyfsins."""
+    global D, C, S
+    hreint(); D, C = bpy.data, bpy.context
+    S = skali / 17
+    l = [a for a in A if lyf(a)]; assert l, nafn
+    m, th = sidur(A, l); m = np.array([m[0], 0 if himna else m[1], m[2]]); A = med(A, X(A) - m)
+    if snu is not None: th = snu
+    th += math.radians(auka)          # 90 gráður setja lyfið á hlið svo miðásinn sjáist líka í skurðinum
+    A = snua(A, th)
+    l = [a for a in A if lyf(a)]; pr = [a for a in A if a[5] and not lyf(a)]; z = X(l)[:, 2]
+    yfirbord('mark', pr, hyrn, sker=float(z.mean()) + fram, h=1.2 if len(pr) > 7000 else 1.0)
+    P = X(pr); k = X(l).mean(0)
+    ut = {'lyf': sameind(l), 'vasi': [round(float(q) * S, 3) for q in k], 'kassi': [[round(float(q) * S, 2) for q in P.min(0)], [round(float(q) * S, 2) for q in P.max(0)]]}
+    vista(os.path.abspath(f'likon/mark-{nafn}.glb')); os.makedirs('src/data/mork', exist_ok=True); json.dump(ut, open(f'src/data/mork/{nafn}.json', 'w'), separators=(',', ':'))
+    print('MARK', nafn, len(pr), 'atóm, vasi', ut['vasi'], 'kassi', ut['kassi'])
+def vill(n): return not VAL or n in VAL
+if vill('atorvastatin'):
+    # HMG-CoA-redúktasi: virka einingin er tvíliða A og B. Lyfið situr á mótum þeirra.
+    A = [a for a in lesa('1HWK.pdb') if a[2] in 'AB' and (a[5] or a[1] == '117')]; l = sorted({(a[2], a[3]) for a in A if a[1] == '117'}); print(l)
+    gera('atorvastatin', A, lambda a: a[1] == '117' and (a[2], a[3]) == l[0], himna=False)
+if vill('amlodipin'):
+    B = [a for a in upp(lesa('opm_7jpx.pdb')) if a[2] == 'A']; A = [a for a in lesa('8WE8.cif') if a[5] or a[1] == '6UB']; alfa = max(set(a[2] for a in A if a[5]), key=lambda c: sum(a[2] == c for a in A)); A = [a for a in A if a[2] == alfa or a[1] == '6UB']; gera('amlodipin', leggja(A, B), lambda a: a[1] == '6UB', hyrn=24000, auka=90)
+if vill('losartan'):
+    B = upp(lesa('opm_4zud.pdb')); A = [a for a in lesa('8TH4.cif')]; l = [a for a in A if a[1] == 'LSN']; k = X(l).mean(0); vk = min(set(a[2] for a in A if a[5]), key=lambda c: np.linalg.norm(X([a for a in A if a[2] == c and a[5]]) - k, axis=1).min()); print('keðja', vk); A = [a for a in A if (a[2] == vk and a[5]) or a[1] == 'LSN']; gera('losartan', leggja(A, B), lambda a: a[1] == 'LSN')
+if vill('salbutamol'):
+    A = [a for a in upp(lesa('opm_7dhi.pdb')) if (a[2] == 'R' and a[5]) or a[1] == '68H']; gera('salbutamol', A, lambda a: a[1] == '68H')
+if vill('morfin'):
+    A = upp(lesa('opm_8ef6.pdb')); A = [a for a in A if a[2] == 'R' and (a[5] or a[1] == 'MOI')]; gera('morfin', A, lambda a: a[1] == 'MOI')
+if vill('semaglutid'):
+    A = [a for a in upp(lesa('opm_7ki0.pdb')) if a[2] in 'RP' and (a[5] or a[2] == 'P')]; gera('semaglutid', A, lambda a: a[2] == 'P')
+if vill('t3'):
+    A = [a for a in lesa('3GWS.pdb') if a[5] or a[1] == 'T3']; gera('t3', A, lambda a: a[1] == 'T3', himna=False, skali=1.5)
+if vill('omeprazol'):
+    A = upp(lesa('opm_5ylu.pdb')); g = [a for a in A if a[2] == 'A' and a[3] == 813 and a[0] == 'SG'][0]; h = [a for a in A if a[1] == 'HKT']; print('Cys813', g[6], 'vonoprazan', X(h).mean(0)); o = [a for a in lesa('4KEW.cif') if a[1] == '1C6']; e = o[0]; o = [a for a in o if a[2] == e[2] and a[3] == e[3]]
+    o = med(o, X(o) - X(o).mean(0) + X(h).mean(0)); A = [a for a in A if a[5]] + [a[:1] + ('OME',) + a[2:] for a in o]; gera('omeprazol', A, lambda a: a[1] == 'OME', hyrn=24000)

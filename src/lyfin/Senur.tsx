@@ -21,7 +21,7 @@ export function Lyfjasameind({ m, r = 0.062, birta = 1, kol }: { m: Sameind; r?:
   return <group renderOrder={4}><Agnir n={m.a.length} litur="#fff" lita={(i, o) => { o.copy(c[i]) }} f={(i, _t, o) => { const a = m.a[i]; o.position.set(a[1], a[2], a[3]); o.scale.setScalar(birta) }}><sphereGeometry args={[r, 18, 14]} /></Agnir>
     <Agnir n={v.length} litur={kol ?? '#ffe08a'} ljos={0.25} f={(i, _t, o) => { o.position.copy(v[i].p); o.quaternion.copy(v[i].q); o.scale.set(birta, v[i].l, birta) }}><cylinderGeometry args={[r * 0.42, r * 0.42, 1, 8]} /></Agnir></group>
 }
-const Flotur = ({ c }: { c: string }) => <meshPhysicalMaterial color={c} roughness={0.6} envMapIntensity={0.25} side={THREE.DoubleSide} polygonOffset polygonOffsetFactor={-1} />
+export const Flotur = ({ c }: { c: string }) => <meshPhysicalMaterial color={c} roughness={0.6} envMapIntensity={0.25} side={THREE.DoubleSide} polygonOffset polygonOffsetFactor={-1} />
 /** Endurupptökuferja í himnu, skorin í sundur. Lyfið situr í miðjunni og boðefnið kemst ekki í gegn. */
 export function Ferja({ hver, lyf, litur, ofug = false, faein = false }: { hver: 'dat' | 'sert'; lyf: boolean; litur: string; ofug?: boolean; faein?: boolean }) {
   const mid = useMemo(() => { const a = (LYF[hver] as unknown as { lyf: Sameind }).lyf.a; return ([1, 2, 3] as const).map((k) => a.reduce((s, x) => s + x[k], 0) / a.length) as P3 }, [hver])
@@ -43,7 +43,7 @@ export function Ferja({ hver, lyf, litur, ofug = false, faein = false }: { hver:
     {lyf && !ofug && <Merki position={[-0.25, -0.05, 0.6]} hlid={-150} texti={hver === 'dat' ? 'Metýlfenídat' : 'Sertralín'} flokkur="lina fremst" />}{lyf && ofug && <Merki position={[-0.4, -0.05, 0.6]} hlid={-140} texti="Lyfið inn, dópamín út" flokkur="lina fremst" />}</>}
   </group>
 }
-function Himna({ r, gat, h }: { r: number; gat: number; h: number }) {
+export function Himna({ r, gat, h }: { r: number; gat: number; h: number }) {
   const st = useMemo(() => { const u: P3[] = []; for (let x = -r; x <= r; x += 0.34) for (let z = -2.6; z <= 0.01; z += 0.34) if (Math.abs(x) > gat || z < -2.2) u.push([x + (slembi(u.length) - 0.5) * 0.06, 0, z]); return u }, [r, gat]), n = st.length
   return <><Agnir n={n * 2} litur="#d8a878" ljos={0.04} f={(i, t, o) => { const p = st[i % n]; o.position.set(p[0], (i < n ? h : -h) + 0.03 * Math.sin(t + i), p[2]) }}><sphereGeometry args={[0.18, 14, 10]} /></Agnir>
     <Agnir n={n * 2} litur="#8f6a4a" ljos={0.03} f={(i, _t, o) => { const p = st[i % n], s = i < n ? 1 : -1; o.position.set(p[0], s * h * 0.5, p[2]) }}><cylinderGeometry args={[0.035, 0.035, h * 0.85, 6]} /></Agnir></>
