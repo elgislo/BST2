@@ -10,6 +10,7 @@ import { KAFLAR } from './heim/kaflar'
 import { SAEKJA } from './heim/forsott'
 import { Heimildagluggi } from './components/Smatt'
 import { Villuvorn } from './svid/Hledsla'
+import Glosur from './glosur/Glosur'
 import { Heimildir, Profun } from './heim/Profun'
 
 
@@ -51,4 +52,4 @@ function Sida() {
   return <Heim fara={(s) => { location.hash = '/' + s }} />
 }
 raesaApp()
-createRoot(document.getElementById('root')!).render(<StrictMode><Sida /><Heimildagluggi /></StrictMode>)
+createRoot(document.getElementById('root')!).render(<StrictMode><Sida /><Heimildagluggi /><Glosur /></StrictMode>)

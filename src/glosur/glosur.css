@@ -1,0 +1,22 @@
+.glosutakki, .glosubox { display: none; }
+@media (min-width: 900px) {
+  .glosutakki { display: block; position: fixed; right: 32px; bottom: 26px; z-index: 40; border: 1px solid rgba(255,225,215,.4); border-radius: 999px; padding: 11px 20px; background: #fdeee9; color: #3a0f18; font: 600 15px/1.2 var(--titill); cursor: pointer; }
+  .glosutakki:hover { background: #ffd9cd; }
+  .glosubox { display: flex; flex-direction: column; position: fixed; z-index: 40; box-sizing: border-box; overflow: hidden; border: 1px solid rgba(255,225,215,.3); border-radius: 16px; background: #24111a; color: #fdeee9; font: 15px/1.45 var(--titill); box-shadow: 0 18px 50px rgba(0,0,0,.5); color-scheme: dark; }
+}
+.glosubox > header { display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 12px; background: #371b28; cursor: grab; touch-action: none; } .glosubox > header:active { cursor: grabbing; }
+.glosubox button { border: 1px solid rgba(255,225,215,.28); border-radius: 999px; padding: 7px 13px; background: none; color: inherit; font: 500 14px/1.2 var(--titill); cursor: pointer; } .glosubox button:hover { background: #4b2030; }
+.glosubox button.adal { border-color: #fdeee9; background: #fdeee9; color: #3a0f18; font-weight: 600; } .glosubox button.adal:hover { background: #ffd9cd; }
+.glosubox .glosugrip { display: grid; gap: 4px; padding: 10px 6px; border: 0; cursor: inherit; } .glosugrip i { width: 18px; height: 2px; border-radius: 2px; background: #cfa9a4; }
+.glosubox select { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid transparent; border-radius: 9px; background: #371b28; color: inherit; font: 600 16px/1.2 var(--titill); cursor: pointer; } .glosubox select:hover { border-color: rgba(255,225,215,.3); }
+.glosubox .glosuloka { width: 34px; height: 34px; padding: 0; border: 0; font-size: 22px; line-height: 1; }
+.glosubox textarea { flex: 1; min-height: 0; padding: 14px 16px; border: 0; outline: 0; resize: none; background: none; color: #fff4f0; font: 16px/1.55 var(--texti); scrollbar-width: thin; scrollbar-color: #7a4450 transparent; } .glosubox textarea::placeholder { color: #b59490; }
+.glosutakkar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 4px; }
+.glosubox > footer { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 6px 30px 10px 14px; font-size: 13px; color: #cfb1ac; } .glosubox > footer.villa, .glosubox [role='alert'] { color: #ffc45a; }
+.glosusida { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; justify-items: start; gap: 18px; padding: 16px; scrollbar-width: thin; scrollbar-color: #7a4450 transparent; } .glosusida > div:not(.glosuval) { display: grid; gap: 6px; justify-items: start; }
+.glosusida h3 { margin: 0; font: 700 16px/1.2 var(--titill); } .glosusida p { margin: 0; font: 15px/1.45 var(--texti); color: #f3dcd6; } .glosusida .brot { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; color: #d3b3ae; }
+.glosuval { display: flex; flex-wrap: wrap; gap: 6px; } .glosubox .glosuval button[aria-pressed='true'] { background: #fdeee9; color: #3a0f18; font-weight: 600; } .glosusida .tveir { display: flex; gap: 14px; align-items: center; } .glosusida a { color: #ffb7a6; }
+.glosubox .glosustaerd { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 0; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 55%, #cfa9a4 55%, #cfa9a4 62%, transparent 62%, transparent 74%, #cfa9a4 74%, #cfa9a4 81%, transparent 81%); }
+.glosubox :focus-visible, .glosutakki:focus-visible { outline: 2px solid #ffc45a; outline-offset: -2px; } .glosubox textarea:focus-visible { outline: 0; }
+@media (min-width: 900px) { .visir { right: 150px; bottom: 38px; } } @media (min-width: 900px) and (max-width: 1239px) { .glosutakki { bottom: auto; top: 126px; } }
+@media print { .glosutakki, .glosubox { display: none; } }
