@@ -1,36 +1,37 @@
+import { bitar, blokkir, DYPT, E, fyrirSkjal, hreint, type Lina } from './snid'
+
 /** Býr til Word-skjal (.docx) og HTML úr glósum, án utanaðkomandi pakka. */
 export interface Kafli { nafn: string; x: string }
-type Lina = { g: 'h' | 'p' | 'l'; x: string }
-const linur = (x: string): Lina[] => x.replace(/\s+$/, '').split('\n').map((l) => { const h = /^#+\s+(.*)$/.exec(l), p = /^\s*[-•*]\s+(.*)$/.exec(l); return h ? { g: 'h', x: h[1] } : p ? { g: 'p', x: p[1] } : { g: 'l', x: l } })
-// Stýristafir eru ólöglegir í XML og myndu skemma skjalið.
-const E = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-export function html(k: Kafli[]) {
-  return k.map(({ nafn, x }) => {
-    let ut = `<h1>${E(nafn)}</h1>`, listi = false
-    for (const l of linur(x)) {
-      if (l.g === 'p' && !listi) { ut += '<ul>'; listi = true } else if (l.g !== 'p' && listi) { ut += '</ul>'; listi = false }
-      ut += l.g === 'h' ? `<h2>${E(l.x)}</h2>` : l.g === 'p' ? `<li>${E(l.x)}</li>` : `<p>${E(l.x) || '<br>'}</p>`
-    }
-    return ut + (listi ? '</ul>' : '')
-  }).join('')
-}
-export const texti = (k: Kafli[]) => k.map(({ nafn, x }) => `${nafn}\n\n${x.trim()}`).join('\n\n\n')
+/** HTML fyrir afritun í Word eða Google Docs. */
+export const html = (k: Kafli[]) => k.map(({ nafn, x }) => `<h1>${E(nafn)}</h1>${blokkir(fyrirSkjal(x))}`).join('')
+export const texti = (k: Kafli[]) => k.map(({ nafn, x }) => `${nafn}\n\n${hreint(x).trim()}`).join('\n\n\n')
 
 const T = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', O = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', P = 'http://schemas.openxmlformats.org/package/2006'
 const M = 'application/vnd.openxmlformats-officedocument.wordprocessingml.'
-const mgr = (still: string, x: string) => `<w:p>${still ? `<w:pPr><w:pStyle w:val="${still}"/></w:pPr>` : ''}${x ? `<w:r><w:t xml:space="preserve">${E(x).replace(/\t/g, '</w:t><w:tab/><w:t xml:space="preserve">')}</w:t></w:r>` : ''}</w:p>`
-const still = (id: string, n: string, p: string, r: string) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${n}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr>${p}</w:pPr><w:rPr>${r}</w:rPr></w:style>`
+const mgr = (still: string, x: string, num = '') => `<w:p>${still ? `<w:pPr><w:pStyle w:val="${still}"/>${num}</w:pPr>` : ''}${bitar(x).map((b) => `<w:r>${b.b || b.i || b.u ? `<w:rPr>${b.b ? '<w:b/>' : ''}${b.i ? '<w:i/>' : ''}${b.u ? '<w:u w:val="single"/>' : ''}</w:rPr>` : ''}<w:t xml:space="preserve">${E(b.x).replace(/\t/g, '</w:t><w:tab/><w:t xml:space="preserve">')}</w:t></w:r>`).join('')}</w:p>`
+const still = (id: string, n: string, p: string, r: string) => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${n}"/><w:basedOn w:val="Normal"/><w:next w:val="${id.startsWith('List') ? id : 'Normal'}"/><w:qFormat/><w:pPr>${p}</w:pPr><w:rPr>${r}</w:rPr></w:style>`
+const listi = (id: number, snid: (d: number) => [string, string]) => `<w:abstractNum w:abstractNumId="${id}"><w:multiLevelType w:val="hybridMultilevel"/>${Array.from({ length: DYPT + 1 }, (_, d) => { const [f, t] = snid(d); return `<w:lvl w:ilvl="${d}"><w:start w:val="1"/><w:numFmt w:val="${f}"/><w:lvlText w:val="${t}"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="${567 + d * 425}" w:hanging="340"/></w:pPr></w:lvl>` }).join('')}</w:abstractNum>`
 
 export function docx(k: Kafli[]): Blob {
-  const meginmal = k.map(({ nafn, x }) => mgr('Heading1', nafn) + linur(x).map((l) => mgr(l.g === 'h' ? 'Heading2' : l.g === 'p' ? 'ListBullet' : '', l.x)).join('')).join('')
+  // Hver númeraður listi fær eigið númer svo talningin byrji aftur á 1.
+  const byrjun: number[] = []
+  const lidur = (nuna: number[]) => (l: Lina) => {
+    if (l.g === 'h' || l.g === 'u') return mgr(l.g === 'h' ? 'Heading2' : 'Heading3', l.x)
+    if (l.g === 'l') return mgr('', l.x)
+    if (l.g === 'n' && (l.n === 1 || !nuna[l.d])) { byrjun.push(l.d); nuna[l.d] = byrjun.length + 1 }
+    return mgr(l.g === 'p' ? 'ListBullet' : 'ListNumber', l.x, `<w:numPr><w:ilvl w:val="${l.d}"/><w:numId w:val="${l.g === 'p' ? 1 : nuna[l.d]}"/></w:numPr>`)
+  }
+  const heiti = (n: string) => `<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t xml:space="preserve">${E(n)}</w:t></w:r></w:p>`
+  const meginmal = k.map(({ nafn, x }) => heiti(nafn) + fyrirSkjal(x).map(lidur([])).join('')).join('')
   return zip([
-    ['[Content_Types].xml', `${T}<Types xmlns="${P}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${M}document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${M}styles+xml"/><Override PartName="/word/numbering.xml" ContentType="${M}numbering+xml"/></Types>`],
+    ['[Content_Types].xml', `${T}<Types xmlns="${P}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${M}document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${M}styles+xml"/><Override PartName="/word/numbering.xml" ContentType="${M}numbering+xml"/><Override PartName="/word/footer1.xml" ContentType="${M}footer+xml"/></Types>`],
     ['_rels/.rels', `${T}<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="word/document.xml"/></Relationships>`],
-    ['word/_rels/document.xml.rels', `${T}<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${O}/styles" Target="styles.xml"/><Relationship Id="rId2" Type="${O}/numbering" Target="numbering.xml"/></Relationships>`],
-    ['word/document.xml', `${T}<w:document ${W}><w:body>${meginmal}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`],
-    ['word/styles.xml', `${T}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:lang w:val="is-IS"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${still('Heading1', 'heading 1', '<w:keepNext/><w:spacing w:before="360" w:after="120"/><w:outlineLvl w:val="0"/>', '<w:b/><w:sz w:val="34"/>')}${still('Heading2', 'heading 2', '<w:keepNext/><w:spacing w:before="240" w:after="80"/><w:outlineLvl w:val="1"/>', '<w:b/><w:sz w:val="26"/>')}${still('ListBullet', 'List Bullet', '<w:numPr><w:numId w:val="1"/></w:numPr><w:spacing w:after="40"/>', '')}</w:styles>`],
-    ['word/numbering.xml', `${T}<w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="568" w:hanging="284"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`],
+    ['word/_rels/document.xml.rels', `${T}<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${O}/styles" Target="styles.xml"/><Relationship Id="rId2" Type="${O}/numbering" Target="numbering.xml"/><Relationship Id="rId3" Type="${O}/footer" Target="footer1.xml"/></Relationships>`],
+    ['word/document.xml', `${T}<w:document ${W} xmlns:r="${O}"><w:body>${meginmal}<w:sectPr><w:footerReference w:type="default" r:id="rId3"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+    ['word/footer1.xml', `${T}<w:ftr ${W}><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`],
+    ['word/styles.xml', `${T}<w:styles ${W}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:lang w:val="is-IS"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="140" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${still('Heading1', 'heading 1', '<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="8C8C8C"/></w:pBdr><w:spacing w:before="480" w:after="200" w:line="240" w:lineRule="auto"/><w:outlineLvl w:val="0"/>', '<w:b/><w:sz w:val="36"/>')}${still('Heading2', 'heading 2', '<w:keepNext/><w:spacing w:before="280" w:after="100" w:line="240" w:lineRule="auto"/><w:outlineLvl w:val="1"/>', '<w:b/><w:sz w:val="28"/>')}${still('Heading3', 'heading 3', '<w:keepNext/><w:spacing w:before="200" w:after="80" w:line="240" w:lineRule="auto"/><w:outlineLvl w:val="2"/>', '<w:b/><w:color w:val="404040"/><w:sz w:val="24"/>')}${still('ListBullet', 'List Bullet', '<w:numPr><w:numId w:val="1"/></w:numPr><w:spacing w:after="60"/>', '')}${still('ListNumber', 'List Number', '<w:spacing w:after="60"/>', '')}</w:styles>`],
+    ['word/numbering.xml', `${T}<w:numbering ${W}>${listi(0, (d) => ['bullet', d % 2 ? '–' : '•'])}${listi(1, (d) => [['decimal', 'lowerLetter', 'lowerRoman'][d % 3], `%${d + 1}.`])}<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>${byrjun.map((d, i) => `<w:num w:numId="${i + 2}"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="${d}"><w:startOverride w:val="1"/></w:lvlOverride></w:num>`).join('')}</w:numbering>`],
   ])
 }
 

@@ -2,21 +2,35 @@
 @media (min-width: 900px) {
   .glosutakki { display: block; position: fixed; right: 32px; bottom: 26px; z-index: 40; border: 1px solid rgba(255,225,215,.4); border-radius: 999px; padding: 11px 20px; background: #fdeee9; color: #3a0f18; font: 600 15px/1.2 var(--titill); cursor: pointer; }
   .glosutakki:hover { background: #ffd9cd; }
-  .glosubox { display: flex; flex-direction: column; position: fixed; z-index: 40; box-sizing: border-box; overflow: hidden; border: 1px solid rgba(255,225,215,.3); border-radius: 16px; background: #24111a; color: #fdeee9; font: 15px/1.45 var(--titill); box-shadow: 0 18px 50px rgba(0,0,0,.5); color-scheme: dark; }
+  .glosubox { display: flex; flex-direction: column; position: fixed; z-index: 40; box-sizing: border-box; overflow: hidden; border: 1px solid rgba(255,225,215,.3); border-radius: 10px; background: #fff; color: #2a1a1f; font: 15px/1.45 var(--titill); box-shadow: 0 18px 50px rgba(0,0,0,.5); color-scheme: light; }
 }
-.glosubox > header { display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 12px; background: #371b28; cursor: grab; touch-action: none; } .glosubox > header:active { cursor: grabbing; }
-.glosubox button { border: 1px solid rgba(255,225,215,.28); border-radius: 999px; padding: 7px 13px; background: none; color: inherit; font: 500 14px/1.2 var(--titill); cursor: pointer; } .glosubox button:hover { background: #4b2030; }
-.glosubox button.adal { border-color: #fdeee9; background: #fdeee9; color: #3a0f18; font-weight: 600; } .glosubox button.adal:hover { background: #ffd9cd; }
+.glosubox button { border: 1px solid #cdbdbd; border-radius: 6px; padding: 7px 12px; background: none; color: inherit; font: 500 14px/1.2 var(--titill); cursor: pointer; } .glosubox button:hover { background: #f3eae8; }
+.glosubox button.adal { border-color: #5b2236; background: #5b2236; color: #fff; font-weight: 600; } .glosubox button.adal:hover { background: #74304a; }
+.glosubox select { min-width: 0; border: 1px solid transparent; border-radius: 6px; color: inherit; cursor: pointer; }
+.glosubox > header { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 10px; background: #371b28; color: #fdeee9; cursor: grab; touch-action: none; color-scheme: dark; } .glosubox > header:active { cursor: grabbing; }
+.glosubox > header select { flex: 1; padding: 6px 8px; background: #371b28; font: 600 16px/1.2 var(--titill); } .glosubox > header select:hover { border-color: rgba(255,225,215,.3); } .glosubox > header button:hover { background: #4b2030; }
 .glosubox .glosugrip { display: grid; gap: 4px; padding: 10px 6px; border: 0; cursor: inherit; } .glosugrip i { width: 18px; height: 2px; border-radius: 2px; background: #cfa9a4; }
-.glosubox select { flex: 1; min-width: 0; padding: 6px 8px; border: 1px solid transparent; border-radius: 9px; background: #371b28; color: inherit; font: 600 16px/1.2 var(--titill); cursor: pointer; } .glosubox select:hover { border-color: rgba(255,225,215,.3); }
 .glosubox .glosuloka { width: 34px; height: 34px; padding: 0; border: 0; font-size: 22px; line-height: 1; }
-.glosubox textarea { flex: 1; min-height: 0; padding: 14px 16px; border: 0; outline: 0; resize: none; background: none; color: #fff4f0; font: 16px/1.55 var(--texti); scrollbar-width: thin; scrollbar-color: #7a4450 transparent; } .glosubox textarea::placeholder { color: #b59490; }
-.glosutakkar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 4px; }
-.glosubox > footer { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 6px 30px 10px 14px; font-size: 13px; color: #cfb1ac; } .glosubox > footer.villa, .glosubox [role='alert'] { color: #ffc45a; }
-.glosusida { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; justify-items: start; gap: 18px; padding: 16px; scrollbar-width: thin; scrollbar-color: #7a4450 transparent; } .glosusida > div:not(.glosuval) { display: grid; gap: 6px; justify-items: start; }
-.glosusida h3 { margin: 0; font: 700 16px/1.2 var(--titill); } .glosusida p { margin: 0; font: 15px/1.45 var(--texti); color: #f3dcd6; } .glosusida .brot { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; color: #d3b3ae; }
-.glosuval { display: flex; flex-wrap: wrap; gap: 6px; } .glosubox .glosuval button[aria-pressed='true'] { background: #fdeee9; color: #3a0f18; font-weight: 600; } .glosusida .tveir { display: flex; gap: 14px; align-items: center; } .glosusida a { color: #ffb7a6; }
-.glosubox .glosustaerd { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 0; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 55%, #cfa9a4 55%, #cfa9a4 62%, transparent 62%, transparent 74%, #cfa9a4 74%, #cfa9a4 81%, transparent 81%); }
-.glosubox :focus-visible, .glosutakki:focus-visible { outline: 2px solid #ffc45a; outline-offset: -2px; } .glosubox textarea:focus-visible { outline: 0; }
+
+.glosustika { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 12px; border-bottom: 1px solid #e2d8d6; background: #faf6f5; } .glosustika span { display: flex; gap: 2px; }
+.glosustika select { padding: 7px 4px; border-color: #d9cccb; background: #fff; font: 500 14px/1.2 var(--titill); }
+.glosustika button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-color: transparent; font-size: 16px; } .glosustika i { font-family: var(--texti); }
+.glosustika button[aria-pressed='true'] { background: #ecd9d7; color: #5b2236; } .glosustika button:disabled { opacity: .35; cursor: default; background: none; }
+
+.glosublad { position: relative; flex: 1; min-height: 0; overflow-y: auto; padding: 24px 30px 28px; outline: 0; background: #fff; color: #221a1d; font: 16px/1.55 var(--texti); white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; scrollbar-width: thin; scrollbar-color: #c9b3b1 transparent; }
+.glosublad p, .glosublad div { margin: 0 0 8px; max-width: none; } .glosublad h2 { margin: 20px 0 8px; font: 700 21px/1.25 var(--titill); } .glosublad h3 { margin: 16px 0 6px; font: 650 17px/1.3 var(--titill); color: #4d3a40; } .glosublad > :first-child { margin-top: 0; }
+.glosublad ul, .glosublad ol { margin: 0 0 10px; padding-left: 26px; } .glosublad :is(ul, ol) :is(ul, ol) { margin-bottom: 0; } .glosublad li { margin: 0 0 4px; padding-left: 2px; } .glosublad li > :is(p, div) { margin: 0; } .glosublad li::marker { color: #5b2236; }
+.glosublad ul { list-style: disc; } .glosublad ul ul { list-style: '–  '; } .glosublad ul ul ul { list-style: disc; } .glosublad ul ul ul ul { list-style: '–  '; } .glosublad ol { list-style: decimal; } .glosublad ol ol { list-style: lower-alpha; } .glosublad ol ol ol { list-style: lower-roman; }
+/* Vafrinn bætir stundum við stílum þegar línur renna saman. Skjalið fer aðeins eftir merkjunum. */
+.glosublad span, .glosublad font { font: inherit !important; color: inherit !important; background: none !important; }
+.glosublad.tomt::before { content: attr(data-tomt); position: absolute; color: #7d6b6e; pointer-events: none; }
+
+.glosubox > footer { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; min-height: 46px; padding: 6px 28px 6px 14px; border-top: 1px solid #e2d8d6; background: #faf6f5; font-size: 13px; color: #6a565a; } .glosubox > footer.villa, .glosubox [role='alert'] { color: #a32a12; }
+.glosutakkar { display: flex; gap: 6px; margin-left: auto; } .glosubox .glosutakkar button:not(.adal) { border-color: transparent; }
+.glosusida { flex: 1; min-height: 0; overflow-y: auto; display: grid; align-content: start; justify-items: start; gap: 20px; padding: 20px 24px; scrollbar-width: thin; scrollbar-color: #c9b3b1 transparent; } .glosusida > div:not(.glosuval) { display: grid; gap: 7px; justify-items: start; }
+.glosusida h3 { margin: 0; font: 700 16px/1.2 var(--titill); } .glosusida p { margin: 0; font: 15px/1.45 var(--texti); color: #4d3a40; } .glosusida .brot { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; color: #6a565a; }
+.glosuval { display: flex; flex-wrap: wrap; gap: 6px; } .glosubox .glosuval button[aria-pressed='true'] { border-color: #5b2236; background: #ecd9d7; color: #5b2236; font-weight: 600; } .glosusida .tveir { display: flex; gap: 14px; align-items: center; } .glosusida a { color: #8a2747; }
+.glosubox .glosustaerd { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 0; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 55%, #a58a8b 55%, #a58a8b 62%, transparent 62%, transparent 74%, #a58a8b 74%, #a58a8b 81%, transparent 81%); }
+.glosubox :focus-visible { outline: 2px solid #b72e63; outline-offset: -2px; } .glosutakki:focus-visible, .glosubox > header :focus-visible { outline: 2px solid #ffc45a; outline-offset: -2px; } .glosubox .glosublad:focus-visible { outline: 0; }
 @media (min-width: 900px) { .visir { right: 150px; bottom: 38px; } } @media (min-width: 900px) and (max-width: 1239px) { .glosutakki { bottom: auto; top: 126px; } }
 @media print { .glosutakki, .glosubox { display: none; } }
