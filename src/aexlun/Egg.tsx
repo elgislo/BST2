@@ -6,7 +6,8 @@ import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import { gull, useMjukt, useNet, useTimi, useVef, type P3 } from '../sjukdomar/Senur'
 import { useGler } from '../hormon/Ahrif'
-import { braut, ferd, Kona, Sadfrumur } from './Liffaeri'
+import { braut, ferd, HK, Kona, Sadfrumur } from './Liffaeri'
+import { halla, hallaO, hallaP } from './halli'
 
 const lerp = THREE.MathUtils.lerp
 /** Fjöldi eggmóðurfrumna eftir aldri. Punktarnir eru úr bókinni, bls. 546 og 557. */
@@ -26,11 +27,11 @@ const EB = braut([[3.73, 1.85, 0.1], [3.4, 1.55, 0.55], [3.02, 1.55, 0.75], [2.9
 /** Egglos: eggið fer úr eggjastokknum um kögrið og inn í eggjaleiðarann. */
 export function Egglos() {
   const T = useTimi(0), e = useRef<THREE.Group>(null), gler = useGler('#ffe2c8', 1.1)
-  useFrame(() => { const q = e.current; if (!q) return; const u = (T.current % 9) / 8; EB.get(mjuk(0, 1, u), q.position); q.scale.setScalar(Math.min(1, u * 10, Math.max(0, 1.12 - u) * 8)); q.rotation.z = T.current })
+  useFrame(() => { const q = e.current; if (!q) return; const u = (T.current % 9) / 8; EB.get(mjuk(0, 1, u), q.position); halla(q.position, HK); q.scale.setScalar(Math.min(1, u * 10, Math.max(0, 1.12 - u) * 8)); q.rotation.z = T.current })
   return <Kona egg={false} saedi={false} nofn={false}>
     <group ref={e}><mesh><sphereGeometry args={[0.17, 32, 24]} /><meshPhysicalMaterial color="#ffd98a" emissive="#ffb84a" emissiveIntensity={0.6} /></mesh><mesh material={gler} renderOrder={5}><sphereGeometry args={[0.23, 32, 24]} /></mesh><Agnir n={24} litur="#d9a8e6" ljos={0.2} f={(i, _t, o) => { const a = (i / 24) * 6.283; o.position.set(Math.cos(a) * 0.26, Math.sin(a) * 0.26, 0) }}><sphereGeometry args={[0.045, 10, 8]} /></Agnir></group>
-    <Agnir n={40} litur="#ffe9c4" ljos={0.5} r={0.035} f={(i, _t, o) => { const u = ((T.current % 9) / 8 - slembi(i) * 0.06) * 3.2; if (u < 0 || u > 1) return false; const a = 3.6 + (slembi(i, 1) - 0.5) * 1.5; o.position.set(3.6 + Math.cos(a) * u * 1.1, 1.75 + Math.sin(a) * u * 1.1, 0.35 + u * 0.3); o.scale.setScalar(1 - u) }} />
-    <Merki position={[4.7, 0.75, 0.2]} hlid={70} texti="Gulbú" flokkur="lina daufur" /><Merki position={[4.3, -0.15, 0.2]} texti="Eggjastokkur" flokkur="daufur" /><Merki position={[4, 1.95, 0.2]} hlid={96} texti="Þroskað eggbú" flokkur="lina" /><Merki position={[2.62, 1.5, 0.7]} hlid={-40} texti="Kögur" flokkur="lina" /><Merki position={[5.1, 3.6, 0.2]} hlid={50} texti="Eggjaleiðari" flokkur="lina" />
+    <Agnir n={40} litur="#ffe9c4" ljos={0.5} r={0.035} f={(i, _t, o) => { const u = ((T.current % 9) / 8 - slembi(i) * 0.06) * 3.2; if (u < 0 || u > 1) return false; const a = 3.6 + (slembi(i, 1) - 0.5) * 1.5; o.position.set(3.6 + Math.cos(a) * u * 1.1, 1.75 + Math.sin(a) * u * 1.1, 0.35 + u * 0.3); hallaO(o, HK); o.scale.setScalar(1 - u) }} />
+    <Merki position={hallaP([4.7, 0.75, 0.2], HK)} hlid={70} texti="Gulbú" flokkur="lina daufur" /><Merki position={hallaP([4.3, -0.15, 0.2], HK)} texti="Eggjastokkur" flokkur="daufur" /><Merki position={hallaP([4, 1.95, 0.2], HK)} hlid={96} texti="Þroskað eggbú" flokkur="lina" /><Merki position={hallaP([2.62, 1.5, 0.7], HK)} hlid={-40} texti="Kögur" flokkur="lina" /><Merki position={hallaP([5.1, 3.6, 0.2], HK)} hlid={50} texti="Eggjaleiðari" flokkur="lina" />
   </Kona>
 }
 

@@ -6,6 +6,7 @@
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mota import *
 import mota
+from halli import beygja
 import numpy as np, bmesh
 hreint(); D, C = bpy.data, bpy.context; random.seed(11)
 UT = sys.argv[sys.argv.index('--') + 1]
@@ -135,20 +136,22 @@ def kogurform(s, X, Y, Z):
     return f
 
 # ---------- Net ----------
-def skipta(o, nafn):
-    """Sker burt allt framan við z = 0. Skurðflöturinn verður sérstakt net svo hann fái annan lit."""
-    bm = bmesh.new(); bm.from_mesh(o.data); r = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=(0, 0, 0), plane_no=(0, 0, 1), clear_outer=True)
-    e = [x for x in r['geom_cut'] if isinstance(x, bmesh.types.BMEdge) and x.is_boundary]; q = bmesh.ops.triangle_fill(bm, edges=e, use_beauty=True); v, f, k = [], [], {}; G = [x for x in q['geom'] if isinstance(x, bmesh.types.BMFace)]
+def skipta(o, nafn, as_=2):
+    """Sker burt allt handan við núll á ás as_ (2: framhlutinn, 0: vinstri helmingur konunnar). Skurðflöturinn verður sérstakt net svo hann fái annan lit."""
+    p, q = (as_ + 1) % 3, (as_ + 2) % 3; no = [0, 0, 0]; no[as_] = 1
+    bm = bmesh.new(); bm.from_mesh(o.data); r = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=(0, 0, 0), plane_no=no, clear_outer=True)
+    e = [x for x in r['geom_cut'] if isinstance(x, bmesh.types.BMEdge) and x.is_boundary]; F = bmesh.ops.triangle_fill(bm, edges=e, use_beauty=True); v, f, k = [], [], {}; G = [x for x in F['geom'] if isinstance(x, bmesh.types.BMFace)]
     for x in G:
         t = []
         for y in x.verts:
-            if y not in k: k[y] = len(v); v.append((y.co.x, y.co.y, 0.))
+            if y not in k: k[y] = len(v); c = list(y.co); c[as_] = 0.; v.append(tuple(c))
             t.append(k[y])
-        a, b, c = [v[i] for i in t]; f.append(t if (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0 else t[::-1])
+        a, b, c = [v[i] for i in t]; f.append(t if (b[p] - a[p]) * (c[q] - a[q]) - (b[q] - a[q]) * (c[p] - a[p]) > 0 else t[::-1])
     bmesh.ops.delete(bm, geom=G, context='FACES_ONLY'); o.name = nafn; bm.to_mesh(o.data); bm.free(); o.data.update()
     for x in o.data.polygons: x.use_smooth = True
     return net(nafn + '_flotur', v, f)
 def halft(nafn, f, mn, mx, h, hyrn): return skipta(svid(nafn, f, mn, (*mx[:2], .2), h, hyrn), nafn)
+hlid = lambda nafn, f, mn, mx, h, hyrn: skipta(svid(nafn, f, mn, (.2, *mx[1:]), h, hyrn), nafn, 0)
 frad = lambda f, *g: (lambda X, Y, Z: np.maximum.reduce([f(X, Y, Z)] + [-k(X, Y, Z) for k in g]))
 E = .012
 halft('leg', frad(legform, slimform, holform), (-3.3, -7.9, -2.3), (3.3, .8, 0), .04, 34000)
@@ -182,11 +185,29 @@ def hylki(X, Y, Z, P):
     for (*a, ra), (*b, rb) in zip(P, P[1:]):
         a, b = np.array(a), np.array(b); e = b - a; t = np.clip(((X - a[0]) * e[0] + (Y - a[1]) * e[1] + (Z - a[2]) * e[2]) / (e @ e), 0, 1); f = smin(f, np.sqrt((X - a[0] - e[0] * t) ** 2 + (Y - a[1] - e[1] * t) ** 2 + (Z - a[2] - e[2] * t) ** 2) - (ra + (rb - ra) * t * t * (3 - 2 * t)), .12)
     return f
-ARMUR = [(0, -13.3, 1.2, .4), (.8, -13.35, 1.05, .43), (2.0, -13.8, .55, .4), (3.1, -14.5, -.05, .32), (4.1, -15.4, -.7, .16)]
-BOLUR = [(0, -13.3, 1.2, .42), (0, -13.15, 1.75, .45), (0, -13.7, 2.15, .43), (0, -14.5, 2.1, .33), (0, -14.72, 2.05, .3)]
-KLUMBA = [(.22, -13.95, 1.35, .16), (.85, -14.1, 1.15, .32), (1.5, -14.7, .8, .5), (1.7, -15.5, .3, .54), (1.4, -16.2, -.05, .42), (1.05, -16.5, -.15, .22)]
-svid('snipur', lambda X, Y, Z: smin(hylki(np.abs(X), Y, Z, ARMUR), hylki(X, Y, Z, BOLUR), .2), (-4.7, -16, -1.3), (4.7, -12.4, 2.9), .045, 14000)
-svid('klumbur', lambda X, Y, Z: hylki(np.abs(X), Y, Z, KLUMBA), (-2.6, -17.1, -1), (2.6, -13.5, 2), .045, 8000)
+ARMUR = [(0, -13.2, 2.2, .4), (.8, -13.3, 2.0, .43), (2.0, -13.8, 1.35, .4), (3.1, -14.5, .5, .32), (4.0, -15.3, -.4, .16)]
+BOLUR = [(0, -13.2, 2.2, .42), (0, -13.05, 2.75, .45), (0, -13.6, 3.1, .43), (0, -14.4, 2.9, .33), (0, -14.62, 2.8, .3)]
+KLUMBA = [(.22, -13.95, 1.95, .16), (.85, -14.1, 1.5, .32), (1.5, -14.7, .8, .5), (1.7, -15.5, .3, .54), (1.4, -16.2, -.05, .42), (1.05, -16.5, -.15, .22)]
+svid('snipur', lambda X, Y, Z: smin(hylki(np.abs(X), Y, Z, ARMUR), hylki(X, Y, Z, BOLUR), .2), (-4.7, -16, -1.3), (4.7, -12.3, 3.8), .045, 14000)
+svid('klumbur', lambda X, Y, Z: hylki(np.abs(X), Y, Z, KLUMBA), (-2.6, -17.1, -1), (2.6, -13.5, 2.4), .045, 8000)
+
+# ---------- Miðjusnið, séð frá hlið ----------
+hlid('leg_h', frad(legform, slimform, holform), (-3.6, -7.9, -2.4), (0, .9, 2.4), .04, 22000)
+hlid('slima_h', frad(slimform, holform), (-2.1, -5.4, -1.2), (0, -.7, 1.2), .026, 9000)
+hlid('leggong_h', frad(gongutan, gonginnan, lambda X, Y, Z: legform(X, Y, Z) - E), (-2.3, -15.1, -1.5), (0, -5.5, 1.5), .04, 24000)
+hlid('snipur_h', lambda X, Y, Z: smin(hylki(np.abs(X), Y, Z, ARMUR), hylki(X, Y, Z, BOLUR), .2), (-4.7, -16, -1.3), (0, -12.3, 3.8), .045, 8000)
+# Nágrannarnir eru mótaðir beint í líkamsstöðu og beygjast ekki með.
+def kulubolur(X, Y, Z, m, r, snu=0.):
+    y, z = Y - m[1], Z - m[2]; c, s = math.cos(snu), math.sin(snu); y, z = y * c - z * s, y * s + z * c; return (np.sqrt((X / r[0]) ** 2 + (y / r[1]) ** 2 + (z / r[2]) ** 2) - 1) * min(r)
+RAS = [(0, -10.2, 2.2, .36), (0, -11.6, 1.75, .34), (0, -13.2, 1.5, .33), (0, -14.6, 1.45, .32)]
+blut = lambda X, Y, Z: smin(kulubolur(X, Y, Z, (0, -8.75, 3.55), (2.7, 1.4, 2.35), -.16), hylki(X, Y, Z, RAS), .5)
+binn = lambda X, Y, Z: smin(kulubolur(X, Y, Z, (0, -8.75, 3.55), (2.32, 1.02, 1.97), -.16) + .03 * np.sin(Y * 7 + X * 3) * np.sin(Z * 6), hylki(X, Y, Z, [(x, y - (i == 3) * .6, z, .085) for i, (x, y, z, r) in enumerate(RAS)]), .35)
+hlid('bladra_h', lambda X, Y, Z: np.maximum(np.maximum(blut(X, Y, Z), -binn(X, Y, Z)), -14.7 - Y), (-3, -14.9, .8), (0, -7, 6.4), .04, 18000)
+TH = [(0, -15.6, -3.3, .75), (0, -14.4, -2.85, .78), (0, -12.7, -2.35, .85), (0, -11.2, -3.2, 1.2), (0, -9.2, -4.3, 1.4), (0, -6.8, -5.2, 1.3), (0, -4.2, -5.4, 1.15), (0, -2.2, -4.9, 1.1), (0, -1.2, -4.6, 1.1)]
+TH = [(0, y, z, float(np.interp(i / 6, range(len(TH)), [p[3] for p in TH]))) for i, (y, z) in enumerate(ferill([p[1:3] for p in TH], 6))]
+thinn = lambda X, Y, Z: hylki(X, Y, Z, [(x, y - (i == 0) * .8, z, r - float(np.interp(i / 6, [0, 1, 2, 3, 9], [.62, .62, .5, .32, .28]))) for i, (x, y, z, r) in enumerate(TH)]) + .05 * np.sin(Y * 3.1 + Z)
+hlid('endatharmur_h', lambda X, Y, Z: np.maximum(np.maximum(np.maximum(hylki(X, Y, Z, TH), -thinn(X, Y, Z)), -15.4 - Y), Y + 1.6), (-1.8, -15.7, -7), (0, -1.4, -1.2), .045, 20000)
+hlid('sambryskja_h', lambda X, Y, Z: kulubolur(X, Y, Z, (0, -11.4, 4.75), (1.9, 1.95, .8), .45), (-2.2, -13.8, 3), (0, -9, 6.6), .06, 5000)
 
 def yfirbord(o): T = tre(o); return lambda p, r: (lambda c, n: c + n * r)(*T.find_nearest(Vector(p))[:2])
 def aedar(nafn, frae, r, hlidrun, net_r):
@@ -222,4 +243,6 @@ for a, b in (('leg_heilt', 'leg'), ('leggong_heil', 'leggong'), ('stokkur_heill'
 baedi('kogur', kogurform, *KG, .055, 8000, False)
 aedanet('legaedar', leg, [((s * 1.2, -5.6, .3 * k), (s * .1, 1, .2 * k)) for s in (-1, 1) for k in (-1, 1)] + [((s * 2.5, -1.8, .3), (-s * .6, -.5, .4)) for s in (-1, 1)], .055, .17, 24, 3)
 aedanet('stokkaedar', stk, [((s * 4.5, -.3, .3 * k), (0, 1, .1)) for s in (-1, 1) for k in (-1, 1)], .035, .1, 20, 3)
+for o in D.objects:
+    n = len(o.data.vertices); c = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('co', c); o.data.vertices.foreach_set('co', beygja(c.reshape(-1, 3)).astype(np.float32).ravel()); o.data.update()
 vista(UT + '/kona.glb')

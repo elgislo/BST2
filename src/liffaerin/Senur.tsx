@@ -12,7 +12,7 @@ type P3 = [number, number, number]
 const SKRAR = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
 export const MZ: [number, number][] = [[6.4, -0.2], [6, -0.3], [5.5, -0.38], [5, -0.44], [4.5, -0.52], [4, -0.6], [3.5, -0.56], [3, -0.46], [2.5, -0.33], [2.2, -0.26]]
 /** Leg og eggjastokkar eru í sentimetrum og snúið á sinn stað í grindinni. */
-export const LEGSTADA = new THREE.Matrix4().compose(new THREE.Vector3(0, 0.02, 0.16), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.62, 0, 0)), new THREE.Vector3(0.082, 0.082, 0.082))
+export const LEGSTADA = new THREE.Matrix4().compose(new THREE.Vector3(0, 0.12, -0.12), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0)), new THREE.Vector3(0.082, 0.082, 0.082))
 export function helmingur(g: THREE.BufferGeometry, ofan: boolean) {
   const p = g.attributes.position, i = g.index!, u: number[] = []
   for (let a = 0; a < i.count; a += 3) { const x = (p.getX(i.getX(a)) + p.getX(i.getX(a + 1)) + p.getX(i.getX(a + 2))) / 3, y = (p.getY(i.getX(a)) + p.getY(i.getX(a + 1)) + p.getY(i.getX(a + 2))) / 3; if ((y > 0.35 && x > 0.6) === ofan) u.push(i.getX(a), i.getX(a + 1), i.getX(a + 2)) }

@@ -113,7 +113,7 @@ export function Straumur({ k, h, onFasi, onKomid }: { k: Kirtill; h: Hormon; onF
 
 type Teikning = { l: string; kirtill?: string; h: { n: string; e: Vefjagerd }[]; skra?: string; f?: (o: THREE.Group) => void }
 const AEDALITUR: Vefjagerd = { a: '#b3262c', b: '#7c141c', tid: 40, hryf: 0.002, gljai: 0.7 }
-const legstada = (o: THREE.Group) => { o.position.set(0, 0.02, 0.16); o.rotation.set(0.62, 0, 0); o.scale.setScalar(0.082) }
+const legstada = (o: THREE.Group) => { o.position.set(0, 0.12, -0.12); o.rotation.set(0, 0, 0); o.scale.setScalar(0.082) }
 /** Líffæri sem vantar í BodyParts3D eru mótuð í Blender (scripts/build-kirtlar.py): skjaldkirtill, kalkkirtlar, heiladingull, leg og eggjastokkar. */
 const TEIKNAD: Record<string, Teikning> = {
   skjaldkirtill: { l: '#c4523c', kirtill: 'skjaldkirtill', h: [{ n: 'skjaldkirtill', e: { a: '#a8402f', b: '#741f1f', tid: 14, hryf: 0.005, blodrur: 0.6, btid: 46, gljai: 0.35 } }, { n: 'skjaldaedar', e: AEDALITUR }] },

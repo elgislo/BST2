@@ -4,7 +4,8 @@ import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { Merki } from '../svid/Merki'
-import { Karl, Kona, Pipla, PIPLA, type Vorn } from './Liffaeri'
+import { hallaP } from './halli'
+import { HK, Karl, Kona, Pipla, PIPLA, type Syn, type Vorn } from './Liffaeri'
 import { Dagarit, gildi, Hringrasin, KURFUR, LITIR } from './Hringur'
 import { Aevi, Blodrustig, Bolfesta, eggfjoldi, Egglos, Frjovgun, Klofnun } from './Egg'
 import { EFNI, FAE, Faeding, faeSkref, Fylgjutota, HRID, hrid, Legid, MedgonguNofn, MJOLK, Mjolk, nullaFae, sjuga, VIKUR, type Efni } from './Medganga'
@@ -14,6 +15,7 @@ type Ham = 'sad' | 'kven' | 'hringur' | 'egg' | 'medganga' | 'varnir' | 'prof'
 const HORN: Record<string, Horn> = {
   karl: { fra: [1.4, 0.5, 14.4], a: [0.7, -0.6, 0] }, kn: { fra: [2.6, -1.6, 8.4], a: [1.6, -2.15, 0] }, ku: { fra: [0.6, 1.8, 8.6], a: [0.4, 1.1, 0] }, pipla: { fra: [1.4, 0.4, 14], a: [0.9, -0.6, 0] },
   kona: { fra: [1, 0.2, 17.6], a: [0.4, -0.7, 0] }, kven: { fra: [2.6, 1.6, 20.4], a: [0.4, -0.85, 0] }, leg: { fra: [1, 0.8, 12.8], a: [0.35, 0.75, 0] }, leid: { fra: [2.7, 3, 8.2], a: [2, 2.6, 0] },
+  kutan: { fra: [10.4, 2.6, 15.6], a: [0.4, -0.25, 0.4], }, kutans: { fra: [10, 3, 16.4], a: [0.4, 0.4, 0.4] }, khlid: { fra: [16.5, 1.4, 4.2], a: [0, -0.4, 0.1] }, khlids: { fra: [17.6, 2, 4.4], a: [0, 0.3, 0.1] },
   kvens: { fra: [1.6, 1.4, 19.8], a: [0.35, 0.45, 0] }, kvenv: { fra: [1.6, 0.7, 19.8], a: [0.35, -0.35, 0] },
   hringur: { fra: [2.4, 1.6, 15.6], a: [1.75, -0.6, 0] }, aevi: { fra: [1, 0.9, 12], a: [0.7, -0.35, 0] }, los: { fra: [2.3, 3.2, 6.4], a: [2, 2.75, 0] }, egg: { fra: [1.4, 0.7, 11], a: [0.75, -0.25, 0] }, bol: { fra: [1.4, 2, 12.5], a: [0.7, -0.55, 0] },
   fut: { fra: [2.2, -1.2, 20], a: [1.1, -2.3, 0] }, vika: { fra: [1.4, 0.2, 14.6], a: [0.4, -1, 0] }, tota: { fra: [1.4, 0.4, 13.6], a: [0.8, -0.55, 0] }, faed: { fra: [2.2, 0.6, 18.6], a: [1.1, -0.75, 0] }, mjolk: { fra: [1.8, 0.6, 14], a: [1.3, -0.45, 0] },
@@ -29,7 +31,7 @@ function Medgraf({ v }: { v: number }) {
 export default function Aexlun({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('sad'), [i, setI] = useState(0), [lota, setLota] = useState(0), [, tik] = useState(0)
   const [d, setD] = useState(3), [spilar, setSpilar] = useState(false), [aldur, setAldur] = useState(0), [fas, setFas] = useState(0), [klo, setKlo] = useState(0)
-  const [vika, setVika] = useState(6), [efni, setEfni] = useState<Efni>('sur'), [vorn, setVorn] = useState(0), [lh, setLh] = useState(true), [fsh, setFsh] = useState(true), [frumur, setFrumur] = useState(true), [heil, setHeil] = useState(true), [hl, setHl] = useState<string | null>(null)
+  const [vika, setVika] = useState(6), [efni, setEfni] = useState<Efni>('sur'), [vorn, setVorn] = useState(0), [lh, setLh] = useState(true), [fsh, setFsh] = useState(true), [frumur, setFrumur] = useState(true), [syn, setSyn] = useState<Syn>('utan'), [hl, setHl] = useState<string | null>(null)
   const lif = (ham === 'sad' && i === 1) || (ham === 'medganga' && i > 1)
   useEffect(() => { if (!lif) return; const id = setInterval(() => tik((n) => n + 1), 120); return () => clearInterval(id) }, [lif])
   useEffect(() => { if (!spilar || ham !== 'hringur') return; return tifa(() => setD((x) => (x >= 28 ? 0 : Math.min(28, x + 0.08))), 40) }, [spilar, ham])
@@ -50,11 +52,11 @@ export default function Aexlun({ heim }: { heim: () => void }) {
       if (i === 6) blad = <>{blad}<div className="maelar"><div><span>Eðlilegt sýrustig</span><b>pH 7,2 til 7,7</b></div><div><span>Líkur á ófrjósemi</span><b>undir 20 millj./ml</b></div></div></>
     } else { sena = <Kona key="k" stod={i - 7} />; horn = [HORN.kona, HORN.leg, HORN.leid][i - 7] }
   } else if (ham === 'kven') {
-    const L = KVEN.filter((x) => (heil ? x.u : x.s)), s = L.find((x) => x.id === hl), velja = (id: string) => setHl(hl === id ? null : id)
-    horn = innerWidth >= 760 ? HORN.kven : s ? HORN.kvenv : HORN.kvens; lyk += `${heil}${s?.id}`
-    sena = <Kona key={`h${heil}`} heil={heil} val={s?.id ?? null} nofn={false}>{L.map((x) => { const [p, h] = (heil ? x.u : x.s)!; return <Merki key={x.id} position={p} hlid={h} texti={x.n} flokkur={`lina ${s ? (s === x ? 'fremst' : 'daufur') : ''}`} onSmell={() => velja(x.id)} /> })}</Kona>
-    blad = <><h2>{s ? s.n : heil ? 'Kvenlíffærin að utan' : 'Skorið í miðju'}</h2><p className="meginmal">{s ? <>{s.x} <H b={s.b} r={s.r} /></> : <>{heil ? 'Séð framan á líffærin. Dragðu til að snúa og smelltu á heiti.' : 'Framhlutinn er tekinn af. Nú sést hol legsins, eggjaleiðararnir og eggbúin.'} <H b="544 til 549" /></>}</p>
-      <div className="takkar"><button type="button" aria-pressed={heil} onClick={() => setHeil(true)}>Að utan</button><button type="button" aria-pressed={!heil} onClick={() => setHeil(false)}>Skorið</button></div>
+    const mk = (x: (typeof KVEN)[number]) => (syn === 'utan' ? x.u : syn === 'hlid' ? x.m : x.s), L = KVEN.filter(mk), s = L.find((x) => x.id === hl), velja = (id: string) => setHl(hl === id ? null : id)
+    horn = syn === 'framan' ? (innerWidth >= 760 ? HORN.kven : s ? HORN.kvenv : HORN.kvens) : HORN[`k${syn}${innerWidth >= 760 ? '' : 's'}`]; lyk += `${syn}${s?.id}`
+    sena = <Kona key={syn} syn={syn} val={s?.id ?? null} nofn={false}>{L.map((x) => { const [p, h] = mk(x)!; return <Merki key={x.id} position={x.bein ? p : hallaP(p, syn === 'framan' ? HK : 1)} hlid={h} texti={x.n} flokkur={`lina ${s ? (s === x ? 'fremst' : 'daufur') : ''}`} onSmell={() => velja(x.id)} /> })}</Kona>
+    blad = <><h2>{s ? s.n : syn === 'utan' ? 'Kvenlíffærin að utan' : syn === 'hlid' ? 'Skorið eftir miðju' : 'Skorið að framan'}</h2><p className="meginmal">{s ? <>{s.x} <H b={s.b} r={s.r} /></> : syn === 'utan' ? <>Leggöngin halla aftur og legið fram, eins og hjá flestum. Dragðu til að snúa og smelltu á heiti. <H b="544 til 549" r={['luo16', 'appelbaum', 'xholli']} /></> : syn === 'hlid' ? <>Séð frá hlið og framhlið líkamans er til vinstri. Legið liggur ofan á þvagblöðrunni og endaþarmurinn er fyrir aftan. <H b="544, 548" r={['appelbaum']} /></> : <>Framhlutinn er tekinn af svo holið sjáist. Hér er rétt úr leginu, í líkamanum hallar það meira fram. <H b="547, 548" /></>}</p>
+      <div className="takkar">{([['utan', 'Að utan'], ['hlid', 'Frá hlið'], ['framan', 'Að framan']] as [Syn, string][]).map(([x, t]) => <button key={x} type="button" aria-pressed={syn === x} onClick={() => setSyn(x)}>{t}</button>)}</div>
       <div className="kirtlaval breidur"><h3>Hlutar</h3><div>{L.map((x) => <button key={x.id} type="button" aria-pressed={x === s} onClick={() => velja(x.id)}>{x.n}</button>)}</div></div></>
   } else if (ham === 'hringur') {
     const s = hringtexti(d); horn = HORN.hringur; sena = <Hringrasin d={d} />; lyk += s.h; nidri = <Dagarit d={d} onD={(x) => { setSpilar(false); setD(x) }} />
