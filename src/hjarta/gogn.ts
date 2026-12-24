@@ -51,9 +51,9 @@ export const RAFBOD: Skref[] = [
   { t: 'Purkinje-þræðir', x: 'Bera boðið hratt, fyrst að broddi hjartans og síðan upp eftir hvolfunum, sem dragast þá saman.', b: '360', valid: 'purkinje', horn: horn([0.15, -0.15, 0.1], 2.9, [0.6, -0.35, 0.8]) },
 ]
 export const FASAR = {
-  slokun: { t: 'Slökun', x: 'Öll fjögur hólfin eru slök. AV-lokurnar opnast þegar þrýstingur í hvolfum fellur niður fyrir þrýsting í gáttum. Um 75% fyllingarinnar verða áður en gáttirnar dragast saman.', b: '361–362' },
-  gattir: { t: 'Gáttaslag', x: 'Gáttirnar dragast saman og þrýsta síðustu 25% blóðsins niður. Hvort hvolf geymir þá um 130 mL.', b: '362' },
-  hvolf: { t: 'Hvolfaslag', x: 'Hvolfin dragast saman og AV-lokurnar skella aftur. Þegar þrýstingurinn fer yfir þrýsting í slagæðunum opnast hálfmánalokurnar. Hvort hvolf dælir út um 70 mL.', b: '362' },
+  slokun: { t: 'Slökun', x: 'Hjartað hvílist milli slaga. Nú er þrýstingurinn hærri í gáttunum, svo blóðið ýtir AV-lokunum opnum og rennur sjálfkrafa niður. Hvolfin fyllast að þremur fjórðu án þess að gáttirnar hjálpi til.', b: '361–362' },
+  gattir: { t: 'Gáttaslag', x: 'Gáttirnar bæta við fjórðungnum sem upp á vantar. Þegar þær eru búnar eru um 130 mL í hvoru hvolfi.', b: '362' },
+  hvolf: { t: 'Hvolfaslag', x: 'Hvolfin kreista blóðið. Það skellir AV-lokunum aftur og ryður sér svo leið um hálfmánalokurnar þegar þrýstingurinn er orðinn meiri en í slagæðunum. Um 70 mL fara úr hvoru hvolfi.', b: '362' },
 } as const
 export const PROFHLUTAR = ['hgatt', 'vgatt', 'hslegill', 'vslegill', 'thriblodka', 'miturloka', 'lungnaloka', 'osaedarloka', 'osaed', 'efriholaed', 'nedriholaed', 'lungnastofn']
 
