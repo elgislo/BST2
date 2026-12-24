@@ -9,10 +9,11 @@ import { ORD, POR, TOLUR, type Tala } from './gogn'
 import { Kort, THEMU, type Val } from './Kort'
 import { Namsglosur } from './Namsglosur'
 import { PorSena } from './Por'
+import { Spjold } from './Spjold'
 import { geymaArangur, hormonaspurn, lesaArangur, LIFKAFLA, nafnKafla, PKAFLAR, POTTUR, type Arangur, type Pottspurn } from './pottur'
 
-type Ham = 'prof' | 'glosur' | 'par' | 'tolur' | 'ord' | 'kort'
-const HAMIR: [Ham, string][] = [['prof', 'Stóra prófið'], ['glosur', 'Námsglósur'], ['par', 'Samanburður'], ['tolur', 'Tölur'], ['kort', 'Hormónakort'], ['ord', 'Orðasafn']]
+type Ham = 'prof' | 'spjold' | 'glosur' | 'par' | 'tolur' | 'ord' | 'kort'
+const HAMIR: [Ham, string][] = [['prof', 'Stóra prófið'], ['spjold', 'Æfingaspjöld'], ['glosur', 'Námsglósur'], ['par', 'Samanburður'], ['tolur', 'Tölur'], ['kort', 'Hormónakort'], ['ord', 'Orðasafn']]
 const MJO = innerWidth < 760
 const HEILL: Horn = { fra: [0.5, 2.6, 21], a: [0, 2.4, 0] }, PARH: Horn = MJO ? { fra: [0, 0.6, 19.5], a: [0, -0.9, 0] } : { fra: [0, 0.7, 17], a: [0, -0.1, 0] }
 const stokka = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
@@ -37,8 +38,8 @@ const stigFyrir = (t: Tala, u: number) => { const d = Math.abs(u - tilStadar(t, 
 const DOMUR = ['Langt frá', 'Í áttina', 'Mjög nálægt', 'Á punktinum']
 
 export default function Upprifjun({ heim }: { heim: () => void }) {
-  const upphaf = (location.hash.split('/')[2] ?? '') as Ham
-  const [ham, setHam] = useState<Ham>(HAMIR.some(([h]) => h === upphaf) ? upphaf : 'prof')
+  const upphaf = (location.hash.replace(/^#\/?/, '').split('/')[1] ?? '') as Ham
+  const [ham, setHam] = useState<Ham>(location.hash.replace(/^#\/?/, '').split('/')[0] === 'spjold' ? 'spjold' : HAMIR.some(([h]) => h === upphaf) ? upphaf : 'prof')
   // Stóra prófið
   const [a, setA] = useState<Arangur>(lesaArangur), [valdir, setValdir] = useState<string[]>([]), [fj, setFj] = useState(20), [P, setP] = useState<Pottspurn[] | null>(null), [nuk, setNuk] = useState<string | null>(null), [svarad, setSvarad] = useState(false)
   // Samanburður
@@ -53,7 +54,7 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
   const [th, setTh] = useState('dingull'), [val, setVal] = useState<Val>(null), [hp, setHp] = useState<Spurn[] | null>(null)
   const skipta = (h: Ham) => { setHam(h); setP(null); setG(null); setTl(null); setOp(null); setHp(null); setGk(null); setGp(null); setVal(null); setTa(null); setOrd(null); setNuk(null) }
   // Slóðin og flipinn fylgjast að svo Til baka í vafranum virki.
-  useEffect(() => { const f = () => { const [, k, u] = location.hash.split('/'); if (k === 'upprifjun') skipta(HAMIR.some(([x]) => x === u) ? (u as Ham) : 'prof') }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
+  useEffect(() => { const f = () => { const [k, u] = location.hash.replace(/^#\/?/, '').split('/'); if (k === 'spjold') skipta('spjold'); else if (k === 'upprifjun') skipta(HAMIR.some(([x]) => x === u) ? (u as Ham) : 'prof') }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   const skraSvar = useCallback((q: string, rett: boolean) => setA((x) => { const n = { ...x, [q]: (rett ? 1 : 0) as 1 | 0 }; geymaArangur(n); return n }), [])
   const skra = useCallback((i: number, sv: boolean, rett: boolean) => { if (!P) return; setNuk(P[i].k); setSvarad(sv); if (sv) skraSvar(P[i].q, rett) }, [P, skraSvar])
   useEffect(() => { if (!G || G.svar === null || G.svar !== G.r[G.n][2] || G.n >= G.r.length) return; const id = setTimeout(() => setG((g) => g && { ...g, n: g.n + 1, svar: null }), 1100); return () => clearTimeout(id) }, [G])
@@ -69,6 +70,9 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
         <div className="kaflaval">{PKAFLAR.map((k) => { const S = POTTUR.filter((s) => s.k === k), n = S.filter((s) => a[s.q] === 1).length; return <button key={k} type="button" aria-pressed={valdir.includes(k)} onClick={() => setValdir(valdir.includes(k) ? valdir.filter((x) => x !== k) : [...valdir, k])}><span>{nafnKafla(k)}</span><i><u style={{ width: `${(n / S.length) * 100}%` }} /></i></button> })}</div>
         <p className="smatt">Þú hefur svarað {kann} af {POTTUR.length} rétt. Stikan sýnir hvern kafla.</p>{vill.length > 0 && <div className="takkar"><button type="button" onClick={() => setP(stokka(vill).slice(0, 40))}>Æfa villurnar ({vill.length})</button></div>}</>
     }
+  } else if (ham === 'spjold') {
+    svid = <Kroppur valid={null} nofn={false} />
+    blad = <Spjold />
   } else if (ham === 'glosur') {
     lyk += `${gk ?? ''}${!!gp}`; svid = <Kroppur valid={gk ? LIFKAFLA[gk] ?? null : null} nofn={false} />
     blad = gp ? <><p className="undirtitill">{nafnKafla(gk!)}</p><Prof spurningar={gp} onStada={(i, sv, rett) => { if (sv) skraSvar(gp[i].q, rett) }} /><div className="takkar"><button type="button" onClick={() => setGp(null)}>Aftur í glósurnar</button></div></>

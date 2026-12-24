@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 
 interface Bod extends Event { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
 let bod: Bod | null = null
-/** Heildarstærð efnisins í MB. */
-const STAERD = 26
 const hlusta = new Set<() => void>()
 const app = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true
 
@@ -18,7 +16,7 @@ export function raesaApp() {
 
 /** Setja upp sem app og sækja allt efnið svo það virki án nets. */
 export function Uppsetning() {
-  const [opid, setOpid] = useState(false), [, tik] = useState(0), [st, setSt] = useState<{ n: number; af: number; villa?: boolean } | null>(null), [saeki, setSaeki] = useState(false)
+  const [opid, setOpid] = useState(false), [, tik] = useState(0), [st, setSt] = useState<{ n: number; af: number; mb?: number; villa?: boolean } | null>(null), [saeki, setSaeki] = useState(false)
   useEffect(() => { const f = () => tik((n) => n + 1); hlusta.add(f); return () => { hlusta.delete(f) } }, [])
   useEffect(() => {
     if (!opid || !('serviceWorker' in navigator)) return
@@ -37,7 +35,7 @@ export function Uppsetning() {
           {bod ? <button type="button" className="adal" onClick={async () => { await bod?.prompt(); await bod?.userChoice; bod = null; tik((n) => n + 1) }}>Setja upp</button>
             : <p>{ios ? 'Opnaðu síðuna í Safari, ýttu á deilihnappinn og veldu „Bæta á heimaskjá“.' : 'Opnaðu valmynd vafrans og veldu „Setja upp“ eða „Bæta á heimaskjá“.'}</p>}</>}
         <h2>Nota án nets</h2>
-        {buid ? <p>Allt efnið er komið í tækið.</p> : <><p>Allir kaflar og líkön, um {STAERD} MB.</p>
+        {buid ? <p>Allt efnið er komið í tækið.</p> : <><p>Allir kaflar og líkön{st?.mb ? `, um ${st.mb} MB` : ''}.</p>
           {st && saeki && <i className="appmaelir"><u style={{ width: `${(st.n / st.af) * 100}%` }} /></i>}
           {st?.villa && <p>Niðurhalið stöðvaðist. Reyndu aftur, það heldur áfram þar sem frá var horfið.</p>}
           <button type="button" disabled={saeki || !st} onClick={() => { setSaeki(true); navigator.serviceWorker.getRegistration().then((r) => r?.active?.postMessage('allt')) }}>{saeki && st ? `Sæki ${Math.round((st.n / st.af) * 100)}%` : 'Sækja allt'}</button></>}

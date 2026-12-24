@@ -11,14 +11,19 @@ import { SAEKJA } from './heim/forsott'
 import { Heimildagluggi } from './components/Smatt'
 import { Villuvorn } from './svid/Hledsla'
 import Glosur from './glosur/Glosur'
-import { Heimildir, Profun } from './heim/Profun'
-
+import { Heimildir } from './heim/Profun'
 
 const SVID = Object.fromEntries(Object.entries(SAEKJA).map(([s, f]) => [s, lazy(f)]))
-/** Eldri kaflarnir, einn flipi í einu í stað eins langs skrunvegar. */
 const FLIPAR: Record<string, [string, () => ReactNode][]> = {
-  spjold: [['Æfingaspjöld', () => <Profun />]],
   heimildir: [['Heimildir', () => <Heimildir />]],
+}
+/** Gamlar slóðir vísa á nýja staðinn svo bókamerki og eldri tenglar brotni ekki. */
+const UMBEINING: Record<string, string> = {
+  mitosa: 'frumuskipting',
+  meiosa: 'frumuskipting',
+  hormon: 'bris',
+  blodsykur: 'bris',
+  spjold: 'upprifjun',
 }
 const lesa = () => location.hash.replace(/^#\/?/, '').split('/')
 
@@ -36,11 +41,12 @@ function Lestur({ slod, flipi, heim }: { slod: string; flipi: number; heim: () =
 }
 
 function Sida() {
-  const [[slod, undir], setSlod] = useState(lesa)
+  const [[rawSlod, undir], setSlod] = useState(lesa)
+  const slod = UMBEINING[rawSlod] ?? rawSlod
   useEffect(() => { const f = () => setSlod(lesa()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   useEffect(() => {
     const k = KAFLAR.flatMap((h) => h.k).find((x) => x.slod === slod)
-    document.title = k ? `${k.nafn} | Líkaminn` : 'Líkaminn'
+    document.title = k ? `${k.nafn} | Líkaminn` : slod === 'heimildir' ? 'Heimildir | Líkaminn' : 'Líkaminn'
     document.body.style.cursor = ''
     if (slod === 'heimildir' && undir) requestAnimationFrame(() => { const e = document.getElementById(`heimild-${undir}`); e?.scrollIntoView({ block: 'center' }); e?.classList.add('bent') })
     else scrollTo(0, 0)

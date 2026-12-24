@@ -1,57 +1,10 @@
-import { useEffect, useState } from 'react'
-import { H, Kafli } from '../components/Smatt'
+import { Kafli } from '../components/Smatt'
 import { REFS } from '../data/refs'
-import { SPJOLD } from '../data/prof'
-
-const LYKILL = 'liffaerin-spjold'
-type Stada = Record<string, 'kann' | 'aefa'>
-const lesa = (): Stada => { try { return JSON.parse(localStorage.getItem(LYKILL) ?? '{}') } catch { return {} } }
-const EFNI = [...new Set(SPJOLD.map((s) => s.efni))]
-
-export function Profun() {
-  const [efni, setEfni] = useState('Allt')
-  const [k, setK] = useState(0)
-  const [syna, setSyna] = useState(false)
-  const [stada, setStada] = useState<Stada>(lesa)
-  useEffect(() => { try { localStorage.setItem(LYKILL, JSON.stringify(stada)) } catch { /* geymsla lokuð */ } }, [stada])
-  const bunki = efni === 'Allt' ? SPJOLD : efni === 'Æfa betur' ? SPJOLD.filter((s) => stada[s.sp] === 'aefa') : SPJOLD.filter((s) => s.efni === efni)
-  const s = bunki.length ? bunki[k % bunki.length] : undefined
-  const kann = SPJOLD.filter((x) => stada[x.sp] === 'kann').length
-  const velja = (e: string) => { setEfni(e); setK(0); setSyna(false) }
-  const meta = (m: 'kann' | 'aefa') => {
-    if (!s) return
-    // Í bunkanum „Æfa betur“ hverfur spjald sem nemandi kann, svo næsta spjald fær sama sæti.
-    const hverfur = efni === 'Æfa betur' && m === 'kann'
-    setStada({ ...stada, [s.sp]: m })
-    setSyna(false)
-    setK(hverfur ? k % Math.max(1, bunki.length - 1) : (k + 1) % bunki.length)
-  }
-  return (
-    <Kafli id="aefing" titill="Æfingaspjöld" inngangur={<>{SPJOLD.length} stutt dæmi þar sem þú þarft að tengja saman það sem þú kannt. Svaraðu í huganum, snúðu svo spjaldinu og flettu upp á blaðsíðunni ef þú ert í vafa.</>}>
-      <div className="val vefst" role="group" aria-label="Efni">
-        {['Allt', ...EFNI, 'Æfa betur'].map((e) => <button key={e} type="button" aria-pressed={e === efni} onClick={() => velja(e)}>{e}</button>)}
-      </div>
-      <div className="framvinda"><progress max={SPJOLD.length} value={kann} aria-label="Spjöld sem þú kannt" /><span>Þú kannt {kann} af {SPJOLD.length}</span></div>
-      {s ? (
-        <div className="aefispjald">
-          <p className="teljari">{s.efni}, spjald {(k % bunki.length) + 1} af {bunki.length}</p>
-          <h3>{s.sp}</h3>
-          <div aria-live="polite">
-            {syna && <p className="svar">{s.svar} <H b={s.bls} /></p>}
-          </div>
-          <div className="takkar">
-            {syna ? <><button type="button" onClick={() => meta('aefa')}>Æfa betur</button><button type="button" className="adal" onClick={() => meta('kann')}>Kann þetta</button></> : <button type="button" className="adal" onClick={() => setSyna(true)}>Sýna svar</button>}
-          </div>
-        </div>
-      ) : <p className="aefispjald">Engin spjöld í bunkanum. Merktu spjald með „Æfa betur“ til að safna því hér.</p>}
-    </Kafli>
-  )
-}
 
 export function Heimildir() {
   const hopar = [['bok', 'Kennslubók'], ['grein', 'Greinar, staðfestar í Scite'], ['gogn', 'Líkön og gögn']] as const
   return (
-    <Kafli id="heimildir" titill="Heimildir" inngangur="Efnið er úr kennslubókinni. Það sem ekki er þar er úr greinum sem voru staðfestar í Scite. Engin þeirra var merkt afturkölluð þegar þær voru athugaðar 23. desember 2026.">
+    <Kafli id="heimildir" titill="Heimildir og leyfi" inngangur="Efnið er úr kennslubókinni. Það sem ekki er þar er úr greinum sem voru staðfestar í Scite. Engin þeirra var merkt afturkölluð þegar þær voru athugaðar.">
       {hopar.map(([t, h]) => (
         <div key={t} className="heimildir">
           <h3>{h}</h3>

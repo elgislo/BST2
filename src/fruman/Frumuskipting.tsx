@@ -7,8 +7,18 @@ import { Prof, type Spurn } from '../svid/Prof'
 import MeiosaSena, { kynfrumur, mei, VIDMID } from './MeiosaSena'
 import MitosaSena, { LITN, timi } from './MitosaSena'
 
-type Ham = 'fylgja' | 'kyn' | 'saman' | 'prof'
-const FASAR: { t: string; s: string; fra: number; x: string; b: string }[] = [
+type Ham = 'mitosa' | 'meiosa' | 'kyn' | 'saman' | 'prof'
+const HAMIR: [Ham, string][] = [['mitosa', 'Mítósa'], ['meiosa', 'Meiósa'], ['kyn', 'Búa til kynfrumur'], ['saman', 'Mítósa eða meiósa'], ['prof', 'Prófa mig']]
+
+const MIT_FASAR: { t: string; fra: number; x: string }[] = [
+  { t: 'Interfasi', fra: 0, x: 'Fruman er ekki að skipta sér. Hún vex og afritar DNA-ið. Erfðaefnið sést sem flækja af litni innan kjarnahjúps.' },
+  { t: 'Prófasi', fra: 0.16, x: 'Litnið þéttist í litninga, hvern úr tveimur systurlitningsþráðum. Spóla myndast milli geislaskautanna og ýtir þeim hvoru að sínum enda. Loks leysast kjarnakorn og kjarnahjúpur upp.' },
+  { t: 'Metafasi', fra: 0.44, x: 'Þráðhöft litninganna raðast nákvæmlega í miðju spólunnar. Sú slétta heitir metafasaplata.' },
+  { t: 'Anafasi', fra: 0.57, x: 'Þráðhöftin klofna og systurlitningsþræðirnir dragast hvor að sínum enda. Spólan togar í þráðhaftið sjálft og því bognar litningurinn í V. Seint í anafasa fer umfrymið að skiptast.' },
+  { t: 'Telófasi', fra: 0.74, x: 'Litningarnir rakna upp í litni. Nýr kjarnahjúpur myndast um hvort safn, kjarnakorn birtast og spólan leysist upp.' },
+  { t: 'Tvær frumur', fra: 0.92, x: 'Örþræðir í skorunni hertu að uns umfrymið skiptist í tvennt. Frumurnar tvær hafa eins litninga.' },
+]
+const MEI_FASAR: { t: string; s: string; fra: number; x: string; b: string }[] = [
   { t: 'Interfasi', s: 'Interfasi', fra: 0, x: 'DNA-ið er afritað. Hver litningur verður tveir eins systurlitningsþræðir. Fruman er tvílitna, 2n.', b: '539' },
   { t: 'Prófasi I', s: 'Pró I', fra: 0.07, x: 'Samstæðir litningar parast, annar frá móður og hinn frá föður. Þræðir þeirra skiptast á bútum. Það heitir víxlun og gerist ekki í mítósu.', b: '539' },
   { t: 'Metafasi I', s: 'Meta I', fra: 0.3, x: 'Pörin raðast á miðjuna, samstæðir litningar hlið við hlið. Í mítósu raðast stakir litningar.', b: '539' },
@@ -24,11 +34,20 @@ const EGG: Record<number, string> = {
   1: 'Þessi fasi hefst fyrir fæðingu. Svo bíður eggmóðurfruman þar til eftir kynþroska.', 4: 'Skiptingin er mjög ójöfn. Önnur fruman fær mestallt umfrymið, hin verður skautfruma.',
   6: 'Hér stöðvast fruman og losnar þannig við egglos. Hún lýkur skiptingunni aðeins ef sáðfruma kemst inn.', 9: 'Eftir verður ein eggfruma og litlar skautfrumur. Fyrsta skautfruman skiptist ekki alltaf.',
 }
-const fasi = (p: number) => FASAR.reduce((r, f, i) => (p >= f.fra ? i : r), 0)
-const mitF = (p: number) => (p < 0.16 ? 'Interfasi' : p < 0.44 ? 'Prófasi' : p < 0.57 ? 'Metafasi' : p < 0.74 ? 'Anafasi' : p < 0.92 ? 'Telófasi' : 'Tvær frumur')
-const HORN: Horn = { fra: [1.2, 1.1, 21], a: [0, -0.75, 0] }, NAER: Horn = { fra: [0.5, 0.5, 10.5], a: [0, -0.1, 0] }, SAMAN: Horn = { fra: [0.4, 0, 21], a: [0, -0.8, 0] }
+const mitFasi = (p: number) => MIT_FASAR.reduce((r, f, i) => (p >= f.fra ? i : r), 0)
+const meiFasi = (p: number) => MEI_FASAR.reduce((r, f, i) => (p >= f.fra ? i : r), 0)
+const HORN_MIT: Horn = { fra: [1.5, 3.2, 17], a: [0, 0, 0] }
+const HORN_MEI: Horn = { fra: [1.2, 1.1, 21], a: [0, -0.75, 0] }
+const NAER: Horn = { fra: [0.5, 0.5, 10.5], a: [0, -0.1, 0] }
+const SAMAN: Horn = { fra: [0.4, 0, 21], a: [0, -0.8, 0] }
 
-const S = (p: number, i: number, o: string[]): [Spurn, number] => [{ q: 'Hvaða fasi er á myndinni?', o: [FASAR[i].t, ...o], x: FASAR[i].x, b: FASAR[i].b }, p]
+function nyrMitFasi() {
+  const n = [0, 1, 2, 3, 4].filter((x) => x !== mitFasi(timi.p)), v = n[Math.floor(Math.random() * n.length)], a = MIT_FASAR[v].fra, b = MIT_FASAR[v + 1].fra
+  timi.p = a + (b - a) * (v === 1 ? 0.55 + Math.random() * 0.2 : 0.45 + Math.random() * 0.2)
+  timi.spilar = false
+}
+
+const S = (p: number, i: number, o: string[]): [Spurn, number] => [{ q: 'Hvaða fasi er á myndinni?', o: [MEI_FASAR[i].t, ...o], x: MEI_FASAR[i].x, b: MEI_FASAR[i].b }, p]
 const T = (q: string, o: string[], x: string, b: string, p = 1): [Spurn, number] => [{ q, o, x, b }, p]
 const SP: [Spurn, number][] = [
   S(0.27, 1, ['Prófasi II', 'Metafasi I', 'Interfasi']), S(0.35, 2, ['Metafasi II', 'Anafasi I', 'Prófasi I']), S(0.45, 3, ['Anafasi II', 'Telófasi I', 'Metafasi I']), S(0.69, 6, ['Metafasi I', 'Anafasi II', 'Prófasi II']), S(0.78, 7, ['Anafasi I', 'Telófasi II', 'Metafasi II']),
@@ -41,35 +60,75 @@ const SP: [Spurn, number][] = [
   T('Hvað eru samstæðir litningar?', ['Litningar með sömu gen, einn frá hvoru foreldri', 'Tveir eins þræðir á sama þráðhafti', 'Litningar í tveimur systurfrumum', 'Tveir X-litningar'], 'Genin eru í sömu röð en útgáfur þeirra geta verið ólíkar. Tveir eins þræðir á sama þráðhafti eru systurlitningsþræðir.', '537', 0.28),
 ]
 const ANNAR = [['#8a5cf0', '#c05cf0'], ['#3fae5a', '#8fbe3a']]
-/** Litningar kynfrumu sem litaðar stikur. */
 function Kyn({ g, hinn, staerd = 44 }: { g: number[]; hinn?: number[]; staerd?: number }) {
-  const lit = (k: number, f: number) => LITN[k * 2 + f].c, r = (x: number, k: number, a: string, b: string) => { const h = k ? 17 : 27; return <g key={x}><clipPath id={`k${x}${a.slice(1)}${b.slice(1)}`}><rect x={x} y={22 - h / 2} width="6" height={h} rx="3" /></clipPath><g clipPath={`url(#k${x}${a.slice(1)}${b.slice(1)})`}><rect x={x} y={22 - h / 2} width="6" height={h * 0.74} fill={b === a ? a : a} /><rect x={x} y={22 - h / 2 + h * 0.74} width="6" height={h * 0.26} fill={b} /></g></g> }
+  const lit = (k: number, f: number) => LITN[k * 2 + f].c, r = (x: number, k: number, a: string, b: string) => { const h = k ? 17 : 27; return <g key={x}><clipPath id={`k${x}${a.slice(1)}${b.slice(1)}`}><rect x={x} y={22 - h / 2} width="6" height={h} rx="3" /></clipPath><g clipPath={`url(#k${x}${a.slice(1)}${b.slice(1)})`}><rect x={x} y={22 - h / 2} width="6" height={h * 0.74} fill={a} /><rect x={x} y={22 - h / 2 + h * 0.74} width="6" height={h * 0.26} fill={b} /></g></g> }
   return <svg width={staerd} height={staerd} viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="rgba(150,90,200,.18)" stroke="rgba(230,190,255,.6)" />{r(hinn ? 8 : 13, 0, lit(0, g[0]), lit(0, g[1]))}{r(hinn ? 24 : 25, 1, lit(1, g[2]), lit(1, g[3]))}{hinn && <>{r(15, 0, ANNAR[hinn[0]][0], ANNAR[hinn[1]][0])}{r(31, 1, ANNAR[hinn[2]][1], ANNAR[hinn[3]][1])}</>}</svg>
 }
 const Samstilling = () => { useFrame(() => { timi.spilar = false; timi.p = mei.p }, -1); return null }
 
-export default function Meiosa({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('fylgja'), [p, setP] = useState(0), [spilar, setSpilar] = useState(true), [egg, setEgg] = useState(false)
+const lesaHam = (): Ham => {
+  const [k, u] = location.hash.replace(/^#\/?/, '').split('/')
+  if (k === 'meiosa') return 'meiosa'
+  if (k === 'mitosa') return 'mitosa'
+  return HAMIR.some(([x]) => x === u) ? (u as Ham) : 'mitosa'
+}
+
+export default function Frumuskipting({ heim }: { heim: () => void }) {
+  const [ham, setHam] = useState<Ham>(lesaHam)
+  const [pm, setPm] = useState(0), [spilarM, setSpilarM] = useState(true)
+  const [p, setP] = useState(0), [spilar, setSpilar] = useState(true), [egg, setEgg] = useState(false)
+  const [profGerd, setProfGerd] = useState<'meiosa' | 'mitosa'>('meiosa')
+  const [q, setQ] = useState({ rett: 0, alls: 0, svar: -1 })
   const [val, setVal] = useState({ snua: [0, 0], vixl: [false, false] }), [fundnar, setFundnar] = useState<string[]>([]), [valin, setValin] = useState<number[] | null>(null), [ok, setOk] = useState<number[] | null>(null)
-  useEffect(() => { const id = setInterval(() => { setP(mei.p); setSpilar(mei.spilar) }, 60); return () => { clearInterval(id); mei.hand = false } }, [])
+
+  const spilaM = (v: boolean) => { if (v && timi.p >= 0.999) timi.p = 0; timi.spilar = v; setSpilarM(v) }
   const spila = (v: boolean) => { if (v && mei.p >= 0.999) mei.p = 0; mei.spilar = v; setSpilar(v) }
   const nyKyn = (v = val) => { Object.assign(mei, { p: VIDMID, spilar: false, hand: true, egg: false, snua: [...v.snua], vixl: [...v.vixl], radad: [1, 1, 1, 1].map(() => (Math.random() < 0.5 ? -1 : 1)) }); setVal(v); setValin(null); setOk(null); setP(VIDMID) }
-  const skipta = (h: Ham) => {
-    setHam(h); Object.assign(mei, { hand: false, egg: false, snua: [0, 0], vixl: [true, true], radad: [1, 1, 1, 1] }); setEgg(false)
-    if (h === 'kyn') { setFundnar([]); mei.kx = [0, 0]; nyKyn({ snua: [0, 0], vixl: [false, false] }) } else { mei.p = 0; spila(h !== 'prof') }
+
+  const stillaHam = (h: Ham) => {
+    setHam(h); setQ({ rett: 0, alls: 0, svar: -1 })
+    Object.assign(mei, { hand: false, egg: false, snua: [0, 0], vixl: [true, true], radad: [1, 1, 1, 1] }); setEgg(false)
+    if (h === 'mitosa') { timi.p = 0; spilaM(true) }
+    else if (h === 'kyn') { setFundnar([]); mei.kx = [0, 0]; nyKyn({ snua: [0, 0], vixl: [false, false] }) }
+    else if (h === 'prof') { mei.p = 0; spila(false); setProfGerd('meiosa') }
+    else { mei.p = 0; spila(true) }
   }
-  useEffect(() => { mei.hand = false; mei.egg = false; mei.snua = [0, 0]; mei.vixl = [true, true]; mei.radad = [1, 1, 1, 1]; mei.p = 0; mei.spilar = true }, [])
-  const i = fasi(p), f = FASAR[i], buid = ham === 'kyn' && p >= 0.999
+
+  useEffect(() => {
+    timi.p = 0; timi.spilar = true
+    mei.hand = false; mei.egg = false; mei.snua = [0, 0]; mei.vixl = [true, true]; mei.radad = [1, 1, 1, 1]; mei.p = 0; mei.spilar = true
+    const id = setInterval(() => { setPm(timi.p); setSpilarM(timi.spilar); setP(mei.p); setSpilar(mei.spilar) }, 60)
+    return () => { clearInterval(id); mei.hand = false }
+  }, [])
+  useEffect(() => {
+    const f = () => { const [k] = location.hash.replace(/^#\/?/, '').split('/'); if (k === 'frumuskipting' || k === 'mitosa' || k === 'meiosa') stillaHam(lesaHam()) }
+    addEventListener('hashchange', f); return () => removeEventListener('hashchange', f)
+  }, [])
+
+  const im = mitFasi(pm), fm = MIT_FASAR[im]
+  const i = meiFasi(p), f = MEI_FASAR[i], buid = ham === 'kyn' && p >= 0.999
   const nu = useMemo(() => (buid ? kynfrumur() : []), [buid])
   useEffect(() => { if (nu.length) setFundnar((x) => [...new Set([...x, ...nu.map((g) => g.join(''))])]) }, [nu])
   const setja = (v: typeof val) => { if (mei.p > VIDMID + 0.01) return; mei.snua = [...v.snua]; mei.vixl = [...v.vixl]; setVal(v) }
-  const stika = (
-    <div className="timalina meiosa">
-      <input type="range" min="0" max="1" step="0.001" value={p} aria-label="Framvinda meiósu" aria-valuetext={f.t} onChange={(e) => { mei.p = +e.target.value; setP(mei.p); spila(false) }} />
-      <div>{FASAR.map((x, j) => <button key={x.t} type="button" aria-pressed={i === j} title={x.t} style={{ width: `${((FASAR[j + 1]?.fra ?? 1) - x.fra) * 100}%` }} onClick={() => { mei.p = x.fra + 0.001; spila(true) }}>{x.s}</button>)}</div>
+
+  const mitStika = (
+    <div className="timalina">
+      <input type="range" min="0" max="1" step="0.001" value={pm} aria-label="Framvinda mítósu" aria-valuetext={fm.t} onChange={(e) => { timi.p = +e.target.value; setPm(timi.p); spilaM(false) }} />
+      <div>{MIT_FASAR.map((x, j) => <button key={x.t} type="button" aria-pressed={im === j} style={{ width: `${((MIT_FASAR[j + 1]?.fra ?? 1) - x.fra) * 100}%` }} onClick={() => { timi.p = x.fra + 0.001; spilaM(true) }}>{x.t}</button>)}</div>
     </div>
   )
-  const blad = ham === 'fylgja' ? (
+  const meiStika = (
+    <div className="timalina meiosa">
+      <input type="range" min="0" max="1" step="0.001" value={p} aria-label="Framvinda meiósu" aria-valuetext={f.t} onChange={(e) => { mei.p = +e.target.value; setP(mei.p); spila(false) }} />
+      <div>{MEI_FASAR.map((x, j) => <button key={x.t} type="button" aria-pressed={i === j} title={x.t} style={{ width: `${((MEI_FASAR[j + 1]?.fra ?? 1) - x.fra) * 100}%` }} onClick={() => { mei.p = x.fra + 0.001; spila(true) }}>{x.s}</button>)}</div>
+    </div>
+  )
+
+  const svarad = q.svar >= 0
+  const blad = ham === 'mitosa' ? (
+    <><h2>{fm.t}</h2><p className="meginmal">{fm.x} <H b="59" /></p>
+      <p className="smatt">Hér eru teiknaðir fjórir litningar svo hægt sé að fylgja þeim. Líkamsfrumur manna hafa 46. <H b="55" /></p></>
+  ) : ham === 'meiosa' ? (
     <><div className="valkostir i-rod" role="group" aria-label="Kynfrumur"><button type="button" aria-pressed={!egg} onClick={() => { mei.egg = false; setEgg(false) }}>Sáðfrumur</button><button type="button" aria-pressed={egg} onClick={() => { mei.egg = true; setEgg(true) }}>Eggfruma</button></div>
       <h2>{f.t}</h2><p className="meginmal">{f.x} <H b={f.b} /></p>{egg && EGG[i] && <p className="meginmal">{EGG[i]} <H b="546" /></p>}
       <p className="smatt">Rautt og appelsínugult er frá móður, blátt og grænt frá föður. Fjórir litningar eru teiknaðir í stað 46.</p></>
@@ -92,16 +151,36 @@ export default function Meiosa({ heim }: { heim: () => void }) {
     <><h2>Hvað er ólíkt?</h2><table className="berasaman"><thead><tr><th /><th>Mítósa</th><th>Meiósa</th></tr></thead><tbody>
       {[['Hvar', 'líkamsfrumur', 'kynkirtlar'], ['Skiptingar', '1', '2'], ['Pörun og víxlun', 'nei', 'já'], ['Frumur', '2', '4'], ['Litningar', '46, 2n', '23, n'], ['Erfðaefni', 'eins', 'ólíkt']].map((r) => <tr key={r[0]}><th>{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}
     </tbody></table><p className="smatt">Dragðu stikuna og berðu saman. <H b="59, 537, 539" /></p></>
-  ) : <Prof spurningar={SP.map((x) => x[0])} onStada={(n) => { mei.spilar = false; mei.p = SP[n][1] }} />
+  ) : (
+    <>
+      <div className="valkostir i-rod" role="group" aria-label="Prófgerð">
+        <button type="button" aria-pressed={profGerd === 'meiosa'} onClick={() => setProfGerd('meiosa')}>Spurningar</button>
+        <button type="button" aria-pressed={profGerd === 'mitosa'} onClick={() => { setProfGerd('mitosa'); setQ({ rett: 0, alls: 0, svar: -1 }); nyrMitFasi(); setPm(timi.p) }}>Hvaða fasi? (Mítósa)</button>
+      </div>
+      {profGerd === 'meiosa' ? (
+        <Prof spurningar={SP.map((x) => x[0])} onStada={(n) => { mei.spilar = false; mei.p = SP[n][1] }} />
+      ) : (
+        <><p className="talning">{q.rett} af {q.alls} rétt</p><h2>Hvaða fasi er þetta?</h2>
+          <div className="valkostir">{MIT_FASAR.slice(0, 5).map((k, j) => <button key={k.t} type="button" disabled={svarad} className={svarad && j === im ? 'svar-rett' : q.svar === j ? 'svar-rangt' : ''} onClick={() => setQ({ rett: q.rett + (j === im ? 1 : 0), alls: q.alls + 1, svar: j })}>{k.t}</button>)}</div>
+          {svarad && <><p className="meginmal">{fm.x} <H b="59" /></p><div className="takkar"><button type="button" className="adal" onClick={() => { nyrMitFasi(); setPm(timi.p); setQ({ ...q, svar: -1 }) }}>Næsta</button></div></>}</>
+      )}
+    </>
+  )
+
+  const synaMit = ham === 'mitosa' || (ham === 'prof' && profGerd === 'mitosa')
+  const horn = synaMit ? HORN_MIT : ham === 'saman' ? SAMAN : ham === 'kyn' && p <= VIDMID + 0.005 ? NAER : HORN_MEI
   return (
-    <Leiksvid titill="Meiósa" heim={heim} ham={ham} hamir={[['fylgja', 'Fylgjast með'], ['kyn', 'Búa til kynfrumur'], ['saman', 'Mítósa eða meiósa'], ['prof', 'Prófa mig']]} onHam={skipta} blad={blad}
-      lykill={ham === 'fylgja' ? `f${i}` : ham === 'kyn' ? `k${p <= VIDMID + 0.005}${buid ? 'b' : i}${!!ok}` : ham}
-      nidri={(ham === 'fylgja' || ham === 'saman') && stika}
-      stillingar={(ham === 'fylgja' || ham === 'saman') && <button type="button" onClick={() => spila(!spilar)}>{spilar ? 'Stöðva' : p >= 0.999 ? 'Spila aftur' : 'Spila'}</button>}>
-      <Strigi horn={ham === 'saman' ? SAMAN : ham === 'kyn' && p <= VIDMID + 0.005 ? NAER : HORN} hlidrun={ham === 'saman' ? 0.13 : 0.12} ljomi={0.35} min={5} lysing="Þrívíð fruma sem skiptir sér tvisvar">
-        {ham === 'saman' ? <><Samstilling /><group position={[0, 2.55, 0]} scale={0.62}><MitosaSena /></group><group position={[0, -2.15, 0]} scale={0.5}><MeiosaSena merki={false} /></group>
-          <Merki position={[-3.6, 4.2, 0]} texti="" breyta={(e) => { e.textContent = `Mítósa: ${mitF(mei.p)}` }} /><Merki position={[-3.6, 0.2, 0]} texti="" breyta={(e) => { e.textContent = `Meiósa: ${FASAR[fasi(mei.p)].t}` }} /></>
-          : <MeiosaSena key={ham} merki={ham !== 'prof'} onPar={ham === 'kyn' && p <= VIDMID + 0.005 ? (k) => setja({ ...val, snua: val.snua.map((x, j) => (j === k ? 1 - x : x)) }) : undefined} />}
+    <Leiksvid titill="Frumuskipting" heim={heim} ham={ham} hamir={HAMIR} onHam={(h) => { location.hash = `/frumuskipting/${h}` }} blad={blad}
+      lykill={ham === 'mitosa' ? `m${im}` : ham === 'meiosa' ? `f${i}` : ham === 'kyn' ? `k${p <= VIDMID + 0.005}${buid ? 'b' : i}${!!ok}` : ham === 'prof' ? `p${profGerd}${q.alls}` : ham}
+      nidri={ham === 'mitosa' ? mitStika : (ham === 'meiosa' || ham === 'saman') && meiStika}
+      stillingar={ham === 'mitosa' ? <button type="button" onClick={() => spilaM(!spilarM)}>{spilarM ? 'Stöðva' : pm >= 0.999 ? 'Spila aftur' : 'Spila'}</button>
+        : (ham === 'meiosa' || ham === 'saman') && <button type="button" onClick={() => spila(!spilar)}>{spilar ? 'Stöðva' : p >= 0.999 ? 'Spila aftur' : 'Spila'}</button>}>
+      <Strigi horn={horn} hlidrun={ham === 'saman' ? 0.13 : synaMit ? 0.1 : 0.12} ljomi={0.35} min={5} lysing={synaMit ? 'Þrívíð fruma sem skiptir sér með mítósu' : 'Þrívíð fruma sem skiptir sér með meiósu'}>
+        {synaMit ? <MitosaSena /> : ham === 'saman' ? (
+          <><Samstilling /><group position={[0, 2.55, 0]} scale={0.62}><MitosaSena /></group><group position={[0, -2.15, 0]} scale={0.5}><MeiosaSena merki={false} /></group>
+            <Merki position={[-3.6, 4.2, 0]} texti="" breyta={(e) => { e.textContent = `Mítósa: ${MIT_FASAR[mitFasi(mei.p)].t}` }} />
+            <Merki position={[-3.6, 0.2, 0]} texti="" breyta={(e) => { e.textContent = `Meiósa: ${MEI_FASAR[meiFasi(mei.p)].t}` }} /></>
+        ) : <MeiosaSena key={ham} merki={ham !== 'prof'} onPar={ham === 'kyn' && p <= VIDMID + 0.005 ? (k) => setja({ ...val, snua: val.snua.map((x, j) => (j === k ? 1 - x : x)) }) : undefined} />}
       </Strigi>
     </Leiksvid>
   )

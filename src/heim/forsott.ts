@@ -8,10 +8,9 @@ export const SAEKJA: Record<string, Kafli> = {
   blodras: () => import('../blodras/Blodras'),
   himna: () => import('../fruman/Himna'),
   kirtlar: () => import('../hormon/Hormonar'),
-  hormon: () => import('../bris/Blodsykur'),
   ensim: () => import('../melting/Ensim'),
   varnir: () => import('../vornir/Varnir'),
-  meiosa: () => import('../fruman/Meiosa'),
+  frumuskipting: () => import('../fruman/Frumuskipting'),
   melting: () => import('../melting/Melting'),
   nyrun: () => import('../nyru/Nyrun'),
   ondun: () => import('../ondun/Ondun'),
@@ -30,13 +29,12 @@ export const SAEKJA: Record<string, Kafli> = {
   jafnvaegi: () => import('../jafnvaegi/Jafnvaegi'),
   vefir: () => import('../vefir/Vefir'),
   hudin: () => import('../hudin/Hudin'),
-  mitosa: () => import('../fruman/Mitosa'),
 }
 /** Líkönin sem fyrsti flipi hvers kafla notar. */
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
 const LIKON: Record<string, string[]> = {
   grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'],
-  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], hormon: ['liffaeri', 'likami'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], fruman: ['fruma'], vefir: ['vefjakubbar'],
+  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], fruman: ['fruma'], vefir: ['vefjakubbar'],
 }
 const buid = new Set<string>()
 /** Byrjar að sækja kafla um leið og músin fer yfir hann eða fingur snertir hann. */
