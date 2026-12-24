@@ -27,3 +27,7 @@ if vill('fentanyl'):
     # μ-ópíóíðviðtaki úr mönnum með fentanýli og G-próteini, 8EF5. Lega í himnu úr OPM.
     A = upp(lesa('opm_8ef5.pdb')); print('KEDJUR', {k: sum(a[2] == k for a in A) for k in sorted(set(a[2] for a in A))}, '7V7', sum(a[1] == '7V7' for a in A))
     gera('fentanyl', [a for a in A if a[2] == 'R' and (a[5] or a[1] == '7V7')], lambda a: a[1] == '7V7', fylgja=gprot(A, 'A', 'BC'))
+if vill('metamfetamin'):
+    # Dópamínferja úr ávaxtaflugu með metamfetamíni, 4XP6. Engin bygging er til úr mönnum. Lega í himnu úr OPM.
+    A = [a for a in lesa('4XP6.cif') if a[2] == 'A']; B = [a for a in upp(lesa('opm_4xp6.pdb')) if a[2] == 'A' and a[5]]; print('B40', sum(a[1] == 'B40' for a in A), len(B))
+    A = [a for a in A if a[5] or a[1] == 'B40']; gera('metamfetamin', leggja(A, B), lambda a: a[1] == 'B40', hyrn=24000, fram=0.4, auka=60)
