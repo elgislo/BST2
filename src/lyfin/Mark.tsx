@@ -18,6 +18,8 @@ export interface MarkStill {
   uti?: string; inni?: string
   /** Hæð myndarinnar á sviðinu, miðja ganganna og hve stór hluti kemst framhjá lyfinu. */
   y?: number; gangur?: number; leki?: number
+  /** G-próteinið dregur úr boðefninu inni í frumunni í stað þess að auka það. */
+  deyfir?: boolean
 }
 const SAMEINDIR = import.meta.glob<{ default: { lyf: Sameind; vasi: P3; kassi: [P3, P3] } }>('../data/mork/*.json', { eager: true })
 const lerp = THREE.MathUtils.lerp
@@ -104,7 +106,7 @@ function Gprotein({ g, m, L, T }: { g: Record<string, THREE.BufferGeometry>; m: 
     al.current?.position.set((1 - s) * 0.9 + k * 1.9, (1 - s) * -0.9 + 0.05 * Math.sin(t * 1.3), k * 0.4); be.current?.position.set((1 - s) * -0.3 - k * 0.5, (1 - s) * -1 + 0.05 * Math.cos(t * 1.1), 0)
   })
   return <><group ref={al}><mesh geometry={g.galfa} material={ea} raycast={() => null} /><Merki position={[0.9, -2.9, 1]} hlid={60} texti="G-prótein" flokkur="lina" /></group><group ref={be}><mesh geometry={g.gbeta} material={eb} raycast={() => null} /></group>
-    <Agnir n={46} litur={m.inn[0]} ljos={1} f={(i, t, o) => { const u = (slembi(i) + t * 0.22) % 1; if (slembi(i, 6) > fer.current) return false; const a = (slembi(i, 1) - 0.35) * 2.2; o.position.set(3 + Math.sin(a) * u * 2.2, -2 - Math.cos(a) * u * 2.6, 0.8 + slembi(i, 2) * 0.8); o.rotation.set(t, i, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }}><octahedronGeometry args={[0.1, 0]} /></Agnir></>
+    <Agnir n={46} litur={m.inn[0]} ljos={1} f={(i, t, o) => { const u = (slembi(i) + t * 0.22) % 1; if (slembi(i, 6) > (m.deyfir ? 1 - 0.85 * L.current * mjuk(2, 3.6, T.current) : fer.current)) return false; const a = (slembi(i, 1) - 0.35) * 2.2; o.position.set(3 + Math.sin(a) * u * 2.2, -2 - Math.cos(a) * u * 2.6, 0.8 + slembi(i, 2) * 0.8); o.rotation.set(t, i, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }}><octahedronGeometry args={[0.1, 0]} /></Agnir></>
 }
 /** Boðefni líkamans sest í vasann og sendir boð. Með lyfi er sætið upptekið. */
 function Bodefni({ m, V, L }: Hluti) {

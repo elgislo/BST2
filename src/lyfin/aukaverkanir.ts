@@ -8,6 +8,8 @@ export interface Aukaverkun {
   /** Texti í stað „x af 100“, til dæmis „Færri en 5 af 1.000“. */
   tala?: string
   hopur?: string; rh?: string[]
+  /** Nafn á lyfjahópnum ef tölurnar eiga við fleiri lyf en þetta eina. */
+  heiti?: string
   /** Fyrirsögn og skýring. Ef þær vantar kemur textinn úr AHRIF færslunni kort. */
   h?: string; x?: string; b?: string; r?: string[]
   /** Gengur þetta yfir? */
@@ -20,6 +22,7 @@ type P3 = [number, number, number]
 const MUNN: P3 = [0.05, 6, 0.75], HOFUD: P3 = [0.1, 7.25, 0.7], MAGI: P3 = [0.5, 2.6, 0.8], KVID: P3 = [0, 1, 0.9], ENNI: P3 = [0, 7.45, 0.75], LAERI: P3 = [0.85, -2.6, 0.5]
 const FANGAR = '200 karlar á aldrinum 16 til 25 ára í fangelsi, í 8 vikur. Þeir tóku aðeins um helming skammtanna.', FULLORDNIR = '159 fullorðnir með ADHD, í 10 vikur.', NYRU = '201 með langvinnan nýrnasjúkdóm og þunglyndi, í 12 vikur.', KRABB = '302 sjúklingar á ýmsum krabbameinslyfjum sögðu sjálfir frá. Enginn lyfleysuhópur var í rannsókninni.'
 const STEP = '3.379 fullorðnir með offitu eða ofþyngd, í 68 vikur.'
+const OPI = 'Fólk með langvinna verki sem tók ópíóíðalyf í töflum. Tölurnar eiga við slík lyf í heild, ekki kódeín eitt.'
 const THURR = (n: string): Partial<Aukaverkun> => ({ h: 'Af hverju þornar munnurinn?', x: `${n} eykur noradrenalín, boðefni semjuhluta taugakerfisins. Þegar semjuhlutinn hefur yfirhöndina, til dæmis í streitu, þornar munnurinn.`, b: '272, 460' })
 const LYST = (n: string): Partial<Aukaverkun> => ({ h: 'Hungrið byrjar í heilanum', x: `Dópamín og noradrenalín hafa áhrif á hungur, seddu og hversu freistandi matur er. ${n} eykur bæði boðefnin.`, b: '251', r: ['vangestel'] })
 const HJARTALANGT: Aukaverkun = { id: 'hjarta', n: 'Hjarta og æðar', alv: true, kort: 'hjarta', h: 'Tengsl við háþrýsting eftir langa notkun', x: 'Í sænskri rannsókn á fólki með ADHD var háþrýstingur algengari hjá þeim sem höfðu notað ADHD-lyf í mörg ár. Slík rannsókn sýnir tengsl en sannar ekki að lyfin séu orsökin.', r: ['zhang24'] }
@@ -108,6 +111,16 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'haegd', n: 'Hægðatregða', p: KVID, ley: 11, lyf: 24, hopur: STEP, rh: ['wharton'], h: 'Hægari ferð um þarmana', x: 'Hægðatregða verður þegar hreyfingar þarmanna minnka. Þá sogast meira vatn úr hægðunum og þær harðna.', b: '479', r: ['obr24'] },
     { id: 'gall', n: 'Gallsteinar', p: [-0.45, 2.45, 0.8], ley: 12, lyf: 26, af: 1000, alv: true, hopur: '1.961 fullorðinn með offitu eða ofþyngd, í 68 vikur. Talan nær yfir alla kvilla í gallblöðru, mest gallsteina.', rh: ['step1'], h: 'Tengist líka hröðu þyngdartapi', x: 'Hætta á gallsteinum eykst þegar fólk léttist hratt, líka án lyfja. Í samantekt á 9 rannsóknum voru gallsteinar um tvöfalt líklegri en á lyfleysu.', r: ['step1', 'obr24'] },
     { id: 'brisbolga', n: 'Brisbólga', p: [0.25, 2.45, 0.7], ley: 3, lyf: 3, af: 1000, alv: true, hopur: '17.604 manns með hjarta- eða æðasjúkdóm og ofþyngd, í um 3 ár.', rh: ['select23'], h: 'Rannsóknum ber ekki alveg saman', x: 'Í þessari stóru rannsókn var enginn munur. Samantekt á 62 rannsóknum á lyfjum af sömu gerð fann örlítið meiri hættu. Brisbólga er sjaldgæf en getur verið hættuleg.', r: ['select23', 'semabris'] },
+  ],
+  parkodin: [
+    { id: 'ogledi', n: 'Ógleði', p: MAGI, ley: 6, lyf: 21, heiti: 'Ópíóíðalyf', hopur: OPI, rh: ['moore05'], h: 'Morfín getur kveikt á uppköstum', x: 'Stöð í mænukylfunni stýrir uppköstum og morfín er eitt þeirra lyfja sem geta örvað hana. Í rannsókn á fólki með slitgigt í mjöðm fengu 87% aukaverkun fyrstu vikuna á kódeíni með parasetamóli en 38% á parasetamóli einu.', b: '467', r: ['kodslit'] },
+    { id: 'haegd', n: 'Hægðatregða', p: KVID, ley: 5, lyf: 15, heiti: 'Ópíóíðalyf', hopur: OPI, rh: ['moore05'], h: 'Þarmarnir hreyfast minna', x: 'Hægðirnar eru lengur í ristlinum og meira vatn sogast úr þeim. Þá verða þær þurrar og harðar.', b: '479', r: ['oic'] },
+    { id: 'syfja', n: 'Syfja', p: ENNI, ley: 4, lyf: 14, heiti: 'Ópíóíðalyf', hopur: OPI, rh: ['moore05'], h: 'Róar fleira en verkina', x: 'Viðtakar fyrir morfín eru víða í heilanum og áhrifin ná því ekki bara til verkja.', r: ['opmor'] },
+    { id: 'svimi', n: 'Svimi', p: HOFUD, ley: 5, lyf: 14, heiti: 'Ópíóíðalyf', hopur: OPI, rh: ['moore05'], h: 'Þrefalt algengari en á lyfleysu', x: 'Svimi var meðal þeirra einkenna sem fólk nefndi oftast þegar kódeíni var bætt við parasetamól.', r: ['kodslit'] },
+    { id: 'kladi', n: 'Kláði', p: [-0.4, 3.6, 0.9], ley: 2, lyf: 13, heiti: 'Ópíóíðalyf', hopur: OPI, rh: ['moore05'], h: 'Þekkt við ópíóíðalyf', x: 'Um 13 af hverjum 100 fundu fyrir kláða í rannsóknunum þar sem spurt var um hann.', r: ['moore05'] },
+    { id: 'avani', n: 'Þol og ávani', p: HOFUD, kort: 'verkir', h: 'Líkaminn venst lyfinu', x: 'Við reglulega notkun aðlagast taugafrumurnar og lyfið verkar minna en áður. Það kallast þol. Líkaminn verður líka háður lyfinu og þá koma fráhvarfseinkenni ef því er hætt snögglega.', r: ['frahvarf', 'opmor'] },
+    { id: 'ondun', n: 'Hæg öndun', p: [0.05, 6.5, 0.5], alv: true, kort: 'ondun', h: 'Sjaldgæft en getur verið lífshættulegt', x: 'Hættan er meiri hjá þeim sem mynda óvenju mikið morfín úr kódeíni. Vegna þessa á ekki að nota kódeín handa börnum yngri en 12 ára í löndum Evrópusambandsins.', r: ['cpic', 'kodbarn'] },
+    { id: 'lifur', n: 'Lifrarskemmd', p: [-0.6, 2.9, 0.7], alv: true, kort: 'lifur', h: 'Hættan kemur frá parasetamólinu', x: 'Parasetamól er líka í töflunni. Of stór skammtur af því skemmir lifrina, þótt engin einkenni sjáist í byrjun.', r: ['ramach', 'mazal'] },
   ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
