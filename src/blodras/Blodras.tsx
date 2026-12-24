@@ -5,6 +5,7 @@ import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
 import Kroppur, { type KroppStada } from '../heim/Kroppur'
 import Aedagerdir, { AED, type Gerd } from './Aedagerdir'
+import Thrystirit from './Thrystirit'
 import { AFANGAR, Ferdalag } from './Ferdalag'
 import Haraed, { type HaraedSyn } from './Haraed'
 
@@ -17,11 +18,11 @@ const HARAED: [HaraedSyn, string, string, string][] = [
   ['allt', 'Allt í einu', 'Um 85% vökvans sem síast út fara aftur inn í háræðina. Afgangurinn fer í sogháræðar og heitir þá vessi.', '372'],
 ]
 const GERDIR: { id: Gerd; n: string; t: string; x: string; b: string; mm: string; horn: Horn }[] = [
-  { id: 'slag', n: 'Slagæð', t: 'Slagæð', x: 'Flytur blóð frá hjartanu. Miðlagið er þykkt og teygjanlegt. Það þenst út við hvert slag og ýtir blóðinu áfram þegar hvolfin slaka á.', b: '370, 371', mm: 'um 110/70 mm Hg', horn: { fra: [-9.6, 3.2, 11], a: [-11, 0, 0] } },
-  { id: 'lingur', n: 'Slagæðlingur', t: 'Slagæðlingur', x: 'Þetta er kraninn. Sléttir vöðvar þrengja hann eða víkka og ráða þannig flæði til háræðanna. Hér fellur þrýstingurinn mest.', b: '371, 374', mm: 'fellur í um 35 mm Hg', horn: { fra: [-3.6, 2.2, 10], a: [-4.4, 0, 0] } },
-  { id: 'har', n: 'Háræð', t: 'Háræð', x: 'Veggurinn er aðeins æðaþel og grunnhimna. Þess vegna skiptast efni hér milli blóðs og vefja. Blóðið rennur hægt og gefur tíma til þess.', b: '371, 372', mm: '35 til 16 mm Hg', horn: { fra: [0.8, 1.6, 10.5], a: [0, 0, 0] } },
-  { id: 'blingur', n: 'Bláæðlingur', t: 'Bláæðlingur', x: 'Verður til þar sem háræðar sameinast. Hann skilar blóðinu í bláæðar.', b: '373', mm: 'um 16 mm Hg og lækkar', horn: { fra: [5.4, 1.8, 10], a: [4.8, 0, 0] } },
-  { id: 'blaa', n: 'Bláæð', t: 'Bláæð', x: 'Vítt hol og þunnt miðlag, en útlagið er þykkast. Þrýstingur er lágur. Lokur hindra að blóðið renni til baka.', b: '373, 375', mm: 'nálægt 0 við hjartað', horn: { fra: [10.4, 2.4, 14], a: [10.6, 0.2, 0] } },
+  { id: 'slag', n: 'Slagæð', t: 'Slagæð', x: 'Flytur blóð frá hjartanu. Veggurinn þenst út við hvert slag og ýtir blóðinu áfram þegar hvolfin slaka á. Bylgjan er púlsinn. Hann dofnar í slagæðlingum og hverfur í háræðum.', b: '370, 371, 399', mm: 'um 110/70 mm Hg', horn: { fra: [-9.6, 2.6, 12.5], a: [-11, -0.75, 0] } },
+  { id: 'lingur', n: 'Slagæðlingur', t: 'Slagæðlingur', x: 'Þetta er kraninn. Sléttir vöðvar þrengja hann eða víkka og ráða þannig flæði til háræðanna. Hér fellur þrýstingurinn mest.', b: '371, 374', mm: 'fellur í um 35 mm Hg', horn: { fra: [-3.6, 2.2, 10], a: [-4.4, -0.6, 0] } },
+  { id: 'har', n: 'Háræð', t: 'Háræð', x: 'Veggurinn er aðeins æðaþel og grunnhimna. Þess vegna skiptast efni hér milli blóðs og vefja. Blóðið rennur hægt og gefur tíma til þess.', b: '371, 372', mm: '35 til 16 mm Hg', horn: { fra: [0.8, 1, 11.5], a: [0, -0.7, 0] } },
+  { id: 'blingur', n: 'Bláæðlingur', t: 'Bláæðlingur', x: 'Verður til þar sem háræðar sameinast. Hann skilar blóðinu í bláæðar.', b: '373', mm: 'um 16 mm Hg og lækkar', horn: { fra: [5.4, 1.8, 10], a: [4.8, -0.6, 0] } },
+  { id: 'blaa', n: 'Bláæð', t: 'Bláæð', x: 'Vítt hol og þunnt miðlag, en útlagið er þykkast. Þrýstingur er lágur. Lokur hindra að blóðið renni til baka.', b: '373, 375', mm: 'nálægt 0 við hjartað', horn: { fra: [10.4, 2.4, 14], a: [10.6, -0.6, 0] } },
 ]
 const NONA: number[] = []
 const lesaMerkt = (): string[] => { try { return JSON.parse(localStorage.getItem('ferdir') ?? '[]') } catch { return [] } }
@@ -51,10 +52,10 @@ export default function Blodras({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" onClick={() => setAf(-1)}>Hætta</button></div></>
   )
   const aedablad = (
-    <><div className="valkostir i-rod" role="group" aria-label="Æðagerð">{GERDIR.map((x, k) => <button key={x.id} type="button" aria-pressed={k === g} onClick={() => setG(k)}>{x.n}</button>)}</div>
+    <><div className="valkostir i-rod aedaval" role="group" aria-label="Æðagerð">{GERDIR.map((x, k) => <button key={x.id} type="button" aria-pressed={k === g} onClick={() => setG(k)}>{x.n}</button>)}</div>
       <h2>{G.t}</h2><p className="talning">{G.mm}</p><p className="meginmal">{G.x} <H b={G.b} /></p>
-      {G.id === 'lingur' && <><label className="sleda">Þrengja<input type="range" min="0" max="1" step="0.01" value={vidd} aria-label="Vídd slagæðlings" onChange={(e) => setVidd(+e.target.value)} />Víkka</label>
-        <p className="meginmal">{vidd < 0.35 ? 'Þröngur. Viðnám eykst, minna blóð kemst í háræðarnar og blóðþrýstingur hækkar.' : vidd > 0.65 ? 'Víður. Viðnám minnkar, háræðarnar fyllast og blóðþrýstingur lækkar.' : 'Dragðu sleðann og sjáðu hvað gerist í háræðunum.'}</p></>}
+      {(G.id === 'slag' || G.id === 'lingur' || G.id === 'har') && <><label className="sleda">Þrengja<input type="range" min="0" max="1" step="0.01" value={vidd} aria-label="Vídd slagæðlings" onChange={(e) => setVidd(+e.target.value)} />Víkka</label>
+        <p className="meginmal">{vidd < 0.35 ? 'Slagæðlingurinn er þröngur. Viðnám eykst, blóðþrýstingur í slagæðum hækkar og minna blóð kemst í háræðarnar.' : vidd > 0.65 ? 'Slagæðlingurinn er víður. Viðnám minnkar, blóðþrýstingur í slagæðum lækkar og háræðarnar fyllast.' : 'Þrengdu slagæðlinginn og fylgstu með þrýstingnum.'} <H b="371, 374" /></p></>}
       {G.id === 'blaa' && <div className="takkar"><button type="button" className="adal" onClick={() => { AED.dael = 1 }}>Spenna vöðvann</button></div>}
       {G.id === 'har' && <div className="takkar"><button type="button" onClick={() => setHam('haraed')}>Fara inn í háræð</button></div>}</>
   )
@@ -68,7 +69,7 @@ export default function Blodras({ heim }: { heim: () => void }) {
       <p className="smatt">Sameindir eru ekki í réttum stærðarhlutföllum.</p></>
   )
   return (
-    <Leiksvid titill="Blóðrásin" heim={heim} ham={ham} hamir={[['ferd', 'Vertu blóðkorn'], ['aedar', 'Æðarnar'], ['haraed', 'Inni í háræð'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setAf(-1) }} lykill={ham === 'ferd' ? `f${af}${i}${ferd}` : `${ham}${h}${g}`} blad={ham === 'ferd' ? ferdblad : ham === 'aedar' ? aedablad : ham === 'haraed' ? haraed : <Prof spurningar={SPURN} />}>
+    <Leiksvid titill="Blóðrásin" heim={heim} ham={ham} hamir={[['ferd', 'Vertu blóðkorn'], ['aedar', 'Æðarnar'], ['haraed', 'Inni í háræð'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setAf(-1) }} lykill={ham === 'ferd' ? `f${af}${i}${ferd}` : `${ham}${h}${g}`} blad={ham === 'ferd' ? ferdblad : ham === 'aedar' ? aedablad : ham === 'haraed' ? haraed : <Prof spurningar={SPURN} />} nidri={ham === 'aedar' && <Thrystirit gerd={G.id} onVelja={(x) => setG(GERDIR.findIndex((y) => y.id === x))} />}>
       {ham === 'aedar' ? <Strigi key="a" horn={G.horn} hlidrun={0.13} ljomi={0.3} lysing={`${G.t}. ${G.x}`}><Aedagerdir gerd={G.id} /></Strigi>
         : ham === 'haraed' ? <Strigi key="h" horn={HH} hlidrun={0.12} ljomi={0.3} lysing="Rauð blóðkorn fara í einfaldri röð um háræð"><Haraed syn={hh[0]} /></Strigi>
           : <Strigi key={a ? 'f' : 'b'} horn={a ? BYRJUN : HEILL} hlidrun={a ? 0.12 : 0.05} ljomi={a ? 0.35 : 0.5} lysing="Æðakerfi líkamans"><Suspense fallback={null}>{a ? <Ferdalag a={a} i={i} ferd={ferd} onKomid={() => setKomid(true)} /> : <Kroppur s={s} />}</Suspense></Strigi>}

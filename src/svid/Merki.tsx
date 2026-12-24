@@ -42,7 +42,7 @@ export function Merki({ position, texti, flokkur = '', hlid = 0, breyta, onSmell
     if (hl) { const l = Math.max(0, hl > 0 ? x - px : px - x - w); if (Math.abs(l - lina.current) > 0.5) { lina.current = l; e.style.setProperty('--l', `${l}px`) } }
     e.style.transform = `translate(${x + fra}px,${mjo && x + w > size.width - 160 ? Math.max(py, 72) : py}px) translate(${hlid > 0 ? '0' : hlid < 0 ? '-100%' : '-50%'},-50%)`
     if (KASTLJOS.e === e) { KASTLJOS.x = px; KASTLJOS.y = py }
-    let synt = v.z <= 1 && px > -12 && px < size.width + 12 && !(mjo && py < 104 && x < 205)
+    let synt = v.z <= 1 && px > -12 && px < size.width + 12 && !(mjo && py < 120 && x < 205)
     for (let o: THREE.Object3D | null = g.current; o && synt; o = o.parent) synt = o.visible
     e.style.visibility = synt ? 'visible' : 'hidden'
     breyta?.(e)
