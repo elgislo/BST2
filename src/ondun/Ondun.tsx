@@ -2,9 +2,11 @@ import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof, type Spurn } from '../svid/Prof'
+import { useNafnaleikur } from '../svid/Nafnaleikur'
+import { Endinn, Tred, VEGIR, Veggur } from './Vegir'
 import { AND, blodrustr, Brjost, Klasi, nullstilla, Ondunarrit, Vefur, type Astand } from './Senur'
 
-type Ham = 'anda' | 'ferd' | 'skipti' | 'stjorn' | 'prof'
+type Ham = 'vegir' | 'anda' | 'ferd' | 'skipti' | 'stjorn' | 'prof'
 const FERD: { t: string; q: string; o: string[]; x: string; b: string; horn: Horn }[] = [
   { t: 'Nef', q: 'Hvað gerir nefið við loftið?', o: ['Hitar það, rakar og síar', 'Bætir í það súrefni', 'Fjarlægir koltvísýring'], x: 'Hár og slím fanga ryk. Loftið þyrlast um nefskeljarnar og hitnar við þétt háræðanet.', b: '431, 432', horn: { fra: [3.2, 6.6, 3.4], a: [0, 6.2, 0.6] } },
   { t: 'Kok', q: 'Hvaða hluti koksins er aðeins fyrir loft?', o: ['Nefkok', 'Munnkok', 'Barkakýliskok'], x: 'Hinir tveir flytja líka mat og drykk.', b: '432', horn: { fra: [3, 6.1, 2.2], a: [0, 5.9, 0.3] } },
@@ -45,8 +47,9 @@ const SPURN: Spurn[] = [
 const BR: Horn = { fra: [0.4, 3.5, 14.5], a: [0, 3.35, 0] }, ST: Horn = { fra: [1.4, 4.6, 16.5], a: [0, 4.3, 0] }, KL: Horn = { fra: [0, 0.6, 13], a: [0, 0.4, 0] }, VE: Horn = { fra: [0.4, 0.4, 12.5], a: [0, -0.7, 0] }
 
 export default function Ondun({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('anda'), [i, setI] = useState(0), [svar, setSvar] = useState(''), [rangt, setRangt] = useState<string[]>([])
+  const [ham, setHam] = useState<Ham>('vegir'), [i, setI] = useState(0), [svar, setSvar] = useState(''), [rangt, setRangt] = useState<string[]>([])
   const [, tik] = useState(0), [buid, setBuid] = useState({ inn: false, ut: false, gat: false }), [gat, setGat] = useState(false)
+  const [vg, setVg] = useState<string>('barki'), [allir, setAllir] = useState(false), leikur = useNafnaleikur(VEGIR, { fjoldi: 9 })
   const [ast, setAst] = useState<Astand>('heil'), [vinna, setVinna] = useState(0.2), [st, setSt] = useState(0), [ss, setSs] = useState('')
   useEffect(() => { nullstilla(); setGat(false) }, [ham])
   useEffect(() => { const id = setInterval(() => { tik((n) => n + 1); setBuid((b) => { const n = { inn: b.inn || AND.V > 5850, ut: b.ut || AND.V < 1300, gat: b.gat || AND.gat > 0 }; return n.inn === b.inn && n.ut === b.ut && n.gat === b.gat ? b : n }) }, 150); return () => clearInterval(id) }, [])
@@ -81,11 +84,19 @@ export default function Ondun({ heim }: { heim: () => void }) {
       {ss && <><p className={`domur ${sr ? 'rett' : 'rangt'}`}>{sr ? 'Rétt' : 'Ekki rétt'}: {S.o[0][0].toLowerCase() + S.o[0].slice(1)}</p><p className="meginmal">{S.t} <H b={S.b} /></p></>}
       <div className="maelistikur"><div><span>CO₂ í blóði</span><i><u style={{ width: `${(ss ? S.co2 : S.halda ? 0.75 : 0.5) * 100}%` }} /></i></div></div></>
   )
-  const blad = ham === 'anda' ? aBlad : ham === 'ferd' ? fBlad : ham === 'skipti' ? sBlad : ham === 'stjorn' ? stBlad : <Prof spurningar={SPURN} />
+  const V = VEGIR.find((x) => x.id === (leikur.virkt ? leikur.nu : vg)) ?? VEGIR[0], vi = VEGIR.indexOf(V)
+  const vBlad = leikur.virkt ? leikur.blad : (
+    <><h2>{V.n}</h2><p className="meginmal">{V.x} <H b={V.b} /></p>
+      <div className="takkar"><button type="button" className="adal" onClick={() => { setAllir(false); leikur.byrja() }}>Nafnaleikur</button><button type="button" onClick={() => setVg(VEGIR[(vi + 1) % VEGIR.length].id)}>Dýpra</button></div>
+      <ol className="skrefalisti">{VEGIR.map((x, k) => <li key={x.id}>{(k === 0 || x.hluti !== VEGIR[k - 1].hluti) && <div className="fyrirsogn">{x.hluti}{k ? ', loftskipti' : ', engin loftskipti'}</div>}<button type="button" aria-current={x.id === V.id} onClick={() => { setVg(x.id); setAllir(false) }}>{x.n}</button></li>)}</ol></>
+  )
+  const vVelja = (id: string) => { if (leikur.virkt) leikur.smella(id); else { setVg(id); setAllir(false) } }
+  const blad = ham === 'vegir' ? vBlad : ham === 'anda' ? aBlad : ham === 'ferd' ? fBlad : ham === 'skipti' ? sBlad : ham === 'stjorn' ? stBlad : <Prof spurningar={SPURN} />
   const klasi = ham === 'skipti' ? ast !== 'vefur' : ham === 'ferd' && (i >= 6)
   return (
-    <Leiksvid titill="Öndunin" heim={heim} ham={ham} hamir={[['anda', 'Andaðu'], ['ferd', 'Leið loftsins'], ['skipti', 'Loftskiptin'], ['stjorn', 'Hver stjórnar?'], ['prof', 'Prófa mig']]} onHam={setHam} lykill={ham + (ham === 'ferd' ? i : ham === 'skipti' ? ast : ham === 'stjorn' ? st : '')} nidri={ham === 'anda' || ham === 'stjorn' ? <Ondunarrit /> : undefined} blad={blad} stillingar={ham === 'anda' ? <button type="button" aria-pressed={gat} onClick={() => { AND.gat = gat ? 0 : 1; setGat(!gat) }}>Gat á fleiðruna</button> : undefined}>
-      {klasi ? <Strigi key="k" horn={KL} hlidrun={0.12} ljomi={0.35} lysing="Berklingur og lungnablöðrur"><Klasi a={ham === 'skipti' ? ast : 'heil'} /></Strigi>
+    <Leiksvid titill="Öndunin" heim={heim} ham={ham} hamir={[['vegir', 'Loftvegirnir'], ['anda', 'Andaðu'], ['ferd', 'Leið loftsins'], ['skipti', 'Loftskiptin'], ['stjorn', 'Hver stjórnar?'], ['prof', 'Prófa mig']]} onHam={setHam} lykill={ham + (ham === 'vegir' ? leikur.lykill || V.id : ham === 'ferd' ? i : ham === 'skipti' ? ast : ham === 'stjorn' ? st : '')} nidri={ham === 'anda' || ham === 'stjorn' ? <Ondunarrit /> : undefined} blad={blad} stillingar={ham === 'vegir' ? (leikur.virkt ? undefined : <div className="hliddalkur"><Veggur v={V} /><button type="button" aria-pressed={allir} onClick={() => setAllir(!allir)}>Sýna öll nöfn</button></div>) : ham === 'anda' ? <button type="button" aria-pressed={gat} onClick={() => { AND.gat = gat ? 0 : 1; setGat(!gat) }}>Gat á fleiðruna</button> : undefined}>
+      {ham === 'vegir' ? <Strigi key={V.stort ? 'v1' : 'v2'} horn={leikur.virkt || allir ? (V.stort ? { fra: [0.8, 4.3, 6.4], a: [0, 3.95, 0] } : { fra: [0.8, 2, 15.5], a: [0.1, 1.9, 0] }) : V.horn} hlidrun={0.08} min={1.2} max={24} ljomi={0.3} lysing={V.stort ? 'Berkjutréð í lungunum' : 'Endaberklingur og lungnablöðrur, mikið stækkað'}><Suspense fallback={null}>{V.stort ? <Tred valid={leikur.virkt ? leikur.lyst : V.id} allir={allir && !leikur.virkt} nofn={!leikur.virkt || leikur.nofn} onVelja={vVelja} /> : <Endinn valid={leikur.virkt ? leikur.lyst : V.id} allir={allir && !leikur.virkt} nofn={!leikur.virkt || leikur.nofn} onVelja={vVelja} />}</Suspense></Strigi>
+        : klasi ? <Strigi key="k" horn={KL} hlidrun={0.12} ljomi={0.35} lysing="Berklingur og lungnablöðrur"><Klasi a={ham === 'skipti' ? ast : 'heil'} /></Strigi>
         : ham === 'skipti' ? <Strigi key="v" horn={VE} hlidrun={0.13} ljomi={0.35} lysing="Háræð í vef"><Vefur vinna={vinna} /></Strigi>
           : <Strigi key="b" horn={ham === 'ferd' ? F.horn : ham === 'stjorn' ? ST : BR} hlidrun={ham === 'ferd' ? 0.12 : 0.1} ljomi={0.3} lysing="Brjóstkassi sem andar"><Suspense fallback={null}><Brjost rif={ham === 'ferd' ? 0.1 : 0.34} lunga={ham === 'ferd' ? 0.3 : 0.9} nofn={ham === 'anda' || ham === 'prof'} taugar={ham === 'stjorn'} stod={ham === 'ferd' ? Math.min(i, 5) : undefined} skinn={ham === 'ferd' || ham === 'stjorn'} /></Suspense></Strigi>}
     </Leiksvid>

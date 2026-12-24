@@ -209,3 +209,9 @@ await smida(ONDUN, [0, 850, 90], 'ondun')
 await smida(HEILI, [0, 850, 90], 'heili')
 await smida(KARL, [0, 850, 90], 'karl')
 await smida(HNE, [0, 850, 90], 'hne')
+const ATLAS = () => ({
+  tunga: hopur('tongue'), tennur: hopur('tooth'), munnvatnskirtlar: hopur('submandibular gland', 'sublingual gland'), augu: hopur('left eyeball', 'right eyeball'), barkakyli: hopur('thyroid cartilage', 'cricoid cartilage', 'arytenoid cartilage'),
+  velinda: hopur('esophagus'), skeifugorn: hopur('duodenum'), asgorn: hopur('jejunum'), dausgorn: hopur('ileum'), botnristill: hopur('cecum'), botnlangi: hopur('appendix'), risristill: hopur('ascending colon'), thverristill: hopur('transverse colon'), fallristill: hopur('descending colon'), endatharmur: hopur('rectum'),
+  gallbladra: hopur('gallbladder'), osaed: hopur('aorta'), holaedar: hopur('superior vena cava', 'inferior vena cava'),
+})
+await smida(ATLAS, [0, 850, 90], 'atlas')

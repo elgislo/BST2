@@ -1,6 +1,7 @@
 export interface Kaflaheiti { slod: string; nafn: string; x: string; hluti: string[] }
 export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   { hopur: 'Líffæri og kerfi', k: [
+    { slod: 'liffaerin', nafn: 'Líffærin', x: 'Lærðu nöfnin á öllum helstu líffærunum', hluti: [] },
     { slod: 'hjarta', nafn: 'Hjartað', x: 'Opnaðu það, fylgdu rafboðinu og fljúgðu með blóðinu', hluti: ['hjarta'] },
     { slod: 'blodras', nafn: 'Blóðrásin', x: 'Vertu blóðkorn og rataðu um æðarnar', hluti: ['aedar'] },
     { slod: 'blodid', nafn: 'Blóðið', x: 'Settu það í skilvindu, stöðvaðu blæðingu og gefðu blóð', hluti: ['aedar'] },
@@ -25,4 +26,4 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'heimildir', nafn: 'Heimildir', x: 'Bókin, greinar og líkön', hluti: [] },
   ] },
 ]
-export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'varnir', milta: 'varnir', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'kirtlar' }
+export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'varnir', milta: 'varnir', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'kirtlar', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'melting', smatharmar: 'melting', ristill: 'melting', lifur: 'melting' }
