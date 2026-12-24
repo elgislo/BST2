@@ -8,56 +8,56 @@ import { Heilinn, Hnevidbragd, LIT_T, RV, rvSkref, Taugalikami, type Skadi, type
 type Ham = 'heili' | 'leikur' | 'kerfi' | 'ans' | 'vidbragd' | 'prof'
 interface H1 { n: string; t: string; b?: string; r?: string[]; syn?: Syn }
 const HLUTAR: Record<string, H1> = {
-  ennisblad: { n: 'Ennisblað', t: 'Fremst er framhluti ennisbarkar: persónuleiki, dómgreind, áætlanir og siðferði. Broca-svæðið er hér líka.', b: '255' },
-  hreyfiborkur: { n: 'Hreyfibörkur', t: 'Fellingin framan við miðskoruna. Stýrir viljastýrðum hreyfingum á gagnstæðri hlið líkamans.', b: '255' },
-  skynborkur: { n: 'Líkamsskynbörkur', t: 'Fellingin aftan við miðskoruna. Tekur við snertingu, sársauka, hita og stöðuskyni og staðsetur það nákvæmlega.', b: '254' },
-  hvirfilblad: { n: 'Hvirfilblað', t: 'Túlkar líkamsskynið. Með því þekkir þú lögun og áferð hlutar án þess að sjá hann.', b: '254, 255' },
-  gagnaugablad: { n: 'Gagnaugablað', t: 'Hér er heyrnarbörkurinn. Lyktarbörkurinn er innanvert í blaðinu.', b: '254, 255' },
-  hnakkablad: { n: 'Hnakkablað', t: 'Sjónbörkurinn. Sjóntengslasvæðið ber það sem þú sérð saman við fyrri reynslu.', b: '254, 255' },
-  gyrdill: { n: 'Gyrðilfelling', t: 'Hluti randkerfisins. Tengist tilfinningum, athöfnum og minni.', b: '253', r: ['rolls'], syn: 'midja' },
-  dreki: { n: 'Dreki', t: 'Hluti randkerfisins. Nauðsynlegur til að mynda nýjar minningar.', b: '253', r: ['mcdonald'], syn: 'sundur' },
-  mandla: { n: 'Mandla', t: 'Hluti randkerfisins. Tengist ótta og tilfinningalegu minni.', b: '253', r: ['mcdonald'], syn: 'sundur' },
-  hvelatengsl: { n: 'Hvelatengsl', t: 'Hvítt efni sem tengir heilahvelin saman. Hvort hvelið fær þannig að vita hvað hitt gerir.', b: '253', syn: 'midja' },
-  djupkjarnar: { n: 'Djúpkjarnar', t: 'Grátt efni djúpt í hvelunum. Hjálpa til við að hefja og stöðva hreyfingar og stilla vöðvaspennu.', b: '253', syn: 'sundur' },
-  stuka: { n: 'Stúka', t: 'Áframsendir nær öll skynboð til heilabarkarins. Á þátt í að halda meðvitund.', b: '251, 259', syn: 'midja' },
-  undirstuka: { n: 'Undirstúka', t: 'Stýrir dultaugakerfinu og heiladingli. Stillir líkamshita, hungur, þorsta og dægursveiflur.', b: '251, 259', syn: 'midja' },
-  heiladingull: { n: 'Heiladingull', t: 'Kirtill undir stjórn undirstúkunnar. Geymir líka vasópressín og oxýtósín frá henni.', b: '251', syn: 'midja' },
-  heilakongull: { n: 'Heilaköngull', t: 'Seytir melatóníni.', b: '259', syn: 'midja' },
-  midheili: { n: 'Miðheili', t: 'Stýrir hreyfingum höfuðs, augna og bols sem svari við því sem þú sérð og heyrir.', b: '259', syn: 'midja' },
-  bru: { n: 'Brú', t: 'Vinnur með mænukylfunni að stjórn öndunar. Upptök heilatauga V til VIII.', b: '259', syn: 'midja' },
-  maenukylfa: { n: 'Mænukylfa', t: 'Stýrir hjartslætti, vídd æða og öndun. Hefur líka stöðvar fyrir kyngingu, uppköst, hósta og hnerra.', b: '259', syn: 'midja' },
-  litliheili: { n: 'Litli heili', t: 'Samhæfir hreyfingar og stýrir líkamsstöðu og jafnvægi. Áfengi hamlar honum og þess vegna verður göngulagið óstöðugt.', b: '251', syn: 'utan' },
-  broca: { n: 'Broca-svæði', t: 'Í ennisblaði, hjá 97% fólks í vinstra hveli. Kemur orðunum á vöðvana sem mynda talið.', b: '255' },
-  wernicke: { n: 'Wernicke-svæði', t: 'Í vinstra gagnauga- og hvirfilblaði. Túlkar merkingu talaðra orða.', b: '255' },
+  ennisblad: { n: 'Ennisblað', t: 'Fremst er framhluti ennisbarkar sem heldur utan um vinnsluminni, áætlanagerð, dómgreind og afleiðingar gjörða. Broca-svæðið er hér líka.', b: 'Gu 700, 703; Me 78' },
+  hreyfiborkur: { n: 'Hreyfibörkur', t: 'Fellingin framan við miðskoruna. Sendir hreyfiboð niður mænubrautir til viljastýrðra vöðva á gagnstæðri hlið líkamans.', b: 'Gu 669; Me 77, 78' },
+  skynborkur: { n: 'Líkamsskynbörkur', t: 'Fellingin aftan við miðskoruna í hvirfilblaði. Tekur við snertingu, sársauka, hita og stöðuskyni um stúkuna og staðsetur áreitið.', b: 'Gu 698; Me 77' },
+  hvirfilblad: { n: 'Hvirfilblað', t: 'Túlkar líkamsskyn og rýmisskipan líkamans, svo þú þekkir lögun og áferð hlutar með þreifingu einni saman.', b: 'Gu 698, 699; Me 77' },
+  gagnaugablad: { n: 'Gagnaugablað', t: 'Hýsir heyrnarbörkum og heyrnartúlkun, og lyktarsvæðið liggur falið í innri fellingum blaðsins.', b: 'Gu 698, 701; Me 77' },
+  hnakkablad: { n: 'Hnakkablað', t: 'Tekur við sjónboðum um stúkuna. Sjóntengslasvæðin greina liti, form og hreyfingu og bera saman við minni.', b: 'Gu 698; Me 77' },
+  gyrdill: { n: 'Gyrðilfelling', t: 'Hluti randbarkarins sem tengir framennisbörkum við djúp randkerfissvæði og tekur þátt í tilfinningum, hegðun og sársaukaupplifun.', b: 'Gu 700, 720; Me 75', r: ['rolls'], syn: 'midja' },
+  dreki: { n: 'Dreki', t: 'Lykilstöð í randkerfinu fyrir flutning skammtímaminnis í langtímaminni. Án hans festast nýjar minningar ekki.', b: 'Gu 719; Me 75', r: ['mcdonald'], syn: 'sundur' },
+  mandla: { n: 'Mandla', t: 'Kjarnaklasi í randkerfinu sem tengir skynáreiti við tilfinningar, einkum ótta, árvekni og viðbrögð við hættu.', b: 'Gu 719, 720; Me 75, 76', r: ['mcdonald'], syn: 'sundur' },
+  hvelatengsl: { n: 'Hvelatengsl', t: 'Þéttur knippi hvíts efnis sem tengir samsvarandi svæði beggja heilahvela svo þau geti deilt upplýsingum og samstillt verk sín.', b: 'Gu 704; Me 77', syn: 'midja' },
+  djupkjarnar: { n: 'Djúpkjarnar', t: 'Gráir kjarnar djúpt í hvelunum sem vinna með hreyfiberki og stúku að því að skipuleggja, hefja og fínstilla flókin hreyfimynstur.', b: 'Gu 689, 690; Me 75', syn: 'sundur' },
+  stuka: { n: 'Stúka', t: 'Helsta tengistöðin á leið nær allra skynboða (nema hluta lyktar) upp í heilabörkum; síar áreiti og heldur berkinum vakandi.', b: 'Gu 698; Me 74', syn: 'midja' },
+  undirstuka: { n: 'Undirstúka', t: 'Stjórnstöð samvægis: stýrir dultaugakerfinu og heiladingli, og stillir líkamshita, vatnsjafnvægi, þorsta, hungur og dægursveiflur.', b: 'Gu 715, 716; Me 74', syn: 'midja' },
+  heiladingull: { n: 'Heiladingull', t: 'Innkirtill undir undirstúkunni. Framhlutinn seytir stýrihormónum að boði hennar en afturhlutinn losar ADH og oxýtósín frá taugaendum hennar.', b: 'Gu 716, 717; Me 74', syn: 'midja' },
+  heilakongull: { n: 'Heilaköngull', t: 'Lítill innkirtill sem fær ljósboð um undirstúku og seytir melatóníni í myrkri.', b: 'Gu 986', syn: 'midja' },
+  midheili: { n: 'Miðheili', t: 'Efsti hluti heilastofnsins. Efri og neðri hólar stýra sjón- og heyrnarviðbrögðum, og hér sitja einnig dópamínkjarnar svartefnis og VTA.', b: 'Me 73, 74', syn: 'midja' },
+  bru: { n: 'Brú', t: 'Tengir litla heila og hærri svæði, stillir lengd innöndunar með mænukylfunni og hýsir noradrenalín- og serótónínkjarna.', b: 'Gu 506; Me 72, 73', syn: 'midja' },
+  maenukylfa: { n: 'Mænukylfa', t: 'Neðsti hluti heilastofnsins með lífsnauðsynlegum stjórnstöðvum fyrir hjartslátt, æðavídd, öndun, uppköst og hósta. Hér víxlast flestar hreyfibrautir.', b: 'Gu 669, 673; Me 72', syn: 'midja' },
+  litliheili: { n: 'Litli heili', t: 'Ber ætlaðar hreyfingar saman við raunverulega stöðu líkamans, samhæfir jafnvægi og tímasetningu. Áfengi hamlar honum svo göngulag verður reikað.', b: 'Gu 681, 689; Me 73', syn: 'utan' },
+  broca: { n: 'Broca-svæði', t: 'Í ennisblaði, hjá um 95% fólks í vinstra hveli. Skipuleggur og ræsir hreyfimynstur munns, tungu og barkakýlis til að mynda orð.', b: 'Gu 700, 704' },
+  wernicke: { n: 'Wernicke-svæði', t: 'Aftarlega í vinstra gagnaugablaði hjá flestum. Tengir saman heyrn, sjón og minni til að skilja merkingu talaðs og ritaðs máls.', b: 'Gu 699, 701, 704' },
 }
 const nofn = Object.fromEntries(Object.entries(HLUTAR).map(([k, v]) => [k, v.n]))
 const LEIKUR: { q: string; s: string[]; syn: Syn; x: string; b: string; r?: string[] }[] = [
-  { q: 'Fluga sest á höndina og þú veist nákvæmlega hvar hún er.', s: ['skynborkur'], syn: 'utan', x: 'Líkamsskynbörkurinn staðsetur snertinguna.', b: '254' },
-  { q: 'Þú ákveður að hreyfa stórutána.', s: ['hreyfiborkur'], syn: 'utan', x: 'Hreyfibörkurinn sendir boðin til vöðva á gagnstæðri hlið.', b: '255' },
-  { q: 'Þú sérð rautt ljós.', s: ['hnakkablad'], syn: 'utan', x: 'Frumsjónbörkurinn er í hnakkablaðinu.', b: '254' },
-  { q: 'Þú heyrir uppáhaldslagið þitt.', s: ['gagnaugablad'], syn: 'utan', x: 'Heyrnarbörkurinn er í gagnaugablaðinu.', b: '254' },
-  { q: 'Þú hugsar um afleiðingarnar og hættir við.', s: ['ennisblad'], syn: 'utan', x: 'Framhluti ennisbarkar sér um dómgreind og framsýni.', b: '255' },
-  { q: 'Þú stendur á einum fæti án þess að detta.', s: ['litliheili'], syn: 'utan', x: 'Litli heili stýrir jafnvægi og líkamsstöðu.', b: '251' },
-  { q: 'Blóðþrýstingurinn fellur og hjartað þarf að slá hraðar.', s: ['maenukylfa'], syn: 'midja', x: 'Hjarta- og æðastjórnstöðin er í mænukylfunni.', b: '259' },
-  { q: 'Þér er of heitt og þig þyrstir.', s: ['undirstuka'], syn: 'midja', x: 'Undirstúkan er hitastillir líkamans og stýrir líka þorsta og hungri.', b: '251, 259' },
-  { q: 'Skynboð frá líkamanum eru send áfram til barkarins.', s: ['stuka'], syn: 'midja', x: 'Nær öll skynboð fara um stúkuna.', b: '259' },
-  { q: 'Hægra hvelið fær að vita hvað það vinstra gerði.', s: ['hvelatengsl'], syn: 'midja', x: 'Símar hvelatengslanna liggja á milli hvelanna.', b: '253' },
-  { q: 'Þú lítur ósjálfrátt í átt að leiftri.', s: ['midheili'], syn: 'midja', x: 'Efri hólar miðheilans samhæfa augu og höfuð við sjónáreiti.', b: '259' },
-  { q: 'Öndunarstöðin í mænukylfunni fær aðstoð úr næstu hæð fyrir ofan.', s: ['bru'], syn: 'midja', x: 'Öndunarhópur brúarinnar stillir öndunina með mænukylfunni.', b: '259' },
-  { q: 'Það dimmir og melatónín losnar.', s: ['heilakongull'], syn: 'midja', x: 'Heilaköngullinn seytir melatóníni.', b: '259' },
-  { q: 'Handleggirnir sveiflast af sjálfu sér þegar þú gengur.', s: ['djupkjarnar'], syn: 'sundur', x: 'Djúpkjarnarnir stýra ómeðvituðum vöðvasamdrætti.', b: '253' },
-  { q: 'Þú verður skyndilega hrædd eða hræddur.', s: ['mandla'], syn: 'sundur', x: 'Randkerfið stýrir tilfinningum og mandlan tengist einkum ótta.', b: '253', r: ['mcdonald'] },
+  { q: 'Fluga sest á höndina og þú veist nákvæmlega hvar hún er.', s: ['skynborkur'], syn: 'utan', x: 'Líkamsskynbörkurinn staðsetur snertinguna á líkamskorti sínu.', b: 'Me 77; Gu 698' },
+  { q: 'Þú ákveður að hreyfa stórutána.', s: ['hreyfiborkur'], syn: 'utan', x: 'Hreyfibörkurinn sendir boð niður pýramídabrautina til vöðva á gagnstæðri hlið.', b: 'Gu 669; Me 78' },
+  { q: 'Þú sérð rautt ljós.', s: ['hnakkablad'], syn: 'utan', x: 'Frumsjónbörkurinn er aftast í hnakkablaðinu.', b: 'Me 77; Gu 698' },
+  { q: 'Þú heyrir uppáhaldslagið þitt.', s: ['gagnaugablad'], syn: 'utan', x: 'Heyrnarbörkurinn er í gagnaugablaðinu.', b: 'Me 77; Gu 698' },
+  { q: 'Þú hugsar um afleiðingarnar og hættir við.', s: ['ennisblad'], syn: 'utan', x: 'Framhluti ennisbarkar metur afleiðingar, skipuleggur fram í tímann og hemur skyndihvatir.', b: 'Gu 703; Me 78' },
+  { q: 'Þú stendur á einum fæti án þess að detta.', s: ['litliheili'], syn: 'utan', x: 'Litli heili samhæfir jafnvægi og fínstillir vöðvasamdrátt í rauntíma.', b: 'Gu 681; Me 73' },
+  { q: 'Blóðþrýstingurinn fellur og hjartað þarf að slá hraðar.', s: ['maenukylfa'], syn: 'midja', x: 'Hjarta- og æðastjórnstöðin situr í mænukylfunni.', b: 'Gu 673; Me 72' },
+  { q: 'Þér er of heitt og þig þyrstir.', s: ['undirstuka'], syn: 'midja', x: 'Undirstúkan skynjar blóðhita og styrk líkamsvökva og kveikir á svita og þorsta.', b: 'Gu 715, 716; Me 74' },
+  { q: 'Skynboð frá líkamanum eru send áfram til barkarins.', s: ['stuka'], syn: 'midja', x: 'Nær öll skynboð fara um stúkuna áður en þau ná heilaberkinum.', b: 'Gu 698; Me 74' },
+  { q: 'Hægra hvelið fær að vita hvað það vinstra gerði.', s: ['hvelatengsl'], syn: 'midja', x: 'Milljónir síma í hvelatengslunum flytja upplýsingar í báðar áttir milli hvela.', b: 'Gu 704; Me 77' },
+  { q: 'Þú lítur ósjálfrátt í átt að leiftri.', s: ['midheili'], syn: 'midja', x: 'Efri hólar miðheilans stýra sjónviðbrögðum og ósjálfráðum augn- og höfuðhreyfingum.', b: 'Me 73, 74' },
+  { q: 'Öndunarstöðin í mænukylfunni fær aðstoð úr næstu hæð fyrir ofan.', s: ['bru'], syn: 'midja', x: 'Öndunarstöð í efri brú stillir lengd innöndunar og öndunartíðni með mænukylfunni.', b: 'Gu 506' },
+  { q: 'Það dimmir og melatónín losnar.', s: ['heilakongull'], syn: 'midja', x: 'Heilaköngullinn seytir melatóníni þegar ljósboð frá augum minnka.', b: 'Gu 986' },
+  { q: 'Handleggirnir sveiflast af sjálfu sér þegar þú gengur.', s: ['djupkjarnar'], syn: 'sundur', x: 'Djúpkjarnarnir keyra lærð og ómeðvituð hreyfimynstur í bakgrunninum.', b: 'Gu 690; Me 75' },
+  { q: 'Þú verður skyndilega hrædd eða hræddur.', s: ['mandla'], syn: 'sundur', x: 'Mandlan metur hættu í umhverfinu og kveikir á óttaviðbrögðum um undirstúku.', b: 'Gu 719; Me 75, 76', r: ['mcdonald'] },
 ]
 const TRE: { k: string; d: number; n: string; synd: Partial<Record<Taugahopur, number>>; t: string; b: string }[] = [
-  { k: 'mtk', d: 0, n: 'Miðtaugakerfi', synd: { heili: 1, maena: 1 }, t: 'Heili og mæna. Vinna úr skynboðum og eru uppspretta hugsana, tilfinninga og minninga.', b: '222, 223' },
-  { k: 'heili', d: 1, n: 'Heili', synd: { heili: 1 }, t: 'Um 85 milljarðar taugafrumna. Grátt efni er yst í hvelunum og hvítt efni innar.', b: '222, 252' },
-  { k: 'maena', d: 1, n: 'Mæna', synd: { maena: 1 }, t: 'Um 100 milljónir taugafrumna. Ber boð upp og niður og stýrir mænuviðbrögðum. Grátt efni er innst, H-laga.', b: '222, 241, 243' },
-  { k: 'utk', d: 0, n: 'Úttaugakerfi', synd: { heilat: 1, maenut: 1 }, t: 'Allur taugavefur utan heila og mænu: 12 pör heilatauga, 31 par mænutauga, taugahnoð og skynnemar.', b: '223, 224' },
-  { k: 'vil', d: 1, n: 'Viltaugakerfi', synd: { maenut: 1, heilat: 0.6 }, t: 'Hreyfihluti þess stýrir beinagrindarvöðvum og er háður vilja. Ein hreyfitaugafruma nær alla leið að vöðvanum.', b: '224, 266' },
-  { k: 'dul', d: 1, n: 'Dultaugakerfi', synd: { drift: 0.9, sef: 0.9 }, t: 'Ósjálfrátt. Stýrir sléttum vöðvum, hjarta og kirtlum. Tvær hreyfitaugafrumur í röð með hnoði á milli.', b: '224, 266' },
-  { k: 'drift', d: 2, n: 'Driftaugakerfi', synd: { drift: 1, maena: 0.6 }, t: 'Kemur úr brjóst- og efsta lendarhluta mænu. Hnoðin eru nálægt hryggnum. Undirbýr átök.', b: '268, 271' },
-  { k: 'sef', d: 2, n: 'Seftaugakerfi', synd: { sef: 1, maena: 0.4 }, t: 'Kemur úr heilastofni og spjaldhluta mænu. Flökkutaugin ber um 80% boðanna. Hnoðin eru við líffærin.', b: '269' },
-  { k: 'ens', d: 2, n: 'Þarmataugakerfi', synd: { ens: 1 }, t: 'Yfir 100 milljónir taugafrumna í vegg meltingarvegarins. Það á þátt í að stýra sléttum vöðvum og kirtlum þar og telst þriðja grein dultaugakerfisins.', b: '224' },
+  { k: 'mtk', d: 0, n: 'Miðtaugakerfi', synd: { heili: 1, maena: 1 }, t: 'Heili og mæna. Samþætta skynboð, geyma minningar og senda skipanir til vöðva og líffæra.', b: 'Gr 31, 32; Me 66' },
+  { k: 'heili', d: 1, n: 'Heili', synd: { heili: 1 }, t: 'Í heilaberkinum einum eru um 100 milljarðar taugafrumna. Grátt efni (frumubolir) klæðir hvelin að utan en hvítt efni (símar) fyllir þau að innan.', b: 'Gu 697; Gr 32; Me 77' },
+  { k: 'maena', d: 1, n: 'Mæna', synd: { maena: 1 }, t: 'Flytur skyn- og hreyfiboð milli heila og líkama og keyrir sjálfstæð mænuviðbrögð. Gráa efnið er fiðrildislaga innst en hvíta efnið utan um.', b: 'Gu 545; Gr 32; Me 71' },
+  { k: 'utk', d: 0, n: 'Úttaugakerfi', synd: { heilat: 1, maenut: 1 }, t: 'Allar taugar og hnoð utan heila og mænu: 12 pör heilatauga, 31 par mænutauga, taugahnoð og skynnemar.', b: 'Gr 31, 109, 866; Me 66, 67' },
+  { k: 'vil', d: 1, n: 'Viltaugakerfi', synd: { maenut: 1, heilat: 0.6 }, t: 'Tekur við meðvituðu skyni og stýrir beinagrindarvöðvum. Ein hreyfitaugafruma nær alla leið frá mænu út í vöðvann.', b: 'Gr 33, 34; Gu 729; Me 66' },
+  { k: 'dul', d: 1, n: 'Dultaugakerfi', synd: { drift: 0.9, sef: 0.9 }, t: 'Ósjálfráð stjórn á sléttum vöðvum, hjarta og kirtlum. Tvær hreyfitaugafrumur í röð tengjast í hnoði utan miðtaugakerfis.', b: 'Gr 38, 39; Gu 729; Me 68' },
+  { k: 'drift', d: 2, n: 'Driftaugakerfi', synd: { drift: 1, maena: 0.6 }, t: 'Kemur úr brjóst- og efsta lendarhluta mænu (T1–L2). Hnoðin liggja nálægt hryggnum og kerfið virkjar líkamann til átaka.', b: 'Gr 39, 40; Gu 729; Me 68' },
+  { k: 'sef', d: 2, n: 'Seftaugakerfi', synd: { sef: 1, maena: 0.4 }, t: 'Kemur úr heilastofni (heilataugar III, VII, IX og X) og spjaldhluta mænu (S2–S4). Flökkutaugin ber um 75% boðanna og hnoðin eru við líffærin.', b: 'Gr 39, 45; Gu 730, 731' },
+  { k: 'ens', d: 2, n: 'Þarmataugakerfi', synd: { ens: 1 }, t: 'Tvö samofin tauganet í vegg meltingarvegarins með fleiri taugafrumum en öll mænan. Stýrir hreyfingum og seyti þarmanna sjálfstætt en tekur við merkjum frá drif- og seftaugum.', b: 'Gr 47; Gu 756' },
 ]
 const AHRIF: Record<string, { d: string; s: string; q: string; dx: string; sx: string }> = {
   auga: { q: 'Hvað gerir sjáaldrið?', d: 'Víkkar', s: 'Þrengist', dx: 'Geislavöðvi lithimnunnar dregst saman.', sx: 'Hringvöðvi lithimnunnar dregst saman.' },
@@ -73,10 +73,10 @@ const AHRIF: Record<string, { d: string; s: string; q: string; dx: string; sx: s
 }
 const ROD = Object.keys(AHRIF)
 const VSK: [string, string, string][] = [
-  ['Hamarinn slær', 'Höggið á hnéskeljarbandið togar í fjórhöfða lærisins.', '243, 244'], ['1. Skynnemi', 'Vöðvaspólur í vöðvanum nema teygjuna og kveikja boð.', '243, 244'], ['2. Skyntaugafruma', 'Boðið fer um afturrót inn í mænuna. Frumubolurinn er í hnoðinu.', '241, 244'], ['3. Úrvinnsla', 'Í gráa efninu örvar skyntaugafruman hreyfitaugafrumu beint. Boð fer líka til heilans.', '243, 244'], ['4. Hreyfitaugafruma', 'Boðið fer út um framrótina.', '241, 244'], ['5. Svarandi vefur', 'Fjórhöfðinn dregst saman og réttir úr hnénu.', '244'], ['Viðbragð', 'Hröð og ósjálfráð svörun við áreiti. Sláðu á hnéð og fylgdu boðinu.', '243'],
+  ['Hamarinn slær', 'Höggið á hnéskeljarbandið teygir snögglega á fjórhöfða lærisins.', 'Gu 658'], ['1. Skynnemi', 'Vöðvaspólur í vöðvanum skynja skyndilega lengingu og kveikja hröð skynboð.', 'Gu 657, 658'], ['2. Skyntaugafruma', 'Boðið þýtur um afturrót inn í mænuna; frumubolurinn situr í mænutaugahnoðinu.', 'Gu 658; Gr 106'], ['3. Úrvinnsla', 'Í gráa efninu tengist skyntaugafruman hreyfitaugafrumu beint í eintaugamótaviðbragði, á meðan hliðarboð fer til heilans.', 'Gu 658'], ['4. Hreyfitaugafruma', 'Hreyfiboðið fer samstundis út um framrótina aftur í sama vöðva.', 'Gu 658; Gr 106'], ['5. Svarandi vefur', 'Fjórhöfðinn dregst saman gegn teygjunni og fóturinn kastast fram.', 'Gu 658, 659'], ['Viðbragð', 'Hröð og ósjálfráð mænusvörun án þess að bíða eftir heilanum. Sláðu á hnéð og fylgdu boðinu.', 'Gu 545, 658'],
 ]
 const SKADAR: Record<Skadi, { n: string; ja: boolean; x: string; b: string }> = {
-  enginn: { n: 'Ekkert', ja: true, x: '', b: '244' }, skyn: { n: 'Skyntaugin', ja: false, x: 'Boðið kemst ekki inn í mænuna.', b: '244' }, hreyfi: { n: 'Hreyfitaugin', ja: false, x: 'Mænan fær boðið en vöðvinn aldrei.', b: '244' }, heili: { n: 'Leiðin til heilans', ja: true, x: 'Úrvinnslan er í mænunni. Heilinn þarf ekki að taka þátt.', b: '243' },
+  enginn: { n: 'Ekkert', ja: true, x: '', b: 'Gu 658' }, skyn: { n: 'Skyntaugin', ja: false, x: 'Teygjuboðið frá vöðvaspólunum kemst ekki inn í mænuna.', b: 'Gu 658' }, hreyfi: { n: 'Hreyfitaugin', ja: false, x: 'Mænan fær skynboðið en skipunin kemst ekki út til vöðvans.', b: 'Gu 658' }, heili: { n: 'Leiðin til heilans', ja: true, x: 'Eintaugamótahringurinn lokast inni í mænunni sjálfri án aðkomu heilans.', b: 'Gu 545, 658' },
 }
 const UT: Horn = { fra: [4.6, 1, 2.1], a: [0, -0.06, 0] }, IN: Horn = { fra: [4.9, 0.3, 0.5], a: [0, -0.1, 0] }, SU: Horn = { fra: [7.4, 1.2, 2.4], a: [0, -0.12, -0.05] }, HE: Horn = { fra: [0, 0.6, 32.5], a: [0, -0.7, 0] }, AN: Horn = { fra: [2.6, 4.2, 15.6], a: [0, 3.35, 0] }, HN: Horn = { fra: [-17.6, 2.4, 3], a: [0, 0.45, -1.2] }
 const sam = <T,>(a: T[]) => [...a].map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1])
@@ -89,7 +89,7 @@ export default function Heili({ heim }: { heim: () => void }) {
   useEffect(() => { if (ham !== 'vidbragd') return; const id = setInterval(() => tik((n) => n + 1), 90); return () => clearInterval(id) }, [ham])
   const synTakkar = <div className="valkostir i-rod">{([['utan', 'Utan frá'], ['midja', 'Skorinn í miðju'], ['sundur', 'Sundurtekinn']] as const).map(([s, t]) => <button key={s} type="button" aria-pressed={syn === s} onClick={() => setSyn(s)}>{t}</button>)}</div>
   const D = val ? HLUTAR[val] : null
-  const hBlad = <>{D ? <><h2>{D.n}</h2><p className="meginmal lagmark">{D.t} <H b={D.b} r={D.r} /></p></> : <><h2>Smelltu á hluta heilans</h2><p className="meginmal lagmark">Vinstra hvelið er mikilvægara fyrir mál og rökhugsun hjá flestum. Það hægra fyrir tónlist, andlit og rýmisskyn. <H b="258" /></p></>}{synTakkar}
+  const hBlad = <>{D ? <><h2>{D.n}</h2><p className="meginmal lagmark">{D.t} <H b={D.b} r={D.r} /></p></> : <><h2>Smelltu á hluta heilans</h2><p className="meginmal lagmark">Vinstra hvelið er ráðandi fyrir tungumál og rökhugsun hjá um 95% fólks, en það hægra er sérhæfðara fyrir tónlist, rýmisskyn og raddblæ. <H b="Gu 701, 702" /></p></>}{synTakkar}
     <div className="valkostir i-rod">{Object.keys(HLUTAR).filter((k) => syn === 'utan' ? !HLUTAR[k].syn || HLUTAR[k].syn === 'utan' : syn === 'midja' ? HLUTAR[k].syn === 'midja' : HLUTAR[k].syn === 'sundur' || HLUTAR[k].syn === 'midja').map((k) => <button key={k} type="button" aria-pressed={val === k} onClick={() => setVal(val === k ? null : k)}>{HLUTAR[k].n}</button>)}</div></>
   // Leikurinn
   const L = rod[li], lVelja = (n: string) => { if (rett || !L) return; if (L.s.includes(n)) { setRett(true); setRangt(null) } else { setRangt(n); setVillur(villur + 1) } }
@@ -108,8 +108,8 @@ export default function Heili({ heim }: { heim: () => void }) {
   const aBlad = (
     <><div className="valkostir i-rod"><button type="button" aria-pressed={stada === 'drif'} onClick={() => byrja('drif')}>Hundur eltir þig</button><button type="button" aria-pressed={stada === 'sef'} onClick={() => byrja('sef')}>Þú hvílist eftir mat</button></div>
       {A ? <><p className="talning">{stada === 'drif' ? 'Driftaugakerfið' : 'Seftaugakerfið'}, {ai + 1} / {ROD.length}</p><h2>{A.q}</h2><div className="valkostir">{ak.map((x) => <button key={x} type="button" className={asvar ? (x === rettA ? 'svar-rett' : x === asvar ? 'svar-rangt' : 'dauft') : ''} onClick={() => { if (!asvar) setAsvar(x) }}>{x}</button>)}</div>
-        {asvar && <><p className="meginmal">{stada === 'drif' ? A.dx : A.sx} <H b="271, 272" /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setAi(ai + 1); setAsvar('') }}>Næsta</button></div></>}</>
-        : <><h2>{stada === 'drif' ? 'Tilbúin í átök' : 'Hvíld og melting'}</h2><p className="meginmal">{stada === 'drif' ? 'Driftaugakerfið losar orku og flýtir blóði og súrefni til vöðva. Ein fyrirhnoðafruma getur örvað 20 eða fleiri eftirhnoðafrumur og áhrifin verða víðtæk.' : 'Seftaugakerfið sparar orku og byggir upp forða. Fyrirhnoðafruman tengist fáum frumum og áhrifin eru staðbundin.'} <H b="269, 271" /></p><div className="takkar"><button type="button" className="adal" onClick={() => byrja(stada === 'drif' ? 'sef' : 'drif')}>{stada === 'drif' ? 'Prófa hvíldina' : 'Prófa flóttann'}</button></div></>}
+        {asvar && <><p className="meginmal">{stada === 'drif' ? A.dx : A.sx} <H b="Gu 734, 735; Me 69" /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setAi(ai + 1); setAsvar('') }}>Næsta</button></div></>}</>
+        : <><h2>{stada === 'drif' ? 'Tilbúin í átök' : 'Hvíld og melting'}</h2><p className="meginmal">{stada === 'drif' ? 'Driftaugakerfið virkjar orkuforða, hækkar hjartslátt og þrýsting og sendir blóð til vöðva — og adrenalín úr nýrnahettumerg lengir áhrifin um allan líkamann.' : 'Seftaugakerfið hægir á hjartanu, örvar meltingu og sparar orku. Hnoðin liggja við sjálf líffærin svo áhrifin verða staðbundnari.'} <H b="Gu 731, 734, 736; Me 68" /></p><div className="takkar"><button type="button" className="adal" onClick={() => byrja(stada === 'drif' ? 'sef' : 'drif')}>{stada === 'drif' ? 'Prófa hvíldina' : 'Prófa flóttann'}</button></div></>}
       <ul className="lykill"><li><i style={{ background: stada === 'drif' ? LIT_T.driftF : LIT_T.sefF }} />Fyrirhnoðafruma, {stada === 'drif' ? 'stutt' : 'löng'}</li><li><i style={{ background: stada === 'drif' ? LIT_T.driftE : LIT_T.sefE }} />Eftirhnoðafruma, {stada === 'drif' ? 'löng' : 'stutt'}</li></ul></>
   )
   const sk = rvSkref(RV.t), stopp = skadi === 'skyn' ? 2 : skadi === 'hreyfi' ? 4 : 9, lokid = RV.t > 7 && RV.t < 90, V = VSK[Math.min(sk, stopp)], S = SKADAR[skadi]

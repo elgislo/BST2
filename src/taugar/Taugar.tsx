@@ -7,31 +7,31 @@ import { HI, HI_BIL, hiFasi, hiV, Himnubutur, LJ, nullTF, orva, Spennurit, Tauga
 
 type Ham = 'bod' | 'himna' | 'mot' | 'prof'
 const ATVIK: Record<typeof TF.atvik, { h: string; t: string; b: string }> = {
-  '': { h: 'Fáðu frumuna til að senda boð', t: 'Stilltu styrk áreitisins og örvaðu griplurnar. Himnan þarf að komast úr −70 mV upp í −55 mV við símahólinn.', b: '230' },
-  veikt: { h: 'Of veikt', t: 'Afskautunin náði ekki þröskuldi. Hún dofnar og ekkert boð fer af stað.', b: '231' },
-  bod: { h: 'Boðspenna', t: 'Þröskuldi var náð. Boðspennan er alltaf jafn stór, sama hve sterkt áreitið er. Þetta er lögmálið allt eða ekkert.', b: '231' },
-  hvild: { h: 'Torleiðnitími', t: 'Fruman var nýbúin að senda boð. Í stutta stund getur hún ekki myndað annað.', b: '231' },
-  komid: { h: 'Boðið er komið á leiðarenda', t: 'Í símaendunum kveikir það á losun boðefnis yfir taugamótin.', b: '233' },
-  tynt: { h: 'Boðið týndist', t: 'Í MS eyðileggur ónæmiskerfið mýelín í miðtaugakerfinu. Boðin hægja á sér og stöðvast.', b: '235' },
+  '': { h: 'Fáðu frumuna til að senda boð', t: 'Stilltu styrk áreitisins og örvaðu griplurnar. Staðbundin afskautun leggst saman við símahólinn og þarf að lyfta spennunni úr −70 mV upp í þröskuld.', b: 'Me 60, 61; Gu 62' },
+  veikt: { h: 'Of veikt', t: 'Staðbundna afskautunin náði ekki þröskuldi. Hún dofnar hratt á leið sinni og spennustýrðu göngin opnast ekki.', b: 'Me 61, 63; Gu 69' },
+  bod: { h: 'Boðspenna', t: 'Þröskuldi var náð og boðspenna kviknar að fullri stærð. Sterkara áreiti gerir hana ekki stærri — það fjölgar aðeins boðunum (lögmálið allt eða ekkert).', b: 'Me 62, 63; Gu 65' },
+  hvild: { h: 'Torleiðnitími', t: 'Spennustýrðu Na⁺-göngin eru óvirk strax eftir boðspennuna og opnast ekki aftur fyrr en himnan nálgast hvíldarspennu.', b: 'Me 62; Gu 62, 69' },
+  komid: { h: 'Boðið er komið á leiðarenda', t: 'Boðspennan berst óminnkuð út í símaendana, þar sem hún hleypir Ca²⁺ inn og kveikir á losun boðefnis yfir taugamótin.', b: 'Me 50, 63; Gu 548' },
+  tynt: { h: 'Boðið týndist', t: 'Í MS-sjúkdómi ræðst ónæmiskerfið á mýelín frá oligodendrócýtum í miðtaugakerfinu. Án einangrunar hægja boðin á sér eða stöðvast.', b: 'Me 50, 51' },
 }
 const FASAR: { h: string; t: string; b: string; c: string }[] = [
-  { h: 'Hvíldarspenna', t: 'Himnan er skautuð, −70 mV að innan. Na⁺ er mest úti og K⁺ mest inni. K⁺ lekur út og dælan heldur jafnvæginu við.', b: '229, 230', c: '#a98e8a' },
-  { h: 'Áreiti', t: 'Himnan afskautast að þröskuldi, um −55 mV. Þar opnast spennustýrðu göngin.', b: '230', c: '#ffc45a' },
-  { h: 'Afskautun', t: 'Na⁺ göngin opnast fyrst. Na⁺ streymir inn og innra borðið verður jákvætt, allt að +30 mV. Af- og endurskautun taka saman um 1 ms.', b: '230', c: LJ.na },
-  { h: 'Endurskautun', t: 'Na⁺ göngin lokast um leið og hægari K⁺ göngin opnast. K⁺ streymir út og spennan fellur aftur.', b: '230', c: LJ.k },
-  { h: 'Ofskautun', t: 'K⁺ göngin eru enn opin og spennan fer niður fyrir −70 mV. Þegar þau lokast kemst hvíldarspennan á.', b: '230, 231', c: '#7fb4ff' },
-  { h: 'Engin boðspenna', t: 'Staðdeyfilyf hindrar opnun spennustýrðra Na⁺ ganga. Sársaukaboðið kemst ekki fram hjá deyfða svæðinu.', b: '232', c: '#7fe0b0' },
+  { h: 'Hvíldarspenna', t: 'Innra borð himnunnar er neikvætt, um −70 mV. K⁺ lekur út um lekagöng og Na⁺-K⁺-dælan pumpar þremur Na⁺ út fyrir hver tvö K⁺ inn.', b: 'Me 60; Gu 59, 60', c: '#a98e8a' },
+  { h: 'Áreiti', t: 'Staðbundin afskautun lyftir spennunni að þröskuldi. Þar opnast spennustýrðu Na⁺-göngin í jákvæðri afturvirkni.', b: 'Me 60, 62; Gu 64', c: '#ffc45a' },
+  { h: 'Afskautun', t: 'Na⁺-göngin opnast á örskotsstundu og gegndræpi fyrir Na⁺ eykst þúsundfalt. Na⁺ streymir inn, himnan snýst í jákvæða spennu og allt boðið tekur aðeins um 1 ms.', b: 'Me 62; Gu 61, 62', c: LJ.na },
+  { h: 'Endurskautun', t: 'Na⁺-göngin lokast hratt með óvirknihliði um leið og hægari spennustýrð K⁺-göng opnast. K⁺ streymir út og spennan fellur hratt aftur.', b: 'Me 62; Gu 61, 62', c: LJ.k },
+  { h: 'Ofskautun', t: 'K⁺-göngin lokast seint svo spennan fer stuttlega neðar en hvíldarspennan. Á meðan er erfiðara að kveikja nýtt boð.', b: 'Me 62; Gu 67', c: '#7fb4ff' },
+  { h: 'Engin boðspenna', t: 'Staðdeyfilyf eins og lídókaín og prókaín loka spennustýrðum Na⁺-göngum. Verkjaboðið kemst ekki fram hjá deyfða svæðinu.', b: 'Me 63, 64; Gu 69; RD 23', c: '#7fe0b0' },
 ]
 interface Efni { n: string; litur: string; ahrif: 1 | -1 | 0; br: Brottnam; x: string; b: string; lyf?: [string, string, string] }
 const EFNI: Efni[] = [
-  { n: 'Asetýlkólín', litur: '#ff8ab8', ahrif: 1, br: 'ensim', x: 'Örvar beinagrindarvöðva en hamlar hjartanu. Ensímið asetýlkólínesterasi brýtur það hratt niður.', b: '234, 271' },
-  { n: 'Glútamat', litur: '#ff7a4a', ahrif: 1, br: 'upptaka', x: 'Öflugt örvandi boðefni í miðtaugakerfinu.', b: '234' },
-  { n: 'GABA', litur: '#6fb8ff', ahrif: -1, br: 'upptaka', x: 'Mikilvægt hamlandi boðefni. Kvíðastillandi lyf eins og díazepam auka áhrif þess.', b: '234' },
-  { n: 'Glýsín', litur: '#8fe0e8', ahrif: -1, br: 'upptaka', x: 'Hamlandi boðefni í miðtaugakerfinu, eins og GABA.', b: '234' },
-  { n: 'Noradrenalín', litur: '#ffd24a', ahrif: 0, br: 'upptaka', x: 'Tengist vöku, draumum og skapi. Flestar eftirhnoðafrumur driftaugakerfisins losa það.', b: '234, 235, 271' },
-  { n: 'Dópamín', litur: '#c98cff', ahrif: 0, br: 'upptaka', x: 'Virkt í tilfinningum, fíkn og vellíðan. Stýrir líka vöðvaspennu og hreyfingu.', b: '235', lyf: ['Gefa kókaín', 'Kókaín hindrar endurupptöku dópamíns. Það situr lengur í bilinu og oförvar ákveðin heilasvæði.', '235'] },
-  { n: 'Serótónín', litur: '#7fe0a0', ahrif: 0, br: 'upptaka', x: 'Talið tengjast skapi, matarlyst, hitastjórnun og því að sofna.', b: '235', lyf: ['Gefa SSRI-lyf', 'SSRI-lyf eins og flúoxetín hindra endurupptöku serótóníns og lengja virkni þess. Þau hjálpa við sumum gerðum þunglyndis.', '234'] },
-  { n: 'Endorfín', litur: '#ffb0d8', ahrif: 0, br: 'flaedi', x: 'Taugapeptíð. Náttúruleg verkjalyf líkamans.', b: '235' },
+  { n: 'Asetýlkólín', litur: '#ff8ab8', ahrif: 1, br: 'ensim', x: 'Ræsir beinagrindarvöðva og allar fyrirhnoðafrumur dultaugakerfisins, en hægir á hjartanu. Ensímið asetýlkólínesterasi brýtur það hratt niður í bilinu.', b: 'Gu 551, 732; Me 217, 218' },
+  { n: 'Glútamat', litur: '#ff7a4a', ahrif: 1, br: 'upptaka', x: 'Aðalörvandi boðefni miðtaugakerfisins. Knýr hröð taugaboð um AMPA- og NMDA-viðtaka og gegnir lykilhlutverki í námi og minni.', b: 'Gu 551; Me 236, 250' },
+  { n: 'GABA', litur: '#6fb8ff', ahrif: -1, br: 'upptaka', x: 'Helsta hamlandi boðefni heilans; opnar Cl⁻-göng og ofskautar frumuna. Róandi lyf eins og díazepam auka hamlandi áhrif GABA.', b: 'Gu 551; Me 89, 254' },
+  { n: 'Glýsín', litur: '#8fe0e8', ahrif: -1, br: 'upptaka', x: 'Hamlandi amínósýruboðefni sem verkar einkum í taugamótum mænunnar.', b: 'Gu 551; Me 86' },
+  { n: 'Noradrenalín', litur: '#ffd24a', ahrif: 0, br: 'upptaka', x: 'Eykur vöku og árvekni frá locus coeruleus í brú, og er aðalboðefni eftirhnoðafrumna driftaugakerfisins við líffæri.', b: 'Gu 551, 731; Me 68, 72' },
+  { n: 'Dópamín', litur: '#c98cff', ahrif: 0, br: 'upptaka', x: 'Lykilboðefni í umbunarbrautum og hvatningu (VTA) og í stjórn hreyfinga frá svartefni til djúpkjarna.', b: 'Gu 551; Me 74, 172', lyf: ['Gefa kókaín', 'Kókaín lokar endurupptökuferjum fyrir dópamín (auk noradrenalíns og serótóníns). Boðefnið situr þá lengur í bilinu og eykur örvun í umbunarbrautum.', 'Me 165, 395, 396'] },
+  { n: 'Serótónín', litur: '#7fe0a0', ahrif: 0, br: 'upptaka', x: 'Kemur frá saumkjörnum í heilastofni og tengist svefni, skapi, verkjastjórnun og tilfinningajafnvægi.', b: 'Gu 551, 722; Me 72, 73', lyf: ['Gefa SSRI-lyf', 'SSRI-lyf eins og flúoxetín hindra endurupptöku serótóníns svo meira verður eftir í taugamótabilinu. Þau eru notuð við þunglyndi.', 'Me 29, 613'] },
+  { n: 'Endorfín', litur: '#ffb0d8', ahrif: 0, br: 'flaedi', x: 'Taugapeptíð sem binst sömu ópíóíðaviðtökum og morfín og dempar sársaukaboð í heila og mænu.', b: 'Gu 550; Me 87, 354' },
 ]
 const skref = (E: Efni, hindrad: boolean): [string, string][] => [
   ['Boðið kemur', 'Boðspennan berst niður í símaendann.'],
@@ -56,7 +56,7 @@ export default function Taugar({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" className="adal" onClick={() => orva(mv)}>Örva</button></div>
       <div className="valkostir i-rod">{([['heilt', 'Með mýelíni'], ['ekkert', 'Án mýelíns'], ['ms', 'MS']] as const).map(([n, t]) => <button key={n} type="button" aria-pressed={slidur === n} onClick={() => { setSlidur(n); nullTF() }}>{t}</button>)}</div>
       {slidur === 'ms' ? null : TF.ferd.heilt || TF.ferd.ekkert ? <div className="maelar">{([['heilt', 'Stökkleiðni, með mýelíni'], ['ekkert', 'Ber sími: boðið fer allan veginn']] as const).map(([n, t]) => <div key={n}><span>{t}</span><b>{TF.ferd[n] ? `${sek(TF.ferd[n])} s` : 'óreynt'}</b></div>)}</div> : null}
-      {TF.ferd.heilt > 0 && TF.ferd.ekkert > 0 && slidur !== 'ms' && <p className="meginmal">Tíminn er hægður á myndinni. Með mýelíni myndast boðspennan aðeins við hnútana. <H b="231" /></p>}</>
+      {TF.ferd.heilt > 0 && TF.ferd.ekkert > 0 && slidur !== 'ms' && <p className="meginmal">Tíminn er hægður á myndinni. Með mýelíni endurnýjast boðspennan aðeins við Raníver-hnútana, svo leiðnin verður margfalt hraðari og sparar orku. <H b="Gu 68; Me 63" /></p>}</>
   )
   const fasi = hiFasi(HI.t, dey), F = FASAR[fasi], V = Math.round(hiV(HI.t, dey))
   const hBlad = (
@@ -70,7 +70,7 @@ export default function Taugar({ heim }: { heim: () => void }) {
     <><div className="valkostir i-rod">{EFNI.map((x, i) => <button key={x.n} type="button" aria-pressed={i === e} onClick={() => { setE(i); setHindrad(false) }}><i className="doppa" style={{ background: x.litur }} />{x.n}</button>)}</div>
       <div className="takkar"><button type="button" className="adal" onClick={() => setK(k + 1)}>Senda boð</button>{E.lyf && <button type="button" aria-pressed={hindrad} onClick={() => { setHindrad(!hindrad); setK(k + 1) }}>{E.lyf[0]}</button>}</div>
       <p className="meginmal">{hindrad && E.lyf ? <>{E.lyf[1]} <H b={E.lyf[2]} /></> : <>{E.x} <H b={E.b} /></>}</p>
-      <div className="skrefid"><p className="talning">Skref {sk + 1} af 6</p><h2>{S[sk][0]}</h2><p className="meginmal">{S[sk][1]} <H b="233" /></p></div>
+      <div className="skrefid"><p className="talning">Skref {sk + 1} af 6</p><h2>{S[sk][0]}</h2><p className="meginmal">{S[sk][1]} <H b="Gu 548, 732; Me 56, 84" /></p></div>
       </>
   )
   const blad = ham === 'bod' ? bBlad : ham === 'himna' ? hBlad : ham === 'mot' ? mBlad : <Prof spurningar={SPURN} />
