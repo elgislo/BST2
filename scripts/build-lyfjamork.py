@@ -97,6 +97,9 @@ if vill('escitalopram'):
 if vill('pillan'):
     # Hormónabindihluti prógesterónviðtaka úr mönnum með levónorgestreli.
     A = [a for a in lesa('3D90.pdb') if a[2] == 'A' and (a[5] or a[1] == 'NOG')]; gera('pillan', A, lambda a: a[1] == 'NOG', himna=False, skali=1.5, fram=0.4, auka=-40)
+if vill('oseltamivir'):
+    # Neuramínidasi N1 úr inflúensuveiru með virka formi oseltamivírs. Ein af fjórum eins einingum.
+    A = [a for a in lesa('2HU4.pdb') if a[2] == 'A' and (a[5] or a[1] == 'G39')]; gera('oseltamivir', A, lambda a: a[1] == 'G39', himna=False, skali=1.4, fram=0.4, auka=20)
 if vill('allopurinol'):
     # Xanþínoxídasi úr kúamjólk með oxýpúrínóli, virka formi allópúrínóls. Önnur af tveimur eins keðjum.
     A = [a for a in lesa('3BDJ.pdb') if a[2] == 'A' and (a[5] or a[1] == '141')]; gera('allopurinol', A, lambda a: a[1] == '141', himna=False, skali=0.85, fram=0.6, auka=80)
