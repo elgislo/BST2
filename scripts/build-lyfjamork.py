@@ -126,3 +126,8 @@ if vill('magnyl'):
     # COX-1 (sauðfé) eftir að lyfið setti asetýlhópinn sinn á Ser530. Salisýlatið er hinn helmingur lyfsins. Heme-hópurinn fylgir. Keðja B, því í keðju A er annað lyf.
     er = lambda a: a[1] == 'SAL' or (a[1] == 'OAS' and a[0] in ('C2A', 'C1A', 'OAC'))
     A = [a for a in lesa('3N8Y.pdb') if a[2] == 'B']; gera('magnyl', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=24000, fram=0.4, auka=30, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'HEM']})
+if vill('furosemid'):
+    # NKCC1 úr mönnum með fúrósemíði, náskyld ferjunni NKCC2 í nýrum. Aðeins himnuhlutinn úr keðju A. Kalíumjónin sem lokast inni með lyfinu fylgir því. Lega í himnu eftir 7SFL.
+    er = lambda a: a[1] in ('FUN', 'K') and not a[0].startswith('H'); hl = lambda a: a[5] and 275 <= int(a[3]) <= 755
+    B = [a for a in upp(lesa('opm_7sfl.pdb')) if a[2] == 'A' and hl(a)]; A = [a for a in lesa('9C0E.cif') if a[2] == 'A' and (hl(a) or er(a))]; print('ATOM', [a[:4] for a in A if er(a)][:25])
+    gera('furosemid', leggja(A, B), er, hyrn=24000, fram=0.4, auka=60, skali=1.35)

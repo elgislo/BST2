@@ -11,7 +11,7 @@ type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
 /** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid' | 'asetyl'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid' | 'asetyl' | 'samferja'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
@@ -47,6 +47,7 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     {m.teg === 'stera' && <Steravidtaki T={T} m={m} lyf={lyf} />}
     {m.teg === 'blokki' && <Bodefni m={m} V={V} L={L} />}
     {m.teg === 'klorid' && <Klorid m={m} V={V} L={L} />}
+    {m.teg === 'samferja' && <Samferja m={m} V={V} L={L} />}
     {m.teg === 'sog' && <Sog m={m} V={V} L={L} />}
     {m.teg === 'ferja' && <Ferja m={m} V={V} L={L} lyf={lyf} />}
     {m.uti && <Merki position={[-2.9 / m.skali, 1.9 / m.skali, 0.4]} texti={m.uti} flokkur="daufur" />}{m.inni && <Merki position={[-2.9 / m.skali, -1.9 / m.skali, 0.4]} texti={m.inni} flokkur="daufur" />}
@@ -130,6 +131,19 @@ function Klorid({ m, V, L }: Hluti) {
     <Agnir n={26} litur={m.inn[0]} ljos={0.55} r={0.085} f={(i, t, o) => { o.position.set((slembi(i, 4) - 0.5) * 7 + 0.15 * Math.sin(t + i), 4.1 + slembi(i, 5) * 1 + 0.12 * Math.cos(t * 1.2 + i), z + (slembi(i, 6) - 0.4) * 1.4) }} />
     <Agnir n={12} litur={m.ut![0]} ljos={0.45} f={(i, t, o) => { const u = (i / 12 + t * 0.06) % 1, h = i % 2 ? 1 : -1, k = mjuk(0, 0.45, u); o.position.set(h * lerp(3 + slembi(i, 7), 1.1, k), lerp(3.9 + slembi(i, 8), 2.5, k), lerp(0.7, -1.5, mjuk(0.2, 0.5, u))); o.rotation.set(t + i, i, 0); o.scale.setScalar(Math.min(1, u * 8, Math.max(0.01, (0.75 - u) * 6))) }}><icosahedronGeometry args={[0.13, 0]} /></Agnir>
     <Merki position={[1.4, 4.75, z]} texti={m.inn[1]} flokkur="daufur" /><Merki position={[2.7, 3.2, 0.4]} texti={m.ut![1]} flokkur="daufur" /></>
+}
+/** Ferja sem tekur eina natríumjón, eina kalíumjón og tvær klóríðjónir í hverri ferð. Með lyfi kemst ekkert í gegn. */
+const FARMUR = ['#ffa06a', '#b98aff', '#7ee0a0', '#7ee0a0'], SAETI: P3[] = [[0, 0, 0], [0.15, 0.2, 0], [-0.16, 0.17, 0], [-0.02, 0.38, 0]]
+function Samferja({ m, V, L }: Hluti) {
+  const z = V[2] + 0.34, F = 5
+  return <>{FARMUR.map((c, k) => <Agnir key={k} n={F} litur={c} ljos={0.5} r={k === 1 ? 0.12 : 0.1} f={(i, t, o) => {
+      const u = (i / F + t * 0.085) % 1, x = (slembi(i * 4 + k, 1) - 0.5) * 4.2, y = 2.6 + slembi(i * 4 + k, 2) * 1.1, s = SAETI[k], a = mjuk(0, 0.36, u), b = mjuk(0.5, 1, u)
+      if (L.current > 0.5) { const q = 0.55 * mjuk(0, 0.4, u) * (1 - mjuk(0.5, 1, u)); o.position.set(lerp(x, V[0] + s[0] * 3, q), lerp(y, 1.5 + s[1], q), z + 0.2) }
+      else o.position.set(lerp(lerp(x, V[0] + s[0], a), (slembi(i * 4 + k, 3) - 0.5) * 3.6, b * b), u < 0.5 ? lerp(y, V[1] + s[1] - 0.1, a) : lerp(V[1] + s[1] - 0.1, -2.7 - slembi(i * 4 + k, 4) * 0.9, b), z)
+      o.position.x += 0.04 * Math.sin(t * 1.6 + i + k); o.scale.setScalar(Math.min(1, u * 9, (1 - u) * 9))
+    }} />)}
+    {FARMUR.map((c, k) => <Agnir key={k + 4} n={7} litur={c} ljos={0.5} r={k === 1 ? 0.12 : 0.1} f={(i, t, o) => { o.position.set((slembi(i * 4 + k, 5) - 0.5) * 8 + 0.2 * Math.sin(t * 0.7 + i), 2.7 + slembi(i * 4 + k, 6) * 1.6 + 0.14 * Math.cos(t + i + k), z + (slembi(i * 4 + k, 7) - 0.4) * 1.4) }} />)}
+    <Merki position={[2.3, 3.7, z]} texti={m.inn[1]} flokkur="daufur" /></>
 }
 function Sog({ m, V, L }: Hluti) {
   const z = V[2] + 0.34

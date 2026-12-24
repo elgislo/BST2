@@ -231,6 +231,12 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'astmi', n: 'Versnandi astmi', p: [0.75, 4.3, 0.6], tala: 'Um 7 af hverjum 100 með astma', hopur: 'Samantekt á 27 rannsóknum á fullorðnum.', rh: ['aerd'], h: 'Sumir þola lyfið ekki', x: 'Hjá litlum hópi fólks með astma getur aspirín komið af stað kasti. Þetta fólk er oft líka með sepa í nefi.', b: '435', r: ['aerd'] },
     { id: 'reye', n: 'Reye-heilkenni', p: HOFUD, alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Kemur helst hjá börnum og unglingum', x: 'Heilkennið kemur eftir veirusýkingu, oftast hjá þeim sem hafa tekið aspirín. Það veldur uppköstum og truflar heilann.', b: '262' },
   ],
+  furosemid: [
+    { id: 'thurrkur', n: 'Vökvaskortur', p: HOFUD, lyf: 15, hopur: '585 sjúklingar á sjúkrahúsi sem fengu fúrósemíð. Enginn lyfleysuhópur.', rh: ['lowe79'], h: 'Of mikill vökvi fer út', x: 'Þegar blóðrúmmálið minnkar um of lækkar blóðþrýstingurinn. Þá getur komið svimi þegar staðið er upp.', b: '400, 402' },
+    { id: 'thvagsyra', n: 'Há þvagsýra', p: [0.95, -5.9, 0.4], lyf: 9, hopur: '585 sjúklingar á sjúkrahúsi sem fengu fúrósemíð. Enginn lyfleysuhópur.', rh: ['lowe79'], h: 'Getur leitt til þvagsýrugigtar', x: 'Nýrun taka meiri þvagsýru til baka á lyfinu. Þá safnast hún fyrir í blóðinu og hættan á þvagsýrugigt í liðum eykst.', r: ['jcmdiu'] },
+    { id: 'kalium', n: 'Lágt kalíum', p: LAERI, lyf: 4, hopur: '585 sjúklingar á sjúkrahúsi sem fengu fúrósemíð. Enginn lyfleysuhópur.', rh: ['lowe79'], h: 'Vöðvar og hjarta finna fyrir því', x: 'Kalíum tapast með þvaginu. Þá geta komið vöðvaþreyta, slappleiki og truflanir á hjartalínuriti.', b: '529', r: ['jcmdiu'] },
+    { id: 'heyrn', n: 'Suð eða heyrnartap', p: HOFUD, alv: true, tala: 'Sjaldgæft', h: 'Helst við stóra skammta í æð', x: 'Heyrnin kemur oftast aftur en tapið getur í sjaldgæfum tilfellum orðið varanlegt. Hættan er meiri ef nýrun starfa illa.', r: ['jcmdiu', 'baldwin08'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

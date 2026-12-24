@@ -14,7 +14,7 @@ import { gull, Helix, useMjukt, useNet, useTimi, useVef, type P3 } from '../sjuk
 const lerp = THREE.MathUtils.lerp, YY = new THREE.Vector3(0, 1, 0)
 type Atom = [string, number, number, number]
 export interface Sameind { a: Atom[]; t: [number, number][] }
-const FRUM: Record<string, string> = { C: '#ffd24a', N: '#5a8cff', O: '#ff4a4a', CL: '#6be06b', F: '#6be06b', S: '#ffb03a', I: '#b58cff' }
+const FRUM: Record<string, string> = { C: '#ffd24a', N: '#5a8cff', O: '#ff4a4a', CL: '#6be06b', F: '#6be06b', S: '#ffb03a', I: '#b58cff', K: '#b98aff' }
 /** Lyfjasameind sem kúlur og stafir, hnit úr kristalbyggingu. */
 export function Lyfjasameind({ m, r = 0.062, birta = 1, kol }: { m: Sameind; r?: number; birta?: number; kol?: string }) {
   const v = useMemo(() => m.t.map(([i, j]) => { const a = new THREE.Vector3(m.a[i][1], m.a[i][2], m.a[i][3]), b = new THREE.Vector3(m.a[j][1], m.a[j][2], m.a[j][3]); return { p: a.clone().add(b).multiplyScalar(0.5), l: a.distanceTo(b), q: new THREE.Quaternion().setFromUnitVectors(YY, b.clone().sub(a).normalize()) } }), [m]), c = useMemo(() => m.a.map((a) => new THREE.Color(a[0] === 'C' && kol ? kol : FRUM[a[0]] ?? '#ffd24a')), [m, kol])
