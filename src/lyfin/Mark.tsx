@@ -16,6 +16,8 @@ export interface MarkStill {
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
   uti?: string; inni?: string
+  /** Hæð myndarinnar á sviðinu, miðja ganganna og hve stór hluti kemst framhjá lyfinu. */
+  y?: number; gangur?: number; leki?: number
 }
 const SAMEINDIR = import.meta.glob<{ default: { lyf: Sameind; vasi: P3; kassi: [P3, P3] } }>('../data/mork/*.json', { eager: true })
 const lerp = THREE.MathUtils.lerp
@@ -30,11 +32,16 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     if (o) { o.visible = u > 0.02; kr.getPoint(u, o.position); o.scale.setScalar(Math.min(1, u * 5)) }
     if (w.current) w.current.rotation.z = (1 - L.current) * 0.022 * Math.sin(clock.elapsedTime * 1.5)
   })
-  return <group position={[0.8, 0, 0]} scale={m.skali}>
+  return <group position={[0.8, m.y ?? 0, 0]} scale={m.skali}>
     <group ref={w}><mesh geometry={g.mark} material={e} raycast={() => null} /><mesh geometry={g.mark_flotur} raycast={() => null}><Flotur c={c} /></mesh></group>
     <group ref={s}><Lyfjasameind m={D.lyf} r={0.075} /></group>
     {m.himna && <Himna r={5.4 / m.skali} gat={m.himna} h={0.9} />}
     {m.teg === 'ensim' && <Hvarf m={m} V={V} L={L} />}
+    {m.teg === 'gong' && <Gong m={m} V={V} L={L} />}
+    {m.teg === 'daela' && <Daela m={m} V={V} L={L} />}
+    {m.teg === 'orvi' && <Gprotein g={g} L={L} T={T} m={m} />}
+    {m.teg === 'blokki' && <Bodefni m={m} V={V} L={L} />}
+    {m.uti && <Merki position={[-2.9 / m.skali, 1.9 / m.skali, 0.4]} texti={m.uti} flokkur="daufur" />}{m.inni && <Merki position={[-2.9 / m.skali, -1.9 / m.skali, 0.4]} texti={m.inni} flokkur="daufur" />}
     <Merki position={m.n[1]} hlid={m.n[2]} texti={m.n[0]} flokkur="lina" />
     {lyf && <Merki position={[V[0], V[1], V[2] + 0.15]} hlid={m.lyf[1]} texti={m.lyf[0]} flokkur="lina fremst" />}
   </group>
@@ -55,4 +62,45 @@ function Hvarf({ m, V, L }: { m: MarkStill; V: P3; L: React.RefObject<number> })
     }}><octahedronGeometry args={[0.12, 0]} /></Agnir>
     <Merki position={[F[0], F[1] + 0.9, F[2]]} texti={m.inn[1]} flokkur="daufur" /><Merki position={[U[0], U[1] + 0.95, U[2]]} texti={m.ut![1]} flokkur="daufur" />
   </>
+}
+
+type Hluti = { m: MarkStill; V: P3; L: React.RefObject<number> }
+/** Jónir streyma niður um göngin. Með lyfi kemst lítið í gegn. */
+function Gong({ m, V, L }: Hluti) {
+  const x0 = m.gangur ?? 0, z = V[2] + 0.34
+  return <><Agnir n={54} litur={m.inn[0]} ljos={0.7} r={0.105} f={(i, t, o) => {
+    const u = (slembi(i) + t * 0.13) % 1, fer = i < 34 && slembi(i, 7) > L.current * (1 - (m.leki ?? 0.15)), a = slembi(i, 1) - 0.5
+    if (!fer) { o.position.set(x0 + a * 6 + 0.12 * Math.sin(t + i), 1.9 + slembi(i, 2) * 1.5 + 0.12 * Math.cos(t * 1.3 + i), z + slembi(i, 3) * 1.2); return }
+    const y = lerp(3.3, -3.6, u), b = mjuk(0.9, 2.6, Math.abs(y + 0.1)); o.position.set(x0 + a * 4 * b + 0.06 * Math.sin(t * 5 + i), y, z + b * slembi(i, 3) * 0.9); o.scale.setScalar(Math.min(1, u * 9, (1 - u) * 9))
+  }} /><Merki position={[x0 + 2.3, 2.75, z]} texti={m.inn[1]} flokkur="daufur" /></>
+}
+/** Dælan flytur eina jón út og aðra inn. */
+function Daela({ m, V, L }: Hluti) {
+  const z = V[2] + 0.34, A: P3 = [2.9, -1.7, z + 0.5], ut = useMemo(() => new THREE.CatmullRomCurve3(([A, [1.2, -1, z + 0.1], [V[0] + 0.1, V[1] - 0.3, z], [V[0], 1.6, z], [V[0] + 0.4, 3.4, z + 0.4]] as P3[]).map((p) => new THREE.Vector3(...p))), [z]), inn = useMemo(() => new THREE.CatmullRomCurve3(([[-2, 2.7, z + 0.4], [-0.5, 1.6, z], [V[0] - 0.1, V[1], z], [-1.1, -1, z + 0.1], [-2.7, -1.9, z + 0.5]] as P3[]).map((p) => new THREE.Vector3(...p))), [z])
+  const fall = (c: THREE.CatmullRomCurve3, bid: P3) => (i: number, t: number, o: THREE.Object3D) => {
+    if (slembi(i, 7) < L.current * 1.05) { o.position.set(bid[0] + (slembi(i, 1) - 0.5) * 2.4 + 0.1 * Math.sin(t + i), bid[1] + (slembi(i, 2) - 0.5) * 1.4 + 0.1 * Math.cos(t * 1.3 + i), bid[2] + slembi(i, 3) * 0.6); return }
+    const u = (slembi(i) + t * 0.12) % 1, d = 0.9 * (1 - Math.sin(Math.PI * u)); c.getPoint(u, o.position); o.position.x += (slembi(i, 1) - 0.5) * 2 * d; o.position.y += (slembi(i, 2) - 0.5) * d; o.scale.setScalar(Math.min(1, u * 9, (1 - u) * 9))
+  }
+  return <><Agnir n={30} litur={m.inn[0]} ljos={0.8} r={0.1} f={fall(ut, A)} /><Agnir n={16} litur={m.ut![0]} ljos={0.5} r={0.13} f={fall(inn, [-2, 2.5, z + 0.4])} />
+    <Merki position={[A[0], A[1] - 0.9, A[2]]} texti={m.inn[1]} flokkur="daufur" /><Merki position={[-2.3, 3.1, z]} texti={m.ut![1]} flokkur="daufur" /></>
+}
+/** Lyfið virkjar viðtakann. Þá sest G-próteinið á hann, klofnar og sendir boðið áfram inn í frumuna. */
+function Gprotein({ g, m, L, T }: { g: Record<string, THREE.BufferGeometry>; m: MarkStill; L: React.RefObject<number>; T: React.RefObject<number> }) {
+  const al = useRef<THREE.Group>(null), be = useRef<THREE.Group>(null), ea = useVef({ a: '#f0a94e', b: '#8f5a1e', tid: 2.4, hryf: 0.03 }), eb = useVef({ a: '#9a8ad8', b: '#4c3f8a', tid: 2.4, hryf: 0.03 }), fer = useRef(0)
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime, s = L.current * mjuk(1.3, 2.8, T.current), c = T.current > 3.4 ? ((T.current - 3.4) % 9) / 9 : 0, k = s * mjuk(0.05, 0.3, c) * (1 - mjuk(0.82, 1, c)); fer.current = k
+    al.current?.position.set((1 - s) * 0.9 + k * 1.9, (1 - s) * -0.9 + 0.05 * Math.sin(t * 1.3), k * 0.4); be.current?.position.set((1 - s) * -0.3 - k * 0.5, (1 - s) * -1 + 0.05 * Math.cos(t * 1.1), 0)
+  })
+  return <><group ref={al}><mesh geometry={g.galfa} material={ea} raycast={() => null} /><Merki position={[0.9, -2.9, 1]} hlid={60} texti="G-prótein" flokkur="lina" /></group><group ref={be}><mesh geometry={g.gbeta} material={eb} raycast={() => null} /></group>
+    <Agnir n={46} litur={m.inn[0]} ljos={1} f={(i, t, o) => { const u = (slembi(i) + t * 0.22) % 1; if (slembi(i, 6) > fer.current) return false; const a = (slembi(i, 1) - 0.35) * 2.2; o.position.set(3 + Math.sin(a) * u * 2.2, -2 - Math.cos(a) * u * 2.6, 0.8 + slembi(i, 2) * 0.8); o.rotation.set(t, i, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }}><octahedronGeometry args={[0.1, 0]} /></Agnir></>
+}
+/** Boðefni líkamans sest í vasann og sendir boð. Með lyfi er sætið upptekið. */
+function Bodefni({ m, V, L }: Hluti) {
+  const z = V[2] + 0.3
+  return <><Agnir n={22} litur={m.inn[0]} ljos={0.6} f={(i, t, o) => {
+      const u = (slembi(i) + t * 0.09) % 1, h: P3 = [(slembi(i, 1) - 0.5) * 5, 2.5 + slembi(i, 2) * 1.1, z + slembi(i, 3)], q = mjuk(0, 0.35, u) * (1 - mjuk(0.75, 1, u)) * (i % 4 ? 0.35 : L.current > 0.5 ? 0.72 : 1)
+      o.position.set(lerp(h[0], V[0], q) + 0.08 * Math.sin(t * 1.4 + i), lerp(h[1], V[1] + (L.current > 0.5 ? 0.6 : 0.05), q) + 0.08 * Math.cos(t * 1.7 + i), lerp(h[2], z, q)); o.rotation.set(0, 0, i + t * 0.5 * (1 - q))
+    }}><capsuleGeometry args={[0.1, 0.32, 6, 14]} /></Agnir>
+    <Agnir n={44} litur={m.ut![0]} ljos={0.9} f={(i, t, o) => { if (slembi(i, 6) < L.current * 0.94) return false; const u = (slembi(i) + t * 0.2) % 1, a = (slembi(i, 1) - 0.5) * 2.2; o.position.set(Math.sin(a) * (0.3 + u * 2.6), -1.9 - Math.cos(a) * u * 1.9, 0.5 + slembi(i, 2) * 0.8); o.rotation.set(t, i, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }}><octahedronGeometry args={[0.1, 0]} /></Agnir>
+    <Merki position={[2.4, 3.1, z]} texti={m.inn[1]} flokkur="daufur" />{<Merki position={[1.9, -2.7, 0.8]} texti={m.ut![1]} flokkur="daufur" />}</>
 }
