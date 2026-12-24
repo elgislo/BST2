@@ -115,6 +115,9 @@ if vill('ondansetron'):
 if vill('loperamid'):
     # P-glýkóprótein úr mönnum, dælan sem hendir lóperamíði út úr æðaveggnum í heilanum. Aðeins sneitt af framhliðinni. Merkta sameindin er ATP, ekki lyfið.
     A = [a for a in upp(lesa('opm_6c0v.pdb')) if a[2] == 'A' and (a[5] or a[1] == 'ATP')]; gera('loperamid', A, lambda a: a[1] == 'ATP', fram=14, skali=0.6)
+if vill('lamotrigin'):
+    # Natríumgöng (NaV1.7) úr mönnum með tveimur sameindum af lamótrigíni, í miðholinu og undir hliðinu. Aðeins alfa-einingin. Himnumiðja er metin af fitusameindunum í skránni.
+    A = [a for a in lesa('8THH.pdb') if a[2] == 'A' and (a[5] or a[1] == 'IYJ')]; A = upp(med(A, X(A) - np.array([0, 0, 132]))); gera('lamotrigin', A, lambda a: a[1] == 'IYJ', hyrn=24000, fram=0.4, auka=0)
 if vill('donepezil'):
     # Asetýlkólínesterasi úr mönnum með dónepezíli í djúpri gróf niður að hvarfstaðnum. Önnur af tveimur eins keðjum.
     A = [a for a in lesa('4EY7.pdb') if a[2] == 'A' and (a[5] or a[1] == 'E20')]; gera('donepezil', A, lambda a: a[1] == 'E20', himna=False, skali=1.05, fram=0.5, auka=-60)
