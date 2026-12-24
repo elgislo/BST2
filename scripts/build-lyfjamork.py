@@ -122,6 +122,10 @@ if vill('zolpidem'):
     A = [a for a in upp(lesa('opm_8dd2.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('R5R', 'ABU'))]; n = len(X([a for a in A if a[1] == 'ABU']))
     P = [a for a in A if a[5] or (a[1] == 'R5R' and a[2] == 'D')]; gera('zolpidem', P, lambda a: a[1] == 'R5R', hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'gaba': [a for a in A if a[1] == 'ABU']})
     v = np.array([v.co for v in D.objects['gaba'].data.vertices]); print('GABA', v[:3], [np.round(v[v[:, 0] * s > 0].mean(0), 2).tolist() for s in (-1, 1) if (v[:, 0] * s > 0).any()])
+if vill('adrenalin'):
+    # Beta-1-viðtaki úr mönnum með adrenalíni (7BTS). Mótefnabútnum er sleppt. Gs-prótein og lega í himnu úr 7DHI, náskyldum beta-2-viðtaka.
+    B = upp(lesa('opm_7dhi.pdb')); A = [a for a in lesa('7BTS.pdb') if a[2] == 'A' and (a[5] and int(a[3]) > 1052 or a[1] == 'ALE')]; A = leggja(A, [a for a in B if a[2] == 'R' and a[5]])
+    gera('adrenalin', A, lambda a: a[1] == 'ALE', hyrn=24000, fram=0.4, auka=80, fylgja=gprot(B, 'A', 'BG'))
 if vill('insulin'):
     # Insúlínviðtakinn utan frumunnar (6PXV) í tveimur helmingum með fjórum insúlínum, virkir kínasar (1IR3) og insúlín í sexlingum með sinki (1ZNI). Tvífaldi samhverfuásinn er látinn standa lóðrétt.
     hreint(); D, C = bpy.data, bpy.context; S = 0.55 / 17
