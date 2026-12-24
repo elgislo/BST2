@@ -192,6 +192,13 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'hud', n: 'Húðdrep', p: [-0.75, 4.35, 0.75], alv: true, tala: 'Örsjaldgæft', h: 'Lyfið lækkar líka náttúrulega hemla', x: 'Prótein C hemur storknun og þarf líka K-vítamín. Það hverfur á undan flestum storkuþáttum. Í örfáum tilfellum stíflast þá smáæðar í húð fyrstu dagana.', r: ['warhud'] },
     { id: 'fostur', n: 'Fósturskaði', p: [0, -0.4, 0.85], alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Lyfið fer yfir fylgjuna', x: 'Það getur skaðað fóstrið og valdið blæðingum hjá því.', r: ['warfyf'] },
   ],
+  apixaban: [
+    { id: 'blaeding', n: 'Smærri blæðingar', p: [2.88, -1.35, 0.45], ley: 2, lyf: 4, hopur: 'Um 1.600 manns sem höfðu fengið blóðtappa og tóku 5 mg tvisvar á dag eða lyfleysu í eitt ár.', rh: ['amplifyext'], h: 'Blóðnasir, marblettir og blæðingar sem þarf að líta á', x: 'Þegar minna þrombín myndast lokast smáar æðar hægar. Hér eru taldar blæðingar sem skiptu máli en voru ekki alvarlegar.', b: '342', r: ['amplifyext'] },
+    { id: 'alvarleg', n: 'Alvarleg blæðing', p: KVID, alv: true, lyf: 2, tala: '2 af 100 á ári', hopur: 'Um 9.000 manns með gáttatif sem fengu apixaban, í tæp tvö ár. Enginn lyfleysuhópur.', rh: ['aristotle'], h: 'Verkunin er líka hættan', x: 'Sama hemlun og ver fólk fyrir tappa lætur blæðingu standa lengur. Í sömu rannsókn var talan 3 af 100 á warfaríni.', r: ['aristotle'] },
+    { id: 'heili', n: 'Heilablæðing', p: HOFUD, alv: true, lyf: 2, af: 1000, tala: '2 af 1.000 á ári', hopur: 'Sami hópur. Hér eru aðeins talin heilaslög sem stafa af blæðingu.', rh: ['aristotle'], h: 'Æð í heila rofnar', x: 'Blæðing sem stöðvast seint þrýstir á heilavefinn í kring. Á warfaríni var talan 5 af 1.000.', r: ['aristotle'] },
+    { id: 'lyfin', n: 'Önnur lyf trufla', p: [-0.6, 2.5, 0.8], h: 'Sum lyf tvöfalda magnið í blóði', x: 'Sveppalyfið ketókónazól hindrar bæði niðurbrotið og dælu sem hendir lyfinu út. Þá varð magnið tvöfalt. Sýklalyfið rífampín gerir öfugt og magnið fór niður um helming.', r: ['apikin'] },
+    { id: 'haett', n: 'Þegar lyfinu er hætt', p: [-0.95, -4.2, 0.3], h: 'Vörnin hverfur fljótt', x: 'Magnið í blóði helmingast á um 12 tímum. Eftir einn til tvo sólarhringa er lítið eftir og storknunin aftur eins og hún var.', r: ['apikin'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

@@ -107,3 +107,6 @@ if vill('amoxicillin'):
 if vill('warfarin'):
     # VKOR í himnu frymisnetsins. GFP var skeytt við próteinið til að fá það til að kristallast og er sleppt hér.
     A = upp(lesa('opm_6wv3.pdb')); gera('warfarin', [a for a in A if (a[5] and 146 <= int(a[3]) <= 299) or a[1] == 'SWF'], lambda a: a[1] == 'SWF', fram=0.4, skali=1.5, auka=45)
+if vill('apixaban'):
+    # Storkuþáttur Xa: þung og létt keðja með apixabani í virka setinu.
+    gera('apixaban', [a for a in lesa('2P16.pdb') if a[5] or a[1] == 'GG2'], lambda a: a[1] == 'GG2', himna=False, fram=0.4, skali=1.15, auka=0)
