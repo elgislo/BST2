@@ -1,0 +1,269 @@
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { CameraControls, useGLTF } from '@react-three/drei'
+import * as THREE from 'three'
+import { klukka, tif, U, astand } from './hringur'
+import { gler, hold, type Hopur, type Loka } from './efni'
+import { leidir, N, stadur, type Leid } from './blod'
+import { Ljomi } from './Ljomi'
+import { hreinsa, Merki } from '../svid/Merki'
+import { NOFN, type Ham } from './gogn'
+
+const BLATT = '#4f8dff', RAUTT = '#ff4b4b'
+/** Skurðflötur um allar fjórar lokurnar. */
+export const SKURDUR = new THREE.Vector3(0.62, -0.1, 0.78).normalize()
+
+interface Hlutur { gerd: 'hold' | 'hol' | 'loka' | 'aed' | 'vodvi'; litur: string; hopur: Hopur; afl: number; loka?: Loka }
+const HLUTIR: Record<string, Hlutur> = {
+  sleglaveggur: { gerd: 'hold', litur: '#96202a', hopur: 'hvolf', afl: 0.13 },
+  hgattveggur: { gerd: 'hold', litur: '#8f2f34', hopur: 'gatt', afl: 0.13 },
+  vgattveggur: { gerd: 'hold', litur: '#983a3a', hopur: 'gatt', afl: 0.13 },
+  hgatt: { gerd: 'hol', litur: BLATT, hopur: 'gatt', afl: 0.2 }, hslegill: { gerd: 'hol', litur: BLATT, hopur: 'hvolf', afl: 0.24 },
+  vgatt: { gerd: 'hol', litur: RAUTT, hopur: 'gatt', afl: 0.2 }, vslegill: { gerd: 'hol', litur: RAUTT, hopur: 'hvolf', afl: 0.28 },
+  thriblodka: { gerd: 'loka', litur: '#b08a6c', hopur: 'aed', afl: 0.1, loka: { gerd: 'av', mid: [-0.33, -0.16, -0.01], as: [0.81, -0.138, 0.57], len: 0.3 } },
+  miturloka: { gerd: 'loka', litur: '#b08a6c', hopur: 'aed', afl: 0.1, loka: { gerd: 'av', mid: [0.02, 0.04, -0.28], as: [0.424, -0.602, 0.677], len: 0.36 } },
+  lungnaloka: { gerd: 'loka', litur: '#b08a6c', hopur: 'aed', afl: 0.1, loka: { gerd: 'halfmana', mid: [0.073, 0.17, 0.225], as: [0.03, 0.9, -0.35], len: 0.15 } },
+  osaedarloka: { gerd: 'loka', litur: '#b08a6c', hopur: 'aed', afl: 0.1, loka: { gerd: 'halfmana', mid: [0.03, 0.075, -0.04], as: [-0.3, 0.95, 0], len: 0.14 } },
+  nabbavodvar: { gerd: 'vodvi', litur: '#a8383c', hopur: 'hvolf', afl: 0.16 },
+  osaed: { gerd: 'aed', litur: '#b8261f', hopur: 'aed', afl: 0.13 }, efriholaed: { gerd: 'aed', litur: '#2a4f9e', hopur: 'aed', afl: 0.13 }, nedriholaed: { gerd: 'aed', litur: '#2a4f9e', hopur: 'aed', afl: 0.13 },
+  lungnastofn: { gerd: 'aed', litur: '#3560ad', hopur: 'aed', afl: 0.13 }, lungnaslagaedar: { gerd: 'aed', litur: '#3560ad', hopur: 'aed', afl: 0.13 }, lungnablaaedar: { gerd: 'aed', litur: '#c23a30', hopur: 'aed', afl: 0.13 },
+  vkransaed: { gerd: 'aed', litur: '#e2382a', hopur: 'aed', afl: 0.13 }, hkransaed: { gerd: 'aed', litur: '#e2382a', hopur: 'aed', afl: 0.13 }, kransstokkur: { gerd: 'aed', litur: '#2c4f9c', hopur: 'aed', afl: 0.13 }, hjartablaaedar: { gerd: 'aed', litur: '#2c4f9c', hopur: 'aed', afl: 0.13 },
+}
+
+export interface SenuStada { ham: Ham; valid: string | null; opid: boolean; flug: boolean; hofn: boolean; bil: number | null }
+type Synt = { hold: boolean; klippt: boolean; gler: number }
+function utlit(n: string, s: SenuStada): Synt {
+  const h = HLUTIR[n], opid = s.opid
+  const krans = /krans|hjartabla/.test(n)
+  if (s.flug) return { hold: false, klippt: false, gler: krans ? 0 : h.gerd === 'hold' ? 0.3 : h.gerd === 'loka' ? 1 : h.gerd === 'vodvi' ? 0.7 : 0.75 }
+  if (s.ham === 'rafbod') return h.gerd === 'hold' ? { hold: false, klippt: false, gler: 0.5 } : { hold: false, klippt: false, gler: h.gerd === 'aed' && !krans ? 0.16 : 0 }
+  if (h.gerd === 'hold') return { hold: true, klippt: opid, gler: opid ? 0.1 : 0 }
+  if (h.gerd === 'hol') return { hold: false, klippt: false, gler: opid ? (s.ham === 'hlutar' ? 0.3 : 0.1) : 0 }
+  if (h.gerd === 'vodvi') return { hold: opid, klippt: opid, gler: 0 }
+  if (h.gerd === 'loka') return { hold: opid, klippt: false, gler: 0 }
+  if (krans) return { hold: true, klippt: opid, gler: 0 }
+  const lunga = /lungnasl|lungnabl/.test(n)
+  if (lunga) return { hold: false, klippt: false, gler: s.valid && /lungnasl|lungnabl/.test(s.valid) ? 0.55 : s.ham === 'hlutar' && !s.valid ? 0.3 : s.bil === null && s.ham === 'flaedi' ? 0.13 : 0.05 }
+  return { hold: true, klippt: opid, gler: opid ? 0.14 : 0 }
+}
+
+const klippa = new THREE.Plane(SKURDUR.clone().negate(), 1.2)
+
+function Hluti({ geo, n, s, onVelja }: { geo: THREE.BufferGeometry; n: string; s: SenuStada; onVelja?: (n: string) => void }) {
+  const h = HLUTIR[n], u = utlit(n, s)
+  const [a, g] = useMemo(() => [
+    h.gerd === 'hol' ? null : hold(h.litur, h.afl, h.hopur, { klippa: h.gerd === 'loka' ? undefined : klippa, vodvi: h.gerd === 'hold' || h.gerd === 'vodvi', loka: h.loka }),
+    gler(h.litur, h.afl, h.hopur),
+  ], [h])
+  const midja = useMemo(() => { geo.computeBoundingBox(); return geo.boundingBox!.getCenter(new THREE.Vector3()) }, [geo])
+  const [yfir, setYfir] = useState(false)
+  const valid = s.valid === n
+  useFrame((_, dt) => {
+    const k = 1 - Math.exp(-dt * 6), g1 = g.uniforms
+    g1.uStyrkur.value += (Math.max(u.gler, valid && !u.hold ? (h.gerd === 'hol' ? 0.5 : 0.8) : 0) - g1.uStyrkur.value) * k
+    const m = valid ? 1 : yfir ? 0.45 : 0
+    g1.uValid.value += (m - g1.uValid.value) * k
+    if (a) a.userData.uValid.value += (m - a.userData.uValid.value) * k
+  })
+  const smell = onVelja && (u.hold || u.gler > 0.15) ? {
+    onClick: (e: ThreeEvent<MouseEvent>) => {
+      if (e.delta > 6) return
+      e.stopPropagation()
+      // Klipptur hluti veggjar og fremri hol mega ekki skyggja á lokur.
+      const nofn = e.intersections.filter((x) => !(utlit(x.object.name, s).klippt && x.point.dot(SKURDUR) > klippa.constant)).map((x) => x.object.name)
+      onVelja(nofn.find((x) => HLUTIR[x]?.gerd === 'loka') ?? nofn[0] ?? n)
+    },
+    onPointerOver: (e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setYfir(true); document.body.style.cursor = 'pointer' },
+    onPointerOut: () => { setYfir(false); document.body.style.cursor = '' },
+  } : { raycast: () => null }
+  return (
+    <group>
+      {a && <mesh key={smell.onClick ? 's' : 'o'} name={n} geometry={geo} material={a} visible={u.hold} {...(u.hold ? smell : { raycast: () => null })} />}
+      <mesh key={'g' + (!u.hold && 'onClick' in smell)} name={n} geometry={geo} material={g} renderOrder={h.gerd === 'hold' ? 3 : 2} {...(u.hold ? { raycast: () => null } : smell)} />
+      {valid && !s.flug && !s.hofn && <Merki position={midja} texti={NOFN[n]?.nafn ?? ''} />}
+    </group>
+  )
+}
+
+function blodkorn() {
+  const pt: THREE.Vector2[] = []
+  for (let i = 0; i <= 12; i++) { const r = i / 12, h = 0.5 * Math.sqrt(Math.max(0, 1 - r * r)) * (0.21 + 2.0 * r * r - 1.12 * r ** 4); pt.push(new THREE.Vector2(r, h)) }
+  for (let i = 11; i >= 0; i--) pt.push(new THREE.Vector2(pt[i].x, -pt[i].y))
+  return new THREE.LatheGeometry(pt, 14)
+}
+/** Mörk hvers áfanga í FLAEDI á miðlínu blóðsins. */
+export const BIL = (l: Leid, i: number): [number, number] => { const g = l.hlid, m = [0, g.thri - 34, g.thri + 12, g.lungna + 20, g.lunga + 30, g.mitur - 30, g.mitur + 12, g.osaed + 6, N]; return [m[i], m[i + 1] + (i === 1 || i === 5 ? 26 : 0)] }
+const FJ = 620
+function Blod({ s }: { s: SenuStada }) {
+  const ref = useRef<THREE.InstancedMesh>(null)
+  const geo = useMemo(blodkorn, [])
+  const korn = useMemo(() => Array.from({ length: FJ * 2 }, (_, i) => ({ l: i % 2, i: Math.random() * N, h: Math.random() * 6.283, r: Math.sqrt(Math.random()), v: 0.75 + Math.random() * 0.5, bid: Math.random(), sn: Math.random() * 6 })), [])
+  const o = useMemo(() => new THREE.Object3D(), []), q = useMemo(() => new THREE.Vector3(), []), lit = useMemo(() => new THREE.Color(), [])
+  const bl = useMemo(() => new THREE.Color('#2f6bff'), []), ra = useMemo(() => new THREE.Color('#ff2a26'), [])
+  const efni = useMemo(() => new THREE.MeshStandardMaterial({ roughness: 0.35, emissive: '#ffffff', emissiveIntensity: 0 }), [])
+  const styrkur = useRef(0), ljos = useMemo(() => new Float32Array(FJ * 2).fill(1), [])
+  useFrame((state, dt) => {
+    const m = ref.current
+    if (!m) return
+    styrkur.current += ((s.ham === 'rafbod' ? 0 : s.opid || s.flug ? 1 : 0.0) - styrkur.current) * (1 - Math.exp(-dt * 5))
+    m.visible = styrkur.current > 0.02
+    if (!m.visible) return
+    const a = astand(), d = klukka.stopp ? 0 : Math.min(dt, 0.05) * klukka.hradi * 100
+    for (let j = 0; j < korn.length; j++) {
+      const k = korn[j], l: Leid = leidir[k.l], g = l.hlid
+      let v: number, hlid = Infinity
+      // Hraðinn fer eftir því hvar kornið er og hvaða lokur eru opnar.
+      if (k.i < g.gatt) v = 0.7
+      else if (k.i < g.thri) { v = a.av > 0.5 ? 1 + a.gattir : 0.35; if (a.av < 0.5) hlid = g.thri }
+      else if (k.i < g.lungna) { v = a.halfmana > 0.3 ? 2.6 : a.av > 0.5 ? 0.45 : 0.1; if (a.halfmana < 0.3) hlid = g.lungna }
+      else if (k.i < g.vgatt) v = a.halfmana > 0.3 ? 2 : 0.75
+      else if (k.i < g.mitur) { v = a.av > 0.5 ? 1 + a.gattir : 0.35; if (a.av < 0.5) hlid = g.mitur }
+      else if (k.i < g.osaed) { v = a.halfmana > 0.3 ? 2.8 : a.av > 0.5 ? 0.5 : 0.1; if (a.halfmana < 0.3) hlid = g.osaed }
+      else v = a.halfmana > 0.3 ? 2.4 : 0.6
+      const ny = k.i + v * k.v * d
+      const mork = hlid - 3 - k.bid * 34
+      k.i = ny > mork && k.i <= hlid ? Math.max(k.i, Math.min(ny, mork)) : ny
+      if (k.i >= N - 1) k.i = 0
+      const i = Math.floor(k.i), i3 = i * 3
+      stadur(l, k.i, q)
+      const hv = (k.i > g.thri && k.i < g.lungna) || (k.i > g.mitur && k.i < g.osaed) ? 1 - a.hvolf * 0.35 : 1
+      const r = l.r[i] * 0.86 * k.r * hv, c = Math.cos(k.h) * r, si = Math.sin(k.h) * r
+      o.position.set(q.x + l.n[i3] * c + l.b[i3] * si, q.y + l.n[i3 + 1] * c + l.b[i3 + 1] * si, q.z + l.n[i3 + 2] * c + l.b[i3 + 2] * si)
+      o.rotation.set(k.sn + U.uTimi.value * k.v * 1.3, k.sn * 2 + U.uTimi.value * 0.8, k.h)
+      // Aðeins sá hluti leiðarinnar sem textinn fjallar um er bjartur.
+      const mk = s.bil === null || s.flug ? null : BIL(l, s.bil), virkt = !mk || (k.i >= mk[0] && k.i < mk[1])
+      ljos[j] += ((virkt ? 1 : 0) - ljos[j]) * (1 - Math.exp(-dt * 6))
+      const nand = s.flug ? 0.42 * THREE.MathUtils.smoothstep(o.position.distanceTo(state.camera.position), 0.025, 0.07) : 1
+      o.scale.setScalar(0.0135 * (0.55 + 0.6 * ljos[j]) * nand * styrkur.current * Math.min(1, k.i / 12, (N - 1 - k.i) / 12))
+      o.updateMatrix(); m.setMatrixAt(j, o.matrix)
+      const sur = Math.min(1, Math.max(0, (k.i - g.lunga + 14) / 28))
+      m.setColorAt(j, lit.copy(bl).lerp(ra, sur).multiplyScalar(0.12 + 0.88 * ljos[j]))
+    }
+    m.instanceMatrix.needsUpdate = true
+    if (m.instanceColor) m.instanceColor.needsUpdate = true
+  })
+  return <instancedMesh ref={ref} args={[geo, efni, FJ * 2]} frustumCulled={false} raycast={() => null} />
+}
+
+// Leiðslukerfið er teiknað eftir lýsingu bókarinnar; það er ekki í líkanasafninu.
+type V3 = [number, number, number]
+const BRAUTIR: { p: V3[]; t: [number, number]; r: number }[] = [
+  { p: [[-0.36, 0.4, 0.0], [-0.24, 0.27, -0.08], [-0.17, 0.08, -0.12], [-0.15, -0.06, -0.09]], t: [0, 0.05], r: 0.007 },
+  { p: [[-0.36, 0.4, 0.0], [-0.42, 0.2, 0.08], [-0.33, -0.02, 0.06], [-0.15, -0.06, -0.09]], t: [0, 0.055], r: 0.006 },
+  { p: [[-0.36, 0.4, 0.0], [-0.2, 0.36, -0.2], [0.05, 0.3, -0.36], [0.2, 0.2, -0.4]], t: [0, 0.07], r: 0.006 },
+  { p: [[-0.15, -0.06, -0.09], [-0.07, -0.06, -0.02], [0.02, -0.06, 0.04], [0.07, -0.09, 0.075]], t: [0.125, 0.14], r: 0.011 },
+  { p: [[0.07, -0.09, 0.075], [0.14, -0.18, 0.15], [0.26, -0.31, 0.25], [0.33, -0.38, 0.3]], t: [0.14, 0.155], r: 0.009 },
+  { p: [[0.07, -0.09, 0.075], [0.18, -0.17, 0.1], [0.3, -0.3, 0.18], [0.39, -0.41, 0.24]], t: [0.14, 0.155], r: 0.009 },
+  { p: [[0.33, -0.38, 0.3], [0.28, -0.35, 0.39], [0.12, -0.27, 0.4], [-0.04, -0.17, 0.36]], t: [0.155, 0.2], r: 0.006 },
+  { p: [[0.33, -0.38, 0.3], [0.2, -0.42, 0.31], [0.02, -0.4, 0.24], [-0.13, -0.33, 0.15]], t: [0.155, 0.2], r: 0.006 },
+  { p: [[0.33, -0.38, 0.3], [0.3, -0.25, 0.4], [0.22, -0.08, 0.41], [0.14, 0.08, 0.36]], t: [0.155, 0.2], r: 0.006 },
+  { p: [[0.39, -0.41, 0.24], [0.5, -0.36, 0.15], [0.54, -0.22, 0.0], [0.47, -0.05, -0.16]], t: [0.155, 0.2], r: 0.006 },
+  { p: [[0.39, -0.41, 0.24], [0.4, -0.42, 0.08], [0.33, -0.34, -0.1], [0.2, -0.25, -0.24]], t: [0.155, 0.2], r: 0.006 },
+  { p: [[0.39, -0.41, 0.24], [0.49, -0.29, 0.22], [0.46, -0.1, 0.12], [0.38, 0.08, -0.02]], t: [0.155, 0.2], r: 0.006 },
+]
+export const HNUTAR: Record<string, V3> = { sa: [-0.36, 0.4, 0.0], av: [-0.15, -0.06, -0.09], his: [0.0, -0.06, 0.03], greinar: [0.25, -0.27, 0.2], purkinje: [0.42, -0.4, 0.2] }
+function Leidslukerfi({ syna, valid }: { syna: boolean; valid: string | null }) {
+  const brautir = useMemo(() => BRAUTIR.map((b) => ({
+    geo: new THREE.TubeGeometry(new THREE.CatmullRomCurve3(b.p.map((x) => new THREE.Vector3(...x))), 40, b.r, 8),
+    efni: new THREE.ShaderMaterial({
+      transparent: true, depthTest: false, depthWrite: false, uniforms: { ...U, uBil: { value: new THREE.Vector2(...b.t) }, uSyn: { value: 0 } },
+      vertexShader: 'varying float u; void main(){u=uv.x; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader: 'uniform float uT,uSyn; uniform vec2 uBil; varying float u; void main(){ float ta=mix(uBil.x,uBil.y,u); float x=uT-ta; float g=x<0.?0.:exp(-x/.018); gl_FragColor=vec4(mix(vec3(.62,.5,.22),vec3(2.6,2.,.9),g),(.5+g*.5)*uSyn); }',
+    }),
+  })), [])
+  const hn = useRef<THREE.Group>(null)
+  const syn = useRef(0)
+  useFrame((_, dt) => {
+    syn.current += ((syna ? 1 : 0) - syn.current) * (1 - Math.exp(-dt * 5))
+    brautir.forEach((b) => { b.efni.uniforms.uSyn.value = syn.current })
+    U.uRaf.value = syn.current
+    hn.current?.children.forEach((m, i) => {
+      const x = U.uT.value - [0, 0.05][i], g = x < 0 ? 0 : i ? (x < 0.075 ? 1 : Math.exp(-(x - 0.075) / 0.02)) : Math.exp(-x / 0.05)
+      m.scale.setScalar(syn.current * (1 + g * 0.7))
+      ;((m as THREE.Mesh).material as THREE.MeshBasicMaterial).color.setRGB(1 + g * 2.2, 0.75 + g * 1.4, 0.25 + g * 0.6)
+    })
+  })
+  return (
+    <group visible={syna || syn.current > 0.02}>
+      {brautir.map((b, i) => <mesh key={i} geometry={b.geo} material={b.efni} renderOrder={6} raycast={() => null} />)}
+      <group ref={hn}>{(['sa', 'av'] as const).map((k) => <mesh key={k} position={HNUTAR[k]} renderOrder={7} raycast={() => null}><sphereGeometry args={[0.024, 20, 16]} /><meshBasicMaterial depthTest={false} transparent toneMapped={false} /></mesh>)}</group>
+      {syna && valid && HNUTAR[valid] && <Merki position={HNUTAR[valid]} hlid={18} texti={NOFN[valid].nafn} />}
+    </group>
+  )
+}
+
+/** Nöfn hólfa og æða utan við hjartað með línu að staðnum, og lokur sem segja hvort þær eru opnar. */
+const HOLF: [string, V3, number][] = [['efriholaed', [-0.35, 0.72, -0.08], -60], ['hgatt', [-0.33, 0.1, 0.0], -90], ['hslegill', [-0.08, -0.26, 0.2], -120], ['nedriholaed', [-0.35, -0.6, -0.12], -50], ['osaed', [0.03, 0.7, -0.42], 60], ['lungnastofn', [0.1, 0.46, 0.05], 120], ['vgatt', [0.08, 0.14, -0.3], 110], ['vslegill', [0.27, -0.27, 0.02], 100]]
+const LOKUR: [string, V3, 'av' | 'halfmana', number][] = [['thriblodka', [-0.24, -0.14, 0.05], 'av', -52], ['lungnaloka', [0.073, 0.2, 0.22], 'halfmana', -74], ['osaedarloka', [0.02, 0.13, -0.05], 'halfmana', 170], ['miturloka', [0.08, -0.03, -0.18], 'av', 150]]
+function Nofn({ s }: { s: SenuStada }) {
+  const lok = s.ham === 'hringur'
+  return <>
+    {!lok && HOLF.filter(([n]) => n !== s.valid).map(([n, p, hl]) => <Merki key={n} position={p} hlid={hl} texti={NOFN[n].nafn} flokkur="daufur lina" />)}
+    {lok && LOKUR.map(([n, p, g, hl]) => <Merki key={n} position={p} hlid={hl} texti={NOFN[n].nafn.replace(' (tvíblöðkuloka)', '')} flokkur="lina loka" breyta={(e) => { const o = astand()[g] > 0.5; if (e.dataset.o !== String(o)) { e.dataset.o = String(o); e.textContent = `${NOFN[n].nafn.replace(' (tvíblöðkuloka)', '')}: ${o ? 'opin' : 'lokuð'}` } }} />)}
+  </>
+}
+
+export interface Sjonarhorn { fra: V3; a: V3 }
+function Stjorn({ s, sjonarhorn, flug, faersla }: { s: SenuStada; sjonarhorn: Sjonarhorn; flug: React.RefObject<number>; faersla: (i: number) => void }) {
+  const cc = useRef<CameraControls>(null)
+  const { camera, size } = useThree()
+  const fyrst = useRef(true)
+  const p = useMemo(() => new THREE.Vector3(), []), m = useMemo(() => new THREE.Vector3(), []), upp = useMemo(() => new THREE.Vector3(0, 1, 0), [])
+  const mjo = size.width < 760
+  useEffect(() => {
+    if (s.flug) return
+    const { fra, a } = sjonarhorn, k = mjo ? 1.45 : 1
+    cc.current?.setFocalOffset(mjo ? 0 : -0.22, mjo ? 0.42 : 0.04, 0, false)
+    cc.current?.setLookAt(a[0] + (fra[0] - a[0]) * k, a[1] + (fra[1] - a[1]) * k, a[2] + (fra[2] - a[2]) * k, ...a, !fyrst.current)
+    fyrst.current = false
+  }, [sjonarhorn, s.flug, mjo])
+  const sidast = useRef(-1)
+  const eigin = useRef<{ p: THREE.Vector3; q: THREE.Quaternion } | null>(null)
+  useFrame((_, dt) => {
+    tif(dt)
+    const mark = s.opid && !s.flug && s.ham !== 'rafbod' ? 0.0 : 1.2
+    klippa.constant += (mark - klippa.constant) * (1 - Math.exp(-dt * 3.2))
+    if (cc.current) cc.current.enabled = !s.flug
+    const c = camera as THREE.PerspectiveCamera, sjon = s.flug ? 82 : 32
+    if (Math.abs(c.fov - sjon) > 0.05) { c.fov += (sjon - c.fov) * (1 - Math.exp(-dt * 4)); c.updateProjectionMatrix() }
+    if (!s.flug) { eigin.current = null; return }
+    // CameraControls skrifar yfir myndavélina í hverjum ramma og því geymir flugið eigin stöðu.
+    eigin.current ??= { p: camera.position.clone(), q: camera.quaternion.clone() }
+    const e = eigin.current
+    if (!klukka.stopp) flug.current = (flug.current + dt * 17) % (N - 60)
+    const l = leidir[0]
+    stadur(l, flug.current, p); stadur(l, flug.current + 26, m)
+    const k = 1 - Math.exp(-dt * 5)
+    e.p.lerp(p, k)
+    camera.position.copy(e.p)
+    camera.up.copy(upp)
+    camera.lookAt(m)
+    e.q.slerp(camera.quaternion, 1 - Math.exp(-dt * 3))
+    camera.quaternion.copy(e.q)
+    const r = Math.round(flug.current / 4)
+    if (r !== sidast.current) { sidast.current = r; faersla(flug.current) }
+  })
+  return <CameraControls ref={cc} makeDefault minDistance={0.8} maxDistance={7} smoothTime={0.55} draggingSmoothTime={0.12} />
+}
+
+function Likan({ s, onVelja }: { s: SenuStada; onVelja?: (n: string) => void }) {
+  const { scene } = useGLTF('./models/hjarta.glb', false, false)
+  const hl = useMemo(() => { const u: [string, THREE.BufferGeometry][] = []; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u.push([o.name, o.name === 'lungnaslagaedar' ? hreinsa((o as THREE.Mesh).geometry, -1.4) : (o as THREE.Mesh).geometry]) }); return u }, [scene])
+  return <>{hl.filter(([n]) => HLUTIR[n]).map(([n, g]) => <Hluti key={n} n={n} geo={g} s={s} onVelja={onVelja} />)}</>
+}
+function Tilbuid({ lata }: { lata: () => void }) { useEffect(() => lata(), [lata]); return null }
+
+export default function HjartaSena({ s, sjonarhorn, onVelja, flug, faersla, tilbuid }: { s: SenuStada; sjonarhorn: Sjonarhorn; onVelja?: (n: string) => void; flug: React.RefObject<number>; faersla: (i: number) => void; tilbuid: () => void }) {
+  return (
+    <Canvas dpr={[1, 1.75]} camera={{ fov: 32, near: 0.01, far: 40, position: [1.6, 0.6, 4.4] }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }}>
+      <color attach="background" args={['#160a10']} />
+      <directionalLight position={[2.5, 4, 5]} intensity={1.9} color="#fff1e6" />
+      <directionalLight position={[-5, 1, -3]} intensity={1.5} color="#8fa6ff" />
+      <directionalLight position={[3, -4, -2]} intensity={0.8} color="#ff6a5c" />
+      <Suspense fallback={null}><Likan s={s} onVelja={onVelja} /><Blod s={s} />{!s.flug && (s.ham === 'flaedi' || s.ham === 'hringur') && s.opid && <Nofn s={s} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} /><Tilbuid lata={tilbuid} /></Suspense>
+      <Stjorn s={s} sjonarhorn={sjonarhorn} flug={flug} faersla={faersla} />
+      <Ljomi styrkur={s.ham === 'rafbod' ? 0.7 : 0.22} throskuldur={1} />
+    </Canvas>
+  )
+}
+useGLTF.preload('./models/hjarta.glb', false, false)

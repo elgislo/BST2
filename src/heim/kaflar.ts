@@ -1,0 +1,28 @@
+export interface Kaflaheiti { slod: string; nafn: string; x: string; hluti: string[] }
+export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
+  { hopur: 'Líffæri og kerfi', k: [
+    { slod: 'hjarta', nafn: 'Hjartað', x: 'Opnaðu það, fylgdu rafboðinu og fljúgðu með blóðinu', hluti: ['hjarta'] },
+    { slod: 'blodras', nafn: 'Blóðrásin', x: 'Vertu blóðkorn og rataðu um æðarnar', hluti: ['aedar'] },
+    { slod: 'blodid', nafn: 'Blóðið', x: 'Settu það í skilvindu, stöðvaðu blæðingu og gefðu blóð', hluti: ['aedar'] },
+    { slod: 'ondun', nafn: 'Öndunin', x: 'Andaðu, fylgdu loftinu og sjáðu hvað fer úrskeiðis', hluti: ['berkjur'] },
+    { slod: 'taugar', nafn: 'Taugafruman', x: 'Sendu boð, opnaðu göngin og fylgdu boðefninu', hluti: ['heili'] },
+    { slod: 'heili', nafn: 'Taugakerfið', x: 'Taktu heilann í sundur, flýðu hund og sláðu á hné', hluti: ['heili'] },
+    { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['magi', 'smatharmar', 'ristill', 'lifur'] },
+    { slod: 'nyrun', nafn: 'Nýrun', x: 'Síaðu blóðið og stilltu blóðþrýstinginn', hluti: ['nyru', 'thvagbladra'] },
+    { slod: 'bris', nafn: 'Brisið', x: 'Gangar, æðar og nágrannar', hluti: ['bris'] },
+    { slod: 'kirtlar', nafn: 'Hormónin', x: 'Veldu kirtil og fylgdu hormóninu á markstað', hluti: ['heiladingull', 'undirstuka', 'nyrnahettur', 'hostarkirtill', 'milta'] },
+    { slod: 'hormon', nafn: 'Blóðsykurinn', x: 'Insúlín og glúkagon. Stýrðu brisinu í eina mínútu', hluti: ['bris'] },
+    { slod: 'ensim', nafn: 'Ensím', x: 'Gefðu raunverulegum ensímum að borða', hluti: ['smatharmar', 'magi'] },
+    { slod: 'varnir', nafn: 'B- og T-frumur', x: 'Hvernig þær þekkja óvininn', hluti: ['hostarkirtill', 'milta'] },
+  ] },
+  { hopur: 'Fruman', k: [
+    { slod: 'himna', nafn: 'Frumuhimnan', x: 'Flæði, osmósa, dælan og blöðrur', hluti: [] },
+    { slod: 'mitosa', nafn: 'Mítósa', x: 'Frumuskipting sem þú dregur áfram', hluti: [] },
+    { slod: 'meiosa', nafn: 'Meiósa', x: 'Víxlaðu litningum og búðu til kynfrumur', hluti: [] },
+  ] },
+  { hopur: 'Upprifjun', k: [
+    { slod: 'spjold', nafn: 'Æfingaspjöld', x: 'Spurningar með svörum og blaðsíðum', hluti: [] },
+    { slod: 'heimildir', nafn: 'Heimildir', x: 'Bókin, greinar og líkön', hluti: [] },
+  ] },
+]
+export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'varnir', milta: 'varnir', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'kirtlar' }

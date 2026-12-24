@@ -1,0 +1,40 @@
+import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import * as THREE from 'three'
+
+/** Textamerki yfir þrívíddarstað. Kemur í stað Html úr drei, sem hrundi þegar skipt var um kafla. */
+export function Merki({ position, texti, flokkur = '', hlid = 0, breyta, onSmell }: { position: THREE.Vector3 | [number, number, number]; texti: string; flokkur?: string; hlid?: number; breyta?: (e: HTMLElement) => void; onSmell?: () => void }) {
+  const { gl, camera, size } = useThree()
+  const g = useRef<THREE.Group>(null)
+  const e = useMemo(() => document.createElement('span'), [])
+  const v = useMemo(() => new THREE.Vector3(), [])
+  useEffect(() => {
+    gl.domElement.parentElement?.appendChild(e)
+    return () => e.remove()
+  }, [e, gl])
+  useEffect(() => { e.textContent = texti; e.className = `merki fast ${flokkur}` }, [e, texti, flokkur])
+  const mjo = size.width < 760, hl = mjo ? Math.sign(hlid) * Math.min(Math.abs(hlid), 26) : hlid
+  useEffect(() => { e.style.setProperty('--l', `${Math.abs(hl)}px`) }, [e, hl])
+  const smell = useRef(onSmell)
+  smell.current = onSmell
+  useEffect(() => { if (!onSmell) return; const f = () => smell.current?.(); e.classList.add('smellur'); e.addEventListener('click', f); return () => e.removeEventListener('click', f) }, [e, !!onSmell, flokkur, texti])
+  useFrame(() => {
+    if (!g.current) return
+    g.current.getWorldPosition(v).project(camera)
+    e.style.transform = `translate(${((v.x + 1) / 2) * size.width + hl}px,${((1 - v.y) / 2) * size.height}px) translate(${hlid > 0 ? '0' : hlid < 0 ? '-100%' : '-50%'},-50%)`
+    let synt = v.z <= 1
+    for (let o: THREE.Object3D | null = g.current; o && synt; o = o.parent) synt = o.visible
+    e.style.visibility = synt ? 'visible' : 'hidden'
+    breyta?.(e)
+  })
+  return <group ref={g} position={position} />
+}
+
+/** Fjarlægir lausan bút neðan við ymin úr æðalíkani. */
+export function hreinsa(g: THREE.BufferGeometry, ymin: number) {
+  const p = g.attributes.position, i = g.index!, u: number[] = []
+  for (let a = 0; a < i.count; a += 3) if (p.getY(i.getX(a)) > ymin) u.push(i.getX(a), i.getX(a + 1), i.getX(a + 2))
+  const n = g.clone()
+  n.setIndex(u)
+  return n
+}
