@@ -110,3 +110,10 @@ if vill('warfarin'):
 if vill('apixaban'):
     # Storkuþáttur Xa: þung og létt keðja með apixabani í virka setinu.
     gera('apixaban', [a for a in lesa('2P16.pdb') if a[5] or a[1] == 'GG2'], lambda a: a[1] == 'GG2', himna=False, fram=0.4, skali=1.15, auka=0)
+if vill('fluoxetin'):
+    # LeuBAT: ferja úr bakteríu þar sem 13 amínósýrum í vasanum var breytt svo hann líkist serótónínferjunni.
+    gera('fluoxetin', [a for a in upp(lesa('opm_4mm8.pdb')) if a[2] == 'A' and (a[5] or a[1] == 'RFX')], lambda a: a[1] == 'RFX', hyrn=24000, fram=0.4, auka=-60)
+if vill('cyp2d6'):
+    # Lifrarensímið CYP2D6. Kínidín markar vasann, heme-hópurinn fylgir sem eigið yfirborð.
+    A = [a for a in lesa('4WNU.pdb') if a[2] == 'A']; l = sorted({a[1] for a in A if not a[5]}); print(l); q = [x for x in l if x not in ('HEM', 'HOH', 'ZN', 'GOL', 'DMS', 'CL', 'NA')][0]; k = [a[3] for a in A if a[1] == q][0]
+    gera('cyp2d6', [a for a in A if a[5] or (a[1] == q and a[3] == k)], lambda a: a[1] == q, himna=False, fram=0.4, fylgja={'heme': [a for a in A if a[1] == 'HEM']})
