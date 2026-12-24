@@ -97,6 +97,9 @@ if vill('escitalopram'):
 if vill('pillan'):
     # Hormónabindihluti prógesterónviðtaka úr mönnum með levónorgestreli.
     A = [a for a in lesa('3D90.pdb') if a[2] == 'A' and (a[5] or a[1] == 'NOG')]; gera('pillan', A, lambda a: a[1] == 'NOG', himna=False, skali=1.5, fram=0.4, auka=-40)
+if vill('allopurinol'):
+    # Xanþínoxídasi úr kúamjólk með oxýpúrínóli, virka formi allópúrínóls. Önnur af tveimur eins keðjum.
+    A = [a for a in lesa('3BDJ.pdb') if a[2] == 'A' and (a[5] or a[1] == '141')]; gera('allopurinol', A, lambda a: a[1] == '141', himna=False, skali=0.85, fram=0.6, auka=80)
 if vill('prednisolon'):
     # Hormónabindihluti sykursteraviðtaka með prednisólóni. Próteinið er endurgerður forveri mannsviðtakans, stöðugri í kristal.
     A = [a for a in lesa('6W9K.pdb') if a[2] == 'A' and (a[5] or a[1] == 'TUA')]; gera('prednisolon', A, lambda a: a[1] == 'TUA', himna=False, skali=1.5, fram=0.4)
