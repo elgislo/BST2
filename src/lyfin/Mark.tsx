@@ -11,7 +11,7 @@ type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
 /** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid' | 'asetyl' | 'samferja'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid' | 'asetyl' | 'samferja' | 'nemi'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
@@ -37,11 +37,12 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     if (w.current) w.current.rotation.z = (1 - L.current) * 0.022 * Math.sin(clock.elapsedTime * 1.5)
   })
   return <group position={[0.8, m.y ?? 0, 0]} scale={m.skali}>
-    <group ref={w}><mesh geometry={g.mark} material={e} raycast={() => null} /><mesh geometry={g.mark_flotur} raycast={() => null}><Flotur c={c} /></mesh></group>
+    {m.teg !== 'nemi' && <group ref={w}><mesh geometry={g.mark} material={e} raycast={() => null} /><mesh geometry={g.mark_flotur} raycast={() => null}><Flotur c={c} /></mesh></group>}
     <group ref={s}>{m.teg === 'asetyl' ? <Asetyl m={D.lyf} T={T} lyf={lyf} /> : <Lyfjasameind m={D.lyf} r={0.075} />}</group>
     {m.himna && <Himna r={5.4 / m.skali} gat={m.himna} h={0.9} />}
     {m.teg === 'asetyl' && g.heme && <mesh geometry={g.heme} raycast={() => null}><meshPhysicalMaterial color="#e2483a" roughness={0.35} clearcoat={0.6} emissive="#e2483a" emissiveIntensity={0.2} /></mesh>}
     {(m.teg === 'ensim' || m.teg === 'asetyl') && <Hvarf m={m} V={V} L={L} />}
+    {m.teg === 'nemi' && <Nemi g={g} m={m} L={L} T={T} lyf={lyf} />}
     {m.teg === 'gong' && <Gong m={m} V={V} L={L} />}
     {m.teg === 'daela' && <Daela m={m} V={V} L={L} />}
     {m.teg === 'orvi' && <Gprotein g={g} L={L} T={T} m={m} />}
@@ -166,6 +167,25 @@ function Gprotein({ g, m, L, T }: { g: Record<string, THREE.BufferGeometry>; m: 
   })
   return <><group ref={al}><mesh geometry={g.galfa} material={ea} raycast={() => null} /><Merki position={[0.9, -2.9, 1]} hlid={60} texti="G-prótein" flokkur="lina" /></group><group ref={be}><mesh geometry={g.gbeta} material={eb} raycast={() => null} /></group>
     <Agnir n={46} litur={m.inn[0]} ljos={1} f={(i, t, o) => { const u = (slembi(i) + t * 0.22) % 1; if (slembi(i, 6) > (m.deyfir ? 1 - 0.85 * L.current * mjuk(2, 3.6, T.current) : fer.current)) return false; const a = (slembi(i, 1) - 0.35) * 2.2; o.position.set(3 + Math.sin(a) * u * 2.2, -2 - Math.cos(a) * u * 2.6, 0.8 + slembi(i, 2) * 0.8); o.rotation.set(t, i, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }}><octahedronGeometry args={[0.1, 0]} /></Agnir></>
+}
+/** Tvíhliða viðtaki með tveimur kínösum undir himnunni. Hormónið dregur helmingana saman, kínasarnir virkja hvor annan og senda boð inn. */
+function Nemi({ g, m, L, T, lyf }: { g: Record<string, THREE.BufferGeometry>; m: MarkStill; L: React.RefObject<number>; T: React.RefObject<number>; lyf: boolean }) {
+  const h = useRef<(THREE.Group | null)[]>([]), n = useRef<(THREE.Group | null)[]>([]), ki = useRef<(THREE.Group | null)[]>([]), st = useRef<(THREE.Mesh | null)[]>([]), kv = useRef(0), [a, b] = m.litir
+  const e1 = useVef({ a, b, tid: 2.4, hryf: 0.03 }), e2 = useVef({ a: '#8fb4e0', b: '#3c5a8c', tid: 2.4, hryf: 0.03 }), ei = useVef({ a: '#ffc23a', b: '#a8690c', tid: 2.4, hryf: 0.02 }), ek = useVef({ a: '#e08a5a', b: '#8a3f22', tid: 2.4, hryf: 0.03 })
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime, u = lyf ? mjuk(0, 1.8, T.current) : 1 - mjuk(0, 1.2, T.current), s = L.current * mjuk(1.4, 3, T.current); kv.current = L.current * mjuk(2.8, 4.2, T.current)
+    ;[-1, 1].forEach((p, i) => {
+      const op = (1 - s) * 0.2 + 0.008 * Math.sin(t * 1.3 + i); h.current[i]?.rotation.set(0, 0, p * op); n.current[i]?.position.set((1 - u) * p * 2.4, (1 - u) * 1.6, (1 - u) * 2.2); if (n.current[i]) { n.current[i]!.visible = u > 0.02; n.current[i]!.scale.setScalar(Math.min(1, u * 4)) }
+      const x = p * (0.45 + 5 * Math.sin(op)); st.current[i]?.position.set(x, -0.15, 0); ki.current[i]?.position.set(p * (0.98 + 4.2 * Math.sin(op)), -2.15 + 0.04 * Math.sin(t * 1.2 + i * 2), 0.1)
+    })
+  })
+  return <>{[-1, 1].map((p, i) => <group key={p}>
+      <group position={[0, 5.4, 0]}><group ref={(o) => { h.current[i] = o }}><group position={[0, -5.4, 0]}><mesh geometry={i ? g.helft : g.mark} material={i ? e2 : e1} raycast={() => null} /><group ref={(o) => { n.current[i] = o }}><mesh geometry={i ? g.ins_helft : g.ins_mark} material={ei} raycast={() => null} /></group></group></group></group>
+      <mesh ref={(o) => { st.current[i] = o }} material={i ? e2 : e1} raycast={() => null}><capsuleGeometry args={[0.17, 2.1, 10, 20]} /></mesh>
+      <group ref={(o) => { ki.current[i] = o }}><mesh geometry={g.kinasi} material={ek} rotation={[0, p * 1.2, 0]} raycast={() => null} /><Agnir n={3} litur="#ffe27a" ljos={0.9} f={(j, t, o) => { if (kv.current < 0.05) return false; o.position.set(-p * (0.35 + 0.2 * j), 0.45 - 0.42 * j, 0.95); o.scale.setScalar(kv.current * (1 + 0.12 * Math.sin(t * 4 + j))) }}><sphereGeometry args={[0.12, 18, 14]} /></Agnir></group>
+    </group>)}
+    <Agnir n={44} litur={m.inn[0]} ljos={0.9} f={(i, t, o) => { if (slembi(i, 6) > kv.current) return false; const u = (slembi(i) + t * 0.2) % 1, w = (slembi(i, 1) - 0.5) * 2.6; o.position.set(Math.sin(w) * (0.6 + u * 3), -2.7 - Math.cos(w) * u * 1.5, 0.9 + slembi(i, 2) * 0.8); o.rotation.set(t, i, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }}><octahedronGeometry args={[0.11, 0]} /></Agnir>
+    <Merki position={[1.5, -2.1, 0.8]} hlid={60} texti={lyf ? 'Kínasar virkjast' : 'Kínasar í hvíld'} flokkur="lina" /></>
 }
 /** Boðefni líkamans sest í vasann og sendir boð. Með lyfi er sætið upptekið. */
 function Bodefni({ m, V, L }: Hluti) {

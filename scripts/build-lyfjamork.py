@@ -122,6 +122,21 @@ if vill('zolpidem'):
     A = [a for a in upp(lesa('opm_8dd2.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('R5R', 'ABU'))]; n = len(X([a for a in A if a[1] == 'ABU']))
     P = [a for a in A if a[5] or (a[1] == 'R5R' and a[2] == 'D')]; gera('zolpidem', P, lambda a: a[1] == 'R5R', hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'gaba': [a for a in A if a[1] == 'ABU']})
     v = np.array([v.co for v in D.objects['gaba'].data.vertices]); print('GABA', v[:3], [np.round(v[v[:, 0] * s > 0].mean(0), 2).tolist() for s in (-1, 1) if (v[:, 0] * s > 0).any()])
+if vill('insulin'):
+    # Insúlínviðtakinn utan frumunnar (6PXV) í tveimur helmingum með fjórum insúlínum, virkir kínasar (1IR3) og insúlín í sexlingum með sinki (1ZNI). Tvífaldi samhverfuásinn er látinn standa lóðrétt.
+    hreint(); D, C = bpy.data, bpy.context; S = 0.55 / 17
+    A = [a for a in lesa('6PXV.pdb') if a[5]]; h = {k: {int(a[3]): a[6] for a in A if a[2] == k and a[0] == 'CA'} for k in 'AC'}; r = sorted(set(h['A']) & set(h['C'])); P, Q = np.array([h['A'][i] for i in r]), np.array([h['C'][i] for i in r])
+    R, t = kabsch(P, Q); w, v = np.linalg.eig(R); y = np.real(v[:, np.argmin(abs(w - 1))]); y /= np.linalg.norm(y); m = (P.mean(0) + Q.mean(0)) / 2; nedst = np.mean([h['A'][i] for i in r if i > 850], 0) - m
+    if nedst @ y > 0: y = -y
+    x = Q.mean(0) - P.mean(0); x -= (x @ y) * y; x /= np.linalg.norm(x); M = np.stack([x, y, np.cross(x, y)], 1); A = med(A, (X(A) - m) @ M); print('SPEGLUN', round(float(np.trace(R)), 2), 'det', round(float(np.linalg.det(M)), 2))
+    th = math.radians(-20); A = snua(A, th); lagst = min(X(A)[:, 1]); A = med(A, X(A) + [0, 27 - lagst, 0])
+    mj = {k: X([a for a in A if a[2] == k]).mean(0) for k in 'DEFG'}; print('INS', {k: np.round(p * S, 2).tolist() for k, p in mj.items()})
+    hop = {'mark': 'A', 'helft': 'C'}; vin = {k: [q for q in 'DEFG' if (mj[q][0] < 0) == (X([a for a in A if a[2] == c])[:, 0].mean() < 0)] for k, c in hop.items()}
+    for n, c in hop.items(): yfirbord(n, [a for a in A if a[2] == c], 22000, h=1.3); yfirbord('ins_' + n, [a for a in A if a[2] in vin[n]], 5000, h=1.1)
+    K = [a for a in lesa('1IR3.pdb') if a[5] and a[2] == 'A']; K = med(K, X(K) - X(K).mean(0)); yfirbord('kinasi', K, 9000, h=1.2)
+    Z = [a for a in lesa('1ZNI.pdb') if a[5]]; c, q = -0.5, math.sqrt(3) / 2; B = [np.eye(3), np.array([[c, -q, 0], [q, c, 0], [0, 0, 1]]), np.array([[c, q, 0], [-q, c, 0], [0, 0, 1]])]
+    S = 1.6 / 17; H = [z for b in B for z in med(Z, X(Z) @ b.T)]; mm = X(H).mean(0); H = med(H, X(H) - mm); yfirbord('sexlingur', H, 9000, h=1.2); E = [a for a in Z if a[2] in 'AB']; yfirbord('einlida', med(E, X(E) - X(E).mean(0)), 2600, h=1.0)
+    vista(os.path.abspath('likon/mark-insulin.glb')); S = 0.55 / 17; P = X(A); json.dump({'lyf': {'a': [], 't': []}, 'vasi': [round(float(p) * S, 3) for p in mj[max(vin['helft'], key=lambda k: mj[k][1])]], 'kassi': [[round(float(q) * S, 2) for q in P.min(0)], [round(float(q) * S, 2) for q in P.max(0)]]}, open('src/data/mork/insulin.json', 'w'), separators=(',', ':')); print('MARK', vin, open('src/data/mork/insulin.json').read())
 if vill('sumatriptan'):
     # 5-HT1B-viðtaki með dónítriptani, náskyldu triptani, og Go-próteini. Engin bygging fannst með súmatriptani.
     A = upp(lesa('opm_6g79.pdb')); gera('sumatriptan', [a for a in A if a[2] == 'S' and (a[5] or a[1] == 'EP5')], lambda a: a[1] == 'EP5', hyrn=24000, fram=0.4, fylgja=gprot(A, 'A', 'BG'))

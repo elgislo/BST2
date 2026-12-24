@@ -258,6 +258,12 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'hjarta', n: 'Hjartadrep eða heilaslag', p: [0.2, 3.95, 0.8], alv: true, tala: 'Færri en 1 af 10.000 fyrir hvort', hopur: '429.612 manns í Danmörku sem fengu triptan í fyrsta sinn.', rh: ['triphja'], h: 'Æðar þrengjast víðar en í höfði', x: 'Líkurnar voru um þrefaldar fyrstu tvær vikurnar en tilfellin samt örfá. Flestir sem veiktust voru um sextugt og með aðra áhættuþætti.', r: ['triphja', 'sumkrans'] },
     { id: 'serotonin', n: 'Serótónínheilkenni', p: HOFUD, alv: true, tala: 'Færri en 1 af 10.000 á ári', hopur: 'Fólk sem tók triptan með þunglyndislyfi af flokki SSRI eða SNRI.', rh: ['tripser'], h: 'Of mikil serótónínvirkni', x: 'Varað hefur verið við að taka lyfin saman. Í stórri rannsókn reyndist hættan mjög lítil.', r: ['tripser'] },
   ],
+  insulin: [
+    { id: 'lagt', n: 'Of lágur blóðsykur', p: ENNI, h: 'Heilinn þarf stöðugan sykur', x: 'Ef insúlínið er of mikið miðað við mat og hreyfingu fellur blóðsykurinn. Fólk skelfur, svitnar og verður svangt. Heilinn notar aðallega glúkósa og truflast fljótt.', b: '321', r: ['insfall'] },
+    { id: 'thyngd', n: 'Þyngdaraukning', p: KVID, h: 'Orkan nýtist aftur', x: 'Sykur sem áður fór út með þvagi nýtist nú í líkamanum. Insúlín ýtir líka undir fitumyndun. Í stórri rannsókn þyngdist fólk svolítið á langvirku insúlíni.', b: '320', r: ['origin'] },
+    { id: 'hnutar', n: 'Fituhnútar á stungustað', p: KVID, lyf: 38, hopur: 'Fólk sem sprautar sig með insúlíni, úr samantekt margra rannsókna. Enginn samanburðarhópur.', rh: ['lipoh'], h: 'Fitan þykknar þar sem oft er stungið', x: 'Insúlín lætur fituvef vaxa. Ef sprautað er alltaf á sama stað myndast hnútur og insúlínið frásogast þar ójafnt.', r: ['lipoh', 'insfras'] },
+    { id: 'alvarlegt', n: 'Alvarlegt blóðsykurfall', p: HOFUD, alv: true, tala: 'Tvöfalt til þrefalt oftar við þétta stjórn', hopur: '1.441 maður með sykursýki 1 í 6,5 ár. Þétt meðferð með mörgum sprautum eða dælu borin saman við eina til tvær sprautur á dag.', rh: ['dcct'], h: 'Meðvitundin getur dvínað', x: 'Þegar sykurinn fellur mikið ræður fólk ekki við það sjálft og þarf hjálp. Eftir endurtekin föll verða viðvörunareinkennin daufari.', r: ['dcct', 'insfall'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },
