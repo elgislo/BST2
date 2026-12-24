@@ -21,6 +21,7 @@ export const SAEKJA: Record<string, Kafli> = {
   liffaerin: () => import('../liffaerin/Liffaerin'),
   sjukdomar: () => import('../sjukdomar/Sjukdomar'),
   lyf: () => import('../lyfin/Lyfin'),
+  vimuefni: () => import('../vimuefni/Vimuefni'),
   aexlun: () => import('../aexlun/Aexlun'),
   sogaedar: () => import('../sogaedar/Sogaedar'),
   fruman: () => import('../fruman/Fruman'),

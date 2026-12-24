@@ -1,6 +1,7 @@
 // Regla verkefnisins: hver fullyrðing er úr kennslubókinni (með blaðsíðutali) eða úr grein sem var staðfest í Scite.
 export interface Heimild { id: string; texti: string; url?: string; tegund: 'bok' | 'grein' | 'gogn' }
 const g = (id: string, texti: string, d: string): Heimild => ({ id, texti, url: 'https://doi.org/' + d, tegund: 'grein' })
+import { REFS_VIMA } from './refs-vimuefni'
 export const REFS: Heimild[] = [
   { id: 'bok', tegund: 'bok', texti: 'Tortora, G. J., Derrickson, B. H., & Reynolds, S. Introduction to the Human Body (11. útg.). John Wiley & Sons. ISBN 978-1-119-30666-5.' },
   g('pajpach', 'Pajpach, F., Wu, T., Shearwin-Whyatt, L., o.fl. (2021). Flavors of non-random meiotic segregation of autosomes and sex chromosomes. Genes, 12(9), 1338.', '10.3390/genes12091338'),
@@ -347,6 +348,7 @@ export const REFS: Heimild[] = [
   { id: 'opm', tegund: 'gogn', texti: 'Lega próteina í frumuhimnu: OPM. Lomize, M. A., Lomize, A. L., Pogozheva, I. D. og Mosberg, H. I. (2006). OPM: Orientations of Proteins in Membranes database. Bioinformatics, 22(5), 623–625.', url: 'https://doi.org/10.1093/bioinformatics/btk023' },
   { id: 'pdb', tegund: 'gogn', texti: 'Lögun lísdexamfetamíns: PubChem, CID 11597698. Próteinbyggingar: RCSB Protein Data Bank, færslur 1PSN (pepsín), 1HNY (brisamýlasi), 1TRN (trypsín), 1LPB (brislípasi), 1IGT (mótefni úr mús), 6VSB (gaddaprótein SARS-CoV-2), 6M17 (ACE2 með bindistað gaddsins), 6AWO (serótónínferja með sertralíni), 8Y2G (dópamínferja með metýlfenídati), 4PH9 (COX-2 með íbúprófeni), 1HWK (HMG-CoA-redúktasi með atorvastatíni), 8WE8 (kalsíumgöngin Cav1.2 með amlódipíni), 5YLU (prótónudæla úr svínsmaga), 4KEW (lögun ómeprazóls), 7DHI (beta-2-viðtaki með salbútamóli og G-próteini), 3GWS (viðtaki skjaldkirtilshormóna með T3), 8TH4 (AT1-viðtaki með losartani), 8SC4 (OCT1 með metformíni), 7KI0 (GLP-1-viðtaki með semaglútíði og G-próteini), 8EF6 (μ-ópíóíðviðtaki með morfíni og G-próteini), 7BVQ (β1-viðtaki, metóprólól sett í stað karasólóls), 1O86 (ACE með lísínópríli), 5I71 (serótónínferja með escítalóprami), 8X64 (H1-viðtaki með deslóratadíni), 6W9K (sykursteraviðtaki með prednisólóni), 7EJK (alfa-2A-viðtaki með oxýmetazólíni), 6I1E (PBP3 úr bakteríu með amoxicillíni), 6WV3 (VKOR með warfaríni), 2P16 (storkuþáttur Xa með apixabani), 4MM8 (LeuBAT, bakteríuferja með serótónínvasa, og flúoxetín), 4WNU (CYP2D6), 8DD2 (GABA-A-viðtaki með zolpidemi), 3N8Y (COX-1 með asetýlhópi úr aspiríni) og 9C0E (NKCC1 með fúrósemíði). Lega í himnu er úr OPM-gagnagrunninum. Yfirborðin eru reiknuð úr atómhnitunum.', url: 'https://www.rcsb.org' },
   { id: 'eigin', tegund: 'gogn', texti: 'Eigin líkön, gerð í Blender eða reiknuð í kóða: skjaldkirtill, kalkkirtlar og heiladingull, innri kynfæri, lungnablöðrur, nýrungur, taugafruma, blóðfrumur, fruman, húðin, vefjakubbar, eitill, þvagblaðran og sjúkdómasenur. Þau eru teiknuð eftir lýsingu bókarinnar og ekki mæld af fólki.' },
+  ...REFS_VIMA,
 ]
 export const nr = (id: string) => {
   const i = REFS.findIndex((r) => r.id === id)

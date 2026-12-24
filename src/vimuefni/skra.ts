@@ -1,0 +1,14 @@
+/** Skrá yfir vímuefnin. Notar kortin úr Lyfjunum en breytir engu þar: hver færsla fær sitt eigið forskeyti. */
+import { AHRIF, FERDIR, LYFLITUR, VIRKTEFNI } from '../lyfin/gogn'
+import type { Efni } from './gerd'
+import { kokain } from './efni/kokain'
+
+export const EFNI: Efni[] = [kokain]
+export const lykill = (e: Efni, v: number, hluti = '') => `vima-${e.id}-${e.vorur[v].id}${hluti}`
+for (const e of EFNI) e.vorur.forEach((v, i) => {
+  FERDIR[lykill(e, i)] = v.ferd
+  for (const [h, A, c] of [['', v.ahrif, e.litur], ['-langt', v.langt, '#ff8a5c'], ['-brad', v.brad, '#ff4a4a']] as const) {
+    const k = lykill(e, i, h)
+    AHRIF[k] = A; LYFLITUR[k] = c; VIRKTEFNI[k] = e.virkt
+  }
+})
