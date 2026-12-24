@@ -211,6 +211,14 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'serheil', n: 'Serótónínheilkenni', p: [0, 3.8, 0.9], alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Of mikið serótónín í einu', x: 'Hættan er mest þegar fleiri lyf sem auka serótónín eru tekin saman, til dæmis MAO-hemlar. Flúoxetín er lengi í líkamanum og getur því rekist á lyf sem byrjað er á síðar.', r: ['flukin'] },
     { id: 'sjalf', n: 'Sjálfsvígshegðun', kort: 'skap', alv: true, h: 'Aldurinn skiptir máli', x: 'Hjá fólki undir 25 ára var sjálfsvígshegðun algengari á þunglyndislyfjum en á lyfleysu. Engin aukning sást hjá 25 til 64 ára og hjá 65 ára og eldri var hún fátíðari. Hjálparsími Rauða krossins er 1717.', r: ['stone09'] },
   ],
+  zolpidem: [
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, ley: 6, lyf: 5, hopur: '472 manns, 55 ára og eldri, með langvarandi svefnleysi. Forðatafla eða lyfleysa í einn mánuð.', rh: ['sunrise'], h: 'Jafn algengur á lyfleysu', x: 'Munurinn á hópunum er innan skekkjumarka. Höfuðverkur er algengur hjá fólki almennt.', r: ['sunrise'] },
+    { id: 'svimi', n: 'Svimi', p: HOFUD, ley: 2, lyf: 3, hopur: '472 manns, 55 ára og eldri, með langvarandi svefnleysi. Forðatafla eða lyfleysa í einn mánuð.', rh: ['sunrise'], h: 'Lyfið róar líka jafnvægiskerfin', x: 'GABA-viðtakar eru um allan heilann. Þegar frumur sem stýra jafnvægi róast verður fólk óstöðugt.', b: '259', r: ['zolbygg', 'sunrise'] },
+    { id: 'syfja', n: 'Syfja daginn eftir', p: ENNI, h: 'Leifar af lyfinu að morgni', x: 'Fólk er misfljótt að brjóta lyfið niður. Akstur í hermi var verri morguninn eftir 10 mg en eftir lyfleysu.', r: ['zolakst', 'zolkyn'] },
+    { id: 'minni', n: 'Minnisgloppur', p: HOFUD, h: 'Eyður í minninu', x: 'Sumir muna ekki eftir því sem gerðist eftir að lyfið fór að virka. Hættan vex með skammtinum.', r: ['zolauka'] },
+    { id: 'ganga', n: 'Athafnir í svefni', p: [0, 3.8, 0.9], alv: true, lyf: 5, tala: 'Um 5 af 100 í þremur rannsóknum', hopur: '1.454 manns sem tóku zolpidem. Enginn lyfleysuhópur, svo talan er óviss.', rh: ['zolkedj'], h: 'Líkaminn vakir en hugurinn ekki', x: 'Fólk hefur gengið, borðað eða ekið sofandi og ekki munað eftir því. Ganga og át í svefni eru algengust.', r: ['zolkedj'] },
+    { id: 'ofskyn', n: 'Ofskynjanir', p: HOFUD, alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Sjaldgæft en þekkt', x: 'Fólk sér eða heyrir það sem er ekki til staðar. Hættan er meiri þegar mikið er af lyfinu í blóðinu.', r: ['zolauka'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

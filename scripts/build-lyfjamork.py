@@ -117,3 +117,8 @@ if vill('cyp2d6'):
     # Lifrarensímið CYP2D6. Kínidín markar vasann, heme-hópurinn fylgir sem eigið yfirborð.
     A = [a for a in lesa('4WNU.pdb') if a[2] == 'A']; l = sorted({a[1] for a in A if not a[5]}); print(l); q = [x for x in l if x not in ('HEM', 'HOH', 'ZN', 'GOL', 'DMS', 'CL', 'NA')][0]; k = [a[3] for a in A if a[1] == q][0]
     gera('cyp2d6', [a for a in A if a[5] or (a[1] == q and a[3] == k)], lambda a: a[1] == q, himna=False, fram=0.4, fylgja={'heme': [a for a in A if a[1] == 'HEM']})
+if vill('zolpidem'):
+    # GABA-A-viðtaki með zolpidemi á mótum alfa- og gamma-eininga. Mótefnabútum (I til L) og tveimur aukasameindum í himnunni er sleppt.
+    A = [a for a in upp(lesa('opm_8dd2.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('R5R', 'ABU'))]; n = len(X([a for a in A if a[1] == 'ABU']))
+    P = [a for a in A if a[5] or (a[1] == 'R5R' and a[2] == 'D')]; gera('zolpidem', P, lambda a: a[1] == 'R5R', hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'gaba': [a for a in A if a[1] == 'ABU']})
+    v = np.array([v.co for v in D.objects['gaba'].data.vertices]); print('GABA', v[:3], [np.round(v[v[:, 0] * s > 0].mean(0), 2).tolist() for s in (-1, 1) if (v[:, 0] * s > 0).any()])

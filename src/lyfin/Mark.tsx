@@ -11,7 +11,7 @@ type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
 /** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
@@ -45,6 +45,7 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     {m.teg === 'kjarni' && <Kjarnavidtaki L={L} T={T} m={m} lyf={lyf} />}
     {m.teg === 'stera' && <Steravidtaki T={T} m={m} lyf={lyf} />}
     {m.teg === 'blokki' && <Bodefni m={m} V={V} L={L} />}
+    {m.teg === 'klorid' && <Klorid m={m} V={V} L={L} />}
     {m.teg === 'sog' && <Sog m={m} V={V} L={L} />}
     {m.teg === 'ferja' && <Ferja m={m} V={V} L={L} lyf={lyf} />}
     {m.uti && <Merki position={[-2.9 / m.skali, 1.9 / m.skali, 0.4]} texti={m.uti} flokkur="daufur" />}{m.inni && <Merki position={[-2.9 / m.skali, -1.9 / m.skali, 0.4]} texti={m.inni} flokkur="daufur" />}
@@ -101,6 +102,23 @@ function Ferja({ m, V, L, lyf }: Hluti & { lyf: boolean }) {
     {!lyf && <Merki position={[1.9, 3.9, z]} texti={m.inn[1]} flokkur="daufur" />}</>
 }
 /** Ferja sýgur boðefni úr taugamótunum aftur inn í taugaendann. Með lyfi situr það eftir úti. */
+/** Upphafstímar síðustu skota. bil segir hve langt er í næsta skot, í sekúndum. */
+export function useSkot(bil: () => number, n = 6) {
+  const s = useRef({ t: 0, nu: 0, a: Array.from({ length: n }, () => -99), i: 0 })
+  useFrame((_, dt) => { const q = s.current; q.t += Math.min(dt, 0.05); if (q.t - q.nu > bil()) { q.nu = q.t; q.i = (q.i + 1) % n; q.a[q.i] = q.t } })
+  return s
+}
+/** GABA opnar klóríðgöng stutta stund í einu. Lyfið lætur þau opnast oftar. */
+function Klorid({ m, V, L }: Hluti) {
+  const z = V[2] + 0.4, s = useSkot(() => lerp(3.2, 0.95, L.current))
+  return <><Agnir n={72} litur={m.inn[0]} ljos={0.55} r={0.085} f={(i, _t, o) => {
+    const k = i % 6, u = (s.current.t - s.current.a[k] - slembi(i, 1) * 0.55) / 1.5; if (u < 0 || u > 1) return false
+    const y = lerp(4.6, -3, u), b = mjuk(1.2, 3.4, Math.abs(y - 0.7)); o.position.set((slembi(i, 2) - 0.5) * (0.12 + 2.2 * b), y, z + b * slembi(i, 3) * 0.8 - 0.1); o.scale.setScalar(Math.min(1, u * 9, (1 - u) * 9))
+  }} />
+    <Agnir n={26} litur={m.inn[0]} ljos={0.55} r={0.085} f={(i, t, o) => { o.position.set((slembi(i, 4) - 0.5) * 7 + 0.15 * Math.sin(t + i), 4.1 + slembi(i, 5) * 1 + 0.12 * Math.cos(t * 1.2 + i), z + (slembi(i, 6) - 0.4) * 1.4) }} />
+    <Agnir n={12} litur={m.ut![0]} ljos={0.45} f={(i, t, o) => { const u = (i / 12 + t * 0.06) % 1, h = i % 2 ? 1 : -1, k = mjuk(0, 0.45, u); o.position.set(h * lerp(3 + slembi(i, 7), 1.1, k), lerp(3.9 + slembi(i, 8), 2.5, k), lerp(0.7, -1.5, mjuk(0.2, 0.5, u))); o.rotation.set(t + i, i, 0); o.scale.setScalar(Math.min(1, u * 8, Math.max(0.01, (0.75 - u) * 6))) }}><icosahedronGeometry args={[0.13, 0]} /></Agnir>
+    <Merki position={[1.4, 4.75, z]} texti={m.inn[1]} flokkur="daufur" /><Merki position={[2.7, 3.2, 0.4]} texti={m.ut![1]} flokkur="daufur" /></>
+}
 function Sog({ m, V, L }: Hluti) {
   const z = V[2] + 0.34
   return <><Agnir n={24} litur={m.inn[0]} ljos={0.6} r={0.095} f={(i, t, o) => {
