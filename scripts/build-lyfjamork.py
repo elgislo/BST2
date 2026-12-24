@@ -52,7 +52,8 @@ if vill('atorvastatin'):
 if vill('amlodipin'):
     B = [a for a in upp(lesa('opm_7jpx.pdb')) if a[2] == 'A']; A = [a for a in lesa('8WE8.cif') if a[5] or a[1] == '6UB']; alfa = max(set(a[2] for a in A if a[5]), key=lambda c: sum(a[2] == c for a in A)); A = [a for a in A if a[2] == alfa or a[1] == '6UB']; gera('amlodipin', leggja(A, B), lambda a: a[1] == '6UB', hyrn=24000, auka=90)
 if vill('losartan'):
-    B = upp(lesa('opm_4zud.pdb')); A = [a for a in lesa('8TH4.cif')]; l = [a for a in A if a[1] == 'LSN']; k = X(l).mean(0); vk = min(set(a[2] for a in A if a[5]), key=lambda c: np.linalg.norm(X([a for a in A if a[2] == c and a[5]]) - k, axis=1).min()); r = sorted({a[3] for a in A if a[2] == vk and a[5]}); print('keðja', vk, r[0], r[-1], len(r)); A = [a for a in A if (a[2] == vk and a[5]) or a[1] == 'LSN']; gera('losartan', leggja(A, B), lambda a: a[1] == 'LSN')
+    B = upp(lesa('opm_4zud.pdb')); A = [a for a in lesa('8TH4.cif')]; l = [a for a in A if a[1] == 'LSN']; k = X(l).mean(0); vk = min(set(a[2] for a in A if a[5]), key=lambda c: np.linalg.norm(X([a for a in A if a[2] == c and a[5]]) - k, axis=1).min()); r = sorted({a[3] for a in A if a[2] == vk and a[5]}); print('keðja', vk, r[0], r[-1], len(r)); A = [a for a in A if (a[2] == vk and a[5] and not 227 <= int(a[3]) <= 341) or a[1] == 'LSN']  # 227 til 341 er bakteríuprótein úr tilrauninni
+    gera('losartan', leggja(A, B), lambda a: a[1] == 'LSN')
 if vill('salbutamol'):
     A = upp(lesa('opm_7dhi.pdb')); gera('salbutamol', [a for a in A if (a[2] == 'R' and a[5]) or a[1] == '68H'], lambda a: a[1] == '68H', fylgja=gprot(A, 'A', 'BG'))
 if vill('morfin'):
