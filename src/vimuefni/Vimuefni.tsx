@@ -8,8 +8,10 @@ import { Folk, HORN_FOLK } from '../lyfin/Folk'
 import { Mark } from '../lyfin/Mark'
 import { AN, LANGT, VIMA, type Efni } from './gerd'
 import { EFNI, lykill } from './skra'
-import { SENUR } from './Senur'
+import { SENUR as GRUNN } from './Senur'
+import { SENUR_NIK } from './SenurNik'
 
+const SENUR = { ...GRUNN, ...SENUR_NIK }
 const HORN_MOT: Horn = { fra: [1.5, 2.4, 15], a: [0.2, 0.55, 0] }, HORN_FERJA: Horn = { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }, DOP = '#ff9ad0'
 const SPURN = EFNI.flatMap((e) => e.spurn)
 const LIKAMI = [['Líkaminn án efnisins', 'Smelltu á stað til að sjá hvernig hann vinnur þegar allt er eðlilegt.'], ['Efnið fer alls staðar', 'Merkin sýna hvað breytist. Smelltu á stað til að sjá af hverju.'], ['Skaðinn sem situr eftir', 'Þetta getur gerst eftir langvarandi neyslu. Smelltu á stað til að sjá af hverju.']]
@@ -22,16 +24,18 @@ function Val({ n, valid, velja, heiti }: { n: { id: string; n: string }[]; valid
 }
 
 export default function Vimuefni({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState(EFNI[0].id), [vara, setVara] = useState(0), [i, setI] = useState(0), [st, setSt] = useState(0), [stod, setStod] = useState(0), [val, setVal] = useState<string | null>(null), [k, setK] = useState(1)
+  const [ham, setHam] = useState(EFNI[0].id), [vara, setVara] = useState(0), [i, setI] = useState(0), [stt, setSt] = useState(0), [stod, setStod] = useState(0), [val, setVal] = useState<string | null>(null), [k, setK] = useState(1)
   const e: Efni | undefined = EFNI.find((x) => x.id === ham), v = e?.vorur[vara], s = v?.skref[i]
   const fara = (n: number) => { setI(n); setSt(0); setStod(0); setVal(null); setK(k + 1) }
   const stada = (j: number) => { setSt(j); setVal(null); setK(k + 1) }
+  // Á skrefinu Hraðinn stýrir vöruvalið myndinni og því er enginn annar rofi.
+  const st = s?.sena === 'hradi' ? vara : stt
   let blad: ReactNode, sena: ReactNode, horn: Horn = HORN_MOT
   if (!e || !v || !s) { blad = <Prof spurningar={SPURN} />; sena = <Mark m={EFNI[0].mark!} lyf />; horn = HORN_FERJA }
   else {
     const x = s.st?.[st], L = lykill(e, vara)
     if (x) blad = <>
-      <h2>{x.h}</h2><Rofi n={s.st!.map((y) => y.n)} st={st} velja={stada} />
+      <h2>{x.h}</h2>{s.sena !== 'hradi' && <Rofi n={s.st!.map((y) => y.n)} st={st} velja={stada} />}
       <p className="meginmal">{x.x} <H b={x.b} r={x.r} /></p>
       {s.lykill && <ul className="lykill i-rod">{s.lykill.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul>}
       {s.smatt && <p className="smatt">{s.smatt}</p>}
@@ -71,7 +75,7 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
       horn = hornAhrifa(l, a?.id ?? null); sena = <Ahrifakort key={l} lyf={l} medLyfi={brad || st > 0} valid={a?.id ?? null} onVelja={setVal} />
       blad = <>
         <h2>{t ? t.h : brad ? 'Hringdu strax í 112' : LIKAMI[st][0]}</h2>
-        {!brad && <Rofi n={[AN, VIMA, LANGT]} st={st} velja={stada} />}
+        {!brad && <Rofi n={e.stadir ?? [AN, VIMA, LANGT]} st={st} velja={stada} />}
         <p className="meginmal">{t ? <>{t.x} <H b={t.b} r={t.r} /></> : brad ? 'Þessi einkenni þola enga bið. Segðu hvað var tekið svo rétt hjálp berist. Smelltu á einkenni til að sjá hvað gerist í líkamanum.' : LIKAMI[st][1]}</p>
         <Val n={A} valid={a?.id} velja={(id) => setVal(id === a?.id ? null : id)} heiti={brad ? 'Einkenni' : 'Staður'} />
         {brad ? <p className="smatt">Neyðarnúmer: 112. Hjálparsími Rauða krossins: 1717.</p> : st > 0 && <p className="smatt">Þetta kemur ekki fram hjá öllum, en enginn getur vitað það fyrir fram.</p>}
@@ -81,7 +85,7 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
       <button type="button" disabled={i === 0} onClick={() => fara(i - 1)}>Til baka</button>
       {i < v.skref.length - 1 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {v.skref[i + 1].t}</button> : <button type="button" className="adal" onClick={() => { setHam('prof'); fara(0) }}>Prófa mig</button>}
     </div></>
-    if (e.vorur.length > 1) blad = <><Val n={e.vorur} valid={v.id} velja={(id) => { const j = e.vorur.findIndex((y) => y.id === id); setVara(j); fara(Math.min(i, e.vorur[j].skref.length - 1)) }} heiti="Vara" />{blad}</>
+    if (e.vorur.length > 1) blad = <><Val n={e.vorur} valid={v.id} velja={(id) => { const j = e.vorur.findIndex((y) => y.id === id); setVara(j); fara(i && Math.max(0, e.vorur[j].skref.findIndex((y) => y.t === s.t))) }} heiti="Vara" />{blad}</>
   }
   const hamir: [string, string][] = [...EFNI.map((y) => [y.id, y.n] as [string, string]), ['prof', 'Prófa mig']]
   return (

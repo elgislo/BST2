@@ -11,7 +11,7 @@ import { Merki } from '../svid/Merki'
 type P3 = [number, number, number]
 const lerp = THREE.MathUtils.lerp
 /** Þrjú vægi sem renna mjúklega á milli staða. */
-function useVaegi(st: number) {
+export function useVaegi(st: number) {
   const a = useMjukt(st === 0 ? 1 : 0, 1.6), b = useMjukt(st === 1 ? 1 : 0, 1.6), c = useMjukt(st === 2 ? 1 : 0, 1.6)
   return { a, b, c }
 }
@@ -58,7 +58,7 @@ function Aedaveggur({ v }: { v: ReturnType<typeof useVaegi> }) {
   return <mesh geometry={g} raycast={() => null}><meshPhysicalMaterial vertexColors roughness={0.48} clearcoat={0.5} clearcoatRoughness={0.35} envMapIntensity={0.35} side={THREE.DoubleSide} /></mesh>
 }
 /** Skífulaga rautt blóðkorn með dæld í miðju. */
-const skifa = () => new THREE.LatheGeometry([[0, -0.035], [0.08, -0.05], [0.15, -0.065], [0.2, -0.035], [0.21, 0], [0.2, 0.035], [0.15, 0.065], [0.08, 0.05], [0, 0.035]].map(([x, y]) => new THREE.Vector2(x, y)), 22)
+export const skifa = () => new THREE.LatheGeometry([[0, -0.035], [0.08, -0.05], [0.15, -0.065], [0.2, -0.035], [0.21, 0], [0.2, 0.035], [0.15, 0.065], [0.08, 0.05], [0, 0.035]].map(([x, y]) => new THREE.Vector2(x, y)), 22)
 const VODVI = Array.from({ length: 34 }, (_, i) => { const r = i % 2, k = Math.floor(i / 2); return { x: -6.6 + k * 0.82 + r * 0.4, y: -2.55 - r * 0.62, z: -0.1 - slembi(i, 3) * 0.5 } })
 const TAPPI = Array.from({ length: 70 }, (_, i) => ({ x: SK + 0.25 + (slembi(i, 11) - 0.5) * 1.7, a: BOTN + (slembi(i, 13) - 0.5) * 1.7, u: slembi(i, 12), k: slembi(i, 14) }))
 function Kransaed({ st }: { st: number }) {
@@ -294,7 +294,8 @@ function Umbun({ st }: { st: number }) {
   )
 }
 
-export const SENUR: Record<string, { S: (p: { st: number }) => ReactNode; horn: Horn }> = {
+export type Senulisti = Record<string, { S: (p: { st: number }) => ReactNode; horn: Horn }>
+export const SENUR: Senulisti = {
   kransaed: { S: Kransaed, horn: { fra: [1.2, 1.6, 15], a: [0.5, -0.4, 0] } },
   midsnesi: { S: Midsnesi, horn: { fra: [1, 0.8, 14.5], a: [0.7, 0, 0] } },
   umbun: { S: Umbun, horn: { fra: [1.4, 1.9, 15], a: [0.4, 0.2, 0] } },
