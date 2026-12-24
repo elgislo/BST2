@@ -11,8 +11,8 @@ import { Merki } from '../svid/Merki'
 
 type P3 = [number, number, number]
 const v3 = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2])
-/** Loft í lungum, ml. Meðaltöl karla úr bókinni, mynd 18.9. */
-export const RUM = { leif: 1200, hvild: 2400, toppur: 6000 }
+/** Loft í lungum, ml. Meðaltöl ungra karla úr Guyton bls. 469. */
+export const RUM = { leif: 1200, hvild: 2300, toppur: 5800 }
 /** Öndunin. V er loft í lungum, fl er flæði í ml/s (inn er jákvætt), hvatt er stýring notandans. */
 export const AND = { V: RUM.hvild, fl: 0, t: 0, takt: 12, dypt: 500, hvatt: 0 as -1 | 0 | 1, bid: 0, halda: false, gat: 0, gatT: 0, saga: [] as number[], ts: 0, taug: 0 }
 const uB = { value: 0 }, uG = { value: 0 }
@@ -90,8 +90,8 @@ export function Ondunarrit() {
     const f = () => {
       id = requestAnimationFrame(f); const c = ref.current; if (!c) return
       const d = Math.min(2, devicePixelRatio), W = c.clientWidth, H = c.clientHeight; if (c.width !== Math.round(W * d)) { c.width = W * d; c.height = H * d }
-      const x = c.getContext('2d')!; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); const y = (v: number) => H - 4 - (v / 6200) * (H - 8), mjo = W < 700
-      const B: [number, number, string, string][] = [[0, 1200, 'Loftleif 1200 ml', '#7a4450'], [1200, 2400, 'Varaloft 1200 ml', '#e2934a'], [2400, 2900, 'Öndunarloft 500 ml', '#7fe0b0'], [2900, 6000, 'Viðbótarloft 3100 ml', '#5cb8ff']]
+      const x = c.getContext('2d')!; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); const y = (v: number) => H - 4 - (v / 6000) * (H - 8), mjo = W < 700
+      const B: [number, number, string, string][] = [[0, 1200, 'Loftleif 1200 ml', '#7a4450'], [1200, 2300, 'Varaloft 1100 ml', '#e2934a'], [2300, 2800, 'Öndunarloft 500 ml', '#7fe0b0'], [2800, 5800, 'Viðbótarloft 3000 ml', '#5cb8ff']]
       x.font = '13px "Schibsted Grotesk Variable", "Schibsted Grotesk", sans-serif'; x.textBaseline = 'middle'
       for (const [a, b, t, l] of B) { x.fillStyle = l; x.globalAlpha = 0.16; x.fillRect(0, y(b), W, y(a) - y(b) - 1); x.globalAlpha = 1; x.fillStyle = l === '#7a4450' ? '#d9a0ac' : l; if (!mjo || b - a > 600) x.fillText(t, b - a < 600 ? 160 : 10, (y(a) + y(b)) / 2) }
       const S = AND.saga, L = W - (mjo ? 130 : 190); x.strokeStyle = '#fff'; x.lineWidth = 2.5; x.lineJoin = 'round'; x.beginPath(); S.forEach((v, i) => { const px = W - 18 - ((S.length - 1 - i) / 400) * L; if (i) x.lineTo(px, y(v)); else x.moveTo(px, y(v)) }); x.stroke()
