@@ -9,9 +9,10 @@ import { Mark } from '../lyfin/Mark'
 import { AN, LANGT, VIMA, type Efni } from './gerd'
 import { EFNI, lykill } from './skra'
 import { SENUR as GRUNN } from './Senur'
+import { SENUR_AF } from './SenurAf'
 import { SENUR_NIK } from './SenurNik'
 
-const SENUR = { ...GRUNN, ...SENUR_NIK }
+const SENUR = { ...GRUNN, ...SENUR_NIK, ...SENUR_AF }
 const HORN_MOT: Horn = { fra: [1.5, 2.4, 15], a: [0.2, 0.55, 0] }, HORN_FERJA: Horn = { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }, DOP = '#ff9ad0'
 const SPURN = EFNI.flatMap((e) => e.spurn)
 const LIKAMI = [['Líkaminn án efnisins', 'Smelltu á stað til að sjá hvernig hann vinnur þegar allt er eðlilegt.'], ['Efnið fer alls staðar', 'Merkin sýna hvað breytist. Smelltu á stað til að sjá af hverju.'], ['Skaðinn sem situr eftir', 'Þetta getur gerst eftir langvarandi neyslu. Smelltu á stað til að sjá af hverju.']]
@@ -29,13 +30,13 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
   const fara = (n: number) => { setI(n); setSt(0); setStod(0); setVal(null); setK(k + 1) }
   const stada = (j: number) => { setSt(j); setVal(null); setK(k + 1) }
   // Á skrefinu Hraðinn stýrir vöruvalið myndinni og því er enginn annar rofi.
-  const st = s?.sena === 'hradi' ? vara : stt
+  const st = s?.sena?.startsWith('hradi') ? vara : stt
   let blad: ReactNode, sena: ReactNode, horn: Horn = HORN_MOT
   if (!e || !v || !s) { blad = <Prof spurningar={SPURN} />; sena = <Mark m={EFNI[0].mark!} lyf />; horn = HORN_FERJA }
   else {
     const x = s.st?.[st], L = lykill(e, vara)
     if (x) blad = <>
-      <h2>{x.h}</h2>{s.sena !== 'hradi' && <Rofi n={s.st!.map((y) => y.n)} st={st} velja={stada} />}
+      <h2>{x.h}</h2>{!s.sena?.startsWith('hradi') && <Rofi n={s.st!.map((y) => y.n)} st={st} velja={stada} />}
       <p className="meginmal">{x.x} <H b={x.b} r={x.r} /></p>
       {s.lykill && <ul className="lykill i-rod">{s.lykill.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul>}
       {s.smatt && <p className="smatt">{s.smatt}</p>}

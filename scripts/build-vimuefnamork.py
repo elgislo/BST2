@@ -15,3 +15,11 @@ if vill('nikotin'):
         if a[1] == 'NCT': n.setdefault((a[2], a[3]), []).append(a)
     print({k: len(v) for k, v in n.items()}); eitt = list(n.values())[0]
     A = [a for a in A if a[5]] + eitt; gera('nikotin', leggja(A, B), lambda a: a[1] == 'NCT', hyrn=30000, fram=0.4, auka=-90, skali=0.8)
+if vill('afengi'):
+    # Jónagöng úr bakteríu (GLIC, F14'A) með etanóli, 4HFE. Náskyld GABA-viðtakanum. Lega í himnu úr OPM.
+    A = lesa('4HFE.cif'); B = [a for a in upp(lesa('opm_4hfe.pdb')) if a[5]]; K = sorted(set(a[2] for a in B)); print('EOH', [(a[2], a[3]) for a in A if a[1] == 'EOH' and a[0] == 'O'] if A else 0, K, len(B))
+    n = {}
+    for a in A:
+        if a[1] == 'EOH': n.setdefault((a[2], a[3]), []).append(a)
+    print({k: len(v) for k, v in n.items()}); l = [a for v in n.values() for a in v if a[2] in K]
+    A = [a for a in A if a[5] and a[2] in K] + l; gera('afengi', leggja(A, B), lambda a: a[1] == 'EOH', hyrn=30000, fram=0.4, auka=-90, skali=0.8)

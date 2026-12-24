@@ -30,21 +30,24 @@ export function Reykur({ magn, litur, y = [2.75, 4.1], n = 90 }: { magn: { curre
 }
 
 /* ---------- Hraðinn: hve fljótt nikótínið nær hámarki í blóði ---------- */
-const VARA = [{ n: 'Sígaretta', c: '#ff7a5c', T: 6 }, { n: 'Veip', c: '#7fd0ff', T: 8 }, { n: 'Púði', c: '#8fe08a', T: 42 }], TX = 120
+const VARA = [{ n: 'Sígaretta', c: '#ff7a5c', T: 6 }, { n: 'Veip', c: '#7fd0ff', T: 8 }, { n: 'Púði', c: '#8fe08a', T: 42 }]
 /** Einfaldaður ferill: hámark í T mínútum, svo dreifing út í vefi og um tveggja tíma helmingunartími. */
 const magn = (t: number, T: number) => (t < T ? Math.sin((Math.PI / 2) * (t / T)) ** 1.2 : (T < 20 ? 0.5 * Math.exp(-(t - T) / 14) + 0.5 * Math.exp((-(t - T) * Math.LN2) / 120) : 0.12 * Math.exp(-(t - T) / 14) + 0.88 * Math.exp((-(t - T) * Math.LN2) / 120)))
-const HX = (t: number) => -3.3 + (t / TX) * 7.4, HY = (m: number) => -2 + m * 3.7
-function Ferill({ k, valid }: { k: number; valid: boolean }) {
-  const q = VARA[k], z = 0.9 - k * 0.9, kula = useRef<THREE.Mesh>(null), efni = useRef<THREE.MeshPhysicalMaterial>(null), b = useMjukt(valid ? 1 : 0, 3)
+/** Lýsing á ferlum: vörur, tímaás í mínútum og fall sem gefur hlutfallslegt magn. */
+export interface Ferilgerd { V: { n: string; c: string }[]; TX: number; tikk: number[]; titill: string; f: (t: number, k: number) => number; hamark: (k: number) => number; merki: string[] }
+const NIKF: Ferilgerd = { V: VARA, TX: 120, tikk: [0, 30, 60, 90, 120], titill: 'Nikótín í blóði', f: (t, k) => magn(t, VARA[k].T), hamark: (k) => VARA[k].T, merki: ['Hámark eftir nokkrar mínútur', 'Hámark örlítið seinna', 'Hámark eftir 22 til 65 mínútur'] }
+const HX = (t: number, TX: number) => -3.3 + (t / TX) * 7.4, HY = (m: number) => -2 + m * 3.7
+function Ferill({ k, valid, g: G }: { k: number; valid: boolean; g: Ferilgerd }) {
+  const q = G.V[k], TX = G.TX, z = 0.9 - k * 0.9, kula = useRef<THREE.Mesh>(null), efni = useRef<THREE.MeshPhysicalMaterial>(null), b = useMjukt(valid ? 1 : 0, 3)
   const { rod, veggur } = useMemo(() => {
-    const p = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) ** 1.6 * TX; return new THREE.Vector3(HX(t), HY(magn(t, q.T)), 0) })
-    const s = new THREE.Shape([new THREE.Vector2(HX(0), HY(0) - 0.12), ...p.map((v) => new THREE.Vector2(v.x, v.y)), new THREE.Vector2(HX(TX), HY(0) - 0.12)])
+    const p = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) ** 1.6 * TX; return new THREE.Vector3(HX(t, TX), HY(G.f(t, k)), 0) })
+    const s = new THREE.Shape([new THREE.Vector2(HX(0, TX), HY(0) - 0.12), ...p.map((v) => new THREE.Vector2(v.x, v.y)), new THREE.Vector2(HX(TX, TX), HY(0) - 0.12)])
     return { rod: new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p, false, 'centripetal'), 300, 0.055, 10), veggur: new THREE.ExtrudeGeometry(s, { depth: 0.34, bevelEnabled: false }).translate(0, 0, -0.17) }
-  }, [q])
+  }, [G, k, TX])
   const t = useRef(0)
   useFrame((_, dt) => {
-    t.current = (t.current + Math.min(dt, 0.05) * 9) % (TX + 14); const u = Math.min(t.current, TX)
-    kula.current?.position.set(HX(u), HY(magn(u, q.T)), 0)
+    t.current = (t.current + Math.min(dt, 0.05) * TX * 0.075) % (TX * 1.12); const u = Math.min(t.current, TX)
+    kula.current?.position.set(HX(u, TX), HY(G.f(u, k)), 0)
     if (efni.current) { efni.current.opacity = lerp(0.12, 0.42, b.current); efni.current.emissiveIntensity = lerp(0.02, 0.06, b.current) }
   })
   return (
@@ -55,15 +58,15 @@ function Ferill({ k, valid }: { k: number; valid: boolean }) {
     </group>
   )
 }
-function Hradi({ st }: { st: number }) {
+export function Ferlar({ st, g }: { st: number; g: Ferilgerd }) {
   const mjor = useThree((s) => s.size.width < s.size.height)
   return (
     <group position={mjor ? [0.1, 0.5, 0] : [0.6, 0.3, 0]} rotation={[0.1, -0.18, 0]} scale={mjor ? 0.55 : 0.95}>
-      {VARA.map((_, k) => <Ferill key={k} k={k} valid={k === st} />)}
-      <mesh position={[HX(60), -2.2, 0]} raycast={() => null}><boxGeometry args={[7.9, 0.08, 3]} /><meshPhysicalMaterial color="#3a2440" roughness={0.6} /></mesh>
-      {[0, 30, 60, 90, 120].map((t) => <Merki key={t} position={[HX(t), -2.55, 1.5]} texti={t ? `${t} mín.` : '0'} flokkur="daufur" />)}
-      <Merki key={st} position={[HX(VARA[st].T), HY(1) + 0.42, 0.9 - st * 0.9]} texti={['Hámark eftir nokkrar mínútur', 'Hámark örlítið seinna', 'Hámark eftir 22 til 65 mínútur'][st]} flokkur="fremst" />
-      <Merki position={[HX(112), HY(0.75), 0]} texti="Nikótín í blóði" flokkur="daufur" />
+      {g.V.map((_, k) => <Ferill key={k} k={k} g={g} valid={k === st} />)}
+      <mesh position={[HX(g.TX / 2, g.TX), -2.2, 0]} raycast={() => null}><boxGeometry args={[7.9, 0.08, 3]} /><meshPhysicalMaterial color="#3a2440" roughness={0.6} /></mesh>
+      {g.tikk.map((t) => <Merki key={t} position={[HX(t, g.TX), -2.55, 1.5]} texti={t ? `${t} mín.` : '0'} flokkur="daufur" />)}
+      <Merki key={st} position={[HX(g.hamark(st), g.TX), HY(g.f(g.hamark(st), st)) + 0.42, 0.9 - st * 0.9]} texti={g.merki[st]} flokkur="fremst" />
+      <Merki position={[HX(g.TX * 0.93, g.TX), HY(0.8), 0]} texti={g.titill} flokkur="daufur" />
     </group>
   )
 }
@@ -257,7 +260,7 @@ function Gomur({ st }: { st: number }) {
 }
 
 export const SENUR_NIK: Senulisti = {
-  hradi: { S: Hradi, horn: { fra: [1.4, 1.4, 14.5], a: [0.5, -0.1, 0] } },
+  hradi: { S: ({ st }) => <Ferlar st={st} g={NIKF} />, horn: { fra: [1.4, 1.4, 14.5], a: [0.5, -0.1, 0] } },
   vidtakar: { S: Vidtakar, horn: { fra: [1.2, 3.6, 14.2], a: [0.5, -0.1, 0] } },
   bifharSig: { S: ({ st }) => <Bifhar st={st} teg="sig" />, horn: { fra: [1, 2, 14], a: [0.5, 0.3, 0] } },
   bifharVeip: { S: ({ st }) => <Bifhar st={st} teg="veip" />, horn: { fra: [1, 2, 14], a: [0.5, 0.3, 0] } },
