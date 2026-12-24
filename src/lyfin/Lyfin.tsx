@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
-import { Prof, type Spurn } from '../svid/Prof'
+import { Prof } from '../svid/Prof'
+import { SPURN } from './spurn'
 import { Taugamot } from '../taugar/Senur'
 import { Aras, Cox, Ferja, gefa, KM, Likami, Magaslim, Medferd, nullaKM, Sar, type Krabbalyf } from './Senur'
 
@@ -35,20 +36,6 @@ const KL: Record<Krabbalyf, { n: string; an: string; x: string; r: string[] }> =
   cisplatin: { n: 'Cisplatín', an: 'DNA er heilt og fruman getur afritað það fyrir næstu skiptingu.', x: 'Platína tengir saman púrínbasa í DNA. Viðgerð truflast og fruman fer í stýrðan frumudauða.', r: ['dasari'] },
   doxorubisin: { n: 'Doxórúbisín', an: 'DNA er heilt og fruman getur afritað það fyrir næstu skiptingu.', x: 'Lyfið skemmir DNA og ýtir undir hvarfgjarnt súrefni sem skemmir frumuna enn meira.', r: ['kciuk'] },
 }
-const SPURN: Spurn[] = [
-  { q: 'Hvernig virkar Concerta á taugamótin?', o: ['Það lokar ferjum sem taka upp dópamín og noradrenalín', 'Það örvar dópamínviðtaka beint', 'Það brýtur niður dópamín', 'Það lokar kalsíumgöngum'], x: 'Boðefnið er þá lengur í taugamótabilinu.', r: ['volkow', 'hannestad'] },
-  { q: 'Hvaða áhrif hefur metýlfenídat á hjarta og æðar að meðaltali?', o: ['Púls og blóðþrýstingur hækka lítillega', 'Púlsinn lækkar mikið', 'Engin mælanleg', 'Blóðþrýstingur hrynur'], x: 'Meðaltalið í rannsóknum á fullorðnum var 5,7 slög og 2,0 mmHg.', r: ['mick'] },
-  { q: 'Hvað er algeng aukaverkun metýlfenídats?', o: ['Minni matarlyst', 'Hárlos', 'Magablæðing', 'Hósti'], x: 'Lystarleysi, kviðverkir og svefnvandi sjást oftar en með lyfleysu.', r: ['holmskov', 'faraone'] },
-  { q: 'Hvað stendur SSRI fyrir?', o: ['Sértækur serótónín-endurupptökuhemill', 'Sterkt sterabundið róandi lyf', 'Serótónínviðtakaörvi', 'Sértækur svefnlyfjahemill'], x: 'Á ensku: selective serotonin reuptake inhibitor.', b: '234' },
-  { q: 'Af hverju tekur Zoloft oft vikur að virka?', o: ['Sjálfviðtakar þurfa fyrst að verða ónæmari', 'Lyfið safnast upp í beinum', 'Ferjan lokast ekki fyrr en eftir mánuð', 'Maginn þarf að venjast lyfinu'], x: 'Í byrjun hægja sjálfviðtakarnir á boðum taugafrumnanna. Sú bremsa dofnar með tímanum.', r: ['blier'] },
-  { q: 'Hvaða ensím hindrar íbúfen?', o: ['COX', 'Pepsín', 'Víxlrita', 'Amýlasa'], x: 'Bæði COX-1 og COX-2.', b: '326', r: ['ouellet'] },
-  { q: 'Hvað gerir prostaglandín við verkjanema?', o: ['Æsir þá', 'Deyfir þá', 'Drepur þá', 'Ekkert'], x: 'Þess vegna minnkar verkur þegar myndun þess er stöðvuð.', b: '280' },
-  { q: 'Af hverju getur íbúfen skaðað magann?', o: ['COX-1 hættir að vernda slímhúðina', 'Lyfið er sterk sýra sem brennir', 'Það stöðvar gall', 'Það drepur þarmabakteríur'], x: 'Lyfið velur ekki á milli COX-1 og COX-2.', r: ['ouellet'] },
-  { q: 'Hvernig lækkar íbúfen hita?', o: ['Minna prostaglandín við undirstúku', 'Meiri sviti vegna adrenalíns', 'Hægari hjartsláttur', 'Minni skjaldkirtilshormón'], x: 'Hitastillirinn í undirstúku fer aftur niður.', b: '500' },
-  { q: 'Af hverju missa margir hárið í krabbameinslyfjameðferð?', o: ['Frumur í hársekkjum skipta sér hratt', 'Lyfin leysa upp hárið', 'Blóðþrýstingur lækkar', 'Æxlið tekur næringu hársins'], x: 'Lyfin hitta allar frumur sem skipta sér hratt.', b: '63, 99' },
-  { q: 'Af hverju eykst sýkingarhætta í krabbameinslyfjameðferð?', o: ['Beinmergurinn myndar færri hvít blóðkorn', 'Húðin þynnist', 'Lyfin innihalda bakteríur', 'Eitlarnir eru fjarlægðir'], x: 'Frumur í rauðum beinmerg skipta sér hratt.', b: '63' },
-  { q: 'Af hverju eru oft notuð tvö eða fleiri krabbameinslyf saman?', o: ['Sumar æxlisfrumur þola eitt lyf en ekki annað', 'Þá þarf ekki skurðaðgerð', 'Annað lyfið er alltaf lyfleysa', 'Til að forðast allar aukaverkanir'], x: 'Eitt lyf drepur næmu frumurnar en þær þolnu fjölga sér áfram.', b: '63', r: ['dasari'] },
-]
 const HORN: Record<string, Horn> = { mot: { fra: [1.5, 2.4, 15], a: [0.2, 0.55, 0] }, ferja: { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }, cox: { fra: [1.2, 0, 13.5], a: [0.6, -0.6, 0] }, vefur: { fra: [1.2, 1.2, 15], a: [0.4, -0.5, 0] }, magi: { fra: [1.2, 1.2, 15], a: [0.3, -0.5, 0] }, lik: { fra: [1, 5.2, 12], a: [0, 4.6, 0] }, hofud: { fra: [1.6, 7, 6.5], a: [0, 6.7, 0] }, aras: { fra: [0.8, 0.6, 14.5], a: [0.7, -0.35, 0] }, med: { fra: [1.4, 0.4, 16], a: [1.6, -0.5, 0] } }
 const Strengur = ({ s, i, fara }: { s: T[]; i: number; fara: (n: number) => void }) => <ol className="leidarkort">{s.map((x, n) => <li key={x.t} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{x.t}</button></li>)}</ol>
 

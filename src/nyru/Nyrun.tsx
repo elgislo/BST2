@@ -1,7 +1,8 @@
 import { Suspense, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
-import { Prof, type Spurn } from '../svid/Prof'
+import { Prof } from '../svid/Prof'
+import { SPURN } from './spurn'
 import { EFNI, HLUTAR, NYRA, Nyrungur, PARTAR, Sneid, Thrystisvid, type EfniId, type Hluti } from './Senur'
 
 type Ham = 'efni' | 'vatn' | 'thryst' | 'sneid' | 'prof'
@@ -44,19 +45,6 @@ const KEDJA: Record<'lagur' | 'har', { n: string; x: string; s: Skref[]; lok: st
     { q: 'Hvar veldur ANP því að salt og vatn tapast?', rett: 'nyru', t: 'Síunin eykst og minna natríum er tekið upp. Blóðmagnið minnkar.', b: '377, 511, 513', bth: 0.84 }] },
 }
 const NOFN: Record<string, string> = { nyru: 'Nýrun', lifur: 'Lifrin', berkjur: 'Lungun', nyrnahettur: 'Nýrnahetturnar', heiladingull: 'Heiladingullinn', hjarta: 'Hjartað', heili: 'Heilinn' }
-const SPURN: Spurn[] = [
-  { q: 'Í hvaða röð myndast þvag?', o: ['Síun, enduruppsog og seyting', 'Seyting, síun og enduruppsog', 'Enduruppsog, seyting og síun', 'Síun, melting og losun'], x: 'Síunin er í æðahnoðranum. Hitt gerist í píplunum.', b: '509' },
-  { q: 'Hve mikið af vatninu sem síast fer aftur í blóðið?', o: ['Um 99%', 'Um 65%', 'Um 50%', 'Um 10%'], x: 'Af 180 lítrum verða 1 til 2 lítrar að þvagi.', b: '509, 510' },
-  { q: 'Hvers vegna er glúkósi í þvagi í sykursýki?', o: ['Ferjuprótein í bugapíplu nær hafa ekki undan', 'Safnpíplan seytir glúkósa', 'Glúkósi síast ekki', 'ADH klýfur glýkógen'], x: 'Vatn eltir glúkósann og því eykst þvagið líka.', b: '513' },
-  { q: 'Hvernig eykur ADH enduruppsog vatns?', o: ['Fjölgar vatnsgöngum í safnpíplum', 'Víkkar aðfærsluslagæðling', 'Hamlar aldósteróni', 'Lokar Henle-lykkjunni'], x: 'Án ADH hleypa þessir hlutar mjög litlu vatni í gegn.', b: '513' },
-  { q: 'Hvað gerir aldósterón í safnpíplu?', o: ['Eykur upptöku natríums og seytingu kalíums', 'Eykur upptöku kalíums', 'Minnkar upptöku natríums', 'Eykur upptöku glúkósa'], x: 'Of hátt kalíum í blóði truflar hjartslátt.', b: '513' },
-  { q: 'Hver er nettósíunarþrýstingurinn í æðahnoðra?', o: ['Um 10 mmHg', 'Um 55 mmHg', 'Um 120 mmHg', 'Um 1 mmHg'], x: 'Blóðþrýstingurinn ýtir út. Þrýstingur í hýðinu og osmósuþrýstingur blóðsins ýta á móti.', b: '510' },
-  { q: 'Hvaða ensím losa nýrun þegar blóðþrýstingur fellur?', o: ['Renín', 'Pepsín', 'ACE', 'Lípasa'], x: 'Renín kemur af stað kerfinu sem endar í angíótensíni II og aldósteróni.', b: '322, 377' },
-  { q: 'Hvaða hormón nýrnanna örvar myndun rauðra blóðkorna?', o: ['Rauðkornavaki (EPO)', 'Kalsítríól', 'Renín', 'ANP'], x: 'Nýrun mynda líka kalsítríól, virkt form D-vítamíns.', b: '519' },
-  { q: 'Hvar liggja æðahnoðrarnir?', o: ['Í nýrnaberki', 'Í nýrnaskjóðu', 'Í nýrnabikurum', 'Í þvagleiðara'], x: 'Henle-lykkjurnar og safnpíplurnar ná niður í merginn.', b: '508' },
-  { q: 'Hvaða vöðva stjórnar þú sjálfviljugt við þvaglát?', o: ['Ytri þvagrásarhringvöðva', 'Innri þvagrásarhringvöðva', 'Vegg þvagblöðrunnar', 'Vegg þvagleiðarans'], x: 'Ytri hringvöðvinn er rákóttur. Hinir eru sléttir.', b: '517, 518' },
-  { q: 'Hvað hindrar bakflæði úr blöðru í þvagleiðara?', o: ['Full blaðra þrýstir á endana á þeim', 'Hjartalokur', 'Ytri hringvöðvinn', 'Nýrnaskjóðan'], x: 'Þegar blaðran fyllist lokast þvagleiðararnir af sjálfu sér.', b: '517' },
-]
 const LANGT: Horn = { fra: [0.6, 0.2, 21], a: [0.4, 0, 0] }, VATN: Horn = { fra: [4.2, -2.9, 18.5], a: [2.2, -3, 0] }, SN: Horn = { fra: [1.6, 0.6, 14.6], a: [0.3, 0, 0] }, KR: Horn = { fra: [0.4, 4.3, 14.5], a: [0.15, 4.3, 0] }
 const magn = (a: number) => (a > 0.85 ? 'um 0,5 l á dag' : a < 0.2 ? 'mikið og þunnt' : '1 til 2 l á dag')
 

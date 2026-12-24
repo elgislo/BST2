@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
-import { Prof, type Spurn } from '../svid/Prof'
+import { Prof } from '../svid/Prof'
+import { SPURN } from './spurn'
 import { Aexli, Hivferill, HIVSTOPP, Hivtimi, Lungnavefur, type Hivlyf, type Hogg, type Lunga } from './Senur'
 import { Innras, Mastfruma, Tenging, Veiran, Vidbragd } from './Vorn'
 
@@ -54,23 +55,6 @@ const OF: Skref[] = [
   { t: 'Fjórar gerðir', h: 'Fjórar gerðir ofnæmis', x: '' },
 ]
 const GERD: [string, string, string][] = [['I', 'Bráðaofnæmi. IgE á mastfrumum. Kemur á 2 til 30 mínútum.', 'Frjókorn, hnetur, vespustunga'], ['II', 'Frumudrepandi. Mótefni ráðast á eigin blóðfrumur eða vefi.', 'Röng blóðgjöf'], ['III', 'Mótefnafléttur. Vakar, mótefni og komplement setjast í vefi.', 'Iktsýki, gaukulbólga'], ['IV', 'Frumubundið og seint. T-frumur valda því á 12 til 72 tímum.', 'Berklapróf, eiturflétta (poison ivy)']]
-const SPURN: Spurn[] = [
-  { q: 'Hvað greinir illkynja æxli frá góðkynja?', o: ['Það ræðst inn í vefi og getur dreift sér', 'Það vex hraðar en 1 cm á ári', 'Það er alltaf úr þekjuvef', 'Það sést á yfirborði húðar'], x: 'Meinvörp eru hættulegasti eiginleiki illkynja æxla.', b: '62' },
-  { q: 'Hvað gera æðavaxtarþættir (TAF)?', o: ['Örva nýmyndun æða að æxlinu', 'Drepa krabbameinsfrumur', 'Loka háræðum', 'Gera við DNA'], x: 'Án nýrra æða fær æxlið ekki næga næringu.', b: '62' },
-  { q: 'Hvað er æxlisgen?', o: ['Gen sem getur breytt eðlilegri frumu í krabbameinsfrumu', 'Gen sem finnst bara í veirum', 'Gen sem drepur æxli', 'Gen fyrir mótefni'], x: 'Flest þeirra koma af frumfrumgenum sem stýra vexti.', b: '62, 63' },
-  { q: 'Hvaða veira veldur nær öllu leghálskrabbameini?', o: ['HPV', 'HIV', 'Inflúensa', 'SARS-CoV-2'], x: 'Prótein veirunnar lætur frumuna eyða próteini sem hemur frumuskiptingu.', b: '63' },
-  { q: 'Hvaða frumur skemmir HIV mest?', o: ['Hjálpar-T-frumur', 'Rauð blóðkorn', 'Plasmafrumur', 'Daufkyrninga'], x: 'Án þeirra lamast stór hluti ónæmissvarsins.', b: '424' },
-  { q: 'Hvað gerir víxlriti?', o: ['Býr til DNA eftir RNA', 'Býr til RNA eftir DNA', 'Klippir prótein', 'Afritar prótein'], x: 'Þetta er öfugt við venjulega umritun.', b: '424' },
-  { q: 'Hvenær telst HIV-sýking orðin að alnæmi?', o: ['Þegar hjálpar-T-frumur fara undir 200 í míkrólítra eða tækifærissýking kemur', 'Um leið og mótefni mælast', 'Þegar hiti fer yfir 39 °C', 'Eftir nákvæmlega 10 ár'], x: 'Það sem kemur fyrr ræður.', b: '424' },
-  { q: 'Læknar HAART HIV?', o: ['Nei, veiran leynist áfram í eitilvef', 'Já, eftir eitt ár', 'Já, ef þrjú lyf eru tekin', 'Nei, meðferðin hefur engin áhrif'], x: 'Meðferðin fækkar veirum mikið og hjálpar-T-frumum fjölgar.', b: '425' },
-  { q: 'Af hverju fellur súrefnisupptaka í lungnabólgu?', o: ['Vökvi fyllir lungnablöðrurnar', 'Þindin lamast', 'Rauð blóðkorn springa', 'Barkinn lokast'], x: 'Loftið kemst ekki að veggnum þar sem skiptin verða.', b: '451' },
-  { q: 'Hver er algengasta orsök lungnabólgu?', o: ['Bakterían Streptococcus pneumoniae', 'Inflúensuveira', 'Sveppir', 'Ofnæmi'], x: 'Hún kallast pneumókokkur á íslensku.', b: '451' },
-  { q: 'Hvaða viðtaka notar SARS-CoV-2?', o: ['ACE2', 'CD4', 'IgE', 'Insúlínviðtaka'], x: 'Gaddapróteinið binst ACE2.', r: ['hoffmann'] },
-  { q: 'Hvað kennir mRNA-bóluefni gegn Covid-19 líkamanum að þekkja?', o: ['Gaddaprótein veirunnar', 'Allt RNA veirunnar', 'ACE2', 'Fituhjúpinn'], x: 'Frumurnar gera gaddapróteinið eftir uppskriftinni og ónæmiskerfið svarar því.', r: ['polack'] },
-  { q: 'Hvar situr IgE í fólki með ofnæmi?', o: ['Á mastfrumum og basafrumum', 'Á rauðum blóðkornum', 'Í lungnablöðrum', 'Á T-frumum'], x: 'Næsta snerting við vakann lætur frumurnar losa histamín.', b: '425' },
-  { q: 'Hvað gerir adrenalín í ofnæmislosti?', o: ['Víkkar loftvegi og styrkir hjartsláttinn', 'Eyðir IgE', 'Drepur mastfrumur', 'Lækkar blóðþrýsting'], x: 'Það er gefið strax með sprautu.', b: '425' },
-  { q: 'Hvaða ofnæmi er seint og stýrt af T-frumum?', o: ['Gerð IV', 'Gerð I', 'Gerð II', 'Gerð III'], x: 'Berklapróf á húð er dæmi. Það er lesið eftir 12 til 72 tíma.', b: '425' },
-]
 const HORN: Record<string, Horn> = {
   krabbi: { fra: [1.6, 2.6, 15.5], a: [0.5, -0.8, 0] }, hiv: { fra: [0.4, 0, 17.5], a: [0.9, -0.75, 0] }, h2: { fra: [0.4, 1.3, 9], a: [0.75, 0.8, 0.3] }, h3: { fra: [2.6, -0.2, 9], a: [2.7, -0.75, 0.2] }, h4: { fra: [2, 0.6, 11.5], a: [2, 0.2, 0.2] }, timi: { fra: [0, 0, 16], a: [0, 0, 0] }, lunga: { fra: [0.8, 0.2, 14.5], a: [0.3, -0.3, 0] },
   c0: { fra: [0.6, 0.4, 11.5], a: [0.5, 0, 0] }, c1: { fra: [1.6, 1, 16.5], a: [0.7, -0.4, 0] }, c2: { fra: [0.4, 0, 17.5], a: [0.8, -0.75, 0] }, mast: { fra: [0.4, 0, 17.5], a: [-0.1, -0.5, 0] }, vid: { fra: [0.4, 0.6, 15.5], a: [0, -0.1, 0] },
