@@ -11,11 +11,12 @@ import { EFNI, lykill } from './skra'
 import { SENUR_AF } from './SenurAf'
 import { SENUR_AMF } from './SenurAmf'
 import { SENUR_KOK } from './SenurKok'
+import { SENUR_MD } from './SenurMd'
 import { SENUR_NIK } from './SenurNik'
 import { SENUR_OP } from './SenurOp'
 import { Skapur } from './Skapur'
 
-const SENUR = { ...SENUR_KOK, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF }
+const SENUR = { ...SENUR_KOK, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF, ...SENUR_MD }
 const HORN_MOT: Horn = { fra: [1.5, 2.4, 15], a: [0.2, 0.55, 0] }, HORN_FERJA: Horn = { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }, DOP = '#ff9ad0'
 const SPURN = EFNI.flatMap((e) => e.spurn)
 const LIKAMI = [['Líkaminn án efnisins', 'Smelltu á stað til að sjá hvernig hann vinnur þegar allt er eðlilegt.'], ['Efnið fer alls staðar', 'Merkin sýna hvað breytist. Smelltu á stað til að sjá af hverju.'], ['Skaðinn sem situr eftir', 'Þetta getur gerst eftir langvarandi neyslu. Smelltu á stað til að sjá af hverju.']]

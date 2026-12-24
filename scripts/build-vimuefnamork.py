@@ -31,3 +31,17 @@ if vill('metamfetamin'):
     # Dópamínferja úr ávaxtaflugu með metamfetamíni, 4XP6. Engin bygging er til úr mönnum. Lega í himnu úr OPM.
     A = [a for a in lesa('4XP6.cif') if a[2] == 'A']; B = [a for a in upp(lesa('opm_4xp6.pdb')) if a[2] == 'A' and a[5]]; print('B40', sum(a[1] == 'B40' for a in A), len(B))
     A = [a for a in A if a[5] or a[1] == 'B40']; gera('metamfetamin', leggja(A, B), lambda a: a[1] == 'B40', hyrn=24000, fram=0.4, auka=60)
+if vill('mdma'):
+    # Mónóamínferja blaðranna (VMAT2) úr mönnum með MDMA, 9W8D. Lega í himnu er úr PDBTM fyrir 8WLJ, sama prótein. Snúið svo umfrymið sé uppi og blaðran niðri.
+    M = json.load(open(os.path.join(sys.argv[sys.argv.index('--') + 1], 'pdbtm_8wlj.json')))['additional_entry_annotations']['membrane']['transformation_matrix']
+    R = np.array([[M[r][c] for c in 'xyz'] for r in ('rowx', 'rowy', 'rowz')]); t = np.array([M[r]['t'] for r in ('rowx', 'rowy', 'rowz')])
+    B = [a for a in lesa('8WLJ.cif') if a[2] == 'A' and a[5]]; B = med(B, X(B) @ R.T + t); lykkja = X([a for a in B if 45 <= int(a[3]) <= 125])[:, 2].mean(); print('LYKKJA', lykkja)
+    if lykkja > 0: B = med(B, X(B) * np.array([1, -1, -1]))
+    A = lesa('9W8D.cif'); print('B41', sum(a[1] == 'B41' for a in A), sorted(set(a[2] for a in A if a[5])))
+    A = [a for a in A if a[5] or a[1] == 'B41']; gera('mdma', leggja(A, upp(B)), lambda a: a[1] == 'B41', hyrn=24000, fram=0.4, auka=60)
+if vill('kannabis'):
+    # Kannabisviðtaki 1 úr mönnum með HU-210, sem er náskylt THC, og G-próteini, 9ERX. Lega í himnu er úr OPM fyrir 8GHV, sama prótein.
+    A = lesa('9ERX.cif'); B = upp(lesa('opm_8ghv.pdb')); telja = lambda A: {k: (sum(a[2] == k and a[0] == 'CA' for a in A), min(int(a[3]) for a in A if a[2] == k), max(int(a[3]) for a in A if a[2] == k)) for k in sorted(set(a[2] for a in A if a[5]))}
+    print('9ERX', telja(A), '8GHV', telja(B)); er = lambda a: a[1] == 'A1H66'
+    r = 'R'; V = [a for a in A if a[2] == r and a[5]]; W = leggja(V, [a for a in B if a[2] == 'D' and a[5]]); Q_, t = kabsch(X(V), X(W)); A = med(A, X(A) @ Q_ + t)
+    gera('kannabis', [a for a in A if (a[2] == r and a[5]) or er(a)], er, hyrn=24000, fram=0.4, fylgja=gprot(A, 'A', 'BC'))

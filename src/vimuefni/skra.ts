@@ -4,10 +4,11 @@ import type { Efni, Flokkur } from './gerd'
 import { afengi } from './efni/afengi'
 import { amfetamin } from './efni/amfetamin'
 import { kokain } from './efni/kokain'
+import { mdma } from './efni/mdma'
 import { nikotin } from './efni/nikotin'
 import { opioidar } from './efni/opioidar'
 
-export const EFNI: Efni[] = [nikotin, afengi, kokain, amfetamin, opioidar]
+export const EFNI: Efni[] = [nikotin, afengi, kokain, amfetamin, mdma, opioidar]
 export const FLOKKAR: Record<Flokkur, string> = { orvandi: 'Örvandi', roandi: 'Róandi', opioidar: 'Ópíóíðar' }
 export const lykill = (e: Efni, v: number, hluti = '') => `vima-${e.id}-${e.vorur[v].id}${hluti}`
 for (const e of EFNI) e.vorur.forEach((v, i) => {
