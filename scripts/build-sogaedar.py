@@ -2,8 +2,6 @@
 # Uppbygging eftir myndum 17.1 til 17.4 í bókinni. blender -b -P scripts/build-sogaedar.py -- public/models <BodyParts3D-mappa>
 import sys, os, json, heapq; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mota; from mota import *
 import numpy as np
-try: import openvdb as vdb
-except ImportError: import pyopenvdb as vdb
 hreint(); D, C = bpy.data, bpy.context
 ut, bp = sys.argv[sys.argv.index('--') + 1:][:2]; random.seed(17)
 
@@ -153,15 +151,6 @@ vista(ut + '/sogaedar.glb')
 
 # ==================== Eitill, miltavefur og þelfruma ====================
 hreint(); D, C = mota.D, mota.C
-def svid(nafn, f, mn, mx, h, hyrn, iso=0.):
-    """Net úr fjarlægðarfalli: f < 0 er inni."""
-    n = [int((b - a) / h) + 1 for a, b in zip(mn, mx)]; X, Y, Z = np.meshgrid(*[a + np.arange(k) * h for a, k in zip(mn, n)], indexing='ij'); G = np.clip(-f(X, Y, Z), -.3, .3).astype(np.float32)
-    g = vdb.FloatGrid(background=-.3); g.copyFromArray(G); v, q = g.convertToQuads(iso); v = v * h + np.array(mn); o = net(nafn, v, [tuple(int(i) for i in p) for p in q]); virkja(o)
-    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode='OBJECT'); t = 2 * len(o.data.polygons)
-    if t > hyrn: breyta(o, 'DECIMATE', ratio=hyrn / t)
-    for p in o.data.polygons: p.use_smooth = True
-    return o
-smin = lambda a, b, k: np.minimum(a, b) - np.maximum(k - np.abs(a - b), 0) ** 2 / (4 * k); smax = lambda a, b, k: -smin(-a, -b, k)
 def alda(X, Y, Z, t, s=0): return (np.sin(X * t + s) * np.cos(Y * t * 1.13 + s * 2) + np.sin(Y * t * .9 + 1.7 + s) * np.cos(Z * t * 1.21) + np.sin(Z * t + s) * np.cos(X * t * .87 + 2)) / 3
 def baunin(X, Y, Z): r = np.sqrt((X / 1.3) ** 2 + (Y / 1.8) ** 2 + (Z / 1.0) ** 2); d = (r - 1) * 1.25; return smax(d, .78 - np.sqrt((X - 1.72) ** 2 + (Y * .9) ** 2 + (Z * .8) ** 2), .3)
 # eitilbú í berki, raðað eftir útlínu baunarinnar frá nafla til nafla

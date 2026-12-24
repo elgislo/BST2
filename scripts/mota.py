@@ -82,3 +82,15 @@ def lesa_glb(slod):
     for x in j['nodes']:
         if 'mesh' in x: p = j['meshes'][x['mesh']]['primitives'][0]; v = fylki(p['attributes']['POSITION']); i = [q[0] for q in fylki(p['indices'])]; u[x['name']] = (v, [tuple(i[k:k + 3]) for k in range(0, len(i), 3)])
     return u
+import numpy as np
+try: import openvdb as vdb
+except ImportError: import pyopenvdb as vdb
+def svid(nafn, f, mn, mx, h, hyrn, iso=0.):
+    """Net úr fjarlægðarfalli: f < 0 er inni."""
+    n = [int((b - a) / h) + 1 for a, b in zip(mn, mx)]; X, Y, Z = np.meshgrid(*[a + np.arange(k) * h for a, k in zip(mn, n)], indexing='ij'); G = np.clip(-f(X, Y, Z), -.3, .3).astype(np.float32)
+    g = vdb.FloatGrid(background=-.3); g.copyFromArray(G); v, q = g.convertToQuads(iso); v = v * h + np.array(mn); o = net(nafn, v, [tuple(int(i) for i in p) for p in q]); virkja(o)
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode='OBJECT'); t = 2 * len(o.data.polygons)
+    if t > hyrn: breyta(o, 'DECIMATE', ratio=hyrn / t)
+    for p in o.data.polygons: p.use_smooth = True
+    return o
+smin = lambda a, b, k: np.minimum(a, b) - np.maximum(k - np.abs(a - b), 0) ** 2 / (4 * k); smax = lambda a, b, k: -smin(-a, -b, k)
