@@ -68,9 +68,9 @@ export const SPJOLD: Spjald[] = [
   s('Melting', '479', 'Fæðan fer of hratt í gegnum þarmana. Af hverju verður úr því niðurgangur?', 'Þá gefst ekki tími til að taka vatnið upp, svo það verður eftir í hægðunum.'),
   s('Melting', '463', 'Af hverju fer matur sjaldan niður í barka þótt leiðirnar liggi saman í kokinu?', 'Þegar þú kyngir lyftist barkakýlið og barkalokið leggst yfir það. Fæðan fer þá niður í vélindað.'),
 
-  s('Nýru og jafnvægi', '516', 'Albúmín finnst í þvagi. Hvað segir það um nýrun?', 'Sían er líklega skemmd. Albúmín er venjulega of stórt til að komast í gegnum hana. Hár blóðþrýstingur getur líka verið ástæðan.'),
+  s('Nýru og jafnvægi', 'Gu 313, 314', 'Albúmín finnst í þvagi. Hvað segir það um nýrun?', 'Sían er líklega skemmd. Venjulega hrindir neikvæð hleðsla síuveggjarins albúmíni frá, svo nánast ekkert kemst í gegn.'),
   s('Nýru og jafnvægi', '312, 513–514', 'Það er heitt og þú gleymir að drekka. Af hverju verður þvagið dökkt og lítið?', 'Undirstúkan skynjar að blóðið er orðið of þykkt og ADH losnar. Safnpíplurnar taka þá upp meira vatn og eftir verður lítið, sterkt þvag.'),
-  s('Nýru og jafnvægi', '510', 'Nýrnasteinn stíflar þvagleiðara. Af hverju minnkar síunin uppi í nýranu?', 'Vökvinn kemst ekki burt og þrýstingurinn í hýðinu utan um æðahnoðrann hækkar. Hann ýtir á móti síuninni, sem hefur aðeins um 10 mmHg umfram.'),
+  s('Nýru og jafnvægi', 'Gu 314, 315', 'Nýrnasteinn stíflar þvagleiðara. Af hverju minnkar síunin uppi í nýranu?', 'Vökvinn kemst ekki burt og þrýstingurinn í hýðinu utan um æðahnoðrann hækkar. Hann ýtir á móti síuninni, sem hefur aðeins um 10 mmHg umfram.'),
   s('Nýru og jafnvægi', '531–532', 'Lungnasjúklingur andar of lítið. Í hvora átt fer sýrustig blóðsins og hvernig geta nýrun hjálpað?', 'pH lækkar, því koltvísýringur safnast upp og myndar sýru. Nýrun bæta það upp á nokkrum dögum með því að seyta H⁺ og halda í bíkarbónat.'),
   s('Nýru og jafnvægi', '376–377', 'Manneskja missir mikið blóð. Hvaða svar kemur á sekúndum og hvað tekur lengri tíma?', 'Taugaviðbragð frá þrýstinemum kemur fyrst: hjartað herðir á sér og æðar þrengjast. Seinna koma hormónin, svo sem renín-kerfið og ADH, sem halda í vökva.'),
 

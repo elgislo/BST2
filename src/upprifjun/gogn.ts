@@ -49,10 +49,10 @@ export const TOLUR: Tala[] = [
   T('Melting', 'asgorn', 'Hve stór hluti frásogs verður í smáþörmunum?', 90, 'Um 90%', '%', [5, 100], 'Hin 10% verða í maga og digurgirni.', '474'),
   T('Melting', 'tennur', 'Hve margar tennur eru í fullorðinstannsetti?', 32, '32 tennur', 'tennur', [8, 64], 'Barnatennurnar eru 20.', '460'),
   T('Melting', 'magi', 'Hve mikið rúmar maginn þegar mest er?', 6.4, 'Um 6,4 lítra', 'l', [0.2, 30], 'Fellingar í slímhúðinni sléttast þegar hann fyllist.', '464'),
-  T('Nýru', 'nyru', 'Hve margir nýrungar eru í hvoru nýra?', 1e6, 'Um milljón', 'nýrungar', [100, 1e9], 'Nýrungurinn er starfseining nýrans.', '506'),
-  T('Nýru', 'nyru', 'Hve mikið frumþvag síast á sólarhring?', 180, 'Um 180 lítrar', 'l', [1, 2000], 'Aðeins 1 til 2 lítrar enda sem þvag.', '510'),
-  T('Nýru', 'nyru', 'Hve stór hluti vatnsins er endursogaður?', 99, 'Um 99%', '%', [5, 100], 'Um 65% fara til baka strax í nærpíplunni.', '509, 512'),
-  T('Nýru', 'nyru', 'Hve stór hluti útfalls hjartans fer til nýrna í hvíld, að mesta lagi?', 25, '20 til 25%', '%', [1, 90], 'Það eru um 1200 ml á mínútu.', '506'),
+  T('Nýru', 'nyru', 'Hve margir nýrungar eru í hvoru nýra?', 1e6, 'Um milljón', 'nýrungar', [100, 1e9], 'Þeir eru 800.000 til 1.000.000. Nýir myndast ekki og eftir fertugt fækkar þeim um 10% á áratug.', 'Gu 305'),
+  T('Nýru', 'nyru', 'Hve mikið frumþvag síast á sólarhring?', 180, 'Um 180 lítrar', 'l', [1, 2000], 'Aðeins um 1,5 lítrar enda sem þvag.', 'Gu 319'),
+  T('Nýru', 'nyru', 'Hve stór hluti vatnsins er endursogaður?', 99, 'Um 99%', '%', [5, 100], 'Um 65% fara til baka strax í nærpíplunni.', 'Gu 319, 329'),
+  T('Nýru', 'nyru', 'Hve stór hluti útfalls hjartans fer til nýrna í hvíld, að mesta lagi?', 25, '20 til 25%', '%', [1, 90], 'Það eru um 1100 ml á mínútu.', 'Gu 399'),
   T('Nýru', 'thvagbladra', 'Hve mikið rúmar þvagblaðran?', 750, '700 til 800 ml', 'ml', [50, 5000], 'Hún er minni í konum því legið er rétt fyrir ofan.', '517'),
   T('Taugar', 'heili', 'Hve margar taugafrumur eru í heilanum?', 8.5e10, 'Um 85 milljarðar', 'frumur', [1e6, 1e14], 'Taugatróðsfrumurnar skipta billjónum.', '245'),
   T('Taugar', 'maena', 'Hve mörg pör eru af mænutaugum?', 31, '31 par', 'pör', [5, 100], 'Átta eru kennd við háls, 12 við brjóst, 5 við lend, 5 við spjald og 1 við rófu.', '241, 242'),
@@ -71,7 +71,7 @@ export const TOLUR: Tala[] = [
 
 /* ---------- Orðasafn ---------- */
 export interface Ord { b: string; i: string; e: string; x: string; k: string; l?: string }
-const o = (b: number, i: string, e: string, x: string, k: string, l?: string): Ord => ({ b: String(b), i, e, x, k, l })
+const o = (b: number | string, i: string, e: string, x: string, k: string, l?: string): Ord => ({ b: String(b), i, e, x, k, l })
 export const ORD: Ord[] = [
   o(230, 'Afskautun', 'depolarization', 'Himnuspennan verður minna neikvæð og snýst svo við.', 'taugar'),
   o(603, 'Agnaát', 'phagocytosis', 'Fruma gleypir agnir, til dæmis bakteríur.', 'himna'),
@@ -131,13 +131,13 @@ export const ORD: Ord[] = [
   o(599, 'Mænukylfa', 'medulla oblongata', 'Neðsti hluti heilastofnsins. Stýrir öndun og hjartslætti.', 'heili', 'heili'),
   o(590, 'Niðurbrot', 'catabolism', 'Efnahvörf sem brjóta niður stórar sameindir og losa orku.', 'ensim'),
   o(588, 'Nýmyndun', 'anabolism', 'Efnahvörf sem byggja stórar sameindir úr litlum.', 'ensim'),
-  o(506, 'Nýrungur', 'nephron', 'Starfseining nýrans.', 'nyrun', 'nyru'),
+  o('Gu 305', 'Nýrungur', 'nephron', 'Starfseining nýrans.', 'nyrun', 'nyru'),
   o(609, 'Okfruma', 'zygote', 'Frjóvguð eggfruma.', 'aexlun', 'eggjaleidarar'),
   o(601, 'Osmósa', 'osmosis', 'Vatn flæðir um valgegndræpa himnu.', 'himna'),
   o(592, 'Sínushnútur', 'sinoatrial (SA) node', 'Náttúrulegur gangráður hjartans. Hann ræsir hvert hjartaslag.', 'hjarta', 'hjarta'),
   o(267, 'Seftaugakerfi', 'parasympathetic division', 'Hluti dultaugakerfisins sem sér um hvíld og meltingu.', 'heili', 'maena'),
   o(600, 'Seyting', 'secretion', 'Fruma losar efni sem hún hefur myndað.', 'nyrun', 'nyru'),
-  o(509, 'Síun', 'glomerular filtration', 'Þrýstingur þvingar vökva úr æðahnoðra í hnoðrahýði.', 'nyrun', 'nyru'),
+  o('Gu 312', 'Síun', 'glomerular filtration', 'Þrýstingur þvingar vökva úr æðahnoðra í hnoðrahýði.', 'nyrun', 'nyru'),
   o(589, 'Sími', 'axon', 'Langur angi taugafrumu sem ber boð áfram.', 'taugar'),
   o(362, 'Slagmagn', 'stroke volume', 'Blóðið sem hvolfi dælir í einu slagi.', 'hjarta', 'hjarta'),
   o(597, 'Ónæmi', 'immunity', 'Geta líkamans til að verjast sýklum.', 'varnir', 'milta'),
@@ -154,8 +154,8 @@ export const ORD: Ord[] = [
   o(603, 'Þarmahreyfingar', 'peristalsis', 'Vöðvabylgja sem ýtir fæðunni áfram.', 'melting', 'dausgorn'),
   o(588, 'Þarmatota', 'villi', 'Fingurlaga totur sem stækka yfirborð smáþarma.', 'melting', 'asgorn'),
   o(592, 'Þind', 'diaphragm', 'Aðalvöðvi innöndunar.', 'ondun', 'thind'),
-  o(510, 'Þvagefni', 'urea', 'Úrgangsefni úr próteinum. Það losnar með þvagi.', 'nyrun', 'nyru'),
-  o(506, 'Æðahnoðri', 'glomerulus', 'Háræðahnykill þar sem blóðið síast.', 'nyrun', 'nyru'),
+  o('Gu 303, 835', 'Þvagefni', 'urea', 'Lifrin myndar það úr ammoníaki þegar amínósýrur brotna niður. Það losnar með þvagi.', 'nyrun', 'nyru'),
+  o('Gu 305', 'Æðahnoðri', 'glomerulus', 'Háræðahnykill þar sem blóðið síast.', 'nyrun', 'nyru'),
   o(589, 'Æðakölkun', 'atherosclerosis', 'Fituskellur þrengja slagæðar.', 'blodras', 'osaed'),
   o(609, 'Æðaþrenging', 'vasoconstriction', 'Æð þrengist og blóðþrýstingur hækkar.', 'jafnvaegi', 'osaed'),
 ]

@@ -6,8 +6,26 @@ import { REFS_VIMA } from './refs-vimuefni'
 const kb = (rit: string) => (id: string, bls: string): Heimild => ({ id, tegund: 'bok', texti: `${rit} Bls. ${bls}.` })
 const rd = kb('Ritter, J. M., Flower, R., Henderson, G., Loke, Y. K., MacEwan, D., & Rang, H. P. (2020). Rang and Dale’s Pharmacology (9. útg.). Elsevier.')
 const gg = kb('Brunton, L. L., Chabner, B. A., & Knollmann, B. C. (ritstj.) (2011). Goodman & Gilman’s The Pharmacological Basis of Therapeutics (12. útg.). McGraw-Hill.')
+/** Skammstafanir bóka í blaðsíðustreng: 'Gu 319, 326; RD 408'. Tölur án skammstöfunar eru úr Tortora. */
+const BAEKUR: Record<string, { id: string; nafn: string; texti?: string }> = {
+  To: { id: 'bok', nafn: 'Tortora' },
+  Gu: { id: 'guyton', nafn: 'Guyton & Hall', texti: 'Hall, J. E. (2011). Guyton and Hall Textbook of Medical Physiology (12. útg.). Saunders Elsevier.' },
+  Gr: { id: 'grays', nafn: 'Gray’s Anatomy', texti: 'Drake, R. L., Vogl, A. W., & Mitchell, A. W. M. (2015). Gray’s Anatomy for Students (3. útg.). Churchill Livingstone Elsevier.' },
+  Al: { id: 'alberts', nafn: 'Alberts', texti: 'Alberts, B., Bray, D., Hopkin, K., o.fl. (2014). Essential Cell Biology (4. útg.). Garland Science.' },
+  Ja: { id: 'janeway', nafn: 'Janeway', texti: 'Murphy, K., & Weaver, C. (2017). Janeway’s Immunobiology (9. útg.). Garland Science.' },
+  RD: { id: 'rangdale', nafn: 'Rang & Dale', texti: 'Ritter, J. M., Flower, R., Henderson, G., Loke, Y. K., MacEwan, D., & Rang, H. P. (2020). Rang and Dale’s Pharmacology (9. útg.). Elsevier.' },
+  GG: { id: 'goodman', nafn: 'Goodman & Gilman', texti: 'Brunton, L. L., Chabner, B. A., & Knollmann, B. C. (ritstj.) (2011). Goodman & Gilman’s The Pharmacological Basis of Therapeutics (12. útg.). McGraw-Hill.' },
+  Me: { id: 'meyer', nafn: 'Meyer & Quenzer', texti: 'Meyer, J. S., & Quenzer, L. F. (2019). Psychopharmacology: Drugs, the Brain, and Behavior (3. útg.). Sinauer Associates, Oxford University Press.' },
+}
+/** Klýfur 'Gu 319, 326; RD 408; 510' í bækur og blaðsíður. */
+export const klyfa = (b: string) => b.split(';').map((s) => {
+  const [, k, bls] = /^\s*(?:([A-Z][A-Za-z]) )?(.+)$/.exec(s)!, bok = BAEKUR[k ?? 'To']
+  if (!bok) throw new Error('Óþekkt bók: ' + s)
+  return { id: bok.id, nafn: bok.nafn, bls: bls.trim() }
+})
 export const REFS: Heimild[] = [
   { id: 'bok', tegund: 'bok', texti: 'Tortora, G. J., Derrickson, B. H., & Reynolds, S. Introduction to the Human Body (11. útg.). John Wiley & Sons. ISBN 978-1-119-30666-5.' },
+  ...Object.values(BAEKUR).filter((b) => b.id !== 'bok').map((b): Heimild => ({ id: b.id, tegund: 'bok', texti: b.texti! })),
   rd('rdlitium', '620–621'), gg('gglitium', '446–451'), rd('rdvenla', '559, 606–616'), gg('ggvenla', '406–413'), gg('ggvenkin', '410, 1990'),
   g('pajpach', 'Pajpach, F., Wu, T., Shearwin-Whyatt, L., o.fl. (2021). Flavors of non-random meiotic segregation of autosomes and sex chromosomes. Genes, 12(9), 1338.', '10.3390/genes12091338'),
   g('ojo', 'Ojo, A. S. (2020). Pancreatic duct variations and the risk of post-endoscopic retrograde cholangiopancreatography pancreatitis. Cureus.', '10.7759/cureus.10445'),

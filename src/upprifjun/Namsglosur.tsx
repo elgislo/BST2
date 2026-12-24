@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { H } from '../components/Smatt'
-import { nr, REFS } from '../data/refs'
+import { klyfa, nr, REFS } from '../data/refs'
 import { hlusta, naGogn, skrifa } from '../glosur/geymsla'
 import { bitar } from '../glosur/snid'
 import { NAMSGLOSUR, type Glosublad, type Punktur } from './glosublod'
@@ -8,7 +8,7 @@ import { nafnKafla } from './pottur'
 import './glosublod.css'
 
 const fyrirsogn = (k: string) => `# Námsglósur: ${nafnKafla(k)}`
-const heimild = ({ b, r = [] }: Punktur) => [b && `bls. ${b}`, ...r.map((id) => REFS[nr(id) - 1].url?.replace('https://doi.org/', 'doi '))].filter(Boolean).join(', ')
+const heimild = ({ b, r = [] }: Punktur) => [b && klyfa(b).map((k) => `${k.nafn}, bls. ${k.bls}`).join('; '), ...r.map((id) => REFS[nr(id) - 1].url?.replace('https://doi.org/', 'doi '))].filter(Boolean).join(', ')
 const lina = (p: Punktur) => `${p.x} (${heimild(p)})`
 /** Sama snið og glósuritillinn notar. */
 const iGlosu = (g: Glosublad) => [fyrirsogn(g.k), `**${g.kj}**`, ...g.p.map((p) => `- ${lina(p)}`), '## Ekki rugla saman', lina(g.ru)].join('\n')

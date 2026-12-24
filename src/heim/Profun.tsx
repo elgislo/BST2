@@ -2,9 +2,9 @@ import { Kafli } from '../components/Smatt'
 import { REFS } from '../data/refs'
 
 export function Heimildir() {
-  const hopar = [['bok', 'Kennslubók'], ['grein', 'Greinar, staðfestar í Scite'], ['gogn', 'Líkön og gögn']] as const
+  const hopar = [['bok', 'Bækur'], ['grein', 'Greinar, staðfestar í Scite'], ['gogn', 'Líkön og gögn']] as const
   return (
-    <Kafli id="heimildir" titill="Heimildir og leyfi" inngangur="Efnið er úr kennslubókinni. Það sem ekki er þar er úr greinum sem voru staðfestar í Scite. Engin þeirra var merkt afturkölluð þegar þær voru athugaðar.">
+    <Kafli id="heimildir" titill="Heimildir og leyfi" inngangur="Efnið er úr kennslubókum og endursagt með eigin orðum. Blaðsíðutal fylgir hverri tilvísun. Það sem ekki er í bókunum er úr greinum sem voru staðfestar í Scite. Engin þeirra var merkt afturkölluð þegar þær voru athugaðar.">
       {hopar.map(([t, h]) => (
         <div key={t} className="heimildir">
           <h3>{h}</h3>

@@ -119,7 +119,7 @@ const RADIR: Rod[] = [
   /* Nýru og blaðra */
   ['Vatnsgöng', 'Prótein sem hleypa vatni í gegnum frumuhimnu. ADH fjölgar þeim í safnrásum.', '513'],
   ['Aðfærsluslagæðlingur', 'Hann ber blóð inn í æðahnoðrann þar sem það síast.', '506'],
-  ['Þvag', 'Það sem er eftir þegar nýrun hafa síað blóðið og tekið það nýtilega til baka. Yfirleitt 1 til 2 lítrar á dag.', '510'],
+  ['Þvag', 'Það sem er eftir þegar nýrun hafa síað blóðið og tekið það nýtilega til baka. Yfirleitt um 1,5 lítrar á dag.', 'Gu 319'],
   ['Innri hringvöðvi', 'Sléttur vöðvi við op þvagrásar. Þú stjórnar honum ekki með viljanum.', '517, 518'],
   ['Ytri hringvöðvi', 'Beinagrindarvöðvi neðan við þann innri. Honum stjórnar þú með viljanum.', '517, 518'],
   ['Blöðruveggur', 'Þrjú lög af sléttum vöðva. Þau dragast saman þegar þú pissar.', '517, 518'],

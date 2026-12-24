@@ -15,14 +15,14 @@ type P3 = [number, number, number]
 const v3 = (p: P3) => new THREE.Vector3(...p)
 
 export const PARTAR: Record<string, { n: string; x: string; b: string; p: P3; h: number; id: number }> = {
-  borkur: { n: 'Nýrnabörkur', x: 'Ysta lagið. Þar eru æðahnoðrarnir og bugapíplurnar.', b: '505, 508', p: [-2.05, 1.9, 0], h: -54, id: 0 },
-  mergur: { n: 'Nýrnastrýta', x: 'Mergurinn er úr keilulaga strýtum. Þar liggja Henle-lykkjur og safnpíplur og þess vegna er hann rákóttur.', b: '505, 508', p: [-1.6, 0.6, 0], h: -120, id: 1 },
-  sulur: { n: 'Nýrnasúla', x: 'Börkurinn teygir sig niður á milli strýtnanna. Æðar greinast þar út í börkinn.', b: '505', p: [-1.75, -0.86, 0], h: -100, id: 2 },
-  bikar: { n: 'Nýrnabikar', x: 'Þvag drýpur úr oddi strýtnanna í 8 til 18 minni bikara og þaðan í 2 til 3 stærri.', b: '506', p: [-0.55, -0.08, 0], h: -230, id: 3 },
-  skjoda: { n: 'Nýrnaskjóða', x: 'Hér safnast þvagið og rennur áfram í þvagleiðara.', b: '506', p: [0.5, -0.3, 0], h: 150, id: 4 },
-  leidari: { n: 'Þvagleiðari', x: 'Flytur þvagið niður í þvagblöðru.', b: '504, 516', p: [1.5, -2.6, 0], h: 40, id: 9 },
-  slagaed: { n: 'Nýrnaslagæð', x: 'Um 20 til 25% af útfalli hjartans í hvíld fara til nýrnanna, um 1,2 lítrar á mínútu.', b: '506', p: [2.2, 0.75, 0.1], h: 40, id: 5 },
-  blaaed: { n: 'Nýrnabláæð', x: 'Skilar hreinsuðu blóði í neðri holæð.', b: '504, 506', p: [2.2, 0.2, 0.1], h: 40, id: 6 },
+  borkur: { n: 'Nýrnabörkur', x: 'Samfellt, ljóst lag yst í nýranu. Hér eru allir æðahnoðrarnir, svo hér byrjar þvagmyndunin.', b: 'Gr 377; Gu 306, 307', p: [-2.05, 1.9, 0], h: -54, id: 0 },
+  mergur: { n: 'Nýrnastrýta', x: 'Innan við börkinn skiptist mergurinn í strýtur. Breiði endinn snýr að berkinum en oddurinn inn að miðju. Henle-lykkjur og safnpíplur liggja eftir þeim endilöngum, svo þvagið rennur í átt að oddinum.', b: 'Gr 377; Gu 306', p: [-1.6, 0.6, 0], h: -120, id: 1 },
+  sulur: { n: 'Nýrnasúla', x: 'Hér teygir börkurinn sig inn á milli strýtnanna og skilur þær að.', b: 'Gr 377', p: [-1.75, -0.86, 0], h: -100, id: 2 },
+  bikar: { n: 'Nýrnabikar', x: 'Oddur hverrar strýtu situr í litlum bikar sem tekur við þvaginu. Nokkrir litlir bikarar sameinast svo í einn stóran.', b: 'Gr 377, 379', p: [-0.55, -0.08, 0], h: -230, id: 3 },
+  skjoda: { n: 'Nýrnaskjóða', x: 'Tveir eða þrír stórir bikarar renna saman í þessa trekt. Hún mjókkar niður og verður að þvagleiðara.', b: 'Gr 379', p: [0.5, -0.3, 0], h: 150, id: 4 },
+  leidari: { n: 'Þvagleiðari', x: 'Vöðvapípa, 25 til 35 cm löng. Bylgjuhreyfingar ýta þvaginu niður í blöðru. Hún er þröng á þremur stöðum og þar geta nýrnasteinar fest.', b: 'Gu 309; Gr 380', p: [1.5, -2.6, 0], h: 40, id: 9 },
+  slagaed: { n: 'Nýrnaslagæð', x: 'Kemur beint úr ósæðinni. Um 22% af útfalli hjartans fara til nýrnanna þótt þau séu aðeins um 0,4% af líkamsþyngdinni. Svona mikið blóð þarf til að síunin gangi.', b: 'Gu 316; Gr 378', p: [2.2, 0.75, 0.1], h: 40, id: 5 },
+  blaaed: { n: 'Nýrnabláæð', x: 'Liggur framan við slagæðina og skilar hreinsuðu blóði í neðri holæð. Sú vinstri er lengri, því hún þarf að fara yfir ósæðina.', b: 'Gr 378', p: [2.2, 0.2, 0.1], h: 40, id: 6 },
 }
 const lerp = THREE.MathUtils.lerp, utb = new Uint8Array(420)
 const hylja = { value: -1 }, styrk = { value: 0 }
