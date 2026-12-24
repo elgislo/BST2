@@ -26,7 +26,7 @@
 .merki { display: block; padding: 5px 12px; border-radius: 999px; background: #fdeee9; color: #3a0f18; font: 600 14px/1.3 var(--titill); white-space: nowrap; }
 @media (max-width: 760px) {
   .topp { left: 16px; top: 14px; gap: 8px; } .topp h1 { font-size: 40px; } .stillingar { right: 16px; top: 60px; flex-wrap: wrap; justify-content: end; max-width: 210px; } .stillingar label { height: 38px; padding: 0 12px; } .stillingar input { width: 80px; }
-  .blad { left: 16px; right: 16px; width: auto; top: auto; bottom: 128px; transform: none; gap: 9px; padding: 14px 16px; border-radius: 16px; background: rgba(28,11,18,.84); } .blad h2 { font-size: 22px; } .blad .meginmal { font-size: 16px; line-height: 1.45; }
+  .blad { left: 16px; right: 16px; width: auto; top: auto; bottom: calc(var(--botn, 74px) + 8px); transform: none; gap: 9px; padding: 14px 16px; border-radius: 16px; background: rgba(28,11,18,.84); } .blad h2 { font-size: 22px; } .blad .meginmal { font-size: 16px; line-height: 1.45; }
   .botn { padding: 0 0 14px; gap: 8px; } .rit { height: 52px; } .rit.skrubb { height: 60px; } .hamir { justify-content: start; overflow-x: auto; padding: 0 16px; scrollbar-width: none; } .hamir button { flex: none; padding: 9px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .blad { animation: none; } }
@@ -61,7 +61,7 @@
 .lestur .abending { background: #4a1a2b; } .lestur .skref [aria-current] { background: #4a1a2b; } .lestur .skref .buid::before { color: #3a0f18; }
 .lestur .takkar button { border-color: rgba(255,225,215,.35); } .lestur .takkar .adal, .lestur .virkjun button[aria-pressed='true'] { background: #e8463f; border-color: #e8463f; color: #fff; }
 .lestopp button { white-space: nowrap; flex: none; }
-@media (max-width: 760px) { .blad { bottom: 136px; } .timalina button { visibility: hidden; white-space: nowrap; } .timalina button[aria-pressed='true'] { visibility: visible; } .timalina button:last-child { direction: rtl; } }
+@media (max-width: 760px) { .timalina button { visibility: hidden; white-space: nowrap; } .timalina button[aria-pressed='true'] { visibility: visible; } .timalina button:last-child { direction: rtl; } }
 .merki.smellur { pointer-events: auto; cursor: pointer; } .merki.smellur:hover { background: #e8463f; color: #fff; }
 .merki.fremst { background: #ffc45a; color: #3a1d00; } .merki.efni { background: none; color: #fdeee9; padding-left: 0; } .merki.efni::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 7px; background: var(--c); }
 .kirtlaval { display: grid; gap: 7px; } .kirtlaval h3 { margin: 0; font: 600 15px/1.2 var(--titill); color: #ffb7a6; } .kirtlaval > div { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -81,7 +81,7 @@
 }
 @media (min-width: 761px) { .svidsmynd::after { background: linear-gradient(90deg, rgba(8,3,6,.94) 0, rgba(8,3,6,.86) min(370px, 30vw), rgba(8,3,6,.4) min(450px, 36vw), transparent min(560px, 44vw)), linear-gradient(0deg, rgba(8,3,6,.8) 0, transparent 20%); } }
 .svidsmynd { isolation: isolate; }
-@media (max-width: 760px) { .leiksvid:not(:has(.timalina, .rit)) .blad { bottom: 74px; } .svidsmynd .merki { font-size: 12.5px; padding: 4px 9px; } }
+@media (max-width: 760px) { .svidsmynd .merki { font-size: 12.5px; padding: 4px 9px; } }
 .merki.lina::before { content: ''; position: absolute; top: 50%; right: 100%; width: var(--l); height: 1.5px; background: currentColor; color: rgba(253,238,233,.75); } .merki.lina[style*='-100%']::before { right: auto; left: 100%; }
 .merki.loka { background: #4d2c38; color: #fdeee9; transition: background .1s; } .merki.loka[data-o='true'] { background: #1d7a50; }
 .nuna { display: grid; gap: 6px; } .nuna p { display: grid; gap: 1px; padding: 7px 0 7px 12px; border-left: 3px solid rgba(255,225,215,.16); opacity: .42; transition: opacity .12s; } .nuna b { font-size: 16px; } .nuna span { font: 15px/1.35 var(--texti); color: #f3dcd6; } .nuna .virkt { opacity: 1; border-color: var(--c); } .nuna .virkt b { color: var(--c); }
@@ -89,7 +89,7 @@
 .leidarkort button { padding: 8px 13px; font-size: 14px; border-color: var(--c); border-width: 2px; background: rgba(16,7,12,.85); white-space: nowrap; } .leiksvid .leidarkort button[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: #140509; font-weight: 700; }
 @media (min-width: 761px) { .leiksvid:has(.leidarkort) .blad { bottom: 136px; } }
 @media (max-width: 760px) { .leidarkort { justify-content: start; overflow-x: auto; padding: 0 16px; scrollbar-width: none; } .leidarkort li { flex: none; } .nuna p:not(.virkt) { display: none; } }
-@media (max-width: 760px) { .leiksvid:has(.leidarkort) .blad { bottom: 122px; max-height: 44vh; } .leiksvid:has(.rit) .blad { bottom: 136px; } }
+@media (max-width: 760px) { .leiksvid:has(.leidarkort) .blad { max-height: 44vh; } }
 .valkostir.i-rod { display: flex; flex-wrap: wrap; gap: 6px; } .valkostir.i-rod button { padding: 8px 13px; }
 .hormonatakkar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .leiksvid .hormonatakkar button { display: grid; gap: 4px; padding: 22px 10px; border-radius: 18px; border: 2px solid var(--c); background: rgba(16,7,12,.8); touch-action: manipulation; user-select: none; } .leiksvid .hormonatakkar button:active { background: var(--c); color: #140509; } .hormonatakkar b { font-size: 20px; } .hormonatakkar span { font-size: 15px; opacity: .8; }
 .hormonaval button[aria-pressed='true'] span { color: #6d3a42; }
@@ -132,7 +132,7 @@
 .leiksvid .stillingar label input[type='checkbox'] { width: auto; margin: 0; }
 
 .dagarit { justify-self: end; width: min(1000px, 66vw); height: 176px; overflow: visible; cursor: ew-resize; touch-action: none; } .dagarit path { fill: none; stroke-width: 2.6; } .dagarit path[fill] { fill: #c8303c; } .dagarit text { font: 600 13px var(--titill); fill: #d9bcb6; } .dagarit .dagur { font-weight: 500; font-size: 12px; }
-@media (min-width: 761px) { .leiksvid:has(.dagarit) .blad { bottom: 90px; } } @media (max-width: 760px) { .dagarit { width: 100%; height: 88px; padding: 0 10px; box-sizing: border-box; } .leiksvid:has(.dagarit) .blad { bottom: 164px; } }
+@media (min-width: 761px) { .leiksvid:has(.dagarit) .blad { bottom: 90px; } } @media (max-width: 760px) { .dagarit { width: 100%; height: 88px; padding: 0 10px; box-sizing: border-box; } }
 label.styrkur input { width: 100%; }
 .maelar.thett { grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; gap: 14px; } .maelar.thett div { display: block; padding: 0; border: 0; } .maelar.thett span { display: block; font-size: 13px; color: #d9bcb6; } .maelar.thett b { font-size: 21px; color: #fff; }
 /* Upprifjun */
@@ -158,3 +158,29 @@ label.styrkur input { width: 100%; }
 /* Samanburðartafla í Lyfin */
 .samanburdur { font-size: 14px; line-height: 1.35; } .samanburdur th, .samanburdur td { padding: 7px 8px 7px 0; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255,190,175,.16); font-weight: 400; color: #f3dcd6; }
 .samanburdur tbody th { color: #d3aea8; width: 31%; } .samanburdur thead th { font-weight: 700; color: #5fdcc8; } .samanburdur thead th:last-child { color: #ffd24a; }
+
+/* Smellt nafn: skýring og kastljós */
+.merki.skyring { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; } .merki.skyring:hover { text-decoration-style: solid; }
+.merki { transition: opacity .25s; } .svidsmynd:has(.lyst) .merki:not(.lyst), .svidsmynd:has(.lyst) .nafnaspjald button:not(.lyst), .svidsmynd:has(.lyst) .nafnaspjald svg { opacity: .16; }
+.svidsmynd .merki.lyst, .leiksvid .nafnaspjald button.lyst { background: #ffc45a; color: #3a1d00; }
+.skyrkort { position: absolute; left: 0; top: 0; z-index: 6; width: 290px; box-sizing: border-box; padding: 18px 20px; display: grid; gap: 10px; justify-items: start; border-radius: 18px; border: 1px solid rgba(255,225,215,.22); background: rgba(36,17,26,.96); animation: skyrkort .25s ease-out; } @keyframes skyrkort { from { opacity: 0; } }
+.skyrkort h2 { margin: 0; font: 700 21px/1.15 var(--titill); } .skyrkort p { margin: 0; font: 16px/1.5 var(--texti); color: #f3dcd6; } .leiksvid .skyrkort button { padding: 7px 15px; font-size: 14px; }
+.nafnabending { position: absolute; right: 32px; top: 82px; z-index: 3; margin: 0; padding: 8px 14px; border-radius: 12px; background: #ffc45a; color: #3a1d00; font: 600 14px/1.3 var(--titill); pointer-events: none; animation: blad .5s; }
+.leiksvid:has(.staekkun, .hliddalkur) .nafnabending { top: auto; bottom: 84px; }
+
+/* Sími */
+.grip { display: none; }
+@media (max-width: 760px) {
+  .leiksvid button, .lestopp button { min-height: 44px; } .leiksvid .nafnaspjald button, .leiksvid .hormonakort button, .leiksvid .kynfrumur button { min-height: 0; }
+  .leiksvid .skrefalisti button { min-height: 44px; border-color: rgba(255,225,215,.28); } .leiksvid .takkar { gap: 8px; }
+  .leiksvid .hradi button { height: 44px; } .leiksvid .hradi button:first-child { width: 44px; }
+  .leiksvid .grip { display: block; position: sticky; top: -14px; z-index: 2; height: 44px; min-height: 0; margin: -14px -16px -14px; padding: 0; border: 0; border-radius: 0; background: linear-gradient(rgb(28,11,18) 55%, transparent); touch-action: none; cursor: grab; }
+  .leiksvid .grip:active { transform: none; } .grip::before { content: ''; position: absolute; left: 50%; top: 12px; width: 46px; height: 5px; margin-left: -23px; border-radius: 3px; background: rgba(255,225,215,.5); }
+  .blad.fellt { padding-bottom: 12px; animation: none; } .blad.fellt > :not(.grip, h2) { display: none; } .blad.fellt > h2 { font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 26px; }
+  .blad.fellt > h2 ~ h2 { display: none; } .blad.fellt .grip { margin-bottom: -12px; }
+  .blad .valkostir.i-rod { flex-wrap: nowrap; overflow-x: auto; min-width: 0; margin: 0 -16px; padding: 0 16px; } .valkostir.i-rod button { flex: none; } .merki.skyring::after { content: ''; position: absolute; inset: -9px -4px; }
+  .hamir, .leidarkort, .flipar, .skrefalisti, .valkostir.i-rod { scrollbar-width: none; --v: 0px; --h: 0px; mask-image: linear-gradient(90deg, transparent, #000 var(--v), #000 calc(100% - var(--h)), transparent); } .fyrir { --v: 44px; } .meira { --h: 64px; }
+  .skyrkort { left: 16px; right: 16px; top: auto; bottom: calc(var(--botn, 74px) + 8px); width: auto; padding: 16px 18px; } .leiksvid:has(.skyrkort) .blad { visibility: hidden; }
+  .nafnabending { right: 16px; top: 112px; font-size: 13px; padding: 6px 11px; } .leiksvid:has(.staekkun, .hliddalkur) .nafnabending { top: 112px; bottom: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .skyrkort, .nafnabending { animation: none; } }

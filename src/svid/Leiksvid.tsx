@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { CameraControls } from '@react-three/drei'
 import * as THREE from 'three'
-import { Ljomi } from '../hjarta/Ljomi'
+import { Ljomi, SKERPA } from '../hjarta/Ljomi'
+import { Blad, useFellt, useSimavidmot } from './Blad'
+import { Kastljos } from './kastljos'
 import { Hradastilling, Klukkan, rauntimi } from './hradi'
 import { Hledsla } from './Hledsla'
 
@@ -13,7 +15,8 @@ export interface Horn { fra: V3; a: V3 }
 export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, blad, lykill, stillingar, nidri, children }: {
   titill: string; heim: () => void; hamir: [T, string][]; ham: T; onHam: (h: T) => void; blad: ReactNode; lykill: string; stillingar?: ReactNode; nidri?: ReactNode; children: ReactNode
 }) {
-  const [inn, setInn] = useState(false)
+  const [inn, setInn] = useState(false), rot = useRef<HTMLDivElement>(null)
+  useSimavidmot(rot, `${ham} ${lykill}`)
   useEffect(() => {
     const id = setTimeout(() => setInn(true), 60)
     const f = (e: KeyboardEvent) => { if (e.key === 'Escape') heim() }
@@ -21,11 +24,12 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
     return () => { clearTimeout(id); removeEventListener('keydown', f) }
   }, [heim])
   return (
-    <div className="leiksvid">
+    <div className="leiksvid" ref={rot}>
       <div className={`svidsmynd ${inn ? 'inn' : ''}`}>{children}</div>
       <Hledsla /><Hradastilling />
       <header className="topp"><button type="button" onClick={heim}><span aria-hidden="true">←</span> Líkaminn</button><h1 className={titill.length > 9 ? 'langt' : ''}>{titill}</h1></header>
-      <section className="blad" aria-live="polite" key={lykill}>{blad}</section>
+      <Blad lykill={lykill}>{blad}</Blad>
+      <Kastljos lykill={`${ham} ${lykill}`} />
       {stillingar && <aside className="stillingar">{stillingar}</aside>}
       <footer className="botn">
         {nidri}
@@ -39,7 +43,7 @@ function Vel({ horn, hlidrun, min, max }: { horn: Horn; hlidrun: number; min: nu
   const cc = useRef<CameraControls>(null), fyrst = useRef(true)
   useEffect(() => rauntimi(cc.current), [])
   const { size } = useThree()
-  const mjo = size.width < 760
+  const mjo = size.width < 760, fellt = useFellt()
   useEffect(() => {
     const { fra, a } = horn, k = mjo ? 1.5 : 1
     const d = Math.hypot(fra[0] - a[0], fra[1] - a[1], fra[2] - a[2]) * k
@@ -47,13 +51,15 @@ function Vel({ horn, hlidrun, min, max }: { horn: Horn; hlidrun: number; min: nu
     void cc.current?.setLookAt(a[0] + (fra[0] - a[0]) * k, a[1] + (fra[1] - a[1]) * k, a[2] + (fra[2] - a[2]) * k, ...a, !fyrst.current)
     fyrst.current = false
   }, [horn, mjo, hlidrun])
+  // Þegar spjaldið er dregið niður á síma sest myndin á miðjan skjáinn.
+  useEffect(() => { const c = cc.current; if (c && mjo) void c.setFocalOffset(0, (fellt ? 0.02 : 0.1) * c.distance, 0, true) }, [fellt, mjo])
   return <CameraControls ref={cc} makeDefault minDistance={min} maxDistance={max} smoothTime={0.5} draggingSmoothTime={0.12} />
 }
 
 export function Strigi({ horn, bakgrunnur = '#100a18', ljomi = 0.35, hlidrun = 0.09, min = 2, max = 40, lysing, children }: { horn: Horn; bakgrunnur?: string; ljomi?: number; hlidrun?: number; min?: number; max?: number; lysing: string; children: ReactNode }) {
   const [upphaf] = useState(horn)
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ fov: 32, near: 0.05, far: 120, position: upphaf.fra }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }} scene={{ environmentIntensity: 0.55 }} role="img" aria-label={lysing}>
+    <Canvas dpr={SKERPA} camera={{ fov: 32, near: 0.05, far: 120, position: upphaf.fra }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }} scene={{ environmentIntensity: 0.55 }} role="img" aria-label={lysing}>
       <Klukkan />
       <color attach="background" args={[bakgrunnur]} />
       <directionalLight position={[4, 8, 9]} intensity={1.35} color="#fff1e6" />

@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import { klukka, tif, U, astand } from './hringur'
 import { gler, hold, type Hopur, type Loka } from './efni'
 import { leidir, N, stadur, type Leid } from './blod'
-import { Ljomi } from './Ljomi'
+import { Ljomi, SKERPA } from './Ljomi'
 import { Klukkan, rauntimi } from '../svid/hradi'
 import { hreinsa, Merki } from '../svid/Merki'
 import { NOFN, type Ham } from './gogn'
@@ -258,7 +258,7 @@ function Tilbuid({ lata }: { lata: () => void }) { useEffect(() => lata(), [lata
 
 export default function HjartaSena({ s, sjonarhorn, onVelja, flug, faersla, tilbuid }: { s: SenuStada; sjonarhorn: Sjonarhorn; onVelja?: (n: string) => void; flug: React.RefObject<number>; faersla: (i: number) => void; tilbuid: () => void }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ fov: 32, near: 0.01, far: 40, position: [1.6, 0.6, 4.4] }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }}>
+    <Canvas dpr={SKERPA} camera={{ fov: 32, near: 0.01, far: 40, position: [1.6, 0.6, 4.4] }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }}>
       <Klukkan />
       <color attach="background" args={['#160a10']} />
       <directionalLight position={[2.5, 4, 5]} intensity={1.9} color="#fff1e6" />

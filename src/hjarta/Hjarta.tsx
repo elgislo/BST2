@@ -1,3 +1,5 @@
+import { Blad, useSimavidmot } from '../svid/Blad'
+import { Kastljos } from '../svid/kastljos'
 import { Hledsla } from '../svid/Hledsla'
 import { Hradastilling } from '../svid/hradi'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -112,6 +114,8 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   const [leid, setLeid] = useState({ i: 0, rett: 0, rangt: '' })
   const kostir = useMemo(() => { const r = LEID[leid.i + 1]; return r ? stokka([r, ...stokka(LEID.filter((x) => x !== r && x !== LEID[leid.i])).slice(0, 2)]) : [] }, [leid.i])
   const flugstada = useRef(0)
+  const rot = useRef<HTMLDivElement>(null)
+  useSimavidmot(rot, `${ham}-${k}`)
   useHljod(hljod)
   useEffect(() => { klukka.pulsslog = puls }, [puls])
   useEffect(() => { klukka.hradi = flug ? 0.6 : ham === 'rafbod' ? 0.1 : ham === 'hringur' ? 0.25 : ham === 'hlutar' ? 1 : 0.5 }, [ham, flug])
@@ -156,12 +160,12 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   }, [skref, flug, heim])
 
   return (
-    <div className={`leiksvid ${flug ? 'flug' : ''}`}>
+    <div className={`leiksvid ${flug ? 'flug' : ''}`} ref={rot}>
       <div className={`svidsmynd ${tilbuid ? 'inn' : ''}`}><HjartaSena s={s} sjonarhorn={horn} onVelja={ham === 'rafbod' || flug ? undefined : smella} flug={flugstada} faersla={faersla} tilbuid={() => setTilbuid(true)} /></div>
       {!tilbuid && <p className="hledsla">Sæki hjartað</p>}
       <header className="topp"><button type="button" onClick={heim}><span aria-hidden="true">←</span> Líkaminn</button><h1>Hjartað</h1></header>
 
-      <section className="blad" aria-live="polite" key={`${ham}-${k}-${valid}-${flug}`}>
+      <Blad lykill={`${ham}-${k}-${valid}-${flug}`}>
         {ham === 'flaedi' && !nu && !v && <><h2>Fylgdu blóðinu</h2><p className="meginmal">Hjartað er opnað um allar fjórar lokurnar. Blá blóðkorn eru súrefnissnauð og rauð súrefnisrík.</p><Nuna />
           <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja leiðina</button><button type="button" onClick={() => { flugstada.current = 0; setFlug(true) }}>Fljúga með blóðinu</button></div>
           </>}
@@ -181,8 +185,8 @@ export default function Hjarta({ heim }: { heim: () => void }) {
         {ham === 'prof' && gerd === 'finna' && (prof.i < rod.length ? <><p className="talning">{prof.i + 1} / {rod.length}, {prof.rett} rétt</p><h2>Finndu: {NOFN[rod[prof.i]].nafn.toLowerCase()}</h2>
           {prof.svar ? <><p className={`domur ${prof.svar.rett ? 'rett' : 'rangt'}`}>{prof.svar.rett ? 'Rétt.' : `Þetta var ${(NOFN[prof.svar.n]?.nafn ?? 'annar hluti').toLowerCase()}. Rétti hlutinn lýsist upp.`}</p><p className="meginmal">{NOFN[rod[prof.i]].x} <H b={NOFN[rod[prof.i]].b} /></p><div className="takkar"><button type="button" className="adal" onClick={naesta}>Næsta</button></div></> : <p className="meginmal">Smelltu á réttan stað á hjartanu.</p>}</>
           : <><h2>{prof.rett} af {rod.length} rétt</h2><div className="takkar"><button type="button" className="adal" onClick={() => skipta('prof')}>Aftur</button></div></>)}
-      </section>
-
+      </Blad>
+      <Kastljos lykill={`${ham}-${k}-${valid}-${flug}`} />
       <Hledsla /><Hradastilling />
       <aside className="stillingar">
         <label htmlFor="puls"><span>Púls</span><b>{puls}</b><input id="puls" type="range" min="50" max="120" value={puls} onChange={(e) => setPuls(+e.target.value)} /></label>
