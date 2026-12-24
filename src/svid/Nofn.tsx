@@ -9,7 +9,7 @@ export function Nofn({ listi, onSmell, bil = 29 }: { listi: Nafn[]; onSmell?: (i
   const lykill = listi.map((x) => x.id + x.texti + !!x.bent).join()
   const d = useMemo(() => {
     const rot = document.createElement('div'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); rot.className = 'nafnaspjald'; rot.append(svg)
-    const m = listi.map((x) => { const l = document.createElementNS(svg.namespaceURI, 'polyline') as SVGPolylineElement, c = document.createElementNS(svg.namespaceURI, 'circle') as SVGCircleElement, b = document.createElement('button'); c.setAttribute('r', '2.6'); b.type = 'button'; b.textContent = x.texti; if (x.bent) { b.className = 'bent'; l.setAttribute('class', 'bent') } b.addEventListener('click', () => smell.current?.(x.id)); svg.append(l, c); rot.append(b); return { x, l, c, b, y: NaN, X: 0, Y: 0, v: false } })
+    const m = listi.map((x) => { const l = document.createElementNS(svg.namespaceURI, 'polyline') as SVGPolylineElement, c = document.createElementNS(svg.namespaceURI, 'circle') as SVGCircleElement, b = document.createElement('button'); c.setAttribute('r', '2.6'); b.type = 'button'; b.textContent = x.texti; if (x.bent) { b.className = 'valinn'; l.setAttribute('class', 'valinn') } b.addEventListener('click', () => smell.current?.(x.id)); svg.append(l, c); rot.append(b); return { x, l, c, b, y: NaN, X: 0, Y: 0, v: false } })
     return { rot, m }
   }, [lykill])
   useEffect(() => { gl.domElement.parentElement?.appendChild(d.rot); return () => d.rot.remove() }, [d, gl])

@@ -1,8 +1,9 @@
-import { Suspense, useMemo, useState } from 'react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof, type Spurn } from '../svid/Prof'
-import { EFNI, Liffaerakort, Maltid, NOFN, type Matur, type Stod } from './MaltidSena'
+import { EFNI, FAERI, Liffaerakort, Maltid, type Matur, type Stod } from './MaltidSena'
+import { Staekkun } from './Sameind'
 
 type Ham = 'maltid' | 'kort' | 'prof'
 interface Stopp { s: Stod; t: string; q: string; o: string[]; x: string; b: string; brot: number }
@@ -12,7 +13,7 @@ const MATUR: Record<Matur, { n: string; x: string; s: Stopp[] }> = {
   kolvetni: { n: 'Brauð', x: 'Sterkja er löng keðja af glúkósa.', s: [
     { s: 'munnur', t: 'Munnur', q: 'Hvað byrjar að kljúfa sterkjuna strax í munni?', o: ['Amýlasi í munnvatni', 'Pepsín', 'Gall'], x: 'Amýlasi klýfur sterkju í styttri keðjur og maltósa.', b: '461, 474', brot: 0.3 },
     velinda(0.3),
-    { s: 'magi', t: 'Magi', q: 'Hvað gerist við sterkjuna í maganum?', o: ['Amýlasinn hættir að virka þegar sýran nær honum', 'Pepsín klýfur hana', 'Hún er tekin upp í blóðið'], x: 'Maginn hnoðar fæðuna í mauk. Súrt umhverfið stöðvar amýlasa munnvatnsins.', b: '461, 466', brot: 0.4 },
+    { s: 'magi', t: 'Magi', q: 'Hvað gerist við sterkjuna í maganum?', o: ['Amýlasinn virkar þar til sýran stöðvar hann', 'Pepsín klýfur hana', 'Hún er tekin upp í blóðið'], x: 'Maginn hnoðar fæðuna í mauk. Súrt umhverfið stöðvar amýlasa munnvatnsins.', b: '461, 466', brot: 0.4 },
     { s: 'skeifa', t: 'Skeifugörn', q: 'Hvaðan kemur meiri amýlasi?', o: ['Frá brisinu', 'Frá lifrinni', 'Frá gallblöðrunni'], x: 'Brisamýlasi klárar sterkjuna sem eftir er. Bíkarbónat í brissafa dregur úr sýrunni.', b: '467, 473', brot: 0.7 },
     { s: 'tharmar', t: 'Smáþarmar', q: 'Hvaða ensím klýfur maltósa í glúkósa?', o: ['Maltasi', 'Laktasi', 'Lípasi'], x: 'Ensím á yfirborði þekjufrumnanna klára tvísykrurnar: maltasi, súkrasi og laktasi.', b: '473, 474', brot: 1 },
     { s: 'frasog', t: 'Frásog', q: 'Hvert fara einsykrurnar?', o: ['Í háræðar og með portæð til lifrar', 'Í vessaæðar og þaðan í bláæð við háls', 'Beint í ristilinn'], x: 'Glúkósi fer inn í þekjufrumurnar með natríum og þaðan í blóðið.', b: '474, 475', brot: 1 }] },
@@ -38,17 +39,14 @@ const MATUR: Record<Matur, { n: string; x: string; s: Stopp[] }> = {
     { s: 'tharmar', t: 'Smáþarmar', q: 'Hvað gerir smáþarmana svona góða í frásogi?', o: ['Fellingar, totur og örtotur stækka yfirborðið', 'Þykkur vöðvaveggur', 'Mjög lágt pH'], x: 'Meltingunni lýkur hér að mestu.', b: '471, 473', brot: 1 },
     { s: 'frasog', t: 'Leiðir skilja', q: 'Hvað fer ekki beint til lifrar?', o: ['Fitan', 'Glúkósinn', 'Amínósýrurnar'], x: 'Einsykrur og amínósýrur fara með portæð. Fitan fer um vessaæðar.', b: '475, 476', brot: 1 }, ristill] },
 }
-const LIF: Record<string, { x: string; b: string }> = {
-  munnur: { x: 'Tennur mala fæðuna. Munnvatn vætir hana og amýlasi byrjar á sterkju.', b: '461' },
-  velinda: { x: 'Vöðvapípa sem flytur tugguna niður með bylgjusamdrætti. Hringvöðvi neðst hindrar bakflæði úr maga.', b: '462, 479' },
-  magi: { x: 'Geymir og hnoðar fæðuna. Saltsýra og pepsín hefja próteinmeltingu. Skammtar maukið niður í skeifugörn.', b: '464, 466' },
-  lifur: { x: 'Myndar gall. Tekur við næringarríku blóði úr portæð og vinnur úr því.', b: '396, 469' },
-  gallbladra: { x: 'Geymir gall og þykkir það. CCK lætur hana dragast saman.', b: '469, 480' },
-  bris: { x: 'Losar brissafa með ensímum og bíkarbónati í skeifugörn. Eyjar þess losa hormón í blóðið.', b: '320, 467' },
-  smatharmar: { x: 'Hér lýkur meltingunni og um 90% frásogsins fer fram. Totur og örtotur stækka yfirborðið.', b: '471, 474' },
-  ristill: { x: 'Tekur upp vatn og jónir. Bakteríur mynda B- og K-vítamín. Engar þarmatotur.', b: '477, 478' },
-}
-const HVAR: [string, string][] = [['Hér myndast gall.', 'lifur'], ['Hér er gall geymt.', 'gallbladra'], ['Hér fer mest frásog fram.', 'smatharmar'], ['Hér verður pepsínógen að pepsíni.', 'magi'], ['Héðan kemur bíkarbónat sem dregur úr magasýru.', 'bris'], ['Hér byrjar melting sterkju.', 'munnur'], ['Hér mynda bakteríur K-vítamín.', 'ristill'], ['Hringvöðvi hér neðst hindrar bakflæði.', 'velinda'], ['Héðan koma trypsín og lípasi.', 'bris'], ['Hér losnar gastrín.', 'magi']]
+const SMA = ['skeifugorn', 'asgorn', 'dausgorn'], DIGUR = ['botnristill', 'risristill', 'thverristill', 'fallristill', 'bugaristill']
+const HVAR: [string, string[], string, string][] = [
+  ['Hér myndast gall.', ['lifur'], 'Lifrarfrumur mynda gallið. Það fer svo í gallblöðruna til geymslu.', '469'], ['Hér er gall geymt.', ['gallbladra'], 'CCK lætur hana dragast saman eftir máltíð.', '469, 480'], ['Hér frásogast um 90% næringarinnar.', SMA, 'Smáþarmarnir eru skeifugörn, ásgörn og dausgörn. Fellingar, totur og örtotur stækka yfirborðið.', '471, 474'],
+  ['Hér verður pepsínógen að pepsíni.', ['magi'], 'Saltsýran úr veggfrumum magans gerir það.', '464, 466'], ['Héðan kemur bíkarbónat sem dregur úr magasýru.', ['bris'], 'Brissafinn er með pH 7,1 til 8,2 og stöðvar pepsínið.', '467'], ['Hér byrjar amýlasi á sterkju.', ['munnvatn', 'tunga', 'tennur'], 'Amýlasinn er í munnvatninu.', '461'],
+  ['Hér mynda bakteríur K-vítamín.', DIGUR, 'Bakteríur ristilsins mynda bæði B- og K-vítamín.', '477, 478'], ['Hringvöðvi hér neðst hindrar bakflæði.', ['velinda'], 'Sleppi hann sýru upp verður brjóstsviði.', '462'], ['Hér er B12-vítamín tekið upp.', ['dausgorn'], 'Það þarf að vera bundið innri þætti úr maganum.', '476'],
+  ['Hér mætast gall, brissafi og súrt mauk.', ['skeifugorn'], 'Sekretín og CCK losna hér.', '467, 480'], ['Héðan koma trypsín og lípasi.', ['bris'], 'Trypsín verður fyrst virkt í þörmunum.', '467'], ['Hér losnar gastrín.', ['magi'], 'G-frumur magans losa það þegar maginn þenst út.', '465, 479'],
+]
+const nafn = (id: string) => FAERI.find((l) => l.id === id)!.n
 const SPURN: Spurn[] = [
   { q: 'Hvað örvar losun sekretíns?', o: ['Súrt mauk í skeifugörn', 'Fitusýrur í maga', 'Lágur blóðsykur', 'Þensla ristils'], x: 'Sekretín örvar brissafa sem er ríkur af bíkarbónati.', b: '480' },
   { q: 'Hvað gerir CCK?', o: ['Losar gall og brisensím og hægir á magatæmingu', 'Örvar magasafa', 'Hækkar blóðsykur', 'Örvar peristalsis í vélinda'], x: 'Það veldur líka seddutilfinningu.', b: '480' },
@@ -63,32 +61,42 @@ const SPURN: Spurn[] = [
 ]
 const BYRJUN: Horn = { fra: [2.6, 6.5, 6.4], a: [0, 6.12, 0.8] }, KORT: Horn = { fra: [0.5, 3.4, 18], a: [0, 2.75, 0] }
 
+const STODVAR: [Stod, string][] = [['munnur', 'Munnur'], ['velinda', 'Vélinda'], ['magi', 'Magi'], ['skeifa', 'Skeifugörn'], ['tharmar', 'Smáþarmar'], ['frasog', 'Frásog'], ['ristill', 'Ristill']]
+
 export default function Melting({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('maltid'), [matur, setMatur] = useState<Matur | null>(null), [i, setI] = useState(0), [ferd, setFerd] = useState(false), [komid, setKomid] = useState(false), [rangt, setRangt] = useState<number[]>([]), [villur, setVillur] = useState(0)
+  const [spyrja, setSpyrja] = useState(false), [bid, setBid] = useState(false), [gert, setGert] = useState(false)
   const [valid, setValid] = useState('magi'), [leit, setLeit] = useState<{ n: number; rett: number; svar: string } | null>(null)
   const M = matur ? MATUR[matur] : null, s = M?.s[i], lok = !!M && !s
   const kostir = useMemo(() => (s ? s.o.map((x, k) => [Math.random(), x, k] as const).sort((a, b) => a[0] - b[0]) : []), [s])
-  const byrja = (m: Matur) => { setMatur(m); setI(0); setFerd(false); setKomid(false); setRangt([]); setVillur(0) }
-  const val = <div className="valkostir i-rod">{(Object.keys(MATUR) as Matur[]).map((m) => <button key={m} type="button" onClick={() => byrja(m)}>{MATUR[m].n}</button>)}</div>
-  const maltid = !M ? (
-    <><h2>Hvað viltu borða?</h2><p className="meginmal">Þú ert meltingarkerfið. Veldu rétt á hverri stöð svo maturinn komist alla leið í blóðið.</p>{val}
-      <ul className="lykill"><li><i style={{ background: EFNI.kolvetni }} />Kolvetni</li><li><i style={{ background: EFNI.protein }} />Prótein</li><li><i style={{ background: EFNI.fita }} />Fita</li></ul></>
-  ) : lok ? <><h2>Komið í höfn</h2><p className="meginmal">{villur ? `${villur} röng svör á leiðinni.` : 'Allt rétt í fyrstu tilraun.'} Prófaðu annan mat og taktu eftir hvar leiðirnar skilja.</p>{val}</> : (
-    <><p className="talning">{M.n}, {i + 1} / {M.s.length}</p>
-      {ferd ? <><h2>{s!.t}</h2><p className="meginmal">{s!.x} <H b={s!.b} /></p><div className="takkar"><button type="button" className="adal" disabled={!komid} onClick={() => { setI(i + 1); setFerd(false); setKomid(false); setRangt([]) }}>{komid ? 'Áfram' : 'Á leiðinni'}</button></div></>
-        : <><h2>{s!.q}</h2>{i === 0 && <p className="meginmal">{M.x}</p>}<div className="valkostir">{kostir.map(([, x, k]) => <button key={x} type="button" disabled={rangt.includes(k)} className={rangt.includes(k) ? 'svar-rangt' : ''} onClick={() => { if (k === 0) { setKomid(false); setFerd(true) } else { setRangt([...rangt, k]); setVillur(villur + 1) } }}>{x}</button>)}</div>{rangt.length > 0 && <p className="domur rangt">Ekki þetta. Reyndu aftur.</p>}</>}
-      <div className="takkar"><button type="button" onClick={() => setMatur(null)}>Velja annan mat</button></div></>
-  )
-  const h = leit ? HVAR[leit.n] : null
+  const fara = (n: number) => { setI(n); setFerd(!spyrja); setKomid(false); setGert(false); setRangt([]) }
+  const byrja = (m: Matur, sp = spyrja) => { setMatur(m); setSpyrja(sp); setBid(false); setI(0); setFerd(!sp); setKomid(false); setGert(false); setRangt([]); setVillur(0) }
+  // Sameindin klofnar þegar maturinn er kominn vel á veg, og í sjálfspilun heldur ferðin áfram eftir lestur.
+  useEffect(() => { if (!ferd || gert) return; const id = setTimeout(() => setGert(true), 2100); return () => clearTimeout(id) }, [ferd, gert, i, matur])
+  useEffect(() => { if (spyrja || !komid || bid || !s) return; const id = setTimeout(() => fara(i + 1), 5200); return () => clearTimeout(id) }, [komid, bid, spyrja, i, s])
+  const val = <div className="matarval">{(Object.keys(MATUR) as Matur[]).map((m) => <button key={m} type="button" onClick={() => byrja(m)}><span aria-hidden="true">{(m === 'samloka' ? ['kolvetni', 'protein', 'fita'] as const : [m]).map((e) => <i key={e} style={{ background: EFNI[e] }} />)}</span><b>{MATUR[m].n}</b>{MATUR[m].x}</button>)}</div>
+  const hamur = <div className="takkar" role="group" aria-label="Aðferð"><button type="button" aria-pressed={!spyrja} onClick={() => setSpyrja(false)}>Horfa</button><button type="button" aria-pressed={spyrja} onClick={() => setSpyrja(true)}>Svara á leiðinni</button></div>
+  const maltid = !M ? <><h2>Hvað viltu senda í gegn?</h2>{hamur}{val}</>
+    : lok ? <><h2>{matur === 'samloka' ? 'Öll leiðin búin' : 'Komið í blóðið'}</h2>{spyrja && <p className="meginmal">{villur ? `Röng svör á leiðinni: ${villur}.` : 'Allt rétt í fyrstu tilraun.'}</p>}<p className="meginmal">{matur === 'fita' ? 'Fitan fór um vessaæðar og framhjá lifrinni. Berðu það saman við brauðið.' : matur === 'samloka' ? 'Brauðið og kjúklingurinn fóru með portæð til lifrar en smjörið um vessaæðar.' : 'Þetta fór með portæð til lifrar. Fitan fer aðra leið.'} <H b="475, 476" /></p>{hamur}{val}</>
+      : (
+        <><p className="talning">{M.n}, {i + 1} / {M.s.length}</p>
+          {ferd ? <><h2>{s!.t}</h2><p className="meginmal">{s!.x} <H b={s!.b} /></p><div className="takkar">{spyrja ? <button type="button" className="adal" disabled={!komid} onClick={() => fara(i + 1)}>{komid ? 'Áfram' : 'Á leiðinni'}</button> : <><button type="button" className="adal" onClick={() => setBid(!bid)}>{bid ? 'Halda áfram' : 'Staldra við'}</button><button type="button" onClick={() => fara(i + 1)}>Næsta stöð</button></>}</div></>
+            : <><h2>{s!.q}</h2>{i === 0 && <p className="meginmal">{M.x}</p>}<div className="valkostir">{kostir.map(([, x, k]) => <button key={x} type="button" disabled={rangt.includes(k)} className={rangt.includes(k) ? 'svar-rangt' : ''} onClick={() => { if (k === 0) { setKomid(false); setFerd(true) } else { setRangt([...rangt, k]); setVillur(villur + 1) } }}>{x}</button>)}</div>{rangt.length > 0 && <p className="domur rangt">Ekki þetta. Reyndu aftur.</p>}</>}
+          <div className="takkar"><button type="button" onClick={() => setMatur(null)}>Velja annan mat</button></div></>
+      )
+  const h = leit ? HVAR[leit.n] : null, l = FAERI.find((x) => x.id === valid)!
   const kort = leit ? (!h ? <><h2>{leit.rett} af {HVAR.length} rétt</h2><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ n: 0, rett: 0, svar: '' })}>Aftur</button><button type="button" onClick={() => setLeit(null)}>Skoða líffærin</button></div></> : (
     <><p className="talning">{leit.n + 1} / {HVAR.length}, smelltu á líffærið</p><h2>{h[0]}</h2>
-      {leit.svar && <><p className={`domur ${leit.svar === h[1] ? 'rett' : 'rangt'}`}>{leit.svar === h[1] ? `Rétt, ${NOFN[h[1]].toLowerCase()}` : `${NOFN[leit.svar]} er ekki rétt. Þetta er ${NOFN[h[1]].toLowerCase()}.`}</p><p className="meginmal">{LIF[h[1]].x} <H b={LIF[h[1]].b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ ...leit, n: leit.n + 1, svar: '' })}>Næsta</button></div></>}</>
-  )) : <><h2>{NOFN[valid]}</h2><p className="meginmal">{LIF[valid].x} <H b={LIF[valid].b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ n: 0, rett: 0, svar: '' })}>Hvar gerist það?</button></div></>
-  const smella = (n: string) => { if (!LIF[n]) return; if (!leit) setValid(n); else if (h && !leit.svar) setLeit({ ...leit, svar: n, rett: leit.rett + (n === h[1] ? 1 : 0) }) }
+      {leit.svar && <><p className={`domur ${h[1].includes(leit.svar) ? 'rett' : 'rangt'}`}>{h[1].includes(leit.svar) ? `Rétt, ${nafn(leit.svar).toLowerCase()}` : `${nafn(leit.svar)} er ekki rétt. Rétt svar er ${nafn(h[1][0]).toLowerCase()}.`}</p><p className="meginmal">{h[2]} <H b={h[3]} /></p><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ ...leit, n: leit.n + 1, svar: '' })}>Næsta</button></div></>}</>
+  )) : <><h2>{l.n}</h2><p className="meginmal">{l.x} <H b={l.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ n: 0, rett: 0, svar: '' })}>Hvar gerist það?</button></div></>
+  const smella = (n: string) => { if (!leit) setValid(n); else if (h && !leit.svar) setLeit({ ...leit, svar: n, rett: leit.rett + (h[1].includes(n) ? 1 : 0) }) }
+  const st = (s ?? M?.s.at(-1))?.s
   return (
-    <Leiksvid titill="Meltingin" heim={heim} ham={ham} hamir={[['maltid', 'Máltíðin'], ['kort', 'Líffærin'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setMatur(null); setLeit(null) }} lykill={ham === 'maltid' ? `${matur}${i}${ferd}` : ham === 'kort' ? `k${valid}${leit?.n}` : 'p'} blad={ham === 'maltid' ? maltid : ham === 'kort' ? kort : <Prof spurningar={SPURN} />}>
-      {ham === 'maltid' && M ? <Strigi key={matur} horn={BYRJUN} hlidrun={0.12} ljomi={0.35} lysing="Fæða ferðast um meltingarveginn"><Suspense fallback={null}><Maltid matur={matur!} stod={(s ?? M.s.at(-1)!).s} ferd={ferd || lok} brot={(s ?? M.s.at(-1)!).brot} onKomid={() => setKomid(true)} /></Suspense></Strigi>
-        : <Strigi key="k" horn={KORT} hlidrun={0.1} ljomi={0.35} lysing="Meltingarfærin í líkamanum"><Suspense fallback={null}><Liffaerakort valid={leit ? (leit.svar ? h?.[1] ?? '' : '') : ham === 'kort' ? valid : ''} onVelja={smella} nofn={ham === 'kort' && !leit} /></Suspense></Strigi>}
+    <Leiksvid titill="Meltingin" heim={heim} ham={ham} hamir={[['maltid', 'Máltíðin'], ['kort', 'Líffærin'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setMatur(null); setLeit(null) }} lykill={ham === 'maltid' ? `${matur}${i}${ferd}` : ham === 'kort' ? `k${valid}${leit?.n}` : 'p'} blad={ham === 'maltid' ? maltid : ham === 'kort' ? kort : <Prof spurningar={SPURN} />}
+      stillingar={ham === 'maltid' && M && !lok ? <Staekkun matur={matur!} stod={st!} gert={gert} /> : undefined}
+      nidri={ham === 'maltid' && M && <ol className="leidarkort">{STODVAR.filter(([k]) => M.s.some((x) => x.s === k)).map(([k, t], n) => <li key={k} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={st === k && !lok} disabled={spyrja && n > i} onClick={() => fara(n)}>{t}</button></li>)}</ol>}>
+      {ham === 'maltid' && M ? <Strigi key={matur} horn={BYRJUN} hlidrun={0.06} ljomi={0.35} lysing="Fæða ferðast um meltingarveginn"><Suspense fallback={null}><Maltid matur={matur!} stod={st!} ferd={ferd || lok} brot={(s ?? M.s.at(-1)!).brot} onKomid={() => setKomid(true)} /></Suspense></Strigi>
+        : <Strigi key="k" horn={KORT} hlidrun={0.1} ljomi={0.35} lysing="Meltingarfærin í líkamanum"><Suspense fallback={null}><Liffaerakort valid={leit ? (leit.svar ? h?.[1][0] ?? '' : '') : ham === 'kort' ? valid : ''} onVelja={smella} nofn={ham === 'kort' && !leit} /></Suspense></Strigi>}
     </Leiksvid>
   )
 }
