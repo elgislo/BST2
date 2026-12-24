@@ -122,6 +122,9 @@ if vill('zolpidem'):
     A = [a for a in upp(lesa('opm_8dd2.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('R5R', 'ABU'))]; n = len(X([a for a in A if a[1] == 'ABU']))
     P = [a for a in A if a[5] or (a[1] == 'R5R' and a[2] == 'D')]; gera('zolpidem', P, lambda a: a[1] == 'R5R', hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'gaba': [a for a in A if a[1] == 'ABU']})
     v = np.array([v.co for v in D.objects['gaba'].data.vertices]); print('GABA', v[:3], [np.round(v[v[:, 0] * s > 0].mean(0), 2).tolist() for s in (-1, 1) if (v[:, 0] * s > 0).any()])
+if vill('sumatriptan'):
+    # 5-HT1B-viðtaki með dónítriptani, náskyldu triptani, og Go-próteini. Engin bygging fannst með súmatriptani.
+    A = upp(lesa('opm_6g79.pdb')); gera('sumatriptan', [a for a in A if a[2] == 'S' and (a[5] or a[1] == 'EP5')], lambda a: a[1] == 'EP5', hyrn=24000, fram=0.4, fylgja=gprot(A, 'A', 'BG'))
 if vill('diazepam'):
     # GABA-A-viðtaki með díazepami. Aðallyfið situr milli alfa- og gamma-eininga utan himnunnar (z yfir 20). Þrjú aukasæti í himnunni og mótefnabútum er sleppt.
     A = [a for a in upp(lesa('opm_6x3x.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('DZP', 'ABU'))]; hd = {k: np.mean([a[6][1] for a in A if a[1] == 'DZP' and a[2] == k]) for k in 'ACDE'}; k = max(hd, key=hd.get); print('SAETI', hd, k)
