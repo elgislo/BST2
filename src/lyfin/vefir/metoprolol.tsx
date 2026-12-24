@@ -6,18 +6,11 @@ import { Agnir } from '../../svid/Agnir'
 import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
 import { type P3, lerp, Skurdur } from './sameiginlegt/grunnur'
+import { HJH, HK, HNU, Hjartahluti } from './sameiginlegt/hjarta'
 
 /* ---------- Hjartað með og án betablokka ---------- */
-const HJH: Record<string, [string, string]> = { sleglaveggur: ['#c0453f', '#7a1f24'], vgattveggur: ['#c4605a', '#802c30'], hgattveggur: ['#b8584f', '#742a2c'], osaed: ['#e0564e', '#96282a'], lungnastofn: ['#5a78c8', '#2f4488'], lungnaslagaedar: ['#5a78c8', '#2f4488'], lungnablaaedar: ['#d8605a', '#8e2c2e'], efriholaed: ['#5570c0', '#2c4080'], nedriholaed: ['#5570c0', '#2c4080'], vkransaed: ['#ff7a62', '#b03a30'], hkransaed: ['#ff7a62', '#b03a30'], hjartablaaedar: ['#6a86d8', '#3a5098'] }
-const SLEG = new Set(['sleglaveggur', 'vkransaed', 'hkransaed', 'hjartablaaedar'])
-const HK = 4.3, HNU: P3 = [-0.36 * HK, 0.4 * HK, 0.5]
 /** Staðir viðtaka á yfirborði hjartans. */
 const HVID: P3[] = [[-1.75, 1.55, 0.75], [-1.3, 2, 0.7], [-0.55, -0.5, 2.05], [0.45, -1.15, 2.15], [1.25, -0.35, 1.95], [0.25, 0.1, 2.05], [1.35, -1.6, 1.8]]
-function Hjartahluti({ g, n, s }: { g: THREE.BufferGeometry; n: string; s: React.RefObject<{ sl: number; ga: number }> }) {
-  const e = useVef({ a: HJH[n][0], b: HJH[n][1], tid: 7, hryf: 0.012, gljai: 0.55 }), m = useRef<THREE.Mesh>(null)
-  useFrame(() => { const o = m.current; if (!o) return; const k = SLEG.has(n) ? s.current.sl : /gatt/.test(n) ? s.current.ga : -0.35 * s.current.sl; o.scale.set(1 - k, 1 - k * 0.8, 1 - k) })
-  return <mesh ref={m} geometry={g} material={e} raycast={() => null} />
-}
 const RITN = 260
 export function Slattur({ lyf }: { lyf: boolean }) {
   const g = useNet('hjarta'), gv = useNet('mark-metoprolol'), L = useMjukt(lyf ? 1 : 0, 0.7), ev = useVef({ a: '#f0a0a8', b: '#8a3440', tid: 2.4, hryf: 0.03 }), en = useVef({ a: '#e8c878', b: '#a07a34', tid: 3, hryf: 0.02, gljai: 0.5 })
