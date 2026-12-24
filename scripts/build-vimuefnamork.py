@@ -40,8 +40,9 @@ if vill('mdma'):
     A = lesa('9W8D.cif'); print('B41', sum(a[1] == 'B41' for a in A), sorted(set(a[2] for a in A if a[5])))
     A = [a for a in A if a[5] or a[1] == 'B41']; gera('mdma', leggja(A, upp(B)), lambda a: a[1] == 'B41', hyrn=24000, fram=0.4, auka=60)
 if vill('kannabis'):
-    # Kannabisviðtaki 1 úr mönnum með HU-210, sem er náskylt THC, og G-próteini, 9ERX. Lega í himnu er úr OPM fyrir 8GHV, sama prótein.
-    A = lesa('9ERX.cif'); B = upp(lesa('opm_8ghv.pdb')); telja = lambda A: {k: (sum(a[2] == k and a[0] == 'CA' for a in A), min(int(a[3]) for a in A if a[2] == k), max(int(a[3]) for a in A if a[2] == k)) for k in sorted(set(a[2] for a in A if a[5]))}
+    # Kannabisviðtaki 1 úr mönnum með HU-210 og G-próteini, 9ERX. Engin mæling er til af CB1 með THC sjálfu.
+    # HU-210 hefur sömu grind og THC og fimm atóm umfram: tvö metýl og tvö kolefni á halanum og eitt súrefni. Þau eru tekin burt og eftir stendur THC á mælda staðnum. Lega í himnu er úr OPM fyrir 8GHV, sama prótein.
+    A = [a for a in lesa('9ERX.cif') if not (a[1] == 'A1H66' and a[0] in ('C1', 'C2', 'C8', 'C9', 'O2'))]; print('THC, 23 atóm:', sum(a[1] == 'A1H66' for a in A)); B = upp(lesa('opm_8ghv.pdb')); telja = lambda A: {k: (sum(a[2] == k and a[0] == 'CA' for a in A), min(int(a[3]) for a in A if a[2] == k), max(int(a[3]) for a in A if a[2] == k)) for k in sorted(set(a[2] for a in A if a[5]))}
     print('9ERX', telja(A), '8GHV', telja(B)); er = lambda a: a[1] == 'A1H66'
     r = 'R'; V = [a for a in A if a[2] == r and a[5]]; W = leggja(V, [a for a in B if a[2] == 'D' and a[5]]); Q_, t = kabsch(X(V), X(W)); A = med(A, X(A) @ Q_ + t)
     gera('kannabis', [a for a in A if (a[2] == r and a[5]) or er(a)], er, hyrn=24000, fram=0.4, fylgja=gprot(A, 'A', 'BC'))

@@ -23,7 +23,7 @@ const BORDAD: Stod[] = [
 ]
 
 /* ---------- Sameiginleg skref ---------- */
-const VIDTAKI: Skref = { t: 'Viðtakinn', g: 'mark', lykill: [['#ffd24a', 'Efni skylt THC'], ['#7fd0ff', 'cAMP']], smatt: 'Raunveruleg bygging CB1-viðtaka úr mönnum, skorin í tvennt. Efnið á myndinni heitir HU-210. Það er náskylt THC og sest á sama stað.', st: [
+const VIDTAKI: Skref = { t: 'Viðtakinn', g: 'mark', lykill: [['#ffd24a', 'THC'], ['#7fd0ff', 'cAMP']], smatt: 'Raunveruleg bygging CB1-viðtaka úr mönnum, skorin í tvennt. Mæling með THC sjálfu er ekki til. THC er því sett á staðinn þar sem náskylt efni með sömu grind, HU-210, mældist.', st: [
   { n: AN, h: 'Viðtaki fyrir efni líkamans', x: 'Heilinn býr sjálfur til endókannabínóíð. Þau setjast á CB1-viðtaka þegar þarf að róa taugamót.', r: ['kaaftur'] },
   { n: VIMA, h: 'THC notar sama viðtaka', x: 'THC sest í viðtakann og G-prótein losnar. Minna cAMP myndast og taugaendinn sendir færri boð.', r: ['kabygg', 'kanidur'] }] }
 const BREMSAN: Skref = { t: 'Bremsan', g: 'sena', sena: 'bremsan', lykill: [['#ff9ad0', 'Boðefni'], ['#5fd0ff', 'Endókannabínóíð'], ['#a6e05a', 'THC']], smatt: 'Skýringarmynd. Sýnt er að 2 af 8 viðtökum hverfi. Mælda fækkunin var bundin við heilabörkinn.', st: [
@@ -74,7 +74,7 @@ const bordad: Vara = { id: 'bordad', n: 'Borðað', ferd: BORDAD, skref: [{ t: '
 
 export const kannabis: Efni = {
   id: 'kannabis', n: 'Kannabis', virkt: 'THC', flokkur: 'kannabis', lina: 'Reykt og borðað', leit: 'gras hass maríjúana hampur edibles spice', litur: '#a6e05a', stadir: [AN, VIMA, LANGT], vorur: [reykt, bordad],
-  mark: { skra: 'kannabis', teg: 'orvi', deyfir: true, skali: 0.72, y: 0.8, himna: 1.6, litir: ['#9a86d8', '#43306e', '#d9cff4'], n: ['CB1-viðtaki', [1.1, 1.3, 0.3], 60], inn: ['#7fd0ff', 'cAMP'], lyf: ['Efni skylt THC', -120], uti: 'Utan frumu', inni: 'Inni í taugaenda' },
+  mark: { skra: 'kannabis', teg: 'orvi', deyfir: true, skali: 0.72, y: 0.8, himna: 1.6, litir: ['#9a86d8', '#43306e', '#d9cff4'], n: ['CB1-viðtaki', [1.1, 1.3, 0.3], 60], inn: ['#7fd0ff', 'cAMP'], lyf: ['THC', -120], uti: 'Utan frumu', inni: 'Inni í taugaenda' },
   spurn: [
     { q: 'Á hvaða viðtaka sest THC í heilanum?', o: ['CB1', 'GABA-A', 'μ-viðtaka', 'Nikótínviðtaka'], x: 'CB1-viðtakar eru aðallega á taugaendum og draga úr losun boðefna.', r: ['kanidur'] },
     { q: 'Hvað er óvenjulegt við endókannabínóíð?', o: ['Þau berast öfuga leið yfir taugamótin', 'Þau eru geymd í hvatberum', 'Þau opna natríumgöng', 'Þau myndast aðeins í lifur'], x: 'Fruman sem tekur við boðunum sendir þau til baka á taugaendann.', r: ['kaaftur'] },
