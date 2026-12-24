@@ -212,3 +212,7 @@ label.styrkur input { width: 100%; }
 @media (max-width: 760px) { .appid { right: 16px; top: 76px; } }
 /* Í síma er smellt beint á heitin á líkaninu og listinn hylur þá ekki myndina. */
 @media (max-width: 759px) { .kirtlaval.breidur { display: none; } }
+
+.kedja { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; counter-reset: k; font: 15.5px/1.4 var(--texti); color: #f3dcd6; } .kedja li { counter-increment: k; display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; position: relative; } .kedja li::before { content: counter(k); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 13px/1 var(--titill); background: rgba(255,190,175,.16); color: #ffd9cf; } .kedja li:not(:last-child)::after { content: ''; position: absolute; left: 11.5px; top: 26px; bottom: -5px; width: 1px; background: rgba(255,190,175,.3); }
+.leiksvid .stodvanumer { margin: 0; font: 600 14px/1.2 var(--titill); color: #d3aea8; }
+@media (max-width: 760px) { .stodvar { display: none !important; } .kedja { font-size: 15px; gap: 5px; } }

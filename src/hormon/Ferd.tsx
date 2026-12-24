@@ -17,7 +17,7 @@ export type Fasi = 0 | 1 | 2 | 3 | 4
 const LOSUN = 1.5, BLAA = 2.6, LUNGU = 2.2, HRADI = 3
 const STADIR = ['heili', 'hals', 'halsh', 'hjarta', 'lifur', 'bris', 'nyrav', 'nyrah', 'tharmar', 'laeriv', 'laerih', 'kalfiv', 'kalfih', 'handv', 'handh', 'fotv', 'foth']
 
-class Leid {
+export class Leid {
   p: Float32Array; l: number
   constructor(pt: P3[], n = 160) {
     const q = pt.filter((a, i) => !i || Math.hypot(a[0] - pt[i - 1][0], a[1] - pt[i - 1][1], a[2] - pt[i - 1][2]) > 0.005)

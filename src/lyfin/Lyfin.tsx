@@ -6,21 +6,29 @@ import { SPURN } from './spurn'
 import { Taugamot } from '../taugar/Senur'
 import { Aras, Cox, Ferja, gefa, KM, Likami, Magaslim, Medferd, nullaKM, Sar, type Krabbalyf } from './Senur'
 import { AMF, Blodferill, Ferjur, Forlyf, Leidir, LYS, TveirDagar } from './Elvanse'
+import { AHRIF, BRAUTIR, FERDIR, KEDJUR, VERKUR, VIRKTEFNI, type Form, type Lyf } from './gogn'
+import { Ahrifakort, Ferd, FORMLITUR, Heilabrautir, hornAhrifa, hornStodvar, HORN_BRAUT, HORN_VERKUR, Verkjaleid } from './Ferdin'
 
 type Ham = 'concerta' | 'elvanse' | 'samanburdur' | 'zoloft' | 'ibufen' | 'krabbalyf' | 'prof'
-interface T { t: string; h: string; x: string; b?: string; r?: string[]; an?: [string, string, string?, string[]?] }
+/** g er ný gerð skrefs, o er númer eldri senu og ked vísar í keðju orsaka og afleiðinga. */
+interface T { t: string; h: string; x: string; b?: string; r?: string[]; an?: [string, string, string?, string[]?]; g?: 'ferd' | 'heili' | 'ahrif' | 'verkur'; o?: number; ked?: string }
+const FERD: T = { t: 'Ferðin', h: '', x: '', g: 'ferd' }, AHR: T = { t: 'Áhrifin', h: '', x: '', g: 'ahrif' }, HEILI: T = { t: 'Heilinn', h: '', x: '', g: 'heili' }
 const DOP = '#ff9ad0', SER = '#ffc24a'
 const S: Record<Exclude<Ham, 'prof'>, T[]> = {
   concerta: [
-    { t: 'Taugamótin', h: 'Dópamínið staldrar lengur við', x: 'Lyfið lokar ferjunum sem sækja dópamín aftur. Styrkurinn í taugamótabilinu hækkar og boðin verða sterkari.', r: ['volkow'], an: ['Venjuleg endurupptaka', 'Ferjur í símahnúðnum sækja dópamínið fljótt aftur. Þannig stöðvast boðið.', '234, 235'] },
-    { t: 'Ferjan', h: 'Tappi í ferjunni', x: 'Metýlfenídat er virka efnið í Concerta. Það sest í miðju dópamínferjunnar. Lyfið lokar líka noradrenalínferjunni.', r: ['volkow', 'hannestad'], an: ['Dópamínferjan', 'Próteinið situr í himnu símahnúðsins. Það flytur dópamín inn með hjálp natríumjóna.', undefined, ['wang13']] },
-    { t: 'Líkaminn', h: 'Einn dagur með Concerta', x: 'Dragðu klukkuna. Taflan losar lyfið smám saman yfir daginn.', r: ['swanson'] },
+    FERD,
+    { t: 'Taugamótin', o: 0, ked: 'dop', h: 'Dópamínið staldrar lengur við', x: 'Lyfið býr ekki til ný boð. Það magnar þau sem taugafrumurnar senda hvort sem er.', r: ['volkow'], an: ['Venjuleg endurupptaka', 'Dópamín tekur þátt í tilfinningum, ánægju og stjórn vöðva. Endurupptakan ræður hve lengi hvert boð varir.', '234, 235'] },
+    { t: 'Ferjan', o: 1, h: 'Tappi í ferjunni', x: 'Metýlfenídat er virka efnið í Concerta. Það sest í miðju dópamínferjunnar. Lyfið lokar líka noradrenalínferjunni.', r: ['volkow', 'hannestad'], an: ['Dópamínferjan', 'Próteinið situr í himnu símahnúðsins. Það flytur dópamín inn með hjálp natríumjóna.', undefined, ['wang13']] },
+    HEILI, AHR,
+    { t: 'Dagurinn', o: 2, h: 'Einn dagur með Concerta', x: 'Dragðu klukkuna. Taflan losar lyfið smám saman yfir daginn.', r: ['swanson'] },
   ],
   elvanse: [
-    { t: 'Forlyfið', h: 'Klippt í blóðinu', x: 'Ensím í rauðu blóðkorni klippir lýsínið af með hjálp vatns. Eftir verður dexamfetamín, og það er virka efnið.', r: ['pennick13', 'kammerer'], an: ['Lyfið er gleypt óvirkt', 'Elvanse inniheldur lísdexamfetamín. Það er dexamfetamín sem er fast við amínósýruna lýsín. Í þessu formi er það óvirkt.', undefined, ['wigal', 'kammerer']] },
-    { t: 'Taugamótin', h: 'Dópamín flæðir út um ferjurnar', x: 'Dexamfetamín fer inn í símahnúðinn og snýr ferjunum við. Þær flytja þá dópamín út í taugamótabilið. Endurupptakan minnkar líka.', r: ['delapena', 'sitte'], an: ['Venjuleg endurupptaka', 'Ferjur í símahnúðnum sækja dópamínið fljótt aftur. Þannig stöðvast boðið.', '234, 235'] },
-    { t: 'Ferjan', h: 'Lyfið inn, dópamín út', x: 'Dexamfetamín sest á sama stað í ferjunni og dópamín og er flutt inn. Dópamín fer þá öfuga leið út. Lyfið binst líka noradrenalínferjunni.', r: ['wang15', 'sitte', 'delapena'], an: ['Dópamínferjan', 'Próteinið situr í himnu símahnúðsins. Það flytur dópamín inn með hjálp natríumjóna.', undefined, ['wang13']] },
-    { t: 'Líkaminn', h: 'Einn dagur með Elvanse', x: '', r: ['wigal'] },
+    FERD,
+    { t: 'Forlyfið', o: 0, h: 'Klippt í blóðinu', x: 'Ensím í rauðu blóðkorni klippir lýsínið af með hjálp vatns. Eftir verður dexamfetamín, og það er virka efnið.', r: ['pennick13', 'kammerer'], an: ['Lyfið er gleypt óvirkt', 'Elvanse inniheldur lísdexamfetamín. Það er dexamfetamín sem er fast við amínósýruna lýsín. Í þessu formi er það óvirkt.', undefined, ['wigal', 'kammerer']] },
+    { t: 'Taugamótin', o: 1, ked: 'amf', h: 'Dópamín flæðir út um ferjurnar', x: 'Dópamín flæðir út þótt ekkert taugaboð komi. Lyfið hægir líka á endurupptökunni. Þetta er annað en Concerta gerir, sem lokar bara ferjunum.', r: ['delapena', 'sitte', 'childress'], an: ['Venjuleg endurupptaka', 'Dópamín tekur þátt í tilfinningum, ánægju og stjórn vöðva. Endurupptakan ræður hve lengi hvert boð varir.', '234, 235'] },
+    { t: 'Ferjan', o: 2, h: 'Lyfið inn, dópamín út', x: 'Dexamfetamín sest á sama stað í ferjunni og dópamín og er flutt inn. Dópamín fer þá öfuga leið út. Lyfið binst líka noradrenalínferjunni.', r: ['wang15', 'sitte', 'delapena'], an: ['Dópamínferjan', 'Próteinið situr í himnu símahnúðsins. Það flytur dópamín inn með hjálp natríumjóna.', undefined, ['wang13']] },
+    HEILI, AHR,
+    { t: 'Dagurinn', o: 3, h: 'Einn dagur með Elvanse', x: '', r: ['wigal'] },
   ],
   samanburdur: [
     { t: 'Ferjurnar', h: 'Tappi eða öfug ferja', x: 'Metýlfenídat lokar dópamínferjunni. Dexamfetamín fer inn um hana og fær hana til að flytja dópamín út. Í báðum tilvikum verður meira dópamín í taugamótabilinu.', r: ['volkow', 'delapena', 'sitte'] },
@@ -29,19 +37,27 @@ const S: Record<Exclude<Ham, 'prof'>, T[]> = {
     { t: 'Taflan', h: 'Hlið við hlið', x: '', r: [] },
   ],
   zoloft: [
-    { t: 'Taugamótin', h: 'Serótónínið staldrar lengur við', x: 'Zoloft er SSRI-lyf. Það hindrar endurupptöku serótóníns, svo meira af því er eftir í taugamótabilinu.', b: '234', an: ['Venjuleg endurupptaka', 'Ferjur í símahnúðnum sækja serótónín aftur. Það tengist skapi, svefni og matarlyst.', '234, 235'] },
-    { t: 'Ferjan', h: 'Sertralín í vasanum', x: 'Sertralín er virka efnið í Zoloft. Það læsir ferjunni með opið út. Serótónín kemst þá ekki inn.', r: ['wang13'], an: ['Serótónínferjan', 'Ferjan opnast út, tekur serótónín og natríum og opnast svo inn.', undefined, ['wang13']] },
-    { t: 'Vikurnar', h: 'Af hverju vikur?', x: '', r: ['blier'] },
+    FERD,
+    { t: 'Taugamótin', o: 0, ked: 'ser', h: 'Serótónínið staldrar lengur við', x: 'Zoloft er SSRI-lyf. Það hindrar sérstaklega endurupptöku serótóníns.', b: '234', an: ['Venjuleg endurupptaka', 'Serótónín tengist skapi, svefni og matarlyst. Endurupptakan ræður hve lengi hvert boð varir.', '234, 235'] },
+    { t: 'Ferjan', o: 1, h: 'Sertralín í vasanum', x: 'Sertralín er virka efnið í Zoloft. Það læsir ferjunni með opið út. Serótónín kemst þá ekki inn.', r: ['wang13'], an: ['Serótónínferjan', 'Ferjan opnast út, tekur serótónín og natríum og opnast svo inn.', undefined, ['wang13']] },
+    HEILI,
+    { t: 'Vikurnar', o: 2, h: 'Af hverju vikur?', x: '', r: ['blier'] },
+    AHR,
   ],
   ibufen: [
-    { t: 'Sárið', h: 'Minna prostaglandín', x: 'Íbúfen hindrar ensímið COX. Minna verður til af prostaglandíni, svo verkjaneminn róast og bólgan minnkar.', b: '280, 326', r: ['ouellet'], an: ['Sár kallar á prostaglandín', 'Skaddaðar frumur mynda ensímið COX-2. Það býr til prostaglandín. Það æsir verkjanema og eykur bólgu.', '280, 326', ['ouellet']] },
-    { t: 'Ensímið', h: 'Íbúprófen fyllir göngin', x: 'Lyfið sest þar sem arakídonsýran á að vera. Ekkert prostaglandín kemur út.', r: ['orlando'], an: ['COX-2 að störfum', 'Arakídonsýra úr frumuhimnunni fer inn um göng. Ensímið breytir henni og úr verður prostaglandín.', '325', ['orlando', 'ouellet']] },
-    { t: 'Maginn', h: 'Aukaverkunin', x: 'Íbúfen gerir ekki greinarmun á COX-1 og COX-2. Slímhúðin missir vörnina og sýran nær til frumnanna. Stórir skammtar til langs tíma fjórfalda um það bil hættu á blæðingu og sári.', r: ['ouellet', 'bhala'], an: ['COX-1 ver magann', 'Í maganum er COX-1 alltaf að. Það myndar prostaglandín sem tekur þátt í að vernda slímhúðina.', undefined, ['ouellet']] },
-    { t: 'Hitinn', h: 'Hiti lækkar', x: 'Lyfið minnkar prostaglandín við undirstúku. Hitastillirinn fer aftur niður á eðlilegt stig.', b: '500', an: ['Hvernig verður hiti til?', 'Átfrumur losa hitavald. Hann lætur frumur við undirstúku mynda prostaglandín sem stillir líkamshitann hærra.', '500'] },
+    FERD,
+    { t: 'Sárið', o: 0, ked: 'cox', h: 'Minna prostaglandín', x: 'Lyfið lagar ekki sárið. Það minnkar efnið sem veldur bólgunni og verknum á meðan líkaminn græðir það.', b: '280, 326', r: ['ouellet'], an: ['Sár kallar á prostaglandín', 'Prostaglandín er boðefni sem virkar á staðnum. Verkurinn og bólgan vernda svæðið.', '280, 326', ['ouellet']] },
+    { t: 'Ensímið', o: 1, h: 'Íbúprófen fyllir göngin', x: 'Lyfið sest þar sem arakídonsýran á að vera. Ekkert prostaglandín kemur út.', r: ['orlando'], an: ['COX-2 að störfum', 'Arakídonsýra úr frumuhimnunni fer inn um göng. Ensímið breytir henni og úr verður prostaglandín.', '325', ['orlando', 'ouellet']] },
+    { t: 'Verkurinn', h: '', x: '', g: 'verkur' },
+    { t: 'Maginn', o: 2, h: 'Aukaverkunin', x: 'Íbúfen gerir ekki greinarmun á COX-1 og COX-2. Slímhúðin missir vörnina og sýran nær til frumnanna. Stórir skammtar til langs tíma fjórfalda um það bil hættu á blæðingu og sári.', r: ['ouellet', 'bhala'], an: ['COX-1 ver magann', 'Í maganum er COX-1 alltaf að. Það myndar prostaglandín sem tekur þátt í að vernda slímhúðina.', undefined, ['ouellet']] },
+    { t: 'Hitinn', o: 3, h: 'Hiti lækkar', x: 'Lyfið minnkar prostaglandín við undirstúku. Hitastillirinn fer aftur niður á eðlilegt stig.', b: '500', an: ['Hvernig verður hiti til?', 'Átfrumur losa hitavald. Hann lætur frumur við undirstúku mynda prostaglandín sem stillir líkamshitann hærra.', '500'] },
+    AHR,
   ],
   krabbalyf: [
-    { t: 'Árásin', h: '', x: '' },
-    { t: 'Meðferðin', h: '', x: '' },
+    FERD,
+    { t: 'Árásin', o: 0, h: '', x: '' },
+    AHR,
+    { t: 'Meðferðin', o: 1, h: '', x: '' },
   ],
 }
 const KL: Record<Krabbalyf, { n: string; an: string; x: string; r: string[] }> = {
@@ -54,12 +70,18 @@ const TAFLA: [string, string, string, string[]][] = [
   ['Gleypt sem', 'Virkt efni í töflu', 'Óvirkt forlyf í hylki', ['schapperer', 'ermer']],
   ['Dópamínferja', 'Lokast', 'Snýst við', ['delapena']],
   ['Hraðanum ræður', 'Osmósa í töflunni', 'Ensím í rauðum blóðkornum', ['schapperer', 'pennick13']],
+  ['Fyrsta ferð um líkamann', 'Lifrin gerir mest af lyfinu óvirkt', 'Blóðkornin gera lyfið virkt', ['childress', 'arvidsson']],
   ['Virkar eftir', '1 til 2 tíma', 'um 2 tíma', ['swanson', 'wigal']],
   ['Endist í', '10 til 12 tíma', 'allt að 14 tíma', ['swanson', 'wigal']],
+  ['Helmingunartími virka efnisins', 'um 3,5 tímar', '9 til 11 tímar', ['childress']],
+  ['Fer út með þvagi', 'Mest sem óvirk ritalínsýra', 'Um 30 til 40% óbreytt', ['childress']],
   ['Þekktar aukaverkanir', 'Lystarleysi, kviðverkir, svefnvandi', 'Lystarleysi, munnþurrkur, höfuðverkur, svefnvandi', ['holmskov', 'faraone', 'wigal']],
 ]
 const HORN: Record<string, Horn> = { mot: { fra: [1.5, 2.4, 15], a: [0.2, 0.55, 0] }, ferja: { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }, cox: { fra: [1.2, 0, 13.5], a: [0.6, -0.6, 0] }, vefur: { fra: [1.2, 1.2, 15], a: [0.4, -0.5, 0] }, magi: { fra: [1.2, 1.2, 15], a: [0.3, -0.5, 0] }, lik: { fra: [1, 5.2, 12], a: [0, 4.6, 0] }, forlyf: { fra: [0.6, 0.4, 13.5], a: [0.4, 0, 0] }, tvo: { fra: [0.8, 0.5, 17], a: [0.6, 0, 0] }, hofud: { fra: [1.6, 7, 6.5], a: [0, 6.7, 0] }, aras: { fra: [0.8, 0.6, 14.5], a: [0.7, -0.35, 0] }, med: { fra: [1.4, 0.4, 16], a: [1.6, -0.5, 0] } }
 const Strengur = ({ s, i, fara }: { s: T[]; i: number; fara: (n: number) => void }) => <ol className="leidarkort">{s.map((x, n) => <li key={x.t} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{x.t}</button></li>)}</ol>
+
+const Kedja = ({ k }: { k: string[] }) => <ol className="kedja">{k.map((x) => <li key={x}>{x}</li>)}</ol>
+const FORM: Record<Form, string> = { virkt: 'Virkt lyf', ovirkt: 'Óvirkt eða minna virkt niðurbrotsefni', forlyf: 'Óvirkt forlyf', tafla: 'Virkt lyf' }
 
 function Dagslina({ k }: { k: number }) {
   const X = (h: number) => 12 + h * 19.6
@@ -78,10 +100,11 @@ function Medferdargraf() {
 }
 
 export default function Lyfin({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('concerta'), [i, setI] = useState(0), [lyf, setLyf] = useState(false), [k, setK] = useState(1), [kl, setKl] = useState(0), [vika, setVika] = useState(0), [teg, setTeg] = useState<Krabbalyf>('paklitaxel'), [, tik] = useState(0)
-  const med = ham === 'krabbalyf' && i === 1
+  const [ham, setHam] = useState<Ham>('concerta'), [i, setI] = useState(0), [lyf, setLyf] = useState(false), [k, setK] = useState(1), [kl, setKl] = useState(0), [vika, setVika] = useState(0), [teg, setTeg] = useState<Krabbalyf>('paklitaxel'), [st0, setSt0] = useState(0), [val, setVal] = useState<string | null>(null), [, tik] = useState(0)
+  const skref = ham === 'prof' ? undefined : S[ham][i], j = skref?.o ?? (skref?.g ? -1 : i), med = ham === 'krabbalyf' && j === 1
   useEffect(() => { if (!med) return; const id = setInterval(() => tik((n) => n + 1), 120); return () => clearInterval(id) }, [med])
-  const fara = (n: number) => { setI(n); setLyf(false); setK(k + 1) }
+  const fara = (n: number) => { setI(n); setLyf(false); setK(k + 1); setSt0(0); setVal(null) }
+  const Lyfjaval = ham === 'krabbalyf' && <div className="kirtlaval"><h3>Veldu lyf</h3><div>{(Object.keys(KL) as Krabbalyf[]).map((t) => <button key={t} type="button" aria-pressed={t === teg} onClick={() => { setTeg(t); setVal(null); if (j === 0) setLyf(true) }}>{KL[t].n}</button>)}</div></div>
   const Rofi = <div className="takkar" role="group" aria-label="Lyf"><button type="button" aria-pressed={!lyf} onClick={() => { setLyf(false); setK(k + 1) }}>Án lyfs</button><button type="button" aria-pressed={lyf} onClick={() => { setLyf(true); setK(k + 1) }}>Með lyfi</button></div>
   const Klukka = <label className="styrkur"><span>Klukkan {Math.floor(8 + kl)}:{kl % 1 ? '30' : '00'}</span><input type="range" min={0} max={15.5} step={0.5} value={kl} onChange={(e) => setKl(+e.target.value)} aria-label="Tími dags" /></label>
   let blad: ReactNode, sena: ReactNode, horn = HORN.mot
@@ -89,10 +112,32 @@ export default function Lyfin({ heim }: { heim: () => void }) {
   else {
     const s = S[ham][i], [h, x, b, r] = !lyf && s.an ? s.an : [s.h, s.x, s.b, s.r]
     blad = <><h2>{h}</h2>{x && <p className="meginmal">{x} <H b={b} r={r} /></p>}{s.an && Rofi}</>
-    if (ham === 'concerta' || ham === 'zoloft') {
+    if (s.ked) blad = <><h2>{h}</h2>{Rofi}<Kedja k={KEDJUR[s.ked][lyf ? 1 : 0]} /><p className="meginmal">{x} <H b={b} r={r} /></p></>
+    if (s.g) {
+      const l = (ham === 'krabbalyf' ? teg : ham) as Lyf
+      if (s.g === 'ferd') {
+        const F = FERDIR[l], n = Math.min(st0, F.length - 1), x1 = F[n], form = [...new Set([x1.fra === 'tafla' ? x1.til : x1.fra, x1.til])].filter((f) => f !== 'tafla'), beint = x1.vegur === 'heili' ? S[ham as 'concerta'].findIndex((y) => y.t === 'Taugamótin') : -1
+        horn = hornStodvar(x1); sena = <Ferd key={l} lyf={l} stodvar={F} i={n} onStod={setSt0} />
+        blad = <><p className="stodvanumer">{x1.n} · {n + 1} af {F.length}</p><h2>{x1.h}</h2><p className="meginmal">{x1.x} <H b={x1.b} r={x1.r} /></p>
+          {form.length > 0 && <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(l, f) }} />{f === 'virkt' ? VIRKTEFNI[l] : FORM[f]}</li>)}</ul>}
+          <div className="takkar"><button type="button" disabled={n === 0} onClick={() => setSt0(n - 1)}>Til baka</button>{n < F.length - 1 ? <button type="button" className="adal" onClick={() => setSt0(n + 1)}>Áfram: {F[n + 1].n}</button> : <button type="button" className="adal" onClick={() => fara(i + 1)}>Næst: {S[ham][i + 1].t}</button>}{beint > 0 && <button type="button" onClick={() => fara(beint)}>Skoða taugamótin</button>}</div>
+          <div className="valkostir i-rod stodvar">{F.map((y, m) => <button key={y.id} type="button" aria-pressed={m === n} onClick={() => setSt0(m)}>{y.n}</button>)}</div>{Lyfjaval}</>
+      } else if (s.g === 'heili') {
+        const B = BRAUTIR[l]!, b1 = B.find((y) => y.id === val) ?? B[0], tx = lyf ? b1.med : b1.an
+        horn = HORN_BRAUT; sena = <Heilabrautir brautir={B} valin={b1.id} lyf={lyf} onVelja={setVal} />
+        blad = <><h2>{tx.h}</h2><div className="valkostir i-rod">{B.map((y) => <button key={y.id} type="button" aria-pressed={y === b1} onClick={() => setVal(y.id)}>{y.n}</button>)}</div>{Rofi}<p className="meginmal">{tx.x} <H b={tx.b} r={tx.r} /></p><ul className="lykill i-rod"><li><i style={{ background: b1.litur }} />{b1.efni}</li><li><i style={{ background: '#fff6d8' }} />Taugaboð</li></ul><p className="smatt">Lega brautanna er einfölduð. Fjöldi punkta sýnir breytingu en ekki mælt magn.</p></>
+      } else if (s.g === 'verkur') {
+        const tx = lyf ? VERKUR.med : VERKUR.an
+        horn = HORN_VERKUR; sena = <Verkjaleid lyf={lyf} />; blad = <><h2>{tx.h}</h2>{Rofi}<p className="meginmal">{tx.x} <H b={tx.b} r={tx.r} /></p><p className="smatt">Fjöldi boða á myndinni er einfaldaður.</p></>
+      } else {
+        const A = AHRIF[l], a = A.find((y) => y.id === val), tx = a && (lyf ? a.med : a.an ?? { h: a.n, x: 'Hér er allt eins og það á að sér án lyfsins. Kveiktu á lyfinu til að sjá muninn.' })
+        horn = hornAhrifa(l, a?.id ?? null); sena = <Ahrifakort key={l} lyf={l} medLyfi={lyf} valid={a?.id ?? null} onVelja={setVal} />
+        blad = <><h2>{tx ? tx.h : lyf ? 'Lyfið fer víða' : 'Líkaminn án lyfsins'}</h2>{Rofi}<p className="meginmal">{tx ? <>{tx.x} <H b={tx.b} r={tx.r} /></> : lyf ? 'Merkin sýna hvað getur breyst. Smelltu á stað til að sjá af hverju.' : 'Smelltu á stað eða kveiktu á lyfinu.'}</p><div className="valkostir i-rod">{A.map((y) => <button key={y.id} type="button" aria-pressed={y === a} onClick={() => setVal(y === a ? null : y.id)}>{y.n}</button>)}</div>{Lyfjaval}<p className="smatt">Aukaverkanir koma ekki fram hjá öllum.</p></>
+      }
+    } else if (ham === 'concerta' || ham === 'zoloft') {
       const con = ham === 'concerta', c = con ? DOP : SER
-      if (i === 0) { sena = <Taugamot litur={c} ahrif={1} brottnam="upptaka" hindrad={lyf} keyrsla={k} />; blad = <>{blad}<div className="takkar"><button type="button" className="adal" onClick={() => setK(k + 1)}>Senda boð aftur</button></div><ul className="lykill i-rod"><li><i style={{ background: c }} />{con ? 'Dópamín' : 'Serótónín'}</li><li><i style={{ background: '#e8d24a' }} />Ferja</li>{lyf && <li><i style={{ background: '#ff4a5a' }} />Lyfið</li>}</ul></> }
-      else if (i === 1) { sena = <Ferja hver={con ? 'dat' : 'sert'} lyf={lyf} litur={c} />; horn = HORN.ferja; blad = <>{blad}<ul className="lykill i-rod"><li><i style={{ background: c }} />{con ? 'Dópamín' : 'Serótónín'}</li><li><i style={{ background: '#b98cff' }} />Jónir</li></ul><p className="smatt">Raunveruleg bygging, skorin í tvennt.</p></> }
+      if (j === 0) { sena = <Taugamot litur={c} ahrif={1} brottnam="upptaka" hindrad={lyf} keyrsla={k} />; blad = <>{blad}<div className="takkar"><button type="button" className="adal" onClick={() => setK(k + 1)}>Senda boð aftur</button></div><ul className="lykill i-rod"><li><i style={{ background: c }} />{con ? 'Dópamín' : 'Serótónín'}</li><li><i style={{ background: '#e8d24a' }} />Ferja</li>{lyf && <li><i style={{ background: '#ff4a5a' }} />Lyfið</li>}</ul></> }
+      else if (j === 1) { sena = <Ferja hver={con ? 'dat' : 'sert'} lyf={lyf} litur={c} />; horn = HORN.ferja; blad = <>{blad}<ul className="lykill i-rod"><li><i style={{ background: c }} />{con ? 'Dópamín' : 'Serótónín'}</li><li><i style={{ background: '#b98cff' }} />Jónir</li></ul><p className="smatt">Raunveruleg bygging, skorin í tvennt.</p></> }
       else if (con) {
         const v = kl >= 1 && kl <= 12
         horn = HORN.lik; sena = <Likami lysa={v ? [{ id: 'heili', texti: 'Betri athygli', hlid: 120 }, { id: 'hjarta', texti: 'Púls um 6 slögum hraðari', hlid: 120 }, { id: 'magi', texti: 'Minni matarlyst', hlid: 120 }] : [{ id: 'heili', texti: kl < 1 ? 'Lyfið er að frásogast' : 'Áhrifin dvína', hlid: 120 }]} />
@@ -102,9 +147,9 @@ export default function Lyfin({ heim }: { heim: () => void }) {
         blad = <><h2>{s.h}</h2><p className="meginmal">{vika < 1.5 ? 'Ferjan lokast strax. En aukið serótónín kveikir líka á sjálfviðtökum sem hægja á taugafrumunni. Boðin aukast því lítið.' : vika < 3.5 ? 'Sjálfviðtakarnir verða smám saman ónæmari. Taugafruman fer aftur að senda boð með eðlilegum hraða.' : 'Nú er ferjan lokuð og bremsan farin. Þetta skýrir að hluta af hverju batinn kemur seint.'} <H r={['blier']} /></p><Vikugraf v={vika} /><label className="styrkur"><span>Vika {vika.toFixed(1).replace('.', ',')}</span><input type="range" min={0} max={6} step={0.1} value={vika} onChange={(e) => setVika(+e.target.value)} aria-label="Vikur frá byrjun" /></label><p className="smatt">Einfölduð mynd. SSRI-lyf slá lyfleysu við þunglyndi að meðaltali. Kynlífsvandi, þyngdaraukning og svefntruflun eru þekktar aukaverkanir. <H r={['cipriani', 'ferguson']} /></p></>
       }
     } else if (ham === 'elvanse') {
-      if (i === 0) { horn = HORN.forlyf; sena = <Forlyf klippt={lyf} />; blad = <><h2>{h}</h2><p className="meginmal">{x} <H r={r} /></p><div className="takkar" role="group" aria-label="Staða lyfsins"><button type="button" aria-pressed={!lyf} onClick={() => setLyf(false)}>Heilt</button><button type="button" aria-pressed={lyf} onClick={() => setLyf(true)}>Klippa</button></div><ul className="lykill i-rod"><li><i style={{ background: LYS }} />Lýsín</li><li><i style={{ background: AMF }} />Dexamfetamín</li></ul><p className="smatt">Raunveruleg lögun sameindarinnar. Vetni er sleppt og ensímið er einfaldað.</p></> }
-      else if (i === 1) { sena = <Taugamot litur={DOP} ahrif={1} brottnam="upptaka" hindrad={lyf} ofug keyrsla={k} />; blad = <>{blad}<div className="takkar"><button type="button" className="adal" onClick={() => setK(k + 1)}>Senda boð aftur</button></div><ul className="lykill i-rod"><li><i style={{ background: DOP }} />Dópamín</li><li><i style={{ background: '#e8d24a' }} />Ferja</li>{lyf && <li><i style={{ background: AMF, transform: 'rotate(45deg)', borderRadius: 2 }} />Dexamfetamín</li>}</ul></> }
-      else if (i === 2) { sena = <Ferja hver="dat" lyf={lyf} ofug litur={DOP} />; horn = HORN.ferja; blad = <>{blad}<ul className="lykill i-rod"><li><i style={{ background: DOP }} />Dópamín</li><li><i style={{ background: AMF }} />Dexamfetamín</li><li><i style={{ background: '#b98cff' }} />Jónir</li></ul><p className="smatt">Raunveruleg bygging ferjunnar, skorin í tvennt. Ferð efnanna er einfölduð.</p></> }
+      if (j === 0) { horn = HORN.forlyf; sena = <Forlyf klippt={lyf} />; blad = <><h2>{h}</h2><p className="meginmal">{x} <H r={r} /></p><div className="takkar" role="group" aria-label="Staða lyfsins"><button type="button" aria-pressed={!lyf} onClick={() => setLyf(false)}>Heilt</button><button type="button" aria-pressed={lyf} onClick={() => setLyf(true)}>Klippa</button></div><ul className="lykill i-rod"><li><i style={{ background: LYS }} />Lýsín</li><li><i style={{ background: AMF }} />Dexamfetamín</li></ul><p className="smatt">Raunveruleg lögun sameindarinnar. Vetni er sleppt og ensímið er einfaldað.</p></> }
+      else if (j === 1) { sena = <Taugamot litur={DOP} ahrif={1} brottnam="upptaka" hindrad={lyf} ofug keyrsla={k} />; blad = <>{blad}<div className="takkar"><button type="button" className="adal" onClick={() => setK(k + 1)}>Senda boð aftur</button></div><ul className="lykill i-rod"><li><i style={{ background: DOP }} />Dópamín</li><li><i style={{ background: '#e8d24a' }} />Ferja</li>{lyf && <li><i style={{ background: AMF, transform: 'rotate(45deg)', borderRadius: 2 }} />Dexamfetamín</li>}</ul></> }
+      else if (j === 2) { sena = <Ferja hver="dat" lyf={lyf} ofug litur={DOP} />; horn = HORN.ferja; blad = <>{blad}<ul className="lykill i-rod"><li><i style={{ background: DOP }} />Dópamín</li><li><i style={{ background: AMF }} />Dexamfetamín</li><li><i style={{ background: '#b98cff' }} />Jónir</li></ul><p className="smatt">Raunveruleg bygging ferjunnar, skorin í tvennt. Ferð efnanna er einfölduð.</p></> }
       else {
         const v = kl >= 2 && kl <= 14
         horn = HORN.lik; sena = <Likami lysa={v ? [{ id: 'heili', texti: 'Betri athygli', hlid: 120 }, { id: 'hjarta', texti: 'Púls hækkar lítillega', hlid: 120 }, { id: 'magi', texti: 'Minni matarlyst', hlid: 120 }] : [{ id: 'heili', texti: kl < 2 ? 'Forlyfið er að klippast' : 'Áhrifin dvína', hlid: 120 }]} />
@@ -112,9 +157,9 @@ export default function Lyfin({ heim }: { heim: () => void }) {
       }
     } else if (ham === 'samanburdur') {
       horn = HORN.tvo
-      if (i === 0) { sena = <Ferjur litur={DOP} />; blad = <>{blad}<ul className="lykill i-rod"><li><i style={{ background: DOP }} />Dópamín</li><li><i style={{ background: AMF }} />Lyfið</li></ul></> }
-      else if (i === 1) { sena = <Leidir />; blad = <>{blad}<p className="meginmal">Elvanse: Klippingin í rauðu blóðkornunum ræður hve hratt virka efnið myndast. <H r={['pennick13']} /></p></> }
-      else if (i === 2) {
+      if (j === 0) { sena = <Ferjur litur={DOP} />; blad = <>{blad}<ul className="lykill i-rod"><li><i style={{ background: DOP }} />Dópamín</li><li><i style={{ background: AMF }} />Lyfið</li></ul></> }
+      else if (j === 1) { sena = <Leidir />; blad = <>{blad}<p className="meginmal">Elvanse: Klippingin í rauðu blóðkornunum ræður hve hratt virka efnið myndast. <H r={['pennick13']} /></p></> }
+      else if (j === 2) {
         const c = kl >= 1 && kl <= 12, e = kl >= 2 && kl <= 14, T = c && e ? 'Bæði lyfin virka' : c ? 'Concerta byrjar að virka' : e ? 'Elvanse virkar enn' : kl < 1 ? 'Hvorugt virkar enn' : 'Áhrifin dvína'
         horn = HORN.lik; sena = <Likami lysa={c || e ? [{ id: 'heili', texti: T, hlid: 120 }, { id: 'hjarta', texti: 'Púls hækkar lítillega', hlid: 120 }, { id: 'magi', texti: 'Minni matarlyst', hlid: 120 }] : [{ id: 'heili', texti: T, hlid: 120 }]} />
         blad = <><h2>{s.h}</h2><p className="meginmal">Concerta byrjar að virka eftir 1 til 2 tíma og endist í 10 til 12. <H r={['swanson']} /> Elvanse mældist virkt frá 2 til 14 tímum hjá fullorðnum. <H r={['wigal']} /></p><TveirDagar k={kl} />{Klukka}<p className="smatt">Tölurnar koma úr tveimur ólíkum rannsóknum, svo þær eru ekki beinn samanburður. Bæði lyfin hækka púls og blóðþrýsting lítillega að meðaltali. <H r={['mick', 'coghill']} /></p></>
@@ -123,11 +168,11 @@ export default function Lyfin({ heim }: { heim: () => void }) {
         blad = <><h2>{s.h}</h2><table className="samanburdur"><thead><tr><td /><th scope="col">Concerta</th><th scope="col">Elvanse</th></tr></thead><tbody>{TAFLA.map(([n, a, e, r1]) => <tr key={n}><th scope="row">{n} <H r={r1} /></th><td>{a}</td><td>{e}</td></tr>)}</tbody></table><p className="smatt">Samheitalyf er með sama virka efni og frumlyfið. <H r={['christians']} /> Eitt slíkt við Concerta gaf sambærilegan styrk í blóði. <H r={['schapperer']} /></p></>
       }
     } else if (ham === 'ibufen') {
-      sena = i === 0 ? <Sar lyf={lyf} /> : i === 1 ? <Cox lyf={lyf} /> : i === 2 ? <Magaslim lyf={lyf} /> : <Likami lysa={[{ id: 'undirstuka', texti: lyf ? 'Hitastillir á 37 °C' : 'Hitastillir á 39 °C', hlid: 110 }, { id: 'heili', texti: 'Heili', hlid: -90 }]} />
-      horn = [HORN.vefur, HORN.cox, HORN.magi, HORN.hofud][i]
-    } else if (i === 0) {
+      sena = j === 0 ? <Sar lyf={lyf} /> : j === 1 ? <Cox lyf={lyf} /> : j === 2 ? <Magaslim lyf={lyf} /> : <Likami lysa={[{ id: 'undirstuka', texti: lyf ? 'Hitastillir á 37 °C' : 'Hitastillir á 39 °C', hlid: 110 }, { id: 'heili', texti: 'Heili', hlid: -90 }]} />
+      horn = [HORN.vefur, HORN.cox, HORN.magi, HORN.hofud][j]
+    } else if (j === 0) {
       const L = KL[teg]; horn = HORN.aras; sena = <Aras hver={teg} lyf={lyf} />
-      blad = <><h2>{lyf ? L.n : 'Áður en lyfið kemur'}</h2><p className="meginmal">{lyf ? L.x : L.an} <H b={lyf ? undefined : '58, 59'} r={lyf ? L.r : []} /></p>{Rofi}<div className="kirtlaval"><h3>Veldu lyf</h3><div>{(Object.keys(KL) as Krabbalyf[]).map((t) => <button key={t} type="button" aria-pressed={t === teg} onClick={() => { setTeg(t); setLyf(true) }}>{KL[t].n}</button>)}</div></div></>
+      blad = <><h2>{lyf ? L.n : 'Áður en lyfið kemur'}</h2><p className="meginmal">{lyf ? L.x : L.an} <H b={lyf ? undefined : '58, 59'} r={lyf ? L.r : []} /></p>{Rofi}{Lyfjaval}</>
     } else {
       horn = HORN.med; sena = <Medferd />
       const st = KM.stada, n = KM.skammtar.length, sid = n ? KM.t - KM.skammtar[n - 1] : 99, thol = KM.R / (KM.S + KM.R)
@@ -138,7 +183,7 @@ export default function Lyfin({ heim }: { heim: () => void }) {
     }
   }
   return (
-    <Leiksvid titill="Lyfin" heim={heim} ham={ham} hamir={[['concerta', 'Concerta'], ['elvanse', 'Elvanse'], ['samanburdur', 'Samanburður'], ['zoloft', 'Zoloft'], ['ibufen', 'Íbúfen'], ['krabbalyf', 'Krabbameinslyf'], ['prof', 'Prófa mig']]} onHam={(h) => { setHam(h); fara(0); setKl(0); setVika(0) }} lykill={`${ham}${i}${lyf}${teg}`} blad={blad} nidri={ham !== 'prof' && <Strengur s={S[ham]} i={i} fara={fara} />}>
+    <Leiksvid titill="Lyfin" heim={heim} ham={ham} hamir={[['concerta', 'Concerta'], ['elvanse', 'Elvanse'], ['samanburdur', 'Samanburður'], ['zoloft', 'Zoloft'], ['ibufen', 'Íbúfen'], ['krabbalyf', 'Krabbameinslyf'], ['prof', 'Prófa mig']]} onHam={(h) => { setHam(h); fara(0); setKl(0); setVika(0) }} lykill={`${ham}${i}${lyf}${teg}${st0}${val}`} blad={blad} nidri={ham !== 'prof' && <Strengur s={S[ham]} i={i} fara={fara} />}>
       <Strigi horn={horn} hlidrun={0.1} ljomi={0.35} lysing="Þrívíddarmynd af því hvernig lyfið verkar"><Suspense fallback={null}>{sena}</Suspense></Strigi>
       <p className="heimildarlina">Fræðsla, ekki læknisráð.</p>
     </Leiksvid>

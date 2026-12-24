@@ -18,7 +18,7 @@ export type Matur = 'kolvetni' | 'protein' | 'fita' | 'samloka'
 export type Stod = 'munnur' | 'velinda' | 'magi' | 'skeifa' | 'tharmar' | 'frasog' | 'ristill'
 export const EFNI = { kolvetni: '#ffc83d', protein: '#ff6f91', fita: '#cfe88a' }
 const L = LEIDIR as unknown as { port: Record<string, P3[]> }
-const LEID: Record<Stod, { p: P3[]; d: number }> = {
+export const LEID: Record<Stod, { p: P3[]; d: number }> = {
   munnur: { p: [[0, 6.12, 1.15], [0, 6.12, 0.75], [0, 6.1, 0.45]], d: 6 },
   velinda: { p: [[0, 6.1, 0.45], [0, 5.8, 0.16], [0, 5.3, 0.03], [0, 4.75, -0.08], [0, 4.1, -0.19], [0.01, 3.5, -0.12], [0.06, 3.1, 0.02], [0.2, 2.9, 0.18]], d: 9 },
   magi: { p: [[0.2, 2.9, 0.18], [0.55, 2.88, 0.25], [0.78, 2.6, 0.35], [0.62, 2.3, 0.45]], d: 6.5 },
