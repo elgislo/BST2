@@ -169,6 +169,14 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'syking', n: 'Alvarleg sýking', kort: 'onaemi', alv: true, tala: 'Um 5 af 10.000', h: 'Sjaldgæft en algengara á sterum', x: 'Um 5 af hverjum 10.000 lögðust inn með blóðsýkingu innan 90 daga frá stuttri meðferð. Hjá öðrum voru það um 2 af 10.000. Rannsóknin sýnir tengsl, ekki örugga orsök.', r: ['sterastutt'] },
     { id: 'haett', n: 'Kortisólskortur', kort: 'nyrnahettur', alv: true, h: 'Þegar lyfinu er hætt snögglega', x: 'Þá geta nýrnahetturnar verið of seinar í gang. Fólk verður slappt, missir lystina og fær ógleði. Hættan er mest eftir stóra skammta og langa meðferð.', b: '330', r: ['predhradi'] },
   ],
+  xylometazolin: [
+    { id: 'slim', n: 'Blóð í slími', p: [0, 6.45, 0.95], tala: '10 til 26 af 100', hopur: 'Samantekt á fjórum rannsóknum á fólki með kvef.', rh: ['xylyfir'], h: 'Slímhúðin er þunn og æðarík', x: 'Rétt undir yfirborðinu liggur þétt net af háræðum. Þess vegna þarf lítið til að það blæði aðeins.', b: '431', r: ['xylyfir'] },
+    { id: 'blodnasir', n: 'Blóðnasir', p: [0, 6.45, 0.95], lyf: 3, hopur: 'Samantekt á fjórum rannsóknum á fólki með kvef.', rh: ['xylyfir'], h: 'Oftast vægar', x: 'Í samantektinni voru aukaverkanir í nefi oftast vægar og gengu fljótt yfir.', r: ['xylyfir'] },
+    { id: 'thurr', n: 'Þurrkur og sviði', p: [0, 6.45, 0.95], h: 'Slímhúðin ertist', x: 'Þurrkur, stingir og sviði í nefi eru þekkt óþægindi af lyfinu.', r: ['xylthurr'] },
+    { id: 'hofud', n: 'Höfuðverkur', p: HOFUD, lyf: 3, hopur: 'Samantekt á fjórum rannsóknum á fólki með kvef.', rh: ['xylyfir'], h: 'Kvef veldur líka höfuðverk', x: 'Ekki er hægt að sjá hvort lyfið eða kvefið olli verknum þegar tölur fyrir lyfleysu vantar.', r: ['xylyfir'] },
+    { id: 'endurkast', n: 'Stífla af lyfinu', p: [0, 6.45, 0.95], tala: 'Eftir langa notkun', h: 'Viðtakarnir hætta að svara vel', x: 'Hjá 19 heilbrigðum minnkaði loftflæðið um nefið eftir 14 daga á oxýmetazólíni, sem er náskylt lyf. Í stuttum rannsóknum á xýlómetazólíni sást þetta ekki.', r: ['oxyendur', 'xylyfir'] },
+    { id: 'eitrun', n: 'Eitrun hjá börnum', p: HOFUD, alv: true, tala: 'Einstök tilfelli', h: 'Lyfið nær þá til heilans', x: 'Þrjú þriggja ára börn fengu 40 sinnum of sterka dropa. Þau misstu meðvitund og það síðasta vaknaði eftir 20 tíma.', r: ['xyleitrun'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

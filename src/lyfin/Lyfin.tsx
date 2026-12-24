@@ -13,7 +13,7 @@ import { Skapur } from './Skapur'
 import { VEFIR } from './Vefir'
 import { AUKA } from './aukaverkanir'
 import { Folk, HORN_FOLK, LYFLEYSA } from './Folk'
-import { Ahrifakort, Ferd, FORMLITUR, Heilabrautir, hornAhrifa, hornStodvar, HORN_BRAUT, HORN_VERKUR, Verkjaleid } from './Ferdin'
+import { Ahrifakort, Ferd, FORMLITUR, Heilabrautir, hornAhrifa, stadur, hornStodvar, HORN_BRAUT, HORN_VERKUR, Verkjaleid } from './Ferdin'
 
 type Ham = string
 const FERD: T = { t: 'Ferðin', h: '', x: '', g: 'ferd' }, AHR: T = { t: 'Áhrifin', h: '', x: '', g: 'ahrif' }, HEILI: T = { t: 'Heilinn', h: '', x: '', g: 'heili' }
@@ -148,16 +148,16 @@ export default function Lyfin({ heim }: { heim: () => void }) {
         const A = AUKA[l], a = A.find((y) => y.id === val) ?? A[0], K = AHRIF[l].find((y) => y.id === a.kort)?.med, tx = { h: a.h ?? K?.h, x: a.x ?? K?.x, b: a.x ? a.b : K?.b, r: a.x ? a.r : K?.r }, af = a.af ?? 100, sLyf = lyf || a.ley === undefined
         const tala = (n: number) => `${n} af ${af === 1000 ? '1.000' : af}`, nafnLyfs = ham === 'krabbalyf' ? 'Krabbalyf' : SKRA.find((y) => y.id === ham)!.n, mest = Math.max(a.lyf ?? 0, a.ley ?? 0), st = af === 1000 ? Math.max(20, mest) : mest <= 25 ? 25 : mest <= 50 ? 50 : 100
         const Stika = ({ n, t, m, onSmell }: { n: number; t: string; m: boolean; onSmell?: () => void }) => { const I = <><b>{t}</b><span>{m && a.tala ? a.tala : tala(n)}</span><i><u style={{ width: `${(n / st) * 100}%`, background: m ? LYFLITUR[l] : LYFLEYSA }} /></i></>; return onSmell ? <button type="button" aria-pressed={lyf === m} onClick={onSmell}>{I}</button> : <div>{I}</div> }
-        if (a.lyf !== undefined) { horn = HORN_FOLK; sena = <Folk key={l} a={a} lyf={sLyf} litur={LYFLITUR[l]} merki={sLyf && a.tala ? a.tala : tala(sLyf ? a.lyf : a.ley!)} /> } else { horn = hornAhrifa(l, a.kort!); sena = <Ahrifakort key={l + 'k'} lyf={l} medLyfi valid={a.kort!} merki={a.n} onVelja={() => {}} /> }
+        if (a.lyf !== undefined) { horn = HORN_FOLK; sena = <Folk key={l} a={a} lyf={sLyf} litur={LYFLITUR[l]} merki={sLyf && a.tala ? a.tala : tala(sLyf ? a.lyf : a.ley!)} /> } else { const st = a.kort ? undefined : stadur(l, a), id = a.kort ?? st?.id ?? null; horn = hornAhrifa(l, id); sena = <Ahrifakort key={l + 'k'} lyf={l} medLyfi valid={id} auka={st} merki={a.n} onVelja={() => {}} /> }
         const Flokkur = ({ alv }: { alv: boolean }) => { const F = A.filter((y) => !!y.alv === alv); return F.length > 0 && <div className="aukaval"><h3>{alv ? 'Sjaldgæft en alvarlegt' : 'Algengara'}</h3><div className="valkostir i-rod">{F.map((y) => <button key={y.id} type="button" aria-pressed={y === a} onClick={() => setVal(y.id)}>{y.n}</button>)}</div></div> }
         blad = <><h2>{tx.h}</h2>
-          {a.lyf !== undefined ? <><div className="aukastikur" role="group" aria-label="Hve margir">{a.ley !== undefined && <Stika n={a.ley} t="Lyfleysa, gervilyf" m={false} onSmell={() => setLyf(false)} />}<Stika n={a.lyf} t={a.heiti ?? nafnLyfs} m onSmell={a.ley !== undefined ? () => setLyf(true) : undefined} /></div><p className="smatt">{a.hopur} {!a.tala && "Námundað að heilu fólki."} <H r={a.rh} /></p></> : <p className="smatt">{a.tala ?? 'Engin áreiðanleg tala fannst um hve margir fá þetta'}.</p>}
+          {a.lyf !== undefined ? <><div className="aukastikur" role="group" aria-label="Hve margir">{a.ley !== undefined && <Stika n={a.ley} t="Lyfleysa, gervilyf" m={false} onSmell={() => setLyf(false)} />}<Stika n={a.lyf} t={a.heiti ?? nafnLyfs} m onSmell={a.ley !== undefined ? () => setLyf(true) : undefined} /></div><p className="smatt">{a.hopur} {!a.tala && "Námundað að heilu fólki."} <H r={a.rh} /></p></> : <p className="smatt">{a.tala ?? 'Engin áreiðanleg tala fannst um hve margir fá þetta'}. {a.rh && <>{a.hopur} <H r={a.rh} /></>}</p>}
           <p className="meginmal">{tx.x} <H b={tx.b} r={tx.r} /></p>{a.yfir && <p className="meginmal"><b>Gengur þetta yfir?</b> {a.yfir} <H r={a.ry} /></p>}
           <div className="aukaflokkar"><Flokkur alv={false} /><Flokkur alv /></div>{Lyfjaval}</>
       } else {
         const A = AHRIF[l], a = A.find((y) => y.id === val), tx = a && (lyf ? a.med : a.an ?? { h: a.n, x: 'Hér er allt eins og það á að sér án lyfsins. Kveiktu á lyfinu til að sjá muninn.' })
         horn = hornAhrifa(l, a?.id ?? null); sena = <Ahrifakort key={l} lyf={l} medLyfi={lyf} valid={a?.id ?? null} onVelja={setVal} />
-        blad = <><h2>{tx ? tx.h : lyf ? 'Lyfið fer víða' : 'Líkaminn án lyfsins'}</h2>{Rofi}<p className="meginmal">{tx ? <>{tx.x} <H b={tx.b} r={tx.r} /></> : lyf ? 'Merkin sýna hvað getur breyst. Smelltu á stað til að sjá af hverju.' : 'Smelltu á stað eða kveiktu á lyfinu.'}</p><div className="valkostir i-rod">{A.map((y) => <button key={y.id} type="button" aria-pressed={y === a} onClick={() => setVal(y === a ? null : y.id)}>{y.n}</button>)}</div>{Lyfjaval}<p className="smatt">Aukaverkanir koma ekki fram hjá öllum.</p></>
+        blad = <><h2>{tx ? tx.h : lyf ? NY[ham]?.stadbundid ?? 'Lyfið fer víða' : 'Líkaminn án lyfsins'}</h2>{Rofi}<p className="meginmal">{tx ? <>{tx.x} <H b={tx.b} r={tx.r} /></> : lyf ? 'Merkin sýna hvað getur breyst. Smelltu á stað til að sjá af hverju.' : 'Smelltu á stað eða kveiktu á lyfinu.'}</p><div className="valkostir i-rod">{A.map((y) => <button key={y.id} type="button" aria-pressed={y === a} onClick={() => setVal(y === a ? null : y.id)}>{y.n}</button>)}</div>{Lyfjaval}<p className="smatt">Aukaverkanir koma ekki fram hjá öllum.</p></>
       }
     } else if (ham === 'concerta' || ham === 'zoloft') {
       const con = ham === 'concerta', c = con ? DOP : SER

@@ -98,3 +98,6 @@ if vill('prednisolon'):
     # Hormónabindihluti sykursteraviðtaka með prednisólóni. Próteinið er endurgerður forveri mannsviðtakans, stöðugri í kristal.
     A = [a for a in lesa('6W9K.pdb') if a[2] == 'A' and (a[5] or a[1] == 'TUA')]; gera('prednisolon', A, lambda a: a[1] == 'TUA', himna=False, skali=1.5, fram=0.4)
     print('TUA', X([a for a in A if a[1] == 'TUA']).std(0))
+if vill('xylometazolin'):
+    # Alfa-2A-viðtaki með oxýmetazólíni. Xýlómetazólín er sama sameind án OH-hópsins, svo súrefnið er tekið burt.
+    A = upp(lesa('opm_7ejk.pdb')); print('OXY', [a[0] for a in A if a[1] == 'J5C']); gera('xylometazolin', [a for a in A if a[2] == 'R' and (a[5] or (a[1] == 'J5C' and a[4] != 'O'))], lambda a: a[1] == 'J5C', fylgja=gprot(A, 'A', 'BG'), fram=0.4, auka=60)
