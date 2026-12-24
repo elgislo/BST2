@@ -74,10 +74,10 @@ export const SPJOLD: Spjald[] = [
   s('Nýru og jafnvægi', 'Gu 391, 392', 'Lungnasjúklingur andar of lítið. Í hvora átt fer sýrustig blóðsins og hvernig geta nýrun hjálpað?', 'pH lækkar (öndunarsúrnun), því koltvísýringur safnast upp og myndar sýru. Nýrun bæta það upp á nokkrum dögum með því að seyta H⁺ og mynda nýtt bíkarbónat út í blóðið.'),
   s('Nýru og jafnvægi', 'Gu 205, 227, 274', 'Manneskja missir mikið blóð. Hvaða svar kemur á sekúndum og hvað tekur lengri tíma?', 'Taugaviðbragð frá þrýstinemum kemur fyrst: hjartað herðir á sér og æðar þrengjast. Seinna koma hormónin, svo sem renín-angíótensín, aldósterón og ADH, sem halda í salt og vatn.'),
 
-  s('Æxlun', '553', 'Tíðahringur er 32 dagar. Hvenær varð egglosið líklega?', 'Um 18. dag. Tíminn frá egglosi að næstu blæðingum er stöðugastur, um 14 dagar. Það er fyrri hlutinn sem er misjafnlega langur.'),
-  s('Æxlun', '553', 'Egg frjóvgast. Hvernig fréttir líkaminn að hann eigi ekki að hefja blæðingar?', 'Fósturvísirinn losar hCG, sem heldur gulbúinu á lífi. Það myndar áfram prógesterón og estrógen, svo legslíman helst.'),
-  s('Æxlun', '537', 'Af hverju eru eistun utan við kviðarholið?', 'Sáðfrumur myndast og lifa best við 2 til 3 °C lægri hita en er inni í líkamanum.'),
+  s('Æxlun', 'Gu 990, 991, 998', 'Tíðahringur er 32 dagar. Hvenær varð egglosið líklega?', 'Um 18. dag. Gulbúsfasinn frá egglosi að næstu blæðingum er stöðugastur (um 14 dagar), en fyrri hlutinn er mislangur.'),
+  s('Æxlun', 'Gu 1008', 'Egg frjóvgast. Hvernig fréttir líkaminn að hann eigi ekki að hefja blæðingar?', 'Næringarhýði kímblöðrunnar losar hCG sem heldur gulbúinu á lífi. Það heldur áfram að mynda prógesterón og estrógen svo legslíman helst.'),
+  s('Æxlun', 'Gu 978', 'Af hverju eru eistun utan við kviðarholið?', 'Sáðfrumumyndunin þolir illa kjarnahita kviðarholsins; eistun þurfa að vera nokkrum gráðum svalari í pungnum.'),
   s('Æxlun', '566', 'Hver er munurinn á því hvernig eineggja og tvíeggja tvíburar verða til?', 'Tvíeggja: tvö egg losna og sín sáðfruman frjóvgar hvort. Eineggja: eitt frjóvgað egg skiptist í tvo fósturvísa með sama erfðaefni.'),
-  s('Æxlun', '580–581', 'Hvor kynfruman ræður því hvort okfruman verður XX eða XY?', 'Sáðfruman. Öll egg bera X-litning en sáðfrumur bera ýmist X eða Y.'),
-  s('Æxlun', '571', 'Naflaslagæðar bera súrefnissnautt blóð. Af hverju heita þær þá slagæðar?', 'Heitið fer eftir stefnunni, ekki súrefninu. Þær bera blóð frá hjarta fóstursins út í fylgju.'),
+  s('Æxlun', 'Al 180', 'Hvor kynfruman ræður því hvort okfruman verður XX eða XY?', 'Sáðfruman. Öll egg bera X-litning en sáðfrumur bera ýmist X- eða Y-litning.'),
+  s('Æxlun', 'Gu 1006, 1007; Gr 27', 'Naflaslagæðar bera súrefnissnautt blóð. Af hverju heita þær þá slagæðar?', 'Heitið fer eftir blóðstefnunni frá hjarta, ekki súrefnisinnihaldi. Naflaslagæðar bera blóð frá hjarta fósturs út í fylgju.'),
 ]
