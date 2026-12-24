@@ -22,16 +22,15 @@ export function Aevi({ aldur }: { aldur: number }) {
   </group>{aldur >= 12 && aldur < 50 && <Merki position={[2.9, 2.75, 0.6]} texti="Eitt egg í hverjum hring" />}<Merki position={[0, -2.55, 0.4]} texti="Eggjastokkur" flokkur="daufur" /></group>
 }
 
-const EB = braut([[6.35, -1.05, 0.35], [6.9, -1.6, 0.5], [7.5, -2.3, 0.45], [7.75, -1.75, 0.3], [8.05, -0.8, 0.22], [7.95, 0.25, 0.18], [7.3, 0.95, 0.15]])
+const EB = braut([[6.4, -1.45, 0.2], [6.75, -1.85, 0.4], [7.15, -2.3, 0.42], [7.55, -2.15, 0.3], [7.95, -1.6, 0.2], [8.3, -0.9, 0.16], [8.3, -0.2, 0.15], [8.1, 0.45, 0.15], [7.5, 1.02, 0.15]])
 /** Egglos: eggið fer úr eggjastokknum um kögrið og inn í eggjaleiðarann. */
 export function Egglos() {
   const T = useTimi(0), e = useRef<THREE.Group>(null), gler = useGler('#ffe2c8', 1.1)
   useFrame(() => { const q = e.current; if (!q) return; const u = (T.current % 9) / 8; EB.get(mjuk(0, 1, u), q.position); q.scale.setScalar(Math.min(1, u * 10, Math.max(0, 1.12 - u) * 8)); q.rotation.z = T.current })
   return <Kona egg={false} saedi={false} nofn={false}>
-    <mesh position={[6.2, -1.05, 0.06]}><torusGeometry args={[0.36, 0.09, 12, 40, 5]} /><meshPhysicalMaterial color="#f0a8a8" roughness={0.5} /></mesh><mesh position={[6.2, -1.05, 0.03]}><circleGeometry args={[0.36, 40]} /><meshPhysicalMaterial color="#b07ac0" roughness={0.5} /></mesh>
     <group ref={e}><mesh><sphereGeometry args={[0.17, 32, 24]} /><meshPhysicalMaterial color="#ffd98a" emissive="#ffb84a" emissiveIntensity={0.6} /></mesh><mesh material={gler} renderOrder={5}><sphereGeometry args={[0.23, 32, 24]} /></mesh><Agnir n={24} litur="#d9a8e6" ljos={0.2} f={(i, _t, o) => { const a = (i / 24) * 6.283; o.position.set(Math.cos(a) * 0.26, Math.sin(a) * 0.26, 0) }}><sphereGeometry args={[0.045, 10, 8]} /></Agnir></group>
-    <Agnir n={40} litur="#ffe9c4" ljos={0.5} r={0.035} f={(i, _t, o) => { const u = ((T.current % 9) / 8 - slembi(i) * 0.06) * 3.2; if (u < 0 || u > 1) return false; const a = -0.6 + (slembi(i, 1) - 0.5) * 1.5; o.position.set(6.45 + Math.cos(a) * u * 1.2, -1.15 + Math.sin(a) * u * 1.2, 0.35); o.scale.setScalar(1 - u) }} />
-    <Merki position={[5.3, -1.95, 0.1]} texti="Eggjastokkur" flokkur="daufur" /><Merki position={[6.2, -1.05, 0.2]} hlid={-60} texti="Sprungið eggbú" flokkur="lina" /><Merki position={[8.3, -2.9, 0.4]} texti="Kögur" /><Merki position={[6.4, 1.75, 0.2]} texti="Eggjaleiðari" />
+    <Agnir n={40} litur="#ffe9c4" ljos={0.5} r={0.035} f={(i, _t, o) => { const u = ((T.current % 9) / 8 - slembi(i) * 0.06) * 3.2; if (u < 0 || u > 1) return false; const a = -0.6 + (slembi(i, 1) - 0.5) * 1.5; o.position.set(6.6 + Math.cos(a) * u * 1.2, -1.5 + Math.sin(a) * u * 1.2, 0.35); o.scale.setScalar(1 - u) }} />
+    <Merki position={[4.95, -1.6, 0.2]} hlid={-90} texti="Gulbú" flokkur="lina daufur" /><Merki position={[5, -2.65, 0.1]} texti="Eggjastokkur" flokkur="daufur" /><Merki position={[6.35, -0.72, 0.3]} texti="Þroskað eggbú" /><Merki position={[8, -3.7, 0.4]} texti="Kögur" /><Merki position={[6.4, 2.1, 0.2]} texti="Eggjaleiðari" />
   </Kona>
 }
 

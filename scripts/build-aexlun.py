@@ -91,55 +91,7 @@ SR = [pt[-1], (1.75, -9.5, .2), (.95, -8.4, .45), (.7, -6.6, .6), (.95, -4.2, .7
 rofi('sadras', SR, lambda u: .17 + .08 * math.exp(-((u - .95) / .05) ** 2), 14, 12)
 print('LEID', [[round(c, 2) for c in p] for p in SR])
 
-# ---- Kona, cm. Líffærin úr kona.glb skorin í miðju. Eggjaleiðararnir eru réttir af svo skurðurinn fylgi holinu.
-K = lesa_glb(os.path.join(os.path.dirname(UT), 'kona.glb')); hol = K['eggjaleidaraholid'][0]; Z = {}
-for x, y, z in hol: Z.setdefault(round(abs(x) * 2), []).append(z)
-Z = {k: sum(v) / len(v) for k, v in Z.items()}
-def zm(x): t = abs(x) * 2; a = int(t); g = lambda k: Z.get(k, Z[min(Z, key=lambda q: abs(q - k))]); return L(g(a), g(a + 1), t - a)
-def saekja(n, retta=False):
-    v, f = K[n]; o = net('k_' + n, [(x, y, z - zm(x) + .0137) for x, y, z in v] if retta else [(x, y, z + .0137) for x, y, z in v], f); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); return o
-def jadar(o):
-    # Skurðlínur þríhyrninga við z=0, þræddar saman í lokaða ferla
-    B, v = [], [q.co for q in o.data.vertices]
-    for p in o.data.polygons:
-        i = list(p.vertices); h = []
-        for x, y in zip(i, i[1:] + i[:1]):
-            a, b = v[x], v[y]
-            if (a.z > 0) != (b.z > 0): t = a.z / (a.z - b.z); k = (min(x, y), max(x, y)); h.append((k, (a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)))
-        if len(h) == 2: B.append(h)
-    N, co = {}, {}
-    for (ka, pa), (kb, pb) in B: N.setdefault(ka, []).append(kb); N.setdefault(kb, []).append(ka); co[ka] = pa; co[kb] = pb
-    U, sed = [], set()
-    for i in sorted(N, key=lambda k: len(N[k])):
-        if i in sed: continue
-        l, k = [], i
-        while k is not None: sed.add(k); l.append(co[k]); k = next((q for q in N[k] if q not in sed), None)
-        if len(l) > 1: U.append(l)
-    d = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1]); lokid = []
-    while U:
-        l = U.pop(); b = min(((d(l[-1], q[e]), i, e) for i, q in enumerate(U) for e in (0, -1)), default=None)
-        if b and b[0] < min(d(l[0], l[-1]), .9): q = U.pop(b[1]); U.append(l + (q if b[2] == 0 else q[::-1]))
-        elif U and (c := min((d(l[0], q[e]), i, e) for i, q in enumerate(U) for e in (0, -1)))[0] < min(d(l[0], l[-1]), .9): q = U.pop(c[1]); U.append(l[::-1] + (q if c[2] == 0 else q[::-1]))
-        elif len(l) > 20: lokid.append(l)
-    return lokid
-def slett(nafn, ut, inn=[], z=0.0):
-    # Flötur milli ytri og innri ferla, þríhyrndur með götum
-    from mathutils.geometry import tessellate_polygon
-    v, f = [], []
-    fl = lambda l: sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(l, l[1:] + l[:1])) / 2
-    inni = lambda p, l: sum((a[1] > p[1]) != (b[1] > p[1]) and p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0] for a, b in zip(l, l[1:] + l[:1])) % 2 == 1
-    for l in ut:
-        g = [q for q in inn if sum(inni(p, l) for p in q) > len(q) * .5]; P = [l if fl(l) > 0 else l[::-1]] + [q if fl(q) < 0 else q[::-1] for q in g]; b = len(v); al = [p for q in P for p in q]
-        for t in tessellate_polygon([[V((*p, 0)) for p in q] for q in P]):
-            a, c, d = [al[i] for i in t]; f.append(tuple(b + i for i in (t if (c[0] - a[0]) * (d[1] - a[1]) - (c[1] - a[1]) * (d[0] - a[0]) > 0 else t[::-1])))
-        v += [(*p, z) for p in al]
-    return net(nafn, v, f)
-J = {}
-for n, retta in [('leg', 0), ('legslima', 0), ('legholid', 0), ('leggong', 0), ('leggangahol', 0), ('eggjaleidarar', 1), ('eggjaleidaraholid', 1), ('eggjastokkar', 0)]: o = saekja(n, retta); J[n] = jadar(o); skera(o); print(n, [len(l) for l in J[n]])
-slett('leg_flotur', J['leg'], J['legslima'] , .0); slett('slima_flotur', J['legslima'], J['legholid'], .012); slett('leghals_flotur', [], []) if False else None
-slett('leggong_flotur', J['leggong'], J['leggangahol'], -.01); slett('leidari_flotur', J['eggjaleidarar'], J['eggjaleidaraholid'], .006); slett('gangur_flotur', [[(x, y) for x, y in l] for l in J['eggjaleidaraholid']], [], .004); slett('stokkur_flotur', J['eggjastokkar'], [], 0)
-for n in ['k_legslima']: D.objects.remove(D.objects[n])
-o = saekja('kogur', 1); o.name = 'kogrid'
+# Æxlunarfæri konu eru í build-kven.py.
 
 # ---- Fóstur. Snýr í +x, bak í -x, z til hliða. Eining: höfuð um 1 á lengd hjá fullburða.
 def fostur(nafn, hs, bol, lim, hyrn=16000, fing=1):

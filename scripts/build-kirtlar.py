@@ -1,5 +1,5 @@
 # blender -b -P scripts/build-kirtlar.py -- <úttaksmappa>
-# Skjaldkirtill, kalkkirtlar, heiladingull með portæðum (kirtlar.glb) og innri kynfæri konu (kona.glb).
+# Skjaldkirtill, kalkkirtlar, heiladingull með portæðum (kirtlar.glb). Innri kynfæri konu eru í build-kven.py.
 # Þetta vantar í BodyParts3D. Hlutföll eru úr námsbókinni: skjaldkirtill 314, heiladingull 309, leg og eggjaleiðarar 584 til 588.
 import bpy, math, random, sys
 from mathutils import Vector, noise, Matrix
@@ -99,42 +99,3 @@ sameina('portnet', L5)
 aedanet('framaedar', fram, [((s * .02 * k, 6.8, .2), (s * .3 * k, -1, .4)) for s in (-1, 1) for k in (.4, 1.2, 2)], .0026, .005, 18, 4)
 aedanet('afturaedar', aftur, [((s * .02, 6.745, .11), (s * .2, 1, -.3)) for s in (-1, 1)], .0024, .005, 13, 3)
 vista('kirtlar.glb')
-
-# ---------- Leg, eggjaleiðarar og eggjastokkar. Eining er 1 cm, botn legs efst í y = 0. ----------
-D, C = hreint(); random.seed(8)
-def legform(nafn, w, k, hyrn=9000, hryf=[]):
-    """Snúðform: w(y) hálf breidd, k(y) hálf þykkt."""
-    v, f = [], []; N, M = 90, 72; y0, y1 = w.y
-    for i in range(N + 1):
-        t = i / N; y = L(y0, y1, .5 - .5 * math.cos(math.pi * t))
-        for j in range(M): a = j / M * 2 * math.pi; v.append((w(y) * math.cos(a), y, k(y) * math.sin(a)))
-    for i in range(N):
-        for j in range(M): a, b = i * M + j, i * M + (j + 1) % M; f.append((a, a + M, b + M, b))
-    me = D.meshes.new(nafn); me.from_pydata(v, [], f); o = D.objects.new(nafn, me); C.collection.objects.link(o); virkja(o); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=.004); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode='OBJECT'); return fraga(o, hryf, hyrn)
-class Ferill:
-    def __init__(s, P): s.P = sorted(P); s.y = (s.P[-1][0], s.P[0][0])
-    def __call__(s, y):
-        P = s.P
-        for (a, b), (c, d) in zip(P, P[1:]):
-            if a <= y <= c: t = (y - a) / (c - a); return L(b, d, t * t * (3 - 2 * t)) if 0 < P.index((a, b)) < len(P) - 2 else L(b, d, math.sqrt(max(0, 1 - (1 - t) ** 2)) if P.index((a, b)) == 0 else 1 - math.sqrt(max(0, 1 - t * t)))
-        return 0
-leg = legform('leg', Ferill([(0, 0), (-.9, 2.35), (-2, 2.3), (-3.6, 1.55), (-4.9, 1.12), (-6.3, 1.2), (-7.2, 1.1), (-7.55, .25), (-7.56, 0)]), Ferill([(0, 0), (-.9, 1.35), (-2, 1.5), (-3.6, 1.15), (-4.9, .95), (-6.3, 1.05), (-7.2, .95), (-7.55, .25), (-7.56, 0)]), 14000, [(.05, 1.1), (.02, 4)])
-legform('legslima', Ferill([(-1.12, 0), (-1.45, 1.5), (-2, 1.15), (-3.2, .62), (-4.4, .32), (-4.9, .2), (-4.92, 0)]), Ferill([(-1.12, 0), (-1.45, .3), (-2, .36), (-3.2, .32), (-4.4, .25), (-4.9, .18), (-4.92, 0)]), 6000, [(.02, 3)])
-legform('legholid', Ferill([(-1.22, 0), (-1.5, 1.3), (-2, .85), (-3.2, .36), (-4.4, .14), (-4.9, .1), (-6, .2), (-7.2, .13), (-7.6, .1), (-7.62, 0)]), Ferill([(-1.22, 0), (-1.5, .1), (-2, .12), (-3.2, .11), (-4.4, .09), (-4.9, .08), (-6, .13), (-7.2, .1), (-7.6, .1), (-7.62, 0)]), 6000)
-legg = legform('leggong', Ferill([(-5.9, 0), (-6.3, 1.35), (-7.4, 1.75), (-9, 1.5), (-12, 1.35), (-14.4, 1.2), (-14.8, .9), (-14.82, 0)]), Ferill([(-5.9, 0), (-6.3, 1.25), (-7.4, 1.4), (-9, .95), (-12, .8), (-14.4, .75), (-14.8, .6), (-14.82, 0)]), 9000, [(.06, 1.4)])
-legform('leggangahol', Ferill([(-6.35, 0), (-6.7, 1.22), (-7.6, 1.32), (-9, 1.02), (-12, .85), (-14.4, .75), (-14.95, .7), (-14.96, 0)]), Ferill([(-6.35, 0), (-6.7, 1.1), (-7.6, 1.0), (-9, .35), (-12, .25), (-14.4, .3), (-14.95, .3), (-14.96, 0)]), 6000, [(.05, 3)])
-leid = lambda s: [(s * 1.7, -1.05, 0), (s * 2.7, -.55, .1), (s * 4, .3, .2), (s * 5.4, 1.0, .2), (s * 6.9, 1.1, .1), (s * 8, .3, 0), (s * 8.1, -.9, 0), (s * 7.6, -1.75, 0)]
-vidd = lambda u: L(.24, .3, u * 2) if u < .4 else .29 + .36 * math.sin(min(1, (u - .4) / .45) * math.pi / 2)
-A, B, F, E, S = [], [], [], [], []
-for s in (-1, 1):
-    P = leid(s); a = rofi('l', P, vidd, 28, 12); fraga(a, [(.05, 1.6), (.02, 5)], 6000); A.append(a); b = rofi('h', P, lambda u: vidd(u) * (.28 + .42 * u), 18, 10, form=lambda u, w: 1 + .22 * u * math.sin(w * 6)); B.append(b)
-    e = Vector(P[-1]); t = (e - Vector((s * 8.1, -.9, 0))).normalized(); n = Vector((0, 0, 1)); m = t.cross(n)
-    F.append(rofi('t', [e - t * .35, e, e + t * .3, e + t * .5], lambda u: .62 + .45 * u * u, 30, 6, False, lambda u, w: 1 + .12 * u * math.sin(w * 7)))
-    for i in range(13):
-        w = i / 13 * 2 * math.pi; r = n * math.cos(w) + m * math.sin(w); k = .8 + random.random() * .7; F.append(rofi('f', [e + r * .6 - t * .1, e + t * .35 + r * .92, e + t * (.5 + .45 * k) + r * (1.05 + .1 * k), e + t * (.55 + .95 * k) + r * (.95 - .15 * k) + m * .15 * math.sin(i * 2.3)], lambda u: .2 * (1 - .62 * u) * (1 + .12 * math.sin(u * 14 + i)), 10, 6))
-    o = bolti('o', [(0, 0, 0, .62), (.55, .05, 0, .55), (-.55, .02, 0, .55), (.95, .03, .02, .36), (-.95, 0, 0, .36)], 1, .09, hyrn=9000, hryf=[(.13, 1.7), (.06, 4), (.02, 11)]); o.data.transform(Matrix.Translation((s * 5.4, -1.35, 0)) @ Matrix.Rotation(-s * .3, 4, 'Z')); E.append(o)
-    S.append(rofi('b', [(s * 1.95, -1.55, -.1), (s * 2.8, -1.75, -.1), (s * 3.7, -1.7, -.05), (s * 4.4, -1.6, 0)], .13, 12))
-EL, FI, EG = sameina('eggjaleidarar', A), sameina('kogur', F), None; sameina('eggjaleidaraholid', B); EG = sameina('eggjastokkar', E); sameina('stokkbond', S)
-aedanet('legaedar', leg, [((s * 1.2, -5.6, .3 * k), (s * .1, 1, .2 * k)) for s in (-1, 1) for k in (-1, 1)] + [((s * 2.2, -1.8, .3), (-s * .6, -.5, .4)) for s in (-1, 1)], .075, .17, 26, 3)
-aedanet('stokkaedar', EG, [((s * 4.6, -1.5, .3), (s, .2, .3)) for s in (-1, 1)] + [((s * 4.6, -1.5, -.3), (s, .2, -.3)) for s in (-1, 1)], .04, .09, 20, 3)
-vista('kona.glb')
