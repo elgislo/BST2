@@ -19,6 +19,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'hormon', nafn: 'Blóðsykurinn', x: 'Insúlín og glúkagon. Stýrðu brisinu í eina mínútu', hluti: ['bris'] },
     { slod: 'ensim', nafn: 'Ensím', x: 'Gefðu raunverulegum ensímum að borða', hluti: ['smatharmar', 'magi'] },
     { slod: 'varnir', nafn: 'B- og T-frumur', x: 'Hvernig þær þekkja óvininn', hluti: ['hostarkirtill', 'milta'] },
+    { slod: 'jafnvaegi', nafn: 'Jafnvægið', x: 'Raskaðu blóðþrýstingi og sýrustigi og sjáðu líkamann svara', hluti: [] },
   ] },
   { hopur: 'Þegar eitthvað bregst', k: [
     { slod: 'sjukdomar', nafn: 'Sjúkdómar', x: 'Krabbamein, alnæmi, lungnabólga, Covid og ofnæmi', hluti: ['berkjur'] },
