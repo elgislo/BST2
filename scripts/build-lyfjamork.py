@@ -80,3 +80,13 @@ if vill('metoprolol'):
 if vill('lisinopril'):
     A = [a for a in lesa('1O86.pdb') if a[2] == 'A' and (a[5] or a[1] == 'LPR')]; gera('lisinopril', A, lambda a: a[1] == 'LPR', himna=False, hyrn=24000, fram=0.4, auka=-60)
     print('LPR', X([a for a in A if a[1] == 'LPR']).std(0))
+if vill('escitalopram'):
+    A = [a for a in upp(lesa('opm_5i71.pdb')) if a[2] == 'A' and (a[5] or a[1] == '68P')]; gera('escitalopram', A, lambda a: a[1] == '68P', hyrn=24000, fram=0.4, auka=0)
+    # Spegilmyndin R: sama sameind með x snúið við. Snúningurinn leggur flata hringakerfið í R ofan á það sama í S svo hinir armarnir lendi hvor á öðrum stað.
+    p = 'src/data/mork/escitalopram.json'; d = json.load(open(p)); a = d['lyf']['a']; Q = np.array([x[1:4] for x in a]); Q -= Q.mean(0); T = [set() for _ in a]
+    for i, j in d['lyf']['t']: T[i].add(j); T[j].add(i)
+    m = next(i for i, x in enumerate(a) if x[0] == 'C' and len(T[i]) == 4 and any(a[j][0] == 'O' for j in T[i])); o = next(j for j in T[m] if a[j][0] == 'O'); c3 = next(j for j in T[o] if j != m)
+    hr = next(j for j in T[m] if a[j][0] == 'C' and T[j] & T[c3] - {m, o}); c3a = next(iter(T[hr] & T[c3] - {m, o})); h = [m, o, c3, hr, c3a]
+    leit = [j for j in T[hr] if j not in h] + [j for j in T[c3a] if j not in h]; h += leit; h += [k for j in leit for k in T[j] if k not in h and any(k in T[i] for i in leit)]
+    R0 = Q * [-1, 1, 1]; R, t = kabsch(R0[h], Q[h]); e = np.linalg.norm(R0 @ R + t - Q, axis=1); print('SPEGILL', len(a), 'atóm, hringur', len(h), 'frávik í hring', round(float(e[h].max()) * 17, 2), 'mest annars', round(float(e.max()) * 17, 2))
+    d['speg'] = {'S': [[a[i][0], *np.round(Q[i] * 17, 3).tolist()] for i in range(len(a))], 'b': [[i, j] for i, j in d['lyf']['t']], 'M': np.round(R, 4).tolist(), 't': np.round(t * 17, 3).tolist(), 'h': sorted(int(i) for i in h)}; json.dump(d, open(p, 'w'), separators=(',', ':'))

@@ -11,7 +11,7 @@ type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
 /** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
@@ -44,6 +44,7 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     {m.teg === 'orvi' && <Gprotein g={g} L={L} T={T} m={m} />}
     {m.teg === 'kjarni' && <Kjarnavidtaki L={L} T={T} m={m} lyf={lyf} />}
     {m.teg === 'blokki' && <Bodefni m={m} V={V} L={L} />}
+    {m.teg === 'sog' && <Sog m={m} V={V} L={L} />}
     {m.teg === 'ferja' && <Ferja m={m} V={V} L={L} lyf={lyf} />}
     {m.uti && <Merki position={[-2.9 / m.skali, 1.9 / m.skali, 0.4]} texti={m.uti} flokkur="daufur" />}{m.inni && <Merki position={[-2.9 / m.skali, -1.9 / m.skali, 0.4]} texti={m.inni} flokkur="daufur" />}
     <Merki position={m.n[1]} hlid={m.n[2]} texti={m.n[0]} flokkur="lina" />
@@ -97,6 +98,17 @@ function Ferja({ m, V, L, lyf }: Hluti & { lyf: boolean }) {
     <Agnir n={22} litur="#5fd0ff" ljos={0.6} f={(i, t, o) => { if (L.current < 0.05) return false; o.scale.setScalar(ferd(i, 22, t + 3, o) * L.current) }}><capsuleGeometry args={[0.085, 0.2, 8, 14]} /></Agnir>
     <Agnir n={26} litur={lyf ? '#5fd0ff' : m.inn[0]} ljos={0.5} r={0.1} f={(i, t, o) => { const inni = i % 2, k = inni ? (lyf ? 1 : 0.4) : 0.8; if (slembi(i, 7) > k) return false; o.position.set((slembi(i, 1) - 0.5) * 6.4 + 0.12 * Math.sin(t + i), inni ? -2.2 - slembi(i, 2) * 1.1 : 3 + slembi(i, 2) * 1.6, z + slembi(i, 3)); o.position.y += 0.1 * Math.cos(t * 1.3 + i) }} />
     {!lyf && <Merki position={[1.9, 3.9, z]} texti={m.inn[1]} flokkur="daufur" />}</>
+}
+/** Ferja sýgur boðefni úr taugamótunum aftur inn í taugaendann. Með lyfi situr það eftir úti. */
+function Sog({ m, V, L }: Hluti) {
+  const z = V[2] + 0.34
+  return <><Agnir n={24} litur={m.inn[0]} ljos={0.6} r={0.095} f={(i, t, o) => {
+      const u = (i / 24 + t * 0.085) % 1, x = (slembi(i, 1) - 0.5) * 4.4, y = 2.7 + slembi(i, 2) * 1.2
+      if (slembi(i, 6) < L.current * 1.02) { o.position.set(x + 0.18 * Math.sin(t * 0.9 + i), y - (i % 5 ? 0 : 0.9 * mjuk(0.1, 0.3, u) * (1 - mjuk(0.4, 0.6, u))) + 0.12 * Math.cos(t * 1.2 + i), z + slembi(i, 3) * 0.8); return }
+      const k = mjuk(0, 0.38, u), n = mjuk(0.5, 1, u); o.position.set(lerp(lerp(x, V[0], k), (slembi(i, 4) - 0.5) * 3, n * n), u < 0.5 ? lerp(y, V[1], k) : lerp(V[1], -3 - slembi(i, 5) * 0.8, n), z); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 8))
+    }} />
+    <Agnir n={46} litur={m.inn[0]} ljos={0.6} r={0.095} f={(i, t, o) => { if (slembi(i, 7) > 0.12 + 0.88 * L.current) return false; o.position.set((slembi(i, 1) - 0.5) * 8 + 0.2 * Math.sin(t * 0.8 + i), 2.75 + slembi(i, 2) * 1.7 + 0.15 * Math.cos(t * 1.1 + i), z + (slembi(i, 3) - 0.4) * 1.6) }} />
+    <Merki position={[2.4, 3.6, z]} texti={m.inn[1]} flokkur="daufur" /></>
 }
 /** Lyfið virkjar viðtakann. Þá sest G-próteinið á hann, klofnar og sendir boðið áfram inn í frumuna. */
 function Gprotein({ g, m, L, T }: { g: Record<string, THREE.BufferGeometry>; m: MarkStill; L: React.RefObject<number>; T: React.RefObject<number> }) {
