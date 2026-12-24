@@ -70,7 +70,7 @@ export function Losun({ st, m }: { st: number; m: Losunargerd }) {
 
 /* ---------- Ferlar: magn í blóði eftir tíma (nikótín og áfengi) ---------- */
 /** Lýsing á ferlum: vörur, tímaás í mínútum og fall sem gefur hlutfallslegt magn. */
-export interface Ferilgerd { V: { n: string; c: string }[]; TX: number; tikk: number[]; titill: string; f: (t: number, k: number) => number; hamark: (k: number) => number; merki: string[] }
+export interface Ferilgerd { V: { n: string; c: string }[]; TX: number; tikk: number[]; titill: string; f: (t: number, k: number) => number; hamark: (k: number) => number; merki: string[]; /** Texti við tímaásinn. Mínútur ef ekkert er gefið. */ eining?: (t: number) => string }
 const HX = (t: number, TX: number) => -3.3 + (t / TX) * 7.4, HY = (m: number) => -2 + m * 3.7
 function Ferill({ k, valid, g: G }: { k: number; valid: boolean; g: Ferilgerd }) {
   const q = G.V[k], TX = G.TX, z = 0.9 - k * 0.9, kula = useRef<THREE.Mesh>(null), efni = useRef<THREE.MeshPhysicalMaterial>(null), b = useMjukt(valid ? 1 : 0, 3)
@@ -99,7 +99,7 @@ export function Ferlar({ st, g }: { st: number; g: Ferilgerd }) {
     <group position={mjor ? [0.1, 0.5, 0] : [0.6, 0.3, 0]} rotation={[0.1, -0.18, 0]} scale={mjor ? 0.55 : 0.95}>
       {g.V.map((_, k) => <Ferill key={k} k={k} g={g} valid={k === st} />)}
       <mesh position={[HX(g.TX / 2, g.TX), -2.2, 0]} raycast={() => null}><boxGeometry args={[7.9, 0.08, 3]} /><meshPhysicalMaterial color="#3a2440" roughness={0.6} /></mesh>
-      {g.tikk.map((t) => <Merki key={t} position={[HX(t, g.TX), -2.55, 1.5]} texti={t ? `${t} mín.` : '0'} flokkur="daufur" />)}
+      {g.tikk.map((t) => <Merki key={t} position={[HX(t, g.TX), -2.55, 1.5]} texti={t ? g.eining?.(t) ?? `${t} mín.` : '0'} flokkur="daufur" />)}
       <Merki key={st} position={[HX(g.hamark(st), g.TX), HY(g.f(g.hamark(st), st)) + 0.42, 0.9 - st * 0.9]} texti={g.merki[st]} flokkur="fremst" />
       <Merki position={[HX(g.TX * 0.93, g.TX), HY(0.8), 0]} texti={g.titill} flokkur="daufur" />
     </group>
