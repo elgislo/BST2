@@ -103,7 +103,7 @@ function Bodefni({ m, V, L }: Hluti) {
       o.position.set(lerp(h[0], V[0], q) + 0.08 * Math.sin(t * 1.4 + i), lerp(h[1], V[1] + (L.current > 0.5 ? 0.6 : 0.05), q) + 0.08 * Math.cos(t * 1.7 + i), lerp(h[2], z, q)); o.rotation.set(0, 0, i + t * 0.5 * (1 - q))
     }}><capsuleGeometry args={[0.1, 0.32, 6, 14]} /></Agnir>
     <Agnir n={44} litur={m.ut![0]} ljos={0.9} f={(i, t, o) => { if (slembi(i, 6) < L.current * 0.94) return false; const u = (slembi(i) + t * 0.2) % 1, a = (slembi(i, 1) - 0.5) * 2.2; o.position.set(Math.sin(a) * (0.3 + u * 2.6), -1.9 - Math.cos(a) * u * 1.9, 0.5 + slembi(i, 2) * 0.8); o.rotation.set(t, i, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }}><octahedronGeometry args={[0.1, 0]} /></Agnir>
-    <Merki position={[2.4, 3.1, z]} texti={m.inn[1]} flokkur="daufur" />{<Merki position={[1.9, -2.7, 0.8]} texti={m.ut![1]} flokkur="daufur" />}</>
+    <Merki position={[2.5, 2.05, z]} texti={m.inn[1]} flokkur="daufur" />{<Merki position={[1.9, -2.7, 0.8]} texti={m.ut![1]} flokkur="daufur" />}</>
 }
 /** Ójafn klumpur sem líkist próteini. */
 function klumpur(r: number, fr: number) {

@@ -101,7 +101,7 @@ export function Ferd({ lyf, stodvar, i, onStod }: { lyf: Lyf; stodvar: Stod[]; i
     }} lita={(k, c) => { const br = slembi(k, 9) < (s.hlut ?? 1) && s.fra !== 'tafla' ? mjuk(uc - 0.04, uc + 0.12 + slembi(k, 8) * 0.1, U[k] + (uc === 0 ? 1 : 0)) : 0; c.copy(s.fra === 'tafla' ? C.til : C.fra).lerp(C.til, br) }} />}
     {pi && <group ref={pilla}><mesh rotation={[Math.PI / 2, 0, 0]} renderOrder={8}><capsuleGeometry args={[0.052, 0.13, 10, 24]} /><meshPhysicalMaterial color={teg === 'hylki' ? '#f4f1ea' : '#e9b3a4'} emissive={teg === 'hylki' ? '#8fa8e8' : '#c8604c'} emissiveIntensity={0.35} roughness={0.3} clearcoat={1} depthTest={false} transparent /></mesh>{teg === 'hylki' && <mesh position={[0, 0, 0.05]} rotation={[Math.PI / 2, 0, 0]} renderOrder={9}><capsuleGeometry args={[0.055, 0.05, 10, 24]} /><meshPhysicalMaterial color="#3f7fd8" emissive="#3f7fd8" emissiveIntensity={0.4} depthTest={false} transparent /></mesh>}</group>}
     {s.vegur === 'hne' && <Bolga p={[0.82, -4.5, 0.05]} s={0.6} />}
-    <Merki position={v.p} hlid={v.hl} texti={HEITI[s.vegur]} flokkur="lina fremst" />
+    <Merki position={v.p} hlid={v.hl} texti={s.merki ?? HEITI[s.vegur]} flokkur="lina fremst" />
     {v.auka?.map((x) => <Merki key={x.t + s.vegur} position={x.p} hlid={x.hl} texti={x.t} flokkur="lina daufur" />)}
     {innerWidth >= 760 && stodvar.map((x, k) => k !== i && x.vegur !== s.vegur && ['magi', 'tharmar', 'lifur', 'lifurslag', 'nyru', 'gall'].includes(s.vegur) && Math.abs(VEGIR[x.vegur].p[1] - v.p[1]) > 0.9 ? <Merki key={x.id + 'k'} position={VEGIR[x.vegur].p} hlid={VEGIR[x.vegur].hl * 0.6} texti={HEITI[x.vegur]} flokkur="lina daufur" onSmell={() => onStod(k)} /> : null)}
   </group>

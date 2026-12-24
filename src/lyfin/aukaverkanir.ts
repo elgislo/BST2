@@ -89,6 +89,12 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'gattatif', n: 'Gáttatif', p: [0.25, 3.8, 0.9], lyf: 5, alv: true, hopur: '21.035 manns á lyfinu, frá 2012 til 2019. Enginn hópur án lyfsins.', rh: ['kravchenko'], h: 'Hjartað missir taktinn', x: 'Gáttir hjartans slá þá óreglulega. Hættan var meiri hjá þeim sem voru með mest af T4 í blóðinu. Talan segir hve margir greindust en sannar ekki að lyfið sé orsökin.', r: ['kravchenko'] },
     { id: 'bein', n: 'Beinþynning', kort: 'bein', alv: true },
   ],
+  losartan: [
+    { id: 'kalium', n: 'Of mikið kalíum', p: [0.72, 1.8, 0.6], ley: 23, lyf: 38, hopur: 'Fólk með sykursýki 2 og nýrnaskaða, eftir 6 mánuði.', rh: ['miao'], h: 'Aldósterón losar kalíum út', x: 'Lyfið minnkar aldósterón og þá verður meira kalíum eftir í blóðinu. Veik nýru ráða verr við það. Í rannsókninni taldist 5,0 mmól/l eða meira of mikið.', b: '322', r: ['miao'] },
+    { id: 'hosti', n: 'Hósti', p: [0.05, 5, 0.6], lyf: 18, hopur: '84 eldri með háþrýsting sem allir höfðu áður fengið hósta af ACE-hemli. Á þvagræsilyfi voru þetta 21 af 100.', rh: ['chan97'], h: 'Hóstinn fylgir öðrum lyfjaflokki', x: 'Sama fólk fékk nær alltaf hósta á ACE-hemlinum lísínópríl, eða 97 af 100. ACE brýtur líka niður efnið bradýkínín. Þegar ensímið er stöðvað safnast það upp og er talið valda hóstanum.', r: ['chan97', 'alharbi'] },
+    { id: 'svimi', n: 'Svimi og höfuðverkur', kort: 'svimi' },
+    { id: 'fostur', n: 'Fósturskaði', kort: 'fostur', alv: true },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },

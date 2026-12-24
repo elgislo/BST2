@@ -5,7 +5,7 @@ export type Lyf = string
 export type Form = 'virkt' | 'ovirkt' | 'forlyf' | 'tafla'
 export interface Texti { h: string; x: string; b?: string; r?: string[] }
 /** Stöð á ferð lyfsins. vegur vísar í leiðir í Ferdin.tsx. hlut segir hve stór hluti breytist úr fra í til á leiðinni. */
-export interface Stod extends Texti { id: string; n: string; vegur: string; fra: Form; til: Form; hlut?: number; lif: string[] }
+export interface Stod extends Texti { id: string; n: string; vegur: string; fra: Form; til: Form; hlut?: number; lif: string[]; /** Nafn á staðnum ef heiti leiðarinnar passar ekki. */ merki?: string }
 export const LYFLITUR: Record<Lyf, string> = { concerta: '#ff6a78', elvanse: '#ffd24a', zoloft: '#ff5a8a', ibufen: '#ff7a9a', paklitaxel: '#5ff0e0', cisplatin: '#cfe2ff', doxorubisin: '#ff6a3a' }
 export const VIRKTEFNI: Record<Lyf, string> = { concerta: 'Metýlfenídat', elvanse: 'Dexamfetamín', zoloft: 'Sertralín', ibufen: 'Íbúprófen', paklitaxel: 'Paklítaxel', cisplatin: 'Cisplatín', doxorubisin: 'Doxórúbisín' }
 
