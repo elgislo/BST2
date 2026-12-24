@@ -107,6 +107,11 @@ if vill('dolutegravir'):
     # Integrasi HIV-1 á endum veiru-DNA með dólútegravíri. Sýnt er annað af tveimur eins sætum lyfsins.
     A = lesa('8FN7.cif'); kj = lambda c: [a for a in A if a[2] == c]; print({c: (len(kj(c)), kj(c)[0][1]) for c in sorted({a[2] for a in A})}); l = sorted({(a[2], a[3]) for a in A if a[1] == 'DLU'}); dna = [a for a in A if a[1] in ('DA', 'DC', 'DG', 'DT')]
     gera('dolutegravir', [a for a in A if (a[5] and a not in dna) or (a[1] == 'DLU' and (a[2], a[3]) == l[0])], lambda a: a[1] == 'DLU', himna=False, hyrn=24000, skali=0.8, fram=0.6, auka=72, fylgja={'dna': dna})
+if vill('ondansetron'):
+    # 5-HT3A-viðtaki úr mús með ondansetróni. Fimm eins einingar mynda göng í miðjunni og lyfið situr milli tveggja þeirra. Fjögur aukasæti eru tóm hér.
+    A = [a for a in upp(lesa('opm_6w1m.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] == 'S87')]; er = lambda a: a[1] == 'S87' and a[2] == 'A'
+    gera('ondansetron', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-112, skali=0.8, fylgja={'mitt': [a for a in A if a[5] and a[0] == 'CA' and abs(a[6][2]) < 8]})
+    v = np.array([v.co for v in D.objects['mitt'].data.vertices]); print('MITT', np.round(v.mean(0), 2).tolist()); D.objects.remove(D.objects['mitt'])
 if vill('fingolimod'):
     # S1P1-viðtaki úr mönnum með virka formi fingólímóðs og Gi-próteini. Mótefnisbúturinn (keðja E) var hjálpartæki í tilrauninni.
     A = upp(lesa('opm_7eo2.pdb')); gera('fingolimod', [a for a in A if a[2] == 'A' and (a[5] or a[1] == 'J89')], lambda a: a[1] == 'J89', auka=-40, fylgja=gprot(A, 'B', 'CD'))
