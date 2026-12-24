@@ -25,34 +25,34 @@ export default function Himna({ heim }: { heim: () => void }) {
   const blad: Record<Leid, ReactNode> = {
     einfalt: (
       <><h2>Beint í gegnum fituna</h2>
-        <p className="meginmal">Fituleysanleg efni eins og súrefni og koltvísýringur flæða milli lípíðanna, frá hærri styrk til lægri. Það kostar frumuna enga orku. <H b="43" /></p>
+        <p className="meginmal">Fituleysanlegar sameindir eins og súrefni og koltvísýringur smjúga beint í gegnum tvöfalda fitulagið, undan styrkfallanda. Það er óvirkur flutningur og kostar enga orku. <H b="Gu 18, 46; Al 387" /></p>
         <Lykill a={[[L.o2, 'Súrefni'], [L.co2, 'Koltvísýringur']]} /></>),
     gong: (
       <><h2>Göng með hliði</h2>
-        <p className="meginmal">Jónir komast ekki gegnum fituna. Þær fara um göng sem hleypa ákveðinni jón í gegn, undan styrkfallanda. Hér er K⁺, sem meira er af inni í frumunni. <H b="42, 44, 46" /></p>
+        <p className="meginmal">Hlaðnar jónir komast ekki gegnum fituna og þurfa sérhæfð jónagöng sem opnast og lokast með hliði. K⁺ er 10 til 30 sinnum styrkara inni í frumunni og streymir því út þegar hliðið opnast. <H b="Al 387, 392; Gu 46" /></p>
         <Lykill a={[[L.k, 'Kalíumjónir, K⁺']]} />
         <div className="takkar"><button type="button" className="adal" onClick={() => velja({ hlid: !s.hlid })}>{s.hlid ? 'Loka hliðinu' : 'Opna hliðið'}</button></div></>),
     ferja: (
       <><h2>Glúkósi fær far</h2>
-        <p className="meginmal">Glúkósi binst ferjupróteini utan á himnunni. Próteinið breytir um lögun og sleppir honum inn. Insúlín fjölgar þessum próteinum í himnu ákveðinna frumna. <H b="44–45" /></p>
+        <p className="meginmal">Glúkósi og flestar amínósýrur komast inn með auðvelduðu flæði: sameindin binst ferjupróteini sem skiptir um lögun og sleppir henni hinum megin. Insúlín getur aukið glúkósaflutning um GLUT4 allt að 10 til 20-falt. <H b="Gu 49, 50" /></p>
         <Lykill a={[[L.glu, 'Glúkósi']]} />
         <div className="takkar"><button type="button" className="adal" onClick={() => velja({ insulin: !s.insulin })}>{s.insulin ? 'Taka insúlín' : 'Bæta við insúlíni'}</button></div></>),
     osmosa: (
       <><h2>{s.lausn === 0 ? 'Jafnseltin lausn' : s.lausn === -1 ? 'Undirseltin lausn' : 'Yfirseltin lausn'}</h2>
-        <p className="meginmal">{s.lausn === 0 ? 'Í 0,9% saltlausn fer jafnmikið vatn inn og út. Rauða blóðkornið heldur lögun sinni.' : s.lausn === -1 ? 'Minna er af uppleystum efnum utan við kornið en inni í því. Vatn fer hraðar inn en út, kornið þenst og springur að lokum (hemolysis).' : 'Meira er af uppleystum efnum utan við kornið en inni í því. Kornið tapar vatni hraðar en það fær og krumpast (crenation).'} <H b="45–46" /></p>
+        <p className="meginmal">{s.lausn === 0 ? 'Í jafnseltinni lausn (0,9% NaCl) er vatnsstyrkurinn jafn beggja vegna himnunnar og rauða blóðkornið hvorki bólgnar né skreppur saman.' : s.lausn === -1 ? 'Í undirseltinni lausn (<0,9% NaCl) er lægri styrkur ógegndræpra efna úti. Vatn streymir inn í kornið svo það þenst út og getur sprungið (blóðrof).' : 'Í yfirseltinni lausn (>0,9% NaCl) er hærri styrkur uppleystra efna úti. Vatn streymir út úr korninu svo það skreppur saman og krumpast.'} <H b="Gu 292" /></p>
         <Lykill a={[[L.vatn, 'Vatn']]} />
         <div className="takkar">{LAUSNIR.map(([v, t]) => <button key={v} type="button" aria-pressed={s.lausn === v} onClick={() => velja({ lausn: v })}>{t}</button>)}</div></>),
     daela: (
       <><h2>Dælt á móti straumnum</h2>
-        <p className="meginmal">Dælan heldur Na⁺ lágu og K⁺ háu inni í frumunni. Dæmigerð fruma notar um 40% af ATP sínu í virkan flutning. <H b="46–47" /></p>
+        <p className="meginmal">Na⁺-K⁺ dælan vinnur eins og austursdæla á móti styrkhallanum með ATP-orku. Hún dælir þremur Na⁺ út fyrir tvær K⁺ inn, heldur Na⁺ 10–30× lægra inni og skapar neikvæða spennu inni í frumunni. <H b="Al 391, 392; Gu 53, 54" /></p>
         <Daeluskref /><Lykill a={[[L.na, 'Natríumjónir, Na⁺'], [L.k, 'Kalíumjónir, K⁺'], [L.pi, 'Fosfat']]} /></>),
     inn: (
       <><h2>Fruman drekkur</h2>
-        <p className="meginmal">Himnan leggst inn á við og lokast um dropa af utanfrumuvökva. Blaðran losnar af og rennur saman við leysikorn. Þetta heitir frumudrykkja. Agnaát er önnur gerð innfrymunar. Þá tekur fruman inn stórar agnir, til dæmis bakteríur. <H b="47" /></p>
+        <p className="meginmal">Í frumudrykkju (pinocytosis) leggst himnan inn á við og klemmir af örsmáa bólu (100–200 nm) með vökva og stórum sameindum sem renna til leysikorna. Í agnaáti (phagocytosis) gleypir fruman stórar agnir eins og bakteríur. <H b="Gu 18, 19; Al 20, 516" /></p>
         <Lykill a={[[L.vatn, 'Efni í utanfrumuvökva']]} /></>),
     ut: (
       <><h2>Fruman seytir</h2>
-        <p className="meginmal">Seytiblaðra rennur saman við frumuhimnuna og losar innihaldið út. Þannig losa frumur meltingarensím, hormón og taugaboðefni. <H b="48" /></p>
+        <p className="meginmal">Seytibóla rennur saman við frumuhimnuna og losar innihaldið út í utanfrumuvökvann. Þannig seytir fruman hormónum, meltingarensímum og taugaboðefnum, og bætir um leið nýrri himnu við yfirborðið. <H b="Al 21, 515" /></p>
         <Lykill a={[[L.bodefni, 'Efni sem er seytt']]} /></>),
   }
   return (

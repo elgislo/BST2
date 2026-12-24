@@ -11,28 +11,28 @@ type Ham = 'mitosa' | 'meiosa' | 'kyn' | 'saman' | 'prof'
 const HAMIR: [Ham, string][] = [['mitosa', 'Mítósa'], ['meiosa', 'Meiósa'], ['kyn', 'Búa til kynfrumur'], ['saman', 'Mítósa eða meiósa'], ['prof', 'Prófa mig']]
 
 const MIT_FASAR: { t: string; fra: number; x: string }[] = [
-  { t: 'Interfasi', fra: 0, x: 'Fruman er ekki að skipta sér. Hún vex og afritar DNA-ið. Erfðaefnið sést sem flækja af litni innan kjarnahjúps.' },
-  { t: 'Prófasi', fra: 0.16, x: 'Litnið þéttist í litninga, hvern úr tveimur systurlitningsþráðum. Spóla myndast milli geislaskautanna og ýtir þeim hvoru að sínum enda. Loks leysast kjarnakorn og kjarnahjúpur upp.' },
-  { t: 'Metafasi', fra: 0.44, x: 'Þráðhöft litninganna raðast nákvæmlega í miðju spólunnar. Sú slétta heitir metafasaplata.' },
-  { t: 'Anafasi', fra: 0.57, x: 'Þráðhöftin klofna og systurlitningsþræðirnir dragast hvor að sínum enda. Spólan togar í þráðhaftið sjálft og því bognar litningurinn í V. Seint í anafasa fer umfrymið að skiptast.' },
-  { t: 'Telófasi', fra: 0.74, x: 'Litningarnir rakna upp í litni. Nýr kjarnahjúpur myndast um hvort safn, kjarnakorn birtast og spólan leysist upp.' },
-  { t: 'Tvær frumur', fra: 0.92, x: 'Örþræðir í skorunni hertu að uns umfrymið skiptist í tvennt. Frumurnar tvær hafa eins litninga.' },
+  { t: 'Interfasi', fra: 0, x: 'Fruman vex, afritar DNA sitt og tvöfaldar geislaskautið. Litningarnir eru óþéttir innan kjarnahjúpsins svo hægt er að lesa genin.' },
+  { t: 'Prófasi', fra: 0.16, x: 'Afritaðir litningar (tveir systurlitningsþræðir tengdir með cohesin-próteinum) þéttast. Örpípluspóla myndast frá geislaskautunum tveimur og kjarnahjúpurinn rofnar síðan í lokaupphafi svo spólan nái til litninganna.' },
+  { t: 'Metafasi', fra: 0.44, x: 'Spóluþræðir frá gagnstæðum endum festast á þráðhöft systurlitningsþráðanna og toga þá á nákvæma miðlínu frumunnar. Spennan staðfestir að allt sé rétt fest áður en skipt er.' },
+  { t: 'Anafasi', fra: 0.57, x: 'Cohesin-tengin eru klippt í sundur samtímis. Systurlitningsþræðirnir skiljast að, spóluþræðirnir styttast og skautin færast fjær hvort öðru svo hvort safn dregst að sínum enda.' },
+  { t: 'Telófasi', fra: 0.74, x: 'Bæði litningasöfnin eru komin að skautunum. Nýr kjarnahjúpur lokast um hvorn kjarna og samdráttarhringur úr aktíni og mýósíni byrjar að myndast undir frumuhimnunni.' },
+  { t: 'Tvær frumur', fra: 0.92, x: 'Samdráttarhringurinn herðir að um miðjuna og klýfur umfrymið í tvennt. Eftir standa tvær erfðafræðilega eins tvílitna dótturfrumur.' },
 ]
 const MEI_FASAR: { t: string; s: string; fra: number; x: string; b: string }[] = [
-  { t: 'Interfasi', s: 'Interfasi', fra: 0, x: 'DNA-ið er afritað. Hver litningur verður tveir eins systurlitningsþræðir. Fruman er tvílitna, 2n.', b: '539' },
-  { t: 'Prófasi I', s: 'Pró I', fra: 0.07, x: 'Samstæðir litningar parast, annar frá móður og hinn frá föður. Þræðir þeirra skiptast á bútum. Það heitir víxlun og gerist ekki í mítósu.', b: '539' },
-  { t: 'Metafasi I', s: 'Meta I', fra: 0.3, x: 'Pörin raðast á miðjuna, samstæðir litningar hlið við hlið. Í mítósu raðast stakir litningar.', b: '539' },
-  { t: 'Anafasi I', s: 'Ana I', fra: 0.38, x: 'Pörin skiljast að. Systurlitningsþræðirnir hanga áfram saman á þráðhaftinu. Hér helmingast litningafjöldinn.', b: '539' },
-  { t: 'Telófasi I', s: 'Teló I', fra: 0.49, x: 'Frumurnar verða tvær og hvor er einlitna, n. Hver litningur er samt enn úr tveimur þráðum.', b: '539' },
-  { t: 'Prófasi II', s: 'Pró II', fra: 0.59, x: 'Seinni skiptingin hefst í báðum frumunum. Hún líkist mítósu.', b: '539' },
-  { t: 'Metafasi II', s: 'Meta II', fra: 0.66, x: 'Stakir litningar raðast á miðjuna í hvorri frumu.', b: '539, 540' },
-  { t: 'Anafasi II', s: 'Ana II', fra: 0.71, x: 'Þráðhöftin klofna. Nú skiljast systurlitningsþræðirnir að.', b: '539' },
-  { t: 'Telófasi II', s: 'Teló II', fra: 0.82, x: 'Kjarnahjúpur myndast um hvern hóp og frumurnar skiptast.', b: '539, 540' },
-  { t: 'Fjórar frumur', s: 'Fjórar', fra: 0.94, x: 'Allar eru einlitna og engar tvær eins. Hjá manni hefur hver þeirra 23 litninga.', b: '537, 539' },
+  { t: 'Interfasi', s: 'Interfasi', fra: 0, x: 'DNA er afritað einu sinni áður en tvær skiptingar hefjast. Hver litningur er nú úr tveimur eins systurlitningsþráðum og fruman er tvílitna (2n).', b: 'Al 650, 651' },
+  { t: 'Prófasi I', s: 'Pró I', fra: 0.07, x: 'Samstæðir litningar (einn frá móður og einn frá föður) parast og skiptast á genabútum með víxlun. Víxlstaðirnir halda parinu saman þar til spólan skilur það að.', b: 'Al 651–653' },
+  { t: 'Metafasi I', s: 'Meta I', fra: 0.3, x: 'Pör samstæðra litninga raðast hlið við hlið á miðjuna, en tilviljun ræður hvoru megin móður- og föðurlitningur snúa. Í mítósu raðast stakir litningar.', b: 'Al 650, 653' },
+  { t: 'Anafasi I', s: 'Ana I', fra: 0.38, x: 'Samstæðu litningarnir dragast hvor til síns skauts en systurlitningsþræðirnir hanga enn saman á þráðhaftinu. Hér helmingast litningafjöldinn.', b: 'Al 653, 654' },
+  { t: 'Telófasi I', s: 'Teló I', fra: 0.49, x: 'Tvær einlitna (n) dótturfrumur verða til, en hver litningur er enn úr tveimur systurlitningsþráðum. Engin ný DNA-afritun fer fram fyrir seinni skiptinguna.', b: 'Al 650, 654' },
+  { t: 'Prófasi II', s: 'Pró II', fra: 0.59, x: 'Seinni skiptingin hefst skömmu síðar í báðum frumunum án þess að DNA sé afritað aftur. Hún gengur fyrir sig eins og mítósa.', b: 'Al 654' },
+  { t: 'Metafasi II', s: 'Meta II', fra: 0.66, x: 'Stakir litningar raðast á miðju spólunnar og þráðhöft systurlitningsþráðanna tengjast gagnstæðum endum.', b: 'Al 654' },
+  { t: 'Anafasi II', s: 'Ana II', fra: 0.71, x: 'Tengin í þráðhaftinu brotna niður og nú dragast systurlitningsþræðirnir sjálfir í hvora sína dótturfrumuna.', b: 'Al 654' },
+  { t: 'Telófasi II', s: 'Teló II', fra: 0.82, x: 'Kjarnahjúpur myndast um hvert safn og frumurnar skiptast.', b: 'Al 650, 654' },
+  { t: 'Fjórar frumur', s: 'Fjórar', fra: 0.94, x: 'Útkoman eru fjórar einlitna (n) kynfrumur sem allar eru erfðafræðilega ólíkar, hver með 23 staka litninga hjá manni.', b: 'Al 647, 650' },
 ]
 const EGG: Record<number, string> = {
-  1: 'Þessi fasi hefst fyrir fæðingu. Svo bíður eggmóðurfruman þar til eftir kynþroska.', 4: 'Skiptingin er mjög ójöfn. Önnur fruman fær mestallt umfrymið, hin verður skautfruma.',
-  6: 'Hér stöðvast fruman og losnar þannig við egglos. Hún lýkur skiptingunni aðeins ef sáðfruma kemst inn.', 9: 'Eftir verður ein eggfruma og litlar skautfrumur. Fyrsta skautfruman skiptist ekki alltaf.',
+  1: 'Eggmóðurfruman stöðvast í prófasa I þegar við fæðingu og bíður þar til hormón kynþroskans vekja eggbúið.', 4: 'Meiósa I klárast rétt fyrir egglos með mjög ójafnri skiptingu: önnur fruman heldur umfryminu en hin verður fyrsta skautfruman.',
+  6: 'Eggfruman (með 23 litninga) losnar við egglos og lýkur meiósu II aðeins ef sáðfruma kemst inn í hana.', 9: 'Eftir verður ein stór, næringarrík eggfruma en afgangserfðaefnið fer út í litlar skautfrumur.',
 }
 const mitFasi = (p: number) => MIT_FASAR.reduce((r, f, i) => (p >= f.fra ? i : r), 0)
 const meiFasi = (p: number) => MEI_FASAR.reduce((r, f, i) => (p >= f.fra ? i : r), 0)
@@ -51,13 +51,13 @@ const S = (p: number, i: number, o: string[]): [Spurn, number] => [{ q: 'Hvaða 
 const T = (q: string, o: string[], x: string, b: string, p = 1): [Spurn, number] => [{ q, o, x, b }, p]
 const SP: [Spurn, number][] = [
   S(0.27, 1, ['Prófasi II', 'Metafasi I', 'Interfasi']), S(0.35, 2, ['Metafasi II', 'Anafasi I', 'Prófasi I']), S(0.45, 3, ['Anafasi II', 'Telófasi I', 'Metafasi I']), S(0.69, 6, ['Metafasi I', 'Anafasi II', 'Prófasi II']), S(0.78, 7, ['Anafasi I', 'Telófasi II', 'Metafasi II']),
-  T('Hvað skilst að í anafasa I?', ['Samstæðir litningar', 'Systurlitningsþræðir', 'Kjarnakorn', 'Deilikorn'], 'Systurlitningsþræðirnir skiljast ekki að fyrr en í anafasa II.', '539', 0.44),
-  T('Hvenær verður víxlun?', ['Í prófasa I', 'Í prófasa II', 'Í metafasa I', 'Í interfasa'], 'Víxlun verður þegar samstæðir litningar eru paraðir.', '539', 0.28),
-  T('Hve marga litninga hefur sáðfruma manns?', ['23', '46', '92', '22'], 'Kynfrumur eru einlitna. Við frjóvgun verða litningarnir aftur 46.', '537'),
-  T('Hver er útkoma mítósu?', ['Tvær eins tvílitna frumur', 'Fjórar ólíkar einlitna frumur', 'Tvær einlitna frumur', 'Fjórar eins tvílitna frumur'], 'Meiósa gefur hins vegar fjórar ólíkar einlitna frumur.', '59, 539'),
-  T('Hve margar eggfrumur verða úr einni eggmóðurfrumu?', ['Ein', 'Tvær', 'Fjórar', 'Átta'], 'Hinar verða skautfrumur. Ein sáðmóðurfruma gefur aftur á móti fjórar sáðfrumur.', '546'),
-  T('Hvenær lýkur eggfruman meiósu II?', ['Þegar sáðfruma kemst inn í hana', 'Fyrir fæðingu', 'Við egglos', 'Við kynþroska'], 'Hún byrjar á meiósu II og stöðvast þar þangað til frjóvgun verður.', '546'),
-  T('Hvað eru samstæðir litningar?', ['Litningar með sömu gen, einn frá hvoru foreldri', 'Tveir eins þræðir á sama þráðhafti', 'Litningar í tveimur systurfrumum', 'Tveir X-litningar'], 'Genin eru í sömu röð en útgáfur þeirra geta verið ólíkar. Tveir eins þræðir á sama þráðhafti eru systurlitningsþræðir.', '537', 0.28),
+  T('Hvað skilst að í anafasa I?', ['Samstæðir litningar', 'Systurlitningsþræðir', 'Kjarnakorn', 'Deilikorn'], 'Systurlitningsþræðirnir skiljast ekki að fyrr en í anafasa II.', 'Al 653, 654', 0.44),
+  T('Hvenær verður víxlun?', ['Í prófasa I', 'Í prófasa II', 'Í metafasa I', 'Í interfasa'], 'Víxlun verður þegar samstæðir litningar parast og mynda víxlstaði.', 'Al 652, 653', 0.28),
+  T('Hve marga litninga hefur sáðfruma manns?', ['23', '46', '92', '22'], 'Kynfrumur eru einlitna (n). Við frjóvgun verða litningarnir aftur 46 (2n).', 'Al 180, 647; Gu 1003'),
+  T('Hver er útkoma mítósu?', ['Tvær eins tvílitna frumur', 'Fjórar ólíkar einlitna frumur', 'Tvær einlitna frumur', 'Fjórar eins tvílitna frumur'], 'Meiósa gefur hins vegar fjórar ólíkar einlitna frumur.', 'Al 622, 650'),
+  T('Hve margar eggfrumur verða úr einni eggmóðurfrumu?', ['Ein', 'Tvær', 'Fjórar', 'Átta'], 'Hinar verða skautfrumur svo eggfruman haldi næringu og umfrymi.', 'Gu 1003; 546'),
+  T('Hvenær lýkur eggfruman meiósu II?', ['Þegar sáðfruma kemst inn í hana', 'Fyrir fæðingu', 'Við egglos', 'Við kynþroska'], 'Meiósa I klárast rétt fyrir egglos en meiósa II aðeins við frjóvgun.', 'Gu 1003; 546'),
+  T('Hvað eru samstæðir litningar?', ['Litningar með sömu gen, einn frá hvoru foreldri', 'Tveir eins þræðir á sama þráðhafti', 'Litningar í tveimur systurfrumum', 'Tveir X-litningar'], 'Annar kemur frá móður og hinn frá föður. Tveir afritaðir þræðir á sama litningi eru systurlitningsþræðir.', 'Al 180, 651', 0.28),
 ]
 const ANNAR = [['#8a5cf0', '#c05cf0'], ['#3fae5a', '#8fbe3a']]
 function Kyn({ g, hinn, staerd = 44 }: { g: number[]; hinn?: number[]; staerd?: number }) {
@@ -126,11 +126,11 @@ export default function Frumuskipting({ heim }: { heim: () => void }) {
 
   const svarad = q.svar >= 0
   const blad = ham === 'mitosa' ? (
-    <><h2>{fm.t}</h2><p className="meginmal">{fm.x} <H b="59" /></p>
-      <p className="smatt">Hér eru teiknaðir fjórir litningar svo hægt sé að fylgja þeim. Líkamsfrumur manna hafa 46. <H b="55" /></p></>
+    <><h2>{fm.t}</h2><p className="meginmal">{fm.x} <H b="Al 620–625" /></p>
+      <p className="smatt">Hér eru teiknaðir fjórir litningar svo hægt sé að fylgja þeim. Líkamsfrumur manna hafa 46. <H b="Al 180" /></p></>
   ) : ham === 'meiosa' ? (
     <><div className="valkostir i-rod" role="group" aria-label="Kynfrumur"><button type="button" aria-pressed={!egg} onClick={() => { mei.egg = false; setEgg(false) }}>Sáðfrumur</button><button type="button" aria-pressed={egg} onClick={() => { mei.egg = true; setEgg(true) }}>Eggfruma</button></div>
-      <h2>{f.t}</h2><p className="meginmal">{f.x} <H b={f.b} /></p>{egg && EGG[i] && <p className="meginmal">{EGG[i]} <H b="546" /></p>}
+      <h2>{f.t}</h2><p className="meginmal">{f.x} <H b={f.b} /></p>{egg && EGG[i] && <p className="meginmal">{EGG[i]} <H b="Gu 989, 1003" /></p>}
       <p className="smatt">Rautt og appelsínugult er frá móður, blátt og grænt frá föður. Fjórir litningar eru teiknaðir í stað 46.</p></>
   ) : ham === 'kyn' ? (
     p <= VIDMID + 0.005 ? (
@@ -140,17 +140,17 @@ export default function Frumuskipting({ heim }: { heim: () => void }) {
         <div className="takkar"><button type="button" className="adal" onClick={() => spila(true)}>Skipta frumunni</button></div>
         {fundnar.length > 0 && <div className="kynfrumur sma">{fundnar.map((g) => <Kyn key={g} g={[...g].map(Number)} staerd={30} />)}</div>}</>
     ) : !buid ? <><p className="talning">Fruman skiptist</p><h2>{f.t}</h2><p className="meginmal">{f.x} <H b={f.b} /></p></> : ok && valin ? (
-      <><h2>Okfruma, 2n</h2><div className="kynfrumur"><Kyn g={valin} hinn={ok} staerd={110} /></div><p className="meginmal">Kjarnarnir renna saman. Litningarnir eru aftur í pörum, einn frá hvoru foreldri. Hjá manni eru þeir 46. <H b="537, 546" /></p><div className="takkar"><button type="button" className="adal" onClick={() => nyKyn()}>Ný skipting</button></div></>
+      <><h2>Okfruma, 2n</h2><div className="kynfrumur"><Kyn g={valin} hinn={ok} staerd={110} /></div><p className="meginmal">Kjarnarnir renna saman. Litningarnir eru aftur í pörum, einn frá hvoru foreldri. Hjá manni eru þeir 46. <H b="Al 180, 647" /></p><div className="takkar"><button type="button" className="adal" onClick={() => nyKyn()}>Ný skipting</button></div></>
     ) : (
       <><p className="talning">{fundnar.length} af 16 gerðum fundnar</p><h2>{val.vixl[0] || val.vixl[1] ? 'Fjórar kynfrumur' : 'Tvær gerðir, tvær af hvorri'}</h2>
         <div className="kynfrumur">{nu.map((g, j) => <button key={j} type="button" aria-label={`Kynfruma ${j + 1}`} aria-pressed={valin === g} onClick={() => setValin(g)}><Kyn g={g} staerd={52} /></button>)}</div>
-        <p className="meginmal">{val.vixl[0] || val.vixl[1] ? 'Víxlunin bjó til litninga sem hvorki móðirin né faðirinn hafði.' : 'Án víxlunar eru aðeins fjórar gerðir mögulegar með tveimur pörum. Prófaðu að víxla.'} <H b="539" /></p>
+        <p className="meginmal">{val.vixl[0] || val.vixl[1] ? 'Víxlunin bjó til nýjar genasamsetningar sem hvorki móðirin né faðirinn hafði.' : 'Án víxlunar eru aðeins fjórar gerðir mögulegar með tveimur pörum. Prófaðu að víxla.'} <H b="Al 650, 652" /></p>
         <div className="takkar"><button type="button" className="adal" onClick={() => nyKyn()}>Ný skipting</button><button type="button" disabled={!valin} onClick={() => setOk([0, 1].flatMap(() => { const a = +(Math.random() < 0.5); return [a, Math.random() < 0.5 ? a : 1 - a] }))}>{valin ? 'Frjóvga þessa' : 'Veldu eina til að frjóvga'}</button></div></>
     )
   ) : ham === 'saman' ? (
     <><h2>Hvað er ólíkt?</h2><table className="berasaman"><thead><tr><th /><th>Mítósa</th><th>Meiósa</th></tr></thead><tbody>
       {[['Hvar', 'líkamsfrumur', 'kynkirtlar'], ['Skiptingar', '1', '2'], ['Pörun og víxlun', 'nei', 'já'], ['Frumur', '2', '4'], ['Litningar', '46, 2n', '23, n'], ['Erfðaefni', 'eins', 'ólíkt']].map((r) => <tr key={r[0]}><th>{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}
-    </tbody></table><p className="smatt">Dragðu stikuna og berðu saman. <H b="59, 537, 539" /></p></>
+    </tbody></table><p className="smatt">Dragðu stikuna og berðu saman. <H b="Al 622, 650, 651" /></p></>
   ) : (
     <>
       <div className="valkostir i-rod" role="group" aria-label="Prófgerð">
@@ -162,7 +162,7 @@ export default function Frumuskipting({ heim }: { heim: () => void }) {
       ) : (
         <><p className="talning">{q.rett} af {q.alls} rétt</p><h2>Hvaða fasi er þetta?</h2>
           <div className="valkostir">{MIT_FASAR.slice(0, 5).map((k, j) => <button key={k.t} type="button" disabled={svarad} className={svarad && j === im ? 'svar-rett' : q.svar === j ? 'svar-rangt' : ''} onClick={() => setQ({ rett: q.rett + (j === im ? 1 : 0), alls: q.alls + 1, svar: j })}>{k.t}</button>)}</div>
-          {svarad && <><p className="meginmal">{fm.x} <H b="59" /></p><div className="takkar"><button type="button" className="adal" onClick={() => { nyrMitFasi(); setPm(timi.p); setQ({ ...q, svar: -1 }) }}>Næsta</button></div></>}</>
+          {svarad && <><p className="meginmal">{fm.x} <H b="Al 622, 623" /></p><div className="takkar"><button type="button" className="adal" onClick={() => { nyrMitFasi(); setPm(timi.p); setQ({ ...q, svar: -1 }) }}>Næsta</button></div></>}</>
       )}
     </>
   )
