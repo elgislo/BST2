@@ -8,47 +8,47 @@ import { Aettartre, Blodgjof, FR, Skilvinda, ST, Storknun, stSkref, type Flokkur
 
 type Ham = 'skil' | 'frumur' | 'storkna' | 'flokkar' | 'prof'
 const SYNI: Record<string, { n: string; h: number; t: string; b: string }> = {
-  heil: { n: 'Heilbrigð', h: 0.45, t: 'Rauð blóðkorn eru um 45% blóðsins. Hlutfallið heitir blóðkornaskil og er 38 til 46% hjá konum en 40 til 54% hjá körlum.', b: '334, 337' },
-  leysi: { n: 'Blóðleysi', h: 0.27, t: 'Of fá rauð blóðkorn eða of lítill blóðrauði. Blóðið flytur minna súrefni og fólk verður þreytt, kulsækið og fölt.', b: '337, 346' },
-  epo: { n: 'EPO-svindl', h: 0.63, t: 'Of mörg rauð blóðkorn. Blóðið þykknar og hjartað á erfiðara með að dæla því. Hættan á heilablóðfalli eykst.', b: '337, 338' },
-  thurr: { n: 'Vökvatap', h: 0.56, t: 'Blóðvökvinn minnkar en kornin eru jafn mörg. Þess vegna hækkar hlutfall þeirra.', b: '337' },
+  heil: { n: 'Heilbrigð', h: 0.45, t: 'Blóðkornaskil (hematocrit) sýna hve stór hluti blóðsins er frumur, venjulega um 40 til 45%. Nær allar þessar frumur eru rauð blóðkorn.', b: 'Gu 413' },
+  leysi: { n: 'Blóðleysi', h: 0.27, t: 'Of fá rauð blóðkorn eða of lítill blóðrauði. Seigja blóðsins lækkar og hjartað þarf að dæla mun hraðar til að skila vefjunum nægu súrefni, en í erfiði þrýtur orkuna fljótt.', b: 'Gu 420, 421' },
+  epo: { n: 'EPO-svindl', h: 0.63, t: 'Of mörg rauð blóðkorn geta aukið seigju blóðsins margfalt. Blóðið rennur þá seint um æðarnar, smáar háræðar geta stíflast og blóðþrýstingur hækkar oft.', b: 'Gu 416, 421' },
+  thurr: { n: 'Vökvatap', h: 0.56, t: 'Þegar blóðvökvinn minnkar en rauðkornin eru jafn mörg hækkar hlutfall þeirra af heildarrúmmálinu og blóðkornaskilin stíga.', b: 'Gu 290, 413' },
 }
 const LOG: Record<Lag, { h: string; t: string; b: string; m?: [string, number, string][] }> = {
-  vokvi: { h: 'Blóðvökvi, um 55%', t: 'Lifrin myndar flest próteinin. Albúmín heldur uppi osmótískum þrýstingi, glóbúlín geta verið mótefni og fíbrínógen þarf til storknunar.', b: '334', m: [['Vatn', 91.5, '#7fc4ff'], ['Prótein', 7, '#ffd27a'], ['Önnur uppleyst efni', 1.5, '#e8a0c8']] },
-  hvit: { h: 'Hvít blóðkorn og flögur, innan við 1%', t: 'Þunnt ljóst lag. Rauðu kornin eru um 700 sinnum fleiri en þau hvítu.', b: '334, 340' },
-  raud: { h: 'Rauð blóðkorn', t: 'Þau eru þyngst og sökkva til botns. Yfir 99% allra blóðfrumna eru rauð blóðkorn.', b: '334' },
+  vokvi: { h: 'Blóðvökvi, um 55%', t: 'Um 7% blóðvökvans eru prótein, flest mynduð í lifrinni. Albúmín heldur uppi 80% af osmótískum dráttarkrafti blóðsins, glóbúlín bera meðal annars mótefni og fíbrínógen myndar storkunetið.', b: 'Gu 184, 446, 453', m: [['Vatn', 91.5, '#7fc4ff'], ['Prótein', 7, '#ffd27a'], ['Önnur uppleyst efni', 1.5, '#e8a0c8']] },
+  hvit: { h: 'Hvít blóðkorn og flögur, innan við 1%', t: 'Þunnt ljóst lag á milli vökvans og rauðkornanna. Í hverjum míkrólítra eru um 7000 hvít blóðkorn og 150.000 til 300.000 blóðflögur, á móti um 5 milljónum rauðkorna.', b: 'Gu 423, 451' },
+  raud: { h: 'Rauð blóðkorn', t: 'Þau eru þyngst og sökkva til botns í skilvindunni. Þau fylla nær allt frumulagið og flytja blóðrauða með súrefni til vefjanna.', b: 'Gu 413' },
 }
 const FT: Record<FrumuId, { t: string; f?: string; b: string }> = {
-  stofn: { t: 'Í rauðum beinmerg. Allar blóðfrumur eru komnar af henni.', b: '335' }, myeloid: { t: 'Af henni koma rauð blóðkorn, flögur, kornfrumur og einkirningar.', b: '336' }, lymphoid: { t: 'Af henni koma eitilfrumurnar. Þær byrja í beinmerg og ljúka þroska í eitilvef.', b: '336' },
-  raud: { t: 'Tvíhvolf skífa án kjarna og frumulíffæra. Full af blóðrauða sem flytur súrefni og hluta koltvísýrings.', f: '4,8 til 5,4 milljónir í µl. Lifir um 120 daga', b: '336, 340' },
-  flogur: { t: 'Frumubrot úr risakjarnafrumum, án kjarna. Klessast saman í tappa og hleypa storknuninni af stað.', f: '150.000 til 400.000 í µl. Lifa 5 til 9 daga', b: '340, 341' },
-  neutro: { t: 'Fyrst á staðinn þegar bakteríur ráðast inn. Étur þær og drepur með ensímum.', f: '60 til 70% hvítra blóðkorna. Kjarni með 2 til 5 blöðum', b: '339, 340' },
-  eosino: { t: 'Dregur úr áhrifum histamíns í ofnæmi, étur mótefnabundna vaka og vinnur á sníkjuormum.', f: '2 til 4%. Rauðgul korn og tvíblaða kjarni', b: '339, 340' },
-  baso: { t: 'Losar histamín, heparín og serótónín. Það magnar bólgusvar í ofnæmi.', f: '0,5 til 1%. Stór dökkblá korn', b: '339, 340' },
-  mono: { t: 'Kemur seinna en neutrófílar en í meira magni. Verður að stórætu í vefjum.', f: '3 til 8%. Skeifulaga kjarni', b: '339, 340' },
-  b: { t: 'Verður að plasmafrumu sem myndar mótefni.', f: 'Eitilfrumur eru 20 til 25% hvítra blóðkorna', b: '339, 340' }, t: { t: 'Ræðst á veirur, sveppi, krabbameinsfrumur og ígræddan vef.', f: 'Eitilfrumur eru 20 til 25% hvítra blóðkorna', b: '339, 340' }, nk: { t: 'Ræðst á margs konar sýkla og sumar æxlisfrumur.', f: 'Eitilfrumur eru 20 til 25% hvítra blóðkorna', b: '339, 340' },
+  stofn: { t: 'Fjölhæf blóðmyndandi stofnfruma í beinmerg. Allar blóðfrumur líkamans eiga uppruna sinn í henni.', b: 'Gu 414; Ja 3' }, myeloid: { t: 'Kyrninga- og rauðkornalínan. Af henni koma rauð blóðkorn, blóðflögur, kornfrumur og einkirningar.', b: 'Gu 414, 424; Ja 3' }, lymphoid: { t: 'Eitilfrumulínan. Af henni koma B-, T- og NK-frumur sem bera uppi sérhæfða og hluta meðfædda ónæmisins.', b: 'Gu 414, 434; Ja 3, 5' },
+  raud: { t: 'Sveigjanleg tvíhvolf skífa án kjarna og hvatbera sem treðst um þröngar háræðar. Full af blóðrauða og kolsýruanhýdrasa sem flytja súrefni og CO₂.', f: 'Um 4,7 til 5,2 milljónir í µl. Lifir um 120 daga', b: 'Gu 413, 419' },
+  flogur: { t: 'Lítil frumubrot án kjarna sem losna af risakjarnafrumum í beinmerg. Límast við rofinn æðavegg, mynda tappa og draga sárbarma saman.', f: '150.000 til 300.000 í µl. Helmingunartími 8 til 12 dagar', b: 'Gu 424, 451, 454' },
+  neutro: { t: 'Þroskuð átfruma sem smýgur fyrst út úr æðunum þegar bakteríur ráðast inn og gleypir þær á staðnum.', f: 'Um 62% hvítra blóðkorna. Lifir 4 til 5 daga í vef', b: 'Gu 423, 424, 425' },
+  eosino: { t: 'Veik átfruma sem fjölgar mikið við sníkjudýrasýkingar og festist við sníkjuorma til að eyða þeim. Safnast einnig í vefjum í ofnæmi.', f: 'Um 2,3% hvítra blóðkorna', b: 'Gu 423, 430' },
+  baso: { t: 'Skylt mastfrumum í vefjum. Hefur IgE-mótefni á yfirborðinu og losar histamín, heparín og fleiri efni sem magna ofnæmisbólgu.', f: 'Um 0,4% hvítra blóðkorna', b: 'Gu 423, 431' },
+  mono: { t: 'Óþroskað í blóðinu, en þegar það smýgur inn í vef þenst það allt að fimmfalt út í stórætu sem étur mikið af sýklum og frumurusli og lifir mánuðum saman.', f: 'Um 5,3% hvítra blóðkorna', b: 'Gu 423, 424, 425' },
+  b: { t: 'Þroskast í beinmerg og breytist við virkjun í plasmafrumu sem framleiðir mótefni í vökvabundnu ónæmi.', f: 'Eitilfrumur eru um 30% hvítra blóðkorna', b: 'Gu 423, 434' }, t: { t: 'Þroskast í hóstarkirtli og sér um frumubundið ónæmi gegn sýktum frumum og framandi vef.', f: 'Eitilfrumur eru um 30% hvítra blóðkorna', b: 'Gu 423, 434' }, nk: { t: 'Meðfædd eitilfruma sem þekkir og drepur sýktar frumur og æxlisfrumur hratt áður en sérhæfða ónæmið tekur við.', f: 'Eitilfrumur eru um 30% hvítra blóðkorna', b: 'Gu 423; Ja 5' },
 }
 const LEIT: { q: string; s: FrumuId[] }[] = [
   { q: 'Bakteríur komast í sár. Hver mætir fyrst?', s: ['neutro'] }, { q: 'Hver berst við sníkjuorma?', s: ['eosino'] }, { q: 'Hver losar histamín og heparín?', s: ['baso'] }, { q: 'Hver verður að stórætu?', s: ['mono'] }, { q: 'Hver verður að plasmafrumu?', s: ['b'] },
   { q: 'Hver flytur súrefni en á engan kjarna?', s: ['raud'] }, { q: 'Hver er brot úr risakjarnafrumu?', s: ['flogur'] }, { q: 'Hver er forfaðir allra hinna?', s: ['stofn'] }, { q: 'Hver er sameiginleg móðir B-, T- og NK-frumna?', s: ['lymphoid'] },
 ]
 const STX: [string, string, string][] = [
-  ['Heil æð', 'Blóðið er fljótandi á meðan æðaþelið er heilt. Skerðu í æðina og fylgstu með.', '342'], ['Æðin rofnar', 'Blóð streymir út um gatið.', '342'], ['1. Æðasamdráttur', 'Slétti vöðvinn dregst strax saman. Það dregur úr blóðtapi í mínútur eða klukkustundir.', '342'], ['2. Blóðflögutappi', 'Flögurnar límast við kollagen í sárinu og losa efni sem laða fleiri að.', '342'],
-  ['3. Storknun', 'Próþrombínasi breytir próþrombíni í þrombín. Þrombín breytir fíbrínógeni í fíbrín sem myndar net.', '342, 343'], ['Tappinn leysist upp', 'Plasmín klýfur fíbrínið þegar æðin hefur gróið.', '343'],
+  ['Heil æð', 'Slétt æðaþelið og yfirborðslag þess hrinda blóðflögum frá sér svo blóðið helst fljótandi. Skerðu í æðina og fylgstu með vörnunum.', 'Gu 457'], ['Æðin rofnar', 'Blóð streymir út um rofið og undirliggjandi kollagen verður bert.', 'Gu 451, 452'], ['1. Æðasamdráttur', 'Slétti vöðvinn í veggnum dregst strax saman við áverkann og taugaboð. Það dregur úr blóðtapi í mínútur eða klukkustundir á meðan næstu skref taka við.', 'Gu 451'], ['2. Blóðflögutappi', 'Blóðflögurnar límast við kollagen og von Willebrand-þátt, bólgna út og losa ADP og þromboxan A₂ sem kalla á fleiri flögur í tappa.', 'Gu 452; RD 327'],
+  ['3. Storknun', 'Próþrombínvirki klýfur próþrombín í þrombín með hjálp kalsíums. Þrombínið breytir fíbrínógeni í fíbrínþræði sem fléttast í sterkt net yfir tappann.', 'Gu 453, 454'], ['Tappinn leysist upp', 'Eftir að sárið grær virkjar t-PA ensímið plasmín, sem melta fíbrínnetið og opnar æðina á ný.', 'Gu 457'],
 ]
 const TRF: Record<Truflun, { n: string; s: number; x: string; b: string }> = {
-  engin: { n: 'Eðlilegt', s: 0, x: 'Blæðingin stöðvaðist. Tappinn dregst saman og togar sárbarmana hvorn að öðrum.', b: '343' },
-  aspirin: { n: 'Aspirín', s: 2, x: 'Lágir skammtar hindra að flögur kekkist. Tappinn verður veikari og blæðingin lengri.', b: '344' },
-  warfarin: { n: 'Warfarín', s: 3, x: 'Lyfið vinnur gegn K-vítamíni og lifrin myndar færri storkuþætti. Fíbrínnetið vantar.', b: '344' },
-  dreyrasyki: { n: 'Dreyrasýki', s: 3, x: 'Arfgengur skortur í storknun. Það getur blætt eftir smávægilegt högg.', b: '347' },
+  engin: { n: 'Eðlilegt', s: 0, x: 'Blæðingin stöðvaðist. Samdráttarprótein í blóðflögunum toga fíbrínþræðina saman innan klukkustundar og þrýsta sárbrúnunum saman.', b: 'Gu 454' },
+  aspirin: { n: 'Aspirín', s: 2, x: 'Lágir skammtar hindra ensímið COX-1 óafturkræft í blóðflögum svo þær mynda ekki þromboxan A₂. Flögurnar kekkjast síður alla ævi sína og tappinn verður veikari.', b: 'RD 328, 329' },
+  warfarin: { n: 'Warfarín', s: 3, x: 'Lyfið blokkar endurnýjun K-vítamíns í lifrinni svo próþrombín og storkuþættir VII, IX og X verða óvirkir. Fíbrínnetið myndast illa.', b: 'Gu 458, 459; RD 327' },
+  dreyrasyki: { n: 'Dreyrasýki', s: 3, x: 'Arfgengur skortur á storkuþætti VIII (oftast) eða IX í innri storknunarleiðinni. Það getur blætt lengi eftir lítið hnjask.', b: 'Gu 458' },
 }
 const LETUR = (f: Flokkur) => `${f.a && f.b ? 'AB' : f.a ? 'A' : f.b ? 'B' : 'O'}${f.d ? '+' : '−'}`
 const ALLIR: Flokkur[] = [[0, 0], [1, 0], [0, 1], [1, 1]].flatMap(([a, b]) => [false, true].map((d) => ({ a: !!a, b: !!b, d })))
 const domur = (g: Flokkur, t: Flokkur): { ok: boolean; x: string; b: string } => {
   const m = [g.a && !t.a ? 'A' : '', g.b && !t.b ? 'B' : ''].filter(Boolean)
-  if (m.length) return { ok: false, x: `Í blóðvökva þegans eru mótefni gegn ${m.join(' og ')}. Þau bindast gjafakornunum sem kekkjast og rofna.`, b: '345, 346' }
-  if (g.d && !t.d) return { ok: false, x: 'ABO passar en þeginn er Rh-neikvæður. Hann færi að mynda mótefni gegn Rh og næsta gjöf yrði hættuleg.', b: '345' }
-  return { ok: true, x: `Þeginn hefur engin mótefni gegn þessu blóði.${LETUR(g) === 'O−' ? ' O-kornin hafa hvorki A né B.' : ''}`, b: '345, 346' }
+  if (m.length) return { ok: false, x: `Í blóðvökva þegans eru mótefni gegn ${m.join(' og ')}. Þau bindast gjafakornunum, klumpa þau saman og valda blóðrofi.`, b: 'Gu 446, 448' }
+  if (g.d && !t.d) return { ok: false, x: 'ABO passar, en þeginn er Rh-neikvæður og vantar D-vakann. Hann myndar þá hægt mótefni gegn Rh og næsta gjöf getur valdið alvarlegum viðbrögðum.', b: 'Gu 447' }
+  return { ok: true, x: `Blóðvökvi þegans hefur engin mótefni gegn vökunum á þessum kornum.${LETUR(g) === 'O−' ? ' O− kornin bera hvorki A-, B- né D-vaka.' : ''}`, b: 'Gu 446, 447' }
 }
 const SK: Horn = { fra: [0.6, 1.2, 17], a: [0, 0, 0] }, TR: Horn = { fra: [0.3, 1.2, 21.5], a: [0.5, 0.55, 0] }, SO: Horn = { fra: [1.2, 3.4, 14.5], a: [0, -0.5, 0] }, BF: Horn = { fra: [0, 0.4, 15], a: [0, 0.1, 0] }
 const sam = <T,>(a: T[]) => [...a].map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1])
@@ -68,7 +68,7 @@ export default function Blodid({ heim }: { heim: () => void }) {
   const Q = leit?.[li], smell = (f: FrumuId) => { if (!leit) { setFr(fr === f ? null : f); return } if (!Q || lr) return; if (Q.s.includes(f)) { setLr(true); setRangt(null) } else setRangt(f) }
   const fBlad = leit ? (Q ? <><p className="talning">{li + 1} / {leit.length}. Smelltu á rétta frumu</p><h2>{Q.q}</h2><div className="lagmark">{lr ? <><p className="domur rett">{FR[Q.s[0]].n}</p><p className="meginmal">{FT[Q.s[0]].t} <H b={FT[Q.s[0]].b} /></p></> : rangt ? <p className="domur rangt">Þetta er {FR[rangt].n}. Reyndu aftur.</p> : null}</div><div className="takkar">{lr ? <button type="button" className="adal" onClick={() => { setLi(li + 1); setLr(false) }}>Næsta</button> : <button type="button" onClick={() => setLr(true)}>Sýna svarið</button>}<button type="button" onClick={() => setLeit(null)}>Hætta</button></div></>
     : <><h2>Allar frumurnar fundnar</h2><div className="takkar"><button type="button" className="adal" onClick={() => setLeit(null)}>Skoða tréð</button></div></>)
-    : <><h2>{fr ? FR[fr].n : 'Allar frá einni stofnfrumu'}</h2><p className="meginmal lagmark">{fr ? <>{FT[fr].t} <H b={FT[fr].b} /></> : <>Smelltu á frumu til að sjá hvað hún gerir og hvaðan hún kemur. <H b="335, 336" /></>}</p>{fr && FT[fr].f && <p className="undirtitill">{FT[fr].f}</p>}<div className="takkar"><button type="button" className="adal" onClick={() => { setLeit(sam(LEIT)); setLi(0); setLr(false); setRangt(null); setFr(null) }}>Finndu frumuna</button></div></>
+    : <><h2>{fr ? FR[fr].n : 'Allar frá einni stofnfrumu'}</h2><p className="meginmal lagmark">{fr ? <>{FT[fr].t} <H b={FT[fr].b} /></> : <>Smelltu á frumu til að sjá hvað hún gerir og hvaðan hún kemur. <H b="Gu 414; Ja 3" /></>}</p>{fr && FT[fr].f && <p className="undirtitill">{FT[fr].f}</p>}<div className="takkar"><button type="button" className="adal" onClick={() => { setLeit(sam(LEIT)); setLi(0); setLr(false); setRangt(null); setFr(null) }}>Finndu frumuna</button></div></>
   const s = stSkref(), buid = ST.t > 14, T = TRF[tr], X = STX[s]
   const hefja = () => { ST.t = 0; ST.tap = 0; ST.leyst = 0 }
   useEffect(() => { if (ham !== 'storkna') return; let id = 0; const f = () => { if (ST.leyst > 0 && ST.leyst < 1) ST.leyst = Math.min(1, ST.leyst + 0.006 * hr()); id = requestAnimationFrame(f) }; f(); return () => cancelAnimationFrame(id) }, [ham])
@@ -82,7 +82,7 @@ export default function Blodid({ heim }: { heim: () => void }) {
   const TH = ALLIR[th], GJA = gj === null ? null : ALLIR[gj], D = GJA && domur(GJA, TH), alls = ALLIR.filter((g) => domur(g, TH).ok).length, fundnir = reynt.filter((i) => domur(ALLIR[i], TH).ok).length
   const oll = useMemo(() => ALLIR.map((_, i) => i), [])
   const bBlad = (
-    <><p className="talning">Sjúklingur í flokki {LETUR(TH)}. Fundnir gjafar: {fundnir} af {alls}</p><h2>{D ? (D.ok ? `${LETUR(GJA!)} má gefa` : `${LETUR(GJA!)} má ekki gefa`) : 'Hverjir mega gefa blóð?'}</h2><p className="meginmal lagmark">{D ? <>{D.x} <H b={D.b} /></> : <>Mótefni sjúklingsins mega ekki passa við vakana á gjafakornunum. <H b="345" /></>}</p>
+    <><p className="talning">Sjúklingur í flokki {LETUR(TH)}. Fundnir gjafar: {fundnir} af {alls}</p><h2>{D ? (D.ok ? `${LETUR(GJA!)} má gefa` : `${LETUR(GJA!)} má ekki gefa`) : 'Hverjir mega gefa blóð?'}</h2><p className="meginmal lagmark">{D ? <>{D.x} <H b={D.b} /></> : <>Mótefni í blóðvökva sjúklingsins mega ekki passa við vakana á gjafakornunum. <H b="Gu 445, 446" /></>}</p>
       <div className="flokkaval">{oll.map((i) => <button key={i} type="button" aria-pressed={gj === i} className={reynt.includes(i) ? (domur(ALLIR[i], TH).ok ? 'svar-rett' : 'svar-rangt') : ''} onClick={() => { setGj(i); setK(k + 1); if (!reynt.includes(i)) setReynt([...reynt, i]) }}>{LETUR(ALLIR[i])}</button>)}</div>
       <div className="takkar"><button type="button" className="adal" onClick={() => { let n = th; while (n === th) n = Math.floor(Math.random() * 8); setTh(n); setGj(null); setReynt([]) }}>Nýr sjúklingur</button></div>
       <ul className="lykill i-rod"><li><i style={{ background: '#ffc45a' }} />A-vaki</li><li><i style={{ background: '#7fd0ff' }} />B-vaki</li><li><i style={{ background: '#b8f07a' }} />Rh-vaki</li><li><i style={{ background: '#ff9a3a' }} />Anti-A</li><li><i style={{ background: '#4a9fff' }} />Anti-B</li></ul></>
