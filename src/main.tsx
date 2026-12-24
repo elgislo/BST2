@@ -29,9 +29,10 @@ const Liffaerin = lazy(() => import('./liffaerin/Liffaerin'))
 const Sjukdomar = lazy(() => import('./sjukdomar/Sjukdomar'))
 const Lyfin = lazy(() => import('./lyfin/Lyfin'))
 const Aexlun = lazy(() => import('./aexlun/Aexlun'))
+const Sogaedar = lazy(() => import('./sogaedar/Sogaedar'))
 const Mitosa = lazy(() => import('./fruman/Mitosa'))
 
-const SVID: Record<string, React.ComponentType<{ heim: () => void }>> = { aexlun: Aexlun, lyf: Lyfin, sjukdomar: Sjukdomar, hjarta: Hjarta, blodras: Blodras, himna: Himna, mitosa: Mitosa, liffaerin: Liffaerin, blodid: Blodid, heili: Heili, taugar: Taugar, ondun: Ondun, nyrun: Nyrun, melting: Melting, meiosa: Meiosa, kirtlar: Hormonar, hormon: Blodsykur, ensim: Ensim, varnir: Varnir }
+const SVID: Record<string, React.ComponentType<{ heim: () => void }>> = { sogaedar: Sogaedar, aexlun: Aexlun, lyf: Lyfin, sjukdomar: Sjukdomar, hjarta: Hjarta, blodras: Blodras, himna: Himna, mitosa: Mitosa, liffaerin: Liffaerin, blodid: Blodid, heili: Heili, taugar: Taugar, ondun: Ondun, nyrun: Nyrun, melting: Melting, meiosa: Meiosa, kirtlar: Hormonar, hormon: Blodsykur, ensim: Ensim, varnir: Varnir }
 /** Eldri kaflarnir, einn flipi í einu í stað eins langs skrunvegar. */
 const FLIPAR: Record<string, [string, () => ReactNode][]> = {
   bris: [['Líffærið', () => <BrisLiffaeri />], ['Vefurinn', () => <Vefjafraedi />], ['Þegar það bregst', () => <Klinik />]],
