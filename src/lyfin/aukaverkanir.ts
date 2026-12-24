@@ -219,6 +219,12 @@ export const AUKA: Record<string, Aukaverkun[]> = {
     { id: 'ganga', n: 'Athafnir í svefni', p: [0, 3.8, 0.9], alv: true, lyf: 5, tala: 'Um 5 af 100 í þremur rannsóknum', hopur: '1.454 manns sem tóku zolpidem. Enginn lyfleysuhópur, svo talan er óviss.', rh: ['zolkedj'], h: 'Líkaminn vakir en hugurinn ekki', x: 'Fólk hefur gengið, borðað eða ekið sofandi og ekki munað eftir því. Ganga og át í svefni eru algengust.', r: ['zolkedj'] },
     { id: 'ofskyn', n: 'Ofskynjanir', p: HOFUD, alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Sjaldgæft en þekkt', x: 'Fólk sér eða heyrir það sem er ekki til staðar. Hættan er meiri þegar mikið er af lyfinu í blóðinu.', r: ['zolauka'] },
   ],
+  pepto: [
+    { id: 'litur', n: 'Svört tunga og hægðir', p: MUNN, h: 'Algengasta aukaverkunin', x: 'Tunga og hægðir dökknuðu oftast hjá námsmönnum sem tóku lyfið í þrjár vikur. Að öðru leyti þoldu þeir lyfið vel.', r: ['pepferd'] },
+    { id: 'sud', n: 'Eyrnasuð', p: HOFUD, tala: 'Um 1 dagur af hverjum 100 dögum á lyfinu', hopur: '182 bandarískir námsmenn í Mexíkó, í þrjár vikur.', rh: ['pepferd'], h: 'Suð kom sjaldan', x: 'Höfundar rannsóknarinnar töldu suðið svo sjaldgæft að það skipti litlu máli.', r: ['pepferd'] },
+    { id: 'reye', n: 'Reye-heilkenni', p: HOFUD, alv: true, tala: 'Tíðni ekki nefnd í heimildinni', h: 'Tengist salisýlötum hjá börnum', x: 'Heilkennið kemur eftir veirusýkingu, oftast hjá börnum og unglingum sem hafa tekið aspirín. Það veldur uppköstum og truflar heilann. Pepto-Bismol inniheldur skylt efni.', b: '262', r: ['pepsal'] },
+    { id: 'heili', n: 'Bismúteitrun', p: HOFUD, alv: true, tala: 'Örsjaldgæft', h: 'Aðeins þekkt eftir langa notkun', x: 'Kona sem hafði tekið lyfið í um 20 ár varð rugluð og fékk vöðvakippi. Mikið bismút mældist í blóðinu. Hún náði sér á nokkrum vikum eftir að hún hætti.', r: ['pepheili'] },
+  ],
 }
 const krabb = (sidast: Aukaverkun): Aukaverkun[] => [
   { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },
