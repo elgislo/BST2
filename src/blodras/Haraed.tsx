@@ -53,9 +53,9 @@ export default function Haraed({ syn }: { syn: HaraedSyn }) {
       const synd = syn === 'allt' || (syn === 'vokvi') === (e.g === 'vatn')
       let x = e.x, y: number, z: number, st = 0.075, li = LIT[e.g]
       if (e.g === 'vatn') {
-        // Síun í fyrri hluta háræðar, endurupptaka í þeim seinni. Um 15% fara í sogháræð.
+        // Síun í fyrri hluta háræðar, endurupptaka í þeim seinni. Um 10% fara í sogháræð.
         x = -L * 0.85 + ((e.x / L + 0.92) / 1.84) * L * 0.8
-        if (e.s > 0.85) {
+        if (e.s > 0.9) {
           const k = e.f, a = mjuk(0.25, 0.6, k), b = mjuk(0.6, 1, k), r = R + 1.2 * Math.min(1, k * 3)
           st = 0.09; li = LIT.vessi
           y = boga(x) + r; y += (2.6 - y) * a + b * 1.8; z = -1.25 * a - 0.9 * b; x += (2 - x) * a + 7 * b

@@ -9,7 +9,7 @@ export const POR: Par[] = [
     ['Losa í', 'Gang', 'Millifrumuvökva og þaðan í blóð'], ['Afurð', 'Sviti, ensím eða slím', 'Hormón'], ['Endar', 'Á yfirborði eða í holi', 'Hjá markfrumum víða um líkamann'], ['Dæmi', 'Svitakirtill', 'Skjaldkirtill']] },
   { id: 'ans', n: 'Dultaugakerfið', a: 'Driftaugakerfið', b: 'Seftaugakerfið', ath: 'Bensíngjöf og bremsa. Flest líffæri fá boð frá báðum.', bls: '267 til 272', r: [
     ['Kjörorð', 'Berjast eða flýja', 'Hvíld og melting'], ['Uppruni', 'Brjóst- og lendhluti mænu', 'Heilastofn og spjaldhluti mænu'], ['Fyrirhnoðasímar', 'Stuttir', 'Langir'], ['Boðefni til líffæris', 'Oftast noradrenalín', 'Asetýlkólín'], ['Hjarta', 'Slær hraðar og fastar', 'Slær hægar'], ['Melting', 'Hægir á sér', 'Eykst']] },
-  { id: 'aedar', n: 'Æðarnar', a: 'Slagæðar', b: 'Bláæðar', ath: 'Slagæð þarf að þola þrýstinginn. Bláæð þarf að hindra bakflæði.', bls: '367 til 373', r: [
+  { id: 'aedar', n: 'Æðarnar', a: 'Slagæðar', b: 'Bláæðar', ath: 'Slagæð þarf að þola þrýstinginn. Bláæð er forðabúr og þarf lokur til að hindra bakflæði.', bls: 'Gu 157, 173, 175; Gr 27', r: [
     ['Stefna', 'Frá hjarta', 'Til hjarta'], ['Veggur', 'Þykkur vöðvi', 'Þunnur vöðvi'], ['Þrýstingur', 'Hár', 'Lágur'], ['Lokur', 'Engar í æðinni', 'Í mörgum þeirra']] },
   { id: 'ondun', n: 'Loftskiptin', a: 'Ytri öndun', b: 'Innri öndun', ath: 'Loftið færist alltaf frá hærri hlutþrýstingi til lægri.', bls: '441 til 443', r: [
     ['Hvar', 'Í lungum', 'Í vefjum'], ['Súrefni', 'Úr lungnablöðru í blóð', 'Úr blóði í frumur'], ['Koltvísýringur', 'Úr blóði í lungnablöðru', 'Úr frumum í blóð'], ['Blóðið verður', 'Súrefnisríkt', 'Súrefnissnautt']] },
@@ -105,7 +105,7 @@ export const ORD: Ord[] = [
   o(592, 'Gulbú', 'corpus luteum', 'Myndast úr tómu eggbúi og losar prógesterón.', 'aexlun', 'eggjastokkar'),
   o(598, 'Gulbússtýrihormón', 'luteinizing hormone', 'Skammstafað LH. Kemur egglosi af stað.', 'kirtlar', 'heiladingull'),
   o(595, 'Eggbússtýrihormón', 'follicle-stimulating hormone', 'Skammstafað FSH. Örvar þroska eggbúa og sáðfrumna.', 'kirtlar', 'heiladingull'),
-  o(589, 'Háræð', 'capillary', 'Grennsta æðin. Þar skiptast blóð og vefur á efnum.', 'blodras', 'hjarta'),
+  o('Gu 157, 177', 'Háræð', 'capillary', 'Grennsta æðin, með eins frumulags vegg. Þar skiptast blóð og vefur á efnum.', 'blodras', 'hjarta'),
   o('Gu 121', 'Hjartalínurit', 'electrocardiogram', 'Mynd af rafboðum hjartans.', 'hjarta', 'hjarta'),
   o(587, 'Hormón', 'hormone', 'Boðefni sem berst með blóði til markfrumna.', 'kirtlar', 'heiladingull'),
   o(608, 'Hóstarkirtill', 'thymus', 'Þar þroskast T-frumur.', 'sogaedar', 'hostarkirtill'),
@@ -117,7 +117,7 @@ export const ORD: Ord[] = [
   o('Gu 246', 'Kransæðar', 'coronary arteries', 'Æðar sem næra hjartavöðvann.', 'hjarta', 'hjarta'),
   o(592, 'Leðurhúð', 'dermis', 'Dýpra lag húðarinnar, úr bandvef.', 'hudin'),
   o(599, 'Leysibóla', 'lysosome', 'Blaðra full af meltingarensímum.', 'fruman'),
-  o(396, 'Lifrarportæð', 'hepatic portal vein', 'Ber blóð frá meltingarvegi til lifrar.', 'blodras', 'lifur'),
+  o('Gr 354', 'Lifrarportæð', 'hepatic portal vein', 'Ber blóð frá meltingarvegi, milti og brisi til lifrar.', 'blodras', 'lifur'),
   o(440, 'Loftleif', 'residual volume', 'Loft sem þú getur ekki andað frá þér, sama hvað þú reynir.', 'ondun', 'lungu'),
   o(587, 'Lungnablaðra', 'alveolus', 'Lítil loftblaðra þar sem loftskiptin verða.', 'ondun', 'lungu'),
   o(464, 'Magasýra', 'hydrochloric acid', 'Saltsýra úr veggfrumum magans. Hún drepur örverur.', 'melting', 'magi'),
@@ -156,6 +156,6 @@ export const ORD: Ord[] = [
   o(592, 'Þind', 'diaphragm', 'Aðalvöðvi innöndunar.', 'ondun', 'thind'),
   o('Gu 303, 835', 'Þvagefni', 'urea', 'Lifrin myndar það úr ammoníaki þegar amínósýrur brotna niður. Það losnar með þvagi.', 'nyrun', 'nyru'),
   o('Gu 305', 'Æðahnoðri', 'glomerulus', 'Háræðahnykill þar sem blóðið síast.', 'nyrun', 'nyru'),
-  o(589, 'Æðakölkun', 'atherosclerosis', 'Fituskellur þrengja slagæðar.', 'blodras', 'osaed'),
+  o('Gr 27, 885', 'Æðakölkun', 'atherosclerosis', 'Kólesteról og bólguskellur þrengja slagæðar og geta kalkað.', 'blodras', 'osaed'),
   o(609, 'Æðaþrenging', 'vasoconstriction', 'Æð þrengist og blóðþrýstingur hækkar.', 'jafnvaegi', 'osaed'),
 ]

@@ -4,12 +4,12 @@ import { AED, bylgja, LOTA, type Gerd } from './Aedagerdir'
 const ROD: [Gerd, string][] = [['slag', 'Slagæð'], ['lingur', 'Slagæðlingur'], ['har', 'Háræð'], ['blingur', 'Bláæðlingur'], ['blaa', 'Bláæð']]
 const lerp = (a: number, b: number, u: number) => a + (b - a) * Math.min(1, Math.max(0, u)), m = (u: number) => u * u * (3 - 2 * u)
 /**
- * Þrýstingur á stað u (0 til 5, ein eining á hverja æðagerð). Eðlilegu gildin eru úr bókinni, bls. 374:
- * 110/70 í stóru slagæðunum, 35 við upphaf háræða, 16 við enda þeirra og nálægt 0 við hjartað.
+ * Þrýstingur á stað u (0 til 5, ein eining á hverja æðagerð). Eðlilegu gildin eru úr Guyton bls. 158, 168:
+ * 120/80 í stóru slagæðunum, 35 við upphaf háræða, 10 við enda þeirra og nálægt 0 við hjartað.
  * w er púlsbylgjan. q er þrenging (1) eða víkkun (-1) og breytir ferlinum aðeins til skýringar.
  */
 export function thryst(u: number, w: number, q: number) {
-  const har = 35 * (1 - 0.42 * q), endi = 16 * (1 - 0.35 * q), nedri = 70 + 24 * q
+  const har = 35 * (1 - 0.42 * q), endi = 10 * (1 - 0.35 * q), nedri = 80 + 24 * q
   if (u < 1) return nedri + 40 * w
   if (u < 2) { const k = m(u - 1); return lerp(nedri, har, k) + 40 * w * (1 - k) }
   if (u < 3) return lerp(har, endi, u - 2)
@@ -56,7 +56,7 @@ export default function Thrystirit({ gerd, onVelja }: { gerd: Gerd; onVelja: (g:
           {[1, 2, 3, 4].map((i) => <line key={i} x1={X(i)} x2={X(i)} y1={0} y2={H} />)}<line x1={0} x2={B} y1={H - 4} y2={H - 4} />
           <path d={EFRI} className="edli" /><path d={NEDRI} className="edli" /><path ref={lina} className="nu" /><circle ref={depill} r="4.5" className="stadur" />
         </svg>
-        {([[0.02, 110, '110'], [0.02, 70, '70'], [2.02, 35, '35'], [2.98, 16, '16'], [4.98, 0, '0']] as const).map(([u, p, t]) => <span key={t} className={`tala ${u > 2.5 ? 'haegri' : ''}`} style={{ left: `${u * 20}%`, bottom: `calc(var(--as) + ${4 + (p / 150) * 120}px)` }}>{t}{p === 110 ? ' mm Hg' : ''}</span>)}
+        {([[0.02, 120, '120'], [0.02, 80, '80'], [2.02, 35, '35'], [2.98, 10, '10'], [4.98, 0, '0']] as const).map(([u, p, t]) => <span key={t} className={`tala ${u > 2.5 ? 'haegri' : ''}`} style={{ left: `${u * 20}%`, bottom: `calc(var(--as) + ${4 + (p / 150) * 120}px)` }}>{t}{p === 120 ? ' mm Hg' : ''}</span>)}
         <div className="as">{ROD.map(([g, n]) => <button key={g} type="button" aria-pressed={g === gerd} onClick={() => onVelja(g)}>{n}</button>)}</div>
       </div>
     </div>
