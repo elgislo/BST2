@@ -7,22 +7,26 @@ export function Merki({ position, texti, flokkur = '', hlid = 0, breyta, onSmell
   const { gl, camera, size } = useThree()
   const g = useRef<THREE.Group>(null)
   const e = useMemo(() => document.createElement('span'), [])
-  const v = useMemo(() => new THREE.Vector3(), [])
+  const v = useMemo(() => new THREE.Vector3(), []), br = useRef(0), lina = useRef(-1)
   useEffect(() => {
     gl.domElement.parentElement?.appendChild(e)
     return () => e.remove()
   }, [e, gl])
-  useEffect(() => { e.textContent = texti; e.className = `merki fast ${flokkur}` }, [e, texti, flokkur])
+  useEffect(() => { e.textContent = texti; e.className = `merki fast ${flokkur}`; br.current = 0 }, [e, texti, flokkur])
   const mjo = size.width < 760, hl = mjo ? Math.sign(hlid) * Math.min(Math.abs(hlid), 26) : hlid
-  useEffect(() => { e.style.setProperty('--l', `${Math.abs(hl)}px`) }, [e, hl])
+  useEffect(() => { e.style.setProperty('--l', `${Math.abs(hl)}px`); lina.current = -1 }, [e, hl])
   const smell = useRef(onSmell)
   smell.current = onSmell
   useEffect(() => { if (!onSmell) return; const f = () => smell.current?.(); e.classList.add('smellur'); e.addEventListener('click', f); return () => e.removeEventListener('click', f) }, [e, !!onSmell, flokkur, texti])
   useFrame(() => {
     if (!g.current) return
     g.current.getWorldPosition(v).project(camera)
-    e.style.transform = `translate(${((v.x + 1) / 2) * size.width + hl}px,${((1 - v.y) / 2) * size.height}px) translate(${hlid > 0 ? '0' : hlid < 0 ? '-100%' : '-50%'},-50%)`
-    let synt = v.z <= 1
+    if (!br.current) br.current = e.offsetWidth
+    // Merkið er dregið inn fyrir jaðar skjásins og línan styttist um leið. Á síma víkur það fyrir titlinum.
+    const w = br.current, px = ((v.x + 1) / 2) * size.width, py = ((1 - v.y) / 2) * size.height, fra = hlid > 0 ? 0 : hlid < 0 ? w : w / 2, vill = px + hl - fra, x = Math.max(4, Math.min(size.width - w - 4, vill))
+    if (hl) { const l = Math.max(0, hl > 0 ? x - px : px - x - w); if (Math.abs(l - lina.current) > 0.5) { lina.current = l; e.style.setProperty('--l', `${l}px`) } }
+    e.style.transform = `translate(${x + fra}px,${py}px) translate(${hlid > 0 ? '0' : hlid < 0 ? '-100%' : '-50%'},-50%)`
+    let synt = v.z <= 1 && px > -12 && px < size.width + 12 && !(mjo && py < 104 && x < 205)
     for (let o: THREE.Object3D | null = g.current; o && synt; o = o.parent) synt = o.visible
     e.style.visibility = synt ? 'visible' : 'hidden'
     breyta?.(e)

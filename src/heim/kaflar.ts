@@ -14,7 +14,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['magi', 'smatharmar', 'ristill', 'lifur'] },
     { slod: 'nyrun', nafn: 'Nýrun', x: 'Síaðu blóðið og stilltu blóðþrýstinginn', hluti: ['nyru', 'thvagbladra'] },
     { slod: 'aexlun', nafn: 'Æxlunin', x: 'Frá sáðfrumu og eggi að fæðingu', hluti: ['eistu'] },
-    { slod: 'bris', nafn: 'Brisið', x: 'Gangar, æðar og nágrannar', hluti: ['bris'] },
+    { slod: 'bris', nafn: 'Brisið', x: 'Fylgdu brissafa og galli, stíflaðu rásina með gallsteini', hluti: ['bris'] },
     { slod: 'kirtlar', nafn: 'Hormónin', x: 'Veldu kirtil og fylgdu hormóninu á markstað', hluti: ['heiladingull', 'undirstuka', 'nyrnahettur', 'hostarkirtill', 'milta'] },
     { slod: 'hormon', nafn: 'Blóðsykurinn', x: 'Insúlín og glúkagon. Stýrðu brisinu í eina mínútu', hluti: ['bris'] },
     { slod: 'ensim', nafn: 'Ensím', x: 'Gefðu raunverulegum ensímum að borða', hluti: ['smatharmar', 'magi'] },

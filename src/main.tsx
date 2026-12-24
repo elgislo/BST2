@@ -6,11 +6,9 @@ import './style.css'
 import './leiksvid.css'
 import Heim from './heim/Heim'
 import { KAFLAR } from './heim/kaflar'
-import { BrisLiffaeri } from './sections/Likami'
-import { Vefjafraedi } from './sections/Hormon'
-import { Klinik } from './sections/Varnir'
-import { Heimildir, Profun } from './sections/Profun'
+import { Heimildir, Profun } from './heim/Profun'
 
+const Brisid = lazy(() => import('./bris/Brisid'))
 const Hjarta = lazy(() => import('./hjarta/Hjarta'))
 const Blodras = lazy(() => import('./blodras/Blodras'))
 const Himna = lazy(() => import('./fruman/Himna'))
@@ -38,10 +36,9 @@ const Vefir = lazy(() => import('./vefir/Vefir'))
 const Hudin = lazy(() => import('./hudin/Hudin'))
 const Mitosa = lazy(() => import('./fruman/Mitosa'))
 
-const SVID: Record<string, React.ComponentType<{ heim: () => void }>> = { grunnur: Grunnur, jafnvaegi: Jafnvaegi, upprifjun: Upprifjun, vefir: Vefir, hudin: Hudin, fruman: Fruman, sogaedar: Sogaedar, aexlun: Aexlun, lyf: Lyfin, sjukdomar: Sjukdomar, hjarta: Hjarta, blodras: Blodras, himna: Himna, mitosa: Mitosa, liffaerin: Liffaerin, blodid: Blodid, heili: Heili, taugar: Taugar, ondun: Ondun, nyrun: Nyrun, melting: Melting, meiosa: Meiosa, kirtlar: Hormonar, hormon: Blodsykur, ensim: Ensim, varnir: Varnir }
+const SVID: Record<string, React.ComponentType<{ heim: () => void }>> = { bris: Brisid, grunnur: Grunnur, jafnvaegi: Jafnvaegi, upprifjun: Upprifjun, vefir: Vefir, hudin: Hudin, fruman: Fruman, sogaedar: Sogaedar, aexlun: Aexlun, lyf: Lyfin, sjukdomar: Sjukdomar, hjarta: Hjarta, blodras: Blodras, himna: Himna, mitosa: Mitosa, liffaerin: Liffaerin, blodid: Blodid, heili: Heili, taugar: Taugar, ondun: Ondun, nyrun: Nyrun, melting: Melting, meiosa: Meiosa, kirtlar: Hormonar, hormon: Blodsykur, ensim: Ensim, varnir: Varnir }
 /** Eldri kaflarnir, einn flipi í einu í stað eins langs skrunvegar. */
 const FLIPAR: Record<string, [string, () => ReactNode][]> = {
-  bris: [['Líffærið', () => <BrisLiffaeri />], ['Vefurinn', () => <Vefjafraedi />], ['Þegar það bregst', () => <Klinik />]],
   spjold: [['Æfingaspjöld', () => <Profun />]],
   heimildir: [['Heimildir', () => <Heimildir />]],
 }

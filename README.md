@@ -2,12 +2,13 @@
 
 Gagnvirk heimildarsíða í líffærafræði á íslensku. Þrívíður líkami er efnisyfirlitið og hver kafli er sérsvið.
 
-- `src/heim` forsíðan og listi yfir kafla (`kaflar.ts`)
-- `src/hjarta`, `src/blodras`, `src/fruman` þrívíddarkaflarnir
-- `src/svid` sameiginlegur rammi fyrir nýja kafla (`Leiksvid`, `Strigi`, `Merki`)
-- `src/sections` lestrarkaflarnir
+- `src/heim` forsíðan, listi yfir kafla (`kaflar.ts`), æfingaspjöld og heimildalisti
+- `src/svid` sameiginlegur rammi (`Leiksvid`, `Strigi`, `Merki`, `Nofn`, `Prof`, `Agnir`, `vefur`)
+- Hver kafli á sína möppu: senur í `*Senur.tsx`, spurningar í `spurn*.ts`, efni í `gogn.ts`
+- `src/upprifjun` safnar spurningum allra kafla í eitt próf
+- `scripts` smíðar líkönin. `.py` skrárnar keyra í Blender: `blender -b -P scripts/build-fruma.py`
 
-Teiknað eftir lýsingu bókarinnar, ekki mælt: leiðslukerfi hjartans, hjartalínuritið, rúmmálsferill hvolfanna, háræðin, frumuhimnan og mítósan.
+Teiknað eftir lýsingu bókarinnar, ekki mælt: leiðslukerfi hjartans, hjartalínuritið, frumuhimnan, frumurnar, vefirnir, húðin, eitlarnir og hermanirnar á blóðsykri, blóðþrýstingi, sýrustigi og þvagblöðru.
 
 ## Keyrsla
 
@@ -23,6 +24,7 @@ Textinn er endursagður. Kennslubókin er varin höfundarrétti og hvorki texti 
 ## Leyfi
 
 - Líffæramódel: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Einfölduð hér.
-- Prótínbyggingar: RCSB Protein Data Bank (4INS, 1GCN, 1TRN).
-- Kóðasöfn: React, Vite, TypeScript, three.js, React Three Fiber, Drei og 3Dmol.js, öll með opin leyfi.
+- Próteinbyggingar: RCSB Protein Data Bank og OPM. Færslurnar eru taldar upp á heimildasíðunni.
+- Eigin líkön eru gerð í Blender og fylgja MIT-leyfi verkefnisins.
+- Kóðasöfn: React, Vite, TypeScript, three.js, React Three Fiber og Drei, öll með opin leyfi.
 - Letur: Schibsted Grotesk og Literata (SIL Open Font License).

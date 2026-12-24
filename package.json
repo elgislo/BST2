@@ -15,7 +15,6 @@
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "3dmol": "^3.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.188.0"

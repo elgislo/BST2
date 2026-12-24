@@ -54,12 +54,14 @@ function Graf({ as }: { as: As }) {
   return <canvas ref={c} className="graf" aria-label={`Styrkur ${l.a}, ${l.b} og ${l.c} yfir tíma`} />
 }
 
+/** Lítill upphafsstafur í miðri setningu, nema í skammstöfunum. */
+const litid = (n: string) => (/^.\p{Ll}/u.test(n) ? n[0].toLowerCase() + n.slice(1) : n)
 interface Spurning { t: 'mark' | 'gerir'; h: Hormon; k: string; svor: string[]; rett: string }
 function nySpurning(sidast?: string): Spurning {
   const mogul = HORMON.filter((x) => x.h.id !== sidast && x.k.id !== 'undirstuka' && !x.h.stadbundid), v = mogul[Math.floor(Math.random() * mogul.length)], t = Math.random() < 0.5 ? 'mark' : 'gerir'
   const blanda = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1])
   if (t === 'gerir') { const o = blanda(mogul.filter((x) => x.h.id !== v.h.id && x.h.gerir !== v.h.gerir)).slice(0, 3).map((x) => x.h.gerir); return { t, h: v.h, k: v.k.n, svor: blanda([v.h.gerir, ...o]), rett: v.h.gerir } }
-  const nafn = (m: Mark[]) => m.map((x) => MARK[x].n).join(' og '), rett = nafn(v.h.mark), o = [...new Set(blanda(mogul).filter((x) => !x.h.mark.some((m) => v.h.mark.includes(m)) && !x.h.mark.includes('allt')).map((x) => nafn(x.h.mark)))].slice(0, 3)
+  const nafn = (m: Mark[]) => m.map((x, i) => (i ? litid(MARK[x].n) : MARK[x].n)).join(', ').replace(/, ([^,]*)$/, ' og $1'), rett = nafn(v.h.mark), o = [...new Set(blanda(mogul).filter((x) => !x.h.mark.some((m) => v.h.mark.includes(m)) && !x.h.mark.includes('allt')).map((x) => nafn(x.h.mark)))].slice(0, 3)
   return { t, h: v.h, k: v.k.n, svor: blanda([rett, ...o]), rett }
 }
 
@@ -147,7 +149,7 @@ export default function Hormonar({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" disabled={!str} onClick={() => { setStr(str - 1); byrja() }}>Til baka</button><button type="button" className="adal" onClick={() => { setStr((str + 1) % 3); byrja() }}>{str === 2 ? 'Byrja aftur' : 'Næsta stig'}</button></div></>
   )
   const profid = (
-    <><p className="talning">{q.rett} af {q.alls} rétt</p><h2>{q.s.t === 'mark' ? `Hvert fer ${q.s.h.n}?` : `Hvað gerir ${q.s.h.n}?`}</h2>
+    <><p className="talning">{q.rett} af {q.alls} rétt</p><h2>{q.s.t === 'mark' ? `Hvert fer ${litid(q.s.h.n)}?` : `Hvað gerir ${litid(q.s.h.n)}?`}</h2>
       {q.svar ? <><p className={`domur ${q.svar === q.s.rett ? 'rett' : 'rangt'}`}>{q.svar === q.s.rett ? 'Rétt' : `Rétt svar: ${q.s.rett}`}</p><p className="meginmal">{q.s.k}. {q.s.h.gerir} <H b={q.s.h.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setQ({ ...q, s: nySpurning(q.s.h.id), svar: null }); byrja() }}>Næsta</button></div></>
         : <div className="valkostir">{q.s.svor.map((x) => <button key={x} type="button" onClick={() => { setQ({ ...q, svar: x, alls: q.alls + 1, rett: q.rett + (x === q.s.rett ? 1 : 0) }); byrja() }}>{x}</button>)}</div>}</>
   )

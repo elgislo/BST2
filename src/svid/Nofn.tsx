@@ -22,7 +22,7 @@ export function Nofn({ listi, onSmell, bil = 29, jadar }: { listi: Nafn[]; onSme
       const L = s.filter((a) => (a.x.hlid ? Math.sign(a.x.hlid) === h : h < 0 === a.X < mid)).sort((a, b) => a.Y - b.Y), n = L.length, B = Math.min(bil, (Hh - 190) / Math.max(1, n)); if (!n) return
       const x = Math.min(W - 12, Math.max(12, h < 0 ? lo - u : ha + u)); dalk.current[hi] = Number.isNaN(dalk.current[hi]) ? x : dalk.current[hi] + (x - dalk.current[hi]) * k
       const y = L.map((a) => a.Y); for (let r = 0; r < 24; r++) for (let i = 1; i < n; i++) { const e = B - (y[i] - y[i - 1]); if (e > 0) { y[i - 1] -= e / 2; y[i] += e / 2 } }
-      const fr = Math.max(0, 70 - y[0]) - Math.max(0, y[n - 1] - (Hh - 100))
+      const fr = Math.max(0, (mjo && h < 0 ? 122 : 70) - y[0]) - Math.max(0, y[n - 1] - (Hh - 100))
       L.forEach((a, i) => { const Y = y[i] + fr; a.y = Number.isNaN(a.y) ? Y : a.y + (Y - a.y) * k; const X = dalk.current[hi]; a.b.style.transform = `translate(${X}px,${a.y}px) translate(${h < 0 ? '-100%' : '0'},-50%)`; a.l.setAttribute('points', `${X},${a.y} ${X - h * 16},${a.y} ${a.X},${a.Y}`); a.c.setAttribute('cx', String(a.X)); a.c.setAttribute('cy', String(a.Y)) })
     })
     for (const a of d.m) { const o = a.v ? '' : 'hidden'; a.b.style.visibility = o; a.l.style.visibility = o; a.c.style.visibility = o }
