@@ -1,0 +1,67 @@
+Líkaminn (BST2)
+Required Notice: Copyright © 2026 höfundur BST2 (https://github.com/elgislo/BST2)
+
+Í stuttu máli: þú mátt skoða, nota, breyta og deila síðunni ókeypis og geta
+höfundar. Þú mátt ekki selja hana eða nota í atvinnuskyni. Þetta er aðeins
+samantekt, leyfistextarnir sjálfir gilda.
+
+In short: you may view, use, change and share this project for free, with
+credit. You may not sell it or use it commercially. This is only a summary;
+the licence texts apply.
+
+
+1. KÓÐI / CODE
+   PolyForm Noncommercial License 1.0.0
+   https://polyformproject.org/licenses/noncommercial/1.0.0
+   Texti / text: leyfi/PolyForm-Noncommercial-1.0.0.md
+   Nær til forritskóða í src/, scripts/ og stillingaskráa í rótinni.
+   Covers program code in src/, scripts/ and the configuration files.
+
+2. TEXTI OG EIGIN LÍKÖN / TEXT AND OWN MODELS
+   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+   https://creativecommons.org/licenses/by-nc-sa/4.0/
+   Texti / text: leyfi/CC-BY-NC-SA-4.0.txt
+   Nær til námstexta, spurninga og námsglósa, líka þar sem þau standa inni í
+   kóðaskrám, til mynda í public/myndir og til þessara líkana í likon/ og
+   public/models/:
+   Covers the study text, questions and study notes, also where they sit inside
+   code files, the images in public/myndir, and these models:
+     aexlun, blodfrumur, blodrur, eitill, fruma, hud, kirtlar, kona, kven, nyra,
+     sjuk, taug, vefjakubbar (nema hjartavöðvinn / except the heart muscle)
+   Höfundar skal getið sem: höfundur BST2, með tengli á síðuna.
+   Credit as: höfundur BST2, with a link to the project.
+
+
+ÞAÐ SEM LEYFIN HÉR AÐ OFAN NÁ EKKI TIL / NOT COVERED BY THE LICENCES ABOVE
+
+3. BodyParts3D
+   BodyParts3D, © The Database Center for Life Science licensed under
+   CC Attribution 4.0 International
+   https://creativecommons.org/licenses/by/4.0/
+   https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+   Líkön þaðan, einfölduð / models from it, simplified:
+     aedar, atlas, bris, heili, hjarta, hne, karl, liffaeri, likami, ondun, vefir
+   Líkön reiknuð út frá þeim / models derived from them:
+     folk, holin, loft, snid, sogaedar, hjartavöðvinn í / the heart muscle in
+     vefjakubbar, og leiðirnar í / and the paths in src/data/*.json sem fylgja
+     þeim. Breytingarnar eru líka undir CC BY 4.0.
+     The changes are also under CC BY 4.0.
+
+4. Prótein og lyf / Proteins and drugs
+   protein, lyf, mark-* eru reiknuð úr atómhnitum í RCSB Protein Data Bank
+   (CC0), PubChem og, fyrir legu í frumuhimnu, OPM. Engin réttindi eru gerð
+   tilkall til umfram það sem þau söfn leyfa. Færslurnar eru í src/data/refs.ts.
+   Computed from atomic coordinates in the RCSB Protein Data Bank (CC0),
+   PubChem and, for position in the membrane, OPM. No rights are claimed beyond
+   what those databases allow. Entries are listed in src/data/refs.ts.
+
+5. Kóðasöfn og letur / Libraries and fonts
+   Hvert með sínu leyfi, sjá public/leyfi.txt.
+   Each under its own licence, see public/leyfi.txt.
+
+6. Heiti lyfja og annarra vara eru vörumerki eigenda sinna.
+   Names of drugs and other products are trademarks of their owners.
+
+Útgáfur fyrir 24. desember 2026 nefndu MIT-leyfi í README og package.json.
+Versions before 24 December 2026 named the MIT licence in README and
+package.json.

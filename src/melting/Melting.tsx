@@ -13,7 +13,7 @@ const velinda = (brot: number): Stopp => ({ s: 'velinda', t: 'Vélinda', q: 'Hva
 const ristill: Stopp = { s: 'ristill', t: 'Ristill', q: 'Hvað gerist við leifarnar?', o: ['Vatn er tekið upp og bakteríur mynda vítamín', 'Pepsín klýfur þær', 'Gall leysir þær upp'], x: 'Um 90% frásogs er lokið áður en hingað kemur. Hér verða hægðirnar til.', b: '474, 477, 479', brot: 1 }
 const MATUR: Record<Matur, { n: string; x: string; s: Stopp[] }> = {
   kolvetni: { n: 'Brauð', x: 'Sterkja er löng keðja af glúkósa.', s: [
-    { s: 'munnur', t: 'Munnur', q: 'Hvað byrjar að kljúfa sterkjuna strax í munni?', o: ['Amýlasi í munnvatni', 'Pepsín', 'Gall'], x: 'Amýlasi klýfur sterkju í styttri keðjur og maltósa.', b: '461, 474', brot: 0.3 },
+    { s: 'munnur', t: 'Munnur', q: 'Þú ert enn að tyggja. Hvað er þegar farið að vinna á sterkjunni?', o: ['Amýlasi í munnvatni', 'Pepsín', 'Gall'], x: 'Amýlasi klýfur sterkju í styttri keðjur og maltósa.', b: '461, 474', brot: 0.3 },
     velinda(0.3),
     { s: 'magi', t: 'Magi', q: 'Hvað gerist við sterkjuna í maganum?', o: ['Amýlasinn virkar þar til sýran stöðvar hann', 'Pepsín klýfur hana', 'Hún er tekin upp í blóðið'], x: 'Maginn hnoðar fæðuna í mauk. Súrt umhverfið stöðvar amýlasa munnvatnsins.', b: '461, 466', brot: 0.4 },
     { s: 'skeifa', t: 'Skeifugörn', q: 'Hvaðan kemur meiri amýlasi?', o: ['Frá brisinu', 'Frá lifrinni', 'Frá gallblöðrunni'], x: 'Brisamýlasi klárar sterkjuna sem eftir er. Bíkarbónat í brissafa dregur úr sýrunni.', b: '467, 473', brot: 0.7 },
@@ -30,22 +30,22 @@ const MATUR: Record<Matur, { n: string; x: string; s: Stopp[] }> = {
     { s: 'munnur', t: 'Munnur', q: 'Fitan er komin í munninn. Hvar fer mest af meltingu hennar fram?', o: ['Í smáþörmum', 'Í munni', 'Í ristli'], x: 'Lípasi úr tungu byrjar lítillega á henni í maganum. Aðalvinnan bíður smáþarmanna.', b: '461, 473', brot: 0.05 },
     velinda(0.05),
     { s: 'magi', t: 'Magi', q: 'Hvaða áhrif hefur fita á magann?', o: ['Hún hægir á tæmingu hans', 'Hún flýtir tæmingunni', 'Engin'], x: 'Feit máltíð situr lengur í maganum og þú ert lengur saddur.', b: '476', brot: 0.15 },
-    { s: 'skeifa', t: 'Skeifugörn', q: 'Fitan er í stórum dropum. Hvað þarf fyrst?', o: ['Gall til að sundra dropunum', 'Pepsín', 'Bakteríur'], x: 'Gallsölt gera úr þeim marga litla dropa. Þá kemst brislípasi að. CCK lætur gallblöðruna dragast saman.', b: '473, 480', brot: 0.75 },
+    { s: 'skeifa', t: 'Skeifugörn', q: 'Fitan er í stórum dropum. Hvað þarf fyrst?', o: ['Gall til að sundra dropunum', 'Pepsín', 'Bakteríur'], x: 'Gallsölt gera úr þeim marga litla dropa. Þá kemst brislípasi að. Gallblaðran tæmist þegar CCK kemur með blóðinu.', b: '473, 480', brot: 0.75 },
     { s: 'tharmar', t: 'Smáþarmar', q: 'Hvað verður til þegar lípasi klýfur þríglýseríð?', o: ['Fitusýrur og einglýseríð', 'Glúkósi og frúktósi', 'Amínósýrur'], x: 'Þau ferðast í mísellum að þekjufrumunum og flæða inn.', b: '474, 476', brot: 1 },
     { s: 'frasog', t: 'Frásog', q: 'Hvaða leið fer mest af fitunni?', o: ['Í vessaæðar og framhjá lifrinni', 'Með portæð til lifrar', 'Beint í ristilinn'], x: 'Hún er pökkuð í kýlómíkrón. Þau fara um brjóstrás í vinstri neðanviðbeinsbláæð.', b: '476', brot: 1 }] },
   samloka: { n: 'Samloka', x: 'Brauð, kjúklingur og smjör saman.', s: [
-    { s: 'munnur', t: 'Munnur', q: 'Hvað af samlokunni byrjar að meltast í munni?', o: ['Sterkjan í brauðinu', 'Próteinið í kjúklingnum', 'Smjörið'], x: 'Amýlasi munnvatnsins klýfur sterkju.', b: '461', brot: 0.2 },
+    { s: 'munnur', t: 'Munnur', q: 'Hvað af samlokunni byrjar að meltast í munni?', o: ['Sterkjan í brauðinu', 'Próteinið í kjúklingnum', 'Smjörið'], x: 'Í munnvatninu er amýlasi sem vinnur á sterkju.', b: '461', brot: 0.2 },
     velinda(0.2),
-    { s: 'magi', t: 'Magi', q: 'Maginn þenst út. Hvaða hormón losnar?', o: ['Gastrín', 'Sekretín', 'CCK'], x: 'Gastrín örvar magasafa og hreyfingar magans. Pepsín byrjar á kjúklingnum.', b: '466, 479', brot: 0.45 },
+    { s: 'magi', t: 'Magi', q: 'Maginn þenst út. Hvaða hormón losnar?', o: ['Gastrín', 'Sekretín', 'CCK'], x: 'Gastrín herðir á maganum: meiri safi og kröftugri hreyfing. Pepsín byrjar á kjúklingnum.', b: '466, 479', brot: 0.45 },
     { s: 'skeifa', t: 'Skeifugörn', q: 'Súrt mauk kemur niður. Hvaða hormón kallar á bíkarbónat?', o: ['Sekretín', 'Gastrín', 'Adrenalín'], x: 'Hér mætast brissafi og gall. Brissafinn hefur ensím fyrir öll næringarefnin.', b: '467, 480', brot: 0.75 },
     { s: 'tharmar', t: 'Smáþarmar', q: 'Hvað gerir smáþarmana svona góða í frásogi?', o: ['Fellingar, totur og örtotur stækka yfirborðið', 'Þykkur vöðvaveggur', 'Mjög lágt pH'], x: 'Meltingunni lýkur hér að mestu.', b: '471, 473', brot: 1 },
     { s: 'frasog', t: 'Leiðir skilja', q: 'Hvað fer ekki beint til lifrar?', o: ['Fitan', 'Glúkósinn', 'Amínósýrurnar'], x: 'Einsykrur og amínósýrur fara með portæð. Fitan fer um vessaæðar.', b: '475, 476', brot: 1 }, ristill] },
 }
 const SMA = ['skeifugorn', 'asgorn', 'dausgorn'], DIGUR = ['botnristill', 'risristill', 'thverristill', 'fallristill', 'bugaristill']
 const HVAR: [string, string[], string, string][] = [
-  ['Hér myndast gall.', ['lifur'], 'Lifrarfrumur mynda gallið. Það fer svo í gallblöðruna til geymslu.', '469'], ['Hér er gall geymt.', ['gallbladra'], 'CCK lætur hana dragast saman eftir máltíð.', '469, 480'], ['Hér frásogast um 90% næringarinnar.', SMA, 'Smáþarmarnir eru skeifugörn, ásgörn og dausgörn. Fellingar, totur og örtotur stækka yfirborðið.', '471, 474'],
+  ['Hér myndast gall.', ['lifur'], 'Lifrarfrumur mynda gallið. Það fer svo í gallblöðruna til geymslu.', '469'], ['Hér er gall geymt.', ['gallbladra'], 'CCK lætur hana dragast saman eftir máltíð.', '469, 480'], ['Hér kemst um 90% næringarinnar inn í líkamann.', SMA, 'Smáþarmarnir eru skeifugörn, ásgörn og dausgörn. Fellingar, totur og örtotur stækka yfirborðið.', '471, 474'],
   ['Hér verður pepsínógen að pepsíni.', ['magi'], 'Saltsýran úr veggfrumum magans gerir það.', '464, 466'], ['Héðan kemur bíkarbónat sem dregur úr magasýru.', ['bris'], 'Brissafinn er með pH 7,1 til 8,2 og stöðvar pepsínið.', '467'], ['Hér byrjar amýlasi á sterkju.', ['munnvatn', 'tunga', 'tennur'], 'Amýlasinn er í munnvatninu.', '461'],
-  ['Hér mynda bakteríur K-vítamín.', DIGUR, 'Bakteríur ristilsins mynda bæði B- og K-vítamín.', '477, 478'], ['Hringvöðvi hér neðst hindrar bakflæði.', ['velinda'], 'Sleppi hann sýru upp verður brjóstsviði.', '462'], ['Hér er B12-vítamín tekið upp.', ['dausgorn'], 'Það þarf að vera bundið innri þætti úr maganum.', '476'],
+  ['K-vítamín verður til hér, þökk sé bakteríum.', DIGUR, 'Bakteríur ristilsins mynda bæði B- og K-vítamín.', '477, 478'], ['Hringvöðvi hér neðst hindrar bakflæði.', ['velinda'], 'Sleppi hann sýru upp verður brjóstsviði.', '462'], ['Hér er B12-vítamín tekið upp.', ['dausgorn'], 'Það þarf að vera bundið innri þætti úr maganum.', '476'],
   ['Hér mætast gall, brissafi og súrt mauk.', ['skeifugorn'], 'Sekretín og CCK losna hér.', '467, 480'], ['Héðan koma trypsín og lípasi.', ['bris'], 'Trypsín verður fyrst virkt í þörmunum.', '467'], ['Hér losnar gastrín.', ['magi'], 'G-frumur magans losa það þegar maginn þenst út.', '465, 479'],
 ]
 const nafn = (id: string) => FAERI.find((l) => l.id === id)!.n

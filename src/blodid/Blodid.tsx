@@ -21,7 +21,7 @@ const LOG: Record<Lag, { h: string; t: string; b: string; m?: [string, number, s
 const FT: Record<FrumuId, { t: string; f?: string; b: string }> = {
   stofn: { t: 'Í rauðum beinmerg. Allar blóðfrumur eru komnar af henni.', b: '335' }, myeloid: { t: 'Af henni koma rauð blóðkorn, flögur, kornfrumur og einkirningar.', b: '336' }, lymphoid: { t: 'Af henni koma eitilfrumurnar. Þær byrja í beinmerg og ljúka þroska í eitilvef.', b: '336' },
   raud: { t: 'Tvíhvolf skífa án kjarna og frumulíffæra. Full af blóðrauða sem flytur súrefni og hluta koltvísýrings.', f: '4,8 til 5,4 milljónir í µl. Lifir um 120 daga', b: '336, 340' },
-  flogur: { t: 'Frumubrot úr risakjarnafrumum, án kjarna. Mynda tappa og losa efni sem hjálpa blóðinu að storkna.', f: '150.000 til 400.000 í µl. Lifa 5 til 9 daga', b: '340, 341' },
+  flogur: { t: 'Frumubrot úr risakjarnafrumum, án kjarna. Klessast saman í tappa og hleypa storknuninni af stað.', f: '150.000 til 400.000 í µl. Lifa 5 til 9 daga', b: '340, 341' },
   neutro: { t: 'Fyrst á staðinn þegar bakteríur ráðast inn. Étur þær og drepur með ensímum.', f: '60 til 70% hvítra blóðkorna. Kjarni með 2 til 5 blöðum', b: '339, 340' },
   eosino: { t: 'Dregur úr áhrifum histamíns í ofnæmi, étur mótefnabundna vaka og vinnur á sníkjuormum.', f: '2 til 4%. Rauðgul korn og tvíblaða kjarni', b: '339, 340' },
   baso: { t: 'Losar histamín, heparín og serótónín. Það magnar bólgusvar í ofnæmi.', f: '0,5 til 1%. Stór dökkblá korn', b: '339, 340' },

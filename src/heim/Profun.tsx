@@ -27,7 +27,7 @@ export function Profun() {
     setK(hverfur ? k % Math.max(1, bunki.length - 1) : (k + 1) % bunki.length)
   }
   return (
-    <Kafli id="aefing" titill="Æfingaspjöld" inngangur={<>{SPJOLD.length} spjöld byggð á prófspurningunum þínum. Hvert svar er borið saman við kennslubókina og merkt þar sem próflykillinn stangast á við hana.</>}>
+    <Kafli id="aefing" titill="Æfingaspjöld" inngangur={<>{SPJOLD.length} stutt dæmi þar sem þú þarft að tengja saman það sem þú kannt. Svaraðu í huganum, snúðu svo spjaldinu og flettu upp á blaðsíðunni ef þú ert í vafa.</>}>
       <div className="val vefst" role="group" aria-label="Efni">
         {['Allt', ...EFNI, 'Æfa betur'].map((e) => <button key={e} type="button" aria-pressed={e === efni} onClick={() => velja(e)}>{e}</button>)}
       </div>
@@ -37,7 +37,7 @@ export function Profun() {
           <p className="teljari">{s.efni}, spjald {(k % bunki.length) + 1} af {bunki.length}</p>
           <h3>{s.sp}</h3>
           <div aria-live="polite">
-            {syna && <><p className="svar">{s.svar} <H b={s.bls} /></p>{s.aths && <p className="leidrett"><b>Athugaðu próflykilinn.</b> {s.aths}</p>}</>}
+            {syna && <p className="svar">{s.svar} <H b={s.bls} /></p>}
           </div>
           <div className="takkar">
             {syna ? <><button type="button" onClick={() => meta('aefa')}>Æfa betur</button><button type="button" className="adal" onClick={() => meta('kann')}>Kann þetta</button></> : <button type="button" className="adal" onClick={() => setSyna(true)}>Sýna svar</button>}
@@ -58,6 +58,7 @@ export function Heimildir() {
           <ul>{REFS.map((r, i) => r.tegund === t && <li key={r.id} id={`heimild-${r.id}`}><b>{i + 1}</b><span>{r.texti} {r.url && <a href={r.url} target="_blank" rel="noreferrer">{r.url.replace('https://', '')}</a>}</span></li>)}</ul>
         </div>
       ))}
+      <p>© 2026 höfundur BST2. Síðuna má nota, breyta og deila ókeypis ef höfundar er getið, en bannað er að selja hana. Kóðinn er undir <a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noreferrer">PolyForm Noncommercial 1.0.0</a> og texti og eigin líkön undir <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.is" target="_blank" rel="noreferrer">CC BY-NC-SA 4.0</a>. BodyParts3D-líkönin eru undir <a href="https://creativecommons.org/licenses/by/4.0/deed.is" target="_blank" rel="noreferrer">CC BY 4.0</a>.</p>
       <p>Síðan er fræðsluefni og kemur ekki í stað ráðgjafar hjá lækni eða lyfjafræðingi. <a href="./leyfi.txt" target="_blank" rel="noreferrer">Leyfi kóðasafnanna</a>, <a href="./personuvernd.html">persónuverndarstefna</a> og <a href="./skilmalar.html">notkunarskilmálar</a>.</p>
     </Kafli>
   )

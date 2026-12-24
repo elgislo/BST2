@@ -24,8 +24,14 @@ Textinn er endursagður. Kennslubókin er varin höfundarrétti og hvorki texti 
 
 ## Leyfi
 
-- Líffæramódel: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International. Einfölduð hér.
-- Próteinbyggingar: RCSB Protein Data Bank og OPM. Færslurnar eru taldar upp á heimildasíðunni.
-- Eigin líkön eru gerð í Blender og fylgja MIT-leyfi verkefnisins.
+© 2026 höfundur BST2. Þú mátt nota, breyta og deila síðunni ókeypis og geta höfundar. **Bannað er að selja hana eða nota í atvinnuskyni.** Nánar í [LICENSE](LICENSE).
+
+- Kóði: [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0).
+- Námstexti, spurningar, námsglósur og eigin líkön: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Efni frá öðrum heldur sínu leyfi:
+
+- Líffæramódel: BodyParts3D, © The Database Center for Life Science licensed under [CC Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Einfölduð hér. Þaðan koma `aedar`, `atlas`, `bris`, `heili`, `hjarta`, `hne`, `karl`, `liffaeri`, `likami`, `ondun` og `vefir`, og `folk`, `holin`, `loft`, `snid` og `sogaedar` eru reiknuð út frá þeim.
+- Próteinbyggingar: RCSB Protein Data Bank (CC0). Lega í himnu: OPM, Lomize o.fl. (2006), [doi 10.1093/bioinformatics/btk023](https://doi.org/10.1093/bioinformatics/btk023). Færslurnar eru taldar upp á heimildasíðunni.
 - Kóðasöfn: React, Vite, TypeScript, three.js, React Three Fiber og Drei, öll með opin leyfi.
 - Letur: Schibsted Grotesk og Literata (SIL Open Font License).

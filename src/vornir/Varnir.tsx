@@ -26,9 +26,9 @@ const LEIDIR: Record<Leid, { n: string; s: Skref[] }> = {
   ] },
   veira: { n: 'Veira í öndunarvegi', s: [
     { id: 'slim', t: 'Slím og bifhár', x: 'Slímið fangar veirur. Bifhárin færa það upp að koki.', b: '411' },
-    { id: 'veira', t: 'Veira inni í frumu', x: 'Veira fjölgar sér aðeins inni í frumum. Þar ná mótefni ekki til hennar.', b: '411, 415' },
+    { id: 'veira', t: 'Veira inni í frumu', x: 'Veira þarf að komast inn í frumu til að fjölga sér. Þar ná mótefni ekki til hennar.', b: '411, 415' },
     { id: 'ifn', t: 'Interferón', x: 'Sýkt fruma losar interferón. Nágrannarnir mynda þá prótein sem trufla fjölgun veira.', b: '411' },
-    { id: 'nk', t: 'NK-fruma drepur', x: 'Náttúrulegar drápsfrumur eru 5–10% eitilfrumna í blóði. Þær þurfa ekki að þekkja tiltekna veiru.', b: '412, 419' },
+    { id: 'nk', t: 'NK-fruma drepur', x: 'Af eitilfrumum í blóði eru 5–10% náttúrulegar drápsfrumur. Þær þurfa ekki að þekkja tiltekna veiru.', b: '412, 419' },
     { id: 'syna', t: 'Sýnifruma kemur í eitilinn', x: 'Hún sýnir T-frumum bút af veirunni á MHC-próteini.', b: '417' },
     { id: 'hjalp', t: 'T-hjálparfruma virkjast', x: 'Hún fjölgar sér og losar interleukin-2, sem örvar aðrar T-frumur og NK-frumur.', b: '418' },
     { id: 'tdrap', t: 'T-drápsfrumur leggja af stað', x: 'T-drápsfruma með réttan viðtaka fjölgar sér. Afkomendurnir fara úr eitlinum að sýkingunni.', b: '418, 419' },
@@ -36,7 +36,7 @@ const LEIDIR: Record<Leid, { n: string; s: Skref[] }> = {
     { id: 'minni', t: 'Minnið verður eftir', x: 'Minnis-T-frumur geta fjölgað sér hratt ef sama veira kemur aftur.', b: '418, 421' },
   ] },
   aftur: { n: 'Sami sýkill aftur', s: [
-    { id: 'aftur', t: 'Sami sýkillinn kemur aftur', x: 'Sömu bakteríur komast inn. Nú er ónæmiskerfið undirbúið.', b: '421' },
+    { id: 'aftur', t: 'Sýkillinn snýr aftur síðar', x: 'Sömu bakteríur komast inn. Nú er ónæmiskerfið undirbúið.', b: '421' },
     { id: 'muna', t: 'Minnisfrumur þekkja hann', x: 'Þúsundir minnisfrumna bíða. Þær skipta sér og verða virkar á nokkrum klukkustundum.', b: '421' },
     { id: 'hratt', t: 'Hratt og sterkt svar', x: 'Mótefnin verða miklu fleiri og virka betur. Sýklinum er oft eytt áður en einkenni koma fram.', b: '422' },
   ] },

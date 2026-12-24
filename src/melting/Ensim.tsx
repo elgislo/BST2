@@ -8,8 +8,8 @@ import { ELIT, hradi, HR, Hradasena, Lassena, PASSAR, SK, sviptN, virkni, Virkju
 type Ham = 'las' | 'hradi' | 'virkjun' | 'prof'
 const HORN: Horn = { fra: [1, 1.2, 12.5], a: [0.4, 0, 0] }, VITT: Horn = { fra: [1.5, 1.4, 18.5], a: [0, -0.1, 0] }
 const ENSIM: Record<EnsimId, { n: string; x: string; b: string; ph: number }> = {
-  pepsin: { n: 'Pepsín', x: 'Pepsín klýfur prótein í styttri peptíð. Það virkar best í magasýrunni við pH 2.', b: '467, 474', ph: 2 },
-  amylasi: { n: 'Brisamýlasi', x: 'Brisamýlasi klýfur sterkju í maltósa, maltótríósa og dextrín.', b: '473, 474', ph: 7.5 },
+  pepsin: { n: 'Pepsín', x: 'Pepsín bútar próteinkeðjuna niður í styttri peptíð. Kjörsýrustig þess er pH 2, eins og í maganum.', b: '467, 474', ph: 2 },
+  amylasi: { n: 'Brisamýlasi', x: 'Brisamýlasi styttir sterkjukeðjuna. Eftir verða maltósi, maltótríósi og dextrín.', b: '473, 474', ph: 7.5 },
   trypsin: { n: 'Trypsín', x: 'Trypsín heldur áfram með próteinin sem pepsín byrjaði á og klýfur þau í peptíð.', b: '473, 474', ph: 7.5 },
   lipasi: { n: 'Brislípasi', x: 'Brislípasi tekur tvær fitusýrur af þríglýseríði. Eftir verður einglýseríð.', b: '474', ph: 7.5 },
 }

@@ -97,7 +97,7 @@ export const SYNI: { k: string; n: string; v: string }[] = [
 export const SPURN: Spurn[] = [
   { q: 'Hverjir eru meginvefirnir fjórir?', o: ['Þekjuvefur, stoðvefur, vöðvavefur og taugavefur', 'Þekjuvefur, fituvefur, beinvefur og taugavefur', 'Húð, vöðvi, bein og blóð', 'Brjósk, bein, blóð og vessi'], x: 'Fita, bein, brjósk og blóð eru allt stoðvefir.', b: '67, 68' },
   { q: 'Hvernig fær þekjuvefur næringu?', o: ['Með flæði úr æðum í bandvefnum undir', 'Úr eigin háræðum', 'Úr slíminu', 'Hann þarf enga næringu'], x: 'Þekjuvefur er æðalaus en hefur taugar.', b: '68' },
-  { q: 'Hvað festir þekjuvef við bandvefinn undir?', o: ['Grunnhimna', 'Millidiskar', 'Brjóskhimna', 'Liðhimna'], x: 'Grunnhimnan er þunn og mest úr próteinþráðum.', b: '68' },
+  { q: 'Hvað er á mörkum þekjuvefs og bandvefs?', o: ['Grunnhimna', 'Millidiskar', 'Brjóskhimna', 'Liðhimna'], x: 'Grunnhimnan er þunn og mest úr próteinþráðum.', b: '68' },
   { q: 'Hvaða þekja er í lungnablöðrum?', o: ['Einföld flöguþekja', 'Marglaga flöguþekja', 'Einföld stuðlaþekja', 'Breytiþekja'], x: 'Hún er svo þunn að efni flæða hratt í gegn.', b: '70' },
   { q: 'Af hverju er fölsk marglaga þekja í raun einföld?', o: ['Allar frumurnar snerta grunnhimnuna', 'Hún hefur engan kjarna', 'Hún er alltaf án bifhára', 'Frumurnar eru allar jafnháar'], x: 'Kjarnarnir eru í mismunandi hæð, svo lögin virðast mörg.', b: '69, 73' },
   { q: 'Hvar er breytiþekja?', o: ['Í þvagblöðru', 'Í barka', 'Í lungnablöðrum', 'Í húð'], x: 'Frumurnar fletjast út þegar blaðran fyllist.', b: '76' },

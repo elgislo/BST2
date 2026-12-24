@@ -62,7 +62,7 @@ export default function Aexlun({ heim }: { heim: () => void }) {
     const s = hringtexti(d); horn = HORN.hringur; sena = <Hringrasin d={d} />; lyk += s.h; nidri = <Dagarit d={d} onD={(x) => { setSpilar(false); setD(x) }} />
     blad = <><p className="talning">Dagur {Math.max(1, Math.round(d))}</p><h2>{s.h}</h2><p className="meginmal">{s.x} <H b={s.b} r={s.r} /></p>
       <div className="takkar"><button type="button" className="adal" onClick={() => setSpilar(!spilar)}>{spilar ? 'Stöðva' : 'Spila hringinn'}</button><button type="button" onClick={() => { setSpilar(false); setD(13.9) }}>Egglos</button></div>
-      <p className="smatt">Miðað við 28 daga. Hringurinn er oftast 24 til 36 dagar. <H b="551, 552" /></p></>
+      <p className="smatt">Miðað við 28 daga. Hringurinn er oftast 24 til 36 dagar. <H b="551, 552" /> Hormónaferlarnir fylgja miðgildum úr mælingum á heilbrigðum konum. Hæðin er hlutfallsleg. <H r={['anckaert', 'salmi', 'egglos26']} /></p></>
   } else if (ham === 'egg') {
     const s = EGG[i]; nidri = <Strengur s={EGG.map((x) => x.t)} i={i} fara={fara} />; horn = [HORN.aevi, HORN.los, HORN.egg, HORN.egg, HORN.egg, HORN.bol][i]
     if (i === 0) {
@@ -73,7 +73,7 @@ export default function Aexlun({ heim }: { heim: () => void }) {
     else if (i === 3) { sena = <Klofnun st={klo} />; lyk += klo; blad = <><h2>{KLO[klo][0]}</h2><p className="meginmal">{KLO[klo][1]} <H b={KLO[klo][2]} /></p><div className="takkar"><button type="button" className="adal" onClick={() => (klo < 4 ? setKlo(klo + 1) : fara(4))}>{klo < 4 ? 'Skipta' : 'Áfram að blöðrustigi'}</button>{klo > 0 && <button type="button" onClick={() => setKlo(klo - 1)}>Til baka</button>}</div></> }
     else {
       sena = i === 1 ? <Egglos /> : i === 4 ? <Blodrustig /> : <Bolfesta />
-      blad = <><h2>{s.h}</h2><p className="meginmal">{s.x} <H b={s.b} /></p>{i === 1 && <p className="smatt">Eggið losnar í miðri meiósu II. Ef engin sáðfruma kemst inn eyðist það. <H b="546" /></p>}{i === 4 && <p className="smatt">Skorið í sundur til að sjá inn.</p>}{i === 5 && <p className="smatt">Þungunarpróf nema hCG í þvagi um átta dögum eftir frjóvgun. <H b="568" /></p>}</>
+      blad = <><h2>{s.h}</h2><p className="meginmal">{s.x} <H b={s.b} /></p>{i === 1 && <p className="smatt">Eggið losnar í miðri meiósu II. Ef engin sáðfruma kemst inn eyðist það. <H b="546" /></p>}{i === 4 && <p className="smatt">Skorið í sundur til að sjá inn.</p>}{i === 5 && <p className="smatt">Um átta dögum eftir frjóvgun er komið hCG í þvagið, og það er efnið sem þungunarpróf leita að. <H b="568" /></p>}</>
     }
   } else if (ham === 'medganga') {
     nidri = <Strengur s={MED} i={i} fara={fara} />
@@ -81,7 +81,7 @@ export default function Aexlun({ heim }: { heim: () => void }) {
       const v = VIKUR.find((q) => vika <= q.til) ?? VIKUR[8]; horn = HORN.vika; sena = <><Legid vika={vika} /><MedgonguNofn vika={vika} /></>; lyk += v.fra
       blad = <><h2>Vika {vika}: {vika < 9 ? 'fósturvísir' : 'fóstur'}</h2><p className="meginmal">{v.x} <H b="573 til 575" /></p><label className="styrkur"><input type="range" min={4} max={38} step={1} value={vika} onChange={(e) => setVika(+e.target.value)} aria-label="Vikur frá frjóvgun" /></label>
         <div className="maelar"><div><span>Lengd í viku {v.fra} til {v.til}</span><b>{v.l}</b></div><div><span>Þyngd</span><b>{v.th}</b></div></div><Medgraf v={vika} />
-        <p className="smatt">{vika < 13 ? 'Gulbúið myndar prógesterón og estrógen fyrstu 3 til 4 mánuðina. hCG heldur því við.' : 'Fylgjan hefur tekið við. Hátt prógesterón heldur leginu slöku og leghálsinum lokuðum.'} <H b="575, 576" /></p></>
+        <p className="smatt">{vika < 13 ? 'Fyrstu 3 til 4 mánuðina sér gulbúið um prógesterón og estrógen. hCG heldur því við.' : 'Fylgjan hefur tekið við. Hátt prógesterón heldur leginu slöku og leghálsinum lokuðum.'} <H b="575, 576" /></p></>
     } else if (i === 1) {
       const E = EFNI[efni]; horn = HORN.tota; sena = <Fylgjutota e={efni} />; lyk += efni
       blad = <><h2>{E.att === 'stopp' ? 'Kemst ekki í gegn' : E.att === 'ut' ? 'Frá fóstri til móður' : 'Frá móður til fósturs'}</h2><p className="meginmal">{E.x} <H b="571" /></p>

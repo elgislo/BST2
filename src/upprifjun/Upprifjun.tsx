@@ -7,11 +7,12 @@ import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof, type Spurn } from '../svid/Prof'
 import { ORD, POR, TOLUR, type Tala } from './gogn'
 import { Kort, THEMU, type Val } from './Kort'
+import { Namsglosur } from './Namsglosur'
 import { PorSena } from './Por'
 import { geymaArangur, hormonaspurn, lesaArangur, LIFKAFLA, nafnKafla, PKAFLAR, POTTUR, type Arangur, type Pottspurn } from './pottur'
 
-type Ham = 'prof' | 'par' | 'tolur' | 'ord' | 'kort'
-const HAMIR: [Ham, string][] = [['prof', 'Stóra prófið'], ['par', 'Samanburður'], ['tolur', 'Tölur'], ['kort', 'Hormónakort'], ['ord', 'Orðasafn']]
+type Ham = 'prof' | 'glosur' | 'par' | 'tolur' | 'ord' | 'kort'
+const HAMIR: [Ham, string][] = [['prof', 'Stóra prófið'], ['glosur', 'Námsglósur'], ['par', 'Samanburður'], ['tolur', 'Tölur'], ['kort', 'Hormónakort'], ['ord', 'Orðasafn']]
 const MJO = innerWidth < 760
 const HEILL: Horn = { fra: [0.5, 2.6, 21], a: [0, 2.4, 0] }, PARH: Horn = MJO ? { fra: [0, 0.6, 19.5], a: [0, -0.9, 0] } : { fra: [0, 0.7, 17], a: [0, -0.1, 0] }
 const stokka = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
@@ -46,12 +47,15 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
   const [efni, setEfni] = useState('Blóð'), [Tl, setTl] = useState<{ r: Tala[]; n: number; u: number; synt: boolean; stig: number } | null>(null), [ta, setTa] = useState<string | null>(null)
   // Orðasafn
   const [leit, setLeit] = useState(''), [ord, setOrd] = useState<string | null>(null), [op, setOp] = useState<Spurn[] | null>(null)
+  // Námsglósur
+  const [gk, setGk] = useState<string | null>(null), [gp, setGp] = useState<Pottspurn[] | null>(null)
   // Hormónakort
   const [th, setTh] = useState('dingull'), [val, setVal] = useState<Val>(null), [hp, setHp] = useState<Spurn[] | null>(null)
-  const skipta = (h: Ham) => { setHam(h); setP(null); setG(null); setTl(null); setOp(null); setHp(null); setVal(null); setTa(null); setOrd(null); setNuk(null) }
+  const skipta = (h: Ham) => { setHam(h); setP(null); setG(null); setTl(null); setOp(null); setHp(null); setGk(null); setGp(null); setVal(null); setTa(null); setOrd(null); setNuk(null) }
   // Slóðin og flipinn fylgjast að svo Til baka í vafranum virki.
   useEffect(() => { const f = () => { const [, k, u] = location.hash.split('/'); if (k === 'upprifjun') skipta(HAMIR.some(([x]) => x === u) ? (u as Ham) : 'prof') }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
-  const skra = useCallback((i: number, sv: boolean, rett: boolean) => { if (!P) return; setNuk(P[i].k); setSvarad(sv); if (sv) setA((x) => { const n = { ...x, [P[i].q]: (rett ? 1 : 0) as 1 | 0 }; geymaArangur(n); return n }) }, [P])
+  const skraSvar = useCallback((q: string, rett: boolean) => setA((x) => { const n = { ...x, [q]: (rett ? 1 : 0) as 1 | 0 }; geymaArangur(n); return n }), [])
+  const skra = useCallback((i: number, sv: boolean, rett: boolean) => { if (!P) return; setNuk(P[i].k); setSvarad(sv); if (sv) skraSvar(P[i].q, rett) }, [P, skraSvar])
   useEffect(() => { if (!G || G.svar === null || G.svar !== G.r[G.n][2] || G.n >= G.r.length) return; const id = setTimeout(() => setG((g) => g && { ...g, n: g.n + 1, svar: null }), 1100); return () => clearTimeout(id) }, [G])
   const strengur = (l: string[], nu: number, f: (n: number) => void) => <ol className="leidarkort">{l.map((x, n) => <li key={x} className="skipti"><button type="button" aria-pressed={n === nu} onClick={() => f(n)}>{x}</button></li>)}</ol>
 
@@ -65,6 +69,10 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
         <div className="kaflaval">{PKAFLAR.map((k) => { const S = POTTUR.filter((s) => s.k === k), n = S.filter((s) => a[s.q] === 1).length; return <button key={k} type="button" aria-pressed={valdir.includes(k)} onClick={() => setValdir(valdir.includes(k) ? valdir.filter((x) => x !== k) : [...valdir, k])}><span>{nafnKafla(k)}</span><i><u style={{ width: `${(n / S.length) * 100}%` }} /></i></button> })}</div>
         <p className="smatt">Þú hefur svarað {kann} af {POTTUR.length} rétt. Stikan sýnir hvern kafla.</p>{vill.length > 0 && <div className="takkar"><button type="button" onClick={() => setP(stokka(vill).slice(0, 40))}>Æfa villurnar ({vill.length})</button></div>}</>
     }
+  } else if (ham === 'glosur') {
+    lyk += `${gk ?? ''}${!!gp}`; svid = <Kroppur valid={gk ? LIFKAFLA[gk] ?? null : null} nofn={false} />
+    blad = gp ? <><p className="undirtitill">{nafnKafla(gk!)}</p><Prof spurningar={gp} onStada={(i, sv, rett) => { if (sv) skraSvar(gp[i].q, rett) }} /><div className="takkar"><button type="button" onClick={() => setGp(null)}>Aftur í glósurnar</button></div></>
+      : <Namsglosur k={gk} onK={setGk} onProf={(k) => setGp(stokka(POTTUR.filter((s) => s.k === k)).slice(0, 12))} />
   } else if (ham === 'par') {
     const p = POR[pi]; nidri = strengur(POR.map((x) => x.n), pi, (n) => { setPi(n); setG(null) }); lyk += pi
     const buid = G && G.n >= G.r.length, s = G && !buid ? G.r[G.n] : null

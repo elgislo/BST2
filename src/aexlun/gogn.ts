@@ -8,7 +8,7 @@ export const SAD: T[] = [
   { t: 'Eistnalyppa', h: 'Lært að synda', x: 'Sáðfrumurnar þroskast hér á 10 til 14 dögum. Þær verða hreyfanlegar og geta frjóvgað egg. Þær geymast hér í nokkra mánuði.', b: '542' },
   { t: 'Sáðrás', h: 'Upp í kviðinn', x: 'Sáðrásin liggur upp úr pungnum, yfir þvagblöðruna og niður aftan við hana. Bylgjuhreyfingar í vöðvum veggjarins flytja sáðfrumurnar áfram.', b: '542' },
   { t: 'Sáðblöðrur', h: '60% af vökvanum', x: 'Basískur vökvi með frúktósa, prostaglandínum og storkupróteinum. Frúktósinn er orka fyrir sundið. Basinn ver gegn sýru í þvagrás og leggöngum.', b: '542' },
-  { t: 'Blöðruhálskirtill', h: '25% af vökvanum', x: 'Kirtillinn umlykur þvagrásina rétt neðan við þvagblöðruna. Vökvinn er mjólkurlitur og örlítið súr. Hann hjálpar sáðfrumunum að hreyfa sig og lifa.', b: '542, 543' },
+  { t: 'Blöðruhálskirtill', h: '25% af vökvanum', x: 'Kirtillinn umlykur þvagrásina rétt neðan við þvagblöðruna. Þaðan kemur mjólkurlitur vökvi með sýrustig rétt undir hlutlausu. Hann hjálpar sáðfrumunum að hreyfa sig og lifa.', b: '542, 543' },
   { t: 'Þvagrás', h: 'Út úr líkamanum', x: 'Klumbuþvagrásarkirtlar losa basískan vökva og slím á undan sæðinu. Sæði er 2,5 til 5 ml með 50 til 150 milljón sáðfrumum í hverjum ml.', b: '543' },
   { t: 'Leggöng', h: 'Um 200 milljónir leggja af stað', x: 'Leggöngin eru súr og það hamlar bakteríum. Basískt sæðið ver sáðfrumurnar. Innan við 2 milljónir komast að leghálsinum.', b: '548, 565' },
   { t: 'Leg', h: 'Þröngt í gegnum leghálsinn', x: 'Sáðfrumurnar synda með halanum. Samdrættir í leginu hjálpa þeim upp. Flestar deyja á leiðinni.', b: '565' },
@@ -25,7 +25,7 @@ export const KVEN: { id: string; n: string; x: string; b: string; r?: string[]; 
   { id: 'kogur', n: 'Kögur', x: 'Fingur á trektinni sem lykja um þroskaða eggbúið rétt fyrir egglos. Hreyfing þeirra sópar egginu inn í eggjaleiðarann.', b: '546', m: [[-2.8, 1.8, 0.8], -120], u: [[-2.7, 1.9, 0.8], -110], s: [[-2.7, 1.9, 0.8], -110] },
   { id: 'stokkur', n: 'Eggjastokkur', x: 'Á stærð og í laginu eins og mandla. Einn er hvorum megin í mjaðmagrindinni. Hér þroskast eggin og kvenhormónin myndast.', b: '544, 546', m: [[-4.75, 1, 0.35], -130], u: [[4.5, 0.6, 0.6], 110], s: [[-4.75, 0.35, 0.1], -120] },
   { id: 'eggbu', n: 'Eggbú', x: 'Hvert eggbú geymir eina eggmóðurfrumu. Oftast nær aðeins eitt fullum þroska í hverjum hring og springur við egglos.', b: '546', s: [[3.85, 1.95, 0.1], 160] },
-  { id: 'gulbu', n: 'Gulbú', x: 'Tómt eggbúið verður að gulbúi eftir egglos. Það myndar prógesterón, estrógen, relaxín og inhibín.', b: '553', s: [[4.45, 0.75, 0.1], 110] },
+  { id: 'gulbu', n: 'Gulbú', x: 'Tómt eggbúið verður að gulbúi eftir egglos. Fjögur hormón koma frá því: prógesterón, estrógen, relaxín og inhibín.', b: '553', s: [[4.45, 0.75, 0.1], 110] },
   { id: 'bond', n: 'Eggjastokksband', x: 'Bönd halda eggjastokkunum á sínum stað. Þetta tengir eggjastokkinn við legið.', b: '544', u: [[-3.1, -1.3, -0.1], -150] },
   { id: 'aedar', n: 'Æðar', x: 'Slagæðar eru rauðar og bláæðar bláar. Legslagæðin kemur oftast úr innri mjaðmarslagæð (a. iliaca interna). Þegar prógesterón og estrógen falla herpast slagæðar legsins og blæðingar hefjast.', b: '553', r: ['ostrowski'], u: [[-2.6, -3.9, -0.1], -110] },
   { id: 'leggong', n: 'Leggöng', x: 'Göng úr vöðva og slímhúð frá leghálsinum út úr líkamanum. Þau halla upp og aftur og hvelfing efst lykur um leghálsinn. Súrt umhverfi hamlar bakteríum.', b: '548', r: ['luo16'], m: [[0, -11.2, -0.9], 190], u: [[1.2, -10.4, 0.6], 110], s: [[1.3, -10.8, 0.1], 110] },
@@ -37,7 +37,7 @@ export const KVEN: { id: string; n: string; x: string; b: string; r?: string[]; 
 ]
 export const EGG: T[] = [
   { t: 'Ævin', h: '', x: '', b: '' },
-  { t: 'Egglos', h: 'Kögrið grípur eggið', x: 'Eggbúið springur og eggið losnar. Kögrið sópar því inn í eggjaleiðarann. Bifhár og vöðvar flytja það áfram.', b: '546' },
+  { t: 'Egglos', h: 'Kögrið grípur eggið', x: 'Eggbúið gefur sig og eggið fer út. Kögrið sópar því inn í eggjaleiðarann. Bifhár og vöðvar flytja það áfram.', b: '546' },
   { t: 'Frjóvgun', h: '', x: '', b: '' },
   { t: 'Klofnun', h: '', x: '', b: '' },
   { t: 'Blöðrustig', h: 'Tveir hópar frumna', x: 'Á 4. til 5. degi er komið vökvafyllt hol. Innri frumumassinn verður að fósturvísinum. Næringarhýðið yst verður að fósturhluta fylgjunnar.', b: '567, 568' },
@@ -77,22 +77,22 @@ export const SPURN: Spurn[] = [
   { q: 'Hvað myndar gulbúið?', o: ['Prógesterón og estrógen', 'FSH og LH', 'Aðeins GnRH', 'hCG'], x: 'Líka relaxín og inhibín.', b: '553' },
   { q: 'Hvers vegna hefjast blæðingar ef eggið frjóvgast ekki?', o: ['Gulbúið rýrnar og prógesterón og estrógen falla', 'LH rýkur upp', 'Legið missir vöðvakraft', 'Eggið springur í leginu'], x: 'Án hCG lifir gulbúið í um tvær vikur.', b: '553, 554' },
   { q: 'Hvað verður um líkamshitann eftir egglos?', o: ['Hann hækkar um 0,3 til 0,6 °C', 'Hann lækkar um 1 °C', 'Hann breytist ekki', 'Hann hækkar um 3 °C'], x: 'Það er prógesterón frá gulbúinu sem veldur því.', r: ['sharkey', 'baker'] },
-  { q: 'Hve margar eggmóðurfrumur eru eftir við kynþroska?', o: ['Um 40.000', 'Um 400', 'Um 2 milljónir', 'Um 4 milljónir'], x: 'Um 400 þeirra þroskast og losna á ævinni.', b: '546' },
+  { q: 'Eggmóðurfrumum fækkar frá fæðingu. Hve margar eru í hvorum eggjastokk við kynþroska?', o: ['Um 40.000', 'Um 400', 'Um 2 milljónir', 'Um 4 milljónir'], x: 'Um 400 þeirra þroskast og losna á ævinni.', b: '546' },
   { q: 'Hvenær lýkur eggið meiósu II?', o: ['Þegar sáðfruma kemst inn', 'Við fæðingu', 'Við kynþroska', 'Rétt fyrir egglos'], x: 'Þá myndast önnur skautfruman.', b: '546, 566' },
   { q: 'Hvar verður frjóvgun oftast?', o: ['Í eggjaleiðara', 'Í legi', 'Í eggjastokki', 'Í leghálsi'], x: 'Innan 12 til 24 klukkustunda eftir egglos.', b: '565' },
   { q: 'Hvað verður úr næringarhýði blöðrustigsins?', o: ['Fósturhluti fylgjunnar', 'Fósturvísirinn sjálfur', 'Legslíman', 'Gulbúið'], x: 'Innri frumumassinn verður að fósturvísinum.', b: '567' },
   { q: 'Hvaða hormón nema þungunarpróf?', o: ['hCG', 'FSH', 'Oxýtósín', 'Relaxín'], x: 'Það er mælanlegt í þvagi um átta dögum eftir frjóvgun.', b: '568, 576' },
   { q: 'Hvernig er blóðið í naflaslagæðunum?', o: ['Súrefnissnautt, á leið til fylgju', 'Súrefnisríkt, á leið til fósturs', 'Blandað blóði móður', 'Súrefnisríkt, á leið til fylgju'], x: 'Naflabláæðin flytur súrefnisríka blóðið til fóstursins.', b: '571' },
   { q: 'Hvernig stöðvast jákvæða afturvirknin í fæðingu?', o: ['Barnið fæðist og hættir að teygja á leghálsinum', 'Oxýtósín klárast', 'Prógesterón rýkur upp', 'Legið þreytist'], x: 'Þá hætta teygjunemarnir að senda boð til undirstúku.', b: '577' },
-  { q: 'Hvaða hormón losar mjólkina út í gangana?', o: ['Oxýtósín', 'Prólaktín', 'Estrógen', 'hPL'], x: 'Prólaktín myndar mjólkina, oxýtósín losar hana.', b: '578, 579' },
+  { q: 'Hvaða hormón losar mjólkina út í gangana?', o: ['Oxýtósín', 'Prólaktín', 'Estrógen', 'hPL'], x: 'Prólaktín sér um framleiðsluna en oxýtósín um afhendinguna.', b: '578, 579' },
 ]
 export function hringtexti(d: number): { h: string; x: string; b: string; r?: string[] } {
-  if (d < 5.2) return { h: 'Dagur 1 til 5: blæðingar', x: 'Gulbúið er horfið og prógesterón og estrógen lág. Slagæðarnar herpast og ysta lag legslímunnar losnar. Það eru 50 til 150 ml af blóði, vökva og frumum.', b: '552, 553' }
+  if (d < 5.2) return { h: 'Dagur 1 til 5: blæðingar', x: 'Gulbúið er horfið og prógesterón og estrógen lág. Æðarnar þrengjast, efsta lag slímunnar fær ekki blóð og flagnar af. Það eru 50 til 150 ml af blóði, vökva og frumum.', b: '552, 553' }
   if (d < 11.3) return { h: 'Dagur 6 til 13: fyrir egglos', x: 'FSH hefur ræst nokkur eggbú. Eitt verður ríkjandi og myndar estrógen. Estrógenið þykkir legslímuna á ný.', b: '553' }
   if (d < 13.6) return { h: 'Estrógenið kveikir á LH', x: 'Nú er estrógenið svo hátt að það örvar GnRH og LH í stað þess að halda þeim niðri. Þetta er jákvæð afturvirkni.', b: '553' }
   if (d < 15.4) return { h: 'Dagur 14: egglos', x: 'LH-toppurinn sprengir eggbúið. Eggið losnar og kögrið grípur það.', b: '553' }
   if (d < 24.5) return { h: 'Dagur 15 til 28: gulbúsfasi', x: 'LH breytir tóma eggbúinu í gulbú. Það myndar prógesterón og estrógen. Kirtlar og æðar í legslímunni vaxa og bíða eftir fósturvísi. Hitinn hækkar um 0,3 til 0,6 °C.', b: '553', r: ['sharkey', 'baker'] }
-  return { h: 'Engin frjóvgun', x: 'Gulbúið rýrnar eftir um tvær vikur og verður að ljósabúi. Hormónin falla og blæðingar hefjast. Ef egg hefði frjóvgast hefði hCG bjargað gulbúinu.', b: '553, 554' }
+  return { h: 'Engin frjóvgun', x: 'Gulbúið rýrnar eftir um tvær vikur og verður að ljósabúi. Án hormónanna endist slíman ekki og blæðingar byrja. Ef egg hefði frjóvgast hefði hCG bjargað gulbúinu.', b: '553, 554' }
 }
 export function aevitexti(a: number): [string, string, string, string[]?] {
   if (a < 1) return ['Við fæðingu: 200.000 til 2 milljónir', 'Allar eggmóðurfrumurnar eru komnar. Meiósa I hófst í fósturlífi en stöðvaðist. Engar nýjar bætast við síðar.', '546']
@@ -100,5 +100,5 @@ export function aevitexti(a: number): [string, string, string, string[]?] {
   if (a < 16) return ['Kynþroski: um 40.000 eftir', 'Hormónabreytingar byrja um 10 ára. GnRH, FSH og LH ræsa eggbú í hverjum mánuði.', '546, 557']
   if (a < 40) return ['Frjósemisárin', 'Um 400 egg losna á allri ævinni. Úr hverri eggmóðurfrumu verður eitt egg og litlar skautfrumur sem eyðast.', '546']
   if (a < 51) return ['Eggbúin klárast', 'Milli fertugs og fimmtugs klárast eggbúin. Estrógen minnkar þótt FSH og LH séu há. Hitakóf og svitaköst eru algeng.', '557']
-  return ['Tíðahvörf', 'Blæðingar hætta fyrir fullt og allt. Miðað er við 12 mánuði án blæðinga.', '557', ['harlow']]
+  return ['Tíðahvörf', 'Blæðingar hætta fyrir fullt og allt. Þau teljast orðin þegar heilt ár er liðið án blæðinga.', '557', ['harlow']]
 }

@@ -1,0 +1,14 @@
+.glosuval button { padding: 10px 12px; }
+.kjarni { margin: 0; font-size: 18px; line-height: 1.4; color: #ffe9e2; text-wrap: pretty; }
+.namspunktar { display: grid; gap: 11px; margin: 4px 0 0; padding: 0; list-style: none; }
+.namspunktar li, .ruglast p { font-size: 15.5px; line-height: 1.5; color: #d9bcb6; }
+.namspunktar li { padding-left: 16px; text-indent: -16px; }
+.namspunktar li > * { text-indent: 0; }
+.namspunktar li::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 10px; border-radius: 50%; background: #b478e0; vertical-align: 2px; }
+.namspunktar b, .ruglast b { color: #fff3ee; font-weight: 650; }
+.ruglast { padding: 12px 14px; border-radius: 12px; background: rgba(180, 120, 224, .14); }
+.ruglast h3 { margin: 0 0 4px; font-size: 14px; color: #d9b4f2; }
+.ruglast p { margin: 0; }
+.leiksvid button.hulid { display: inline; min-height: 0; padding: 1px 4px; border: 0; border-radius: 5px; background: #55303c; font: inherit; text-indent: 0; cursor: pointer; }
+.leiksvid button.hulid span { visibility: hidden; }
+.leiksvid button.hulid:hover { background: #7a4450; }

@@ -55,7 +55,7 @@ export default function Taugar({ heim }: { heim: () => void }) {
       <div className="styrkur"><label>Áreiti: {mv} mV<input type="range" min={3} max={30} value={mv} onChange={(x) => setMv(+x.target.value)} /></label></div>
       <div className="takkar"><button type="button" className="adal" onClick={() => orva(mv)}>Örva</button></div>
       <div className="valkostir i-rod">{([['heilt', 'Með mýelíni'], ['ekkert', 'Án mýelíns'], ['ms', 'MS']] as const).map(([n, t]) => <button key={n} type="button" aria-pressed={slidur === n} onClick={() => { setSlidur(n); nullTF() }}>{t}</button>)}</div>
-      {slidur === 'ms' ? null : TF.ferd.heilt || TF.ferd.ekkert ? <div className="maelar">{([['heilt', 'Stökkleiðni, með mýelíni'], ['ekkert', 'Samfelld leiðni, án mýelíns']] as const).map(([n, t]) => <div key={n}><span>{t}</span><b>{TF.ferd[n] ? `${sek(TF.ferd[n])} s` : 'óreynt'}</b></div>)}</div> : null}
+      {slidur === 'ms' ? null : TF.ferd.heilt || TF.ferd.ekkert ? <div className="maelar">{([['heilt', 'Stökkleiðni, með mýelíni'], ['ekkert', 'Ber sími: boðið fer allan veginn']] as const).map(([n, t]) => <div key={n}><span>{t}</span><b>{TF.ferd[n] ? `${sek(TF.ferd[n])} s` : 'óreynt'}</b></div>)}</div> : null}
       {TF.ferd.heilt > 0 && TF.ferd.ekkert > 0 && slidur !== 'ms' && <p className="meginmal">Tíminn er hægður á myndinni. Með mýelíni myndast boðspennan aðeins við hnútana. <H b="231" /></p>}</>
   )
   const fasi = hiFasi(HI.t, dey), F = FASAR[fasi], V = Math.round(hiV(HI.t, dey))

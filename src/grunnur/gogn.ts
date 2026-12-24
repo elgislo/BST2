@@ -7,7 +7,7 @@ type P3 = [number, number, number]
 export const STIG: { n: string; h: string; x: string; b: string; l: string }[] = [
   { n: 'Efni', h: 'Frumeindir og sameindir', x: 'Minnstu einingarnar eru frumeindir, til dæmis kolefni, vetni og súrefni. Þær tengjast og mynda sameindir. DNA og glúkósi eru dæmi um þær.', b: '2', l: 'DNA og vatn' },
   { n: 'Fruma', h: 'Minnsta lifandi einingin', x: 'Sameindir raðast saman í frumur. Þær eru grunneiningar byggingar og starfsemi. Þetta er slétt vöðvafruma.', b: '2', l: 'Slétt vöðvafruma' },
-  { n: 'Vefur', h: 'Frumur sem vinna saman', x: 'Vefur er hópur frumna og efnið í kringum þær. Vefjaflokkarnir eru fjórir: þekjuvefur, stoðvefur, vöðvavefur og taugavefur.', b: '2', l: 'Sléttur vöðvavefur' },
+  { n: 'Vefur', h: 'Frumur sem vinna saman', x: 'Vefur er hópur frumna og efnið í kringum þær. Allir vefir falla í fjóra flokka: stoðvef, taugavef, vöðvavef og þekjuvef.', b: '2', l: 'Sléttur vöðvavefur' },
   { n: 'Líffæri', h: 'Tveir eða fleiri vefir', x: 'Ólíkir vefir tengjast í líffæri með ákveðið verk og oftast auðþekkta lögun. Maginn er úr öllum fjórum vefjaflokkunum.', b: '2', l: 'Magi' },
   { n: 'Líffærakerfi', h: 'Líffæri með sama verkefni', x: 'Líffæri sem vinna að sama verki mynda kerfi. Í meltingarkerfinu eru meðal annars vélinda, magi, lifur, bris og þarmar. Sum líffæri eru í fleiri en einu kerfi.', b: '2, 3', l: 'Meltingarkerfið' },
   { n: 'Lífvera', h: 'Öll kerfin saman', x: 'Kerfin ellefu mynda saman eina lifandi manneskju. Bregðist eitt þeirra finna hin fyrir því.', b: '3 til 6', l: 'Maður' },
@@ -33,10 +33,10 @@ export const STODUR: { id: 'stand' | 'supine' | 'prone'; n: string; h: string; x
 ]
 /** Áttaleikur: a er ___ við b. */
 export const ATTASPURN: { par: number; a: string; b: string; q: string; o: string[]; x: string }[] = [
-  { par: 3, a: 'ulnlidur', b: 'olnbogi', q: 'Úlnliðurinn er ___ við olnbogann', o: ['distalt', 'proximalt', 'medialt', 'superficialt'], x: 'Úlnliðurinn er fjær bolnum en olnboginn.' },
-  { par: 3, a: 'hne', b: 'okkli', q: 'Hnéð er ___ við ökklann', o: ['proximalt', 'distalt', 'inferiort', 'ventralt'], x: 'Hnéð er nær bolnum en ökklinn.' },
+  { par: 3, a: 'ulnlidur', b: 'olnbogi', q: 'Úlnliðurinn er ___ við olnbogann', o: ['distalt', 'proximalt', 'medialt', 'superficialt'], x: 'Á leiðinni frá bolnum kemur olnboginn á undan úlnliðnum.' },
+  { par: 3, a: 'hne', b: 'okkli', q: 'Hnéð er ___ við ökklann', o: ['proximalt', 'distalt', 'inferiort', 'ventralt'], x: 'Á leiðinni frá bolnum kemur hnéð á undan ökklanum.' },
   { par: 0, a: 'augu', b: 'munnur', q: 'Augun eru ___ við munninn', o: ['superiort', 'inferiort', 'posteriort', 'distalt'], x: 'Augun eru ofar en munnurinn.' },
-  { par: 2, a: 'hjarta', b: 'lungu', q: 'Hjartað er ___ við lungun', o: ['medialt', 'lateralt', 'distalt', 'superficialt'], x: 'Hjartað er á milli lungnanna, nær miðlínu.' },
+  { par: 2, a: 'hjarta', b: 'lungu', q: 'Hjartað er ___ við lungun', o: ['medialt', 'lateralt', 'distalt', 'superficialt'], x: 'Miðað við lungun er hjartað nær miðlínu.' },
   { par: 1, a: 'bringubein', b: 'hjarta', q: 'Bringubeinið er ___ við hjartað', o: ['anteriort', 'posteriort', 'dorsalt', 'inferiort'], x: 'Bringubeinið er framan við hjartað.' },
   { par: 1, a: 'heili', b: 'enni', q: 'Heilinn er ___ við ennið', o: ['posteriort', 'anteriort', 'ventralt', 'lateralt'], x: 'Heilinn er aftan við ennið.' },
   { par: 1, a: 'velinda', b: 'barki', q: 'Vélindað er ___ við barkann', o: ['posteriort', 'anteriort', 'lateralt', 'superiort'], x: 'Vélindað liggur aftan við barkann.' },
@@ -73,9 +73,9 @@ export const HOL: { id: Hol; n: string; h: string; x: string; b: string; c: stri
   { id: 'fleidruhol', n: 'Fleiðruhol', h: 'Eitt utan um hvort lunga', x: 'Í hvoru holi er lítið af vökva á milli tveggja laga fleiðrunnar. Innra lagið klæðir lungað og ytra lagið brjóstvegginn.', b: '15 til 17', c: '#ffa8b4', l: ['lungu'] },
   { id: 'gollurshus', n: 'Gollurshús', h: 'Utan um hjartað', x: 'Í gollurshúsholinu er lítið af vökva sem smyr hjartað. Hálahimnan heitir gollurshús, pericardium.', b: '15 til 17', c: '#ff5a5a', l: ['hjarta'] },
   { id: 'midmaeti', n: 'Miðmæti', h: 'Mediastinum', x: 'Svæðið á milli lungnanna, frá bringubeini að hrygg og frá fyrsta rifi að þind. Þar er allt í brjóstholinu nema lungun.', b: '15 til 17', c: '#ffb45a', l: ['hjarta', 'velinda', 'barki', 'osaed', 'holaedar', 'hostarkirtill'] },
-  { id: 'thind', n: 'Þind', h: 'Skilur holin að', x: 'Hvelfdur vöðvi sem knýr öndun. Hann skilur brjósthol frá kviðar- og grindarholi.', b: '17', c: '#e0484a', l: ['thind'] },
+  { id: 'thind', n: 'Þind', h: 'Skilur holin að', x: 'Hvelfdur vöðvi sem knýr öndun. Ofan við hann er brjósthol og neðan við hann kviðar- og grindarhol.', b: '17', c: '#e0484a', l: ['thind'] },
   { id: 'kvidarhol', n: 'Kviðarhol', h: 'Cavitas abdominis', x: 'Efri hluti kviðar- og grindarhols. Þar eru magi, milta, lifur, gallblaðra, smáþarmar og mestur hluti ristils. Hálahimnan heitir lífhimna.', b: '17', c: '#7fe0a0', l: ['magi', 'milta', 'lifur', 'gallbladra', 'asgorn', 'dausgorn', 'skeifugorn', 'risristill', 'thverristill', 'fallristill', 'botnristill'] },
-  { id: 'grindarhol', n: 'Grindarhol', h: 'Cavitas pelvis', x: 'Neðri hlutinn. Þar eru þvagblaðra, síðasti hluti ristils og innri æxlunarfæri. Enginn veggur skilur það frá kviðarholinu.', b: '17', c: '#c79aff', l: ['thvagbladra', 'endatharmur', 'bugaristill'] },
+  { id: 'grindarhol', n: 'Grindarhol', h: 'Cavitas pelvis', x: 'Neðri hlutinn. Innri æxlunarfæri og þvagblaðra eru hér, og ristillinn endar hér. Enginn veggur skilur það frá kviðarholinu.', b: '17', c: '#c79aff', l: ['thvagbladra', 'endatharmur', 'bugaristill'] },
 ]
 export const HOLLEIKUR: { l: string; n: string; r: Hol[]; x: string }[] = [
   { l: 'thvagbladra', n: 'Þvagblaðran', r: ['grindarhol'], x: 'Þvagblaðran er í grindarholi.' }, { l: 'magi', n: 'Maginn', r: ['kvidarhol'], x: 'Maginn er í kviðarholi, neðan við þind.' }, { l: 'hjarta', n: 'Hjartað', r: ['brjosthol', 'gollurshus', 'midmaeti'], x: 'Hjartað er í brjóstholi. Nánar tiltekið í gollurshúsinu í miðmætinu.' }, { l: 'heili', n: 'Heilinn', r: ['kupuhol'], x: 'Heilinn er í kúpuholi.' }, { l: 'maena', n: 'Mænan', r: ['maenugong'], x: 'Mænan er í mænugöngum.' },
@@ -91,7 +91,7 @@ export const ALDUR: { a: number; n: string; h: string; x: string; b: string; l: 
   { a: 30, n: 'Vöðvar', h: 'Rýrnun byrjar', x: 'Um 10% af vöðvamassanum tapast frá þrítugu til fimmtugs. Bandvefur og fita koma í staðinn. Hreyfing hægir á þessu.', b: '189', l: ['vodvar'] },
   { a: 40, n: 'Húð og nýru', h: 'Flestar breytingar í húð byrja', x: 'Kollageni fækkar og það stífnar, teygjuþræðir slappast og hrukkur myndast. Blóðflæði um nýrun byrjar að minnka.', b: '104, 518', l: ['hud', 'nyru'] },
   { a: 50, n: 'Tíðahvörf', h: 'Eggbúin klárast', x: 'Hjá konum klárast eggbúin yfirleitt á aldrinum 40 til 50 ára. Estrógen lækkar og beintap verður hraðara.', b: '149, 557', l: ['bein'] },
-  { a: 55, n: 'Testósterón', h: 'Hægfara breyting hjá körlum', x: 'Myndun testósteróns minnkar um 55 ára aldur. Vöðvastyrkur dvínar og lífvænlegum sáðfrumum fækkar. Karlar eru samt oft frjóir fram á níræðisaldur.', b: '558', l: ['eistu', 'vodvar'] },
+  { a: 55, n: 'Testósterón', h: 'Hægfara breyting hjá körlum', x: 'Um 55 ára aldur fer testósterón að minnka. Vöðvastyrkur dvínar og lífvænlegum sáðfrumum fækkar. Karlar eru samt oft frjóir fram á níræðisaldur.', b: '558', l: ['eistu', 'vodvar'] },
   { a: 70, n: 'Hjarta og lungu', h: 'Allt verður stífara', x: 'Ósæðin stífnar, útfall hjartans minnkar og slagbilsþrýstingur hækkar. Lungu og brjóstveggur stífna líka og lífsrýmd getur minnkað um allt að 35%.', b: '400, 449', l: ['hjarta', 'osaed', 'lungu'] },
   { a: 80, n: 'Efri ár', h: 'Minni varasjóður', x: 'Heilinn vegur um 7% minna og taugamótum hefur fækkað. Ónæmiskerfið svarar bóluefnum verr og sýkingar verða tíðari.', b: '261, 422', l: ['heili', 'hostarkirtill', 'nyru'] },
 ]
@@ -101,20 +101,20 @@ export const GILDI = { vodvar: (a: number) => bil([[30, 1], [50, 0.9], [80, 0.5]
 
 /* ---------- Prófið ---------- */
 export const SPURN: Spurn[] = [
-  { q: 'Hver er röð skipulagsstiganna, frá því minnsta?', o: ['Efni, fruma, vefur, líffæri, líffærakerfi, lífvera', 'Fruma, efni, vefur, líffæri, lífvera, líffærakerfi', 'Vefur, fruma, efni, líffæri, líffærakerfi, lífvera', 'Efni, vefur, fruma, líffærakerfi, líffæri, lífvera'], x: 'Hvert stig er byggt úr því sem er fyrir neðan.', b: '2, 3' },
-  { q: 'Hvaða hluti afturvirks kerfis breytir ástandinu sjálfu?', o: ['Svarinn', 'Neminn', 'Stjórnstöðin', 'Utanfrumuvökvinn'], x: 'Neminn mælir, stjórnstöðin metur og svarinn bregst við. Vöðvar og kirtlar eru dæmi um svara.', b: '7, 8' },
+  { q: 'Þú byrjar á atómum og þysjar út. Í hvaða röð birtast skipulagsstigin?', o: ['Efni, fruma, vefur, líffæri, líffærakerfi, lífvera', 'Fruma, efni, vefur, líffæri, lífvera, líffærakerfi', 'Vefur, fruma, efni, líffæri, líffærakerfi, lífvera', 'Efni, vefur, fruma, líffærakerfi, líffæri, lífvera'], x: 'Hvert stig er byggt úr því sem er fyrir neðan.', b: '2, 3' },
+  { q: 'Þér er heitt og svitakirtlar fara í gang. Hvaða hlutverk hafa þeir í afturvirka kerfinu?', o: ['Svarinn', 'Neminn', 'Stjórnstöðin', 'Utanfrumuvökvinn'], x: 'Svarinn er sá sem framkvæmir. Hinir tveir mæla og taka ákvörðun. Vöðvar og kirtlar eru dæmi um svara.', b: '7, 8' },
   { q: 'Hvað af þessu er jákvæð afturvirkni?', o: ['Fæðing', 'Stjórn líkamshita', 'Stjórn blóðsykurs', 'Stjórn blóðþrýstings'], x: 'Tog á leghálsi losar oxýtósín sem eykur samdrætti og þar með togið. Hringurinn rofnar þegar barnið fæðist.', b: '8, 9' },
   { q: 'Hvað er innra umhverfi líkamans?', o: ['Utanfrumuvökvinn sem umlykur frumurnar', 'Vökvinn inni í frumunum', 'Innihald meltingarvegarins', 'Loftið í lungunum'], x: 'Samvægi snýst um að halda honum stöðugum.', b: '7' },
-  { q: 'Hvaða snið skiptir líkamanum í hægri og vinstri hluta?', o: ['Sagittal', 'Frontal', 'Transverse', 'Oblique'], x: 'Midsagittal snið gefur jafna helminga.', b: '12' },
-  { q: 'Hvaða snið skiptir líkamanum í efri og neðri hluta?', o: ['Transverse', 'Sagittal', 'Frontal', 'Midsagittal'], x: 'Það er lárétt og heitir líka þversnið.', b: '12' },
+  { q: 'Lóðréttur skurður skilur hægra eyrað frá því vinstra. Hvaða snið er það?', o: ['Sagittal', 'Frontal', 'Transverse', 'Oblique'], x: 'Midsagittal snið gefur jafna helminga.', b: '12' },
+  { q: 'Skurður skilur höfuðið frá bolnum hjá standandi manni. Hvaða snið er það?', o: ['Transverse', 'Sagittal', 'Frontal', 'Midsagittal'], x: 'Það er lárétt og heitir líka þversnið.', b: '12' },
   { q: 'Hvar er miðmætið?', o: ['Á milli lungnanna, frá bringubeini að hrygg', 'Í grindarholinu', 'Utan um heilann', 'Neðan við þind'], x: 'Þar eru hjarta, vélinda, barki og stórar æðar.', b: '15 til 17' },
   { q: 'Hvað þýðir supine?', o: ['Liggur á baki', 'Liggur á grúfu', 'Stendur upprétt', 'Liggur á hlið'], x: 'Prone er á grúfu.', b: '10' },
   { q: 'Í hvaða holi er mænan?', o: ['Mænugöngum', 'Kúpuholi', 'Brjóstholi', 'Grindarholi'], x: 'Heilinn er í kúpuholi og mænan í mænugöngum.', b: '15' },
   { q: 'Hvað skilur brjósthol frá kviðarholi?', o: ['Þindin', 'Miðmætið', 'Lífhimnan', 'Fleiðran'], x: 'Þindin er hvelfdur vöðvi sem knýr öndun.', b: '17' },
   { q: 'Hvaða himna klæðir kviðarholið?', o: ['Lífhimna', 'Fleiðra', 'Gollurshús', 'Slímhúð'], x: 'Fleiðran er í fleiðruholum og gollurshús utan um hjartað.', b: '17' },
   { q: 'Í hvaða fjórðungi er verkur vegna botnlangabólgu?', o: ['RLQ, hægri neðri', 'LUQ, vinstri efri', 'RUQ, hægri efri', 'LLQ, vinstri neðri'], x: 'Botnlanginn hangir á botnristlinum, neðst hægra megin í kviðnum.', b: '18, 477' },
-  { q: 'Hvenær byrja flestar öldrunarbreytingar í húð?', o: ['Um fertugt', 'Um tvítugt', 'Um sextugt', 'Við kynþroska'], x: 'Þær verða mest í próteinum leðurhúðarinnar.', b: '104' },
-  { q: 'Hvað gerist í hjarta og æðum við öldrun?', o: ['Ósæðin stífnar og slagbilsþrýstingur hækkar', 'Útfall hjartans eykst', 'Hámarkspúls hækkar', 'Æðarnar verða teygjanlegri'], x: 'Hjartavöðvafrumur rýrna líka og hámarkspúls lækkar.', b: '400' },
+  { q: 'Á hvaða aldri fer húðin að eldast að ráði?', o: ['Um fertugt', 'Um tvítugt', 'Um sextugt', 'Við kynþroska'], x: 'Mest breytast prótein leðurhúðarinnar.', b: '104' },
+  { q: 'Af hverju mælist blóðþrýstingur oft hærri hjá gömlu fólki?', o: ['Ósæðin er orðin stífari', 'Útfall hjartans eykst', 'Hámarkspúls hækkar', 'Æðarnar verða teygjanlegri'], x: 'Slagbilsþrýstingurinn hækkar við það. Hjartavöðvafrumur rýrna líka og hámarkspúls lækkar.', b: '400' },
   { q: 'Hvað er antebrachium?', o: ['Framhandleggur', 'Upphandleggur', 'Holhönd', 'Hönd'], x: 'Brachium er upphandleggurinn og ante þýðir fyrir framan.', b: '10, 11' },
   { q: 'Hver er munurinn á líffærafræði og lífeðlisfræði?', o: ['Líffærafræði fjallar um byggingu, lífeðlisfræði um starfsemi', 'Líffærafræði fjallar um starfsemi, lífeðlisfræði um byggingu', 'Líffærafræði fjallar um sjúkdóma, lífeðlisfræði um lyf', 'Þetta er sama fræðigreinin'], x: 'Bygging og starfsemi hanga þó alltaf saman.', b: '1' },
 ]

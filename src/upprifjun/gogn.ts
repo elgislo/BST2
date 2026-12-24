@@ -13,8 +13,8 @@ export const POR: Par[] = [
     ['Stefna', 'Frá hjarta', 'Til hjarta'], ['Veggur', 'Þykkur vöðvi', 'Þunnur vöðvi'], ['Þrýstingur', 'Hár', 'Lágur'], ['Lokur', 'Engar í æðinni', 'Í mörgum þeirra']] },
   { id: 'ondun', n: 'Loftskiptin', a: 'Ytri öndun', b: 'Innri öndun', ath: 'Loftið færist alltaf frá hærri hlutþrýstingi til lægri.', bls: '441 til 443', r: [
     ['Hvar', 'Í lungum', 'Í vefjum'], ['Súrefni', 'Úr lungnablöðru í blóð', 'Úr blóði í frumur'], ['Koltvísýringur', 'Úr blóði í lungnablöðru', 'Úr frumum í blóð'], ['Blóðið verður', 'Súrefnisríkt', 'Súrefnissnautt']] },
-  { id: 'onaemi', n: 'Sérhæft ónæmi', a: 'Frumubundið', b: 'Mótefnabundið', ath: 'T-frumur drepa sýktar frumur. B-frumur verða plasmafrumur sem losa mótefni.', bls: '409, 414', r: [
-    ['Frumur', 'T-frumur', 'B-frumur'], ['Þroskast í', 'Hóstarkirtli', 'Rauðum beinmerg'], ['Vopn', 'Drápsfrumur ráðast beint á frumur', 'Mótefni bindast vökum'], ['Gegn', 'Sýklum inni í frumum', 'Sýklum utan frumna']] },
+  { id: 'onaemi', n: 'Sérhæft ónæmi', a: 'Frumubundið', b: 'Mótefnabundið', ath: 'T-frumur fara sjálfar á staðinn. B-frumur senda mótefni í sinn stað.', bls: '409, 414', r: [
+    ['Frumur', 'T-frumur', 'B-frumur'], ['Þroskast í', 'Hóstarkirtli', 'Rauðum beinmerg'], ['Vopn', 'Drápsfrumur eyða sýktum frumum', 'Mótefni bindast vökum'], ['Gegn', 'Sýklum inni í frumum', 'Sýklum utan frumna']] },
   { id: 'skipting', n: 'Frumuskipting', a: 'Mítósa', b: 'Meiósa', ath: 'Mítósa afritar frumu. Meiósa býr til kynfrumur með helmingi litninganna.', bls: '58 til 60, 537', r: [
     ['Skiptingar', 'Ein', 'Tvær'], ['Dótturfrumur', 'Tvær', 'Fjórar'], ['Litningar', '46, eins og í móðurfrumu', '23, helmingur'], ['Erfðaefnið', 'Eins í þeim öllum', 'Ólíkt á milli þeirra'], ['Tilgangur', 'Vöxtur og viðgerð', 'Myndun kynfrumna']] },
   { id: 'sykur', n: 'Sykursýki', a: 'Tegund 1', b: 'Tegund 2', ath: 'Í tegund 1 vantar insúlínið. Í tegund 2 hlusta frumurnar illa á það.', bls: '321', r: [
@@ -61,9 +61,9 @@ export const TOLUR: Tala[] = [
   T('Ónæmi', 'milta', 'Hve margir eitlar eru í líkamanum?', 600, 'Um 600', 'eitlar', [10, 1e4], 'Þeir liggja eftir sogæðunum og sía vessann.', '409'),
   T('Ónæmi', 'hostarkirtill', 'Hve stór hluti óþroskaðra T-frumna lifir dvölina í hóstarkirtli af?', 2, 'Um 2%', '%', [0.1, 100], 'Hinar deyja.', '409'),
   T('Æxlun', 'eistu', 'Hve margar sáðfrumur þroskast á dag?', 3e8, 'Um 300 milljónir', 'frumur', [1e3, 1e11], 'Myndunin heldur áfram alla ævi eftir kynþroska.', '541'),
-  T('Æxlun', 'eggjastokkar', 'Hve margar eggmóðurfrumur eru eftir í hvorum eggjastokk við kynþroska?', 4e4, 'Um 40.000', 'frumur', [100, 1e7], 'Við fæðingu voru þær 200.000 til 2.000.000. Um 400 ná fullum þroska.', '546'),
+  T('Æxlun', 'eggjastokkar', 'Kynþroski hefst. Hve margar eggmóðurfrumur á hvor eggjastokkur þá?', 4e4, 'Um 40.000', 'frumur', [100, 1e7], 'Við fæðingu voru þær 200.000 til 2.000.000. Um 400 ná fullum þroska.', '546'),
   T('Æxlun', 'leg', 'Hve löng er meðgangan frá frjóvgun?', 38, 'Um 38 vikur', 'vikur', [10, 80], 'Það eru 40 vikur frá fyrsta degi síðustu blæðinga.', '565'),
-  T('Æxlun', 'leg', 'Hve mörgum dögum eftir frjóvgun verður bólfesta?', 6, 'Um 6 dögum', 'dagar', [1, 60], 'Kímblaðran festist þá í legslímunni.', '568'),
+  T('Æxlun', 'leg', 'Hve marga daga er fósturvísirinn á leið í bólfestu?', 6, 'Um 6 daga', 'dagar', [1, 60], 'Kímblaðran festist þá í legslímunni.', '568'),
   T('Annað', 'heili', 'Hve margir litningar eru í líkamsfrumu?', 46, '46', 'litningar', [4, 200], 'Það eru 23 pör, annar helmingurinn frá hvoru foreldri.', '55, 537'),
   T('Annað', 'beinmergur', 'Hve mörg bein eru í fullorðnum?', 206, '206 bein', 'bein', [30, 1500], 'Þar af eru 80 í möndulgrindinni.', '123'),
   T('Annað', 'heiladingull', 'Hver er eðlilegur líkamshiti?', 37, 'Um 37 °C', '°C', [30, 45], 'Undirstúkan stýrir honum.', '494'),
@@ -118,7 +118,7 @@ export const ORD: Ord[] = [
   o(592, 'Leðurhúð', 'dermis', 'Dýpra lag húðarinnar, úr bandvef.', 'hudin'),
   o(599, 'Leysibóla', 'lysosome', 'Blaðra full af meltingarensímum.', 'fruman'),
   o(396, 'Lifrarportæð', 'hepatic portal vein', 'Ber blóð frá meltingarvegi til lifrar.', 'blodras', 'lifur'),
-  o(440, 'Loftleif', 'residual volume', 'Loftið sem situr alltaf eftir í lungum.', 'ondun', 'lungu'),
+  o(440, 'Loftleif', 'residual volume', 'Loft sem þú getur ekki andað frá þér, sama hvað þú reynir.', 'ondun', 'lungu'),
   o(587, 'Lungnablaðra', 'alveolus', 'Lítil loftblaðra þar sem loftskiptin verða.', 'ondun', 'lungu'),
   o(464, 'Magasýra', 'hydrochloric acid', 'Saltsýra úr veggfrumum magans. Hún drepur örverur.', 'melting', 'magi'),
   o(599, 'Meinvarp', 'metastasis', 'Krabbamein dreifist til annarra líffæra.', 'sjukdomar'),

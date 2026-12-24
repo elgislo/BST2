@@ -39,7 +39,7 @@ export default function Himna({ heim }: { heim: () => void }) {
         <div className="takkar"><button type="button" className="adal" onClick={() => velja({ insulin: !s.insulin })}>{s.insulin ? 'Taka insúlín' : 'Bæta við insúlíni'}</button></div></>),
     osmosa: (
       <><h2>{s.lausn === 0 ? 'Jafnseltin lausn' : s.lausn === -1 ? 'Undirseltin lausn' : 'Yfirseltin lausn'}</h2>
-        <p className="meginmal">{s.lausn === 0 ? 'Í 0,9% saltlausn fer jafnmikið vatn inn og út. Rauða blóðkornið heldur lögun sinni.' : s.lausn === -1 ? 'Minna er af uppleystum efnum utan við kornið en inni í því. Vatn fer hraðar inn en út, kornið þenst og springur að lokum (hemolysis).' : 'Meira er af uppleystum efnum utan við kornið en inni í því. Vatn fer hraðar út en inn og kornið skreppur saman (crenation).'} <H b="45–46" /></p>
+        <p className="meginmal">{s.lausn === 0 ? 'Í 0,9% saltlausn fer jafnmikið vatn inn og út. Rauða blóðkornið heldur lögun sinni.' : s.lausn === -1 ? 'Minna er af uppleystum efnum utan við kornið en inni í því. Vatn fer hraðar inn en út, kornið þenst og springur að lokum (hemolysis).' : 'Meira er af uppleystum efnum utan við kornið en inni í því. Kornið tapar vatni hraðar en það fær og krumpast (crenation).'} <H b="45–46" /></p>
         <Lykill a={[[L.vatn, 'Vatn']]} />
         <div className="takkar">{LAUSNIR.map(([v, t]) => <button key={v} type="button" aria-pressed={s.lausn === v} onClick={() => velja({ lausn: v })}>{t}</button>)}</div></>),
     daela: (

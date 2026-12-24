@@ -18,12 +18,12 @@ function bil(p: P3[], a: number, b: number): P3[] {
 export interface Leggur { n: string; q: string; o: string[]; x: string; b: string; p: P3[]; rautt: boolean; haraed?: string }
 export interface Afangi { id: string; n: string; lif?: string[]; leggir: Leggur[] }
 const LV: P3 = [0.42, 3.5, 0.4], HG: P3 = [-0.13, 3.85, 0.33], HH: P3 = [0.17, 3.65, 0.54], VG: P3 = [0.14, 3.87, 0.09]
-const osaed = (p: P3[], til: number, x = 'Allar slagæðar meginhringrásar greinast frá ósæðinni.'): Leggur => ({ n: 'Ósæð', q: 'Þú ert í vinstra hvolfi. Hvaða leið er út?', o: ['Ósæð', 'Lungnaslagæð', 'Efri holæð'], x, b: '379', p: [LV, ...bil(p, 0, til)], rautt: true })
+const osaed = (p: P3[], til: number, x = 'Ósæðin er stofninn og allar slagæðar meginhringrásar eru greinar af honum.'): Leggur => ({ n: 'Ósæð', q: 'Þú ert í vinstra hvolfi. Hvaða leið er út?', o: ['Ósæð', 'Lungnaslagæð', 'Efri holæð'], x, b: '379', p: [LV, ...bil(p, 0, til)], rautt: true })
 const heim: Leggur[] = [
   { n: 'Hægri gátt', q: 'Hvar kemur blóðið inn í hjartað?', o: ['Í hægri gátt', 'Í vinstri gátt', 'Í hægra hvolf'], x: 'Efri og neðri holæð og kransstokkur tæmast öll í hægri gátt.', b: '387', p: [[-0.16, 4.26, 0.33], HG, HH], rautt: false },
-  { n: 'Lungnaslagæð', q: 'Þú ert í hægra hvolfi. Hvert núna?', o: ['Lungnaslagæð', 'Ósæð', 'Lungnabláæð'], x: 'Lungnaslagæðar eru einu slagæðarnar sem flytja súrefnissnautt blóð.', b: '379', p: [HH, ...L.lungut.v], rautt: false, haraed: 'Í háræðum lungnanna fer koltvísýringur út í lungnablöðrurnar og súrefni inn í blóðið.' },
+  { n: 'Lungnaslagæð', q: 'Þú ert í hægra hvolfi. Hvert núna?', o: ['Lungnaslagæð', 'Ósæð', 'Lungnabláæð'], x: 'Hjá fullorðnum er þetta undantekningin: slagæð með súrefnissnauðu blóði.', b: '379', p: [HH, ...L.lungut.v], rautt: false, haraed: 'Í háræðum lungnanna fer koltvísýringur út í lungnablöðrurnar og súrefni inn í blóðið.' },
   { n: 'Lungnabláæð', q: 'Blóðið er aftur orðið súrefnisríkt. Hvaða æð flytur það heim?', o: ['Lungnabláæð', 'Lungnaslagæð', 'Efri holæð'], x: 'Lungnabláæðar tæmast í vinstri gátt.', b: '379', p: [L.lungut.v.at(-1)!, ...L.lunginn.v, VG], rautt: true },
-  { n: 'Vinstra hvolf', q: 'Hvaða loka er milli vinstri gáttar og vinstra hvolfs?', o: ['Míturloka', 'Þríblöðkuloka', 'Ósæðarloka'], x: 'Hringnum er lokað. Vinstra hvolf dælir blóðinu aftur út.', b: '355, 357', p: [VG, [0.3, 3.7, 0.25], LV], rautt: true },
+  { n: 'Vinstra hvolf', q: 'Þú ert í vinstri gátt á leið niður. Hvaða loka opnast?', o: ['Míturloka', 'Þríblöðkuloka', 'Ósæðarloka'], x: 'Hringnum er lokað. Vinstra hvolf dælir blóðinu aftur út.', b: '355, 357', p: [VG, [0.3, 3.7, 0.25], LV], rautt: true },
 ]
 const S = L.slag, B = L.blaa, hond: P3[] = [[0.24, 4, 0.26], [0.14, 4.35, 0.28], [0.2, 4.45, 0], [0.4, 4.75, 0], ...[...B.handv].reverse().slice(5)]
 const NH: P3 = B.fotv.at(-1)!
@@ -55,7 +55,7 @@ export const AFANGAR: Afangi[] = [
     { n: 'Hnésbótarslagæð', q: 'Og aftan við hnéð?', o: ['Hnésbótarslagæð', 'Holhandarslagæð', 'Lærslagæð'], x: 'Hún klofnar í fremri og aftari sköflungsslagæð.', b: '384, 385', p: bil(S.fotv, 0.61, 0.75), rautt: true },
     { n: 'Sköflungsslagæð', q: 'Hvaða æðar bera blóðið síðasta spölinn?', o: ['Sköflungsslagæðar', 'Nýrnaslagæðar', 'Hálsslagæðar'], x: 'Hér er þrýstingurinn lægri en í ósæðinni.', b: '374, 385', p: bil(S.fotv, 0.74, 1), rautt: true, haraed: 'Í háræðum fótarins fer súrefni út og koltvísýringur inn.' },
     { n: 'Lærbláæð', q: 'Hvað ýtir blóðinu upp fótlegginn, gegn þyngdaraflinu?', o: ['Vöðvar sem kreista bláæðar með lokum', 'Hjartað eitt og sér', 'Bifhár í æðaveggnum'], x: 'Lokurnar hleypa blóðinu aðeins í átt að hjartanu.', b: '375', p: bil(B.fotv, 0, 0.62), rautt: false },
-    { n: 'Neðri holæð', q: 'Hvaða stóra bláæð safnar blóði neðan þindar?', o: ['Neðri holæð', 'Efri holæð', 'Portæð'], x: 'Við innöndun lækkar þrýstingur í brjóstholi og það dregur blóðið upp.', b: '375, 387', p: [...bil(B.fotv, 0.6, 1), NH], rautt: false }, ...heim] },
+    { n: 'Neðri holæð', q: 'Hvaða stóra bláæð safnar blóði neðan þindar?', o: ['Neðri holæð', 'Efri holæð', 'Portæð'], x: 'Þegar þú andar að þér myndast sog í brjóstholinu sem hjálpar blóðinu upp.', b: '375, 387', p: [...bil(B.fotv, 0.6, 1), NH], rautt: false }, ...heim] },
 ]
 AFANGAR.unshift({ id: 'hjarta', n: 'Hjartavöðvinn', lif: ['hjarta'], leggir: [
   { ...osaed(S.hjarta, 1), p: [LV, S.hjarta[0]] },

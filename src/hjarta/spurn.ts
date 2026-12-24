@@ -1,7 +1,7 @@
 import type { Spurn } from '../svid/Prof'
 
 export const SPURN: Spurn[] = [
-  { q: 'Hvaða loka er á milli hægri gáttar og hægra hvolfs?', o: ['Þríblöðkulokan', 'Míturlokan', 'Ósæðarlokan', 'Lungnastofnæðarlokan'], x: 'Hún hefur þrjú blöð. Míturlokan vinstra megin hefur tvö.', b: '356' },
+  { q: 'Hvaða loka opnast þegar blóð fer úr hægri gátt?', o: ['Þríblöðkulokan', 'Míturlokan', 'Ósæðarlokan', 'Lungnastofnæðarlokan'], x: 'Hún hefur þrjú blöð. Míturlokan vinstra megin hefur tvö.', b: '356' },
   { q: 'Hvar byrjar hjartslátturinn?', o: ['Í SA-hnútnum', 'Í AV-hnútnum', 'Í His-knippinu', 'Í Purkinje-þráðunum'], x: 'SA-hnúturinn er í vegg hægri gáttar og er gangráður hjartans.', b: '359' },
   { q: 'Af hverju hægir AV-hnúturinn á boðinu?', o: ['Svo gáttirnar nái að tæma sig í hvolfin', 'Svo hvolfin fyllist úr slagæðunum', 'Svo hjartað hvílist í svefni', 'Svo lokurnar opnist ekki'], x: 'Hvolfin dragast saman rétt á eftir gáttunum.', b: '360' },
   { q: 'Hvað sýnir QRS-flókinn á hjartalínuriti?', o: ['Afskautun hvolfa', 'Afskautun gátta', 'Endurskautun hvolfa', 'Lokun míturlokunnar'], x: 'P-bylgjan er afskautun gátta og T-bylgjan er endurskautun hvolfa.', b: '360, 361' },

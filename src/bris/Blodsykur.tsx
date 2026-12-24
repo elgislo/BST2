@@ -10,7 +10,7 @@ const HORN: Horn = { fra: [0.6, 0.1, 21], a: [0, -1.3, 0] }, NAER: Horn = { fra:
 const FOLK: [Madur, string, string, string][] = [
   ['heill', 'Heilbrigt bris', 'Beta-frumur losa insúlín þegar blóðsykur er hár. Alfa-frumur losa glúkagon þegar hann er lágur.', '320, 321'],
   ['t1', 'Sykursýki 1', 'Ónæmiskerfið eyðir beta-frumum. Þegar einkenni koma fram eru 80–90% þeirra horfin, svo insúlín vantar. Prófaðu að gefa mat og sprauta svo insúlíni.', '321'],
-  ['t2', 'Sykursýki 2', 'Frumur líkamans svara insúlíni illa. Brisið þarf að losa meira og beta-frumurnar skemmast með tímanum. Hreyfing og lyf sem auka næmið hjálpa.', '321'],
+  ['t2', 'Sykursýki 2', 'Insúlín bankar á dyrnar en frumurnar opna varla. Brisið þarf að losa meira og beta-frumurnar skemmast með tímanum. Hreyfing og lyf sem auka næmið hjálpa.', '321'],
 ]
 const HRING = {
   hatt: ['Blóðsykur er of hár', 'Beta-frumur losa insúlín', 'Glúkósi fer inn í vöðva. Lifur og vöðvar mynda glýkógen', 'Blóðsykur lækkar'],
@@ -96,7 +96,7 @@ function Leikur() {
   const gefa = (h: 'i' | 'k') => { S[h] = Math.min(1, S[h] + 0.22) }
   useEffect(() => { const f = (e: KeyboardEvent) => { if (e.repeat) return; if (e.key === 'ArrowLeft') gefa('i'); if (e.key === 'ArrowRight') gefa('k') }; addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [])
   const p = s.alls ? Math.round((s.inni / s.alls) * 100) : 0
-  if (!s.gangur) return <>{s.buid ? <><p className="talning">Besti árangur {Math.max(met, p)}%</p><h2>{p}% tímans í jafnvægi</h2><p className="meginmal">Bris í heilbrigðum líkama gerir þetta allan sólarhringinn með neikvæðri afturvirkni. <H b="320, 321" /></p></> : <><h2>Vertu brisið</h2><p className="meginmal">Matur og hreyfing breyta blóðsykrinum. Þú losar hormónin. Haltu grænu línunni í beltinu í eina mínútu.</p><p className="smatt">Insúlín lækkar blóðsykur og glúkagon hækkar hann. Örvatakkarnir virka líka.</p></>}
+  if (!s.gangur) return <>{s.buid ? <><p className="talning">Besti árangur {Math.max(met, p)}%</p><h2>{p}% tímans í jafnvægi</h2><p className="meginmal">Bris í heilbrigðum líkama gerir þetta allan sólarhringinn með neikvæðri afturvirkni. <H b="320, 321" /></p></> : <><h2>Vertu brisið</h2><p className="meginmal">Matur og hreyfing breyta blóðsykrinum. Þú losar hormónin. Haltu grænu línunni í beltinu í eina mínútu.</p><p className="smatt">Tvö hormón togast á: insúlín niður á við og glúkagon upp á við. Örvatakkarnir virka líka.</p></>}
     <div className="takkar"><button type="button" className="adal" onClick={byrja}>{s.buid ? 'Aftur' : 'Byrja'}</button></div></>
   return <><p className="talning">{Math.ceil(s.t)} sekúndur eftir, {p}% í jafnvægi</p><h2>{s.nu}</h2>
     <div className="hormonatakkar"><button type="button" style={{ ['--c' as string]: LIT.i }} onPointerDown={() => gefa('i')} onClick={(e) => { if (e.detail === 0) gefa('i') }}><b>Insúlín</b><span>lækkar</span></button><button type="button" style={{ ['--c' as string]: LIT.k }} onPointerDown={() => gefa('k')} onClick={(e) => { if (e.detail === 0) gefa('k') }}><b>Glúkagon</b><span>hækkar</span></button></div></>

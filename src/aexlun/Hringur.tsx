@@ -10,16 +10,28 @@ import { useGler } from '../hormon/Ahrif'
 
 const lerp = THREE.MathUtils.lerp
 type Ferill = [number, number][]
-/** Hlutfallslegur styrkur eftir dögum, lesinn af mynd 23.12 í bókinni. */
+/**
+ * Hlutfallslegur styrkur eftir dögum, 28 daga hringur.
+ * LH, estrógen og prógesterón: miðgildi úr töflu 1 í Anckaert o.fl. 2021 (85 konur, 7 hlutar hringsins).
+ * FSH: miðgildi úr töflu 3 í Salmi o.fl. 2026. Toppur FSH og LH degi fyrir egglos: ref 'egglos26'.
+ * Punktarnir á milli eru okkar tenging. Þykkt slímunnar og hitinn fylgja lýsingu í texta.
+ */
 export const KURFUR: Record<'fsh' | 'lh' | 'est' | 'pro' | 'hiti' | 'slima', Ferill> = {
-  fsh: [[0, 0.12], [2, 0.19], [4, 0.2], [6, 0.17], [8, 0.13], [10, 0.1], [11, 0.13], [12, 0.26], [12.7, 0.29], [14, 0.2], [16, 0.11], [20, 0.07], [24, 0.07], [26, 0.1], [28, 0.16]],
-  lh: [[0, 0.09], [2, 0.14], [6, 0.11], [9, 0.1], [10, 0.13], [11, 0.25], [12, 0.65], [12.7, 0.86], [13.5, 0.62], [15, 0.34], [17, 0.2], [20, 0.11], [26, 0.08], [28, 0.12]],
-  est: [[0, 0.05], [4, 0.09], [6, 0.16], [8, 0.28], [10, 0.5], [11.4, 0.64], [12.3, 0.67], [13.2, 0.5], [14.5, 0.18], [15.2, 0.1], [16, 0.12], [18, 0.22], [20, 0.29], [21.5, 0.3], [23, 0.25], [25, 0.12], [27, 0.05], [28, 0.04]],
-  pro: [[0, 0.03], [10, 0.03], [12, 0.05], [14, 0.13], [16, 0.28], [18, 0.45], [20, 0.58], [22, 0.63], [24, 0.55], [25, 0.42], [26, 0.22], [27, 0.09], [28, 0.05]],
+  fsh: [[0, 0.21], [2.5, 0.24], [9, 0.225], [11.4, 0.2], [13, 0.5], [15, 0.24], [21, 0.1], [25, 0.1], [28, 0.2]],
+  lh: [[0, 0.2], [2.5, 0.23], [7, 0.26], [11.5, 0.31], [13, 0.86], [14.8, 0.42], [17, 0.35], [21.5, 0.19], [25.5, 0.18], [28, 0.2]],
+  est: [[0, 0.12], [2.5, 0.12], [7, 0.17], [11, 0.45], [12.5, 0.8], [15, 0.37], [17, 0.38], [21.5, 0.49], [25.5, 0.39], [28, 0.12]],
+  pro: [[0, 0.02], [2.5, 0.01], [12, 0.005], [14, 0.04], [17, 0.46], [21.5, 0.8], [25.5, 0.37], [28, 0.02]],
   hiti: [[0, 0.45], [2, 0.2], [13.4, 0.12], [15.5, 0.75], [18, 0.95], [25, 0.92], [27, 0.7], [28, 0.45]],
-  slima: [[0, 0.95], [1, 0.8], [3, 0.35], [5, 0.14], [7, 0.24], [10, 0.45], [14, 0.72], [18, 0.88], [22, 1], [26, 1], [28, 0.92]],
+  slima: [[0, 0.9], [1, 0.74], [3, 0.34], [5, 0.15], [9, 0.42], [13.5, 0.82], [21, 1], [26, 0.97], [28, 0.9]],
 }
-export function gildi(f: Ferill, d: number) { let i = 0; while (i < f.length - 2 && f[i + 1][0] < d) i++; const [a, b] = [f[i], f[i + 1]], u = Math.min(1, Math.max(0, (d - a[0]) / (b[0] - a[0]))), k = u * u * (3 - 2 * u); return a[1] + (b[1] - a[1]) * k }
+/** Einhalla ferill gegnum punktana (Fritsch og Carlson), svo hann sveiflast aldrei út fyrir mælingarnar. */
+export function gildi(f: Ferill, d: number) {
+  const h = (j: number) => (f[j + 1][1] - f[j][1]) / (f[j + 1][0] - f[j][0]), n = f.length - 1
+  const m = (j: number) => { if (j === 0) return h(0); if (j === n) return h(n - 1); const a = h(j - 1), b = h(j); return a * b <= 0 ? 0 : (2 * a * b) / (a + b) }
+  let i = 0; while (i < n - 1 && f[i + 1][0] < d) i++
+  const w = f[i + 1][0] - f[i][0], u = Math.min(1, Math.max(0, (d - f[i][0]) / w)), v = 1 - u
+  return f[i][1] * (1 + 2 * u) * v * v + f[i + 1][1] * u * u * (3 - 2 * u) + w * u * v * (m(i) * v - m(i + 1) * u)
+}
 export const LITIR = { fsh: '#c48aff', lh: '#5ab0ff', est: '#ff9ad0', pro: '#ffc24a' }
 
 const RX = 2.15, RY = 1.45, ADAL: P3 = [0.75, 0.5, 0]

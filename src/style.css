@@ -128,7 +128,6 @@ thead th { font-size: 14px; color: var(--blek2); } tbody th { font-size: 15px; f
 .framvinda { display: flex; gap: 14px; align-items: center; font: 500 15px var(--titill); } progress { width: 240px; accent-color: var(--eosin); }
 .aefispjald { display: grid; gap: 16px; align-content: start; min-height: 270px; padding: 28px; border-radius: 10px; background: var(--flotur); border: 1px solid var(--lina); }
 .aefispjald h3 { font-size: 26px; max-width: 32ch; } .teljari { font-size: 14px; color: var(--blek2); } .svar { font-size: 19px; }
-.leidrett { margin-top: 12px; padding: 12px 16px; border-radius: 8px; background: #f9dfe8; }
 .heimildir { display: grid; gap: 10px; } .heimildir ul { margin: 0; padding: 0; list-style: none; }
 .heimildir li { display: grid; grid-template-columns: 34px 1fr; padding: 8px 6px; font-size: 15px; line-height: 1.5; border-radius: 6px; overflow-wrap: anywhere; } .heimildir li:target { background: #f9dfe8; }
 

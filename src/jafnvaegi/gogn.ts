@@ -4,9 +4,9 @@ export type Syra = 'edl' | 'halda' | 'ofondun' | 'hlaup' | 'uppkost' | 'keton'
 export const SYRA: { id: Syra; n: string; h: string; x: string; b: string }[] = [
   { id: 'edl', n: 'Eðlilegt', h: 'pH 7,35 til 7,45', x: 'Þrjár varnir halda sýrustiginu stöðugu. Stuðpúðar í blóði bregðast við strax, lungun á mínútum og nýrun á dögum.', b: '530 til 532' },
   { id: 'halda', n: 'Halda í sér andanum', h: 'Súrnun af völdum öndunar', x: 'Koltvísýringur safnast fyrir, vetnisjónum fjölgar og pH fellur. Það örvar öndunarstöðina þar til þú verður að anda.', b: '447, 531' },
-  { id: 'ofondun', n: 'Oföndun', h: 'Lýting af völdum öndunar', x: 'Þú blæst út meiri koltvísýringi en myndast. Jafnan gengur til vinstri, vetnisjónum fækkar og pH hækkar.', b: '531' },
+  { id: 'ofondun', n: 'Oföndun', h: 'Lýting af völdum öndunar', x: 'Þú blæst út meiri koltvísýringi en myndast. Vetnisjónir bindast og hverfa, jafnan fer til vinstri. Við það hækkar pH.', b: '531' },
   { id: 'hlaup', n: 'Áreynsla', h: 'Meiri bruni', x: 'Vöðvarnir mynda meiri koltvísýring. Efnanemar finna lækkað pH, þindin dregst örar og fastar saman og pH helst nærri eðlilegu.', b: '447, 531' },
-  { id: 'uppkost', n: 'Langvinn uppköst', h: 'Lýting af völdum efnaskipta', x: 'Súr magasafi tapast og blóðið verður of basískt. Hægari öndun heldur í koltvísýring og vinnur á móti.', b: '467, 532' },
+  { id: 'uppkost', n: 'Langvinn uppköst', h: 'Lýting af völdum efnaskipta', x: 'Líkaminn missir sýru úr maganum, svo blóðið verður basískara. Hægari öndun heldur í koltvísýring og vinnur á móti.', b: '467, 532' },
   { id: 'keton', n: 'Ketónblóðsýring', h: 'Súrnun af völdum efnaskipta', x: 'Án insúlíns brenna frumur fitu og ketónar sýra blóðið. Hröð öndun vinnur á móti en meðferð er lífsnauðsynleg.', b: '321, 532' },
 ]
 /* ---------- Blóðþrýstingur ---------- */
@@ -32,8 +32,8 @@ export const EF: { id: string; n: string; h: string; s: Skref[] }[] = [
   { id: 'blaeding', n: 'Blæðing', h: 'Þú missir blóð', s: [
     { h: 'Þrýstingurinn fellur', x: 'Blóðmagnið minnkar. Tapist meira en 10% fellur blóðþrýstingur og það getur verið lífshættulegt.', b: '374', lysa: ['hjarta'], str: [['hjarta', 'laeri', 'blod']], p: { puls: 1.2, thr: 0.15 } },
     { h: 'Blæðingin er stöðvuð', x: 'Æðin dregst saman, blóðflögur mynda tappa og blóðið storknar.', b: '342, 343', lysa: ['laeri'], p: { puls: 1.4, thr: 0.15 } },
-    { h: 'Stillistöðin bregst við', x: 'Þrýstinemar senda færri boð til mænukylfu. Hún hraðar hjartanu og þrengir æðar. Það tekur sekúndur.', b: '376, 377', lysa: ['heili', 'hjarta'], str: [['hjarta', 'heili', 'taug'], ['heili', 'hjarta', 'taug']], p: { puls: 2.1, thr: 0.35 } },
-    { h: 'Hormónin spara vökva', x: 'Nýrun losa renín og angíótensín II myndast. Aldósterón og ADH láta nýrun halda í salt og vatn.', b: '312, 377', lysa: ['nyru', 'nyrnahettur', 'heiladingull'], str: [['nyru', 'nyrnahettur', 'hormon'], ['nyrnahettur', 'nyru', 'hormon'], ['heiladingull', 'nyru', 'hormon']], p: { puls: 1.6, thr: 0.5 } },
+    { h: 'Stillistöðin bregst við', x: 'Þrýstinemar senda færri boð til mænukylfu. Hjartað fer hraðar og æðarnar þrengjast. Það tekur sekúndur.', b: '376, 377', lysa: ['heili', 'hjarta'], str: [['hjarta', 'heili', 'taug'], ['heili', 'hjarta', 'taug']], p: { puls: 2.1, thr: 0.35 } },
+    { h: 'Hormónin spara vökva', x: 'Renín fer út í blóðið frá nýrunum og úr verður angíótensín II. Aldósterón og ADH láta nýrun halda í salt og vatn.', b: '312, 377', lysa: ['nyru', 'nyrnahettur', 'heiladingull'], str: [['nyru', 'nyrnahettur', 'hormon'], ['nyrnahettur', 'nyru', 'hormon'], ['heiladingull', 'nyru', 'hormon']], p: { puls: 1.6, thr: 0.5 } },
     { h: 'Ný blóðkorn', x: 'Nýrun finna súrefnisskort og losa EPO. Rauði beinmergurinn myndar þá fleiri rauðkorn.', b: '338', lysa: ['nyru', 'beinmergur'], str: [['nyru', 'beinmergur', 'hormon']], p: { puls: 1.2, thr: 0.55 } },
   ] },
   { id: 'thurrkur', n: 'Ofþornun', h: 'Þú tapar meira vatni en þú drekkur', s: [
@@ -50,10 +50,10 @@ export const EF: { id: string; n: string; h: string; s: Skref[] }[] = [
   ] },
 ]
 export const SPURN: Spurn[] = [
-  { q: 'Hvert er eðlilegt pH slagæðablóðs?', o: ['7,35 til 7,45', '7,0 til 7,2', '6,8 til 7,0', '7,6 til 7,8'], x: 'Undir 7,35 er súrnun og yfir 7,45 er lýting.', b: '530, 532' },
-  { q: 'Þú heldur niðri í þér andanum. Hvað gerist?', o: ['CO₂ safnast upp og pH lækkar', 'CO₂ minnkar og pH hækkar', 'CO₂ safnast upp og pH hækkar', 'pH breytist ekki'], x: 'CO₂ og vatn mynda kolsýru sem klofnar í H⁺ og bíkarbónat.', b: '531' },
+  { q: 'Hvert er eðlilegt pH slagæðablóðs?', o: ['7,35 til 7,45', '7,0 til 7,2', '6,8 til 7,0', '7,6 til 7,8'], x: 'Fari það niður fyrir 7,35 heitir það súrnun, en lýting fari það yfir 7,45.', b: '530, 532' },
+  { q: 'Þú heldur niðri í þér andanum. Hvað gerist?', o: ['Blóðið súrnar því CO₂ kemst ekki út', 'CO₂ minnkar og pH hækkar', 'CO₂ safnast upp og pH hækkar', 'pH breytist ekki'], x: 'CO₂ og vatn mynda kolsýru sem klofnar í H⁺ og bíkarbónat.', b: '531' },
   { q: 'Hver er hægasta en öflugasta vörnin gegn súrnun?', o: ['Nýrun, sem seyta H⁺ og halda í bíkarbónat', 'Öndunin', 'Prótein í blóði', 'Kolsýru-bíkarbónatkerfið'], x: 'Nýrun geta losað flestar sýrur sem líkaminn myndar en það tekur daga að ná fullum áhrifum.', b: '531, 532' },
-  { q: 'Hvaða áhrif hefur súrnun á taugakerfið?', o: ['Hún slævir það', 'Hún oförvar það', 'Hún veldur vöðvakrömpum', 'Engin'], x: 'Lýting gerir hið gagnstæða og oförvar taugar.', b: '532' },
+  { q: 'Hvað verður um taugaboðin þegar blóðið er of súrt?', o: ['Þau dofna og kerfið slævist', 'Þau verða of ör', 'Þau valda krömpum', 'Ekkert'], x: 'Lýting gerir hið gagnstæða og oförvar taugar.', b: '532' },
   { q: 'Af hverju er þvag oftast súrt?', o: ['Nýrun seyta H⁺ í þvagið', 'Það inniheldur magasýru', 'Það inniheldur mikið bíkarbónat', 'Þvagblaðran myndar sýru'], x: 'Þannig losnar líkaminn við sýrur úr efnaskiptum.', b: '513, 531' },
   { q: 'Hvað hækkar blóðþrýsting?', o: ['Þrengri slagæðlingar', 'Víðari slagæðlingar', 'Minna blóðmagn', 'Hægari hjartsláttur'], x: 'Þrengri æðar auka viðnám.', b: '374' },
   { q: 'Hvar eru þrýstinemarnir sem fylgjast með blóðþrýstingi?', o: ['Í hálsslagæðastokk og ósæðarboga', 'Í nýrum og lifur', 'Í lungnablöðrum', 'Í þvagblöðru'], x: 'Þeir senda boð til stillistöðvar í mænukylfu.', b: '376, 377' },

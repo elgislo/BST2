@@ -33,8 +33,8 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'meiosa', nafn: 'Meiósa', x: 'Víxlaðu litningum og búðu til kynfrumur', hluti: [] },
   ] },
   { hopur: 'Upprifjun', k: [
-    { slod: 'upprifjun', nafn: 'Prófundirbúningur', x: 'Stóra prófið, samanburður, tölur, hormónakort og orðasafn', hluti: [] },
-    { slod: 'spjold', nafn: 'Æfingaspjöld', x: 'Spurningar með svörum og blaðsíðum', hluti: [] },
+    { slod: 'upprifjun', nafn: 'Prófundirbúningur', x: 'Stóra prófið, námsglósur, samanburður, tölur, hormónakort og orðasafn', hluti: [] },
+    { slod: 'spjold', nafn: 'Æfingaspjöld', x: 'Dæmi þar sem þú tengir efnið saman', hluti: [] },
     { slod: 'heimildir', nafn: 'Heimildir', x: 'Bókin, greinar og líkön', hluti: [] },
   ] },
 ]

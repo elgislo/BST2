@@ -27,7 +27,7 @@ export default function Brisid({ heim }: { heim: () => void }) {
     : ham === 'safi' ? <><h2>{bordar ? 'Eftir máltíð' : 'Milli mála'}</h2><p className="meginmal">{bordar ? <>Mauk úr maga kemur í skeifugörn. Hún losar CCK og sekretín. Gallblaðran dregst saman og brissafinn streymir. <H b="480" /></> : <>Hringvöðvinn við skeifugörn er lokaður. Gallið frá lifrinni leitar upp í gallblöðruna og bíður þar. <H b="469" /></>}</p>
       <div className="takkar"><button type="button" className="adal" onClick={() => setBordar(!bordar)}>{bordar ? 'Fasta' : 'Borða'}</button><button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Sýna nöfn</button></div>
       <ul className="lykill i-rod"><li><i style={{ background: '#7ce0ff' }} />Brissafi, pH 7,1 til 8,2</li><li><i style={{ background: '#c8f03a' }} />Gall</li></ul>
-      <p className="smatt">Brissafinn stöðvar pepsín og flytur ensím. Gallsölt sundra fitu í smáa dropa. <H b="467, 469" /></p></>
+      <p className="smatt">Brissafinn stöðvar pepsín og flytur ensím. Gallsölt dreifa fitunni í örsmáa dropa. <H b="467, 469" /></p></>
       : ham === 'bilun' ? <><h2>{B.n}</h2><p className="meginmal">{B.x} <H b={B.b} r={B.r} /></p><p className="smatt">{B.y} <H b={B.yb} r={B.yr} /></p>
         <div className="takkar">{(Object.keys(BIL) as Bilun[]).map((k) => <button key={k} type="button" aria-pressed={k === bilun} onClick={() => setBilun(k)}>{BIL[k].n}</button>)}</div>
         {bilun === 'bolga' && <p className="smatt">Í arfgengri brisbólgu getur brisið líklega ekki óvirkjað trypsín eins og það á að gera. <H r={['whit']} /></p>}
