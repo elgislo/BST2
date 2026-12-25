@@ -27,7 +27,7 @@ the licence texts apply.
    Covers the study text, questions and study notes, also where they sit inside
    code files, the images in public/myndir, and these models:
      aexlun, blodfrumur, blodrur, eitill, fruma, hud, kirtlar, kona, kven, nyra, nyrnahetta,
-     sjuk, taug, lifrarfrumur, vefjakubbar (nema hjartavöðvinn / except the heart muscle),
+     raddop, sjuk, taug, tonn, lifrarfrumur, vefjakubbar (nema hjartavöðvinn / except the heart muscle),
      ofnaemi (nema próteinin / except the proteins)
    Höfundar skal getið sem: höfundur BST2, með tengli á síðuna.
    Credit as: höfundur BST2, with a link to the project.
@@ -46,7 +46,7 @@ the licence texts apply.
      stod-armur, stod-bein, stod-fotur, stod-heim, stod-hond, stod-hryggur,
      stod-kupa, stod-leggur, stod-oxl, stod-rif, stod-vodvar, tharmar, vefir
    Líkön reiknuð út frá þeim / models derived from them:
-     folk, holin, lifrin, loft, snid, sogaedar, hjartavöðvinn í / the heart muscle in
+     folk, holin, lifrin, loft, snid, sogaedar, barkakyli, munnsnid, tennur, hjartavöðvinn í / the heart muscle in
      vefjakubbar, ytra eyrað í / the outer ear in eyra,
      utkirtlar nema vangakirtill og tyggjavöðvi / utkirtlar except the parotid gland and masseter, maginn og skeifugörnin í / the stomach and duodenum in
      src/magi/*.json, þarmarnir í / the intestines in src/tharmar/leid.json

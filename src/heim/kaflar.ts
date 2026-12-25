@@ -14,6 +14,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'blodras', nafn: 'Blóðrásin', x: 'Vertu blóðkorn og rataðu um æðarnar', hluti: ['aedar'] },
     { slod: 'blodid', nafn: 'Blóðið', x: 'Settu það í skilvindu, stöðvaðu blæðingu og gefðu blóð', hluti: ['aedar'] },
     { slod: 'ondun', nafn: 'Öndunin', x: 'Andaðu, fylgdu loftinu og sjáðu hvað fer úrskeiðis', hluti: ['berkjur'] },
+    { slod: 'munnur', nafn: 'Munnur og rödd', x: 'Tyggðu, smakkaðu, kyngdu og láttu raddböndin titra', hluti: [], leit: 'munnur kok barkakýli raddbönd rödd tal sérhljóð kynging tunga bragð bragðlaukar sætt súrt salt beiskt umami tennur tönn glerungur tannbein tannkvika tannáta tannskemmd flúor jaxlar gómur úfur barkakýlislok hósti kæfisvefn hrotur hæsi raddhnútar nefkirtlar hálskirtlar' },
   ] },
   { hopur: 'Stjórnkerfi líkamans', k: [
     { slod: 'taugar', nafn: 'Taugafruman', x: 'Sendu boð, opnaðu göngin og fylgdu boðefninu', hluti: ['heili'] },

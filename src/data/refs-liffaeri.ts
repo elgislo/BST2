@@ -22,4 +22,12 @@ export const REFS_LIFF: Heimild[] = [
   g('nguyen01', 'Nguyen, D. A., Parlow, A. F. og Neville, M. C. (2001). Hormonal regulation of tight junction closure in the mouse mammary epithelium during the transition from pregnancy to lactation. Journal of Endocrinology, 170(2), 347–356.', '10.1677/joe.0.1700347'),
   g('monks16', 'Monks, J., Dzieciatkowska, M., Bales, E. S., o.fl. (2016). Xanthine oxidoreductase mediates membrane docking of milk-fat droplets but is not essential for apocrine lipid secretion. The Journal of Physiology, 594(20), 5899–5921.', '10.1113/jp272390'),
   g('vinson16', 'Vinson, G. P. (2016). Functional zonation of the adult mammalian adrenal cortex. Frontiers in Neuroscience, 10, 238.', '10.3389/fnins.2016.00238'),
+  g('zhang16rodd', 'Zhang, Z. (2016). Mechanics of human voice production and control. The Journal of the Acoustical Society of America, 140(4), 2614–2635.', '10.1121/1.4964509'),
+  g('cartei12', 'Cartei, V., Cowles, H. W. og Reby, D. (2012). Spontaneous voice gender imitation abilities in adult speakers. PLoS ONE, 7(2), e31353.', '10.1371/journal.pone.0031353'),
+  g('paillereau16', 'Paillereau, N. (2016). Do isolated vowels represent vowel targets in French? An acoustic study on coarticulation. SHS Web of Conferences, 27, 09003.', '10.1051/shsconf/20162709003'),
+  g('mouratai23', 'Mouratai, A., Dimopoulos, N., Dimitriadis, A., o.fl. (2023). Acoustic and temporal analysis of speech for schizophrenia management. Engineering Proceedings, 50(1), 13.', '10.3390/engproc2023050013'),
+  g('spence22', 'Spence, C. (2022). The tongue map and the spatial modulation of taste perception. Current Research in Food Science, 5, 598–610.', '10.1016/j.crfs.2022.02.004'),
+  g('diepeveen22', 'Diepeveen, J., Moerdijk-Poortvliet, T. C. W. og van der Leij, F. R. (2022). Molecular insights into human taste perception and umami tastants: A review. Journal of Food Science, 87(4), 1449–1465.', '10.1111/1750-3841.16101'),
+  g('zhang19surt', 'Zhang, J., Jin, H., Zhang, W., o.fl. (2019). Sour sensing from the tongue to the brain. Cell, 179(2), 392–402.', '10.1016/j.cell.2019.08.031'),
+  g('chandra06', 'Chandrashekar, J., Hoon, M. A., Ryba, N. J. P. og Zuker, C. S. (2006). The receptors and cells for mammalian taste. Nature, 444(7117), 288–294.', '10.1038/nature05401'),
 ]

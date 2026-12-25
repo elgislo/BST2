@@ -158,6 +158,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 1015, 1016', '**Prólaktín** býr mjólkina til. **Oxýtósín** kreistir hana út með **vöðvaþekjufrumum**.'),
     p('Ro 131, 132', '**Heilkenni Sjögrens**: eitilfrumur eyða tára- og munnvatnskirtlum. Augu og munnur **þorna**.'),
   ], ru: p('Gr 912, 1104', '**Andlitstaugin** fer í gegnum vangakirtilinn en **örvar hann ekki**. Það gerir tungu- og koktaugin.') },
+  { k: 'munnur', kj: 'Kokið er sameiginleg leið fyrir loft og mat. Barkakýlið ver öndunarveginn og býr til hljóðið sem munnurinn mótar í tal.', p: [
+    p('Gu 763, 764', 'Kynging: fyrsta skrefið er **viljastýrt**. Þegar bitinn snertir kokið tekur **heilastofninn** við og öndun stöðvast.'),
+    p('Gu 764, 765; Gr 1065', '**Mjúki gómurinn** lokar upp í nefið. **Raddböndin** lokast og barkakýlið lyftist undir **barkakýlislokið**.'),
+    p('Gr 1062', '**Aftari hring-könnuvöðvinn** er sá eini sem **opnar** raddböndin. **Hringskjaldarvöðvinn** strekkir á þeim og fær boð frá efri barkakýlistaug.'),
+    p('Gu 474, 475', 'Strekkt og þunn bönd gefa **háan tón**. **Varir, tunga og mjúki gómur** móta hljóðið og holrúmin magna það.'),
+    p('Gu 969–971', '**Glerungur** endurnýjast ekki. Sýklar mynda **sýru** úr sykri og **tíðnin** skiptir meira máli en magnið. Holan stækkar hratt í **tannbeini**.'),
+    p('Gu 645–647', 'Fimm brögð: **sætt, salt, súrt, beiskt og umami**. Salt og súrt fara um **göng**. Sætt og beiskt nota **viðtaka og boðefni**.'),
+    p('Gu 647', 'Bragð frá fremri **2/3** tungunnar fer með **andlitstaug (VII)** og frá aftasta **1/3** með **tungukokstaug (IX)**.'),
+  ], ru: p('Gr 221', '**Vinstri** afturhverfa barkakýlistaugin fer niður í **brjósthol** og undir ósæðarbogann. Hæsi getur því bent til sjúkdóms í **lunga**.') },
   { k: 'innkirtlar', kj: 'Skjaldkirtillinn á birgðir til margra vikna. Nýrnahettan er tveir kirtlar í einum, börkur sem býr til stera og mergur sem svarar taug.', p: [
     p('Gu 907–909', '**Joð** fer inn með **natríum**, festist á **týrósín** í **þýróglóbúlíni** og verður að T3 og T4. **Peroxíðasi** þarf að vera til staðar.'),
     p('Gu 909', '**DIT + DIT = T4**. **MIT + DIT = T3**. Birgðirnar í eggbúunum duga í **2 til 3 mánuði**.'),
