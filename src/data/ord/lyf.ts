@@ -72,4 +72,7 @@ export default [
   w('Metýlhópur', 'metýlhóp:ur', 'Eitt kolefni með þremur vetnum. Frumur festa hann á sameindir til að breyta því hvernig þær verka.', 'Al 66, 188'),
   w('A2058', 'A2058', 'Ein af rúmlega 2.900 einingum í stóru rRNA-sameindinni í netkorni bakteríu. Hún er í vegg ganganna.', undefined, ['azierm']),
   w('Vetnistengi', 'vetnisteng:efni', 'Veikt tengi milli sameinda þar sem vetni liggur á milli tveggja atóma. Mörg slík geta haldið fast saman.', '25'),
+  w('Gýrasi', 'gýrasi, gýrasa, gýrasinn, gýrasans, gýrasanum, gýrasann', 'Ensím í bakteríum sem klippir DNA, hleypir öðrum hluta þess í gegn og límir aftur. Þannig losnar um spennu í DNA.', 'GG 1470, 1472', ['cipverkun']),
+  w('Sinafruma', 'sinafrum:va', 'Fruma sem liggur á milli kollagenþráða í sin. Hún býr til kollagenið og heldur því við.', undefined, ['cipsinafruma']),
+  w('E. coli', 'E. coli', 'Baktería sem lifir í ristlinum. Sumar gerðir valda þvagfærasýkingu eða niðurgangi.', 'Gu 404; GG 1473'),
 ]

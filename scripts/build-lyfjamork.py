@@ -469,3 +469,33 @@ if vill('azitsaeti'):
     x = snid(mid - a58); z = np.cross(x, np.array(vatn[6]) - a58); z = snid(z); y = np.cross(z, x); R = np.stack([x, y, z], 1); o = (mid + a58) / 2; g = lambda B: med(B, (X(B) - o) @ R)
     ut = {'azi': sameind(g(azi)), 'vatn': [round(float(v) * S, 3) for v in X(g([vatn]))[0]], 'metyl': sameind(g([(a[0], a[1], a[2], a[3], a[0][0], *a[5:]) for a in me]))['a'], 'n': {str(r): sameind(g([a for a in kj if a[3] == r])) for r in NA}, 'nofn': {str(r): [a[0] for a in kj if a[3] == r] for r in (2058, 2505)}, 'azinofn': [a[0] for a in azi]}
     json.dump(ut, open('src/data/mork/azitsaeti.json', 'w'), separators=(',', ':')); print('AZITSÆTI', {k: [round(float(c) * S, 1) for c in X(g([a for a in kj if a[3] == int(k)])).mean(0)] for k in ut['n']})
+
+if vill('gyrasi'):
+    # DNA-gýrasi (kjarninn, M. tuberculosis) með klofnu DNA og tveimur cíprófloxacín-sameindum (5BTC). Hvor helmingur er sér svo hliðið geti opnast. DNA-endarnir eru lengdir með sama skrúfgangi.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    A = [a for a in lesa('5BTC.cif') if a[1] != 'HOH']; cp = [a for a in A if a[1] == 'CPF']; mg = [a for a in A if a[1] == 'MG' and a[2] in 'AC' ]
+    dna = lambda k, r=None: [a for a in A if a[2] == k and a[1] in ('DA', 'DC', 'DG', 'DT') and (r is None or a[3] in r)]
+    hv = [dna('E', range(3, 11)) + dna('F', range(11, 23)), dna('E', range(11, 23)) + dna('F', range(3, 11))]
+    m = X(cp).mean(0); x = snid(X(dna('E', (21, 22)) + dna('F', (3, 4))).mean(0) - X(dna('E', (3, 4)) + dna('F', (21, 22))).mean(0)); y = m - X([a for a in A if a[2] in 'AC']).mean(0); y = snid(y - x * (x @ y)); z = np.cross(x, y); R = np.stack([x, y, z], 1); f = lambda B: med(B, (X(B) - m) @ R)
+    # Lenging: síðustu níu basapörin færð áfram um átta, tvisvar hvorum megin
+    def lengja(k1, k2, ut, n=2):
+        c = lambda k, r: next(np.array(a[6]) for a in dna(k, (r,)) if a[0] == "C1'"); p1 = lambda k, r: next(np.array(a[6]) for a in dna(k, (r,)) if a[0] == "C4'")
+        par = lambda i: (i, 25 - i); s = -1 if ut else 1; e = 3 if ut else 22      # endapar á k1; k2 er 25 - i
+        g = lambda i: [q(k, r) for k, r in ((k1, i), (k2, 25 - i)) for q in (c, p1)]
+        R1, t1 = kabsch(np.array(g(e - s * 7)), np.array(g(e))); bl = [a for a in A if a[1] in ('DA', 'DC', 'DG', 'DT') and ((a[2] == k1 and a[3] in [e - s * j for j in range(0, 7)]) or (a[2] == k2 and a[3] in [25 - e + s * j for j in range(0, 7)]))]; ut_ = []; B = bl
+        for _ in range(n): B = med(B, X(B) @ R1 + t1); ut_ += B
+        return ut_
+    v, h = f(lengja('E', 'F', True)), f(lengja('E', 'F', False)); hv = [f(hv[0]) + v, f(hv[1]) + h]; pr = {'a_v': 'A', 'a_h': 'C', 'b_v': 'B', 'b_h': 'D'}; P = {n: f([a for a in A if a[2] == k and a[5]]) for n, k in pr.items()}; cp, mg = f(cp), f(mg)
+    for n, B in {**P, 'dna_v': hv[0], 'dna_h': hv[1]}.items(): print('GÝR', n, X(B).mean(0).round(1), X(B).min(0).round(), X(B).max(0).round())
+    print('LYF', X(cp[:len(cp) // 2]).mean(0).round(1), X(cp[len(cp) // 2:]).mean(0).round(1), 'MG', X(mg).round(1).tolist())
+    SK = 9.0
+    for n, B in P.items():
+        if n != 'b_h': yfirbord(n, B, 16000, h=1.2, sig=1.9, sker=SK)
+    yfirbord('dna_v', hv[0], 9000, h=.8, sig=1.3); yfirbord('dna_h', hv[1], 9000, h=.8, sig=1.3)
+    # T-hlutinn: beint DNA lagt þvert á, 24 basapör með 34,5 gráðu snúningi og 3,3 Å hækkun
+    par = f(dna('E', (18,)) + dna('F', (7,))); q18 = X(par); c18 = q18.mean(0); ax = snid(X(f(dna('E', (19, 20)) + dna('F', (5, 6)))).mean(0) - X(f(dna('E', (16, 17)) + dna('F', (8, 9)))).mean(0)); e1 = snid(np.cross(ax, [0, 1, 0])); e2 = np.cross(ax, e1); L = np.stack([(q18 - c18) @ e1, (q18 - c18) @ e2, (q18 - c18) @ ax], 1); T = []
+    for i in range(-14, 15): c_, s_ = math.cos(i * .602), math.sin(i * .602); T += med(par, np.stack([L[:, 0] * c_ - L[:, 1] * s_, L[:, 0] * s_ + L[:, 1] * c_, L[:, 2] + i * 3.3], 1))
+    yfirbord('dna_t', T, 9000, h=.8, sig=1.3)
+    n1 = len(cp) // 2
+    json.dump({'lyf': [sameind([a for a in cp if a[3] == r]) for r in (101, 102)], 'mg': [[round(float(c) * S, 3) for c in p] for p in X(mg)], 'skurdur': round(SK * S, 3)}, open('src/data/mork/gyrasi.json', 'w'), separators=(',', ':'))
+    vista(os.path.abspath('likon/mark-gyrasi.glb'))
