@@ -239,3 +239,10 @@ label.styrkur input { width: 100%; }
   .blad:has(.aukaflokkar) > .aukastikur ~ *:not(.aukaflokkar) { order: 2; } .blad:has(.aukaflokkar) > .afram { order: 3; } .blad > .grip { order: -2; }
   .aukastikur > div, .leiksvid .aukastikur button { padding: 7px 12px 10px; } .aukastikur span { font-size: 18px; }
 }
+/* Sjúkdómaskráin */
+.skapur.sjukskra { grid-template-rows: auto auto 1fr auto; grid-template-columns: minmax(0, 1fr); } .smatt a { color: inherit; text-underline-offset: 3px; } .sjuksia { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; } .sjuksia .valkostir { min-width: 0; }
+.kedja.aftur li:not(:first-child) { animation: blad .35s; } .kedja li.rot { color: #fff; font-weight: 650; }
+.kedja.medlyfi li { opacity: .62; } .kedja.medlyfi li.nu { opacity: 1; color: #fff; font-weight: 650; }
+.lyfjahluti { display: grid; gap: inherit; } .lyfjahluti h2 { font-size: 24px; }
+.kvardi { display: grid; gap: 8px; } .kvardi p { margin: 0; font: 600 17px/1.2 var(--titill); } .kvardi p b { font-size: 38px; letter-spacing: -.02em; } .kvardi small { color: #c9a9a6; font-size: 15px; } .kvardi > div { display: flex; gap: 3px; height: 12px; } .kvardi i { border-radius: 99px; opacity: .35; transition: opacity .3s; } .kvardi i.nu { opacity: 1; } .kvardi input { width: 100%; margin: 0; }
+@media (max-width: 760px) { .sjuksia .valkostir.i-rod { flex-wrap: nowrap; overflow-x: auto; } }

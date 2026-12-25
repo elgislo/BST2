@@ -31,7 +31,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   { hopur: 'Varnir og sjúkdómar', k: [
     { slod: 'sogaedar', nafn: 'Sogæðar og eitlar', x: 'Fylgdu vessanum úr vefnum aftur í blóðið', hluti: ['hostarkirtill', 'milta'] },
     { slod: 'varnir', nafn: 'Ónæmiskerfið', x: 'B- og T-frumur, klónval, minni og mótefni', hluti: ['hostarkirtill', 'milta'], leit: 'b- og t-frumur mótefni bólusetning' },
-    { slod: 'sjukdomar', nafn: 'Sjúkdómar', x: 'Krabbamein, alnæmi, lungnabólga, Covid og ofnæmi', hluti: ['berkjur'] },
+    { slod: 'sjukdomar', nafn: 'Sjúkdómar', x: 'Hvað bilar, hvernig það versnar og hvaðan einkennin koma', hluti: ['berkjur', 'bris', 'hjarta'], leit: 'sykursýki háþrýstingur astmi hjartabilun liðagigt krabbamein alnæmi hiv lungnabólga covid ofnæmi' },
   ] },
   { hopur: 'Lyf og vímuefni', k: [
     { slod: 'lyf', nafn: 'Lyfin', x: 'Algeng lyf: ferð um líkamann, verkunarháttur, áhrif og aukaverkanir', hluti: ['heili', 'magi'], leit: 'concerta elvanse zoloft íbúfen parasetamól insúlín krabbameinslyf' },
