@@ -1,5 +1,5 @@
 import { bida } from '../svid/hradi'
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn, type V3 } from '../svid/Leiksvid'
@@ -7,7 +7,9 @@ import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
 import { EITILL, Eitilsena, FL, Hudvefur, Klonsena, LOGUN, MI, Minnissena, Motefnasena, nullaMinni, Ondunarvefur, type KlonStig, type Skrefid } from './Senur'
 
-type Ham = 'syking' | 'klon' | 'minni' | 'motefni' | 'prof'
+const Saga = lazy(() => import('./saga/Saga'))
+const HAMIR: [Ham, string][] = [['syking', 'Sýking kemur'], ['saga', 'Teiknimyndin'], ['klon', 'Finndu frumuna'], ['minni', 'Minnið'], ['motefni', 'Mótefnið'], ['prof', 'Prófa mig']]
+type Ham = 'saga' | 'syking' | 'klon' | 'minni' | 'motefni' | 'prof'
 type Leid = 'hud' | 'veira' | 'aftur'
 interface Skref { id: Skrefid; t: string; x: string; b: string }
 const VEFUR: Horn = { fra: [0.8, 0.6, 16.5], a: [0, -0.2, 0] }, NODE: Horn = { fra: [EITILL + 0.8, 0.8, 14.5], a: [EITILL, 0.1, 0] as V3 }
@@ -108,8 +110,9 @@ export default function Varnir({ heim }: { heim: () => void }) {
       <h3 className="lidan">Flokkarnir fimm</h3><div className="valkostir i-rod">{FLOKKAR.map((x, i) => <button key={x[0]} type="button" aria-pressed={i === fl} onClick={() => setFl(i)}>{x[0]}</button>)}</div>
       <Mal><strong>{f[0]}, {f[1]} mótefna í blóði.</strong> {f[2]} <H b="Gu 438; Ja 423, 424, 426" /></Mal></>
   ) : <Prof spurningar={SPURN} />
+  if (ham === 'saga') return <Suspense fallback={null}><Saga heim={heim} flipar={{ titill: 'Ónæmiskerfið', ham, hamir: HAMIR, onHam: (x) => { setHam(x as Ham); setK(0) } }} /></Suspense>
   return (
-    <Leiksvid titill="Ónæmiskerfið" heim={heim} ham={ham} hamir={[['syking', 'Sýking kemur'], ['klon', 'Finndu frumuna'], ['minni', 'Minnið'], ['motefni', 'Mótefnið'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setK(0) }} lykill={ham === 'minni' || ham === 'prof' ? ham : `${ham}${leid}${k}${kl.stig}${kl.rangt}${fl}${hl}`} blad={blad} nidri={ham === 'minni' && <Minnisrit />}>
+    <Leiksvid titill="Ónæmiskerfið" heim={heim} ham={ham} hamir={HAMIR} onHam={(x) => { setHam(x); setK(0) }} lykill={ham === 'minni' || ham === 'prof' ? ham : `${ham}${leid}${k}${kl.stig}${kl.rangt}${fl}${hl}`} blad={blad} nidri={ham === 'minni' && <Minnisrit />}>
       {ham === 'klon' ? <Strigi key="k" horn={LEITA} hlidrun={0.12} ljomi={0.25} min={5} lysing="B-frumur með ólíka viðtaka og sýkill með mótefnavaka"><Suspense fallback={null}><Klonsena vaki={kl.vaki} rod={kl.rod} stig={kl.stig} rangt={kl.rangt} onVelja={(i) => setKl(kl.rod[i] === kl.vaki ? { ...kl, stig: 'bundin', rangt: null } : { ...kl, rangt: i })} /></Suspense></Strigi>
         : ham === 'minni' ? <Strigi key="m" horn={MIN} hlidrun={0.12} ljomi={0.3} min={5} lysing="Æð með sýklum og mótefnum"><Suspense fallback={null}><Minnissena /></Suspense></Strigi>
           : ham === 'motefni' || ham === 'prof' ? <Strigi key="a" horn={MIDJA} hlidrun={0.12} ljomi={0.3} min={5} lysing="Mótefni í þrívídd"><Suspense fallback={null}><Motefnasena hluti={ham === 'prof' ? 'heild' : hl} /></Suspense></Strigi>

@@ -1,6 +1,9 @@
 import type { Spurn } from '../svid/Prof'
 
 export const SPURN: Spurn[] = [
+  { q: 'Hve stór hluti ungra T-frumna lifir af þroskann í hóstarkirtlinum?', o: ['Um 2%', 'Um 25%', 'Um 50%', 'Um 90%'], x: 'Langflestar deyja stýrðum frumudauða, þar á meðal þær sem myndu ráðast á eigin líkama.', b: '409; Gu 434' },
+  { q: 'Hvernig þekkir T-fruma mótefnavaka, ólíkt B-frumu?', o: ['Aðeins sem bút á MHC-sameind', 'Aðeins heilan og óunninn', 'Aðeins eftir að mótefni hefur sest á hann', 'Aðeins inni í rauðum beinmerg'], x: 'B-fruma getur bundist heilum mótefnavaka í vessa, millifrumuvökva eða blóðvökva. T-fruma þarf að fá bútinn sýndan.', b: '417; Gu 440; Ja 18' },
+  { q: 'Hvað gera T-bælifrumur?', o: ['Róa aðrar ónæmisfrumur svo svarið skaði ekki líkamann', 'Éta leifar dauðra frumna', 'Dæla út mótefnum', 'Flytja mótefnavaka í eitla'], x: 'Þær halda aftur af öðrum T-frumum. Hluti þeirra verður til í hóstarkirtli en hluti síðar, utan hans.', b: 'Ja 379' },
   { q: 'Hvaða frumur mynda mótefni?', o: ['Plasmafrumur', 'T-hjálparfrumur', 'Stórætur', 'NK-frumur'], x: 'Virkjuð B-fruma skiptir sér og breytist í plasmafrumur sem framleiða þúsundir mótefna á sekúndu.', b: 'Gu 437; Ja 23, 419' },
   { q: 'Hvar þroskast T-frumur?', o: ['Í hóstarkirtli', 'Í milta', 'Í eitlum', 'Í lifur'], x: 'Forverar þeirra koma úr beinmerg en flytjast í hóstarkirtil til þroska og úrvals. B-frumur ljúka þroska í beinmerg.', b: 'Gu 434; Ja 317' },
   { q: 'Hvaða frumur ráða ríkjum fyrst á bólgustað?', o: ['Daufkyrningar', 'Plasmafrumur', 'T-drápsfrumur', 'Minnisfrumur'], x: 'Daufkyrningar eru fjölmennastir í upphafi bólgu. Einkjörnungar koma í kjölfarið og breytast í stórætur í vefnum.', b: 'Gu 425; Ja 10' },

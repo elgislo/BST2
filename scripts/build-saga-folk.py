@@ -60,13 +60,13 @@ def plata(p, dypt, nafn, av=0.02):
     return o
 def skarpt(o, horn=0.7):
     virkja(o); bpy.ops.object.shade_smooth_by_angle(angle=horn); return o
-def hnefi(c, s=1.0, R=Matrix.Identity(3)):
+def hnefi(c, s=1.0, R=Matrix.Identity(3), hnui=False):
     """Krepptur hnefi utan um skaft eftir z. Vísifingur er efstur (+z), hnúarnir út (+x), fingurgómar fram (-y) og þumallinn liggur þvert yfir þá. Úlnliðurinn kemur inn frá -x."""
     P = lambda *p: Vector(c) + R @ (Vector(p) * s); L = lambda p, r: lidir([P(*q) for q in p], [k * s for k in r])
     l = L([(-0.08, 0.03, -0.12), (-0.08, 0.03, 0.13)], [0.15, 0.16])
     for i in range(4):
         z = 0.183 - i * 0.12; k = (0.01, 0, 0.012, 0.035)[i]; r = 0.07 if i < 3 else 0.064
-        l += L([(-0.06, 0.09, z), (0.12 - k, 0.09, z)], [r, r]) + fing(i + 1, L([(0.12 - k, 0.09, z), (0.185 - k, 0.0, z), (0.17 - k, -0.11, z), (0.07, -0.17, z), (-0.05, -0.16, z)], [r] * 5))
+        l += L([(-0.06, 0.09, z), (0.0 if hnui else 0.12 - k, 0.09, z)], [r, r]) + (fing(i + 1, L([(0.03, 0.095, z), (0.12 - k, 0.095, z)], [r, r])) if hnui else []) + fing(i + 1, L([(0.12 - k, 0.09, z), (0.185 - k, 0.0, z), (0.17 - k, -0.11, z), (0.07, -0.17, z), (-0.05, -0.16, z)], [r] * 5))
     return l + L([(-0.2, 0.03, 0.12), (-0.2, -0.1, 0.17)], [0.11, 0.1]) + fing(5, L([(-0.2, -0.1, 0.17), (-0.13, -0.225, 0.13), (-0.08, -0.265, 0.0), (-0.07, -0.265, -0.06)], [0.1, 0.085, 0.078, 0.072]))
 def spegla(o):
     """Bætir við spegilmynd hinum megin (y)."""
@@ -240,27 +240,75 @@ sam(s, 'hetja_strik')
 # Skugginn af hendinni á enninu
 flotur(hetja, ferill([(-0.62, 0.34), (-0.25, 0.44), (0.25, 0.36), (0.5, 0.24), (0.44, 0.09), (0.18, 0.0), (-0.18, -0.02), (-0.5, 0.05), (-0.66, 0.17)], 5), 'hetja_skuggi', 0.012, 0)
 # Hönd yfir augum: lófinn vísar niður og handarbakið upp og fram. Vísifingur er næst enninu og litli fingur fremstur.
-l = lidir([(-0.75, 0.0, -0.62), (-1.25, -0.1, -0.7), (-1.5, -0.26, -0.58)], [0.24, 0.28, 0.3]) + lidir([(-1.5, -0.26, -0.58), (-1.4, -0.44, -0.16), (-1.18, -0.6, 0.18), (-0.98, -0.68, 0.36)], [0.3, 0.28, 0.225, 0.185])
+# Axlirnar eru jafnháar báðum megin og handleggirnir vöðvastæltir: öxl, tvíhöfði, þríhöfði og framhandleggur.
+OXL = -0.2
+l = lidir([(-0.7, 0.08, OXL), (-1.14, 0.06, OXL - 0.06), (-1.62, -0.14, -0.66)], [0.3, 0.32, 0.29]) + lidir([(-1.62, -0.16, -0.66), (-1.6, -0.36, -0.28), (-1.34, -0.56, 0.1), (-1.06, -0.68, 0.36)], [0.29, 0.31, 0.25, 0.205])
+l += [kula((-1.17, 0.08, OXL + 0.05), (0.34, 0.36, 0.34)), kula((-1.3, -0.16, -0.22), (0.32, 0.27, 0.22), (0, -0.7, 0)), kula((-1.42, 0.0, -0.62), (0.36, 0.28, 0.24), (0, -0.7, 0)), kula((-1.66, -0.34, -0.3), (0.29, 0.3, 0.42), (0, 0.25, 0))]
 A = Vector((0.975, 0.03, -0.12)).normalized(); W = Vector((-0.12, -0.74, -0.6)); W = (W - A * W.dot(A)).normalized(); N = A.cross(W); N = N if N.z > 0 else -N
-UL = Vector((-0.98, -0.68, 0.36)); HN = Vector((-0.42, -0.74, 0.4)); l += lidir([UL, UL.lerp(HN, 0.5)], [0.185, 0.17])
-for i, (bak, L, r) in enumerate(((0.0, 0.74, 0.088), (0.05, 0.84, 0.092), (0.02, 0.76, 0.088), (-0.07, 0.56, 0.076))):
-    w = i - 1.5; k = HN + W * (w * 0.148) + A * bak + N * (0.035 - 0.016 * w * w); a = (A + W * w * 0.05).normalized()
-    l += lidir([UL + W * w * 0.05, UL.lerp(k, 0.6) - N * 0.01, k], [0.17, 0.125, r * 1.12])
+UL = Vector((-1.06, -0.68, 0.36)); HN = Vector((-0.44, -0.78, 0.45)); l += lidir([UL, UL.lerp(HN, 0.5)], [0.205, 0.2])
+for i, (bak, L, r) in enumerate(((0.0, 0.74, 0.104), (0.05, 0.84, 0.108), (0.02, 0.76, 0.104), (-0.07, 0.57, 0.092))):
+    w = i - 1.5; k = HN + W * (w * 0.172) + A * bak + N * (0.035 - 0.016 * w * w); a = (A + W * w * 0.05).normalized()
+    l += lidir([UL + W * w * 0.05, UL.lerp(k, 0.6) - N * 0.01, k], [0.19, 0.15, r * 1.12])
     p1 = k + (a - N * 0.05) * L * 0.42; p2 = p1 + (a - N * 0.28).normalized() * L * 0.33; p3 = p2 + (a - N * 0.55).normalized() * L * 0.25
     l += fing(i + 1, lidir([k + a * 0.1, p1, p2, p3], [r * 1.04, r, r * 0.94, r * 0.76]))
-l += fing(5, lidir([UL + A * 0.16 - W * 0.14 - N * 0.08, HN - W * 0.2 - N * 0.13 - A * 0.05, HN - W * 0.14 - N * 0.16 + A * 0.2], [0.12, 0.095, 0.07]))
-saman(l, 'hetja_skima', 0.014, 13, 20000)
+l += fing(5, lidir([UL + A * 0.16 - W * 0.14 - N * 0.08, HN - W * 0.2 - N * 0.13 - A * 0.05, HN - W * 0.14 - N * 0.16 + A * 0.2], [0.13, 0.11, 0.085]))
+saman(l, 'hetja_skima', 0.014, 10, 24000)
 # Byssuarmurinn. Byssan er mótuð í eigin hnitum: hlaupið eftir +x, upp er +z og skeftið í núlli, og hnefinn situr í sömu hnitum.
-g = Vector((0.72, 0.69, 0)).normalized(); BR = Matrix(((0, g.y, -g.x), (0, -g.x, -g.y), (-1, 0, 0))); BC = Vector((1.56, -0.1, -1.3)); BS = 1.4
-l = lidir([(0.85, 0, -0.1), (1.2, -0.03, -0.17), (1.45, -0.06, -0.48), (1.52, -0.08, -0.72)], [0.24, 0.27, 0.235, 0.23]) + lidir([(1.52, -0.08, -0.72), (1.56, -0.08, -0.92), (1.56, -0.08, -1.12)], [0.24, 0.215, 0.195])
-l += [kula((1.13, -0.04, -0.12), (0.3, 0.29, 0.27)), kula((1.55, -0.1, -0.8), (0.24, 0.24, 0.25))] + hnefi(BC, BS, BR)
-saman(l, 'hetja_armur', 0.014, 13, 20000)
+g = Vector((0.72, 0.69, 0)).normalized(); BR = Matrix(((0, g.y, -g.x), (0, -g.x, -g.y), (-1, 0, 0))); BC = Vector((1.6, -0.14, -1.5)); BS = 1.55
+l = lidir([(0.75, 0.08, OXL), (1.16, 0.06, OXL - 0.06), (1.62, -0.02, -0.66)], [0.3, 0.32, 0.29]) + lidir([(1.62, -0.02, -0.66), (1.66, -0.08, -0.95), (1.6, -0.12, -1.28)], [0.29, 0.29, 0.215])
+l += [kula((1.22, 0.08, OXL + 0.05), (0.34, 0.36, 0.34)), kula((1.46, -0.1, -0.33), (0.36, 0.28, 0.25), (0, 0.8, 0)), kula((1.24, 0.0, -0.55), (0.34, 0.27, 0.2), (0, 0.8, 0)), kula((1.76, -0.08, -0.88), (0.24, 0.29, 0.36), (0, 0.12, 0)), kula((1.52, -0.08, -0.9), (0.2, 0.27, 0.3))] + hnefi(BC, BS, BR, True)
+saman(l, 'hetja_armur', 0.014, 10, 26000)
 def i_hond(o): skarpt(o); o.data.transform(Matrix.Translation(BC) @ BR.to_4x4() @ Matrix.Scale(BS, 4)); return o
 def hlid(p, b, nafn, av=0.02): return plata(p, b, nafn, av)
 i_hond(sam([hlid([(-0.27, 0.3), (0.72, 0.3), (0.75, 0.33), (0.75, 0.47), (0.7, 0.52), (-0.22, 0.52), (-0.28, 0.46)], 0.17, 's', 0.035)], 'byssa'))
 hringur_g = [(0.12 + 0.13 * math.cos(a) + 0.08, 0.2 + 0.11 * math.sin(a)) for a in [math.pi * k / 10 for k in range(10, 21)]]
 bogi = hringur_g + [(0.2 + 0.095 * math.cos(a), 0.2 + 0.075 * math.sin(a)) for a in [math.pi * k / 10 for k in range(20, 9, -1)]]
 i_hond(sam([hlid([(-0.2, 0.31), (0.64, 0.31), (0.64, 0.23), (0.3, 0.2), (0.1, 0.18), (0.03, -0.36), (-0.2, -0.36), (-0.13, 0.12), (-0.25, 0.24)], 0.13, 's', 0.02), hlid(bogi, 0.06, 's', 0.006), hlid([(0.62, 0.52), (0.69, 0.52), (0.68, 0.565), (0.63, 0.565)], 0.035, 's', 0.004), hlid([(-0.2, 0.52), (-0.13, 0.52), (-0.14, 0.56), (-0.19, 0.56)], 0.1, 's', 0.004), sivalningur((0.745, 0, 0.41), (0.775, 0, 0.41), 0.05)] + [hlid([(-0.2 + 0.045 * k, 0.34), (-0.185 + 0.045 * k, 0.34), (-0.185 + 0.045 * k, 0.48), (-0.2 + 0.045 * k, 0.48)], 0.178, 's', 0) for k in range(5)], 'byssa_skefti'))
+
+# --- Beinið: efri endi lærleggs, opnaður að framan svo mergurinn sjáist ---
+random.seed(5)
+B = lidir([(-0.1, 0, -3.3), (-0.12, 0, -1.4), (-0.35, 0, 0.35)], [0.6, 0.64, 1.05]) + lidir([(-0.35, 0, 0.35), (-1.25, 0, 0.88)], [1.05, 0.84]) + lidir([(-0.2, 0, 0.8), (1.35, 0, 1.68)], [0.72, 0.68]) + [kula((1.38, 0, 1.7), (0.9, 0.9, 0.9)), kula((-1.3, 0, 0.95), (0.86, 0.86, 0.86))]
+for o in B: o.location.y *= 0.7; o.scale.y *= 0.7
+bein = saman(B, 'bein', 0.045, 9, 12000); sker(bein, kubbur((0, 0, -3.6), (4, 4, 1.4), av=0), 'DIFFERENCE')
+heilt = afrit(bein)
+MG = [(-1.72, 0.55), (-1.52, 1.22), (-0.95, 1.3), (-0.55, 1.08), (0.05, 1.12), (0.5, 1.5), (0.95, 2.08), (1.55, 2.2), (1.9, 1.75), (1.75, 1.25), (1.15, 1.18), (0.5, 0.45), (0.22, -0.9), (-0.08, -2.15), (-0.48, -1.0), (-0.95, 0.02)]
+def fram(p, y0, nafn): o = plata(p, 3, nafn, 0); o.data.transform(Matrix.Translation((0, y0 - 1.5, 0))); return o
+sker(bein, fram(MG, 0.05, 'k'), 'DIFFERENCE'); skarpt(bein, 0.7)
+def inni(x, z, m=0.13):
+    n = len(MG); h = False; d = 9
+    for i in range(n):
+        (a, b), (c, e) = MG[i], MG[(i + 1) % n]
+        if (b > z) != (e > z) and x < (c - a) * (z - b) / (e - b) + a: h = not h
+        t = max(0, min(1, ((x - a) * (c - a) + (z - b) * (e - b)) / ((c - a) ** 2 + (e - b) ** 2))); d = min(d, math.hypot(x - a - t * (c - a), z - b - t * (e - b)))
+    return h and d > m
+q = []
+while len(q) < 95:
+    x, z = random.uniform(-1.8, 1.9), random.uniform(-2.1, 2.2)
+    if inni(x, z, 0.1) and all(math.hypot(x - a, z - b) > 0.17 for a, b in q): q.append((x, z))
+b = plata([(x, z) for x, z in MG], 0.3, 'x', 0); saman([b] + [kula((x, -0.14, z), (0.15, 0.1, 0.15)) for x, z in q], 'mergur', 0.03, 3, 9000)
+v = []
+for x, z in q:
+    if inni(x, z, 0.24) and all(math.hypot(x - a, z - b) > 0.62 for a, b in v): v.append((x, z))
+sam([kula((x, -0.24, z), (r, r * 0.8, r)) for x, z in v for r in [random.uniform(0.12, 0.17)]], 'mergur_frumur')
+sam([strik(heilt, p, 0.035, 's', 0.012) for p in ([(-0.42, -1.9), (-0.36, -2.2), (-0.4, -2.45)], [(0.2, -1.9), (0.24, -2.2), (0.2, -2.6)], [(-0.05, -2.45), (0.0, -2.8)], [(-1.98, 0.7), (-1.88, 0.75)], [(-1.55, 1.52), (-1.42, 1.42)], [(0.42, 1.75), (0.55, 1.72)], [(2.02, 1.35), (2.12, 1.4)], [(0.62, 0.3), (0.52, 0.18)], [(0.42, -0.6), (0.36, -0.75)], [(-1.2, -0.02), (-1.1, -0.14)])], 'bein_strik')
+bpy.data.objects.remove(heilt)
+# --- Hóstarkirtillinn: tvö blöð úr mörgum smábleðlum, annað hærra ---
+def blad(as_, rod, nafn):
+    l = []
+    for (x, z, r), (x2, z2, r2) in zip(as_, as_[1:]):
+        for k in range(9): t = k / 8; l.append(kula((x + (x2 - x) * t, 0, z + (z2 - z) * t), (r + (r2 - r) * t, 0.5 * (r + (r2 - r) * t) + 0.14, r + (r2 - r) * t)))
+    for x, z, a, b, h in rod: l.append(kula((x, -0.2, z), (a, 0.34, b), (0, h, 0)))
+    return saman(l, nafn, 0.026, 5, 9000)
+ka = blad([(-0.62, 0.98, 0.33), (-0.68, 0.42, 0.54), (-0.72, -0.35, 0.68), (-0.6, -0.92, 0.6)], [(-0.36, 0.42, 0.34, 0.24, 0.5), (-0.98, 0.32, 0.36, 0.26, -0.4), (-1.08, -0.2, 0.36, 0.28, -0.2), (-1.0, -0.78, 0.4, 0.3, 0.15), (-0.62, -1.2, 0.5, 0.28, 0.05)], 'kirtill_a')
+kb = blad([(0.5, 1.5, 0.35), (0.52, 0.9, 0.52), (0.56, 0.0, 0.7), (0.6, -0.8, 0.64)], [(0.84, 1.0, 0.32, 0.26, -0.5), (0.98, 0.4, 0.36, 0.28, -0.5), (1.06, -0.25, 0.36, 0.3, -0.45), (0.3, -1.12, 0.36, 0.24, 0.2), (0.95, -0.85, 0.36, 0.28, -0.3)], 'kirtill_b')
+# Málaðar skorur milli smábleðlanna, eins og á teikningunni
+sam([strik(o, p, b, 's', 0.012) for o, l in ((ka, [([(-1.12, 0.12), (-0.95, 0.04), (-0.78, 0.06)], 0.05), ([(-0.66, 0.55), (-0.5, 0.63), (-0.38, 0.6)], 0.05), ([(-1.2, -0.48), (-1.0, -0.56), (-0.8, -0.5)], 0.05), ([(-0.6, -0.15), (-0.42, -0.05), (-0.25, -0.08)], 0.05), ([(-0.7, -0.75), (-0.5, -0.65), (-0.3, -0.7)], 0.05)]), (kb, [([(0.35, 1.3), (0.5, 1.36), (0.62, 1.33)], 0.05), ([(0.78, 0.68), (0.62, 0.6), (0.5, 0.62)], 0.05), ([(0.12, 0.42), (0.3, 0.34), (0.44, 0.38)], 0.05), ([(1.1, 0.08), (0.88, -0.02), (0.68, 0.04)], 0.055), ([(0.15, -0.35), (0.36, -0.45), (0.55, -0.38)], 0.05), ([(1.12, -0.55), (0.9, -0.65), (0.72, -0.6)], 0.055)])) for p, b in l], 'kirtill_strik')
+# --- Búkur sýkilsins: kúla sem heldur andlitinu sléttu en er hnúðótt á jaðrinum og að aftan ---
+l = [kula((0, 0, 0), (1, 1, 1))]
+for i in range(12):
+    a = 2 * math.pi * (i + 0.5) / 12; d = Vector((math.cos(a), 0.12, math.sin(a))).normalized(); l.append(kula(d * 0.87, (0.2, 0.2, 0.2)))
+for i in range(9): a = 2 * math.pi * i / 9; d = Vector((math.cos(a) * 0.62, 0.78, math.sin(a) * 0.62)).normalized(); l.append(kula(d * 0.87, (0.22, 0.22, 0.22)))
+saman(l, 'veira', 0.024, 5, 9000)
 
 for o in bpy.data.objects: o.data.name = o.name
 flytja_allt('saga-folk')

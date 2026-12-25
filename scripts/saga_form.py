@@ -45,7 +45,7 @@ def saman(l, nafn, vox=0.03, slett=6, fletir=5000):
     o.name = o.data.name = nafn; print('SAGA', nafn, len(o.data.polygons)); return o
 def kubbur(p, s, snu=(0, 0, 0), av=0.03):
     bpy.ops.mesh.primitive_cube_add(size=1, location=p, rotation=snu); o = bpy.context.object; o.scale = s
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); beita(o, 'BEVEL', width=av, segments=3); return o
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True); av and beita(o, 'BEVEL', width=av, segments=3); return o
 def sivalningur(a, b, r):
     a, b = Vector(a), Vector(b); d = b - a
     bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=r, depth=d.length, location=(a + b) / 2, rotation=d.to_track_quat('Z', 'Y').to_euler()); o = bpy.context.object

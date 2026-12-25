@@ -40,7 +40,7 @@ export function Fig({ f, children, ...r }: { f: (g: THREE.Group, s: number) => v
 const ut = (s: THREE.Shape, d = 0.3, b = 0.05) => { const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: b > 0, bevelSize: b, bevelThickness: b, bevelSegments: 3, curveSegments: 14 }); g.translate(0, 0, -d / 2); return g }
 const marg = (p: number[][]) => new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, y)))
 export const KULA = new THREE.SphereGeometry(1, 56, 36)
-export const HALF = new THREE.SphereGeometry(1, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2)
+export const HALF = new THREE.SphereGeometry(1, 56, 24, 0, Math.PI * 2, 0, Math.PI / 2)
 export const PILLA = new THREE.CapsuleGeometry(0.5, 1, 6, 16)
 export const STAUR = new THREE.CylinderGeometry(0.5, 0.5, 1, 18)
 export const KEILA = new THREE.ConeGeometry(0.5, 1, 18)
@@ -174,9 +174,11 @@ function Ungfruma() {
   const n = useNet(FOLK)
   return <><Hl g={n.drap} skuggi={einfalt(n.drap, 0.8)} c="#efe6b4" /><Augu position={[0, 0.1, 0.6]} reid={-0.4} st={0.95} brun={false} /><Bros position={[0, 0, 0.58]} scale={0.7} /></>
 }
+const SEX = Array.from({ length: 6 }, (_, i) => (i / 6) * Math.PI * 2)
 /** Sýkillinn, hér veira, með lyklana út í allar áttir. Svipurinn fylgir því sem er að gerast. */
 export function Veira({ svip = () => 'glott', ...r }: { svip?: () => Svip } & ThreeElements['group']) {
-  return <group {...r}><Hl g={KULA} c={LIT.veira} gl="#b985da" />{Array.from({ length: 6 }, (_, i) => (i / 6) * Math.PI * 2).map((a) => <group key={a} rotation-z={a}><Lykill position={[0, -1.58, 0]} scale={0.95} /></group>)}<Andlit svip={svip} /></group>
+  const n = useNet(FOLK)
+  return <group {...r}><Hl g={n.veira} skuggi={einfalt(n.veira, 0.7)} c={LIT.veira} gl="#b985da" />{SEX.map((a) => <group key={a} rotation-z={a}><Lykill position={[0, -1.58, 0]} scale={0.95} /><group rotation-z={Math.PI / 6} rotation-x={0.85}><Lykill position={[0, -1.5, 0]} scale={0.8} /></group></group>)}<Andlit svip={svip} /></group>
 }
 /** Sýnifruma: ský með tenntan kjaft til hægri. */
 export function Synifruma(p: ThreeElements['group']) {
@@ -191,13 +193,17 @@ export function Likfruma({ c = LIT.bleik, svip, ...r }: { c?: string; svip: () =
 export function Atfruma({ snua = false, ...r }: { snua?: boolean } & ThreeElements['group']) {
   const a = useRef<THREE.Group>(null), b = useRef<THREE.Group>(null), penni = useMemo(numeraefni, [])
   useFrame(({ clock }) => { const o = 0.12 + 0.5 * Math.abs(Math.sin(clock.elapsedTime * 5)); if (a.current) a.current.rotation.z = o; if (b.current) b.current.rotation.z = Math.PI - o })
-  return <group {...r}><group rotation-y={snua ? Math.PI : 0}>{[a, b].map((x, i) => <group key={i} ref={x}><Hl g={HALF} c={LIT.gul} penni={penni} /><mesh material={toon('#7a4a12')} rotation-x={-Math.PI / 2} scale={0.97}><circleGeometry args={[1, 28]} /></mesh></group>)}</group></group>
+  return <group {...r}><group rotation-y={snua ? Math.PI : 0}>{[a, b].map((x, i) => <group key={i} ref={x}><Hl g={HALF} c={LIT.gul} gl={LJOSARI[LIT.gul]} penni={penni} /><mesh material={toon('#7d1f33')} rotation-x={-Math.PI / 2} scale={0.97}><circleGeometry args={[1, 56]} /></mesh></group>)}</group></group>
 }
-const skel = (p: number[][]) => { const c = new THREE.CatmullRomCurve3(p.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'catmullrom', 0.5); return new THREE.Shape(c.getPoints(90).map((v) => new THREE.Vector2(v.x, v.y))) }
-const BEIN = ut(skel([[-0.75, -3], [-0.8, -1.4], [-2, 0.2], [-2.1, 1.5], [-1.2, 1.9], [-0.1, 1.55], [0.7, 2.5], [1.8, 2.5], [2.3, 1.5], [1.7, 0.6], [0.7, 0], [0.55, -1.4], [0.55, -3]]), 0.9, 0.16)
-const MERGUR = ut(skel([[-0.25, -2.75], [-0.35, -1.2], [-1.45, 0.4], [-1.45, 1.2], [-0.9, 1.35], [0.1, 1], [0.95, 1.95], [1.6, 1.95], [1.75, 1.45], [1.3, 1], [0.25, 0.2], [0.05, -1.2], [0.05, -2.75]]), 0.2, 0.04)
-export const Bein = (p: ThreeElements['group']) => <group {...p}><Hl g={BEIN} c={LIT.bein} /><Hl g={MERGUR} c={LIT.mergur} position={[0, 0, 0.62]} /></group>
-export const Hostarkirtill = (p: ThreeElements['group']) => <group {...p}>{[[-0.62, 0.75, 0.6], [-0.72, 0, 0.8], [-0.66, -0.75, 0.75], [0.6, 1.15, 0.55], [0.66, 0.4, 0.75], [0.74, -0.45, 0.85]].map(([x, y, s], i) => <Hl key={i} g={KULA} c={LIT.kirtill} position={[x, y, 0]} scale={[s, s * 0.8, s * 0.8]} />)}</group>
+/** Efri endi lærleggs, opnaður að framan svo rauði mergurinn sjáist. */
+export function Bein(p: ThreeElements['group']) {
+  const n = useNet(FOLK)
+  return <group {...p}><Hl g={n.bein} c={LIT.bein} gl="#f6f1df" /><mesh geometry={n.bein_strik} material={blek} /><Hl g={n.mergur} skuggi={einfalt(n.mergur, 0.5)} c={LIT.mergur} /><Hl g={n.mergur_frumur} c="#b8475f" gl="#dd8093" /></group>
+}
+export function Hostarkirtill(p: ThreeElements['group']) {
+  const n = useNet(FOLK)
+  return <group {...p}>{[n.kirtill_a, n.kirtill_b].map((g, i) => <Hl key={i} g={g} skuggi={einfalt(g, 0.6)} c={LIT.kirtill} gl="#ddc9e6" />)}<mesh geometry={n.kirtill_strik} material={toon('#8a62a0')} /></group>
+}
 /** Vöðvastæltur handleggur plasmafrumunnar, öxlin er í núlli. hlid -1 er til vinstri. */
 export function Handleggur({ hlid, beygja }: { hlid: number; beygja: (s: number) => number }) {
   const n = useNet(FOLK)
