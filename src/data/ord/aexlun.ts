@@ -15,7 +15,6 @@ export default [
   w('Sáðblaðra', 'sáðblaðra, sáðblöðru, sáðblöðrur, sáðblaðran, sáðblöðrunnar, sáðblöðrurnar, sáðblöðrunum', 'Kirtill aftan við þvagblöðru. Hann leggur til meira en helming af vökvanum í sæðinu.', 'Gu 976; 542'),
   w('Sáðfallsrás', 'sáðfallsrás:kv', 'Stutt rás þar sem sáðrás og sáðblaðra mætast. Hún opnast út í þvagrásina.', 'Gu 973; 542'),
   w('Blöðruhálskirtill', 'blöðruhálskirtill, blöðruhálskirtil, blöðruhálskirtli, blöðruhálskirtils, blöðruhálskirtillinn, blöðruhálskirtilinn, blöðruhálskirtlinum, blöðruhálskirtilsins', 'Kirtill utan um þvagrásina, rétt neðan við blöðruna. Vökvinn úr honum fer í sæðið.', 'Gu 976; 542, 543'),
-  w('Prostaglandín', 'prostaglandín:hk', 'Boðefni sem verða til í flestum vefjum. Þau ýta undir bólgu, verki og hita og herpa legið.', 'Gu 976; 326'),
   w('Kögur', 'kögur, kögri, kögrið, kögrinu, kögurs', 'Totur á enda eggjaleiðarans. Þær sópa egginu inn eftir egglos.', 'Gr 478; 545, 546'),
   w('Bunga eggjaleiðarans', 'ampulla, bungunni, bungan', 'Víðasti hluti eggjaleiðarans. Þar frjóvgast eggið oftast.', 'Gr 478, 479'),
   w('Risvefur', 'risvef:ur', 'Svampkenndur vefur með blóðhólfum. Hann stækkar og stífnar þegar hólfin fyllast af blóði.', 'Gu 979; 543'),
