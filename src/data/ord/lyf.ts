@@ -17,4 +17,11 @@ export default [
   w('Víxlriti', 'víxlrita, víxlriti, víxlritinn, víxlritann, víxlritanum, víxlritans', 'Ensím sem les RNA og smíðar DNA eftir því. HIV og fleiri veirur nota það til að koma genum sínum í frumur.', 'RD 679; 424', ['tfvrt']),
   w('Kirni', 'kirni, kirnis, kirnið, kirnin', 'Byggingareining DNA og RNA. Hvert kirni er stafur, sykra og fosfat.', 'Al 177'),
   w('Lyfleysa', 'lyfleys:va', 'Tafla eða sprauta án virks efnis. Hún er notuð til að sjá hvað lyfið sjálft gerir.', 'RD 111, 114'),
+  w('VCAM', 'VCAM', 'Festa sem æðaveggur setur út þar sem bólga er. Hvít blóðkorn grípa í hana og komast þannig út úr æðinni.', 'Ja 371'),
+  w('STAT', 'STAT, STAT1, STAT2, STAT3', 'Prótein sem ber boð frá himnu í kjarna. Það fær fosfat, parast við annað STAT og kveikir á genum.', 'Ja 110'),
+  w('JAK-kínasi', 'JAK-kínas:ki', 'Ensím innan á viðtökum fyrir boðefni ónæmiskerfisins. Það festir fosfat á prótein og sendir þannig boðið áfram.', 'Ja 109, 110'),
+  w('Mýli', 'mýli, mýlið, mýlinu, mýlis, mýlisins', 'Fituríkt lag sem er vafið utan um taugasíma. Það einangrar hann svo boðin berast hraðar.', '228, 235'),
+  w('Stjarnfruma', 'stjarnfrum:va', 'Stoðfruma í heila og mænu. Hún styður taugafrumurnar og heldur umhverfi þeirra stöðugu.', '228'),
+  w('Nrf2', 'Nrf2', 'Prótein sem kveikir á genum sem verja frumuna fyrir hvarfgjörnum efnum. Yfirleitt er því eytt jafnóðum.', undefined, ['dmfcys']),
+  w('KEAP1', 'KEAP1', 'Skynjari í frumum sem lætur eyða Nrf2. Þegar hvarfgjarnt efni sest á hann hættir hann því.', undefined, ['dmfcys', 'dmfbygg']),
 ]

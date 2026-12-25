@@ -52,7 +52,7 @@ export function Pipan({ lyf }: Senueigindi) {
 /* ---------- Daufkyrningar fara úr æð í liðinn ---------- */
 const NF = 12, VY = -0.75, GOT = [-2.9, 0.1, 3], KR: P3[] = [[-2.1, 1.7, 0], [0.4, 2.05, -0.1], [2.5, 1.55, 0], [-0.9, 1.25, 0.1], [3.7, 2.1, -0.1]], R = 0.46, HR = 0.055
 /** Æðaþelsfruma: flöt með þykkari miðju þar sem kjarninn er. */
-const thel = () => { const g = new THREE.SphereGeometry(1, 40, 24), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x, z); p.setY(i, p.getY(i) * (0.1 + 0.16 * Math.exp(-((d / 0.4) ** 2)))) } g.computeVertexNormals(); return g }
+export const thel = () => { const g = new THREE.SphereGeometry(1, 40, 24), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.hypot(x, z); p.setY(i, p.getY(i) * (0.1 + 0.16 * Math.exp(-((d / 0.4) ** 2)))) } g.computeVertexNormals(); return g }
 const THEL = Array.from({ length: 24 }, (_, i): P3 => { const x = -7 + (i % 8) * 2, z = -0.2 - Math.floor(i / 8) * 0.85; return [x + (i >> 3) * 0.7 - 0.45, 0, z] })
 /** Stórfruma með ójöfnu yfirborði. */
 const stor = () => { const g = new THREE.SphereGeometry(1, 64, 44), p = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.multiplyScalar(1 + 0.07 * Math.sin(v.x * 5 + 1) * Math.cos(v.y * 6) + 0.06 * Math.sin(v.z * 7 + v.y * 4)); p.setXYZ(i, v.x, v.y, v.z) } g.computeVertexNormals(); return g }

@@ -188,6 +188,14 @@ if vill('coxvasi'):
     for nafn, A, r in (('cox2', B, 509), ('cox1', O, 523)):
         yfirbord(nafn, naer(A), 16000, sker=0.6, h=0.6, sig=1.45); h = [a for a in A if a[3] == r and a[5] and a[0] not in ('N', 'C', 'O')]; ut[nafn] = sameind(h); print(nafn, h[0][1], [np.round(np.array(a[6]) * S, 2).tolist() for a in h])
     vista(os.path.abspath('likon/mark-coxvasi.glb')); json.dump(ut, open('src/data/mork/coxvasi.json', 'w'), separators=(',', ':')); print('BRENNISTEINN', [round(float(q) * S, 2) for q in [a for a in l if a[4] == 'S'][0][6]])
+if vill('interferon'):
+    # IFNAR1 og IFNAR2 úr mönnum utan á himnunni (3SE4, þar er interferón omega á milli) og interferón beta úr mönnum (1AU1) lagt á sama stað. 81 kolefni fellur saman með 1,3 Å fráviki.
+    A = [a for a in lesa('3SE4.pdb') if a[5]]; v = lambda c: [a for a in A if a[2] == c]; Rk = np.array([[-0.6073, 0.60338, 0.51683], [0.11151, 0.70884, -0.6965], [-0.78661, -0.36535, -0.49776]]); tk = np.array([65.267, -42.542, 6.027])
+    B = [a for a in lesa('1AU1.pdb') if a[5] and a[2] == 'A']; B = med(B, X(B) @ Rk + tk); endi = lambda c: X(v(c)[-12:]).mean(0); eA, eC = endi('A'), endi('C')
+    y = X(B).mean(0) - (eA + eC) / 2; y /= np.linalg.norm(y); x = eA - eC; x -= y * (x @ y); x /= np.linalg.norm(x); R = np.stack([x, y, np.cross(x, y)], 1); o = X(v('A') + v('C')).mean(0); S = 1 / 17
+    hreint(); D, C = bpy.data, bpy.context; print('ENDAR', ((eA - o) @ R * S).round(2), ((eC - o) @ R * S).round(2))
+    for n, Q, h in (('r1', v('A'), 11000), ('r2', v('C'), 9000), ('ifn', B, 9000)): Q = med(Q, (X(Q) - o) @ R); P = X(Q) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2), P.mean(0).round(2)); yfirbord(n, Q, h, h=1.0)
+    vista(os.path.abspath('likon/mark-interferon.glb'))
 if vill('keap'):
     # BTB-hluti KEAP1 úr mönnum með dímetýlfúmarati fast á Cys151 (7X4W). Tvær keðjur saman, báðar Cys151 snúa að áhorfanda.
     A = [a for a in lesa('7X4W.pdb') if a[2] in 'AD' and (a[5] or a[1] == '9HB')]; l = {c: [a for a in A if a[1] == '9HB' and a[2] == c] for c in 'AD'}; pr = {c: [a for a in A if a[1] in AA and a[2] == c] for c in 'AD'}
