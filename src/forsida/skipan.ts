@@ -15,7 +15,7 @@ const LYSING: Lysing[] = [
     ['Skipting og vefir', ['frumuskipting', 'vefir']],
   ] },
   { id: 'taugakerfi', nafn: 'Heilinn', heiti: 'Heilinn og taugakerfið', x: 'Stjórnstöðin: heili, mæna, taugar og skynfæri', hopar: [
-    ['Heili og taugar', ['heili', 'taugar', 'maena']],
+    ['Heili og taugar', ['heilinn', 'heili', 'taugar', 'maena']],
     ['Skynfæri', ['auga', 'eyra']],
   ] },
   { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [

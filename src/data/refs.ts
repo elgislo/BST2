@@ -5,6 +5,7 @@ import { REFS_VIMA } from './refs-vimuefni'
 import { REFS_STOD } from './refs-stod'
 import { REFS_OFN } from './refs-ofnaemi'
 import { REFS_LIFF } from './refs-liffaeri'
+import { REFS_HEILINN } from './refs-heilinn'
 import { REFS_HEILK } from './refs-heilkenni'
 import { REFS_RASK } from './refs-raskanir'
 /** Kennslubækur í lyfjafræði, ein færsla fyrir hvern kafla svo blaðsíðutalið fylgi með. */
@@ -1789,6 +1790,7 @@ export const REFS: Heimild[] = [
   ...REFS_RASK,
   ...REFS_OFN,
   ...REFS_LIFF,
+  ...REFS_HEILINN,
 ]
 export const nr = (id: string) => {
   const i = REFS.findIndex((r) => r.id === id)

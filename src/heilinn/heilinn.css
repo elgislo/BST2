@@ -1,0 +1,7 @@
+.heilakafa { display: grid; gap: 6px; border-top: 1px solid rgba(255, 225, 215, .14); padding-top: 10px; }
+.leiksvid .heilakafa button { position: relative; width: 100%; padding: 9px 34px 9px 12px; border: 0; border-radius: 10px; background: rgba(255, 225, 215, .07); text-align: left; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.leiksvid .heilakafa button::after { content: ''; position: absolute; right: 15px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .7; }
+.leiksvid .heilakafa button[aria-expanded='true']::after { margin-top: -2px; transform: rotate(-135deg); }
+.heilakafa .meginmal { margin: 8px 4px 6px; font-size: 15px; line-height: 1.5; }
+.heilakafa .meginmal p { margin: 0 0 8px; }
+.leiksvid .meginmal a[href^='#/']:not(.tilv a) { color: #ffc45a; text-underline-offset: 3px; }
