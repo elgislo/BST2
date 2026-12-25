@@ -44,7 +44,7 @@ export const beinthynning: Sjukdomur = {
     ],
   },
   kedja: ['Aldur, minna estrógen og kyrrseta', 'Beinæturnar brjóta meira niður en er byggt', 'Bjálkarnir þynnast og slitna', 'Bein brotnar við lítið álag'],
-  lyf: [],
+  lyf: [{ id: 'alendronat', skref: 'Beinætan', hlekkur: 1 }],
   inngrip: [
     { id: 'hreyfing', n: 'Hreyfing', hlekkur: 0, an: 2, med: 1, h: 'Álagið segir beininu að styrkjast', x: 'Þungi og tog örva beinmyndunarfrumur. Styrktaræfingar auka beinmassann meira en hlaup. Þetta gagnast líka á efri árum.', b: '122; Ro 770' },
     { id: 'kalk', n: 'Kalk og D-vítamín', hlekkur: 1, an: 2, med: 1, h: 'Efni í beinið', x: 'D-vítamín hjálpar þörmunum að taka upp kalk. Þá þarf líkaminn síður að sækja það í beinin.', b: '122; Ro 770; RD 472' },

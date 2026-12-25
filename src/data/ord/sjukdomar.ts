@@ -131,4 +131,12 @@ export default [
   w('Forstig', 'forstig, forstigið, forstigi, forstigs, forstiginu', 'Breyttar frumur sem geta orðið að krabbameini en hafa ekki farið í gegnum grunnhimnuna.', 'Ro 686–687'),
   w('Uppkastastöð', 'uppkastastöð, uppkastastöðin, uppkastastöðina, uppkastastöðinni', 'Svæði í heilastofni sem tekur við boðum um ertingu og stýrir uppköstum.', 'Gu 803'),
   w('Nóróveira', 'nóróveira, nóróveiru, nóróveiran, nóróveiruna, nóróveirunnar', 'Smá og lífseig veira sem veldur uppköstum og niðurgangi.', 'Ro 585', ['nor_yfir']),
+  w('Hornlag', 'hornlag, hornlagið, hornlagi, hornlaginu, hornlags, hornlagsins', 'Ysta lag yfirhúðarinnar, úr dauðum frumum fullum af keratíni. Það er skjöldur gegn vatnstapi, núningi og sýklum.', '96'),
+  w('Tára', 'tára, táru, táran, táruna, tárunni, tárunnar', 'Þunn og glær himna sem klæðir augnlokin að innan og hvítuna að framan.', 'Gr 929–930; 286'),
+  w('Adenóveira', 'adenóveira, adenóveiru, adenóveirur, adenóveirum, adenóveiran, adenóveirurnar', 'Veira sem er algengasta orsök tárubólgu af völdum veira. Hún berst auðveldlega með höndum.', undefined, ['tar_born']),
+  w('Sveppaþráður', 'sveppaþráður, sveppaþráð, sveppaþræði, sveppaþráðar, sveppaþræðir, sveppaþráðum, sveppaþráða', 'Langur þráður úr sveppafrumum. Hann greinist og leysir upp næringu í kringum sig.', undefined, ['fot_flokk']),
+  w('Gró', 'gró, gróin, gróum, gróunum', 'Harðgerð sveppafruma sem getur beðið lengi og spírað þegar aðstæður eru góðar.', undefined, ['fot_flokk', 'fot_hysill']),
+  w('Netjubólga', 'netjubólga, netjubólgu, netjubólgan, netjubólguna, netjubólgunni', 'Bráð bakteríusýking í húð. Hún þarf meðferð.', undefined, ['fot_netjubolga']),
+  w('Coxsackie-veira', 'coxsackie-veira, coxsackie-veiru, coxsackie-veirur, coxsackie-veirum', 'Veira af gerð A eða B sem er þekkt fyrir að geta sýkt hjartavöðvann.', 'Ro 401'),
+  w('Segulómun', 'segulómun, segulómunin, segulómunar', 'Myndataka með sterku segulsviði í stað röntgengeisla. Hún sýnir mjúka vefi vel.', 'Gr 8'),
 ]
