@@ -66,7 +66,7 @@ export default [
   w('Heilahimnubólga', 'heilahimnubólg:va', 'Sýking eða bólga í himnunum utan um heila og mænu.', '262'),
   w('Beinmergsskipti', 'beinmergsskipti, beinmergsskiptum, beinmergsskipta', 'Sjúkum beinmerg er eytt og heilbrigðar stofnfrumur settar í staðinn. Á meðan eru varnirnar mjög litlar.', '341'),
   w('Warfarín', 'warfarín:hk', 'Blóðþynningarlyf sem hindrar K-vítamín. CYP2C9 í lifrinni brýtur það niður.', 'GG 861, 862; 344'),
-  w('Stevens-Johnson-heilkenni', 'Stevens-Johnson-heilkenni', 'Lífshættuleg viðbrögð við lyfi. Blöðrur og sár myndast á húð og slímhúðum.', 'GG 992'),
+  w('Stevens-Johnson-heilkenni', 'Stevens-Johnson-heilkenni, Stevens-Johnson heilkenni, SJS', 'Lífshættuleg viðbrögð við lyfi. Blöðrur og sár myndast á húð og slímhúðum.', 'GG 992'),
   w('QT-bil', 'QT-bil, QT-bilið, QT-bili, QT-bilinu, QT-bils, QT-bilsins', 'Tíminn á hjartalínuriti sem sleglarnir þurfa til að dragast saman og hlaða sig aftur. Of langt bil getur valdið takttruflun.', 'Gu 123, 147'),
   w('Kláðamaur', 'kláðamaur, kláðamaurinn, kláðamaurs, kláðamaursins, kláðamaurnum', 'Örsmár áttfætlingur sem grefur göng í hornlag húðarinnar og veldur miklum kláða.', 'GG 1818', ['ivklnat']),
   w('Þráðormur', 'þráðorm:ur', 'Sívalur, ósamskeyttur ormur. Sumir lifa sem sníkjudýr í fólki, í þörmum, húð eða blóði.', 'RD 712; GG 1444'),
