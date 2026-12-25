@@ -883,3 +883,22 @@ if vill('finasterid'):
     for n, (a, b) in hop.items(): d[n] = {'a': L['a'][a:b], 't': [[i - a, j - a] for i, j in L['t'] if a <= i < b and a <= j < b]}; print(n, b - a, len(d[n]['t']), np.array([v[1:] for v in d[n]['a']], float).mean(0).round(2))
     d['tengi'] = [L['a'][i][1:] for i, j in L['t'] if (i < fin) != (j < fin) and max(i, j) < 75]; d['himna'] = [round(13.3 * S, 2), round(-13.3 * S, 2)]; d['staedi'] = L['a'][[a[0] for a in N].index('C4N')][1:]
     json.dump(d, open('src/data/mork/finasterid.json', 'w'), separators=(',', ':')); print(d['tengi'], d['himna'], d['kassi'], d['staedi'])
+if vill('imatinib'):
+    # Hliðarkeðju 315 er sleppt úr yfirborðinu svo hún sjáist sér í vasanum.
+    # Kínasahluti ABL: virkur (2GQG, dasatínib sleppt) og með ímatíníbi (2HYY). Virknilykkjan 381 til 402 er dregin sem þráður sem færist milli stöðunnar tveggja. ATP og hvarfpeptíð eru lögð inn úr insúlínviðtakakínasa (1IR3) eftir sömu varðveittu bútum. Ile315 er úr 2V7A. BCR-endarnir fjórir eru úr 1K1F.
+    ca = lambda M, k: {int(a[3]): np.array(a[6]) for a in M if a[0] == 'CA' and a[2] == k}; hr = lambda f, k: [a for a in lesa(f) if a[1] != 'HOH' and a[2] in k]
+    A, B, V, I = hr('2HYY.cif', 'A'), hr('2GQG.cif', 'A'), hr('2V7A.cif', 'A'), hr('1IR3.cif', 'AB'); q = ca(B, 'A'); fast = list(range(313, 378)) + list(range(405, 498))
+    def a_virkt(M):
+        p = ca(M, 'A'); r = [i for i in fast if i in p and i in q]; R, t = kabsch(np.array([p[i] for i in r]), np.array([q[i] for i in r])); return med(M, X(M) @ R + t)
+    A, V = a_virkt(A), a_virkt(V); k = ca(I, 'A'); par = [(i, i + 769) for i in range(355, 390)] + [(i, i + 761) for i in range(313, 323)] + [(i, i + 759) for i in range(268, 274)]; par = [(a, b) for a, b in par if a in q and b in k]; ok = par
+    for _ in range(6): R, t = kabsch(np.array([k[b] for a, b in ok]), np.array([q[a] for a, b in ok])); ok = [(a, b) for a, b in par if np.linalg.norm(k[b] @ R + t - q[a]) < 2.5]
+    I = med(I, X(I) @ R + t); L = [a for a in A if a[1] == 'STI']; N = [('O3A' if a[0] == 'N3B' else a[0], *a[1:4], 'O' if a[0] == 'N3B' else a[4], *a[5:]) for a in I if a[1] == 'ANP']; P = [a for a in I if a[2] == 'B']
+    K = [a for a in B if a[1] != '1N1' and a[5] and not 381 <= int(a[3]) <= 402]; o = X(L).mean(0); x = np.linalg.svd(X(L) - o, full_matrices=False)[2][0]; nl = X([a for a in K if int(a[3]) < 313]).mean(0) - X([a for a in K if int(a[3]) > 325]).mean(0); y = snid(nl - x * (nl @ x)); z = np.cross(x, y)
+    if (X(P).mean(0) - o) @ z < 0: x, z = -x, -z
+    M = np.stack([x, y, z], 1); g = lambda W: (np.array(W) - o) @ M; f = lambda W: med(W, g(X(W))); S = 1 / 14; hreint(); D, C = bpy.data, bpy.context
+    for n, W in (('kjarni', K), ('lyf', L), ('atp', N), ('pep', P)): w = g(X(W)) * S; print(n, w.min(0).round(2), w.max(0).round(2), w.mean(0).round(2))
+    yfirbord('mark', f([a for a in K if int(a[3]) != 315 or a[0] in ('N', 'CA', 'C', 'O')]), 30000, h=0.8, sig=1.6, sker=-1.0); heill = f([a for a in B if a[1] != '1N1']); yfirbord('kin', med(heill, X(heill) - X(heill).mean(0)), 7000, h=1.4, sig=2.0)
+    H = [a for a in lesa('1K1F.cif') if a[2] in 'ABCD' and a[1] != 'HOH']; h = X(H).mean(0); u = np.linalg.svd(X(H) - h, full_matrices=False)[2]; u[2] = np.cross(u[0], u[1]); H = med(H, (X(H) - h) @ u.T); yfirbord('bcr', H, 8000, h=1.2, sig=1.9); print('BCR', (X(H) * S).min(0).round(2), (X(H) * S).max(0).round(2))
+    lk = lambda W: [(g([ca(W, 'A')[i]])[0] * S).round(3).tolist() for i in range(379, 405)]; hl = lambda W: sameind(f([a for a in W if int(a[3]) == 315 and a[5] and a[0] in ('CA', 'CB', 'OG1', 'CG1', 'CG2', 'CD1')]))
+    ut = {'lyf': sameind(f(L)), 'atp': sameind(f(N)), 'pep': sameind(f(P)), 'thr': hl(A), 'ile': hl(V), 'opin': lk(B), 'lokud': lk(A), 'oh': next((g([a[6]])[0] * S).round(3).tolist() for a in P if a[1] == 'TYR' and a[0] == 'OH'), 'pg': next((g([a[6]])[0] * S).round(3).tolist() for a in N if a[0] == 'PG')}
+    print('OH-PG', ut['oh'], ut['pg'], 'thr', ut['thr'], 'ile', ut['ile']['a']); json.dump(ut, open('src/data/mork/imatinib.json', 'w'), separators=(',', ':')); vista(os.path.abspath('likon/mark-imatinib.glb'))
