@@ -24,6 +24,8 @@ export interface MarkStill {
   fylgd?: boolean
   /** Litir jóna og sameinda sem fara saman í hverri ferð (samferja). */
   farmur?: string[]
+  /** Hve oft göngin opnast með lyfinu í sætinu, 0 til 1, ef það er hlutaörvi (bodgong). */
+  halft?: number
   /** Litur kolefnis í lyfinu ef sá venjulegi er of líkur öðru á myndinni. */
   kol?: string
 }
@@ -143,7 +145,7 @@ function Klorid({ m, V, L }: Hluti) {
 }
 /** Göng sem opnast þegar boðefnið sest í sæti lyfsins. Með lyfinu kemst boðefnið ekki að og göngin haldast lokuð. */
 function Bodgong({ m, V, L }: Hluti) {
-  const x0 = m.gangur ?? 0, z = V[2] + 0.45, opid = (t: number) => (1 - Math.min(1, L.current * 1.2)) * mjuk(0.34, 0.42, (t * 0.16) % 1) * (1 - mjuk(0.86, 0.94, (t * 0.16) % 1))
+  const x0 = m.gangur ?? 0, z = V[2] + 0.45, hv = (t: number) => (t * 0.55) % 1, opid = (t: number) => Math.max((1 - Math.min(1, L.current * 1.2)) * mjuk(0.34, 0.42, (t * 0.16) % 1) * (1 - mjuk(0.86, 0.94, (t * 0.16) % 1)), (m.halft ?? 0) * L.current * mjuk(0.1, 0.25, hv(t)) * (1 - mjuk(0.6, 0.75, hv(t))))
   return <><Agnir n={60} litur={m.inn[0]} ljos={0.6} r={0.09} f={(i, t, o) => {
     const u = (slembi(i) + t * 0.42) % 1, y = lerp(4.9, -3.6, u), b = mjuk(1.4, 3.6, Math.abs(y - 0.8)); if (slembi(i, 9) > opid(t)) return false
     o.position.set(x0 + (slembi(i, 1) - 0.5) * (0.14 + 2.6 * b), y, z + b * slembi(i, 3) * 0.7); o.scale.setScalar(Math.min(1, u * 9, (1 - u) * 9))

@@ -964,3 +964,8 @@ if vill('solifenacin'):
     A = [a for a in upp(lesa('opm_5zhp.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '9EC')]
     print('KEDJUR', {a[2] for a in A}, len([a for a in A if a[1] == '9EC']))
     gera('solifenacin', A, lambda a: a[1] == '9EC', hyrn=24000, fram=0.4, auka=0)
+if vill('vareniklin'):
+    # Nikótínviðtaki (alfa4-beta2) úr mönnum með vareniklíni, 6UR8. Lega í himnu úr OPM. Sýnt er annað af tveimur eins sætum lyfsins.
+    A = upp(lesa('opm_6ur8.pdb')); l = sorted({(a[2], a[3]) for a in A if a[1] == 'QMR'}); print('QMR', l); er = lambda a: a[1] == 'QMR' and (a[2], a[3]) == l[0]
+    gera('vareniklin', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'mitt': [a for a in A if a[5] and a[0] == 'CA' and abs(a[6][2]) < 8]})
+    v = np.array([v.co for v in D.objects['mitt'].data.vertices]); print('MITT', np.round(v.mean(0), 2).tolist()); D.objects.remove(D.objects['mitt'])

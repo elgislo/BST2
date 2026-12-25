@@ -196,4 +196,8 @@ export default [
   w('Hlaupabóla', 'hlaupabóla, hlaupabólu, hlaupabólan, hlaupabóluna, hlaupabólunni, hlaupabólunnar', 'Útbrot með blöðrum um allan líkamann, oftast í æsku. Sama veira getur síðar valdið ristli.', 'Ja 572; 261'),
   w('Heilabólga', 'heilabólg:va', 'Bólga í heilavefnum sjálfum, oft af völdum veiru. Hún getur valdið rugli, krömpum og meðvitundarleysi.', 'GG 1599', ['acvheili']),
   w('Gúanósín', 'gúanósín, gúanósíni, gúanósíns, gúanósínið', 'Stafurinn G í DNA með sykru. Hann er ein af fjórum byggingareiningum DNA.', 'Al 177'),
+  w('Accumbens-kjarni', 'accumbens-kjarna, accumbens-kjarni, accumbens-kjarnann, accumbens-kjarnanum, accumbens-kjarninn', 'Lítið svæði djúpt í framheila. Þegar dópamín losnar þar finnst heilanum að eitthvað sé þess virði að endurtaka.', 'Me 291, 436', undefined, ['Fruma í accumbens-kjarna']),
+  w('α4β2', 'α4β2', 'Gerð nikótínviðtaka í heila sem á stóran þátt í nikótínfíkn. Hún er úr fimm einingum af tveimur gerðum, α4 og β2, sem mynda göng í miðjunni.', 'GG 272', ['varbygg']),
+  w('OCT2', 'OCT2', 'Flutningsprótein í nýrum. Það dælir jákvætt hlöðnum efnum úr blóðinu á leið þeirra út í þvag.', 'GG 1987', ['varoct']),
+  w('5-HT3-viðtaki', '5-HT3-viðtak:ki, 5-HT3-viðtökum, 5-HT3-viðtökunum', 'Göng sem serótónín opnar. Þau eru á taugum frá meltingarvegi og í heilastofni og geta vakið ógleði.', 'RD 220, 401', ['varser']),
 ]
