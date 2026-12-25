@@ -58,7 +58,7 @@ export function Kristallar({ v }: Senueigindi) {
 }
 
 export const Dopaminid = ({ v }: Senueigindi) => <Taugamot m={v ? { magn: 0.22, ferja: 0.35, brot: 0.5, los: 0.2 } : { magn: 0.85, ferja: 0.9, brot: 0.5, los: 1 }} litur={DOPA} vidt="#6a88c8" efni="Dópamín" vidtaki="Viðtakar" lykill={v} merki={v ? '60 til 80% minna dópamín' : 'Djúpkjarnar fá nóg dópamín'} />
-const MYND = (() => { const p = [[0.001, 0], [0.13, 0], [0.145, 0.05], [0.12, 0.3], [0.15, 0.52], [0.155, 0.62], [0.11, 0.7], [0.05, 0.735], [0.05, 0.76], [0.1, 0.81], [0.115, 0.87], [0.1, 0.94], [0.055, 0.985], [0.001, 1]]; return new THREE.LatheGeometry(new THREE.CatmullRomCurve3(p.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal').getPoints(80).map((q) => new THREE.Vector2(Math.max(0.001, q.x), q.y)), 40) })()
+export const MYND = (() => { const p = [[0.001, 0], [0.13, 0], [0.145, 0.05], [0.12, 0.3], [0.15, 0.52], [0.155, 0.62], [0.11, 0.7], [0.05, 0.735], [0.05, 0.76], [0.1, 0.81], [0.115, 0.87], [0.1, 0.94], [0.055, 0.985], [0.001, 1]]; return new THREE.LatheGeometry(new THREE.CatmullRomCurve3(p.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal').getPoints(80).map((q) => new THREE.Vector2(Math.max(0.001, q.x), q.y)), 40) })()
 const ARMAR = [-1, 1].map((h) => new THREE.CatmullRomCurve3([[0.5, 0.75, 0], [1.05, 0.3, 0.15], [1.45, -0.35, 0.4], [1.7, -0.95, 0.6]].map(([x, y, z]) => new THREE.Vector3(h * x, y, z))))
 /** Hvötin hleypur niður í hendurnar. v 1: mjúkar hlífar renna upp á þær og hún hljóðnar. */
 export function Hlifarnar({ v }: Senueigindi) {
