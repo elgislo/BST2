@@ -42,7 +42,7 @@ export const Igraedslan = ({ v }: Senueigindi) => <Loftskipti vid={[1, 0.45, 0][
 
 /* ---------- Bolurinn með lungum og lifur ---------- */
 const LUNGU = ['lungaHE', 'lungaHM', 'lungaHN', 'lungaVE', 'lungaVN'], MIDJA = 3.6
-function useBolur() {
+export function useBolur() {
   return useMemo(() => new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
     vertexShader: 'varying vec3 n,v,q;void main(){q=position;vec4 e=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-e.xyz);gl_Position=projectionMatrix*e;}',
     fragmentShader: `varying vec3 n,v,q;void main(){float f=pow(1.-abs(dot(normalize(n),normalize(v))),1.8),a=smoothstep(-.8,1.2,q.y);gl_FragColor=vec4(vec3(.5,.42,.68)*(.35+.65*f),(.1+.5*f)*a);
