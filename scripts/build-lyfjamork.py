@@ -902,3 +902,14 @@ if vill('imatinib'):
     lk = lambda W: [(g([ca(W, 'A')[i]])[0] * S).round(3).tolist() for i in range(379, 405)]; hl = lambda W: sameind(f([a for a in W if int(a[3]) == 315 and a[5] and a[0] in ('CA', 'CB', 'OG1', 'CG1', 'CG2', 'CD1')]))
     ut = {'lyf': sameind(f(L)), 'atp': sameind(f(N)), 'pep': sameind(f(P)), 'thr': hl(A), 'ile': hl(V), 'opin': lk(B), 'lokud': lk(A), 'oh': next((g([a[6]])[0] * S).round(3).tolist() for a in P if a[1] == 'TYR' and a[0] == 'OH'), 'pg': next((g([a[6]])[0] * S).round(3).tolist() for a in N if a[0] == 'PG')}
     print('OH-PG', ut['oh'], ut['pg'], 'thr', ut['thr'], 'ile', ut['ile']['a']); json.dump(ut, open('src/data/mork/imatinib.json', 'w'), separators=(',', ':')); vista(os.path.abspath('likon/mark-imatinib.glb'))
+if vill('trastuzumab'):
+    # HER2 og HER3 með vaxtarþætti (NRG1b) og Fab-armi trastúzúmabs (7MN8), lóðrétt á himnuna með rót HER2 í núllpunkti og HER3 í +x. Fc-halinn og viðtaki NK-frumu (7URU): hjarir í núllpunkti, halinn upp og viðtakinn í +x. Kínasi HER2 (3PP0).
+    A = [a for a in lesa('7MN8.cif') if a[5]]; U = [a for a in lesa('7URU.cif') if a[5]]; K = [a for a in lesa('3PP0.cif') if a[5] and a[2] == 'A']; kj = lambda B, c: [a for a in B if a[2] in c]
+    def rammi(u, x, m): u = snid(u); x = snid(x - u * (x @ u)); B = np.stack([x, u, np.cross(x, u)], 1); return lambda Q: med(Q, (X(Q) - m) @ B)
+    e2, e3 = X(kj(A, 'B'))[-8:].mean(0), X(kj(A, 'A'))[-8:].mean(0); f = rammi(X(kj(A, 'AB')).mean(0) - (e2 + e3) / 2, e3 - e2, e2)
+    hn, ct = [np.mean([s(X(kj(U, c))) for c in 'AB'], 0) for s in (lambda p: p[:8].mean(0), lambda p: p[-8:].mean(0))]; h = rammi(ct - hn, X(kj(U, 'C')).mean(0) - hn, hn)
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    for n, Q, v in [('her2', f(kj(A, 'B')), 9000), ('her3', f(kj(A, 'A')), 9000), ('nrg', f(kj(A, 'H')), 2500), ('fab', f(kj(A, 'CD')), 8000), ('fc', h(kj(U, 'AB')), 8000), ('fcr', h(kj(U, 'C')), 5000), ('kin', med(K, X(K) - X(K).mean(0)), 5000), ('smar', f(kj(A, 'B')), 420)]:
+        P = X(Q) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2), 'endi', P[-8:].mean(0).round(2)); yfirbord(n, Q, v, h=1.2)
+    print('CH1', [(X([a for a in f(kj(A, c))])[-8:].mean(0) * S).round(2) for c in 'CD'], 'hjarir', [(X(h(kj(U, c)))[:8].mean(0) * S).round(2) for c in 'AB'], 'HER3', (X(f(kj(A, 'A')))[-8:].mean(0) * S).round(2))
+    vista(os.path.abspath('likon/mark-trastuzumab.glb'))
