@@ -3,7 +3,7 @@ import type { Lykill, Sjukdomur } from '../gerd'
 const LYKILL: Lykill = [['#8e3428', 'Lifrarvefur'], ['#dcb45a', 'Fita'], ['#c8a98a', 'Örvefur'], ['#4a62b8', 'Portæð'], ['#e0a84a', 'Vökvi í kviðarholi']]
 const HORN: Sjukdomur['bilun']['horn'] = { fra: [1, 0.8, 14], a: [0.4, 0, 0] }
 export const skorpulifur: Sjukdomur = {
-  id: 'skorpulifur', n: 'Fitulifur og skorpulifur', flokkur: 'melting', lina: 'Örvefur tekur við af lifrarfrumum', litur: '#b06a3a', leit: 'lifur cirrhosis áfengi fita lifrarbólga gula NAFLD NASH skorpnun',
+  id: 'skorpulifur', n: 'Skorpulifur', flokkur: 'melting', lina: 'Örvefur tekur við af lifrarfrumum', litur: '#b06a3a', leit: 'lifur cirrhosis áfengi fita lifrarbólga gula NAFLD NASH skorpnun',
   hvar: {
     h: 'Byrjar í lifrinni og fer víða', x: 'Lifrin vinnur svo margt að skaðinn finnst um allan líkamann. Smelltu á stað.', b: 'Ro 604, 607; 470',
     stadir: [
