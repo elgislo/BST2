@@ -16,7 +16,7 @@ import { pudi } from './pudi'
 type Ogn = 'heilt' | 'lyf' | 'afengi' | 'bakt'
 const OGNIR: Record<Ogn, { t: string; h: string; x: string; b: string; slim: number; bik: number; skemmd: number; slod?: [string, string] }> = {
   heilt: { t: 'Heil vörn', h: 'Af hverju étur maginn ekki sjálfan sig?', x: 'Slímið er meira en millimetri á þykkt og heldur bíkarbónati föstu upp við frumurnar. Sýran jafnast út á leiðinni niður. Þétt tengi milli frumnanna loka svo restinni af vörninni.', b: 'Gu 778, 779; RD 395', slim: 1, bik: 1, skemmd: 0 },
-  lyf: { t: 'Bólgueyðandi lyf', h: 'Slímið þynnist', x: 'Prostaglandín láta frumurnar losa slím og bíkarbónat. Lyf eins og aspirín og íbúprófen draga úr myndun þeirra. Þá kemst sýran nær frumunum.', b: 'RD 396, 397; Go 1310', slim: 0.45, bik: 0.35, skemmd: 0.45, slod: ['#/lyf/ibufen', 'Skoða íbúprófen'] },
+  lyf: { t: 'Bólgueyðandi lyf', h: 'Slímið þynnist', x: 'Prostaglandín láta frumurnar losa slím og bíkarbónat. Lyf eins og aspirín og íbúprófen draga úr myndun þeirra. Þá kemst sýran nær frumunum.', b: 'RD 396, 397; GG 1310', slim: 0.45, bik: 0.35, skemmd: 0.45, slod: ['#/lyf/ibufen', 'Skoða íbúprófen'] },
   afengi: { t: 'Mikið áfengi', h: 'Sýran lekur inn', x: 'Mikið áfengi skaðar bæði slímlagið og frumurnar sjálfar. Sýran sígur þá inn í vegginn og veldur bólgu.', b: 'Gu 778; RD 395; Ro 564', slim: 0.55, bik: 0.6, skemmd: 0.7 },
   bakt: { t: 'H. pylori', h: 'Bakteríur brjóta vörnina', x: 'Helicobacter pylori sest að í slímhúðinni og veikir vörnina. Hún finnst í að minnsta kosti þremur af hverjum fjórum með sár í maga eða skeifugörn.', b: 'Gu 801; RD 397', slim: 0.6, bik: 0.6, skemmd: 0.55, slod: ['#/sjukdomar/magasar', 'Skoða magasár'] },
 }

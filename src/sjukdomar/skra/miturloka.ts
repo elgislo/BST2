@@ -46,7 +46,7 @@ export const miturloka: Sjukdomur = {
   kedja: ['Streptókokkar sýkja hálsinn', 'Mótefni ráðast á lokuna', 'Lokublöðin gróa saman', 'Blóð safnast upp í gátt og lungum'],
   lyf: [],
   inngrip: [
-    { id: 'penisillin', n: 'Penisillín til varnar', hlekkur: 0, an: 3, med: 2, h: 'Næsta gigtsótt kemur ekki', x: 'Þau sem hafa fengið gigtsótt eiga auðveldara með að fá hana aftur og skemmdirnar leggjast saman. Penisillín í langan tíma heldur streptókokkunum frá. Örin sem eru komin hverfa ekki.', b: 'Go 1486; Ro 392' },
+    { id: 'penisillin', n: 'Penisillín til varnar', hlekkur: 0, an: 3, med: 2, h: 'Næsta gigtsótt kemur ekki', x: 'Þau sem hafa fengið gigtsótt eiga auðveldara með að fá hana aftur og skemmdirnar leggjast saman. Penisillín í langan tíma heldur streptókokkunum frá. Örin sem eru komin hverfa ekki.', b: 'GG 1486; Ro 392' },
     { id: 'adgerd', n: 'Aðgerð á lokunni', hlekkur: 2, an: 4, med: 5, h: 'Blóðið rennur aftur óhindrað', x: 'Skurðlæknir lagar lokuna eða skiptir henni út. Þrýstingurinn í gáttinni lækkar þegar opið er orðið vítt.', b: 'Ro 392; Gu 269' },
   ],
   spurn: [

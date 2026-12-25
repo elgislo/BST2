@@ -23,6 +23,8 @@ const BAEKUR: Record<string, { id: string; nafn: string; texti?: string }> = {
   GG: { id: 'goodman', nafn: 'Goodman & Gilman', texti: 'Brunton, L. L., Chabner, B. A., & Knollmann, B. C. (ritstj.) (2011). Goodman & Gilman’s The Pharmacological Basis of Therapeutics (12. útg.). McGraw-Hill.' },
   Me: { id: 'meyer', nafn: 'Meyer & Quenzer', texti: 'Meyer, J. S., & Quenzer, L. F. (2019). Psychopharmacology: Drugs, the Brain, and Behavior (3. útg.). Sinauer Associates, Oxford University Press.' },
   Ro: { id: 'robbins', nafn: 'Robbins', texti: 'Kumar, V., Abbas, A. K., & Aster, J. C. (2013). Robbins Basic Pathology (9. útg.). Elsevier Saunders.' },
+  St: { id: 'stahl', nafn: 'Stahl', texti: 'Stahl, S. M. (2000). Essential Psychopharmacology: Neuroscientific Basis and Practical Applications (2. útg.). Cambridge University Press.' },
+  Ko: { id: 'koob', nafn: 'Koob', texti: 'Koob, G. F., Arends, M. A., & Le Moal, M. (2014). Drugs, Addiction, and the Brain. Academic Press.' },
   Go: { id: 'goldfrank', nafn: 'Goldfrank', texti: 'Nelson, L. S., Howland, M. A., Lewin, N. A., o.fl. (2019). Goldfrank’s Toxicologic Emergencies (11. útg.). McGraw-Hill.' },
   TG: { id: 'tyldesley', nafn: 'Tyldesley & Grieve', texti: 'Tyldesley, B., & Grieve, J. I. (2002). Muscles, Nerves and Movement in Human Occupation (3. útg.). Blackwell Science.' },
 }

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
+import { Vissumerki } from '../components/Vissumerki'
 import { Ahrifakort, hornAhrifa, stadur } from '../lyfin/Ferdin'
 import { LYF } from '../lyfin/skra'
 import { syn as lyfjasyn } from '../lyfin/Syn'
@@ -10,12 +11,12 @@ import { sena } from './sena'
 
 const SKREF = ['Hvar', 'Hvað bilar', 'Hvernig það versnar', 'Einkennin', 'Mælingin', 'Lyfin'], RSKREF = ['Hvar', 'Hvað breytist', 'Hvernig það þróast', 'Einkennin', 'Matið', 'Lyfin']
 /** Heiti skrefanna. Síðasta skrefið heitir Meðferðin þegar sjúkdómurinn á ekkert lyf í safninu. */
-export const skrefin = (s: Sjukdomur) => { const S = erRoskun(s) ? RSKREF : SKREF; return s.lyf.length && !s.inngrip ? S : [...S.slice(0, 5), 'Meðferðin'] }
+export const skrefin = (s: Sjukdomur) => { const S = [...(erRoskun(s) ? RSKREF : SKREF)]; if (s.framvinda.heiti) S[2] = s.framvinda.heiti; return [...(s.lyf.length && !s.inngrip ? S : [...S.slice(0, 5), 'Meðferðin']), ...(s.breytt ? ['Hvað breyttist?'] : [])] }
 /** Staða skrefanna. sjuk er rofinn, val er valinn staður, einkenni eða lyf, stig er stig framvindu eða fjöldi hlekkja sem sjást. */
 export interface Stada { s: Sjukdomur; i: number; sjuk: boolean; val: string | null; stig: number; maeling: number; lyf: boolean; k: number; breyta: (n: Partial<Pick<Stada, 'sjuk' | 'val' | 'stig' | 'maeling' | 'lyf' | 'k'>>) => void }
 export interface Syn { blad: ReactNode; sena: ReactNode; horn: Horn }
 
-const T = ({ t }: { t: Texti }) => <><h2>{t.h}</h2><Mal>{t.x} <H b={t.b} r={t.r} /></Mal></>
+const T = ({ t }: { t: Texti }) => <>{t.vissa && <Vissumerki v={t.vissa} />}<h2>{t.h}</h2><Mal>{t.x} <H b={t.b} r={t.r} /></Mal></>
 /** Raskanir eru ekki kallaðar sjúkdómar og því heitir rofinn annað þar. */
 const Rofi = ({ st, n = erRoskun(st.s) ? ['Án einkenna', 'Með einkennum'] : ['Heilbrigt', 'Sjúkt'] }: { st: Stada; n?: [string, string] }) => <div className="takkar" role="group" aria-label="Ástand">{n.map((x, i) => <button key={x} type="button" aria-pressed={st.sjuk === !!i} onClick={() => st.breyta({ sjuk: !!i })}>{x}</button>)}</div>
 const Litir = ({ l }: { l?: Lykill }) => l ? <ul className="lykill i-rod">{l.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul> : null
@@ -82,5 +83,13 @@ function lyfin(st: Stada): Syn {
     <Val v={leidir(s)} nu={v.id} velja={(id) => st.breyta({ val: id, lyf: false, k: st.k + 1 })} />
     <div className="lyfjahluti">{S.blad}</div><Mal className="smatt">Röðin segir ekkert um hvaða lyf á við. <a href={`#/lyf/${v.id}`}>Opna {L.n} í Lyfjunum</a></Mal></> }
 }
-const SNID = [hvar, bilun, framvinda, einkenni, maeling, lyfin]
+/** Eldri hugmynd og það sem rannsóknir segja nú. */
+function breytt(st: Stada): Syn {
+  const { s } = st, L = s.breytt!, n = Math.max(0, L.findIndex((x) => x.n === st.val)), b = L[n], F = s.framvinda, S = sena(s.id, F.sena), g = Math.floor((F.stig.length - 1) / 2)
+  return { horn: F.horn, sena: <S key={s.id + F.sena} s={g / (F.stig.length - 1)} stig={g} />, blad: <>
+    <h2>Hvað breyttist?</h2><Val v={L.map((x) => ({ id: x.n, n: x.n }))} nu={b.n} velja={(id) => st.breyta({ val: id, lyf: false })} />
+    <Mal key={n} sem="div"><dl className="breytt"><dt>Áður haldið</dt><dd>{b.adur}</dd>{st.lyf && <><dt>Nú</dt><dd aria-live="polite">{b.nu} <H b={b.b} r={b.r} /></dd></>}</dl></Mal>
+    {st.lyf ? <Vissumerki v={b.vissa} /> : <div className="takkar"><button type="button" className="adal" onClick={() => st.breyta({ lyf: true })}>Hvað segja rannsóknir nú?</button></div>}</> }
+}
+const SNID = [hvar, bilun, framvinda, einkenni, maeling, lyfin, breytt]
 export const syn = (st: Stada): Syn => SNID[st.i](st)

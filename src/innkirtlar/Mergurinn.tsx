@@ -63,8 +63,8 @@ const SMIDI: Efni[] = [
   { n: 'Týrósín', t: `${GRUNN} a-c c-Oa c-Ob`, o: ['O4', 'Oa', 'Ob'], nyt: [], h: 'Byrjar á amínósýru', x: 'Týrósín er sama amínósýran og hormón skjaldkirtilsins verða til úr. Hér er haldið áfram í allt aðra átt.', b: 'Gu 732, 908' },
   { n: 'DOPA', t: `${GRUNN} a-c c-Oa c-Ob r2-O3`, o: ['O4', 'O3', 'Oa', 'Ob'], nyt: ['O3'], e: 'Týrósínhýdroxýlasi', h: 'Einn OH-hópur bætist við', x: 'Týrósínhýdroxýlasi setur súrefni á hringinn. Þetta skref ræður hraðanum.', b: 'RD 198; Gu 732' },
   { n: 'Dópamín', t: `${GRUNN} r2-O3`, o: ['O4', 'O3'], nyt: [], e: 'DOPA-dekarboxýlasi', h: 'Sýruhópurinn er klipptur af', x: 'Eftir verður dópamín. Því er dælt inn í korn þar sem næsta ensím bíður.', b: 'Gu 732; RD 203' },
-  { n: 'Noradrenalín', t: `${GRUNN} r2-O3 b-Oh`, o: ['O4', 'O3', 'Oh'], nyt: ['Oh'], e: 'Dópamín-β-hýdroxýlasi', h: 'Hér stoppa flestar driftaugar', x: 'Ensímið er inni í korninu og setur OH-hóp á keðjuna. Í nýrnahettumergnum heldur smíðin áfram.', b: 'Gu 732; Go 196' },
-  { n: 'Adrenalín', t: `${GRUNN} r2-O3 b-Oh N-m`, o: ['O4', 'O3', 'Oh'], nyt: ['m'], e: 'PNMT', h: 'Einn metýlhópur gerir muninn', x: 'Um 80% af noradrenalíninu verður að adrenalíni. Ensímið PNMT er í umfryminu, svo efnið fer út úr korninu og aftur inn.', b: 'Gu 732; Go 196' },
+  { n: 'Noradrenalín', t: `${GRUNN} r2-O3 b-Oh`, o: ['O4', 'O3', 'Oh'], nyt: ['Oh'], e: 'Dópamín-β-hýdroxýlasi', h: 'Hér stoppa flestar driftaugar', x: 'Ensímið er inni í korninu og setur OH-hóp á keðjuna. Í nýrnahettumergnum heldur smíðin áfram.', b: 'Gu 732; GG 196' },
+  { n: 'Adrenalín', t: `${GRUNN} r2-O3 b-Oh N-m`, o: ['O4', 'O3', 'Oh'], nyt: ['m'], e: 'PNMT', h: 'Einn metýlhópur gerir muninn', x: 'Um 80% af noradrenalíninu verður að adrenalíni. Ensímið PNMT er í umfryminu, svo efnið fer út úr korninu og aftur inn.', b: 'Gu 732; GG 196' },
 ]
 const YS = [5.6, 2.7, -0.2, -3.1, -6], KV = 0.46
 const mid = (g: THREE.BufferGeometry) => g.translate(-1.3, -0.3, 0).scale(KV, KV, KV)
@@ -92,7 +92,7 @@ export default function Mergurinn({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn] = useState<'losun' | 'smidi'>(() => undirslod(['losun', 'smidi'] as const, 'losun')), [n, setN] = useState(0), [i, setI] = useState(4), [kort, setK] = useState(true), s = useRef<Merg>(nyr()), S = SMIDI[i]
   return <Leiksvid {...ramma} lykill={`${syn}${n}${i}${kort}`} blad={<><Takkar merki="Sýn" kostir={[['losun', 'Losunin'], ['smidi', 'Smíðin']]} gildi={syn} velja={setSyn} />
     {syn === 'losun' ? <><h2>{n ? 'Adrenalínið streymir út í blóðið' : 'Mergfruman bíður eftir boði'}</h2>
-      <Mal>{n ? <>Taugin losar asetýlkólín og kalsíum streymir inn í frumuna. Kornin renna saman við himnuna og tæmast. Um 80% er adrenalín og 20% noradrenalín. <H b="Gu 736; Go 177, 196" /></> : <>Mergfruman er í raun taugafruma án síma. Driftaugin kemur beint frá mænunni og boðin fara síðan með blóðinu. <H b="Gu 730" /></>}</Mal>
+      <Mal>{n ? <>Taugin losar asetýlkólín og kalsíum streymir inn í frumuna. Kornin renna saman við himnuna og tæmast. Um 80% er adrenalín og 20% noradrenalín. <H b="Gu 736; GG 177, 196" /></> : <>Mergfruman er í raun taugafruma án síma. Driftaugin kemur beint frá mænunni og boðin fara síðan með blóðinu. <H b="Gu 730" /></>}</Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => { s.current.timi = 0; setN(n + 1) }}>{n ? 'Hræða aftur' : 'Hræða'}</button></div>
       <Maelar merki={[['Adrenalín', ADR], ['Noradrenalín', NOR], ['Hjartsláttur', '#ff7a8a']]} f={() => [[s.current.adr], [s.current.nor], [s.current.puls, s.current.timi < 24 && n ? `eftir ${Math.floor((s.current.timi * 15) / 60)}:${String(Math.floor((s.current.timi * 15) % 60)).padStart(2, '0')} mín.` : '']]} />
       <Mal className="smatt">Hormónin hverfa hægt úr blóðinu. Áhrifin vara því í 2 til 4 mínútur, 5 til 10 sinnum lengur en bein taugaboð. Tíminn hér er 15-falt hraðari. <H b="Gu 736" /></Mal></>

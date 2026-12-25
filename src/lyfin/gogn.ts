@@ -8,7 +8,7 @@ export interface Texti { h: string; x: string; b?: string; r?: string[] }
 export interface Stod extends Texti { id: string; n: string; vegur: string; fra: Form; til: Form; hlut?: number; lif: string[]; /** Nafn á staðnum ef heiti leiðarinnar passar ekki. */ merki?: string }
 /** Leið um heilann sem lyfið breytir. */
 export interface Braut { id: string; n: string; litur: string; efni: string; upp: { p: P3; n: string; hl?: number }; leidir: P3[][]; mark: { p: P3; r: P3; n?: string; hl?: number; m?: P3 }[]; hlutar: string[]; an: Texti; med: Texti }
-export interface Ahrif { id: string; n: string; p: P3; hl: number; lif?: string[]; sv?: 'aedar' | 'har' | 'taugar' | 'bolga' | 'heilastofn' | 'flogur' | 'blettur'; d?: number; blettur?: number; m: string; an?: Texti; med: Texti }
+export interface Ahrif { id: string; n: string; p: P3; hl: number; /** Hæð merkisins þegar allir staðir sjást, svo merki skarist ekki. */ my?: number; lif?: string[]; sv?: 'aedar' | 'har' | 'taugar' | 'bolga' | 'heilastofn' | 'flogur' | 'blettur'; d?: number; blettur?: number; m: string; an?: Texti; med: Texti }
 export const LYFLITUR: Record<Lyf, string> = {}, VIRKTEFNI: Record<Lyf, string> = {}
 export const FERDIR: Record<Lyf, Stod[]> = {}, AHRIF: Record<Lyf, Ahrif[]> = {}
 

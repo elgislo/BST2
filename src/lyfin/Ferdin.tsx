@@ -215,7 +215,7 @@ export function Ahrifakort({ lyf: l, medLyfi, valid, merki, auka, kyrrt, onVelja
     {A.filter((x) => x.sv === 'blettur').map((x) => <Bolga key={x.id + 'b'} p={x.p} s={medLyfi && (!v || v === x) ? 0.7 : 0.08} r={x.blettur} />)}
     {sv('taugar') && <Korn n={120} r={0.035} litur={medLyfi ? '#ffb03a' : '#7a6a4a'} f={(i, t, o) => { const p = HENDUR[i % 4]; const f = 0.5 + 0.5 * Math.sin(t * 6 + slembi(i, 4) * 6.3); o.position.set(p[0] + (slembi(i, 1) - 0.5) * 0.5, p[1] + (slembi(i, 2) - 0.5) * 0.7, p[2] + (slembi(i, 3) - 0.5) * 0.5); o.scale.setScalar(medLyfi ? 0.4 + f : 0.5) }} />}
     {sv('flogur') && <Korn n={90} r={0.04} litur="#f0dca8" f={(i, t, o) => { if (v && v.sv !== 'flogur') return false; const u = (slembi(i) + t * 0.05) % 1; flaedi.a(u, o.position); if (!medLyfi && i % 2) flaedi.a(0.35 + 0.02 * slembi(i, 5), o.position); o.position.x += (slembi(i, 1) - 0.5) * 0.2; o.position.y += (slembi(i, 4) - 0.5) * 0.24; o.position.z += (slembi(i, 2) - 0.5) * 0.2; o.rotation.set(t + i, i, 0); o.scale.set(1, 0.45, 1) }} />}
-    {(v ? [v] : A).map((x) => <Merki key={x.id} position={x.p} hlid={x.hl} texti={v && merki ? merki : medLyfi ? x.m : x.n} flokkur={v ? 'lina fremst' : 'lina'} onSmell={() => onVelja(v ? null : x.id)} />)}
+    {(v ? [v] : A).map((x) => <Merki key={x.id} position={x.my === undefined || v ? x.p : [x.p[0], x.my, x.p[2]]} hlid={x.hl} texti={v && merki ? merki : medLyfi ? x.m : x.n} flokkur={v ? 'lina fremst' : 'lina'} onSmell={() => onVelja(v ? null : x.id)} />)}
   </group>
 }
 const STRAUMAR = ['heili', 'halsh', 'magi', 'nyrah', 'nyrav', 'tharmar', 'laeriv', 'laerih', 'handv', 'handh', 'lifur'].map((n) => new Leid(L.slag[n], 200))

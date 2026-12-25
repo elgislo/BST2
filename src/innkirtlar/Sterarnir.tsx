@@ -82,9 +82,9 @@ function Kortid({ lag, e21, e11, bent }: { lag: Lagid; e21: number; e11: number;
 type Bilad = 'ekkert' | '21' | '11b'
 const LAGTEXTI: Record<Lagid, { h: string; x: string; b: string }> = {
   allt: { h: 'Allt byrjar á kólesteróli', x: 'Um 80% af kólesterólinu kemur með LDL úr blóðinu. Fyrsta skrefið er hægast og ræður hraðanum: kólesteról verður pregnenólón inni í hvatberunum.', b: 'Gu 922' },
-  hnod: { h: 'Zona glomerulosa endar á aldósteróni', x: 'Aldósterónsynþasi er bara í þessu lagi. Hér vantar 17α-hýdroxýlasa svo leiðin að kortisóli er lokuð.', b: 'Gu 921, 923; Go 1211' },
-  band: { h: 'Zona fasciculata endar á kortisóli', x: '17α-hýdroxýlasi og 11β-hýdroxýlasi eru hér. Saman búa þeir til kortisól.', b: 'Gu 923; Go 1211' },
-  net: { h: 'Zona reticularis endar á andrógenum', x: 'Sama ensím og setti OH-hóp á kolefni 17 klippir líka hliðarkeðjuna af. Eftir verða DHEA og andróstenedíón.', b: 'Gu 922, 923; Go 1211' },
+  hnod: { h: 'Zona glomerulosa endar á aldósteróni', x: 'Aldósterónsynþasi er bara í þessu lagi. Hér vantar 17α-hýdroxýlasa svo leiðin að kortisóli er lokuð.', b: 'Gu 921, 923; GG 1211' },
+  band: { h: 'Zona fasciculata endar á kortisóli', x: '17α-hýdroxýlasi og 11β-hýdroxýlasi eru hér. Saman búa þeir til kortisól.', b: 'Gu 923; GG 1211' },
+  net: { h: 'Zona reticularis endar á andrógenum', x: 'Sama ensím og setti OH-hóp á kolefni 17 klippir líka hliðarkeðjuna af. Eftir verða DHEA og andróstenedíón.', b: 'Gu 922, 923; GG 1211' },
 }
 export default function Sterarnir({ ramma }: { ramma: Rammi }) {
   const [lag, setLag] = useState<Lagid>('allt'), [bilad, setB] = useState<Bilad>('ekkert'), [v, setV] = useState(1), e21 = bilad === '21' ? v : 1, e11 = bilad === '11b' ? v : 1, f = reikna(e21, e11), T = LAGTEXTI[lag], til = useRef<Flaedi>(f)

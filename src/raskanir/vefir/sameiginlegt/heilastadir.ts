@@ -1,0 +1,5 @@
+/** Staðir úr stadir.ts yfirfærðir á heili.glb: netið sem lýsir og punktur fyrir merki og þræði. */
+import type { P3 } from './Heilanet'
+
+export const HEILANET: Record<string, string> = { mandla: 'mandla', framheili: 'ennisblad', ennisblad: 'ennisblad', dreki: 'dreki', undirstuka: 'undirstuka', heiladingull: 'heiladingull', kongull: 'heilakongull', stofn: 'bru', djupkjarnar: 'djupkjarnar', gyrdill: 'gyrdill', hreyfibork: 'hreyfiborkur', hnakki: 'hnakkablad', hvirfill: 'hvirfilblad' }
+export const HEILAPUNKTAR: Record<string, P3> = { mandla: [0.25, 6.87, 0.1], framheili: [0.15, 7.4, 0.65], ennisblad: [0.15, 7.5, 0.55], dreki: [0.3, 6.87, -0.12], undirstuka: [0.05, 6.92, 0.11], heiladingull: [0.03, 6.72, 0.2], kongull: [0.02, 6.98, -0.25], stofn: [0.03, 6.62, -0.12], djupkjarnar: [0.15, 7.05, 0.15], eyja: [0.42, 7.1, 0.15], gyrdill: [0.05, 7.4, 0.35], umbun: [0.12, 6.9, 0.32], hreyfibork: [0.15, 7.65, 0.02], hnakki: [0.1, 7.05, -0.8], heyrnarborkur: [0.55, 7, -0.05], hvirfill: [0.15, 7.6, -0.45] }

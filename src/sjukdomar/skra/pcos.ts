@@ -10,7 +10,7 @@ export const pcos: Sjukdomur = {
       { id: 'stokkar', n: 'Eggjastokkar', p: [0.5, -0.35, 0.3], hl: 90, lif: ['eggjastokkar'], m: 'Mörg smá eggbú', an: { h: 'Eitt eggbú í hverjum hring', x: 'Það nær forskoti á hin og losar egg um miðjan hring.', b: 'Gu 989, 990' }, med: { h: 'Ekkert nær forskoti', x: 'Mörg eggbú stöðvast lítil. Eggjastokkarnir eru oft um tvöfalt stærri en venjulega.', b: 'Ro 695' } },
       { id: 'dingull', n: 'Heiladingull', p: [0.05, 6.55, 0.2], hl: 80, lif: ['heiladingull'], d: 8, m: 'Meira LH', med: { h: 'LH kemur í stærri og tíðari bylgjum', x: 'LH hvetur eggjastokkana til að búa til andrógen.', r: ['pcos_roj'] } },
       { id: 'vodvar', n: 'Vöðvar og fita', p: [0.95, -2.3, 0.2], hl: 90, sv: 'blettur', m: 'Insúlín virkar verr', med: { h: 'Insúlínviðnám', x: 'Það finnst hjá um 80% þeirra sem hafa heilkennið. Brisið losar þá meira insúlín.', b: 'Gu 952' } },
-      { id: 'hud', n: 'Húð og hár', p: [0.05, 6.05, 0.75], hl: -80, sv: 'blettur', m: 'Hárvöxtur og bólur', med: { h: 'Andrógen örva húðina', x: 'Hár vaxa þar sem karlar fá skegg og fitukirtlar verða virkari.', b: 'Go 1840', r: ['pcos_roj'] } },
+      { id: 'hud', n: 'Húð og hár', p: [0.05, 6.05, 0.75], hl: -80, sv: 'blettur', m: 'Hárvöxtur og bólur', med: { h: 'Andrógen örva húðina', x: 'Hár vaxa þar sem karlar fá skegg og fitukirtlar verða virkari.', b: 'GG 1840', r: ['pcos_roj'] } },
     ],
   },
   bilun: {
@@ -31,8 +31,8 @@ export const pcos: Sjukdomur = {
   },
   einkenni: [
     { id: 'blaedingar', n: 'Óreglulegar blæðingar', p: [0, -0.7, 0.35], x: 'Langt á milli blæðinga eða engar.', kedja: ['Legslíman fær ekki prógesterón.', 'Ekkert gulbú myndast.', 'Ekkert egglos verður.', 'Eggbúin stöðvast.'], b: 'Ro 695', r: ['pcos_zha'] },
-    { id: 'har', n: 'Hárvöxtur', p: [0.05, 6.05, 0.75], x: 'Dökk hár í andliti, á bringu eða kviði.', kedja: ['Hársekkir svara andrógenum.', 'Andrógen eru of há í blóði.', 'LH og insúlín hvetja eggjastokkana.'], b: 'Go 1840', r: ['pcos_roj'] },
-    { id: 'frjosemi', n: 'Erfitt að verða þunguð', p: [0.5, -0.35, 0.3], x: 'Algengasta orsök ófrjósemi vegna þess að egglos vantar. Margar verða þó þungaðar.', kedja: ['Ekkert egg losnar.', 'Ekkert eggbú nær fullum þroska.', 'Andrógen trufla þroskann.'], b: 'Go 1845' },
+    { id: 'har', n: 'Hárvöxtur', p: [0.05, 6.05, 0.75], x: 'Dökk hár í andliti, á bringu eða kviði.', kedja: ['Hársekkir svara andrógenum.', 'Andrógen eru of há í blóði.', 'LH og insúlín hvetja eggjastokkana.'], b: 'GG 1840', r: ['pcos_roj'] },
+    { id: 'frjosemi', n: 'Erfitt að verða þunguð', p: [0.5, -0.35, 0.3], x: 'Algengasta orsök ófrjósemi vegna þess að egglos vantar. Margar verða þó þungaðar.', kedja: ['Ekkert egg losnar.', 'Ekkert eggbú nær fullum þroska.', 'Andrógen trufla þroskann.'], b: 'GG 1845' },
     { id: 'sykur', n: 'Hærri blóðsykur', p: [0.35, 2.05, 0.35], x: 'Líkur á sykursýki 2 aukast með árunum.', kedja: ['Brisið hefur ekki undan.', 'Frumur svara insúlíni verr.'], b: 'Gu 952' },
   ],
   maeling: {

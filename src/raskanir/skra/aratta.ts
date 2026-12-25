@@ -21,7 +21,7 @@ export const aratta: Roskun = {
   framvinda: {
     sena: 'Lykkjan', horn: HORN, lykill: LYKILL,
     stig: [
-      { n: 'Hugsun sem líður hjá', h: 'Eðlilegt', x: 'Flestir hafa athugað tvisvar hvort hurðin sé læst.', b: 'Me 585' },
+      { n: 'Hugsun sem líður hjá', h: 'Gerist hjá öllum', x: 'Flestir hafa athugað tvisvar hvort hurðin sé læst.', b: 'Me 585' },
       { n: 'Athöfn sem léttir', h: 'Vaninn festist', x: 'Þú athugar aftur og kvíðinn dvínar. Heilinn lærir að athöfnin hjálpi.', b: 'Me 585, 586' },
       { n: 'Vítahringur', h: 'Tekur yfir daginn', x: 'Hringurinn styttist og athafnirnar taka marga klukkutíma. Flestir vita að þetta er ekki rökrétt en ráða ekki við það.', b: 'Me 585' },
       { n: 'Að mæta óttanum', h: 'Áráttunni er sleppt', x: 'Í meðferðinni mætir þú því sem kveikir hugsunina án þess að framkvæma áráttuna. Kvíðinn rís en dvínar svo sjálfur.', b: 'Me 597', r: ['ge_erp', 'ge_ham'] },
