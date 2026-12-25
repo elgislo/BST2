@@ -18,7 +18,7 @@ const A = LEIDIR as unknown as Record<'slag' | 'blaa' | 'lungut' | 'lunginn', Re
 const HG: P3 = [-0.13, 3.85, 0.33], INN: P3[] = [[0, 6.12, 1.5], [0, 6.25, 0.95], [0, 6.2, 0.4], [0.01, 5.6, 0.12], [0.03, 5.1, 0.05], [0.05, 4.7, 0]]
 const UPP: P3[] = [[0, 6.12, 1.5], ...MELTING.munnur.p, ...MELTING.velinda.p.slice(1), ...MELTING.magi.p.slice(1), ...MELTING.skeifa.p.slice(1), ...MELTING.tharmar.p.slice(1)]
 const AEDIN: P3[] = [...A.blaa.handv, HG, [0.17, 3.65, 0.54], ...A.lungut.v, ...A.lunginn.v, [0.14, 3.87, 0.09], [0.38, 3.68, 0.32]]
-const SLOD: Record<Rid, P3[][]> = {
+export const SLOD: Record<Rid, P3[][]> = {
   innondun: (Object.values(BERKJUR) as P3[][]).map((p) => [...INN, ...p]), inntaka: [UPP],
   hud: [0, 1, 2].map((k) => [[2.9, 3.3 + k * 0.12, 0.9], [2.35, 2.95 + k * 0.08, 0.35], [2.12, 2.85 + k * 0.06, 0.15]] as P3[]),
   blod: ['heili', 'halsh', 'tharmar', 'handh', 'laerih', 'laeriv'].map((u) => [...AEDIN, ...A.slag[u]]),
@@ -27,7 +27,7 @@ export const HORNL: Record<Rid | 'allt', Horn> = { allt: { fra: [1.6, 4.2, 17], 
 const LIF: Record<Rid, string[]> = { innondun: ['lungu', 'barki', 'berkjur'], inntaka: ['magi', 'skeifugorn', 'asgorn', 'dausgorn'], hud: [], blod: ['hjarta'] }
 const DAUF = ['heili', 'hjarta', 'lungu', 'magi', 'lifur', 'skeifugorn', 'asgorn', 'dausgorn', 'nyru']
 const MERKI: Record<Rid, { p: P3; h: number; t: string }> = { innondun: { p: [0, 6.2, 1], h: 90, t: 'Andað inn' }, inntaka: { p: [0.35, 1.2, 0.8], h: 110, t: 'Borðað' }, hud: { p: [2.2, 2.9, 0.3], h: 60, t: 'Um húðina' }, blod: { p: [-1.95, 3.3, 0.1], h: -50, t: 'Beint í blóðið' } }
-function Gler({ g, litur, s, slag, rod = 5 }: { g: THREE.BufferGeometry; litur: string; s: number; slag?: boolean; rod?: number }) {
+export function Gler({ g, litur, s, slag, rod = 5 }: { g: THREE.BufferGeometry; litur: string; s: number; slag?: boolean; rod?: number }) {
   const m = useMemo(() => glerefni(litur, 0), [litur]), t = useRef(0)
   useFrame((_, dt) => { t.current += dt; m.uniforms.s.value += (s * (slag ? 0.85 + 0.25 * Math.sin(t.current * 7.8) : 1) - m.uniforms.s.value) * Math.min(1, dt * 5) })
   return <mesh geometry={g} material={m} renderOrder={rod} raycast={() => null} />

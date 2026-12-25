@@ -1,5 +1,5 @@
 import { useMemo, useRef, type ReactNode } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { Agnir } from '../svid/Agnir'
@@ -7,8 +7,9 @@ import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import { Aed, L, lerp, Mast, Passa, Thraedir, useMjukt, useNet, useVef, type P3 } from './grunnur'
 import { Tharmaofnaemi, Tharmaveggur, TOTX } from './Leidir'
+import { Lag } from '../sjukdomar/vefir/sameiginlegt/pipa'
 
-export type Sam = 'mjolk' | 'hveiti' | 'birki' | 'anige'
+export type Sam = 'mjolk' | 'hveiti' | 'birki' | 'anige' | 'sjalfs'
 const VATN = '#8fd0f0', GLUK = '#f6f2ff', GALA = '#c98aff', GLUT = '#ffa040'
 /** Tvær hliðar sömu spurningar, vinstri og hægri. */
 function Tvi({ nofn, y = 0.1, k = 0.69, my = 0.65, bak, children }: { nofn: [string, string]; y?: number; k?: number; my?: number; bak?: ReactNode; children: [ReactNode, ReactNode] }) {
@@ -110,4 +111,30 @@ export function AnIge({ virkt }: { virkt: boolean }) {
   const V = useMjukt(virkt ? 1 : 0, 0.5)
   return <Tvi nofn={['Morfín', 'ACE-hemill']} bak={<Thraedir y={[-3, 3.6]} b={7.4} z={-2.4} n={24} />}><><Morfin V={() => V.current} /><Merki position={[0, 0.95, 0.7]} texti="Mastfruma" flokkur="daufur" />{virkt && <><Merki position={[1.5, 2.7, 0.5]} hlid={20} texti="Morfín" flokkur="lina" /><Merki position={[-1.2, -0.7, 0.6]} hlid={-10} texti="Histamín" flokkur="lina" /></>}</>
     <><Bradykinin V={() => V.current} /><Merki position={[0.8, 2.35, 0.4]} hlid={20} texti="Mastfruman losar ekkert" flokkur="lina daufur" /><Merki position={[0, BY - BR + 1.2, 1]} texti={virkt ? 'ACE er lokað' : 'ACE klippir bradýkínín'} />{virkt && <><Merki position={[0.9, BY + 0.3, 0.9]} hlid={30} texti="Bradýkínín safnast upp" flokkur="lina" /><Merki position={[-1.5, BY + BR + 0.7, 0.6]} texti="Vökvi lekur út" flokkur="daufur" /></>}</></Tvi>
+}
+
+/* ---------- Ofnæmi og sjálfsofnæmi ---------- */
+/** Frjókorn sleppir vaka að mastfrumu. */
+function Ofnaemismegin({ V }: { V: () => number }) {
+  const g = useNet('ofnaemi'), fr = useVef({ a: '#e8c25a', b: '#a87a24', tid: 5, hryf: 0.02, gljai: 0.3 }), r = useRef<THREE.Mesh>(null)
+  useFrame(({ clock }) => { r.current?.rotation.set(0.3, clock.elapsedTime * 0.25, 0) })
+  return <group><mesh ref={r} geometry={g.frjo_birki} material={fr} position={[0, 2.65, 0]} scale={0.72} raycast={() => null} /><Mast p={[0, -0.75, 0]} k={0.66} losun={() => mjuk(0.35, 1, V())} />
+    <Agnir n={60} litur={L.vaki} ljos={0.5} r={0.06} f={(i, t, q) => { if (slembi(i, 681) > V() * 1.4) return false; const u = (slembi(i, 682) + t * 0.12) % 1, a = 0.5 + slembi(i, 683) * 2.1; q.position.set(lerp((slembi(i, 684) - 0.5) * 1, Math.cos(a) * 2.2, u), lerp(2.1, -0.75 + Math.sin(a) * 2.2, u), 0.5); q.scale.setScalar(Math.min(1, u * 8, (1 - u) * 7)) }} />
+    <Agnir n={130} litur={L.his} ljos={0.8} r={0.055} f={(i, t, q) => { if (slembi(i, 685) > mjuk(0.4, 1, V())) return false; const u = (slembi(i, 686) + t * 0.15) % 1, a = slembi(i, 687) * 6.283, k = lerp(1.7, 3.1, u); q.position.set(Math.cos(a) * k, -0.75 + Math.sin(a) * k * 0.9, 0.5); q.scale.setScalar(Math.min(1, u * 8, (1 - u) * 4)) }} /></group>
+}
+/** Taugasími með mýli. T-frumur og átfrumur ráðast á miðliðinn. */
+function Sjalfsmegin({ V }: { V: () => number }) {
+  const sj = useNet('sjuk'), vk = useNet('vefjakubbar'), X = 3.05, simi = useVef({ a: '#d9a6d8', b: '#7a4c86', tid: 2, hryf: 0.02, gljai: 0.4, tvihlida: true }), my = useVef({ a: '#f0d08a', b: '#a87a30', tid: 5, hryf: 0.03, gljai: 0.4, tvihlida: true }), eyd = () => mjuk(0.4, 1, V())
+  const slidur = (u: number, k: number) => { const l = Math.min(2, Math.floor(u * 3)), v = (u * 3) % 1, e = Math.min(1, Math.sin(Math.PI * v) * 6), d = l === 1 ? eyd() : 0; return 0.42 + 0.78 * Math.sqrt(Math.max(0, e)) * Math.max(0, 1 - d * (0.78 + 0.16 * Math.sin(v * 29 + k * 9) + 0.14 * Math.sin(v * 13 - k * 17))) }
+  /** Hvítfrumurnar koma utan frá og raða sér á mýlið í miðjunni. */
+  const kom = (i: number, n: number, sd: number, r: number, t: number, q: THREE.Object3D) => { const u = mjuk(slembi(i, sd) * 0.35, 0.45 + slembi(i, sd) * 0.35, V()); if (u < 0.02) return false; const x = -1.05 + (Math.floor(i / 2) / (n / 2 - 1)) * 2.1, s = i & 1 ? 1 : -1; q.position.set(lerp(x * 2.2, x, u) + 0.05 * Math.sin(t + i), s * lerp(3.6, r, u) + 0.05 * Math.cos(t * 1.2 + i), 0.55 + 0.25 * slembi(i, sd + 1)); return true }
+  return <group position={[0, -0.1, 0]}><Lag x0={-X} x1={X} n={90} m={34} inn={() => 0} ut={() => 0.36} efni={simi} lykill={() => 0} /><Lag x0={-X} x1={X} n={170} m={44} inn={() => 0.39} ut={slidur} efni={my} lykill={eyd} />
+    <Agnir n={14} litur={L.th1} ljos={0.16} f={(i, t, q) => { if (!kom(i, 14, 691, 1.62 + 0.42 * (i % 4 > 1 ? 1 : 0), t, q)) return false; q.rotation.set(t * 0.2, i, 0); q.scale.setScalar(0.3) }}><primitive object={sj.tfruma_sma} attach="geometry" /></Agnir>
+    <Agnir n={6} litur="#ff9a5a" ljos={0.12} f={(i, t, q) => { if (!kom(i, 6, 695, 0.98, t, q)) return false; q.position.z += 0.35; q.rotation.set(0, 0, i + 0.2 * Math.sin(t * 0.5 + i)); q.scale.setScalar(0.34) }}><primitive object={vk.atfruma} attach="geometry" /></Agnir>
+    <Agnir n={46} litur="#ffe0a0" ljos={0.2} f={(i, t, q) => { if (slembi(i, 697) > eyd()) return false; const u = (slembi(i, 698) + t * 0.09) % 1, a = slembi(i, 699) * 6.283, r = lerp(0.8, 2.3, u); q.position.set((slembi(i, 700) - 0.5) * 2, Math.cos(a) * r, Math.abs(Math.sin(a)) * r * 0.6 + 0.3); q.rotation.set(t + i, i * 2, i); q.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }}><torusGeometry args={[0.13, 0.036, 8, 16, 2.2]} /></Agnir></group>
+}
+export function Sjalfsofnaemi({ virkt }: { virkt: boolean }) {
+  const V = useMjukt(virkt ? 1 : 0, 0.5)
+  return <Tvi nofn={['Ofnæmi', 'Sjálfsofnæmi']}><><Ofnaemismegin V={() => V.current} /><Merki position={[0.7, 2.65, 0.4]} hlid={30} texti="Frjókorn að utan" flokkur="lina" /><Merki position={[0, -0.9, 0.8]} texti="Mastfruma" flokkur="daufur" /></>
+    <><Sjalfsmegin V={() => V.current} /><Merki position={[-2.05, -1.5, 0.6]} texti="Mýli" /><Merki position={[2.05, -1.5, 0.6]} texti="Taugasími" flokkur="daufur" />{virkt && <Merki position={[0, -2.75, 0.6]} texti="T-frumur ráðast á mýlið" flokkur="fremst" />}</></Tvi>
 }

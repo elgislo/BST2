@@ -121,7 +121,7 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Ja 602, 620, 621', '**Leiðin inn** ræður einkennunum: nef og berkjur, þarmar, húð eða allur líkaminn í gegnum **blóðið**.'),
     p('Ro 110–119; Ja 628–633', '**Gerð I** er IgE, **gerð II** mótefni á frumu, **gerð III** mótefnafléttur og **gerð IV** T-frumur.'),
     p('Ja 621; Gu 280', 'Í **ofnæmislosti** víkka æðar og **leka** um allan líkamann og **loftvegir** þrengjast.'),
-  ], ru: p('Ja 602, 624, 634, 635; Ro 577, 579', '**Ofnæmi** er IgE-svar við próteini. **Laktósaóþol** er skortur á **laktasa**. **Selíak** er **T-frumusvar** við glúteni.') },
+  ], ru: p('Ja 602, 624, 634, 635, 644; Ro 577, 579', '**Ofnæmi** er oftast IgE-svar við próteini að utan. **Sjálfsofnæmi** beinist að **eigin frumum**. **Laktósaóþol** er skortur á **laktasa**. **Selíak** er **T-frumusvar** við glúteni.') },
   { k: 'ondun', kj: 'Loft fer þangað sem þrýstingurinn er lægri, og það sama gildir um súrefni og koltvísýring.', p: [
     p('Gu 465, 466', 'Innöndun: **þindin** dregst saman, brjóstholið **stækkar**, blöðruþrýstingurinn **fellur** og loft streymir inn.'),
     p('Gu 465, 468', 'Róleg útöndun er **óvirk**. Þindin slakar á og teygjanleiki lungnanna kreistir loftið út.'),
