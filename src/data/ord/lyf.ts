@@ -232,5 +232,9 @@ export default [
   w('Burstarönd', 'burstarönd, burstaröndinni, burstarandar, burstaröndin', 'Þéttur skógur af örsmáum totum á þeirri hlið þarmafrumunnar sem snýr að þarmaholinu. Þær margfalda yfirborðið.', 'Gu 791, 796'),
   w('Plöntusteról', 'plöntusteról:hk', 'Steról úr jurtum, lík kólesteróli. Þau frásogast illa og ezetimíb minnkar upptöku þeirra líka.', 'GG 903; RD 316'),
   w('Glúkúróníð', 'glúkúróníð:hk', 'Sykrusameind sem líkaminn tengir við lyf og önnur efni. Oftast gerir það efnið óvirkt, en glúkúróníð ezetimíbs verkar áfram.', 'GG 904'),
+  w('Neprilýsín', 'neprilýsín:hk', 'Ensím á yfirborði frumna sem klippir í sundur stutt boðpeptíð, meðal annars ANP, BNP, bradýkínín og angíótensín II.', 'RD 298; GG 929'),
+  w('BNP', 'BNP, NT-proBNP', 'Hormón sem sleglar hjartans losa þegar þeir þenjast út. Það víkkar æðar og lætur nýrun losa salt, og er mælt í blóði.', 'Gu 339; RD 298'),
+  w('Hjartabilun', 'hjartabilun, hjartabilunar, hjartabiluninni, hjartabilunina', 'Hjartað dælir ekki nógu miklu blóði fyrir þarfir líkamans. Vökvi safnast fyrir, fólk mæðist og þreytist.', 'Gu 259, 260'),
+  w('Sakúbítrílat', 'sakúbítrílat:hk', 'Virka efnið sem verður til þegar esterasar klippa sakúbítríl. Það situr í virka sæti neprilýsíns.', 'RD 298', ['arnibygg']),
   w('Góðkynja skjálfti', 'góðkynja skjálfti, góðkynja skjálfta, góðkynja skjálftinn, góðkynja skjálftann, góðkynja skjálftanum', 'Taktfastur titringur, oftast í höndum, sem versnar við áreynslu og geðshræringu. Hann er ættgengur og ekki Parkinsonsveiki.', 'RD 212'),
 ]

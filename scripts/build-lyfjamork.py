@@ -1025,3 +1025,6 @@ if vill('propranolol'):
 if vill('ezetimib'):
     # NPC1L1 úr mönnum með ezetimíbi (H56) í sterólskynjaranum, 7DFZ. Legan í himnu kemur beint úr OPM.
     A = [a for a in upp(lesa('opm_7dfz.pdb')) if a[5] or a[1] == 'H56']; gera('ezetimib', A, lambda a: a[1] == 'H56', hyrn=26000, fram=0.6, auka=0)
+if vill('sakubitril'):
+    # Neprilýsín úr mönnum með sakúbítrílati (6LD) í virka sætinu, 5JMY. Keðja A af tveimur eins í kristallinum. Þetta er utanfrumuhluti ensímsins.
+    A = [a for a in lesa('5JMY.cif') if a[2] == 'A' and (a[5] or a[1] == '6LD')]; gera('sakubitril', A, lambda a: a[1] == '6LD', himna=False, hyrn=24000, auka=80)
