@@ -42,7 +42,7 @@ export const blodruhals: Sjukdomur = {
     ],
   },
   kedja: ['DHT örvar frumur í kirtlinum', 'Hnútar vaxa við þvagrásina', 'Þvagrásin þrengist', 'Blaðran tæmist illa'],
-  lyf: [],
+  lyf: [{ id: 'finasterid', skref: 'Kirtillinn', hlekkur: 0 }, { id: 'tamsulosin', skref: 'Vöðvinn', hlekkur: 2 }],
   inngrip: [
     { id: 'alfa', n: 'Alfablokkar', hlekkur: 2, an: 3, med: 5, h: 'Sléttir vöðvar slakna', x: 'Tamsúlósín og skyld lyf loka á α₁-viðtaka í kirtlinum og blöðruhálsinum. Hnútarnir eru jafn stórir en klemman linast.', b: 'GG 305; RD 207' },
     { id: 'fin', n: '5-alfa-redúktasahemlar', hlekkur: 0, an: 3, med: 6, h: 'Minna verður til af DHT', x: 'Fínasteríð stöðvar ensímið sem breytir testósteróni í DHT. Kirtillinn skreppur saman.', b: 'GG 1205; RD 462' },

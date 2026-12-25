@@ -43,7 +43,7 @@ export const gattatif: Sjukdomur = {
     ],
   },
   kedja: ['Gáttirnar þenjast og boðin ganga í hringi', 'Skiptahnúturinn hleypir of mörgum boðum í gegn', 'Sleglarnir slá of hratt', 'Blóð storknar í gáttinni'],
-  lyf: [{ id: 'metoprolol', skref: 'Hjartað', hlekkur: 1 }, { id: 'digoxin', skref: 'Takturinn', hlekkur: 1 }, { id: 'apixaban', skref: 'Blóðtappinn', hlekkur: 3 }, { id: 'warfarin', skref: 'Blóðtappinn', hlekkur: 3 }],
+  lyf: [{ id: 'metoprolol', skref: 'Hjartað', hlekkur: 1 }, { id: 'digoxin', skref: 'Takturinn', hlekkur: 1 }, { id: 'apixaban', skref: 'Blóðtappinn', hlekkur: 3 }, { id: 'warfarin', skref: 'Blóðtappinn', hlekkur: 3 }, { id: 'verapamil', skref: 'Hringurinn', hlekkur: 1 }],
   spurn: [
     { q: 'Hvað vantar á hjartalínurit í gáttatifi?', o: ['P-bylgjuna', 'QRS-bylgjuna', 'T-bylgjuna', 'Allar bylgjur'], x: 'Gáttirnar senda svo mörg veik boð að þau vega hvert annað upp.', b: 'Gu 152' },
     { q: 'Hvers vegna slá sleglarnir ekki 500 sinnum á mínútu?', o: ['Skiptahnúturinn stöðvar flest boðin', 'Gáttirnar gefa engin boð', 'Blóðið er of þykkt', 'Sleglarnir hafa engar frumur'], x: 'Hnúturinn þarf um 0,35 sekúndur til að jafna sig á milli boða.', b: 'Gu 152' },

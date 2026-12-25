@@ -46,11 +46,11 @@ export const brjostakrabbamein: Sjukdomur = {
     ],
   },
   kedja: ['Gen sem stýra vexti skemmast', 'Estrógen eða HER2 ýta undir vöxtinn', 'Frumurnar brjótast út úr ganginum', 'Þær dreifast með sogæðum og blóði'],
-  lyf: [],
+  lyf: [{ id: 'tamoxifen', skref: 'Rofinn', hlekkur: 1 }, { id: 'trastuzumab', skref: 'Parið', hlekkur: 1 }],
   inngrip: [
     { id: 'adgerd', n: 'Aðgerð og geislun', hlekkur: 2, an: 2, med: 5, h: 'Meinið tekið', x: 'Meinið er skorið burt og geislun eyðir frumum sem gætu hafa orðið eftir.', b: 'Ro 710' },
     { id: 'hormonalyf', n: 'Lyf gegn estrógeni', hlekkur: 1, an: 3, med: 6, h: 'Vaxtarboðin komast ekki að', x: 'Tamoxífen sest í estrógenviðtakann. Arómatasahemlar stöðva myndun estrógens. Í rannsóknum fækkaði tamoxífen í fimm ár dauðsföllum um nærri þriðjung hjá konum með estrógenviðtaka í meininu, en hafði lítil sem engin áhrif hjá hinum.', b: 'RD 459, 750', r: ['br_tamox'] },
-    { id: 'her2lyf', n: 'Mótefni gegn HER2', hlekkur: 1, an: 3, med: 7, h: 'Mótefni á vaxtarviðtakanum', x: 'Trastúsúmab sest á HER2 og dregur úr vaxtarboðunum. Það hjálpar líka ónæmiskerfinu að þekkja frumurnar. Það gagnast aðeins þegar mikið er af HER2 í meininu.', b: 'RD 727; Ro 713' },
+    { id: 'her2lyf', n: 'Mótefni gegn HER2', hlekkur: 1, an: 3, med: 7, h: 'Mótefni á vaxtarviðtakanum', x: 'Trastúzúmab sest á HER2 og dregur úr vaxtarboðunum. Það hjálpar líka ónæmiskerfinu að þekkja frumurnar. Það gagnast aðeins þegar mikið er af HER2 í meininu.', b: 'RD 727; Ro 713' },
   ],
   spurn: [
     { q: 'Hvað skilur staðbundið mein frá ífarandi?', o: ['Grunnhimnan er heil', 'Það er alltaf minna en 1 cm', 'Það er sársaukafullt', 'Það er í eitlum'], x: 'Um leið og frumurnar brjótast í gegnum himnuna kallast meinið ífarandi.', b: 'Ro 710' },

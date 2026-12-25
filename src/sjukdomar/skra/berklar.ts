@@ -45,7 +45,7 @@ export const berklar: Sjukdomur = {
     ],
   },
   kedja: ['Bakterían berst með úða í lungun', 'Hún lifir inni í átfrumum', 'Ónæmiskerfið myndar hnúð og vefur deyr', 'Hnúðurinn opnast og bakteríur dreifast'],
-  lyf: [],
+  lyf: [{ id: 'berklalyf', skref: 'Hnúturinn', hlekkur: 1 }],
   inngrip: [
     { id: 'fyrri', n: 'Fyrstu tveir mánuðir', hlekkur: 1, an: 4, med: 3, h: 'Þrjú eða fjögur lyf saman', x: 'Ísóníasíð truflar smíði frumuveggjarins, rífampisín stöðvar RNA-smíði bakteríunnar og pýrasínamíð virkar í súru umhverfinu inni í átfrumum. Etambútóli er stundum bætt við.', b: 'RD 673, 674' },
     { id: 'seinni', n: 'Fjórir mánuðir í viðbót', hlekkur: 3, an: 3, med: 5, h: 'Þær síðustu upprættar', x: 'Ísóníasíð og rífampisín eru notuð áfram. Það þarf langan tíma og fleiri en eitt lyf því annars geta ónæmar bakteríur lifað af og fjölgað sér.', b: 'RD 673' },

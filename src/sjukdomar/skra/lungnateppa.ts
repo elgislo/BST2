@@ -43,7 +43,7 @@ export const lungnateppa: Sjukdomur = {
     ],
   },
   kedja: ['Reykur ertir loftvegina', 'Bólga og slím þrengja að', 'Sléttir vöðvar herpast', 'Ensím eyða veggjum lungnablaðra', 'Loft lokast inni'],
-  lyf: [{ id: 'salbutamol', skref: 'Berklingurinn', hlekkur: 2 }, { id: 'prednisolon', skref: 'Viðtakinn', hlekkur: 1 }],
+  lyf: [{ id: 'salbutamol', skref: 'Berklingurinn', hlekkur: 2 }, { id: 'prednisolon', skref: 'Viðtakinn', hlekkur: 1 }, { id: 'tiotropium', skref: 'Berkjan', hlekkur: 2 }],
   spurn: [
     { q: 'Hvers vegna falla litlir loftvegir saman við útöndun í lungnaþembu?', o: ['Teygjanlegu veggirnir sem toguðu í þá eru horfnir', 'Þeir fyllast af blóði', 'Þindin lamast', 'Barkinn lokast'], x: 'Veggir lungnablaðranna halda loftveginum opnum.', b: 'Ro 465' },
     { q: 'Hvað eyðir veggjum lungnablaðranna?', o: ['Ensím frá bólgufrumum', 'Magasýra', 'Mótefni gegn mýli', 'Of mikið súrefni'], x: 'Elastasi frá bólgufrumum klippir teygjanlegu trefjarnar.', b: 'Ro 464, 465' },

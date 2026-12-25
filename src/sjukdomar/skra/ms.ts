@@ -42,7 +42,7 @@ export const ms: Sjukdomur = {
     ],
   },
   kedja: ['Eitilfrumur fara út í blóðið', 'T-frumur komast inn í heila og mænu', 'Mýlið skemmist', 'Boðin hægja á sér'],
-  lyf: [{ id: 'fingolimod', skref: 'Eitillinn', hlekkur: 0 }],
+  lyf: [{ id: 'fingolimod', skref: 'Eitillinn', hlekkur: 0 }, { id: 'okrelizumab', skref: 'Drápið', hlekkur: 0 }, { id: 'interferonbeta', skref: 'Æðaveggurinn', hlekkur: 1 }, { id: 'dimetylfumarat', skref: 'Taugin', hlekkur: 2 }],
   spurn: [
     { q: 'Hvað skemmist fyrst og fremst í MS?', o: ['Mýlið í heila og mænu', 'Vöðvafrumurnar', 'Mýlið í úttaugum', 'Æðar heilans'], x: 'Úttaugar hafa mýli úr annarri frumugerð og sleppa.', b: '235; Ro 832, 833' },
     { q: 'Hvers vegna hægist á boðum þegar mýlið vantar?', o: ['Boðið getur ekki lengur stokkið milli hnúta', 'Síminn styttist', 'Taugaboðefnið klárast', 'Blóðið kólnar'], x: 'Stökkleiðni byggist á því að síminn sé einangraður á milli hnúta.', b: '231, 235' },

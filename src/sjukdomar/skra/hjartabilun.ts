@@ -43,7 +43,7 @@ export const hjartabilun: Sjukdomur = {
     ],
   },
   kedja: ['Hjartavöðvinn er veikur eða stífur', 'Of lítið blóð fer til líkamans', 'Noradrenalín rekur hjartað áfram', 'Renín og angíótensín halda í vökva og þrengja æðar', 'Vökvi safnast í lungu og vefi'],
-  lyf: [{ id: 'lisinopril', skref: 'Lungun', hlekkur: 3 }, { id: 'metoprolol', skref: 'Hjartað', hlekkur: 2 }, { id: 'furosemid', skref: 'Lungun', hlekkur: 4 }, { id: 'digoxin', skref: 'Vöðvafruman', hlekkur: 0 }],
+  lyf: [{ id: 'lisinopril', skref: 'Lungun', hlekkur: 3 }, { id: 'metoprolol', skref: 'Hjartað', hlekkur: 2 }, { id: 'furosemid', skref: 'Lungun', hlekkur: 4 }, { id: 'digoxin', skref: 'Vöðvafruman', hlekkur: 0 }, { id: 'spironolakton', skref: 'Safnpíplan', hlekkur: 3 }],
   spurn: [
     { q: 'Hvar safnast vökvi fyrst þegar vinstri slegill bilar?', o: ['Í lungum', 'Í ökklum', 'Í lifur', 'Í heila'], x: 'Blóðið kemur frá lungunum til vinstri hliðar og safnast þar fyrir.', b: 'Ro 367; Gu 259' },
     { q: 'Hver er algengasta orsök bilunar í hægri slegli?', o: ['Bilun í vinstri slegli', 'Sykursýki', 'Blóðleysi', 'Hraður púls'], x: 'Þrýstingurinn berst aftur um lungun og yfir á hægri hliðina.', b: 'Ro 368' },

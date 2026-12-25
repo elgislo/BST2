@@ -45,7 +45,7 @@ export const tharmabolga: Sjukdomur = {
     ],
   },
   kedja: ['Bakteríur leka í gegnum þekjuna', 'Ónæmisfrumur bregðast of hart við', 'TNF magnar bólguna', 'Sár, blæðing og ör'],
-  lyf: [{ id: 'sulfasalasin', skref: 'Ristillinn', hlekkur: 1 }, { id: 'prednisolon', skref: 'Viðtakinn', hlekkur: 1 }, { id: 'adalimumab', skref: 'TNF', hlekkur: 2 }],
+  lyf: [{ id: 'sulfasalasin', skref: 'Ristillinn', hlekkur: 1 }, { id: 'prednisolon', skref: 'Viðtakinn', hlekkur: 1 }, { id: 'adalimumab', skref: 'TNF', hlekkur: 2 }, { id: 'tofasitinib', skref: 'Boðið', hlekkur: 1 }],
   spurn: [
     { q: 'Hvor sjúkdómurinn nær í gegnum allan þarmavegginn?', o: ['Crohns', 'Sáraristilbólga', 'Hvorugur', 'Báðir alltaf'], x: 'Þess vegna geta þrengsli og göng myndast.', b: 'Ro 587, 589; 483' },
     { q: 'Hvar byrjar sáraristilbólga?', o: ['Í endaþarmi', 'Í maga', 'Í skeifugörn', 'Í munni'], x: 'Hún breiðist samfellt upp eftir ristlinum.', b: 'Ro 590' },

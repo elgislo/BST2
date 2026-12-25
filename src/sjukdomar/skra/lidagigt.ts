@@ -41,7 +41,7 @@ export const lidagigt: Sjukdomur = {
     ],
   },
   kedja: ['Ónæmisfrumur fjölga sér', 'Bólguboð losna í liðhimnunni', 'Prostaglandín valda verk og þrota', 'Brjósk og bein eyðast'],
-  lyf: [{ id: 'metotrexat', skref: 'Hnúinn', hlekkur: 0 }, { id: 'adalimumab', skref: 'Hnúinn', hlekkur: 1 }, { id: 'prednisolon', skref: 'Liðurinn', hlekkur: 1 }, { id: 'ibufen', skref: 'Ensímið', hlekkur: 2 }],
+  lyf: [{ id: 'metotrexat', skref: 'Hnúinn', hlekkur: 0 }, { id: 'adalimumab', skref: 'Hnúinn', hlekkur: 1 }, { id: 'prednisolon', skref: 'Liðurinn', hlekkur: 1 }, { id: 'ibufen', skref: 'Ensímið', hlekkur: 2 }, { id: 'leflunomid', skref: 'T-fruman', hlekkur: 0 }, { id: 'tosilizumab', skref: 'Hnúinn', hlekkur: 1 }, { id: 'tofasitinib', skref: 'Boðið', hlekkur: 1 }, { id: 'selekoxib', skref: 'Ensímið', hlekkur: 2 }],
   spurn: [
     { q: 'Hvað er pannus?', o: ['Þykknuð liðhimna sem leggst yfir brjóskið', 'Vökvi í hnéskel', 'Kristallar í liðvökva', 'Slitið liðband'], x: 'Hún er úr liðhimnufrumum, bólgufrumum og bandvef og eyðir brjóski og beini.', b: 'Ro 785' },
     { q: 'Hvaða boðefni virðist skipta mestu í liðagigt?', o: ['TNF', 'Dópamín', 'Adrenalín', 'Gastrín'], x: 'Það sést á því hve mikil áhrif lyf sem binda TNF hafa á sjúkdóminn.', b: 'Ro 784' },

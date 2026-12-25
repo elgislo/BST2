@@ -45,7 +45,7 @@ export const slitgigt: Sjukdomur = {
     ],
   },
   kedja: ['Aldur og álag reyna á brjóskið', 'Niðurbrot verður hraðara en viðgerð', 'Beinið verður bert', 'Boðefni auka verkinn'],
-  lyf: [{ id: 'ibufen', skref: 'Verkurinn', hlekkur: 3 }],
+  lyf: [{ id: 'ibufen', skref: 'Verkurinn', hlekkur: 3 }, { id: 'selekoxib', skref: 'Bólgan', hlekkur: 3 }],
   spurn: [
     { q: 'Hvar byrjar slitgigt?', o: ['Í brjóskinu', 'Í liðhimnunni', 'Í vöðvunum', 'Í beinmergnum'], x: 'Breytingar í beininu undir koma líklega á eftir.', b: 'Ro 782' },
     { q: 'Hvað verður um vatn og sykurprótein í brjóski í byrjun?', o: ['Vatn eykst og sykurprótein minnka', 'Bæði hverfa alveg', 'Vatn minnkar og sykurprótein aukast', 'Ekkert breytist'], x: 'Sykurpróteinin gera brjóskið fjaðrandi.', b: 'Ro 783' },

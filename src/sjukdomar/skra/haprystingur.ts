@@ -41,7 +41,7 @@ export const haprystingur: Sjukdomur = {
     ],
   },
   kedja: ['Hjartað dælir kröftuglega', 'Angíótensín II verður til', 'Angíótensín II sest á æðavegginn', 'Slagæðlingar herpast', 'Þrýstingurinn helst hár'],
-  lyf: [{ id: 'amlodipin', skref: 'Æðin', hlekkur: 3 }, { id: 'lisinopril', skref: 'Lungun', hlekkur: 1 }, { id: 'losartan', skref: 'Æðin', hlekkur: 2 }, { id: 'metoprolol', skref: 'Hjartað', hlekkur: 0 }],
+  lyf: [{ id: 'amlodipin', skref: 'Æðin', hlekkur: 3 }, { id: 'lisinopril', skref: 'Lungun', hlekkur: 1 }, { id: 'losartan', skref: 'Æðin', hlekkur: 2 }, { id: 'metoprolol', skref: 'Hjartað', hlekkur: 0 }, { id: 'hydroklortiazid', skref: 'Æðarnar', hlekkur: 3 }, { id: 'verapamil', skref: 'Æðin', hlekkur: 3 }, { id: 'spironolakton', skref: 'Safnpíplan', hlekkur: 4 }],
   spurn: [
     { q: 'Hver er orsök háþrýstings hjá flestum?', o: ['Engin ein orsök finnst', 'Æxli í nýrnahettu', 'Þrengd nýrnaslagæð', 'Ofvirkur skjaldkirtill'], x: 'Hjá 90 til 95% er hann frumkominn og margt leggst á eitt.', b: 'Ro 333, 334; 399' },
     { q: 'Hvað verður um vinstri slegil við langvinnan háþrýsting?', o: ['Veggurinn þykknar', 'Veggurinn þynnist strax', 'Hann hættir að slá', 'Hann færist til hægri'], x: 'Hann þarf að yfirvinna hærri þrýsting og vöðvafrumurnar stækka.', b: 'Ro 367; 399' },

@@ -44,7 +44,7 @@ export const aedakolkun: Sjukdomur = {
     ],
   },
   kedja: ['Of mikið LDL er í blóði', 'Skella vex í æðaveggnum', 'Skellan rifnar', 'Blóðflögur hlaðast upp og tappi myndast', 'Hjartavöðvinn fær of lítið súrefni'],
-  lyf: [{ id: 'atorvastatin', skref: 'Lifrarfruman', hlekkur: 0 }, { id: 'magnyl', skref: 'Slagæðin', hlekkur: 3 }, { id: 'metoprolol', skref: 'Hjartað', hlekkur: 4 }],
+  lyf: [{ id: 'atorvastatin', skref: 'Lifrarfruman', hlekkur: 0 }, { id: 'magnyl', skref: 'Slagæðin', hlekkur: 3 }, { id: 'metoprolol', skref: 'Hjartað', hlekkur: 4 }, { id: 'klopidogrel', skref: 'Kallið', hlekkur: 3 }, { id: 'heparin', skref: 'Blóðtappinn', hlekkur: 3 }, { id: 'nitroglyserin', skref: 'Hjartað', hlekkur: 4 }],
   spurn: [
     { q: 'Hvað er froðufruma?', o: ['Átfruma full af fitu', 'Blóðflaga í tappa', 'Dauð hjartavöðvafruma', 'Bakteríufruma'], x: 'Átfrumur gleypa oxað LDL þar til þær eru fullar af fitudropum.', b: 'Ro 339, 340' },
     { q: 'Hvaða skella er líklegust til að rifna?', o: ['Þunn hetta og stór fitukjarni', 'Þykk hetta og lítill kjarni', 'Fiturák í barni', 'Skella án bólgufrumna'], x: 'Bólgufrumur brjóta niður bandvefinn í hettunni og veikja hana.', b: 'Ro 343, 344' },

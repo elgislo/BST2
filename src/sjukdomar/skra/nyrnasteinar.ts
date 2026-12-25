@@ -44,7 +44,7 @@ export const nyrnasteinar: Sjukdomur = {
     ],
   },
   kedja: ['Of mikið af salti eða þvagsýru í þvagi', 'Kristallar falla út', 'Steinn stíflar leiðarann', 'Þensla veldur verk'],
-  lyf: [{ id: 'allopurinol', skref: 'Púrínleiðin', hlekkur: 0 }],
+  lyf: [{ id: 'allopurinol', skref: 'Púrínleiðin', hlekkur: 0 }, { id: 'hydroklortiazid', skref: 'Kalkið', hlekkur: 0 }],
   spurn: [
     { q: 'Úr hverju eru flestir nýrnasteinar?', o: ['Kalki', 'Þvagsýru', 'Kólesteróli', 'Járni'], x: 'Um 80% þeirra eru úr kalkoxalati eða kalkfosfati.', b: 'Ro 545' },
     { q: 'Hvað veldur verkjaköstunum?', o: ['Steinn sem stíflar leiðarann', 'Steinn sem liggur í skjóðu', 'Of súrt blóð', 'Of lítil blaðra'], x: 'Verkurinn kemur í köstum og leiðir niður í nára.', b: 'Ro 545; Gr 380' },

@@ -44,7 +44,7 @@ export const blodtappi: Sjukdomur = {
     ],
   },
   kedja: ['Blóðið stendur kyrrt', 'Lifrin býr til storkuþætti', 'Þrombín býr til fíbrín', 'Tappinn vex og getur losnað'],
-  lyf: [{ id: 'warfarin', skref: 'Ensímið', hlekkur: 1 }, { id: 'apixaban', skref: 'Ensímið', hlekkur: 2 }],
+  lyf: [{ id: 'warfarin', skref: 'Ensímið', hlekkur: 1 }, { id: 'apixaban', skref: 'Ensímið', hlekkur: 2 }, { id: 'heparin', skref: 'Brúin', hlekkur: 2 }],
   spurn: [
     { q: 'Hvaðan koma flestir blóðtappar sem enda í lungum?', o: ['Úr djúpum bláæðum fótanna', 'Úr ósæðinni', 'Úr heilanum', 'Úr slagæðum handanna'], x: 'Yfir 95% þeirra koma þaðan.', b: 'Ro 90, 482' },
     { q: 'Hvað hjálpar blóðinu mest upp úr fótunum?', o: ['Vöðvarnir og lokurnar í bláæðunum', 'Slagæðarnar', 'Nýrun', 'Þyngdaraflið'], x: 'Vöðvarnir kreista og lokurnar hindra bakflæði.', b: '375' },

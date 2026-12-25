@@ -42,7 +42,7 @@ export const thvagfaerasyking: Sjukdomur = {
     ],
   },
   kedja: ['Bakteríur komast í þvagrásina', 'Þær fjölga sér í blöðrunni', 'Slímhúðin bólgnar', 'Sýkingin fer upp í nýra'],
-  lyf: [{ id: 'amoxicillin', skref: 'Veggurinn', hlekkur: 1 }],
+  lyf: [{ id: 'amoxicillin', skref: 'Veggurinn', hlekkur: 1 }, { id: 'ciprofloxacin', skref: 'Ensímið', hlekkur: 1 }],
   spurn: [
     { q: 'Hvaða leið fara bakteríurnar oftast?', o: ['Upp þvagrásina', 'Með blóðinu í nýrun', 'Beint í gegnum húðina', 'Með fæðunni í blöðruna'], x: 'Sýking með blóði er til en er sjaldgæfari.', b: 'Ro 534' },
     { q: 'Hvers vegna fá konur þetta oftar?', o: ['Þvagrásin er stutt', 'Nýrun eru stærri', 'Þvagið er sætara', 'Blaðran er án slímhúðar'], x: 'Hún er líka nálægt endaþarminum.', b: 'Ro 534' },

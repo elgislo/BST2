@@ -41,7 +41,7 @@ export const astmi: Sjukdomur = {
     ],
   },
   kedja: ['Ofnæmisvaki eða annað áreiti', 'Bólga í veggnum', 'Mastfrumur losa boðefni', 'Slétti vöðvinn herpist', 'Loftið kemst illa út'],
-  lyf: [{ id: 'salbutamol', skref: 'Berklingurinn', hlekkur: 3 }, { id: 'prednisolon', skref: 'Viðtakinn', hlekkur: 1 }],
+  lyf: [{ id: 'salbutamol', skref: 'Berklingurinn', hlekkur: 3 }, { id: 'prednisolon', skref: 'Viðtakinn', hlekkur: 1 }, { id: 'budesonid', skref: 'Berkjan', hlekkur: 1 }, { id: 'montelukast', skref: 'Berkjan', hlekkur: 2 }, { id: 'tiotropium', skref: 'Berkjan', hlekkur: 3 }],
   spurn: [
     { q: 'Hvers vegna er útöndun erfiðari en innöndun í astmakasti?', o: ['Þrýstingur í útöndun þrengir berklingana enn meira', 'Þindin lamast', 'Barkinn lokast', 'Lungnablöðrurnar fyllast af blóði'], x: 'Berklingarnir eru þegar þröngir og leggjast saman undan þrýstingnum.', b: 'Gu 520' },
     { q: 'Hvaða mótefni situr á mastfrumum í ofnæmisastma?', o: ['IgE', 'IgG', 'IgM', 'IgA'], x: 'Þegar vakinn binst IgE losar mastfruman histamín og leukótríen.', b: 'Ro 468, 469; Gu 520' },

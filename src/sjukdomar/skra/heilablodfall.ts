@@ -44,7 +44,7 @@ export const heilablodfall: Sjukdomur = {
     ],
   },
   kedja: ['Kólesteról safnast í æðaveggi', 'Blóðflögur loða við skellu', 'Storka myndar tappa, oft í hjartanu', 'Slagæð í heila stíflast', 'Heilafrumur deyja'],
-  lyf: [{ id: 'atorvastatin', skref: 'Lifrarfruman', hlekkur: 0 }, { id: 'magnyl', skref: 'Slagæðin', hlekkur: 1 }, { id: 'apixaban', skref: 'Blóðtappinn', hlekkur: 2 }, { id: 'warfarin', skref: 'Blóðtappinn', hlekkur: 2 }],
+  lyf: [{ id: 'atorvastatin', skref: 'Lifrarfruman', hlekkur: 0 }, { id: 'magnyl', skref: 'Slagæðin', hlekkur: 1 }, { id: 'apixaban', skref: 'Blóðtappinn', hlekkur: 2 }, { id: 'warfarin', skref: 'Blóðtappinn', hlekkur: 2 }, { id: 'klopidogrel', skref: 'Kallið', hlekkur: 1 }],
   spurn: [
     { q: 'Hver er algengasta orsök heilablóðfalls?', o: ['Stífla í slagæð', 'Blæðing', 'Sýking', 'Æxli'], x: 'Um 85% verða vegna stíflu og um 15% vegna blæðingar.', b: '255' },
     { q: 'Vinstri hönd lamast skyndilega. Hvar er skaðinn líklegast?', o: ['Í hægra heilahveli', 'Í vinstra heilahveli', 'Í litla heila', 'Í vinstri öxl'], x: 'Hreyfibörkurinn stýrir gagnstæðri hlið líkamans.', b: '255' },
