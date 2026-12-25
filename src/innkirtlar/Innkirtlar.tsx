@@ -8,8 +8,9 @@ import Mergurinn from './Mergurinn'
 import Nyrnahettan from './Nyrnahettan'
 import Profa from './Profa'
 import Sterarnir from './Sterarnir'
+import Stjornin from './Stjornin'
 
-const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['liffaerin', 'Líffærin', Liffaerin], ['eggbuid', 'Eggbúið', Eggbuid], ['hormonid', 'Hormónið', Hormonid], ['nyrnahettan', 'Nýrnahettan', Nyrnahettan], ['sterarnir', 'Sterarnir', Sterarnir], ['mergurinn', 'Mergurinn', Mergurinn], ['bilun', 'Bilun', Bilun], ['prof', 'Prófa mig', Profa]]
+const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['liffaerin', 'Líffærin', Liffaerin], ['eggbuid', 'Eggbúið', Eggbuid], ['hormonid', 'Hormónið', Hormonid], ['nyrnahettan', 'Nýrnahettan', Nyrnahettan], ['stjornin', 'Stýrðu kirtlinum', Stjornin], ['sterarnir', 'Sterarnir', Sterarnir], ['mergurinn', 'Mergurinn', Mergurinn], ['bilun', 'Bilun', Bilun], ['prof', 'Prófa mig', Profa]]
 const HAMIR = FLIPAR.map(([h, t]) => [h, t] as [string, string])
 const lesa = () => { const u = location.hash.split('/')[2]; return HAMIR.some(([h]) => h === u) ? u : FLIPAR[0][0] }
 
