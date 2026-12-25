@@ -1,1 +1,0 @@
-import{ir as e,nr as t}from"./index-BB7C2wfe.js";var n=e(t(),1);function r(e){let[,t]=n.useState(0);n.useEffect(()=>{if(!e)return;let n=setInterval(()=>t(e=>e+1),e);return()=>clearInterval(n)},[e])}export{r as t};
