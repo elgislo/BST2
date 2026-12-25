@@ -52,7 +52,7 @@ function Slim({ y, b, ly, magn }: { y: number; b: number; ly: () => number; magn
   return <mesh ref={r} geometry={g} position={[0, y, -0.5]} raycast={() => null} renderOrder={4}><meshPhysicalMaterial color="#dfe59a" transparent opacity={0.5} roughness={0.08} clearcoat={1} depthWrite={false} /></mesh>
 }
 /** Opin mastfruma. losun() 0..1 tæmir kornin. ige() er hlutfall setinna viðtaka. */
-export function Mast({ p, k = 0.55, losun, ige = () => 1, iges = L.ige, korn = 74 }: { p: P3; k?: number; losun?: () => number; ige?: () => number; iges?: string; korn?: number }) {
+export function Mast({ p, k = 0.55, losun, ige = () => 1, iges = L.ige, korn = 74, vid: synaVid = true }: { p: P3; k?: number; losun?: () => number; ige?: () => number; iges?: string; korn?: number; vid?: boolean }) {
   const g = useNet('sjuk'), o = useNet('ofnaemi'), h = useVef({ a: '#b48ad0', b: '#6f4a94', tid: 2, hryf: 0.03, gljai: 0.4, tvihlida: true }), kj = useVef({ a: '#5f4aa8', b: '#33246a', tid: 3, hryf: 0.02 }), R = 2.7, los = () => losun?.() ?? 0
   const kn = useMemo(() => Array.from({ length: korn }, (_, i) => [1.15 + Math.sqrt(slembi(i, 322)) * 1.25, slembi(i, 321) * 6.283, -0.05 - slembi(i, 323) * 0.5] as const), [korn])
   const vid = (i: number, q: THREE.Object3D) => { const a = (i / 24) * 6.283 + 0.1; q.position.set(Math.cos(a) * R, Math.sin(a) * R, 0.02); q.rotation.z = a - Math.PI / 2; q.scale.setScalar(0.115) }
@@ -60,7 +60,7 @@ export function Mast({ p, k = 0.55, losun, ige = () => 1, iges = L.ige, korn = 7
     <mesh geometry={g.mast_opin} material={h} raycast={() => null} /><mesh geometry={g.mast_kjarni} material={kj} scale={0.92} position={[0, 0, -0.35]} raycast={() => null} />
     <Agnir n={korn} litur="#ffcf5a" ljos={0.22} r={0.17} f={(i, t, q) => { const [r, a, z] = kn[i], u = mjuk(slembi(i, 324) * 0.75, slembi(i, 324) * 0.75 + 0.25, los()), b = lerp(r, 2.62, u); q.position.set(Math.cos(a) * b + 0.02 * Math.sin(t + i), Math.sin(a) * b + 0.02 * Math.cos(t + i), z); q.scale.setScalar(1 - 0.9 * mjuk(0.6, 1, u)) }} />
     <Agnir n={24} litur={iges} ljos={0.18} f={(i, _t, q) => { if ((i * 7) % 24 >= ige() * 24) return false; vid(i, q) }}><primitive object={o.ige_litid} attach="geometry" /></Agnir>
-    <Agnir n={24} litur="#e8a35a" ljos={0.1} f={(i, _t, q) => vid(i, q)}><primitive object={o.fceri_litid} attach="geometry" /></Agnir>
+    {synaVid && <Agnir n={24} litur="#e8a35a" ljos={0.1} f={(i, _t, q) => vid(i, q)}><primitive object={o.fceri_litid} attach="geometry" /></Agnir>}
   </group>
 }
 /** Æð sem er opin að framan, úr æðaþelsfrumum. vidd() breytir vídd og bil() opnar glufur milli frumna. */
