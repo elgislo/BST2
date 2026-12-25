@@ -124,6 +124,8 @@ if vill('bupropion'):
 if vill('mirtazapin'):
     # H1-viðtaki úr mönnum með doxepíni (3RZE). Engin bygging fannst með mirtazapíni en merkt doxepín var notað til að mæla bindingu þess á sama stað. T4-lýsósímbútnum (1000+) er sleppt.
     A = [a for a in upp(lesa('opm_3rze.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '5EH')]; gera('mirtazapin', A, lambda a: a[1] == '5EH', hyrn=24000, fram=0.4, auka=-75)
+if vill('aripiprasol'):   # 7E2Z, 5-HT1A-viðtaki úr mönnum með aripíprasóli (9SC) og Gi-próteini
+    A = upp(lesa('opm_7e2z.pdb')); gera('aripiprasol', [a for a in A if a[2] == 'R' and (a[5] or a[1] == '9SC')], lambda a: a[1] == '9SC', fylgja=gprot(A, 'A', 'BG'))
 if vill('quetiapin'):
     # D2-viðtaki úr mönnum með risperidóni (6CM4), skyldu lyfi. Engin opin bygging fannst með quetíapíni. T4-lýsósímbútnum (1000+) er sleppt.
     A = [a for a in upp(lesa('opm_6cm4.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '8NU')]; gera('quetiapin', A, lambda a: a[1] == '8NU', hyrn=24000, fram=0.4, auka=0)

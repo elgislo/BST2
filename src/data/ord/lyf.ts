@@ -25,9 +25,12 @@ export default [
   w('Nrf2', 'Nrf2', 'Prótein sem kveikir á genum sem verja frumuna fyrir hvarfgjörnum efnum. Yfirleitt er því eytt jafnóðum.', undefined, ['dmfcys']),
   w('KEAP1', 'KEAP1', 'Skynjari í frumum sem lætur eyða Nrf2. Þegar hvarfgjarnt efni sest á hann hættir hann því.', undefined, ['dmfcys', 'dmfbygg']),
   w('Slímprótein', 'slímprótein:hk', 'Sykrað prótein í slími sem gerir það seigt. Sýklar festast síður á frumunum þegar slím hylur þá.', 'Ja 42', ['guayfir']),
-  w('H1-viðtaki', 'H1-viðtak:ki', 'Viðtaki fyrir histamín. Í heilanum heldur hann þér vakandi og annars staðar tekur hann þátt í ofnæmi.', 'GG 384, 915'),
   w('α1-viðtaki', 'α1-viðtak:ki', 'Viðtaki fyrir noradrenalín á sléttum vöðvum. Þegar kveikt er á honum dragast æðar saman.', 'RD 186'),
   w('Múskarínviðtaki', 'múskarínviðtak:ki', 'Viðtaki fyrir asetýlkólín. Hann kveikir á munnvatni og þörmum og hægir á hjartanu.', 'RD 599'),
   w('Oflæti', 'oflæti:hk', 'Tímabil með mikilli orku, hröðum hugsunum og litlum svefni. Það er hluti af geðhvörfum.', 'RD 620'),
   w('Forðatafla', 'forðatafla, forðatöflu, forðatöflur, forðatöflum, forðataflan', 'Tafla sem losar lyfið hægt svo það endist lengur í blóðinu.', undefined, ['quexr']),
+  w('Hlutaörvi', 'hlutaörvi, hlutaörva, hlutaörvinn, hlutaörvar, hlutaörvum', 'Efni sem sest á viðtaka og gefur aðeins hluta af fullu boði. Það tekur um leið sætið af boðefni líkamans.', 'GG 430; RD 600'),
+  w('Akatisía', 'akatisía, akatisíu, akatisíunni', 'Innri órói og þörf fyrir að hreyfa sig stöðugt. Hún getur fylgt geðrofslyfjum.', 'GG 438'),
+  w('5-HT1A-viðtaki', '5-HT1A-viðtak:ki', 'Viðtaki fyrir serótónín í heila. Hann hemur taugafrumur og tengist skapi og hegðun.', 'RD 218, 219'),
+  w('Tourette-heilkenni', 'Tourette-heilkenni:hk', 'Kippir og ósjálfráð hljóð sem byrja í æsku. Það tengist djúpkjörnum heilans og dópamíni.', 'GG 355, 436', ['aritour']),
 ]
