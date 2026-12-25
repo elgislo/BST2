@@ -56,7 +56,7 @@ export function Endinn({ valid, onVelja, allir, nofn = true }: { valid: string |
       {Object.keys(SMATT).map((n) => <mesh key={n} geometry={g[n]} material={e[n]} renderOrder={n === 'haraedar' ? 2 : 1} {...(HVER[n] ? { onClick: (q: ThreeEvent<MouseEvent>) => { if (q.delta < 6) { q.stopPropagation(); onVelja(n === 'berklingur' && q.point.y < 2.9 ? 'ond' : HVER[n]) } }, onPointerOver: () => { document.body.style.cursor = 'pointer' }, onPointerOut: () => { document.body.style.cursor = '' } } : { raycast: () => null })} />)}
       <Agnir n={26} litur="#bfe6ff" r={0.055} ljos={0.9} f={(i, t, o) => { const u = (slembi(i) + t * 0.11) % 1; leid[1].getPoint(u, o.position); if (o.position.y > 0.9) return false; o.position.x += (slembi(i, 1) - 0.5) * 0.5 * mjuk(0.7, 1, u); o.position.y += (slembi(i, 2) - 0.5) * 0.7 * mjuk(0.7, 1, u); o.position.z += 0.1; o.scale.setScalar(1 - mjuk(0.93, 1, u)) }} />
       {nofn && smar.filter((x) => allir || x.id === valid).map((x) => <Merki key={x.id} position={x.p} hlid={x.hl} texti={x.n} flokkur={`lina ${x.id === valid ? 'fremst' : ''}`} onSmell={() => onVelja(x.id)} />)}
-      {nofn && (valid === 'blodrur' || allir) && <><Merki position={[-1.05, 3.2, 0.9]} hlid={-70} texti="Slagæðlingur" flokkur="lina daufur" /><Merki position={[0.95, 2.5, 0.7]} hlid={70} texti="Bláæðlingur" flokkur="lina daufur" /></>}
+      {nofn && (valid === 'blodrur' || allir) && <><Merki position={[-1.05, 3.2, 0.9]} hlid={-70} texti="Slagæðlingur" flokkur="lina daufur" /><Merki position={[1.15, 0.7, 0.7]} hlid={-40} texti="Bláæðlingur" flokkur="lina daufur" /></>}
       {nofn && valid === 'enda' && <Merki position={[-0.75, 4.6, 0.3]} hlid={-60} texti="Sléttur vöðvi" flokkur="lina daufur" />}
     </group>
   )

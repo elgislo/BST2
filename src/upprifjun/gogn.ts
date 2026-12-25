@@ -148,6 +148,8 @@ export const ORD: Ord[] = [
   o('Al 519; Gu 15', 'Leysibóla', 'lysosome', 'Himnublaðra full af vatnsrofsensímum sem melta úrgang og slitin frumulíffæri.', 'fruman'),
   o('Gr 354', 'Lifrarportæð', 'hepatic portal vein', 'Ber blóð frá meltingarvegi, milti og brisi til lifrar.', 'blodras', 'lifur'),
   o('Gu 469', 'Loftleif', 'residual volume', 'Loft sem þú getur ekki andað frá þér, sama hvað þú reynir (um 1200 ml).', 'ondun', 'lungu'),
+  o('Gr 173', 'Lungnageiri', 'bronchopulmonary segment', 'Minnsti hluti lungans sem hefur sína eigin berkju og slagæð.', 'ondun', 'lungu'),
+  o('Gu 471', 'Dautt rými', 'dead space', 'Loft í nefi, barka og berkjum sem tekur ekki þátt í loftskiptum (um 150 ml).', 'ondun', 'lungu'),
   o('Gu 489', 'Lungnablaðra', 'alveolus', 'Örþunn loftblaðra þar sem loftskiptin verða.', 'ondun', 'lungu'),
   o('Gu 777', 'Magasýra', 'hydrochloric acid', 'Saltsýra úr veggfrumum magans. Hún virkjar pepsínógen og drepur örverur.', 'magi', 'magi'),
   o('Ro 168', 'Meinvarp', 'metastasis', 'Illkynja æxli dreifist um æðar eða sogæðar og myndar nýjan vöxt í öðrum líffærum.', 'sjukdomar'),

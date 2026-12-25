@@ -14,14 +14,14 @@ const v3 = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2])
 /** Loft í lungum, ml. Meðaltöl ungra karla úr Guyton bls. 469. */
 export const RUM = { leif: 1200, hvild: 2300, toppur: 5800 }
 /** Öndunin. V er loft í lungum, fl er flæði í ml/s (inn er jákvætt), hvatt er stýring notandans. */
-export const AND = { V: RUM.hvild, fl: 0, t: 0, takt: 12, dypt: 500, hvatt: 0 as -1 | 0 | 1, bid: 0, halda: false, gat: 0, gatT: 0, saga: [] as number[], ts: 0, taug: 0 }
+export const AND = { V: RUM.hvild, fl: 0, t: 0, takt: 12, dypt: 500, hvatt: 0 as -1 | 0 | 1, bid: 0, halda: false, gat: 0, gatT: 0, saga: [] as number[], ts: 0, taug: 0, afl: 1 }
 const uB = { value: 0 }, uG = { value: 0 }
 export const blodrustr = () => 760 - Math.max(-9, Math.min(9, AND.fl / 165))
-export const nullstilla = () => Object.assign(AND, { V: RUM.hvild, fl: 0, t: 0, takt: 12, dypt: 500, hvatt: 0, bid: 0, halda: false, gat: 0, saga: [] })
+export const nullstilla = () => Object.assign(AND, { V: RUM.hvild, fl: 0, t: 0, takt: 12, dypt: 500, hvatt: 0, bid: 0, halda: false, gat: 0, saga: [], afl: 1 })
 export function tifOndun(dt: number) {
   const A = AND, v0 = A.V
   let ny = A.V
-  if (A.hvatt) { A.bid = 1.6; ny = A.V + ((A.hvatt > 0 ? RUM.toppur + 60 : RUM.leif - 60) - A.V) * Math.min(1, dt * 1.5); A.t = 0 }
+  if (A.hvatt) { A.bid = 1.6; ny = A.V + ((A.hvatt > 0 ? RUM.toppur + 60 : RUM.leif - 60) - A.V) * Math.min(1, dt * 1.5 * A.afl); A.t = 0 }
   else if (A.halda) { A.t = 0 }
   else if (A.bid > 0) { A.bid -= dt; ny = A.V + (RUM.hvild - A.V) * Math.min(1, dt * 2.4); A.t = 0 }
   else {
@@ -42,11 +42,17 @@ const hreyfa = (m: THREE.Material, h: string) => { m.onBeforeCompile = (s) => { 
 const geo = (url: string) => { const { scene } = useLikanskra(url); return useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene]) }
 export const BLOD: Record<string, { n: string; l: string }> = { lungaHE: { n: 'Efra blað', l: '#d96f72' }, lungaHM: { n: 'Miðblað', l: '#e39a72' }, lungaHN: { n: 'Neðra blað', l: '#a9506a' }, lungaVE: { n: 'Efra blað', l: '#d96f72' }, lungaVN: { n: 'Neðra blað', l: '#a9506a' } }
 const LEID: P3[] = [[0, 5.75, 2.2], [0, 6.15, 1.35], [0, 6.27, 1], [0, 6.42, 0.7], [0, 6.34, 0.34], [0, 6.05, 0.2], [0, 5.75, 0.2], [0, 5.5, 0.15], [0, 5.1, 0.05], [0, 4.7, -0.04], [0.02, 4.42, -0.06], ...(leidir.hn.slice(1) as P3[])]
-const ferill = new THREE.CatmullRomCurve3(LEID.map(v3), false, 'centripetal').getSpacedPoints(300).map((p) => p)
+export const ferill = new THREE.CatmullRomCurve3(LEID.map(v3), false, 'centripetal').getSpacedPoints(300).map((p) => p)
+/** Staður w (0 til 1) á leið loftsins frá nefi niður í eitt af fjórum svæðum lungnanna. */
+export function aleid(w: number, d: number, o: THREE.Vector3) {
+  if (w < 0.5) return o.copy(ferill[Math.floor((Math.max(0, w) / 0.5) * 165)])
+  const p = (leidir as Record<string, number[][]>)[['hn', 've', 'vn', 'he'][d % 4]], k = Math.min(1, (w - 0.5) / 0.5) * (p.length - 1.01), j = Math.floor(k), a = p[j], b = p[j + 1], t = k - j
+  return o.set(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t)
+}
 export const STOD: { t: string; u: number }[] = [{ t: 'nef', u: 0.27 }, { t: 'kok', u: 0.4 }, { t: 'barkakyli', u: 0.5 }, { t: 'barki', u: 0.62 }, { t: 'berkjur', u: 0.77 }, { t: 'berklingar', u: 0.965 }]
 
 /** Brjóstkassinn. nerf sýnir taugaboð, leid sýnir loftkornið á ferð. */
-export function Brjost({ rif = 0.5, lunga = 0.5, nofn, taugar, loft = true, stod, merktur, skinn }: { rif?: number; lunga?: number; nofn?: boolean; taugar?: boolean; loft?: boolean; stod?: number; merktur?: string; skinn?: boolean }) {
+export function Brjost({ rif = 0.5, lunga = 0.5, nofn, taugar, loft = true, stod, merktur, skinn, gler, stofn }: { gler?: boolean; /** Aðeins heilastofninn og heilinn, án þindartauganna. */ stofn?: boolean; rif?: number; lunga?: number; nofn?: boolean; taugar?: boolean; loft?: boolean; stod?: number; merktur?: string; skinn?: boolean }) {
   const g = geo('./models/ondun.glb'), l = geo('./models/likami.glb'), h = geo('./models/heili.glb')
   const e = useMemo(() => {
     const g = (c: string, o: number, x: object = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.5, clearcoat: 0.35, envMapIntensity: 0.3, transparent: o < 1, opacity: o, depthWrite: o >= 0.9, ...x })
@@ -57,6 +63,7 @@ export function Brjost({ rif = 0.5, lunga = 0.5, nofn, taugar, loft = true, stod
   useFrame((_, dt) => {
     tifOndun(Math.min(dt, 0.05)); const k = Math.min(1, dt * 5); s.current += ((stod === undefined ? 0 : STOD[stod].u) - s.current) * Math.min(1, dt * 1.3)
     e.rif.opacity += (rif - e.rif.opacity) * k; e.kylfa.emissiveIntensity = 0.2 + AND.taug * 1.6
+    const gm = gler ? 0.32 : 1; for (const m of [e.barki, e.berkjur]) { m.opacity += (gm - m.opacity) * k; if (m.transparent !== (m.opacity < 0.97)) { m.transparent = m.opacity < 0.97; m.depthWrite = !m.transparent; m.needsUpdate = true } }
     for (const n in e.lunga) { const m = e.lunga[n]; m.opacity += ((merktur && merktur !== n ? lunga * 0.35 : lunga) - m.opacity) * k; m.emissiveIntensity += ((merktur === n ? 0.35 : 0.05) - m.emissiveIntensity) * k }
   })
   const v = useMemo(() => new THREE.Vector3(), [])
@@ -66,8 +73,8 @@ export function Brjost({ rif = 0.5, lunga = 0.5, nofn, taugar, loft = true, stod
       <mesh geometry={g.hryggur} material={e.hryggur} /><mesh geometry={g.barki} material={e.barki} /><mesh geometry={g.barkakyli} material={e.barki} /><mesh geometry={g.speldi}><meshPhysicalMaterial color="#ffb45c" roughness={0.5} /></mesh>
       <mesh geometry={g.berkjur} material={e.berkjur} />{Object.keys(BLOD).map((n) => <mesh key={n} geometry={g[n]} material={e.lunga[n]} renderOrder={2} />)}
       <mesh geometry={g.thind} material={e.thind} renderOrder={1} /><mesh geometry={g.rif} material={e.rif} renderOrder={3} />
-      {taugar && <><mesh geometry={h.maenukylfa} material={e.kylfa} /><mesh geometry={h.bru} material={e.kylfa} />{['ennisblad', 'hvirfilblad', 'gagnaugablad', 'hnakkablad', 'hreyfiborkur', 'skynborkur', 'litliheili'].map((n) => <mesh key={n} geometry={h[n]} material={e.heili} renderOrder={4} />)}
-        {taugG.map((x, i) => <mesh key={i} geometry={x}><meshPhysicalMaterial color="#ffe08a" emissive="#ffc94a" emissiveIntensity={0.35} /></mesh>)}
+      {(taugar || stofn) && <><mesh geometry={h.maenukylfa} material={e.kylfa} /><mesh geometry={h.bru} material={e.kylfa} />{['ennisblad', 'hvirfilblad', 'gagnaugablad', 'hnakkablad', 'hreyfiborkur', 'skynborkur', 'litliheili'].map((n) => <mesh key={n} geometry={h[n]} material={e.heili} renderOrder={4} />)}</>}
+      {taugar && <>{taugG.map((x, i) => <mesh key={i} geometry={x}><meshPhysicalMaterial color="#ffe08a" emissive="#ffc94a" emissiveIntensity={0.35} /></mesh>)}
         <Agnir n={36} litur="#fff2b0" ljos={2.2} r={0.045} f={(i, t, o) => { if (AND.taug < 0.15) return false; const u = (i / 36 * 2 + t * 0.9) % 1; taug[i % 2].getPoint(u, o.position); o.scale.setScalar(AND.taug) }} /></>}
       {loft && stod === undefined && <Agnir n={70} litur="#9fe3ff" ljos={0.5} r={0.03} f={(i, t, o) => {
         const u = slembi(i), a = Math.min(1, Math.abs(AND.fl) / 220); if (a < 0.06) return false
@@ -82,9 +89,9 @@ export function Brjost({ rif = 0.5, lunga = 0.5, nofn, taugar, loft = true, stod
     </group>
   )
 }
-/** Öndunarrit með rúmmálunum fjórum. */
-export function Ondunarrit() {
-  const ref = useRef<HTMLCanvasElement>(null)
+/** Öndunarrit með rúmmálunum fjórum. bil lýsir upp valið bil í ml. */
+export function Ondunarrit({ bil }: { bil?: [number, number] }) {
+  const ref = useRef<HTMLCanvasElement>(null), val = useRef(bil); val.current = bil
   useEffect(() => {
     let id = 0
     const f = () => {
@@ -93,7 +100,7 @@ export function Ondunarrit() {
       const x = c.getContext('2d')!; x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H); const y = (v: number) => H - 4 - (v / 6000) * (H - 8), mjo = W < 700
       const B: [number, number, string, string][] = [[0, 1200, 'Loftleif 1200 ml', '#7a4450'], [1200, 2300, 'Varaloft 1100 ml', '#e2934a'], [2300, 2800, 'Öndunarloft 500 ml', '#7fe0b0'], [2800, 5800, 'Viðbótarloft 3000 ml', '#5cb8ff']]
       x.font = '13px "Schibsted Grotesk Variable", "Schibsted Grotesk", sans-serif'; x.textBaseline = 'middle'
-      for (const [a, b, t, l] of B) { x.fillStyle = l; x.globalAlpha = 0.16; x.fillRect(0, y(b), W, y(a) - y(b) - 1); x.globalAlpha = 1; x.fillStyle = l === '#7a4450' ? '#d9a0ac' : l; if (!mjo || b - a > 600) x.fillText(t, b - a < 600 ? 160 : 10, (y(a) + y(b)) / 2) }
+      for (const [a, b, t, l] of B) { x.fillStyle = l; x.globalAlpha = val.current ? (a >= val.current[0] && b <= val.current[1] ? 0.4 : 0.07) : 0.16; x.fillRect(0, y(b), W, y(a) - y(b) - 1); x.globalAlpha = 1; x.fillStyle = l === '#7a4450' ? '#d9a0ac' : l; if (y(a) - y(b) > 14 || !mjo) x.fillText(t, b - a < 600 ? 160 : 10, (y(a) + y(b)) / 2) }
       const S = AND.saga, L = W - (mjo ? 130 : 190); x.strokeStyle = '#fff'; x.lineWidth = 2.5; x.lineJoin = 'round'; x.beginPath(); S.forEach((v, i) => { const px = W - 18 - ((S.length - 1 - i) / 400) * L; if (i) x.lineTo(px, y(v)); else x.moveTo(px, y(v)) }); x.stroke()
       if (S.length) { x.fillStyle = '#ffc45a'; x.beginPath(); x.arc(W - 18, y(S.at(-1)!), 5, 0, 7); x.fill() }
     }

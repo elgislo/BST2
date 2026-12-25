@@ -130,6 +130,8 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 500–502', 'Súrefni ferðast mest á **blóðrauða** (um 97%). Koltvísýringur ferðast mest sem **bíkarbónat** (70%).'),
     p('Gu 499, 500', 'Blóðrauði sleppir súrefni helst þar sem þess er þörf: þar er **heitt**, **súrt** og mikið **CO₂** (Bohr-áhrif).'),
     p('Gu 507, 508', 'Það er fyrst og fremst **koltvísýringur** (gegnum H⁺ í mænukylfu) sem knýr öndunina við sjávarmál, ekki súrefnisskortur.'),
+    p('Gu 478', 'Æðar í lungum **dragast saman** þar sem súrefni vantar. Þá fer blóðið þangað sem loftið er. Annars staðar í líkamanum **víkka** æðar við súrefnisskort.'),
+    p('Gu 527, 528', 'Á **háu fjalli** er súrefni áfram um 21% loftsins en **heildarþrýstingurinn** er lægri, og því er hlutþrýstingur súrefnis lægri.'),
   ], ru: p('Gu 465, 495, 496', '**Ytri öndun** er skipti í lungum. **Innri öndun** er skipti í vefjum. **Frumuöndun** er efnaskipti inni í frumu.') },
   { k: 'auga', kj: 'Hornhimna og augasteinn varpa skarpri mynd á sjónhimnuna. Hún breytir ljósinu í boð sem heilinn les.', p: [
     p('Gu 600, 601', '**Hornhimnan** sér um tvo þriðju af ljósbrotinu. **Augasteinninn** stillir fókusinn þegar **brárvöðvinn** dregst saman.'),
