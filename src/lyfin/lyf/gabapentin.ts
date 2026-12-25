@@ -1,0 +1,50 @@
+import { HOFUD, LAERI } from '../aukaverkanir'
+import { hjarta, munnur, SMA, THVAG } from '../gogn'
+import type { Lyfjagogn } from '../gerd'
+
+const LITUR = '#ff7ac0'
+export const gabapentin: Lyfjagogn = {
+  id: 'gabapentin', n: 'Gabapentín', efni: 'Gabapentín', flokkur: 'heili', lina: 'Taugaverkir og flog', litur: LITUR,
+  ferd: [
+    { ...munnur('Hylki eða tafla sem er kyngt', 'Lyfið er tilbúið til verkunar strax. Líkaminn þarf ekki að breyta því.'), b: '462; GG 600' },
+    { id: 'tharmar', n: 'Þarmar', h: 'Þarf far yfir þarmavegginn', x: 'Burðarprótein sem flytja amínósýrur taka lyfið með sér. Þau eru fá, svo hluti lyfsins verður eftir.', b: 'RD 589', r: ['gabadg'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
+    hjarta(' Lyfið binst ekki próteinum í blóðinu.', ['gabkin']),
+    { id: 'heili', n: 'Heili og mæna', h: 'Aftur með burðarpróteini', x: 'Lyfið kemst inn í taugafrumurnar um sams konar burðarprótein og í þörmunum.', r: ['gabflutn', 'gabkin'], vegur: 'heili', merki: 'Heili og mæna', fra: 'virkt', til: 'virkt', lif: ['heili'] },
+    { id: 'nyru', n: 'Út aftur', h: 'Fer óbreytt út með þvagi', x: 'Lifrin brýtur lyfið ekki niður. Nýrun sjá ein um að losa það og það helmingast á um sex klukkustundum.', b: 'GG 600; RD 589', vegur: 'nyru', fra: 'virkt', til: 'virkt', lif: THVAG },
+  ],
+  skref: [
+    { t: 'Ferðin', g: 'ferd' },
+    { t: 'Frásogið', g: 'vefur', sena: 'Frasogid', rofi: ['Lítið af lyfinu', 'Mikið af lyfinu'], horn: { fra: [0.8, 0.8, 14], a: [0.4, 0, 0] }, h: 'Burðarpróteinin hafa ekki undan', x: 'Hvert þeirra flytur eina sameind í einu. Þegar mikið er af lyfinu eru þau öll upptekin og afgangurinn berst áfram niður þarminn.', b: 'RD 589', r: ['gabadg'], an: ['Flestar sameindir komast að', 'Lyfið líkist amínósýru. Burðarpróteinin taka það því í misgripum fyrir næringu.', 'RD 589'], lykill: [[LITUR, 'Gabapentín'], ['#e08a5a', 'Burðarprótein']], smatt: [['Þegar dagskammturinn var aukinn um þriðjung í rannsókn á 20 manns fór nýtingin úr 39% í 29%.', ['gabadg']], ['Próteinið á myndinni er LAT1, eitt af þeim sem flytja amínósýrur.', ['gablat']]] },
+    { t: 'Göngin', g: 'vefur', sena: 'Gongin', horn: { fra: [0.8, 0.8, 14], a: [0.4, 0, 0] }, h: 'Lyfið sest á göngin en lokar þeim ekki', x: 'Það fer í vasa á hjálparpróteininu α2δ. Gatið sjálft er langt frá og kalsíum streymir áfram inn.', r: ['gabbygg', 'gabflutn'], an: ['Kalsíum hleypir boðefninu út', 'Kalsíumgöngin eru gerð úr nokkrum próteinum. Eitt þeirra, α2δ, stendur upp úr himnunni og hjálpar göngunum að komast á sinn stað.', '179; RD 589'], lykill: [['#5f8fd0', 'Göngin'], ['#b48ae4', 'α2δ'], ['#7fe0b0', 'Kalsíum'], [LITUR, 'Gabapentín', { medLyfi: true }]], smatt: [['Raunveruleg bygging ganga úr mönnum með lyfinu, skorin svo sjáist inn. Göngin í verkjataugum eru náskyld gerð.', ['gabbygg', 'gabflutn']], ['Nafnið kemur af því að lyfið var smíðað eftir boðefninu GABA. Það hermir samt ekki eftir því.', ['gabkin']]] },
+    { t: 'Flutningurinn', g: 'vefur', sena: 'Flutningurinn', ked: 'flutn', horn: { fra: [0.8, 0.8, 14], a: [0.4, 0, 0] }, h: 'Færri göng komast út í taugaendann', x: 'Lyfið fer inn í frumuna og sest á α2δ. Þá berast færri ný göng út símann og þau gömlu týna tölunni.', r: ['gabflutn', 'gabaendi'], an: ['Sködduð taug fær of mörg göng', 'Eftir skaða smíðar taugin meira af α2δ. Það berst út í endann sem liggur í mænunni og göngunum þar fjölgar.', 'RD 559'], lykill: [['#5f8fd0', 'Kalsíumgöng'], ['#f0b440', 'Blöðrur á leið út'], [LITUR, 'Gabapentín', { medLyfi: true }]], smatt: [['Þetta sást í rottum og frumum í rækt, í rottunum með náskylda lyfinu pregabalíni.', ['gabflutn', 'gabaendi']], ['Enn er rannsakað hvort fleira kemur til. Fjöldi og hraði eru einfölduð.', ['gabkin']]] },
+    { t: 'Mænan', g: 'vefur', sena: 'Maenan', ked: 'maena', horn: { fra: [0.8, 0.8, 14], a: [0.4, 0, 0] }, h: 'Minna boðefni, veikara boð', x: 'Þegar göngin eru færri kemst minna kalsíum inn. Þá losnar minna glútamat og verkjaboðið upp í heila dofnar.', b: 'RD 559, 560', r: ['gabaendi'], an: ['Verkjaboðið magnast upp', 'Mörg göng hleypa inn miklu kalsíum í hverju boði. Fleiri blöðrur tæma sig og næsta taug fær sterkara boð en tilefni er til.', '179; Gu 583'], lykill: [['#7fe0b0', 'Kalsíum'], ['#ffd24a', 'Glútamat'], ['#fff3b0', 'Taugaboð']], smatt: 'Einfölduð mynd. Göngin eru stækkuð miðað við taugina.' },
+    { t: 'Áhrifin', g: 'ahrif' },
+  ],
+  kedjur: {
+    flutn: [['Taugin skaddast.', 'Hún smíðar meira af α2δ.', 'Ný göng berast út símann.', 'Þau safnast í taugaendann.'], ['Lyfið kemst inn í frumuna.', 'Það sest á α2δ.', 'Færri göng leggja af stað.', 'Göngunum í endanum fækkar.']],
+    maena: [['Boð kemur niður taugina.', 'Mikið kalsíum fer inn.', 'Margar blöðrur tæmast.', 'Sterkt verkjaboð fer til heilans.'], ['Boð kemur niður taugina.', 'Minna kalsíum fer inn.', 'Fáar blöðrur tæmast.', 'Veikara boð fer til heilans.']],
+  },
+  ahrif: [
+    { id: 'ristill', n: 'Verkir eftir ristil', p: [0.95, 3.6, 0.6], hl: 90, sv: 'taugar', d: 32 - 17, m: 'Helmingi minni hjá 32%', an: { h: '17 af 100 fengu mikla linun', x: 'Svo margir á lyfleysu fundu verkinn minnka um helming eða meira. Verkir eftir ristil geta varað löngu eftir að útbrotin gróa.', b: 'Gu 590', r: ['gabverk'] }, med: { h: '32 af 100 fengu mikla linun', x: 'Rúmlega helmingur fékk ekki svo mikla linun. Þátttakendur voru 2260.', r: ['gabverk'] } },
+    { id: 'sykur', n: 'Taugaverkir í fótum', p: LAERI, hl: 80, sv: 'taugar', d: 38 - 21, m: 'Helmingi minni hjá 38%', an: { h: '21 af 100 fékk mikla linun', x: 'Hár blóðsykur til lengri tíma skemmir langar taugar. Þetta eru tölur fólks með sykursýki sem fékk lyfleysu.', r: ['gabverk'] }, med: { h: '38 af 100 fengu mikla linun', x: 'Þátttakendur voru 1277. Lítið er vitað um hvort lyfið hjálpar við öðrum gerðum taugaverkja.', r: ['gabverk'] } },
+    { id: 'flog', n: 'Flog', p: HOFUD, hl: 90, lif: ['heili'], d: 25 - 10, m: 'Færri hjá 25%', an: { h: '10 af 100 fengu helmingi færri flog', x: 'Þetta var fólk með staðbundin flog sem önnur lyf dugðu ekki á. Það fékk lyfleysu til viðbótar við lyfin sín.', b: '236', r: ['gabflog'] }, med: { h: '25 af 100 fengu helmingi færri flog', x: 'Svo margir svöruðu gabapentíni þegar því var bætt við hin lyfin.', r: ['gabflog'] } },
+    { id: 'kvidi', n: 'Kvíði og svefn', p: [0.05, 6.55, 0.7], hl: -90, lif: ['heili'], m: 'Ólík svör', med: { h: 'Kvíði minnkar, svefninn er óviss', x: 'Í flestum rannsóknum á kvíða virkaði lyfið betur en lyfleysa. Um svefnleysi og geðhvörf eru gögnin of rýr til að segja af eða á.', r: ['gabkvidi'] } },
+    { id: 'nyrun', n: 'Nýrun', p: [0.75, 2.55, 0.1], hl: -100, lif: ['nyru'], m: 'Eina leiðin út', med: { h: 'Lyfið safnast upp ef nýrun eru veik', x: 'Engin önnur leið er út úr líkamanum. Styrkurinn í blóðinu hækkar því þegar nýrun starfa illa.', b: 'GG 600; Go 389' } },
+  ],
+  auka: [
+    { id: 'svimi', n: 'Svimi', p: HOFUD, tala: '19 af 100', hopur: 'Fólk með taugaverki sem tók gabapentín.', rh: ['gabverk'], h: 'Lyfið velur ekki bara verkjataugar', x: 'α2δ er líka á taugafrumum í heilanum. Boð sem stýra jafnvægi geta því truflast.', b: 'GG 600', r: ['gabkin'] },
+    { id: 'syfja', n: 'Syfja', kort: 'svimi', tala: '14 af 100', hopur: 'Fólk með taugaverki sem tók gabapentín.', rh: ['gabverk'], h: 'Heilinn hægir á sér', x: 'Í rannsóknum á flogum var syfja tæplega tvöfalt algengari en með lyfleysu.', r: ['gabflog'] },
+    { id: 'gang', n: 'Óstöðugt göngulag', p: LAERI, tala: '14 af 100', hopur: 'Fólk með taugaverki sem tók gabapentín.', rh: ['gabverk'], h: 'Hreyfingarnar verða ónákvæmari', x: 'Fólk verður valt á fótunum.', r: ['gabverk'] },
+    { id: 'bjugur', n: 'Bjúgur á fótum', kort: 'gang', tala: '7 af 100', hopur: 'Fólk með taugaverki sem tók gabapentín.', rh: ['gabverk'], h: 'Vökvi safnast í vefina', x: 'Fætur og ökklar bólgna.', r: ['gabverk'] },
+    { id: 'einhver', n: 'Einhver aukaverkun', p: [0, 1, 0.9], ley: 49, lyf: 63, hopur: '4279 manns í rannsóknum á taugaverkjum.', rh: ['gabverk'], h: 'Algengt, en líka á lyfleysu', x: 'Alvarlegar aukaverkanir voru álíka algengar í báðum hópum, um 3 af 100.', r: ['gabverk'] },
+    { id: 'opioid', n: 'Öndunarbæling með ópíóíðum', p: [-0.95, 3.9, 0.4], alv: true, tala: '1,5 sinnum meiri líkur á dauða', hopur: 'Fólk á ópíóíðum í Kanada sem fékk líka gabapentín, borið saman við ópíóíða eina sér.', rh: ['gabopio'], h: 'Tvö efni slæva öndunina saman', x: 'Rannsóknin sýnir tengsl en sannar ekki orsök. Hættan á eitrun er líka meiri með bensódíasepínum.', r: ['gabopio', 'gabmis'] },
+    { id: 'misnotkun', n: 'Misnotkun', kort: 'svimi', tala: 'Um 1 af 100', hopur: 'Almenningur sem svaraði könnun. Á meðferðarstöðvum vegna vímuefna var hlutfallið 22 af 100.', rh: ['gabfra'], h: 'Oft með öðrum efnum', x: 'Henni er einkum lýst hjá fólki sem hafði áður glímt við fíkn í áfengi eða önnur vímuefni.', r: ['gabfra', 'gabmis'] },
+    { id: 'frahvorf', n: 'Fráhvörf', kort: 'svimi', tala: 'Tíðni óþekkt', hopur: 'Byggt á lýsingum á einstökum tilfellum.', rh: ['gabfra'], h: 'Taugakerfið er vant lyfinu', x: 'Einkennin komu 12 klukkustundum til sjö dögum eftir að fólk hætti á lyfinu.', r: ['gabfra'] },
+  ],
+  spurn: [
+    { q: 'Hvar sest gabapentín?', o: ['Á hjálparpróteinið α2δ', 'Í gatið á kalsíumgöngunum', 'Á GABA-viðtakann', 'Á natríumgöng'], x: 'Gatið er áfram opið. Áhrifin koma af því að færri göng komast á sinn stað.', r: ['gabbygg', 'gabflutn'] },
+    { q: 'Af hverju nýtist minna hlutfall af lyfinu þegar meira er tekið?', o: ['Burðarpróteinin í þörmunum mettast', 'Lifrin brýtur það hraðar niður', 'Magasýran eyðir því', 'Nýrun hætta að sía'], x: 'Hvert burðarprótein flytur eina sameind í einu.', b: 'RD 589', r: ['gabadg'] },
+    { q: 'Hvað gerir kalsíum í taugaendanum?', o: ['Lætur blöðrur losa boðefni', 'Lokar natríumgöngum', 'Brýtur niður glútamat', 'Myndar mýelín'], x: 'Minna kalsíum þýðir minna glútamat.', b: '179' },
+    { q: 'Hvernig losnar líkaminn við lyfið?', o: ['Óbreytt með þvagi', 'Sem niðurbrotsefni úr lifur', 'Um lungun', 'Með galli'], x: 'Þess vegna skiptir nýrnastarfsemi miklu.', b: 'GG 600; RD 589' },
+  ],
+}

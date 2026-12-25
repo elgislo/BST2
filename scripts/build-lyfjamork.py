@@ -721,3 +721,19 @@ if vill('hcv'):
     sk = float(g(X(ly))[:, 2].max()) + 0.6; yfirbord('ns5b', med(pr, g(Y)), 16000, h=1.0, sig=1.9, sker=sk)
     ut['ly'] = sameind(med(ly, g(X(ly)))); ut['mn'] = (g(X(mn)) * S).round(3).tolist(); ut['ny'] = (g(l1) * S).round(3).tolist(); ut['mot'] = (g(l2) * S).round(3).tolist(); ut['laus'] = (g(laus) * S).round(3).tolist(); ut['inn'] = (inn @ M).round(3).tolist(); print('LY', (g(k) * S).round(2), 'NY', ut['ny'][0], ut['ny'][-1], 'LAUS', ut['laus'], 'INN', ut['inn'], 'SKER', round(sk * S, 2))
     json.dump(ut, open('src/data/mork/hcv.json', 'w'), separators=(',', ':')); vista(os.path.abspath('likon/mark-hcv.glb'))
+if vill('gabapentin'):
+    # Kalsíumgöng CaV1.2 með α2δ-1 og β3 og gabapentíni (8FD7). Lega í himnu: OPM. Myndflöturinn sker rétt framan við lyfið svo vasinn sjáist.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 20
+    A = [a for a in upp(pdb('opm_8fd7.pdb')) if a[1] not in ('HOH', 'DUM')]; pr = [a for a in A if a[5]]; L = [a for a in A if a[1] == 'GBN']
+    ein = {'alfa1': [a for a in pr if a[2] == 'K'], 'beta': [a for a in pr if a[2] == 'C'], 'a2d': [a for a in pr if a[2] == 'D']}; print({k: (len(v), X(v).mean(0).round().tolist(), np.ptp(X(v), 0).round().tolist()) for k, v in ein.items()}, 'LYF', len(L), X(L).mean(0).round(1))
+    # Miðja: gatið í himnunni. Snúningur: lyfið og gatið í sama fleti, α2δ hægra megin
+    tm = [a for a in ein['alfa1'] if abs(a[6][1]) < 12 and a[0] == 'CA']; m = X(tm).mean(0); m[1] = 0; l = X(L).mean(0) - m; q2 = X(ein['a2d']).mean(0) - m; print('LYF frá gati', l.round(1), 'α2δ', q2.round(1))
+    g = math.radians(215); f = lambda M: snua(med(M, X(M) - m), g); L = f(L); lz = float(X(L)[:, 2].max()) + 0.8; ein = {k: f(v) for k, v in ein.items()}; c = X(L).mean(0); print('LYF', c.round(1), 'SKURÐUR', round(lz, 1))
+    yfirbord('alfa1', ein['alfa1'], 26000, h=1.4, sig=2.4, sker=1.0); yfirbord('beta', ein['beta'], 5000, h=1.4, sig=2.4); yfirbord('a2d', ein['a2d'], 22000, h=1.2, sig=2.0, sker=lz)
+    ca = f([a for a in A if a[0] == 'CA' and a[1] == 'CA']); print('CA', [(a[2], np.array(a[6]).round(1).tolist()) for a in ca])
+    naer = sorted({(a[1], a[3]) for a in ein['a2d'] if np.linalg.norm(X(L) - np.array(a[6]), axis=1).min() < 4}); print('NÁLÆGT', naer)
+    json.dump({'lyf': sameind(med(L, X(L) - c)), 'c': (c * S).round(3).tolist(), 'ca': [(np.array(a[6]) * S).round(3).tolist() for a in ca]}, open('src/data/mork/gabapentin.json', 'w'), separators=(',', ':'))
+    # Burðarpróteinið LAT1 með 4F2hc (6IRT), opið inn á við, skorið um miðjuna svo gangurinn sjáist
+    B = [a for a in upp(pdb('opm_6irt.pdb')) if a[5]]; T = [a for a in B if a[2] == 'B']; m = X([a for a in T if a[0] == 'CA']).mean(0); m[1] = 0; h = X([a for a in B if a[2] == 'A' and abs(a[6][1]) < 12]).mean(0) - m; h[1] = 0; g = next(g for g in np.linspace(0, 6.28, 360) if (lambda v: v[2] < 0 and abs(v[0]) < 1.5)(X(snua(med([B[0]], np.array([h])), g))[0])); f = lambda M: snua(med(M, X(M) - m), g); print('LAT1', len(T), h.round(), X(f(B)).mean(0).round(), np.ptp(X(f(B)), 0).round())
+    yfirbord('lat', f(T), 12000, h=1.0, sig=1.7, sker=0.0); yfirbord('hc', f([a for a in B if a[2] == 'A']), 6000, h=1.3, sig=2.2)
+    vista(os.path.abspath('likon/mark-gabapentin.glb'))
