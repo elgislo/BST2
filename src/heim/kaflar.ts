@@ -22,9 +22,10 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'jafnvaegi', nafn: 'Jafnvægið', x: 'Raskaðu blóðþrýstingi og sýrustigi og sjáðu líkamann svara', hluti: [] },
   ] },
   { hopur: 'Melting, nýru og æxlun', k: [
-    { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['magi', 'smatharmar', 'ristill', 'lifur'] },
+    { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['magi', 'smatharmar', 'ristill'] },
     { slod: 'ensim', nafn: 'Ensím', x: 'Gefðu raunverulegum ensímum að borða', hluti: ['smatharmar', 'magi'] },
     { slod: 'bris', nafn: 'Brisið og blóðsykurinn', x: 'Brissafi, gall, insúlín, glúkagon og sykursýki', hluti: ['bris'], leit: 'blóðsykur insúlín glúkagon briseyja beta-fruma' },
+    { slod: 'lifur', nafn: 'Lifrin', x: 'Vertu lifrin, leystu gulumál og skerðu burt geira sem vaxa aftur', hluti: ['lifur'], leit: 'lifur gall gallblaðra gallsteinar gula bilirúbín afeitrun skorpulifur portæð glýkógen' },
     { slod: 'nyrun', nafn: 'Nýrun', x: 'Síaðu blóðið, stilltu þrýstinginn og fylltu blöðruna', hluti: ['nyru', 'thvagbladra'] },
     { slod: 'aexlun', nafn: 'Æxlunin', x: 'Frá sáðfrumu og eggi að fæðingu', hluti: ['eistu'] },
   ] },
@@ -50,4 +51,4 @@ export const STODKAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
 export const ALLIR_KAFLAR = [...KAFLAR, ...STODKAFLAR].flatMap((h) => h.k)
 /** Kafli hvers svæðis á stoðkerfislíkamanum. */
 export const SLOD_SVAEDIS: Record<string, string> = Object.fromEntries(['v_hofud', 'v_brjost', 'v_kvidur', 'v_bak', 'v_oxl', 'v_upphandleggur', 'v_framhandleggur', 'v_rass', 'v_laeri', 'v_kalfi'].map((n) => [n, 'stod-samdrattur']))
-export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'sogaedar', milta: 'sogaedar', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'aexlun', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'melting', smatharmar: 'melting', ristill: 'melting', lifur: 'melting' }
+export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'sogaedar', milta: 'sogaedar', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'aexlun', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'melting', smatharmar: 'melting', ristill: 'melting', lifur: 'lifur' }

@@ -1,0 +1,35 @@
+/* Aðeins það sem kaflinn um lifrina þarf umfram leiksvid.css. */
+.lifrarleikur { display: grid; gap: 10px; }
+.lifrarmaelar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; font-size: 14px; }
+.lifrarmaelar span { display: flex; justify-content: space-between; gap: 6px; font-weight: 600; }
+.lifrarmaelar b { font-weight: 500; color: #7fe0b0; }
+.lifrarmaelar .illa b { color: #ff8a6a; font-weight: 700; }
+.lifrarmaelar i { position: relative; display: block; height: 12px; margin-top: 5px; border-radius: 6px; background: rgba(255, 225, 215, .14); }
+.lifrarmaelar em { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: rgba(90, 210, 150, .42); }
+.lifrarmaelar u { position: absolute; top: -3px; width: 10px; height: 18px; border-radius: 5px; box-shadow: 0 0 0 2px #1b0a12; transition: left .12s linear; }
+.lifrartakkar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.leiksvid .lifrartakkar button { position: relative; display: grid; align-content: center; gap: 2px; min-height: 66px; padding: 8px 6px; border: 2px solid var(--c); border-radius: 14px; background: rgba(16, 7, 12, .8); touch-action: manipulation; user-select: none; }
+.leiksvid .lifrartakkar button:active { background: var(--c); color: #140509; }
+.lifrartakkar b { font-size: 16px; }
+.lifrartakkar span { font-size: 12.5px; line-height: 1.2; opacity: .85; }
+.lifrartakkar kbd { position: absolute; right: 7px; top: 4px; font: 500 11px var(--titill); opacity: .6; }
+.lifrarorka { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 8px; align-items: center; font-size: 13px; }
+.lifrarorka i { height: 7px; border-radius: 4px; background: rgba(255, 225, 215, .14); overflow: hidden; }
+.lifrarorka u { display: block; height: 100%; border-radius: 4px; background: #fdeee9; }
+.lifrarsyni { display: flex; gap: 14px; align-items: end; }
+.lifrarsyni div { display: grid; justify-items: center; gap: 5px; font-size: 14px; }
+.lifrarsyni i { width: 46px; height: 58px; border-radius: 6px 6px 16px 16px; border: 2px solid rgba(255, 225, 215, .4); transition: background .6s; }
+.lifrarsyni i.haegdir { height: 34px; border-radius: 50% 50% 46% 46%; border: 0; }
+@media (max-width: 760px) { .blad:has(.lifrarleikur) .valkostir.i-rod, .lifrarleikur > .smatt { display: none; } .lifrartakkar kbd { display: none; } .leiksvid .lifrartakkar button { min-height: 58px; } }
+.lifrarsyni .thvagglas i { position: relative; display: block; }
+.thvagglas u { position: absolute; aspect-ratio: 1; border-radius: 50%; box-shadow: inset -1px -2px 3px rgba(120, 80, 0, .35); animation: froda .5s backwards; }
+@keyframes froda { from { transform: translateY(26px) scale(.2); opacity: 0; } }
+.lifrarsyni { flex-wrap: wrap; }
+.lifrarsyni > button { align-self: center; }
+.bilimagn { display: grid; gap: 6px; font-size: 14px; }
+.bilimagn div { display: grid; grid-template-columns: 84px 1fr 34px; gap: 10px; align-items: center; }
+.bilimagn i { height: 10px; border-radius: 5px; background: rgba(255, 225, 215, .14); overflow: hidden; }
+.bilimagn u { display: block; height: 100%; border-radius: 5px; transition: width .4s; }
+.bilimagn b { text-align: right; font-variant-numeric: tabular-nums; }
+.bilimagn small { font-size: 13px; color: #bfa09b; }
+@media (max-width: 760px) { .vikur { display: none; } }

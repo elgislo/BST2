@@ -124,6 +124,17 @@ const RADIR: Rod[] = [
   ['Ytri hringvöðvi', 'Beinagrindarvöðvi neðan við þann innri. Honum stjórnar þú með viljanum.', '517, 518'],
   ['Blöðruveggur', 'Þrjú lög af sléttum vöðva. Þau dragast saman þegar þú pissar.', '517, 518'],
 
+  /* Lifur */
+  ['Kupffer-fruma|Kupffer-frumur', 'Átfruma sem situr föst í sínusum lifrarinnar og étur bakteríur sem koma með blóðinu frá þörmunum.', 'Gu 837, 839'],
+  ['Ito-fruma|Ito-frumur', 'Fruma í bili Disse sem geymir A-vítamín. Við langvinna bólgu vaknar hún og myndar örvef.', 'Ro 607'],
+  ['Bil Disse', 'Mjóa bilið milli æðaþelsins og lifrarfrumnanna. Þangað síast blóðvökvinn í gegnum göt í æðaþelinu.', 'Gu 837, 838'],
+  ['Albúmín', 'Algengasta próteinið í blóðvökvanum. Lifrin býr það til. Það heldur vökva í æðunum og ber fituleysin efni eins og bilirúbín.', 'Gu 840; Ro 604'],
+  ['Bilirúbín', 'Gult niðurbrotsefni úr blóðrauða. Lifrin gerir það vatnsleysið og sendir það út með galli.', 'Gu 840, 841'],
+  ['Úróbílínógen', 'Litlaust efni sem þarmabakteríur búa til úr bilirúbíni. Um 5% af því enda í þvagi.', 'Gu 840, 841'],
+  ['Sterkóbílín', 'Brúna litarefnið í hægðum. Það verður til úr bilirúbíni.', 'Gu 841'],
+  ['Glútaþíon', 'Lítil sameind í frumunum sem grípur hvarfgjörn eiturefni áður en þau skemma prótein.', 'RD 735, 736'],
+  ['NAPQI', 'Hvarfgjarnt eiturefni sem verður til úr litlum hluta af parasetamóli. Glútaþíon gerir það óvirkt.', 'Go 473, 474'],
+
   /* Melting og ensím */
   ['Gallrás|Sameiginleg gallrás', 'Rás sem ber gall frá lifur og gallblöðru niður í skeifugörn.', '467, 468'],
   ['Brisrás', 'Rás eftir endilöngu brisinu. Hún ber brissafa niður í skeifugörn.', '467, 468'],

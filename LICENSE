@@ -27,7 +27,7 @@ the licence texts apply.
    Covers the study text, questions and study notes, also where they sit inside
    code files, the images in public/myndir, and these models:
      aexlun, blodfrumur, blodrur, eitill, fruma, hud, kirtlar, kona, kven, nyra,
-     sjuk, taug, vefjakubbar (nema hjartavöðvinn / except the heart muscle)
+     sjuk, taug, lifrarfrumur, vefjakubbar (nema hjartavöðvinn / except the heart muscle)
    Höfundar skal getið sem: höfundur BST2, með tengli á síðuna.
    Credit as: höfundur BST2, with a link to the project.
 
@@ -40,7 +40,8 @@ the licence texts apply.
    https://creativecommons.org/licenses/by/4.0/
    https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
    Líkön þaðan, einfölduð / models from it, simplified:
-     aedar, atlas, bris, heili, hjarta, hne, karl, liffaeri, likami, ondun, stod-heim, vefir
+     aedar, atlas, bris, heili, hjarta, hne, karl, liffaeri, lifur, likami, ondun,
+     stod-heim, vefir
    Líkön reiknuð út frá þeim / models derived from them:
      folk, holin, lifrin, loft, snid, sogaedar, hjartavöðvinn í / the heart muscle in
      vefjakubbar, og leiðirnar í / and the paths in src/data/*.json sem fylgja

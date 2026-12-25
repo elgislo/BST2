@@ -15,6 +15,7 @@ const HEILL_SIMI: Horn = { fra: [0, 3.8, 33.5], a: [0, 2.5, 0] }
 const FOKUS: Record<string, Horn> = {
   hjarta: { fra: [1, 4.1, 3.4], a: [0.2, 3.8, 0.35] },
   bris: { fra: [0.6, 2.2, 3.6], a: [0.1, 1.95, 0.3] },
+  lifur: { fra: [-0.2, 2.8, 4.6], a: [-0.2, 2.55, 0.3] },
   varnir: { fra: [0.4, 4.4, 4], a: [0, 4.4, 0.4] },
   sogaedar: { fra: [0.5, 4.2, 5.2], a: [0.1, 4.0, 0.4] },
   kirtlar: { fra: [1.5, 6.9, 3], a: [0, 6.8, 0] },

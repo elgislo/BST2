@@ -4,6 +4,7 @@ import { saekja } from '../svid/net'
 type Kafli = () => Promise<{ default: ComponentType<{ heim: () => void }> }>
 export const SAEKJA: Record<string, Kafli> = {
   bris: () => import('../bris/Brisid'),
+  lifur: () => import('../lifur/Lifur'),
   hjarta: () => import('../hjarta/Hjarta'),
   blodras: () => import('../blodras/Blodras'),
   himna: () => import('../fruman/Himna'),
@@ -35,7 +36,7 @@ export const SAEKJA: Record<string, Kafli> = {
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
 const LIKON: Record<string, string[]> = {
   grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'],
-  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], fruman: ['fruma'], vefir: ['vefjakubbar'],
+  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], fruman: ['fruma'], vefir: ['vefjakubbar'],
 }
 const buid = new Set<string>()
 /** Líkaminn á Stoðkerfisflipanum. */

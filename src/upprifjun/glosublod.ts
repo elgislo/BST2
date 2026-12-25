@@ -130,6 +130,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 795, 796', 'Sykrur og amínósýrur fara í **portæðarblóð**. Fita fer sem **kýlómíkrón** í **vessa**.'),
     p('Gu 798', 'Í ristli frásogast afgangsvatn og sölt en bakteríur mynda **K-vítamín**, **B12** og fleiri B-vítamín.'),
   ], ru: p('Gu 784, 791', '**Gall** er ekki ensím. Gallsöltin **sundra** fitu í dropa en **kljúfa** hana ekki efnafræðilega.') },
+  { k: 'lifur', kj: 'Allt blóð frá þörmunum fer fyrst í gegnum lifrina. Hún geymir, breytir, hreinsar og sendir svo áfram.', p: [
+    p('Gu 838', 'Um 1350 ml af blóði fara í gegn á mínútu: 1050 ml úr **portæðinni** og 300 ml úr **lifrarslagæðinni**.'),
+    p('Gu 839, 840', '**Kupffer-frumur** éta bakteríur úr þörmunum. **Lifrarfrumur** búa til um **90%** af próteinum blóðvökvans og breyta ammóníaki í **þvagefni**.'),
+    p('RD 133–135', '**Fasi I** gefur efni handfang, oft OH-hóp. **Fasi II** festir á það vatnsleysið merki, til dæmis **glúkúrónsýru**.'),
+    p('Go 473, 474; RD 736', 'Parasetamól getur orðið að **NAPQI**. **Glútaþíon** grípur það þar til það klárast. **NAC** fyllir á birgðirnar.'),
+    p('Gu 784, 785', 'Gallblaðran **þykkir** gallið 5 til 20-falt. **CCK** tæmir hana eftir feita máltíð. Um **94%** af gallsöltum eru endurnýtt.'),
+    p('Gu 838; Ro 603', 'Þótt allt að **70%** séu tekin vex lifrin aftur. **HGF** ýtir frumunum í skiptingu og **TGF-β** hemur hana.'),
+    p('Ro 607, 621–624', 'Leiðin að skorpulifur: **fitulifur**, bólga og **bandvefur**, loks **hnútar** og ör. Fitan gengur til baka en örin að litlu leyti.'),
+  ], ru: p('Gu 840–842', '**Ósamtengt** bilirúbín er fast á albúmíni og sést ekki í þvagi. **Samtengt** leysist í vatni og litar þvagið og froðuna.') },
   { k: 'bris', kj: 'Eitt líffæri með tvö störf: berjafrumurnar búa til meltingarsafa og briseyjarnar hormón.', p: [
     p('Gu 781; Gr 335', '**Berjafrumur** mynda brissafa sem fer um brisrás í **skeifugörn**.'),
     p('Gu 782, 783', 'Safinn er **basískur** (pH um 8,0 vegna bíkarbónats). Hann hlutleysir magasýru, stöðvar pepsín og verndar þarminn.'),

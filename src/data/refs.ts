@@ -18,6 +18,7 @@ const BAEKUR: Record<string, { id: string; nafn: string; texti?: string }> = {
   GG: { id: 'goodman', nafn: 'Goodman & Gilman', texti: 'Brunton, L. L., Chabner, B. A., & Knollmann, B. C. (ritstj.) (2011). Goodman & Gilman’s The Pharmacological Basis of Therapeutics (12. útg.). McGraw-Hill.' },
   Me: { id: 'meyer', nafn: 'Meyer & Quenzer', texti: 'Meyer, J. S., & Quenzer, L. F. (2019). Psychopharmacology: Drugs, the Brain, and Behavior (3. útg.). Sinauer Associates, Oxford University Press.' },
   Ro: { id: 'robbins', nafn: 'Robbins', texti: 'Kumar, V., Abbas, A. K., & Aster, J. C. (2013). Robbins Basic Pathology (9. útg.). Elsevier Saunders.' },
+  Go: { id: 'goldfrank', nafn: 'Goldfrank', texti: 'Nelson, L. S., Howland, M. A., Lewin, N. A., o.fl. (2019). Goldfrank’s Toxicologic Emergencies (11. útg.). McGraw-Hill.' },
 }
 /** Klýfur 'Gu 319, 326; RD 408; 510' í bækur og blaðsíður. */
 export const klyfa = (b: string) => b.split(';').map((s) => {
