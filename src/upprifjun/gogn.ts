@@ -121,7 +121,7 @@ export const ORD: Ord[] = [
   o('Gu 469', 'Loftleif', 'residual volume', 'Loft sem þú getur ekki andað frá þér, sama hvað þú reynir (um 1200 ml).', 'ondun', 'lungu'),
   o('Gu 489', 'Lungnablaðra', 'alveolus', 'Örþunn loftblaðra þar sem loftskiptin verða.', 'ondun', 'lungu'),
   o('Gu 777', 'Magasýra', 'hydrochloric acid', 'Saltsýra úr veggfrumum magans. Hún virkjar pepsínógen og drepur örverur.', 'melting', 'magi'),
-  o(599, 'Meinvarp', 'metastasis', 'Krabbamein dreifist til annarra líffæra.', 'sjukdomar'),
+  o('Ro 168', 'Meinvarp', 'metastasis', 'Illkynja æxli dreifist um æðar eða sogæðar og myndar nýjan vöxt í öðrum líffærum.', 'sjukdomar'),
   o('Al 650', 'Meiósa', 'meiosis', 'Tvöföld skipting sem myndar fjórar ólíkar einlitna kynfrumur.', 'frumuskipting'),
   o('Al 621, 622', 'Mítósa', 'mitosis', 'Kjarnaskipting sem gefur tvo erfðafræðilega eins kjarna.', 'frumuskipting'),
   o('Gu 434; Ja 14', 'Mótefnavaki', 'antigen', 'Sameind sem ónæmiskerfið þekkir með sértækum viðtökum.', 'varnir'),
