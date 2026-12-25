@@ -121,7 +121,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
       : gi === 'ikt' ? <>Bólgan er samhverf og leggst á hnúa, miðliði fingra og úlnlið. Ystu liðirnir sleppa oftast. Þegar liðböndin gefa sig hallast fingurnir út að litla fingri. <H b="Ro 785" /></>
         : <>Um helmingur fyrstu kasta er í grunnlið stóru táar. Síðar bætast við rist, ökkli og hæll. Eftir mörg ár hlaðast kristallar upp í hnúta. <H b="Ro 786–789" /></>}</Mal>
     <div className="styrkur"><label>Árin líða<input type="range" min={0} max={100} value={gt} onChange={(e) => setGt(+e.target.value)} /></label></div>
-    <dl className="stadreyndir"><div><dt>Hvar byrjar hún?</dt><dd>{gi === 'slit' ? 'Í brjóskinu sem slitnar og trosnar.' : gi === 'ikt' ? 'Í liðhimnunni sem ónæmiskerfið ræðst á.' : 'Í liðvökvanum þar sem þvagsýra kristallast.'}</dd></div></dl>
+    <Mal sem="div" className=""><dl className="stadreyndir"><div><dt>Hvar byrjar hún?</dt><dd>{gi === 'slit' ? 'Í brjóskinu sem slitnar og trosnar.' : gi === 'ikt' ? 'Í liðhimnunni sem ónæmiskerfið ræðst á.' : 'Í liðvökvanum þar sem þvagsýra kristallast.'}</dd></div></dl></Mal>
     <Mal className="smatt"><a href="#/stod-alag">Sjáðu inn í liðinn</a> eða opnaðu <a href={`#/sjukdomar/${X.slod}`}>{X.n.toLowerCase()} í sjúkdómaskránni</a>. Lyf sem tengjast: {X.lyf.map(([s, n], i) => <span key={s}>{i ? ', ' : ''}<a href={`#/lyf/${s}`}>{n}</a></span>)}.</Mal>
   </>
 
@@ -162,7 +162,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
     <div className="takkar"><button type="button" className="adal" onClick={() => { setRod(stokka(MAL)); setFyrsta(0); nyttMal(0) }}>Byrja aftur</button></div>
   </> : <>
     <p className="talning">Mál {nr + 1} af {rod.length}</p><h2>{leyst ? M.rett : 'Hvað bilaði?'}</h2>
-    <p className="meginmal lagmark">{leyst ? <>{M.sk} <H b={M.b} r={M.r} /></> : M.saga}</p>
+    {leyst ? <Mal className="meginmal lagmark">{M.sk} <H b={M.b} r={M.r} /></Mal> : <p className="meginmal lagmark">{M.saga}</p>}
     {!leyst && <><div className="profanir">{M.prof.map((p, i) => <button key={p.n} type="button" aria-pressed={gert.includes(i)} onClick={() => { p.f(); setNalaegt(p.horn ?? null); setGert((x) => [...x.filter((y) => y !== i), i]) }}>{p.n}</button>)}</div>
       {gert.length > 0 && <p className="meginmal nidurstada" key={gert[gert.length - 1]}>{M.prof[gert[gert.length - 1]].sa}</p>}
       <div className="greining" role="group" aria-label="Hvað bilaði?">{kostir.map((k) => <button key={k} type="button" disabled={!gert.length || rangt.includes(k)} onClick={() => velja(k)}>{k}</button>)}</div>

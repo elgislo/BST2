@@ -16,7 +16,7 @@ export function Mal({ children, className = 'meginmal', sem: Sem = 'p' }: { chil
   const sed = new Set<string>()
   const merkja = (n: ReactNode): ReactNode => Children.toArray(n).map((b, i) => {
     if (typeof b === 'string') return <Fragment key={`t${i}`}>{finnaOrd(b, sed).map((x, j) => typeof x === 'string' ? x : <Ordhlekkur key={j} {...x} opid={opid?.o === x.o ? id : undefined} smella={smella} />)}</Fragment>
-    if (isValidElement<{ children?: ReactNode }>(b) && (b.type === Fragment || ['b', 'strong', 'em', 'i', 'span', 'table', 'tbody', 'tr', 'td', 'dl', 'dd'].includes(b.type as string)) && b.props.children) return cloneElement(b, {}, merkja(b.props.children))
+    if (isValidElement<{ children?: ReactNode }>(b) && (b.type === Fragment || ['b', 'strong', 'em', 'i', 'span', 'table', 'tbody', 'tr', 'td', 'dl', 'dd', 'div'].includes(b.type as string)) && b.props.children) return cloneElement(b, {}, merkja(b.props.children))
     return b
   })
   return <Sem className={className}>{merkja(opid ? opid.texti : children)}{opid && createPortal(<Bubbla id={id} e={opid.e} s={opid.o} loka={loka} />, opid.e.closest('.leiksvid') ?? document.body)}</Sem>
@@ -46,7 +46,8 @@ function Bubbla({ id, e, s, loka }: { id: string; e: HTMLElement; s: Ordfaersla;
     const esc = (k: KeyboardEvent) => { if (k.key === 'Escape' && !opinnGluggi()) { k.stopImmediatePropagation(); e.focus({ preventScroll: true }); loka() }
       else if (!['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'Enter', ' '].includes(k.key) || !(k.target as Element).closest?.('.ordhlekkur, .ordbubbla, dialog') && [' ', 'Enter'].includes(k.key)) { if (!opinnGluggi()) loka() } }
     const nidur = (p: PointerEvent) => { const m = p.target as Element; if (!m.closest('.ordbubbla, dialog') && !e.contains(m)) loka() }
-    const skrun = (x: Event) => { if (!d.current?.contains(x.target as Node)) loka() }
+    // Aðeins skrun sem færir orðið sjálft. Hnapparaðir í síma renna til af sjálfu sér.
+    const skrun = (x: Event) => { if ((x.target as Node).contains(e)) loka() }
     addEventListener('keydown', esc, true); addEventListener('pointerdown', nidur, true); addEventListener('scroll', skrun, true); addEventListener('resize', loka)
     return () => { removeEventListener('keydown', esc, true); removeEventListener('pointerdown', nidur, true); removeEventListener('scroll', skrun, true); removeEventListener('resize', loka) }
   }, [e, loka])

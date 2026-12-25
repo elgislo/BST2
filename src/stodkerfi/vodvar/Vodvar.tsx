@@ -121,7 +121,7 @@ export default function Vodvar({ heim }: { heim: () => void }) {
     {v ? <>
       <p className="latina">{v.la}</p>
       <Mal className="meginmal lagmark">{v.g} <H b={v.b} /></Mal>
-      <dl className="festur"><div><dt><i style={{ background: '#2fd0b0' }} />Frá</dt><dd>{v.f.split(' → ')[0]}</dd></div>{v.f.includes('→') && <div><dt><i style={{ background: '#ff8a3a' }} />Í</dt><dd>{v.f.split(' → ')[1]}</dd></div>}<div><dt><i style={{ background: '#ffe08a' }} />Taug</dt><dd><Taug k={valinn!} /></dd></div></dl>
+      <Mal sem="div" className=""><dl className="festur"><div><dt><i style={{ background: '#2fd0b0' }} />Frá</dt><dd>{v.f.split(' → ')[0]}</dd></div>{v.f.includes('→') && <div><dt><i style={{ background: '#ff8a3a' }} />Í</dt><dd>{v.f.split(' → ')[1]}</dd></div>}<div><dt><i style={{ background: '#ffe08a' }} />Taug</dt><dd><Taug k={valinn!} /></dd></div></dl></Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => { setFlett([...flett, valinn!]); setValinn(null) }}>Fletta honum burt</button><button type="button" onClick={() => setValinn(null)}>Sýna hina</button></div>
     </> : <Mal className="meginmal lagmark">{[<>Smelltu á vöðva og flettu honum burt til að sjá hvað er undir. Stóru vöðvarnir yst hreyfa útlimina.</>, <>Undir stóru vöðvunum liggja þeir sem stýra herðablaðinu, réttu baki og mjöðm.</>, <>Hér eru vöðvar sem liggja þétt að beini og skorða liðina.</>, <>Innst eru þindin, grindarbotninn og vöðvarnir sem toga lærið upp.</>][lag]} <H b="TG 83–84, 119–120, 151–152" /></Mal>}
     <div className="styrkur"><label>Fletta lögum<input type="range" min={0} max={3} step={1} value={lag} onChange={(e) => { setLag(+e.target.value); setValinn(null) }} /></label></div>

@@ -126,7 +126,7 @@ export default function Kraftur({ heim }: { heim: () => void }) {
   const gerBlad = <>
     <div className="valkostir i-rod">{([['allar', 'Allar'], ['beina', 'Beinagrindar'], ['hjarta', 'Hjarta'], ['slettur', 'Sléttur']] as [Gerd, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={gerd === k} onClick={() => setGerd(k)}>{t}</button>)}</div>
     {gerd === 'allar' ? <><h2>{hz <= 2 ? 'Sama boð, þrjú svör' : hz < 12 ? 'Hjartað sleppir boðum' : 'Tveir halda, hjartað slær'}</h2><Mal className="meginmal lagmark">{hz <= 2 ? <>Beinagrindarvöðvinn kippist við og er strax búinn. Hjartað er þrefalt lengur. Slétti vöðvinn er varla byrjaður þegar hinir slaka. <H b="Gu 93, 104" /></> : <>Hjartavöðvinn tekur ekki við nýju boði á meðan sá fyrri stendur yfir. Hann slakar því alltaf á milli slaga, en hinir tveir festast í samdrætti. <H b="Gu 80, 103" /></>}</Mal></>
-      : <dl className="stadreyndir">{GERDIR[gerd].map((x) => <div key={x.h}><dt>{x.h}</dt><dd>{x.t} <H b={x.b} /></dd></div>)}</dl>}
+      : <Mal sem="div" className=""><dl className="stadreyndir">{GERDIR[gerd].map((x) => <div key={x.h}><dt>{x.h}</dt><dd>{x.t} <H b={x.b} /></dd></div>)}</dl></Mal>}
     <div className="styrkur"><label>Boð: {hz} á sekúndu<input type="range" min={1} max={40} value={hz} onChange={(x) => setHz(+x.target.value)} /></label></div>
     {gerd === 'allar' && <Mal className="smatt">Rauntími. Hjartað og slétti vöðvinn eru ert með rafskauti hér, en í líkamanum stjórna þau sér að miklu leyti sjálf.</Mal>}
   </>

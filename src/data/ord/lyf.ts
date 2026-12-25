@@ -1,7 +1,7 @@
 import { w } from './gerd'
 
 export default [
-  w('Þvagsýra', 'þvagsýr:va', 'Úrgangsefni sem verður til þegar kjarnsýrur brotna niður. Nýrun losa mest af henni.', '505', ['alflutn']),
+  w('Þvagsýra', 'þvagsýr:va, þvagsýrukristöllum, þvagsýrukristalla, þvagsýrukristallar', 'Úrgangsefni sem verður til þegar kjarnsýrur brotna niður. Nýrun losa mest af henni.', '505', ['alflutn']),
   w('Selektín', 'selektín:hk', 'Prótein á æðavegg sem grípur laust í hvít blóðkorn svo þau hægja á sér og rúlla.', 'Ja 116'),
   w('Interleukin-1β', 'interleukin-1β, interleukín-1β', 'Boðefni sem stórfrumur losa. Það kveikir bólgu og hita og kallar á fleiri hvít blóðkorn.', 'Ja 116', ['alnalp']),
   w('Stórfruma', 'stórfrum:va', 'Stór varnarfruma sem gleypir sýkla, kristalla og dauðar frumur. Hún kallar á hjálp með boðefnum og heitir líka stóræta.', 'Ja 8, 10', undefined, ['Stórfrumur']),
