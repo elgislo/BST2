@@ -218,3 +218,18 @@ await smida(ATLAS, [0, 850, 90], 'atlas')
 /** Hengið sem heldur smáþörmunum og æðarnar í því. Þarmarnir sjálfir eru reiknaðir í build-tharmar.mjs. */
 const THARMAR = () => ({ hengi: hopur('mesentery of small intestine'), hengisslagaed: hopur('superior mesenteric artery'), nedrislagaed: hopur('inferior mesenteric artery'), hengisblaaed: hopur('superior mesenteric vein'), botnlangahengi: hopur('mesoappendix') })
 await smida(THARMAR, [0, 850, 90], 'tharmar')
+
+/** Hægra augað með vöðvum, taugum og táravegum. Miðja augnknattarins er upphafspunktur. Sumar skrárnar bera með sér stakar þríhyrningaleifar úr vinstra auga og þær eru teknar burt. */
+const hreint = (...ids) => { const { pos, idx } = load(ids), u = []; for (let i = 0; i < idx.length; i += 3) if (pos[idx[i] * 3] < 0) u.push(idx[i], idx[i + 1], idx[i + 2]); return { pos, idx: new Uint32Array(u) } }
+const AUGA = () => ({
+  hvita: hreint('FJ1368'), glaera: hreint('FJ1340'), aeda: hreint('FJ1336', 'FJ1337'), lita: hreint('FJ1348'), brarbaugur: hreint('FJ1338'), beltisthraedir: hreint('FJ1371'), augasteinn: hreint('FJ1356'), sjona: hreint('FJ1367'), hlaup: hreint('FJ1382'),
+  sjontaug: hreint('FJ1364'), efri: hreint('FJ1374'), nedri: hreint('FJ1346'), mid: hreint('FJ1359'), hlid: hreint('FJ1355'), efriska: hreint('FJ1373'), nedriska: hreint('FJ1345'), trissa: hreint('FJ1380'), lyftir: hreint('FJ1357'),
+  taug3: hreint('FJ1344', 'FJ1372'), taug4: hreint('FJ1381'), brarhnod: hreint('FJ1339'), brartaugar: hreint('FJ1370', 'FJ1369'),
+  tarakirtill: hreint('FJ1350'), tararasir: hreint('FJ1349'), tarapoki: hreint('FJ1360', 'FJ1353'), lokplotur: hreint('FJ1375', 'FJ1379'),
+})
+Object.assign(TARGET, { hvita: 9000, aeda: 8000, sjona: 8000, brarbaugur: 14000, beltisthraedir: 7000 })
+await smida(AUGA, [-30.4, 1518.1, 151.2], 'auga')
+/** Sjónbrautin í sama hnitakerfi og heilinn. */
+const SJONBRAUT = () => ({ augu: ['FJ1317', 'FJ1368'], htaug: ['FJ1819'], vtaug: ['FJ1772'], vixl: ['FJ1771', 'FJ1818'], vbraut: ['FJ1773'], hbraut: ['FJ1820'], vhne: ['FJ1766'], hhne: ['FJ1813'], efrihaedir: ['FJ1779', 'FJ1826'] })
+Object.assign(TARGET, { augu: 6000 })
+await smida(SJONBRAUT, [0, 850, 90], 'sjonbraut')

@@ -21,6 +21,9 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'kirtlar', nafn: 'Hormónin', x: 'Veldu kirtil og fylgdu hormóninu á markstað', hluti: ['heiladingull', 'undirstuka', 'nyrnahettur', 'hostarkirtill', 'milta'] },
     { slod: 'jafnvaegi', nafn: 'Jafnvægið', x: 'Raskaðu blóðþrýstingi og sýrustigi og sjáðu líkamann svara', hluti: [] },
   ] },
+  { hopur: 'Skynfærin', k: [
+    { slod: 'auga', nafn: 'Augað', x: 'Stilltu fókusinn, slökktu ljósið og finndu blinda blettinn þinn', hluti: ['heili'], leit: 'augað sjón hornhimna lithimna sjáaldur ljósop augasteinn sjónhimna stafir keilur litblinda nærsýni fjarsýni gleraugu gláka drer sjóntaug augnvöðvar tvísýni tár blindi bletturinn náttblinda norðurljós' },
+  ] },
   { hopur: 'Melting, nýru og æxlun', k: [
     { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['magi', 'smatharmar', 'ristill'] },
     { slod: 'magi', nafn: 'Maginn', x: 'Flettu veggnum í lög, hnoðaðu matinn og stýrðu portverðinum', hluti: ['magi'], leit: 'magi magasýra saltsýra pepsín gastrín histamín slímhúð portvörður ropi uppköst ógleði b12 innri þáttur ecl' },

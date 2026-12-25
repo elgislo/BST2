@@ -131,6 +131,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 499, 500', 'Blóðrauði sleppir súrefni helst þar sem þess er þörf: þar er **heitt**, **súrt** og mikið **CO₂** (Bohr-áhrif).'),
     p('Gu 507, 508', 'Það er fyrst og fremst **koltvísýringur** (gegnum H⁺ í mænukylfu) sem knýr öndunina við sjávarmál, ekki súrefnisskortur.'),
   ], ru: p('Gu 465, 495, 496', '**Ytri öndun** er skipti í lungum. **Innri öndun** er skipti í vefjum. **Frumuöndun** er efnaskipti inni í frumu.') },
+  { k: 'auga', kj: 'Hornhimna og augasteinn varpa skarpri mynd á sjónhimnuna. Hún breytir ljósinu í boð sem heilinn les.', p: [
+    p('Gu 600, 601', '**Hornhimnan** sér um tvo þriðju af ljósbrotinu. **Augasteinninn** stillir fókusinn þegar **brárvöðvinn** dregst saman.'),
+    p('Gu 603', '**Nærsýni**: augað of langt, **íhvolft** gler. **Fjarsýni**: augað of stutt, **kúpt** gler.'),
+    p('Gu 606–608', '**Augnvökvinn** kemur frá brárklökkunum og fer út um síuna í **Schlemm-ganginn**. Þrýstingurinn er um **15 mmHg**.'),
+    p('Gu 609, 619', '**Stafir** eru um 100 milljónir og nema birtu. **Keilur** eru um 3 milljónir og nema liti. Í **miðgrófinni** eru bara keilur.'),
+    p('Gu 612, 613', 'Ljós ræsir **ródópsín**, þá **transdúsín**, **cGMP** eyðist og natríumgöngin **lokast**. Stafurinn **yfirskautast**.'),
+    p('Gr 937–940', 'Vöðvarnir sex: **VI** stýrir hliðlæga beina, **IV** efri skávöðva og **III** öllum hinum.'),
+    p('Gu 627', 'Rof á **sjóntaug**: eitt auga blint. **Víxl**: ytri helmingar hverfa. **Sjónbraut**: gagnstæður helmingur hverfur á báðum.'),
+  ], ru: p('Gu 612, 613', 'Stafir losa **mest boðefni í myrkri**. Ljósið slekkur á þeim, öfugt við flesta aðra skynnema.') },
   { k: 'melting', kj: 'Matnum er sundrað þangað til bitarnir komast í gegnum þarmavegginn. Næstum allt það gerist í smáþörmum.', p: [
     p('Gu 789', 'Í munni byrjar **munnvatnsamýlasi** á sterkju og klýfur hana í maltósa og stuttar keðjur.'),
     p('Gu 777, 778', 'Í maga losa **veggfrumur** saltsýru og innri þátt, en **höfuðfrumur** pepsínógen. Sýran virkjar það í **pepsín**.'),
