@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
 import { Ahrifakort, hornAhrifa } from '../lyfin/Ferdin'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
@@ -32,21 +33,21 @@ export default function Heilkenni({ heim }: { heim: () => void }) {
   else if (!q) {
     const B = s.breytt!, b = B[v]
     sena = <Heilar key={`${ham}b`} v={nu ? 1 : 0} l={[]} p={TOMT} />
-    blad = <><h2>{BREYTT}</h2><p className="meginmal">Þekkingin breytist hratt. Veldu atriði og sjáðu hvað rannsóknir segja nú.</p>{val(B, v, (n) => { setV(n); setNu(false) })}
-      <dl className="breytt meginmal"><dt>Áður haldið</dt><dd>{b.adur}</dd>{nu && <><dt>Nú</dt><dd aria-live="polite">{b.nu} <H b={b.b} r={b.r} /></dd></>}</dl>
+    blad = <><h2>{BREYTT}</h2><Mal>Þekkingin breytist hratt. Veldu atriði og sjáðu hvað rannsóknir segja nú.</Mal>{val(B, v, (n) => { setV(n); setNu(false) })}
+      <Mal key={v} sem="div"><dl className="breytt"><dt>Áður haldið</dt><dd>{b.adur}</dd>{nu && <><dt>Nú</dt><dd aria-live="polite">{b.nu} <H b={b.b} r={b.r} /></dd></>}</dl></Mal>
       {nu ? <Vissumerki v={b.vissa} /> : <div className="takkar"><button type="button" className="adal" onClick={() => setNu(true)}>Hvað segja rannsóknir nú?</button></div>}</>
   } else {
     const K = q.kostir, k = K?.[v], a = q.stadir?.find((x) => x.id === st), p = q.stilling ?? TOMT, vissa = k?.vissa ?? q.vissa, L = q.leikur ? hlutur(ham, q.leikur) : null
     if (q.stadir) { horn = hornAhrifa(ham, st); sena = <Ahrifakort key={ham} lyf={ham} medLyfi kyrrt valid={st} onVelja={setSt} /> }
     else { const S = hlutur(ham, q.sena!); sena = <S key={ham + q.sena + i} v={v} l={l} p={p} /> }
     const t = a?.med ?? q
-    blad = <>{vissa && <Vissumerki v={vissa} />}<h2>{t.h}</h2><p className="meginmal">{t.x} <H b={t.b} r={t.r} /></p>
+    blad = <>{vissa && <Vissumerki v={vissa} />}<h2>{t.h}</h2><Mal>{t.x} <H b={t.b} r={t.r} /></Mal>
       {q.stadir && <div className="valkostir i-rod">{q.stadir.map((x) => <button key={x.id} type="button" aria-pressed={x.id === st} onClick={() => setSt(x.id === st ? null : x.id)}>{x.n}</button>)}</div>}
       {K && (q.sledi ? <label className="styrkur"><span>{k!.n}</span><input type="range" min={0} max={K.length - 1} step={1} value={v} onChange={(e) => setV(+e.target.value)} aria-label={q.sledi} aria-valuetext={k!.n} /></label> : val(K, v, setV))}
-      {k && <p className="meginmal" aria-live="polite">{k.h && <b>{k.h}. </b>}{k.x} <H b={k.b} r={k.r} /></p>}
+      {k && <div aria-live="polite"><Mal>{k.h && <b>{k.h}. </b>}{k.x} <H b={k.b} r={k.r} /></Mal></div>}
       {L && <Suspense fallback={null}><L v={v} l={l} setjaL={setL} p={p} /></Suspense>}
       {q.lykill && <ul className="lykill i-rod">{q.lykill.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul>}
-      {q.hlekkir && <p className="smatt">{q.hlekkir.map(([til, n], j) => <span key={til}>{j > 0 && ' · '}<a href={til}>{n}</a></span>)}</p>}{q.smatt && <p className="smatt">{q.smatt}</p>}</>
+      {q.hlekkir && <p className="smatt">{q.hlekkir.map(([til, n], j) => <span key={til}>{j > 0 && ' · '}<a href={til}>{n}</a></span>)}</p>}{q.smatt && <Mal className="smatt">{q.smatt}</Mal>}</>
   }
   if (s) {
     const j = HEILKENNI.indexOf(s), naest = HEILKENNI[j + 1]
