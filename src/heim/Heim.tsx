@@ -28,7 +28,7 @@ const FOKUS: Record<string, Horn> = {
   himna: { fra: [0.4, 2.6, 1.1], a: [0, 2.4, 0.4] },
   fruman: { fra: [0.4, 2.6, 1.1], a: [0, 2.4, 0.4] },
   frumuskipting: { fra: [0.4, 2.6, 1.1], a: [0, 2.4, 0.4] },
-  'stod-samdrattur': { fra: [2.6, 3.2, 3.2], a: [1.95, 2.9, -0.2] },
+  'stod-samdrattur': { fra: [2.6, 3.2, 3.2], a: [1.95, 2.9, -0.2] }, 'stod-kraftur': { fra: [3.6, 2.6, 4.4], a: [2.1, 2.2, -0.2] },
 }
 const einfalt = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/þ/g, 'th').replace(/ð/g, 'd').replace(/æ/g, 'ae')
 

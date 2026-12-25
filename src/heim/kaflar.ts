@@ -46,9 +46,13 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
 export const STODKAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   { hopur: 'Vöðvar', k: [
     { slod: 'stod-samdrattur', nafn: 'Vöðvasamdráttur', x: 'Frá taugaboði að togi: sarkómerinn, mýósín, kalk og ATP', hluti: ['v_upphandleggur'], leit: 'sarkómer aktín mýósín taugavöðvamót asetýlkólín kippur stífkrampi líkstirðnun bótox kúrare' },
+    { slod: 'stod-kraftur', nafn: 'Kraftur', x: 'Lyftu lóði, kveiktu á hreyfieiningum og hlustaðu á nemana', hluti: ['v_upphandleggur', 'v_framhandleggur'], leit: 'vogarstöng tvíhöfði þríhöfði hreyfieining harðsperrur vöðvaspóla golgi sléttur vöðvi hjartavöðvi teygjuviðbragð' },
   ] },
 ]
 export const ALLIR_KAFLAR = [...KAFLAR, ...STODKAFLAR].flatMap((h) => h.k)
 /** Kafli hvers svæðis á stoðkerfislíkamanum. */
-export const SLOD_SVAEDIS: Record<string, string> = Object.fromEntries(['v_hofud', 'v_brjost', 'v_kvidur', 'v_bak', 'v_oxl', 'v_upphandleggur', 'v_framhandleggur', 'v_rass', 'v_laeri', 'v_kalfi'].map((n) => [n, 'stod-samdrattur']))
+export const SLOD_SVAEDIS: Record<string, string> = {
+  v_hofud: 'stod-samdrattur', v_brjost: 'stod-samdrattur', v_kvidur: 'stod-samdrattur', v_bak: 'stod-samdrattur', v_rass: 'stod-samdrattur', v_laeri: 'stod-samdrattur', v_kalfi: 'stod-samdrattur',
+  v_oxl: 'stod-kraftur', v_upphandleggur: 'stod-kraftur', v_framhandleggur: 'stod-kraftur',
+}
 export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'sogaedar', milta: 'sogaedar', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'aexlun', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'melting', smatharmar: 'melting', ristill: 'melting', lifur: 'lifur' }

@@ -31,12 +31,14 @@ export const SAEKJA: Record<string, Kafli> = {
   vefir: () => import('../vefir/Vefir'),
   hudin: () => import('../hudin/Hudin'),
   'stod-samdrattur': () => import('../stodkerfi/samdrattur/Samdrattur'),
+  'stod-kraftur': () => import('../stodkerfi/kraftur/Kraftur'),
 }
 /** Líkönin sem fyrsti flipi hvers kafla notar. */
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
 const LIKON: Record<string, string[]> = {
   grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'],
   melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], fruman: ['fruma'], vefir: ['vefjakubbar'],
+  'stod-kraftur': ['stod-armur'],
 }
 const buid = new Set<string>()
 /** Líkaminn á Stoðkerfisflipanum. */

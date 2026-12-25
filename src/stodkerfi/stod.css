@@ -1,3 +1,6 @@
 /* Stoðkerfið */
 .linagraf { width: 100%; height: auto; overflow: visible; display: block; } .linagraf.draganlegt { cursor: ew-resize; touch-action: none; }
 .linagraf text { fill: #d9bcb6; font: 13px var(--titill); } .linagraf .as { fill: none; stroke: #8d6f6c; stroke-width: 1.5; } .linagraf .lina { fill: none; stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; } .linagraf circle { fill: #ffc45a; stroke: #1a0a10; stroke-width: 2; } .linagraf .svaedi { fill: rgba(255,196,90,.13); }
+.stadreyndir { display: grid; gap: 12px; margin: 0; } .stadreyndir dt { font: 700 18px/1.25 var(--titill); } .stadreyndir dd { margin: 3px 0 0; }
+/* Lægra spjald á síma þar sem bæði sena og lifandi rit þurfa pláss. */
+@media (max-width: 760px) { .leiksvid:has(.rit[aria-label^='Kraftur vöðvans yfir'], .rit[aria-label^='Taugaboð frá Ia']) .blad { max-height: 40dvh; } }
