@@ -127,6 +127,22 @@ if vill('mirtazapin'):
 if vill('metotrexat'):
     # Díhýdrófólatredúktasi úr mönnum (1U72) með metótrexati í virka setinu. Hjálparefnið NADPH í næsta vasa er sleppt svo lyfið sjáist.
     A = [a for a in lesa('1U72.pdb') if a[2] == 'A' and (a[5] or a[1] == 'MTX')]; gera('metotrexat', A, lambda a: a[1] == 'MTX', himna=False, skali=1.45, fram=0.5, auka=-20)
+if vill('adalimumab'):
+    # TNF úr mönnum (þrennd, 1TNF) með Fab-armi adalímúmabs (3WD5) lagðan á hverja einingu. TNF-viðtaki 1 er sóttur í 7KPB og lagður á sama TNF.
+    ca = lambda B: {a[3]: np.array(a[6]) for a in B if a[0] == 'CA'}; kj = lambda B, c: [a for a in B if a[2] in c]
+    def ofan(B, par):
+        P, Q = [], []
+        for x, y in par: u, v = ca(x), ca(y); n = sorted(set(u) & set(v)); P += [u[k] for k in n]; Q += [v[k] for k in n]
+        P, Q = np.array(P), np.array(Q); ro, t = kabsch(P, Q); return med(B, X(B) @ ro + t), round(float(np.sqrt(((P @ ro + t - Q) ** 2).sum(1).mean())), 2)
+    T, A, K = [[a for a in lesa(f) if a[5]] for f in ('1TNF.pdb', '3WD5.pdb', '7KPB.pdb')]; F = [ofan(kj(A, 'LH'), [(kj(A, 'A'), kj(T, c))]) for c in 'ABC']; print('FAB', [f[1] for f in F])
+    vt = kj(K, 'E'); naer = sorted('ABC', key=lambda c: np.linalg.norm(X(kj(K, c))[:, None] - X(vt)[None, ::5], axis=2).min(0).mean())[:2]; V = sorted([ofan(vt, [(kj(K, naer[0]), kj(T, p)), (kj(K, naer[1]), kj(T, q))]) for p, q in ('AB', 'BA', 'BC', 'CB', 'CA', 'AC')], key=lambda v: v[1])[:3]; print('VIDTAKI', [v[1] for v in V])
+    m = X(T).mean(0); fm = [X(f[0]).mean(0) for f in F]; as_ = snid(np.cross(fm[1] - fm[0], fm[2] - fm[0])); hali = lambda v: X(v)[-60:].mean(0) - m
+    if hali(V[0][0]) @ as_ > 0: as_ = -as_          # himnuendi viðtakans vísar niður
+    e1 = hali(V[0][0]); e1 = snid(e1 - as_ * (e1 @ as_)); B3 = np.stack([e1, as_, np.cross(e1, as_)], 1); g = lambda B: med(B, (X(B) - m) @ B3)
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    for n, B, v in [('tnf', T, 16000)] + [(f'fab{k}', F[k][0], 9000) for k in range(3)] + [(f'vidtaki{k}', V[k][0], 5000) for k in range(3)]:
+        B = g(B); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2), 'hali', P[-60:].mean(0).round(2)); yfirbord(n, B, v, h=1.2)
+    print('SKARAST', [int((np.linalg.norm(X(f[0])[:, None] - X(V[0][0])[None, ::3], axis=2).min(1) < 2.5).sum()) for f in F], 'atóm í Fab lenda á viðtaka'); vista(os.path.abspath('likon/mark-adalimumab.glb'))
 if vill('litium'):
     # Inósítólmónófosfatasi úr mönnum (4AS4), tvíliða, með magnesíumjónum og fosfati. Litíum er sett á magnesíumstað II þar sem kjarnsegulgreining sýndi að það binst (Asp90, Asp93 og Asp220).
     A = [a for a in lesa('4AS4.pdb') if a[5] or (a[1] == 'MG' and a[2] == 'A' and str(a[3]) == '502')]; A = [a if a[5] else ('LI', 'LI', a[2], a[3], 'LI') + tuple(a[5:]) for a in A]; gera('litium', A, lambda a: a[1] == 'LI', himna=False, skali=1.0, fram=0.8, auka=0)

@@ -27,9 +27,9 @@ const Texti = ({ x, b, r }: { x: Butar; b?: string; r?: string[] }) => typeof x 
 const Kedja = ({ k }: { k: string[] }) => <ol className="kedja">{k.map((x) => <li key={x}>{x}</li>)}</ol>
 const Rofi = ({ st, heiti = ['Án lyfs', 'Með lyfi'] }: { st: Stada; heiti?: [string, string] }) => <div className="takkar" role="group" aria-label="Lyf">{heiti.map((n, i) => <button key={n} type="button" aria-pressed={st.lyf === !!i} onClick={() => st.setLyf(!!i)}>{n}</button>)}</div>
 const Valkostir = ({ v, nu, velja, flokkur = '' }: { v: { id: string; n: string }[]; nu?: string; velja: (id: string, i: number) => void; flokkur?: string }) => <div className={`valkostir i-rod ${flokkur}`}>{v.map((y, i) => <button key={y.id} type="button" aria-pressed={y.id === nu} onClick={() => velja(y.id, i)}>{y.n}</button>)}</div>
-function Sledi({ eining, gildi, setGildi }: { eining: 'klukka' | 'vika'; gildi: number; setGildi: (n: number) => void }) {
-  const kl = eining === 'klukka'
-  return <label className="styrkur"><span>{kl ? `Klukkan ${Math.floor(8 + gildi)}:${gildi % 1 ? '30' : '00'}` : `Vika ${gildi.toFixed(1).replace('.', ',')}`}</span><input type="range" min={0} max={kl ? 15.5 : 6} step={kl ? 0.5 : 0.1} value={gildi} onChange={(e) => setGildi(+e.target.value)} aria-label={kl ? 'Tími dags' : 'Vikur frá byrjun'} /></label>
+function Sledi({ eining, max = 6, gildi, setGildi }: { eining: 'klukka' | 'vika'; max?: number; gildi: number; setGildi: (n: number) => void }) {
+  const kl = eining === 'klukka', heil = max > 12
+  return <label className="styrkur"><span>{kl ? `Klukkan ${Math.floor(8 + gildi)}:${gildi % 1 ? '30' : '00'}` : `Vika ${gildi.toFixed(heil ? 0 : 1).replace('.', ',')}`}</span><input type="range" min={0} max={kl ? 15.5 : max} step={kl ? 0.5 : heil ? 1 : 0.1} value={gildi} onChange={(e) => setGildi(+e.target.value)} aria-label={kl ? 'Tími dags' : 'Vikur frá byrjun'} /></label>
 }
 
 /** Skref með texta og senu: próteinið, vefurinn, hitinn, verkurinn og tímasleðinn. */
@@ -42,7 +42,7 @@ function vefur(st: Stada, s: Skref): Syn {
     {h && <h2>{h}</h2>}{efst && rofi}{s.ked && <Kedja k={l.kedjur![s.ked][lyf ? 1 : 0]} />}
     {x && <p className="meginmal"><Texti x={x} b={b} r={r} /></p>}{s.meira && <p className="meginmal"><Texti x={s.meira} /></p>}{!efst && rofi}
     {Hluti && <Suspense fallback={null}><Hluti gildi={gildi} lyf={lyf} k={k} id={l.id} /></Suspense>}
-    {s.timi && <Sledi eining={s.timi.eining} gildi={gildi} setGildi={st.setGildi} />}
+    {s.timi && <Sledi eining={s.timi.eining} max={s.timi.max} gildi={gildi} setGildi={st.setGildi} />}
     {s.endurtaka && <div className="takkar"><button type="button" onClick={st.senda}>Senda boð aftur</button></div>}
     {s.lykill && <ul className="lykill i-rod">{s.lykill.filter(([, , a]) => lyf || !a?.medLyfi).map(([c, n, a]) => <li key={n}><i style={{ background: c, ...(a?.tigull && { transform: 'rotate(45deg)', borderRadius: 2 }) }} />{n}</li>)}</ul>}
     {s.smatt && <p className="smatt"><Texti x={s.smatt} /></p>}

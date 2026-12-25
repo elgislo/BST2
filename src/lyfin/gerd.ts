@@ -9,8 +9,8 @@ import type { MarkStill } from './Mark'
 export type Butar = string | [string, string[]][]
 /** Líffæri sem lýsist upp á líkamanum. */
 export interface Lysa { id: string; texti: string; hlid: number }
-/** Sleði yfir tíma. Hvert bil gildir frá fra og að því næsta. */
-export interface Timi { eining: 'klukka' | 'vika'; bil: { fra: number; x?: string; r?: string[]; lysa: Lysa[] }[] }
+/** Sleði yfir tíma. Hvert bil gildir frá fra og að því næsta. max er síðasta vikan, annars 6. */
+export interface Timi { eining: 'klukka' | 'vika'; max?: number; bil: { fra: number; x?: string; r?: string[]; lysa: Lysa[] }[] }
 /**
  * Eitt skref á leið lyfsins. g ræður sniðinu:
  * ferd er ferðin um líkamann, heili brautirnar (brautir), mark próteinið (mark), vefur sena úr vefir/<id>.tsx,
