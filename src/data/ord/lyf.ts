@@ -227,5 +227,10 @@ export default [
   w('β2-viðtaki', 'β2-viðtak:ki, β2, β2-viðtökum', 'Viðtaki fyrir adrenalín í berkjum, æðum, lifur og vöðvum. Þegar kveikt er á honum slakna sléttir vöðvar og sykur losnar úr lifrinni.', 'RD 199'),
   w('Betablokki', 'betablokk:ki', 'Lyf sem sest í β-viðtaka án þess að kveikja á þeim. Adrenalín kemst þá ekki að og hjartað slær hægar.', 'RD 210'),
   w('Æðaæxli', 'æðaæxl:hk', 'Góðkynja hnúður úr æðafrumum. Á ungbörnum vex hann fyrstu mánuðina og hjaðnar svo yfirleitt af sjálfu sér.', 'RD 212'),
+  w('NPC1L1', 'NPC1L1', 'Flutningsprótín á yfirborði þarmafrumna. Það dregur kólesteról úr fæðunni inn í frumuna og er markið sem ezetimíb lokar.', 'RD 316'),
+  w('LDL', 'LDL, LDL-kólesteról, LDL-kólesteróli, LDL-kólesteróls', 'Fitukorn sem ber mest af kólesterólinu um blóðið. Þegar of mikið er af því sest kólesteról í slagæðaveggi.', '491, 492'),
+  w('Burstarönd', 'burstarönd, burstaröndinni, burstarandar, burstaröndin', 'Þéttur skógur af örsmáum totum á þeirri hlið þarmafrumunnar sem snýr að þarmaholinu. Þær margfalda yfirborðið.', 'Gu 791, 796'),
+  w('Plöntusteról', 'plöntusteról:hk', 'Steról úr jurtum, lík kólesteróli. Þau frásogast illa og ezetimíb minnkar upptöku þeirra líka.', 'GG 903; RD 316'),
+  w('Glúkúróníð', 'glúkúróníð:hk', 'Sykrusameind sem líkaminn tengir við lyf og önnur efni. Oftast gerir það efnið óvirkt, en glúkúróníð ezetimíbs verkar áfram.', 'GG 904'),
   w('Góðkynja skjálfti', 'góðkynja skjálfti, góðkynja skjálfta, góðkynja skjálftinn, góðkynja skjálftann, góðkynja skjálftanum', 'Taktfastur titringur, oftast í höndum, sem versnar við áreynslu og geðshræringu. Hann er ættgengur og ekki Parkinsonsveiki.', 'RD 212'),
 ]

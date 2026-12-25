@@ -1022,3 +1022,6 @@ if vill('propranolol'):
     # Beta2-viðtaki úr mönnum með própranólóli (SNP), 6PS5. T4-lýsósím (1002 til 1161) úr tilrauninni er tekið burt. Lega í himnu eftir 7DHI í OPM.
     B = [a for a in upp(lesa('opm_7dhi.pdb')) if a[2] == 'R' and a[5]]; A = [a for a in lesa('6PS5.cif') if (a[2] == 'A' and a[5] and int(a[3]) < 1000) or a[1] == 'SNP']
     gera('propranolol', leggja(A, B), lambda a: a[1] == 'SNP', hyrn=22000, auka=-80)
+if vill('ezetimib'):
+    # NPC1L1 úr mönnum með ezetimíbi (H56) í sterólskynjaranum, 7DFZ. Legan í himnu kemur beint úr OPM.
+    A = [a for a in upp(lesa('opm_7dfz.pdb')) if a[5] or a[1] == 'H56']; gera('ezetimib', A, lambda a: a[1] == 'H56', hyrn=26000, fram=0.6, auka=0)
