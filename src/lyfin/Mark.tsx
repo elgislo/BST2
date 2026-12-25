@@ -24,6 +24,8 @@ export interface MarkStill {
   fylgd?: boolean
   /** Litir jóna og sameinda sem fara saman í hverri ferð (samferja). */
   farmur?: string[]
+  /** Litur kolefnis í lyfinu ef sá venjulegi er of líkur öðru á myndinni. */
+  kol?: string
 }
 const SAMEINDIR = import.meta.glob<{ default: { lyf: Sameind; vasi: P3; kassi: [P3, P3] } }>('../data/mork/*.json', { eager: true })
 const lerp = THREE.MathUtils.lerp
@@ -40,7 +42,7 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
   })
   return <group position={[0.8, m.y ?? 0, 0]} scale={m.skali}>
     {m.teg !== 'nemi' && <group ref={w}><mesh geometry={g.mark} material={e} raycast={() => null} /><mesh geometry={g.mark_flotur} raycast={() => null}><Flotur c={c} /></mesh></group>}
-    <group ref={s}>{m.teg === 'asetyl' ? <Asetyl m={D.lyf} T={T} lyf={lyf} /> : <Lyfjasameind m={D.lyf} r={0.075} />}</group>
+    <group ref={s}>{m.teg === 'asetyl' ? <Asetyl m={D.lyf} T={T} lyf={lyf} /> : <Lyfjasameind m={D.lyf} r={0.075} kol={m.kol} />}</group>
     {m.himna && <Himna r={5.4 / m.skali} gat={m.himna} h={0.9} />}
     {m.teg === 'asetyl' && g.heme && <mesh geometry={g.heme} raycast={() => null}><meshPhysicalMaterial color="#e2483a" roughness={0.35} clearcoat={0.6} emissive="#e2483a" emissiveIntensity={0.2} /></mesh>}
     {(m.teg === 'ensim' || m.teg === 'asetyl') && <Hvarf m={m} V={V} L={L} />}

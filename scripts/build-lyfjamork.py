@@ -173,6 +173,21 @@ if vill('tosilizumab'):
     for n, B, oo, RR, h in [('gpa', v('A'), o, R, 11000), ('gpb', v('E'), o, R, 11000), ('ra', v('C'), o, R, 7000), ('rb', v('G'), o, R, 7000), ('il6a', v('D'), o, R, 5000), ('il6b', v('H'), o, R, 5000), ('fab', Fb, o, R, 9000), ('crp', U, mu, W.T, 12000)]:
         B = med(B, (X(B) - oo) @ RR); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, h, h=1.2)
     vista(os.path.abspath('likon/mark-tosilizumab.glb'))
+if vill('selekoxib'):
+    # COX-2 (mús) með selekoxíbi, heil eining í sömu stöðu og önnur ensím.
+    A = [a for a in lesa('3LN1.pdb') if a[2] == 'A']; er = lambda a: a[1] == 'CEL'
+    gera('selekoxib', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=24000, fram=0.4, auka=30, skali=1.2)
+if vill('coxvasi'):
+    # Nærmynd af vasanum í COX-2 (3LN1) og COX-1 (3N8Y, sauðfé) í sömu stöðu. Skurðurinn liggur í gegnum lyfið, hliðarvasann og sætið þar sem valín (COX-2) eða ísóleucín (COX-1) er.
+    B = [a for a in lesa('3LN1.pdb') if a[2] == 'A']; O = [a for a in lesa('3N8Y.pdb') if a[2] == 'B' and a[5]]; O = leggja(O, [a for a in B if a[5]])
+    l = [a for a in B if a[1] == 'CEL']; at = lambda A, r, n: np.array([a[6] for a in A if a[5] and a[3] == r and a[0] == n][0]); s = [np.array(a[6]) for a in l if a[4] == 'S'][0]; c = X(l).mean(0)
+    print([(r, [a[1] for a in B if a[3] == r and a[0] == 'CA']) for r in (106, 371, 499, 509, 516)], [(r, [a[1] for a in O if a[3] == r and a[0] == 'CA']) for r in (120, 385, 513, 523, 530)])
+    y = at(B, 371, 'CA') - at(B, 106, 'CA'); z = np.cross(s - c, y); z /= np.linalg.norm(z); y -= z * (y @ z); y /= np.linalg.norm(y); x = np.cross(y, z); R = np.stack([x, y, z], 1)
+    n = lambda A: med(A, (X(A) - c) @ R); B, O, l = n(B), n(O), n(l); hreint(); D, C = bpy.data, bpy.context; S = 1 / 4.6
+    naer = lambda A: [a for a in A if a[5] and math.hypot(a[6][0], a[6][1]) < 15 and abs(a[6][2]) < 9]; ut = {'lyf': sameind(l)}
+    for nafn, A, r in (('cox2', B, 509), ('cox1', O, 523)):
+        yfirbord(nafn, naer(A), 16000, sker=0.6, h=0.6, sig=1.45); h = [a for a in A if a[3] == r and a[5] and a[0] not in ('N', 'C', 'O')]; ut[nafn] = sameind(h); print(nafn, h[0][1], [np.round(np.array(a[6]) * S, 2).tolist() for a in h])
+    vista(os.path.abspath('likon/mark-coxvasi.glb')); json.dump(ut, open('src/data/mork/coxvasi.json', 'w'), separators=(',', ':')); print('BRENNISTEINN', [round(float(q) * S, 2) for q in [a for a in l if a[4] == 'S'][0][6]])
 if vill('kolkisin'):
     # Túbúlín (alfa 1B og beta 2B) með kolkisíni á mótum keðjanna (4O2B, keðjur A og B). Beta-einingin snýr upp, að plúsendanum. Kubbarnir pipa_a og pipa_b eru sama tvennd úr heilli örpíplu (6DPU), í hnitum þar sem x vísar út frá miðju píplunnar og y er lengdarásinn.
     A = [a for a in lesa('4O2B.pdb') if (a[2] in 'AB' and a[5]) or (a[1] == 'LOC' and a[2] == 'B')]; m = {k: X([a for a in A if a[2] == k and a[5]]).mean(0) for k in 'AB'}; y = snid(m['B'] - m['A']); x = snid(np.cross(y, [0.3, 0.5, 0.8])); A = med(A, X(A) @ np.stack([x, y, np.cross(x, y)], 1))
