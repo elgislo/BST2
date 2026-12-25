@@ -4,7 +4,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { useGler } from '../hormon/Ahrif'
-import { Helix, useVef } from '../sjukdomar/Senur'
+import { Helix, useNet, useVef } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
@@ -231,7 +231,53 @@ function Tain({ st }: { st: number }) {
 }
 const ROD = new THREE.Color('#ff3b30')
 
+/* ---------- Minnið: drekinn, stúkan og undirstúkan ---------- */
+const BORKUR = ['ennisblad', 'hreyfiborkur', 'skynborkur', 'hvirfilblad', 'gagnaugablad', 'hnakkablad', 'litliheili', 'bru', 'maenukylfa'], MS = 4.3
+type Kjarni = 'dreki' | 'stuka' | 'undirstuka'
+const KJARNAR: { n: Kjarni; c: string }[] = [{ n: 'dreki', c: '#3fd8c0' }, { n: 'stuka', c: '#ff944d' }, { n: 'undirstuka', c: '#ffcf5a' }]
+const DAUTT = new THREE.Color('#4a4450')
+/** Staður í heilanum, í hnitum líkansins með miðju heilans í núlli. */
+const HS = (x: number, y: number, z: number): P3 => [x * MS, (y - 7) * MS, (z + 0.08) * MS]
+const DREKAR: P3[] = [HS(0.27, 6.87, -0.08), HS(-0.27, 6.87, -0.08)], STUKUR: P3[] = [HS(0.1, 7.04, -0.1), HS(-0.1, 7.04, -0.1)]
+/** Staðir í berkinum þar sem minningar festast. */
+const FAST = Array.from({ length: 80 }, (_, i): P3 => { const a = Math.acos(1 - 2 * (0.08 + 0.5 * slembi(i, 91))), b = slembi(i, 92) * 6.283; return HS(0.5 * Math.sin(a) * Math.cos(b), 7.02 + 0.44 * Math.cos(a), -0.1 + 0.66 * Math.sin(a) * Math.sin(b)) })
+function Minnid({ st }: { st: number }) {
+  const mjor = useMjor(), v = useVaegi(st), net = useNet('heili'), gler = useGler('#b9a4e8', 0.45)
+  const efni = useMemo(() => KJARNAR.map(({ c }) => new THREE.MeshPhysicalMaterial({ color: c, emissive: c, emissiveIntensity: 0.3, roughness: 0.45, clearcoat: 0.4 })), []), litir = useMemo(() => KJARNAR.map(({ c }) => new THREE.Color(c)), [])
+  useFrame(({ clock }) => {
+    const p = 0.5 + 0.5 * Math.sin(clock.elapsedTime * 2.4), a = v.a.current, b = v.b.current, c = v.c.current
+    // Drekinn slokknar í óminni. Stúka og undirstúka visna við B1-skort.
+    const dautt = [0.6 * b + 0.15 * c, 0, 0.85 * c], ljos = [a * (0.35 + 0.4 * p) + 0.04 * b + 0.25 * c, 0.22 * (1 - c), 0.22 * (1 - c)]
+    dautt[1] = 0.8 * c
+    efni.forEach((m, i) => { m.color.copy(litir[i]).lerp(DAUTT, dautt[i]); m.emissive.copy(m.color); m.emissiveIntensity = ljos[i] })
+  })
+  return (
+    <group position={mjor ? [0, 0.75, 0] : [0.7, 0.25, 0]} scale={mjor ? 0.5 : 1} rotation={[0.08, -0.95, 0]}>
+      <group scale={MS} position={[0, -7 * MS, 0.08 * MS]}>
+        {BORKUR.map((n) => net[n] && <mesh key={n} geometry={net[n]} material={gler} renderOrder={6} raycast={() => null} />)}
+        {KJARNAR.map(({ n }, i) => net[n] && <mesh key={n} geometry={net[n]} material={efni[i]} raycast={() => null} />)}
+      </group>
+      {/* Upplifun kemur að framan, fer í drekann og festist svo í berkinum. */}
+      <Agnir n={70} litur="#ffe07a" ljos={1} r={0.075} f={(i, t, o) => {
+        const w = v.b.current, c = v.c.current, u = (slembi(i, 70) + t * 0.11) % 1, d = DREKAR[i % 2], s = STUKUR[i % 2], m = FAST[i]
+        const inn: P3 = [(slembi(i, 71) - 0.5) * 2.6, (slembi(i, 72) - 0.3) * 1.8, 4]
+        if (u < 0.45) { const q = mjuk(0, 0.45, u); o.position.set(lerp(inn[0], d[0], q), lerp(inn[1], d[1], q), lerp(inn[2], d[2], q)); o.scale.setScalar(Math.min(1, u * 12) * (1 - w * mjuk(0.34, 0.45, u))); return }
+        if (w > 0.5) return false
+        const q = mjuk(0.45, 0.7, u), r = mjuk(0.7, 1, u)
+        o.position.set(lerp(lerp(d[0], s[0], q), m[0], r), lerp(lerp(d[1], s[1], q), m[1], r), lerp(lerp(d[2], s[2], q), m[2], r)); o.scale.setScalar(1 - c * mjuk(0.6, 0.72, u))
+      }} />
+      <Agnir n={80} litur="#ffe07a" ljos={0.8} r={0.07} f={(i, t, o) => { const k = Math.max(0.3 * (i % 3 ? 0 : 1), v.a.current); if (k < 0.03) return false; o.position.set(...FAST[i]); o.scale.setScalar(k * (0.8 + 0.25 * Math.sin(t * 1.6 + i))) }} />
+      <Agnir n={60} litur={ETOH} ljos={0.6} r={0.07} f={(i, t, o) => { if (slembi(i, 80) > v.b.current) return false; const d = DREKAR[i % 2], a = slembi(i, 81) * 6.283 + t * 0.35, r = 0.4 + slembi(i, 82) * 0.8; o.position.set(d[0] + Math.cos(a) * r * 0.7, d[1] + 0.5 * Math.sin(a * 1.3 + i), d[2] + Math.sin(a) * r * 1.4) }} />
+      {!(mjor && st === 2) && <Merki position={DREKAR[0]} hlid={mjor ? 30 : 130} texti={['Dreki', 'Drekinn vistar ekkert', 'Dreki'][st]} flokkur={st === 1 ? 'lina fremst' : 'lina'} />}
+      <Merki position={mjor ? HS(0.1, 7.2, -0.1) : STUKUR[0]} hlid={mjor ? 10 : 50} texti={st === 2 ? 'Frumur deyja í stúku' : 'Stúka'} flokkur={st === 2 ? 'lina fremst' : 'lina daufur'} />
+      {st === 2 && <Merki position={HS(0, mjor ? 6.75 : 6.9, 0.1)} hlid={mjor ? 10 : -120} texti="Og í undirstúku" flokkur="lina fremst" />}
+      {st !== 2 && <Merki position={HS(0.1, 7.42, 0.25)} hlid={mjor ? 0 : -40} texti={st ? 'Engin ný minning' : 'Minningin festist'} flokkur={st ? 'lina fremst' : 'lina'} />}
+    </group>
+  )
+}
+
 export const SENUR_AF: Senulisti = {
+  minnid: { S: Minnid, horn: { fra: [1, 1.2, 14.2], a: [0.5, 0.1, 0] } },
   hradiAf: { S: ({ st }) => <Ferlar st={st} g={FER} />, horn: { fra: [1.4, 1.4, 14.5], a: [0.5, -0.1, 0] } },
   bodin: { S: Bodin, horn: { fra: [1.2, 3, 14.2], a: [0.5, 0, 0] } },
   nidurbrot: { S: ({ st }) => <Nidurbrot st={st} teg="allt" />, horn: { fra: [1.2, 1.6, 14.2], a: [0.5, 0, 0] } },

@@ -9,7 +9,7 @@ const HOFUD: P3 = [0.1, 7.5, 0.4], HJ: P3 = [0.25, 3.8, 0.6], MUNN: P3 = [0.05, 
 const ferd = (heili: string, lengd: string, r: string[]): Stod[] => [
   { ...hjarta(), x: 'Efnið er fituleysanlegt og berst með blóðinu í öll líffæri. Hjartað finnur fyrir því um leið og heilinn.', b: '367' },
   { id: 'heili', n: 'Heili', h: 'Auðveldlega í heilann', x: heili, b: '245', r, vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
-  { id: 'lifur', n: 'Lifur', h: 'Hægt niðurbrot', x: lengd, b: '470', r: ['amklin'], vegur: 'lifurslag', fra: 'virkt', til: 'ovirkt', hlut: 0.5, lif: ['lifur'] },
+  { id: 'lifur', n: 'Lifur', h: 'Hægt niðurbrot', x: lengd, b: '470', r: ['amklin', 'bamfko', 'bamfgf'], vegur: 'lifurslag', fra: 'virkt', til: 'ovirkt', hlut: 0.5, lif: ['lifur'] },
   { id: 'nyru', n: 'Út aftur', h: 'Út með þvagi', x: 'Nýrun skila efninu og niðurbrotsefnum þess smám saman út með þvagi.', b: '505', vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
 ]
 const ferjan = (smatt: string): Skref => ({ t: 'Ferjan', g: 'mark', lykill: [['#ff9ad0', 'Dópamín'], ['#ffd24a', 'Metamfetamín']], smatt, st: [
@@ -42,7 +42,9 @@ const AHRIF: Ahrif[] = [
 ]
 const LANGTIMA: Ahrif[] = [
   { id: 'gedrof', n: 'Geðrof', p: HOFUD, hl: 90, lif: ['heili'], m: 'Ranghugmyndir og raddir', med: { h: 'Óttinn verður raunverulegur', x: 'Fólk heyrir raddir eða trúir að einhver elti það. Oftast gengur þetta yfir þegar notkun hættir. Hjá sumum kemur það aftur eða verður langvinnt.', r: ['amged'] } },
-  { id: 'nidur', n: 'Niðursveiflan', p: [-0.3, 7.1, 0.3], hl: -90, lif: ['heili'], m: 'Depurð, kvíði og svefntruflanir', med: { h: 'Reikningurinn kemur', x: 'Bráð fráhvörf vara oft í sjö til tíu daga. Þeim fylgja depurð, kvíði og truflaður svefn. Væg einkenni geta varað vikum saman. Ef sjálfsvígshugsanir koma: hringdu í 1717 eða 112.', r: ['amklin', 'amfrah'] } },
+  { id: 'nidur', n: 'Niðursveiflan', p: [-0.3, 7.1, 0.3], hl: -90, lif: ['heili'], m: 'Depurð, kvíði og svefntruflanir', med: { h: 'Reikningurinn kemur', x: 'Fyrst kemur oft langur og djúpur svefn og mikið hungur. Svo taka við depurð, kvíði og truflaður svefn, oft í sjö til tíu daga. Væg einkenni geta varað vikum saman. Ef sjálfsvígshugsanir koma: hringdu í 1717 eða 112.', r: ['amklin', 'amfrah', 'bamfrd'] } },
+  { id: 'hud', n: 'Húð', p: [-0.95, 2.6, 0.35], hl: -90, sv: 'blettur', blettur: 0.25, m: 'Sár sem gróa ekki', med: { h: 'Pöddur sem eru ekki til', x: 'Sumum finnst eitthvað skríða undir húðinni. Fólk klórar og plokkar húðina aftur og aftur og fær sár.', r: ['bamfme', 'bamfgf'] } },
+  { id: 'aedar', n: 'Æðar', p: [0.1, 2, 0.4], hl: -90, sv: 'aedar', m: 'Bólga í slagæðum', med: { h: 'Æðaveggurinn getur drepist', x: 'Litlar og meðalstórar slagæðar geta bólgnað og veggurinn dáið. Það getur skaðað mörg líffæri.', r: ['bamfgf'] } },
   { id: 'parkinson', n: 'Hreyfistjórn', p: [0.12, 6.95, 0.1], hl: 90, lif: ['heili'], m: 'Aukin hætta á parkinsonsveiki', med: { h: 'Sömu dópamínbrautir', x: 'Í rannsókn frá Utah var parkinsonsveiki nærri þrisvar sinnum algengari hjá þeim sem höfðu misnotað þessi efni. Slíkt sýnir tengsl en sannar ekki orsök.', b: '262', r: ['ampark', 'amkish'] } },
   { id: 'hjarta', n: 'Hjarta', p: HJ, hl: 90, lif: ['hjarta'], m: 'Hjartabilun', med: { h: 'Hjartað víkkar og veikist', x: 'Þetta kemur líka fyrir ungt fólk. Sumir ná bata ef þeir hætta áður en ör myndast í vöðvanum.', b: '363', r: ['amhj', 'amhjb'] } },
   { id: 'munnur', n: 'Tennur', p: MUNN, hl: -90, sv: 'blettur', blettur: 0.2, m: 'Tannáta og bólgið tannhold', med: { h: 'Tennur skemmast hratt', x: 'Tannáta og bólga í tannholdi eru algengari hjá þeim sem nota metamfetamín. Munnþurrkur, sykur og lítil tannhirða leggjast á eitt.', b: '482', r: ['amtonn', 'amtonnb', 'ammunn'] } },
@@ -54,7 +56,8 @@ const BRAD: Ahrif[] = [
   { id: 'krampi', n: 'Krampar og æsingur', p: [-0.35, 7.1, 0.3], hl: -90, lif: ['heili'], m: 'Krampar, ofsahræðsla', med: { h: 'Heilinn er ofurörvaður', x: 'Of mikið af efninu getur valdið krömpum, ofsahræðslu og ranghugmyndum. Talaðu rólega, hafðu hljótt í kring og hringdu í 112.', r: ['am42', 'amged'] } },
 ]
 const TOLUR: Vara['tolur'] = [
-  { id: 'gedrof', n: 'Geðrofseinkenni', p: HOFUD, lyf: 40, hopur: 'Fólk sem notar metamfetamín. Yfirlitsgrein nefnir allt að 40%.', rh: ['amged'], h: 'Allt að fjórir af hverjum tíu', x: 'Hættan eykst með tíðari notkun. Sambærileg tala fyrir amfetamín fannst ekki.', r: ['amged'], yfir: 'Oftast hverfa einkennin þegar notkun hættir. Þau geta þó komið aftur ef byrjað er á ný.', ry: ['amged'] },
+  { id: 'fikn', n: 'Fíkn', p: HOFUD, lyf: 15, tala: '10 til 15 af 100', hopur: 'Áætlun úr kennslubók fyrir fólk sem notar amfetamín. Myndin sýnir hærri töluna.', rh: ['bamfrd'], h: 'Allt að einn af hverjum sjö ánetjast', x: 'Þol myndast hratt gegn vímunni og fólk tekur meira. Þá koma oft lotur þar sem hvorki er sofið né borðað.', r: ['bamfrd', 'bamfme'] },
+  { id: 'gedrof', n: 'Geðrofseinkenni', p: HOFUD, lyf: 40, hopur: 'Fólk sem notar metamfetamín. Yfirlitsgrein nefnir allt að 40%.', rh: ['amged'], h: 'Allt að fjórir af hverjum tíu', x: 'Hættan eykst með tíðari notkun. Hjá þeim sem voru háðir efninu fundu rannsóknir 26 til 46%. Sambærileg tala fyrir amfetamín fannst ekki.', r: ['amged', 'bamfme'], yfir: 'Oftast hverfa einkennin þegar notkun hættir. Þau geta þó komið aftur ef byrjað er á ný.', ry: ['amged'] },
   { id: 'tannhold', n: 'Tannholdsbólga', p: MUNN, lyf: 55, hopur: 'Bandarísk könnun meðal fólks á aldrinum 30 til 64 ára sem hafði notað metamfetamín að staðaldri.', rh: ['amtonnb'], h: 'Meira en helmingur með tannholdssjúkdóm', x: 'Um 12 af hverjum 100 voru með hann á alvarlegu stigi. Þá getur beinið undir tönnunum eyðst.', b: '482', r: ['amtonnb'], alv: true },
   { id: 'tannata', n: 'Tannáta', p: MUNN, lyf: 37, hopur: 'Sama könnun. Skemmdir sem enginn hafði gert við.', rh: ['amtonnb'], h: 'Rúmur þriðjungur með ómeðhöndlaðar skemmdir', x: 'Hlutfallið var hærra en hjá þeim sem höfðu aldrei notað efnið.', r: ['amtonnb'], alv: true },
 ]
@@ -62,13 +65,13 @@ const TOLUR: Vara['tolur'] = [
 /* ---------- Vörurnar ---------- */
 const amf: Vara = {
   id: 'amfetamin', n: 'Amfetamín',
-  ferd: ferd('Fituleysanleg efni komast yfir blóð-heila-þröskuldinn. Amfetamín er eitt þeirra.', 'Lifrin brýtur aðeins hluta efnisins niður. Það er því lengi í líkamanum og áhrifin vara í marga klukkutíma.', []),
+  ferd: ferd('Fituleysanleg efni komast yfir blóð-heila-þröskuldinn. Amfetamín er eitt þeirra.', 'Lifrin brýtur hluta efnisins niður en hitt fer óbreytt út með þvagi. Um 12 klukkutíma tekur að helminga magnið, svo áhrifin vara lengi.', []),
   skref: [{ t: 'Ferðin', g: 'ferd' }, ferjan('Dópamínferja úr ávaxtaflugu með metamfetamíni, skorin í tvennt. Amfetamín sest í sama vasa. Dexamfetamín er líka notað sem lyf við ADHD undir eftirliti læknis.'), TAUGAENDI, HITINN, HJARTAD, ...LOK],
   ahrif: AHRIF, langt: LANGTIMA, brad: BRAD, tolur: TOLUR,
 }
 const met: Vara = {
   id: 'metamfetamin', n: 'Metamfetamín',
-  ferd: ferd('Metamfetamín nær hámarki í heilanum á um níu mínútum. Kókaín fer hratt út aftur en metamfetamín situr lengi eftir og dreifist um allan heilann.', 'Um tíu klukkutíma tekur að helminga magnið í líkamanum. Áhrifin vara því miklu lengur en af kókaíni.', ['ampet']),
+  ferd: ferd('Metamfetamín nær hámarki í heilanum á um níu mínútum. Kókaín fer hratt út aftur en metamfetamín situr lengi eftir og dreifist um allan heilann.', 'Um 10 til 12 klukkutíma tekur að helminga magnið í líkamanum. Áhrifin vara því miklu lengur en af kókaíni.', ['ampet']),
   skref: [{ t: 'Ferðin', g: 'ferd' }, ferjan('Raunveruleg bygging dópamínferju úr ávaxtaflugu með metamfetamíni, skorin í tvennt. Ferjan í mönnum er náskyld. Ferð dópamínsins er einfölduð.'), TAUGAENDI, HITINN, HJARTAD, TENNURNAR, ...LOK],
   ahrif: AHRIF, langt: LANGTIMA, brad: BRAD, tolur: TOLUR,
 }

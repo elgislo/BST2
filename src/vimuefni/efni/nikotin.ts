@@ -10,7 +10,7 @@ const AN = 'Án nikótíns', NU = 'Nikótín í blóði', LANGT = 'Eftir langa n
 const heili = (x: string, r: string[]): Stod => ({ id: 'heili', n: 'Heili', h: 'Í gegnum þröskuldinn', x, r, vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] })
 const ENDIR: Stod[] = [
   { id: 'lifur', n: 'Lifur', h: 'Lifrin brýtur nikótínið niður', x: 'Lifrarensímið CYP2A6 breytir mestu í kótínín. Magn nikótíns í blóði helmingast á um tveimur tímum. Þess vegna kallar líkaminn svo fljótt á meira.', r: ['nikkin'], vegur: 'lifurslag', fra: 'virkt', til: 'ovirkt', hlut: 0.8, lif: ['lifur'] },
-  { id: 'nyru', n: 'Út aftur', h: 'Kótínín segir til', x: 'Kótínín endist miklu lengur en nikótínið, eða um 16 tíma. Það má mæla í blóði, þvagi og munnvatni og sjá hvort fólk notar nikótín.', r: ['nikkin'], vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
+  { id: 'nyru', n: 'Út aftur', h: 'Kótínín segir til', x: 'Kótínín endist miklu lengur en nikótínið, eða um 16 til 20 tíma. Það má mæla í blóði, þvagi og munnvatni og sjá hvort fólk notar nikótín.', r: ['nikkin', 'bnikgf'], vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
 ]
 const VIDTAKI: Skref = { t: 'Viðtakinn', g: 'mark', lykill: [[ '#ff9d4a', 'Asetýlkólín'], ['#ffd24a', 'Nikótín'], ['#7ee0a0', 'Natríum']], smatt: 'Raunveruleg bygging nikótínviðtaka úr mönnum með nikótíni, skorin í tvennt. Ferð jónanna er einfölduð.', st: [
   { n: AN, h: 'Lás fyrir asetýlkólín', x: 'Boðefnið asetýlkólín opnar göng í miðjum viðtakanum. Jónir streyma inn og fruman örvast. Þessi gerð viðtaka er sú algengasta í heilanum.', b: '234', r: ['nikbygg'] },
@@ -27,6 +27,7 @@ const hjartad = (x: string, r: string[], b?: string): Ahrif => ({ id: 'hjarta', 
 const HEILI: Ahrif = { id: 'heili', n: 'Heili', p: HOFUD, hl: 90, lif: ['heili'], m: 'Dópamín losnar', an: { h: 'Heilinn án nikótíns', x: 'Viðtakarnir svara aðeins eigin boðefni, asetýlkólíni.', b: '234' }, med: { h: 'Ánægja sem breytist í þörf', x: 'Dópamín og fleiri boðefni losna. Hjá þeim sem eru orðnir háðir snýst næsti skammtur mest um að losna við fráhvörfin.', r: ['nikfikn'] } }
 const ADH: Ahrif = { id: 'vatn', n: 'Nýru', p: [-0.75, 1.8, 0], hl: -90, lif: ['nyru'], m: 'Líkaminn heldur í vatn', an: { h: 'Vatnsbúskapurinn', x: 'Undirstúkan losar hormónið ADH þegar blóðið verður of salt. Nýrun halda þá í vatnið.', b: '312' }, med: { h: 'Meira ADH', x: 'Nikótín örvar losun ADH. Alkóhól gerir öfugt.', b: '312' } }
 const UNG: Ahrif = { id: 'ung', n: 'Heili unglinga', p: HOFUD, hl: 90, lif: ['heili'], m: 'Heilinn er enn að mótast', med: { h: 'Viðkvæmastur fram yfir tvítugt', x: 'Nikótínviðtakar stýra því hvernig heilinn þroskast á unglingsárum. Nikótín á þeim tíma getur breytt athygli, minni og umbunarkerfinu. Margt af þessu er enn aðeins sýnt í dýrum.', r: ['nikung'] } }
+const MEDGANGA: Ahrif = { id: 'fostur', n: 'Fóstur', p: [0.05, 0.85, 0.7], hl: 90, sv: 'blettur', blettur: 0.25, m: 'Fóstur getur vaxið hægar', med: { h: 'Nikótín fer til barnsins', x: 'Nikótín herpir æðar og það dregur líklega úr vexti fósturs. Í dýrum hefur nikótín á meðgöngu varanleg áhrif á vöxt og heila. Það á því líka við um vörur án reyks.', r: ['bnikrd', 'bnikme'] } }
 const EITRUN = (x: string, r: string[]): Ahrif => ({ id: 'eitrun', n: 'Barn gleypir', p: [0.45, 2.6, 0.6], hl: 90, lif: ['magi'], m: 'Uppköst, krampar, öndun hægist', med: { h: 'Nikótín er eitur fyrir lítil börn', x, r } })
 
 /* ---------- Vörurnar ---------- */
@@ -36,7 +37,7 @@ const BIF0: Stada = { n: AN, h: 'Færiband upp úr lungunum', x: 'Slímið fanga
 
 const sigaretta: Vara = {
   id: 'sigaretta', n: 'Sígaretta',
-  ferd: [LOFT('Reykurinn fer ofan í lungu', 'Í reyknum eru yfir 4.000 efni. Um 70 þeirra geta valdið krabbameini. Nikótínið fer yfir í blóðið í lungnablöðrunum.', '445', ['nikkin']), { ...hjarta(), h: 'Beint í slagæðarnar', x: 'Blóð frá lungunum fer beint í vinstri hlið hjartans og þaðan út um allt. Nikótínið sleppur fram hjá lifrinni í fyrstu umferð.' }, heili('Nikótínið er komið í heilann nánast um leið og reyknum er andað að sér. Þar bíða viðtakarnir.', ['nikfikn']), ...ENDIR],
+  ferd: [LOFT('Reykurinn fer ofan í lungu', 'Í reyknum eru yfir 4.000 efni. Um 70 þeirra geta valdið krabbameini. Nikótínið fer yfir í blóðið í lungnablöðrunum.', '445', ['nikkin']), { ...hjarta(), h: 'Beint í slagæðarnar', x: 'Blóð frá lungunum fer beint í vinstri hlið hjartans og þaðan út um allt. Nikótínið sleppur fram hjá lifrinni í fyrstu umferð.' }, heili('Fyrsta nikótínið er komið í heilann um sjö sekúndum eftir að reyknum er andað að sér. Þar bíða viðtakarnir.', ['bnikme', 'nikfikn']), ...ENDIR],
   skref: [
     { t: 'Ferðin', g: 'ferd' }, VIDTAKI, HRADI('Rannsóknir gefa mismunandi tíma því fólk reykir og veipar misjafnlega.'), FIKNIN,
     bif('bifharSig', [BIF0, { n: 'Reykur', h: 'Hárin stöðvast', x: 'Nikótín lamar bifhárin og ertandi efni í reyknum hægja enn á þeim. Slímfrumurnar mynda meira slím.', b: '50, 445' }, { n: LANGT, h: 'Reykingahósti', x: 'Bifhárin eyðast. Slímið kemst ekki upp nema með hósta og bakteríur fá skjól. Þess vegna veikist reykingafólk oftar.', b: '445' }], 'Fjöldi hára á myndinni er til skýringar.'),
@@ -53,6 +54,7 @@ const sigaretta: Vara = {
     { id: 'slag', n: 'Heili', p: [-0.35, 7.1, 0.3], hl: -90, lif: ['heili'], sv: 'aedar', m: 'Heilablóðfall', med: { h: 'Æðar heilans skemmast líka', x: 'Reykingar eru meðal áhættuþátta heilablóðfalls.', b: '255' } },
     { id: 'kok', n: 'Barkakýli', p: [0.05, 5.45, 0.35], hl: 90, sv: 'blettur', blettur: 0.25, m: 'Hæsi og krabbamein', med: { h: 'Röddin breytist', x: 'Langvinn bólga skemmir raddböndin. Krabbamein í barkakýli greinist nær eingöngu hjá þeim sem reykja.', b: '433' } },
     { id: 'augu', n: 'Augu', p: [0.32, 6.75, 1.05], hl: 90, sv: 'blettur', blettur: 0.16, m: 'Ský á auga og hrörnun', med: { h: 'Sjónin versnar', x: 'Reykingar auka hættu á skýi á augasteini. Hrörnun í augnbotnum er 2,5 sinnum algengari hjá þeim sem reykja pakka á dag.', b: '291, 292' } },
+    { id: 'fostur', n: 'Fóstur', p: [0.05, 0.85, 0.7], hl: 90, sv: 'blettur', blettur: 0.25, m: 'Barnið fæðist léttara', med: { h: 'Minna súrefni og næring', x: 'Nikótín herpir æðar og kolmónoxíð tekur sæti súrefnis. Barnið vex hægar. Fósturlát, fyrirburafæðing og dauði í kringum fæðingu eru algengari ef móðirin reykir.', r: ['bnikrd', 'bnikme'] } },
     { id: 'bein', n: 'Bein', p: [-0.9, -0.2, 0.1], hl: -90, lif: ['beinmergur'], m: 'Beinþynning', med: { h: 'Beinin missa styrk', x: 'Reykingar eru meðal áhættuþátta beinþynningar.', b: '151' } },
   ],
   brad: [
@@ -64,7 +66,7 @@ const sigaretta: Vara = {
   tolur: [
     { id: 'fikn', n: 'Fíkn', p: HOFUD, lyf: 68, hopur: 'Áætlun út frá könnun í Bandaríkjunum meðal fólks sem hafði notað tóbak.', rh: ['kokfikn'], h: 'Tveir af hverjum þremur ánetjast', x: 'Í sömu könnun var talan 23 af 100 fyrir áfengi og 21 af 100 fyrir kókaín.', r: ['kokfikn'], yfir: 'Já, það er hægt að hætta. Fráhvörfin eru verst fyrstu vikuna og ganga að mestu yfir á 2 til 4 vikum.', ry: ['nikfra'] },
     { id: 'krabbi', n: 'Lungnakrabbamein', p: LU, lyf: 85, hopur: 'Af hverjum 100 sem greinast með lungnakrabbamein. Talan er úr námsbókinni.', rh: ['bok'], h: '85 af 100 tilfellum eru vegna reykinga', x: 'Meinið greinist oft seint og aðeins 10 til 15% lifa í fimm ár eða lengur.', b: '451', yfir: 'Þeir sem hætta fyrir fertugt losna við um 90% af þeirri auknu dánartíðni sem fylgir því að halda áfram.', ry: ['nikaevi'], alv: true },
-    { id: 'daudi', n: 'Dauðsföll', p: HJ, lyf: 20, hopur: 'Af öllum dauðsföllum í Bandaríkjunum. Talan er úr námsbókinni.', rh: ['bok'], h: 'Eitt af hverjum fimm dauðsföllum', x: 'Þeir sem reykja lifa að meðaltali að minnsta kosti tíu árum skemur en þeir sem aldrei hafa reykt.', b: '445', r: ['nikaevi'], alv: true },
+    { id: 'daudi', n: 'Dauðsföll', p: HJ, lyf: 20, hopur: 'Af öllum dauðsföllum í Bandaríkjunum. Talan er úr námsbókinni.', rh: ['bok'], h: 'Eitt af hverjum fimm dauðsföllum', x: 'Þeir sem reykja lifa að meðaltali að minnsta kosti tíu árum skemur en þeir sem aldrei hafa reykt. Í heiminum öllum er um eitt af hverjum tíu dauðsföllum fullorðinna rakið til reykinga.', b: '445', r: ['nikaevi', 'bnikrd'], alv: true },
   ],
 }
 const veip: Vara = {
@@ -77,6 +79,7 @@ const veip: Vara = {
   ],
   ahrif: [HEILI, hjartad('Nikótín örvar sympatíska kerfið. Púls og blóðþrýstingur hækka lítillega. Áhættan er talin minni en af reykingum en langtímagögn vantar.', ['nikyf', 'nikhj'], '365'), ADH],
   langt: [
+    MEDGANGA,
     { id: 'lungu', n: 'Lungu', p: LU, hl: -90, lif: ['lungu'], m: 'Meiri líkur á astma', med: { h: 'Lungun finna fyrir gufunni', x: 'Í samantekt níu rannsókna voru líkur á astma um 30% meiri hjá þeim sem veipa. Slíkar rannsóknir sýna tengsl en sanna ekki orsök, og margir höfðu líka reykt.', r: ['nikyf'] } },
     UNG,
     { id: 'aedar', n: 'Æðar', p: [0.1, 2, 0.4], hl: -90, sv: 'aedar', m: 'Æðaþelið starfar verr', med: { h: 'Æðarnar verða stífari', x: 'Rannsóknir hafa séð verri starfsemi æðaþels og virkari blóðflögur. Óvíst er hve mikið það eykur hættu á hjartaáfalli.', r: ['nikyf'] } },
@@ -85,7 +88,7 @@ const veip: Vara = {
   brad: [
     { id: 'andnaud', n: 'Andnauð', p: LU, hl: -90, lif: ['lungu'], m: 'Andnauð, hósti, hiti', med: { h: 'Bráður lungnaskaði', x: 'Árið 2019 veiktist fjöldi fólks alvarlega í lungum eftir veip. Í 48 af 51 sjúklingi fannst E-vítamínasetat í lungnavökva. Flestir höfðu notað vökva með THC.', r: ['nikevali'] } },
     EITRUN('Vökvinn er sterkur og lítið þarf til. Tveggja ára barn sem drakk hann fékk krampa og hætti að anda sjálft. Geymið vökva læstan og hringið strax í 112.', ['nikeitr', 'nikborn']),
-    { id: 'sjalf', n: 'Of mikið', p: HOFUD, hl: 90, lif: ['heili'], m: 'Ógleði, svimi, uppköst', med: { h: 'Líkaminn segir stopp', x: 'Ógleði, höfuðverkur, svimi og uppköst geta verið merki um nikótíneitrun. Krampar eða erfið öndun þola enga bið.', r: ['nikeitr'] } },
+    { id: 'sjalf', n: 'Of mikið', p: HOFUD, hl: 90, lif: ['heili'], m: 'Ógleði, svimi, uppköst', med: { h: 'Líkaminn segir stopp', x: 'Ógleði, svimi, uppköst og mikið munnvatn eru fyrstu merkin. Svo getur allt snúist við: hjartað hægir á sér og öndunarvöðvarnir lamast. Krampar eða erfið öndun þola enga bið.', r: ['nikeitr', 'bnikgf'] } },
   ],
   tolur: [
     { id: 'fikn', n: 'Merki um fíkn', p: HOFUD, lyf: 70, hopur: 'Fólk 13 til 24 ára í Bandaríkjunum sem hafði aðeins veipað síðustu 30 daga. Talan var yfir 70%.', rh: ['nikungf'], h: 'Yfir 70 af 100 höfðu merki um fíkn', x: 'Nóg var að svara einni spurningu játandi, til dæmis um sterka löngun. Þetta er því ekki sama mæling og greining á fíkn.', r: ['nikungf'], yfir: 'Já. Fráhvörf eftir tóbak ganga að mestu yfir á 2 til 4 vikum.', ry: ['nikfra'] },
@@ -104,13 +107,14 @@ const pudi: Vara = {
   ],
   ahrif: [HEILI, hjartad('Nikótín örvar sympatíska kerfið, líka án reyks. Púls og blóðþrýstingur geta hækkað á meðan púðinn er í.', ['niksnus', 'nikhj'], '365'), ADH],
   langt: [
+    MEDGANGA,
     { id: 'munnur', n: 'Munnur', p: MUN, hl: 90, sv: 'blettur', blettur: 0.2, m: 'Hvítir blettir og særindi', med: { h: 'Skemmdin er undir vörinni', x: 'Hvítleitar breytingar, blöðrur á tannholdi og munnþurrkur hafa sést. Enginn veit enn hvað gerist eftir áratugi.', r: ['nikgom'] } },
     UNG,
     { id: 'hjarta', n: 'Hjarta', p: HJ, hl: 90, lif: ['hjarta'], m: 'Óvissa um hjartað', med: { h: 'Reyklaust er ekki áhættulaust', x: 'Hjá þeim sem nota sænskt munntóbak sjást fleiri dauðsföll af völdum hjartaáfalls og hjartabilunar. Nikótínið er talið eiga þátt í því. Langtímarannsóknir á nýju púðunum vantar.', r: ['niksnus'] } },
   ],
   brad: [
     EITRUN('Tilkynningum um börn sem gleyptu púða fjölgaði um 763% í Bandaríkjunum frá 2020 til 2023. Veikindin voru oftar alvarleg en af öðrum nikótínvörum. Hringdu strax í 112.', ['nikborn']),
-    { id: 'krampi', n: 'Krampar', p: HOFUD, hl: 90, lif: ['heili'], m: 'Krampar eða meðvitundarleysi', med: { h: 'Alvarleg nikótíneitrun', x: 'Mikið nikótín getur valdið krömpum og lamað öndun. Taktu púðann út og hringdu strax í 112.', r: ['nikeitr'] } },
+    { id: 'krampi', n: 'Krampar', p: HOFUD, hl: 90, lif: ['heili'], m: 'Krampar eða meðvitundarleysi', med: { h: 'Alvarleg nikótíneitrun', x: 'Fyrst oförvar nikótínið viðtakana og þá koma uppköst og krampar. Síðan hætta viðtakarnir að svara og öndunarvöðvarnir geta lamast. Taktu púðann út og hringdu strax í 112.', r: ['nikeitr', 'bnikgf'] } },
   ],
   tolur: [],
 }

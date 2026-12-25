@@ -1,7 +1,21 @@
 /** Heimildir kaflans Vímuefni. Sér skrá svo hún rekist ekki á lyfjakaflann. Staðfestar í Scite. */
 import type { Heimild } from './refs'
 const g = (id: string, texti: string, d: string): Heimild => ({ id, texti, url: 'https://doi.org/' + d, tegund: 'grein' })
+/** Kennslubækur, ein færsla fyrir hvert efni svo blaðsíðutalið fylgi með. */
+const bok = (rit: string) => (id: string, bls: string): Heimild => ({ id, tegund: 'bok', texti: `${rit} Bls. ${bls}.` })
+const rang = bok('Ritter, J. M., Flower, R., Henderson, G., Loke, Y. K., MacEwan, D., & Rang, H. P. (2020). Rang and Dale’s Pharmacology (9. útg.). Elsevier.')
+const goodman = bok('Brunton, L. L., Chabner, B. A., & Knollmann, B. C. (ritstj.) (2011). Goodman & Gilman’s The Pharmacological Basis of Therapeutics (12. útg.). McGraw-Hill.')
+const meyer = bok('Meyer, J. S., & Quenzer, L. F. (2019). Psychopharmacology: Drugs, the Brain, and Behavior (3. útg.). Oxford University Press.')
+const goldfrank = bok('Nelson, L. S., Howland, M. A., Lewin, N. A., o.fl. (ritstj.) (2019). Goldfrank’s Toxicologic Emergencies (11. útg.). McGraw-Hill.')
+const koob = bok('Koob, G. F., Arends, M. A., & Le Moal, M. (2014). Drugs, Addiction, and the Brain. Academic Press.')
 export const REFS_VIMA: Heimild[] = [
+  rang('bkokrd', '627'), meyer('bkokme', '397, 409'), goldfrank('bkokgf', '1126–1127'), goldfrank('bkoklev', '1130'),
+  rang('bamfrd', '625'), meyer('bamfme', '414–416'), goldfrank('bamfgf', '1102–1104'), koob('bamfko', '107–108'),
+  rang('bmdrd', '628'), goldfrank('bmdgf', '1100, 1104'),
+  rang('bnikrd', '631–632'), meyer('bnikme', '431, 451'), goldfrank('bnikgf', '1204–1207'),
+  rang('bafrd', '637–640'), goodman('bafgg', '631–637'), meyer('bafme', '311–312, 316, 318–319, 328'), goldfrank('bafgf', '1144–1145'), goldfrank('baffra', '1166'),
+  rang('boprd', '551–553'), meyer('bopme', '356–357'), goldfrank('bopgf', '523–525'),
+  rang('bkanrd', '253–255'), meyer('bkanme', '473, 481–482, 485–487'), goldfrank('bkangf', '1113–1117'),
   g('kokdat', 'Nielsen, J. C., Salomon, K., Kalenderoglou, I. E., o.fl. (2024). Structure of the human dopamine transporter in complex with cocaine. Nature, 632(8025), 678–685.', '10.1038/s41586-024-07804-3'),
   g('kokpet', 'Volkow, N. D., Wang, G.-J., Fischman, M. W., o.fl. (1997). Relationship between subjective effects of cocaine and dopamine transporter occupancy. Nature, 386(6627), 827–830.', '10.1038/386827a0'),
   g('kokkrans', 'Lange, R. A., Cigarroa, R. G., Yancy, C. W., o.fl. (1989). Cocaine-Induced Coronary-Artery Vasoconstriction. New England Journal of Medicine, 321(23), 1557–1562.', '10.1056/nejm198912073212301'),

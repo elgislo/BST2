@@ -49,8 +49,8 @@ function Bremsan({ st }: { st: number }) {
 /* ---------- Hraðinn: reykt og borðað ---------- */
 const KANF: Ferilgerd = {
   V: [{ n: 'Reykt', c: '#a6e05a' }, { n: 'Borðað', c: '#ffb057' }], TX: 480, tikk: [0, 120, 240, 360, 480], titill: 'Styrkur vímunnar', eining: (t) => `${t / 60} klst.`,
-  f: (t, k) => (k ? (t < 30 ? 0.04 * (t / 30) : t < 150 ? 0.04 + 0.86 * mjuk(30, 150, t) : 0.9 * Math.exp(-(((t - 150) / 270) ** 1.6))) : t < 12 ? Math.sin((Math.PI / 2) * (t / 12)) : Math.exp(-(((t - 12) / 95) ** 1.2))),
-  hamark: (k) => (k ? 150 : 12), merki: ['Hámark eftir nokkrar mínútur', 'Hámark eftir 1,5 til 3 tíma'],
+  f: (t, k) => (k ? (t < 30 ? 0.04 * (t / 30) : t < 150 ? 0.04 + 0.86 * mjuk(30, 150, t) : 0.9 * Math.exp(-(((t - 150) / 270) ** 1.6))) : t < 35 ? Math.sin((Math.PI / 2) * (t / 35)) : Math.exp(-(((t - 35) / 90) ** 1.2))),
+  hamark: (k) => (k ? 150 : 35), merki: ['Hámark innan klukkustundar', 'Hámark eftir 1,5 til 3 tíma'],
 }
 
 /* ---------- Fitan: THC geymist og lekur hægt út ---------- */

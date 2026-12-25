@@ -7,7 +7,7 @@ import { useVef } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
-import { skifa, useVaegi, type Senulisti } from './Senur'
+import { skifa, useMjor, useVaegi, type Senulisti } from './Senur'
 
 type P3 = [number, number, number]
 const lerp = THREE.MathUtils.lerp
@@ -287,7 +287,46 @@ function Umbun({ st }: { st: number }) {
   )
 }
 
+/* ---------- Dofinn: natríumgöngin í himnunni ---------- */
+const DX = Array.from({ length: 9 }, (_, i) => -4.4 + i * 1.1), DR = 1.25
+/** Göng í tveimur röðum, ofan og neðan á þræðinum. */
+const GONG = DX.flatMap((x) => [{ x, s: 1 }, { x, s: -1 }])
+function Dofinn({ st }: { st: number }) {
+  const mjor = useMjor(), v = useVaegi(st), taug = useGler('#8fa4ff', 0.8), vodvi = useGler('#ff6a5a', 0.8), b = useRef({ u: 0 }), t1 = useRef<THREE.Mesh>(null), t2 = useRef<THREE.Mesh>(null)
+  useFrame((_, dt) => {
+    b.current.u = (b.current.u + Math.min(dt, 0.05) * lerp(0.3, 0.13, v.c.current)) % 1
+    if (t1.current) t1.current.visible = v.c.current < 0.5
+    if (t2.current) t2.current.visible = v.c.current >= 0.5
+  })
+  const lokud = (i: number) => (GONG[i].x > -2.4 ? v.b.current : 0) + (i % 5 < 2 ? v.c.current : 0)
+  const bx = () => lerp(-6, 6, b.current.u)
+  // Styrkur boðsins þar sem það er statt: það deyr út við lokuðu göngin en veikist og flöktir í hjartanu.
+  const afl = (x: number) => (1 - v.b.current * mjuk(-2.6, -1.1, x)) * (1 - v.c.current * (0.3 + 0.3 * Math.sin(x * 2.6)))
+  const opid = (i: number) => Math.exp(-(((GONG[i].x - bx() + 0.25) / 0.75) ** 2)) * afl(GONG[i].x) * (1 - Math.min(1, lokud(i)))
+  return (
+    <group position={mjor ? [0.35, 0.9, 0] : [1.25, 0.4, 0]} rotation={[0.12, -0.16, 0]} scale={mjor ? 0.46 : 0.8}>
+      {[taug, vodvi].map((m, k) => <mesh key={k} ref={k ? t2 : t1} material={m} rotation={[0, 0, Math.PI / 2]} renderOrder={5} raycast={() => null}><cylinderGeometry args={[DR, DR, 11.6, 64, 1, true]} /></mesh>)}
+      {/* Rákir hjartavöðvans */}
+      <Agnir n={22} litur="#c2483f" ljos={0.15} f={(i, _t, o) => { const k = v.c.current; if (k < 0.04) return false; o.position.set(-5.4 + i * 0.514, 0, 0); o.rotation.y = Math.PI / 2; o.scale.setScalar(k) }}><torusGeometry args={[DR * 0.93, 0.025, 8, 60]} /></Agnir>
+      {/* Göngin: tvær súlur sem færast í sundur þegar þau opnast */}
+      {[-1, 1].map((h) => <Agnir key={h} n={GONG.length} litur="#4f86e8" ljos={0.25} f={(i, _t, o) => { const g = GONG[i], q = opid(i); o.position.set(g.x + h * (0.17 + 0.13 * q), g.s * DR, 0.12); o.rotation.set(0, 0, -h * g.s * 0.22 * (1 - q)) }}><capsuleGeometry args={[0.14, 0.5, 8, 18]} /></Agnir>)}
+      {/* Natríum bíður úti og streymir inn um opin göng */}
+      <Agnir n={110} litur="#7ee0a0" ljos={0.4} r={0.085} f={(i, t, o) => { const s = i % 2 ? 1 : -1; o.position.set((slembi(i, 1) - 0.5) * 11 + 0.12 * Math.sin(t * 0.8 + i), s * (DR + 0.65 + slembi(i, 2) * 1.15) + 0.08 * Math.cos(t + i * 2), (slembi(i, 3) - 0.4) * 1.6) }} />
+      <Agnir n={126} litur="#7ee0a0" ljos={0.7} r={0.085} f={(i, t, o) => { const k = i % GONG.length, g = GONG[k]; if (opid(k) < 0.2 + 0.6 * slembi(i, 4)) return false; const u = (slembi(i, 5) + t * 1.1) % 1; o.position.set(g.x + (slembi(i, 6) - 0.5) * 0.9 * Math.abs(u - 0.45), g.s * lerp(DR + 0.75, 0.25, u), 0.12 + (slembi(i, 7) - 0.5) * 0.5 * u); o.scale.setScalar(Math.min(1, u * 6, (1 - u) * 6)) }} />
+      {/* Boðið sjálft */}
+      <Agnir n={130} litur="#ffe07a" ljos={1} r={0.085} f={(i, t, o) => { const d = (slembi(i, 8) + slembi(i, 9) - 1.25) * 1.5, x = bx() + d; if (Math.abs(x) > 5.6 || slembi(i, 10) > afl(x)) return false; const a = slembi(i, 11) * 6.283 + t, r = Math.sqrt(slembi(i, 12)) * 0.95; o.position.set(x, Math.cos(a) * r, Math.sin(a) * r) }} />
+      {/* Kókaín situr í göngunum og kemur að þeim innan frá */}
+      <Agnir n={GONG.length} litur="#7fe8ff" ljos={0.9} f={(i, t, o) => { const k = Math.min(1, lokud(i)); if (k < 0.04) return false; const g = GONG[i]; o.position.set(g.x, g.s * lerp(0.2, DR - 0.22, k), 0.26); o.rotation.set(t * 0.4 + i, i, 0); o.scale.setScalar(k) }}><octahedronGeometry args={[0.21, 0]} /></Agnir>
+      {!(mjor && st === 1) && <Merki position={[-3.3, DR + 0.35, 0.2]} hlid={mjor ? 10 : 30} texti={['Natríumgöng opnast', 'Hér berst boðið enn', 'Boðið fer hægar'][st]} flokkur={st === 2 ? 'lina fremst' : 'lina'} />}
+      {st > 0 && <Merki position={[1.1, mjor ? DR + 1.1 : DR, 0.3]} hlid={mjor ? 10 : 30} texti="Kókaín lokar göngunum" flokkur="lina fremst" />}
+      <Merki position={[2.5, -DR - 0.2, 0.3]} hlid={mjor ? 10 : 40} texti={['Boðið kemst til heilans', 'Ekkert boð kemst áfram', 'Takturinn ruglast'][st]} flokkur={st ? 'lina fremst' : 'lina'} />
+      <Merki position={[-4.2, mjor ? -DR - 1.3 : -DR - 0.2, 0.2]} hlid={mjor ? 10 : 40} texti={st === 2 ? 'Hjartavöðvafruma' : 'Taug í nefinu'} flokkur="lina daufur" />
+    </group>
+  )
+}
+
 export const SENUR_KOK: Senulisti = {
+  dofinn: { S: Dofinn, horn: { fra: [1.2, 1.6, 15], a: [0.5, 0.1, 0] } },
   kransaed: { S: Kransaed, horn: { fra: [1.2, 1.6, 15], a: [0.5, -0.4, 0] } },
   midsnesi: { S: Midsnesi, horn: { fra: [1, 0.8, 14.5], a: [0.7, 0, 0] } },
   umbun: { S: Umbun, horn: { fra: [1.4, 1.9, 15], a: [0.4, 0.2, 0] } },
