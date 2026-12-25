@@ -27,7 +27,7 @@ export function Skapur({ nu, velja, loka }: { nu: string; velja: (id: string) =>
   const hillur = (H: Hilla[], stutt: boolean) => H.map((x) => <section key={x.n}><h4>{x.n}</h4>{listi(x.lyf, stutt)}</section>)
 
   return <div className="skapur lyfjaskapur" ref={r} tabIndex={-1} role="dialog" aria-label="Öll lyf">
-    <div className="skaphaus"><h2>Veldu lyf</h2><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nafn, efni eða sjúkdómur" aria-label="Leita að lyfi, efni eða sjúkdómi" /><button type="button" onClick={loka}>Loka</button></div>
+    <div className="skaphaus"><h2>Veldu lyf</h2><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nafn, efni eða notkun" aria-label="Leita að lyfi eftir nafni, efni eða notkun" /><button type="button" onClick={loka}>Loka</button></div>
     <div className="valkostir i-rod flokkaval" role="group" aria-label="Veldu flokk">{VAL.map(([id, n, fj]) => <button key={id} type="button" aria-pressed={!k && val === id} onClick={() => veljaFlokk(id)}>{n}<small>{fj}</small></button>)}</div>
     <div className="hillusvid" ref={h}>
       {k ? <><h3 aria-live="polite">{S.length ? `${S.length} lyf` : 'Ekkert lyf fannst'}</h3><div className="hillur rod">{listi(S, false)}</div></>
