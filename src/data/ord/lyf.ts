@@ -62,4 +62,8 @@ export default [
   w('Þvagteppa', 'þvagtepp:va', 'Þegar þvagblaðran tæmist ekki þótt hún sé full. Hún getur komið skyndilega og er þá sár.', undefined, ['tiothvag']),
   w('Hýdroxýsín', 'hýdroxýsín:hk', 'Eldra ofnæmislyf sem kemst auðveldlega inn í heilann og veldur syfju. Líkaminn breytir því að hluta í cetírizín.', 'GG 911, 925'),
   w('Levócetírizín', 'levócetírizín:hk', 'Cetírizín er blanda tveggja sameinda sem eru spegilmyndir hvor af annarri. Levócetírizín er sú sem lokar viðtakanum.', 'GG 924', ['cetyfir']),
+  w('Klamydía', 'klamydí:va', 'Baktería sem lifir inni í frumum og smitast við kynlíf. Sýkingin er oft einkennalaus.', 'Ja 40', ['doxfruma']),
+  w('Lyme-sjúkdómur', 'Lyme-sjúkdómur, Lyme-sjúkdóm, Lyme-sjúkdómi, Lyme-sjúkdóms, Lyme-roðinn', 'Bakteríusýking sem berst með biti skógarmítils. Fyrst kemur oft roði sem stækkar í húðinni.', 'Ja 39', ['doxlyme']),
+  w('Skógarmítill', 'skógarmítill, skógarmítil, skógarmítli, skógarmítils, skógarmítillinn, skógarmítlar, skógarmítla', 'Lítill áttfætlumaur sem sýgur blóð. Hann getur borið með sér bakteríuna sem veldur Lyme-sjúkdómi.', 'Ja 39'),
+  w('Mýkóplasma', 'mýkóplasma, mýkóplasmanu', 'Mjög lítil baktería án frumuveggjar. Hún getur valdið lungnabólgu.', 'RD 649; GG 1524'),
 ]

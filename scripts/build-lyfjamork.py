@@ -394,3 +394,60 @@ if vill('furosemid'):
 if vill('empagliflozin'):
     # SGLT2 úr mönnum með empagliflózíni. Hjálparpróteinið MAP17 (keðja B) fylgir með.
     gera('empagliflozin', [a for a in upp(lesa('opm_7vsi.pdb')) if a[5] or a[1] == '7R3'], lambda a: a[1] == '7R3', hyrn=24000, fram=0.4, auka=-40, skali=1.1)
+if vill('ribosom'):
+    # Ríbósóm úr E. coli með doxýcýklíni, mRNA og tRNA í P-sæti (9PIH). tRNA í A-sæti er úr sams konar ríbósómi (7K00) og azitrómýcín úr 8E42. Skorið um göngin sem próteinkeðjan fer út um.
+    import heapq
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    A = [a for a in lesa('9PIH.cif') if a[1] != 'HOH']; T7 = [a for a in lesa('7K00.cif') if a[2] in 'AY' and a[1] != 'HOH']; Z = [a for a in lesa('8E42.cif') if a[1] != 'HOH']
+    c1 = lambda A, k: {a[3]: a[6] for a in A if a[2] == k and a[0] == "C1'"}
+    def yfir(B, kb, ka, sk=lambda r: True):
+        p, q = c1(B, kb), c1(A, ka); r = [i for i in p if i in q and sk(i)]; a, b = np.array([p[i] for i in r]), np.array([q[i] for i in r]); ok = np.ones(len(r), bool)
+        for _ in range(8): R, t = kabsch(a[ok], b[ok]); e = np.linalg.norm(a @ R + t - b, axis=1); ok = e < 3
+        print('YFIR', ok.sum(), 'af', len(r), round(float(np.sqrt((e[ok] ** 2).mean())), 2)); return med(B, X(B) @ R + t)
+    trA = [a for a in yfir(T7, 'A', 'A') if a[2] == 'Y']; kz = max({a[2] for a in Z if a[0] == "C1'"}, key=lambda k: sum(a[2] == k for a in Z)); azi = [a for a in yfir(Z, kz, 'a') if a[1] == 'ZIT']; azi = [a for a in azi if a[2] == azi[0][2] and a[3] == azi[0][3]]
+    dox = [a for a in A if a[1] == 'DXT' and a[2] == 'A']; trP = [a for a in A if a[2] == 'Z']; mr = [a for a in A if a[2] == 'X']; print('lyf', len(dox), len(azi), 'mRNA', sorted({a[3] for a in mr}))
+    litil = [a for a in A if a[2] in 'ABCDEFGHIJKLMNOPQRSTU' and len(a[1]) > 0 and a[1] not in ('DXT', 'MG', 'K', 'ZN')]; stor = [a for a in A if (a[2].islower() or a[2] in '01234') and a[1] not in ('DXT', 'MG', 'K', 'ZN')]
+    m = lambda A, r=None: X([a for a in A if r is None or a[3] in r]).mean(0); ptc = X([a for a in stor if a[2] == 'a' and a[3] in (2451, 2602)]).mean(0); ut = m([a for a in stor if a[2] in 'stx'])
+    y = snid(ut - ptc); x = m(trP, (34, 35, 36)) - m(trA, (34, 35, 36)); x = snid(x - y * (x @ y)); z = np.cross(x, y); R = np.stack([x, y, z], 1); mid = X(litil + stor).mean(0); mid = mid + z * ((ptc - mid) @ z)
+    f = lambda B: med(B, (X(B) - mid) @ R); litil, stor, trA, trP, mr, dox, azi = map(f, (litil, stor, trA, trP, mr, dox, azi)); g = lambda p: ((p - mid) @ R)
+    print('dox', X(dox).mean(0).round(1), 'azi', X(azi).mean(0).round(1), 'ptc', g(ptc).round(1), 'út', g(ut).round(1), 'trA', X(trA).mean(0).round(1), 'trP', X(trP).mean(0).round(1), 'mr', X(mr).mean(0).round(1), 'kassi', X(litil + stor).min(0).round(), X(litil + stor).max(0).round())
+    # Göngin: leiðin frá tengistaðnum út úr stóru einingunni þar sem mest er rýmið.
+    H = 2.0; p0, p1 = g(ptc), g(ut); n0 = np.array([-34, -6, -34]) + p0; N = np.array([68, int(p1[1] - p0[1] + 46), 68]) // 2 + 1; V = np.full(N, 9.0, np.float32); Q = X([a for a in stor]); Q = Q[((Q > n0 - 10) & (Q < n0 + N * H + 10)).all(1)]; k = 5; r = np.arange(-k, k + 1); off = np.stack(np.meshgrid(r, r, r, indexing='ij'), -1).reshape(-1, 3)
+    for q in Q:
+        c = np.round((q - n0) / H).astype(int) + off; c = c[((c >= 0) & (c < N)).all(1)]; d = np.linalg.norm(c * H + n0 - q, axis=1); i = tuple(c.T); V[i] = np.minimum(V[i], d)
+    a76 = X([a for a in trP if a[3] == 76]).mean(0); s = tuple(np.clip(np.round((a76 + [0, 6, 0] - n0) / H).astype(int), 0, N - 1)); print('A76', a76.round(1), 'byrjun', s, V[s]); fj = {s: 0.0}; fra = {}; bid = [(0.0, s)]; endi = None
+    while bid:
+        d, u = heapq.heappop(bid)
+        if d > fj[u]: continue
+        if u[1] == N[1] - 1: endi = u; break
+        for w in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            v = tuple(int(u[i] + w[i]) for i in range(3))
+            if min(v) < 0 or any(v[i] >= N[i] for i in range(3)): continue
+            e = d + 1 / max(0.3, min(V[v], 8)) ** 3
+            if e < fj.get(v, 1e9): fj[v] = e; fra[v] = u; heapq.heappush(bid, (e, v))
+    leid = [endi]
+    while leid[-1] in fra: leid.append(fra[leid[-1]])
+    leid = np.array(leid[::-1]) * H + n0; print('GÖNG', len(leid), 'minnst', round(float(min(V[tuple(np.round((q - n0) / H).astype(int))] for q in leid)), 1)); leid = leid[leid[:, 1] < p1[1] + 10]; lp = np.array([leid[max(0, i - 3):i + 4].mean(0) for i in range(0, len(leid), 4)]); print(lp.round(0).tolist())
+    SK = float(np.median(lp[:, 2])) + 2; print('SKURÐUR z', round(SK, 1))
+    hluti = lambda n, A, hy, sk=None, h=1.7, sig=2.5: yfirbord(n, A, hy, h=h, sig=sig, iso=1.5 if sig > 2 else .95, sker=sk)
+    hluti('stor', stor, 44000, SK); hluti('litil', litil, 32000, float(X(dox)[:, 2].mean()) + 3); hluti('trna_a', trA, 6000, h=1.3, sig=2); hluti('trna_p', trP, 6000, h=1.3, sig=2); hluti('mrna', mr, 2500, h=1.1, sig=1.8)
+    # Færslan úr A-sæti í P-sæti: P = R·a + t
+    pa, pp = c1(trA, 'Y'), c1(trP, 'Z'); r = [i for i in pa if i in pp]; Rap, tap = kabsch(np.array([pa[i] for i in r]), np.array([pp[i] for i in r])); print('A í P', len(r), round(float(np.linalg.norm(np.array([pa[i] for i in r]) @ Rap + tap - np.array([pp[i] for i in r]), axis=1).mean()), 1))
+    for o in list(D.objects):
+        # Smáir lausir bútar verða eftir þegar skorið er. Þeim er eytt.
+        import bmesh
+        b = bmesh.new(); b.from_mesh(o.data); b.verts.ensure_lookup_table(); sed = set(); ut_ = []
+        for v in b.verts:
+            if v.index in sed: continue
+            st = [v]; sed.add(v.index); h = []
+            while st:
+                w = st.pop(); h.append(w)
+                for e in w.link_edges:
+                    x_ = e.other_vert(w)
+                    if x_.index not in sed: sed.add(x_.index); st.append(x_)
+            if len(h) < (30 if 'flotur' in o.name else 700): ut_ += h
+        if o.name.startswith(('stor', 'litil')) and len(ut_) < len(b.verts) * 0.6: bmesh.ops.delete(b, geom=ut_, context='VERTS'); b.to_mesh(o.data); print('HREINT', o.name, len(ut_))
+        b.free()
+    P = X(litil + stor); q = lambda p: [round(float(v) * S, 3) for v in p]
+    json.dump({'dox': sameind(dox), 'azi': sameind(azi), 'gong': [q(p) for p in lp], 'ptc': q(p0), 'a76': q(a76), 'trA': q(X(trA).mean(0)), 'trP': q(X(trP).mean(0)), 'ap': [[round(float(v), 4) for v in Rap.T.reshape(-1)], q(tap)], 'mr': [q(X([a for a in mr if a[3] == i]).mean(0)) for i in sorted({a[3] for a in mr})], 'skurdur': round(SK * S, 3), 'kassi': [q(P.min(0)), q(P.max(0))]}, open('src/data/mork/ribosom.json', 'w'), separators=(',', ':'))
+    vista(os.path.abspath('likon/mark-ribosom.glb'))
