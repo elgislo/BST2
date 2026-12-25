@@ -33,6 +33,7 @@ export const SAEKJA: Record<string, Kafli> = {
   'stod-beinvefur': () => import('../stodkerfi/beinvefur/Beinvefur'),
   'stod-beinvoxtur': () => import('../stodkerfi/beinvoxtur/Beinvoxtur'),
   'stod-beinagrind': () => import('../stodkerfi/beinagrind/Beinagrind'),
+  'stod-lidir': () => import('../stodkerfi/lidir/Lidir'),
   'stod-samdrattur': () => import('../stodkerfi/samdrattur/Samdrattur'),
   'stod-kraftur': () => import('../stodkerfi/kraftur/Kraftur'),
   'stod-orka': () => import('../stodkerfi/orka/Orka'),
@@ -46,6 +47,7 @@ const LIKON: Record<string, string[]> = {
   'stod-beinvefur': ['stod-bein'],
   'stod-beinvoxtur': ['stod-bein'],
   'stod-beinagrind': ['stod-heim', 'stod-hryggur'],
+  'stod-lidir': ['stod-kupa', 'stod-hryggur', 'stod-hond'],
 }
 const buid = new Set<string>()
 /** Líkaminn á Stoðkerfisflipanum. */
