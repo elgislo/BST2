@@ -41,8 +41,8 @@ function Gler({ g, litur, s, slag = false, rod = 5, kona = false }: { g: THREE.B
   useFrame((_, dt) => { t.current += dt; m.uniforms.s.value += (s * (slag ? 0.85 + 0.25 * Math.sin(t.current * 7.8) : 1) - m.uniforms.s.value) * Math.min(1, dt * 5) })
   return <mesh geometry={g} material={m} renderOrder={rod} raycast={() => null} />
 }
-/** Lyf sem eru sýnd í kvenlíkama. */
-const KONA = new Set<Lyf>(['pillan'])
+/** Lyf og sjúkdómar sem eru sýnd í kvenlíkama. */
+const KONA = new Set<string>(['pillan', 'legslimuflakk'])
 /** Glerlíkami með völdum líffærum. lif segir birtu hvers líffæris. */
 function Grunnur({ lif, valid = [], hud = 0.55, aed = 0.35, slag, kona, onVelja }: { kona?: boolean; lif: Record<string, number>; valid?: string[]; hud?: number; aed?: number; slag?: boolean; onVelja?: (id: string) => void }) {
   const { g } = useLikan()

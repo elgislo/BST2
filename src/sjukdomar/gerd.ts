@@ -4,8 +4,8 @@ import type { Spurn } from '../svid/Prof'
 import type { Ahrif } from '../lyfin/gogn'
 
 type P3 = [number, number, number]
-export type Flokkur = 'efnaskipti' | 'hjarta' | 'ondun' | 'gigt' | 'heili' | 'gedheilsa' | 'melting' | 'onaemi' | 'syking' | 'krabbi'
-export const FLOKKAR: [Flokkur, string][] = [['efnaskipti', 'Hormón og efnaskipti'], ['hjarta', 'Hjarta og æðar'], ['ondun', 'Öndun'], ['gigt', 'Gigt og liðir'], ['heili', 'Heili og taugar'], ['gedheilsa', 'Geðheilsa'], ['melting', 'Meltingarvegur'], ['onaemi', 'Ónæmi og ofnæmi'], ['syking', 'Sýkingar'], ['krabbi', 'Krabbamein']]
+export type Flokkur = 'efnaskipti' | 'hjarta' | 'ondun' | 'gigt' | 'heili' | 'gedheilsa' | 'melting' | 'nyru' | 'aexlun' | 'onaemi' | 'syking' | 'krabbi'
+export const FLOKKAR: [Flokkur, string][] = [['efnaskipti', 'Hormón og efnaskipti'], ['hjarta', 'Hjarta og æðar'], ['ondun', 'Öndun'], ['gigt', 'Gigt og liðir'], ['heili', 'Heili og taugar'], ['gedheilsa', 'Geðheilsa'], ['melting', 'Meltingarvegur'], ['nyru', 'Nýru og þvagfæri'], ['aexlun', 'Æxlunarfæri'], ['onaemi', 'Ónæmi og ofnæmi'], ['syking', 'Sýkingar'], ['krabbi', 'Krabbamein']]
 export interface Texti { h: string; x: string; b?: string; r?: string[] }
 export type Lykill = [string, string][]
 /** Sena úr vefir/<id>.tsx. */
