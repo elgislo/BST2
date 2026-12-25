@@ -17,15 +17,15 @@ type Bod = 'hvild' | 'acth' | 'ang' | 'mergur'
 export const HLIT = { ald: '#6fc0ff', kort: '#ffb03a', andr: '#ff8ac0', adr: '#d6ff6a' }
 const TEXTI: Record<Lag, { n: string; l: string; h: string; x: string; b: string; r?: string[] }> = {
   hydi: { n: 'Hýði', l: 'Capsula', h: 'Slagæðarnar greinast hér', x: 'Bandvefur utan um kirtilinn. Slagæðlingar greinast í hýðinu og blóðið seytlar þaðan inn á við, lag fyrir lag.', b: '', r: ['vinson16'] },
-  hnod: { n: 'Hnoðalag', l: 'Zona glomerulosa', h: 'Aldósterón heldur í saltið', x: 'Þunnt lag, um 15% af berkinum. Aðeins hér er ensímið sem lýkur við aldósterón. Angíótensín II og kalíum stýra því.', b: 'Gu 921, 922' },
-  band: { n: 'Knippalag', l: 'Zona fasciculata', h: 'Kortisól kemur úr breiðasta laginu', x: 'Um 75% af berkinum. Frumurnar standa í beinum röðum og háræðar liggja á milli þeirra. ACTH stýrir laginu.', b: 'Gu 922', r: ['vinson16'] },
-  net: { n: 'Netlag', l: 'Zona reticularis', h: 'Hér verða andrógen til', x: 'Innsta lag barkarins. Frumurnar mynda óreglulegt net og búa til DHEA og andróstenedíón. ACTH örvar þær líka.', b: 'Gu 922', r: ['vinson16'] },
+  hnod: { n: 'Zona glomerulosa', l: 'Zona glomerulosa', h: 'Aldósterón heldur í saltið', x: 'Þunnt lag, um 15% af berkinum. Aðeins hér er ensímið sem lýkur við aldósterón. Angíótensín II og kalíum stýra því.', b: 'Gu 921, 922' },
+  band: { n: 'Zona fasciculata', l: 'Zona fasciculata', h: 'Kortisól kemur úr breiðasta laginu', x: 'Um 75% af berkinum. Frumurnar standa í beinum röðum og háræðar liggja á milli þeirra. ACTH stýrir laginu.', b: 'Gu 922', r: ['vinson16'] },
+  net: { n: 'Zona reticularis', l: 'Zona reticularis', h: 'Hér verða andrógen til', x: 'Innsta lag barkarins. Frumurnar mynda óreglulegt net og búa til DHEA og andróstenedíón. ACTH örvar þær líka.', b: 'Gu 922', r: ['vinson16'] },
   mergur: { n: 'Mergur', l: 'Medulla', h: 'Mergurinn er í raun taugavefur', x: 'Um 20% af kirtlinum. Frumurnar losa adrenalín og noradrenalín þegar taugaboð berast frá mænunni.', b: 'Gu 730, 921' },
 }
 const BODTEXTI: Record<Bod, { n: string; h: string; x: string; b: string } | null> = {
   hvild: null,
-  acth: { n: 'ACTH', h: 'Innri lögin tvö svara', x: 'ACTH úr heiladingli eykur kortisól og andrógen. Haldist það hátt þykkna knippalagið og netlagið en hnoðalagið breytist lítið.', b: 'Gu 922, 932' },
-  ang: { n: 'Angíótensín II', h: 'Bara ysta lagið svarar', x: 'Angíótensín II og hátt kalíum örva hnoðalagið og það þykknar með tímanum. Hin lögin taka ekkert eftir því.', b: 'Gu 922' },
+  acth: { n: 'ACTH', h: 'Innri lögin tvö svara', x: 'ACTH úr heiladingli eykur kortisól og andrógen. Haldist það hátt þykkna zona fasciculata og zona reticularis en zona glomerulosa breytist lítið.', b: 'Gu 922, 932' },
+  ang: { n: 'Angíótensín II', h: 'Bara ysta lagið svarar', x: 'Angíótensín II og hátt kalíum örva zona glomerulosa og hún þykknar með tímanum. Hin lögin taka ekkert eftir því.', b: 'Gu 922' },
   mergur: { n: 'Taugaboð', h: 'Mergurinn tæmir sig á svipstundu', x: 'Driftaugar koma beint frá mænunni og enda á mergfrumunum. Þær losa hormónin út í háræðarnar.', b: 'Gu 730' },
 }
 const L: Record<Exclude<Lag, 'hydi'>, { a: string; b: string }> = { hnod: { a: LIT.hnod, b: '#b8862a' }, band: { a: '#f6b45a', b: '#c47a2a' }, net: { a: '#cc6c48', b: '#883a24' }, mergur: { a: '#b0608e', b: '#6c2c54' } }
@@ -59,7 +59,7 @@ export default function Nyrnahettan({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn] = useState<'snid' | 'smasja'>(() => undirslod(['snid', 'smasja'] as const, 'snid')), [lag, setLag0] = useState<Lag>('band'), [bod, setBod] = useState<Bod>('hvild')
   const setLag = (l: string) => { setLag0(l as Lag); setBod('hvild') }, T = TEXTI[lag], B = syn === 'smasja' ? BODTEXTI[bod] : null
   return <Leiksvid {...ramma} lykill={`${syn}${lag}${bod}`} blad={<><Takkar merki="Sýn" kostir={[['snid', 'Skorin í sundur'], ['smasja', 'Í smásjá']]} gildi={syn} velja={setSyn} />
-    <h2>{B ? B.h : T.h}</h2><p className="latina">{B ? B.n : `${T.n}, ${T.l}`}</p><Mal>{B ? <>{B.x} <H b={B.b} /></> : <>{T.x} <H b={T.b} r={T.r} /></>}</Mal>
+    <h2>{B ? B.h : T.h}</h2><p className="latina">{B ? B.n : T.n === T.l ? T.l : `${T.n}, ${T.l}`}</p><Mal>{B ? <>{B.x} <H b={B.b} /></> : <>{T.x} <H b={T.b} r={T.r} /></>}</Mal>
     {syn === 'snid' ? <Takkar merki="Lag" kostir={LAG.map((l) => [l, TEXTI[l].n] as [Lag, string])} gildi={lag} velja={setLag} /> : <Takkar merki="Boð" kostir={[['hvild', 'Hvíld'], ['ang', 'Angíótensín II'], ['acth', 'ACTH'], ['mergur', 'Taugaboð']]} gildi={bod} velja={setBod} />}
     <ul className="lykill i-rod">{([['Aldósterón', HLIT.ald], ['Kortisól', HLIT.kort], ['Andrógen', HLIT.andr], ['Adrenalín', HLIT.adr]] as const).slice(0, syn === 'snid' ? 0 : 4).map(([n, c]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul>
     <Mal className="smatt">{syn === 'snid' ? <>Smelltu á lag í kirtlinum. Börkurinn er gulur vegna fitunnar sem frumurnar geyma. <H b="Ro 754" /></> : <>Blóðið til mergsins kemur að mestu í gegnum börkinn og er því ríkt af kortisóli. Kortisól kveikir á ensíminu sem breytir noradrenalíni í adrenalín. <H b="RD 200" r={['vinson16']} /></>}</Mal></>}>

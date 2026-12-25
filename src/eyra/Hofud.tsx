@@ -39,7 +39,7 @@ export function Voelundur({ hlid = -1, k = 3, birta = 1, kudungur = true, dofna,
     <mesh geometry={g.skjoda} material={m.bolur} raycast={() => null} renderOrder={4} /><mesh geometry={g.posi} material={m.bolur} raycast={() => null} renderOrder={4} />{kudungur && <mesh geometry={g.kudungur} material={m.kud} raycast={() => null} renderOrder={4} />}
     {children}</group></group></group>
 }
-/** Kúpan í biðunni: hlaupblaðka sem svignar þegar vökvinn þrýstir á hana. c er jákvætt þegar boðin aukast. */
+/** Cupula í biðunni: hlaupkenndur flipi sem svignar þegar vökvinn þrýstir á hana. c er jákvætt þegar boðin aukast. */
 export function Kupa({ b, c }: { b: Bogi; c: () => number }) {
   const r = useRef<THREE.Group>(null), m = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ffe6a0', emissive: '#ffb030', emissiveIntensity: 0.2, transparent: true, opacity: 0.92, roughness: 0.2, clearcoat: 1 }), []), [p, q] = useMemo(() => { const p = b.ferill.getPointAt(b.sa), t = b.ferill.getTangentAt(b.sa), mid = b.ferill.getPointAt((b.sa + 0.5) % 1).sub(p), u = mid.sub(t.clone().multiplyScalar(mid.dot(t))).normalize(), w = new THREE.Matrix4().makeBasis(t, u, t.clone().cross(u)); return [p.addScaledVector(u, -0.085), new THREE.Quaternion().setFromRotationMatrix(w)] as const }, [b])
   useFrame(() => { const v = THREE.MathUtils.clamp(c(), -1.2, 1.2); if (r.current) r.current.rotation.z = 0.75 * v; m.emissiveIntensity = 0.15 + 1.5 * Math.max(0, v); m.color.set('#ffe6a0').lerp(new THREE.Color('#5a6a90'), Math.max(0, -v) * 0.8) })

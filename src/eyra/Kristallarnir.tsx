@@ -61,7 +61,7 @@ interface Skref { t: string; h: string; x: string; q: THREE.Quaternion }
 export const SKREF: Skref[] = [
   { t: 'Upprétt', h: 'Kristallar á röngum stað', x: 'Kristallar hafa losnað af blettinum í skjóðunni og lent í aftari göngunum. Meðan höfuðið er kyrrt liggja þeir á botninum og ekkert finnst.', q: Y(0) },
   { t: 'Snúa til hægri', h: 'Höfuðið 45° til hægri', x: 'Nú liggja aftari göngin í sama fleti og hreyfingin sem kemur næst.', q: Y(-45) },
-  { t: 'Leggjast aftur', h: 'Heimurinn snýst', x: 'Kristallarnir falla frá biðunni og draga vökvann með sér. Hlaupblaðkan svignar og heilinn heldur að höfuðið snúist. Þetta gengur yfirleitt yfir á innan við mínútu.', q: X(-115).multiply(Y(-45)) },
+  { t: 'Leggjast aftur', h: 'Heimurinn snýst', x: 'Kristallarnir falla frá biðunni og draga vökvann með sér. Cupula svignar og heilinn heldur að höfuðið snúist. Þetta gengur yfirleitt yfir á innan við mínútu.', q: X(-115).multiply(Y(-45)) },
   { t: 'Höfuð til vinstri', h: 'Áfram eftir bogann', x: 'Höfðinu er snúið 90° yfir á hina hliðina. Kristallarnir renna lengra eftir göngunum.', q: X(-115).multiply(Y(45)) },
   { t: 'Velta á hliðina', h: 'Nefið í átt að gólfi', x: 'Líkaminn veltur á vinstri hliðina og höfuðið snýst 90° í viðbót. Kristallarnir komast að sameiginlega leggnum.', q: X(-90).multiply(Y(135)) },
   { t: 'Setjast upp', h: 'Komnir heim', x: 'Kristallarnir detta úr göngunum niður í skjóðuna. Þar trufla þeir ekki lengur.', q: Y(0) },

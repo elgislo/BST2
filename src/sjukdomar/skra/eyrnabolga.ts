@@ -44,7 +44,7 @@ export const eyrnabolga: Sjukdomur = {
   kedja: ['Kvef bólgar slímhúðina', 'Kokhlustin lokast', 'Vökvi safnast í miðeyra', 'Bakteríur fjölga sér'],
   lyf: [{ id: 'amoxicillin', skref: 'Veggurinn', hlekkur: 3 }, { id: 'parasetamol', skref: 'Áhrifin', hlekkur: 3 }],
   spurn: [
-    { q: 'Hvaða rás lokast oftast fyrst?', o: ['Kokhlustin', 'Hlustin', 'Bogagöngin', 'Táragangurinn'], x: 'Hún tengir miðeyrað við nefkokið.', b: '294', r: ['eyra_hei'] },
+    { q: 'Hvaða rás lokast oftast fyrst?', o: ['Kokhlustin', 'Hlustin', 'Bogagöngin', 'Táragöngin'], x: 'Hún tengir miðeyrað við nefkokið.', b: '294', r: ['eyra_hei'] },
     { q: 'Af hverju fá ung börn oftar miðeyrnabólgu en fullorðnir?', o: ['Kokhlustin er næstum lárétt og tæmist illa', 'Þau hafa enga hljóðhimnu', 'Heyrnarbeinin vantar', 'Þau framleiða meiri eyrnamerg'], x: 'Þau fá líka oftar kvef.', b: '301', r: ['eyra_hei'] },
     { q: 'Af hverju dofnar heyrnin?', o: ['Vökvi dempar himnuna og beinin', 'Heyrnartaugin deyr', 'Kuðungurinn skreppur saman', 'Heilinn slekkur á hljóðinu'], x: 'Hljóðið berst illa í gegnum miðeyrað.', b: '301' },
     { q: 'Hvað gerist oftast ef hljóðhimnan rofnar?', o: ['Gatið grær af sjálfu sér', 'Heyrnin hverfur alveg', 'Ný himna er alltaf grædd í', 'Kokhlustin eyðist'], x: 'Stór göt þurfa þó stundum aðgerð.', b: 'Gr 958' },

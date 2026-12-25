@@ -82,16 +82,16 @@ function Kortid({ lag, e21, e11, bent }: { lag: Lagid; e21: number; e11: number;
 type Bilad = 'ekkert' | '21' | '11b'
 const LAGTEXTI: Record<Lagid, { h: string; x: string; b: string }> = {
   allt: { h: 'Allt byrjar á kólesteróli', x: 'Um 80% af kólesterólinu kemur með LDL úr blóðinu. Fyrsta skrefið er hægast og ræður hraðanum: kólesteról verður pregnenólón inni í hvatberunum.', b: 'Gu 922' },
-  hnod: { h: 'Hnoðalagið endar á aldósteróni', x: 'Aldósterónsynþasi er bara í þessu lagi. Hér vantar 17α-hýdroxýlasa svo leiðin að kortisóli er lokuð.', b: 'Gu 921, 923; Go 1211' },
-  band: { h: 'Knippalagið endar á kortisóli', x: '17α-hýdroxýlasi og 11β-hýdroxýlasi eru hér. Saman búa þeir til kortisól.', b: 'Gu 923; Go 1211' },
-  net: { h: 'Netlagið endar á andrógenum', x: 'Sama ensím og setti OH-hóp á kolefni 17 klippir líka hliðarkeðjuna af. Eftir verða DHEA og andróstenedíón.', b: 'Gu 922, 923; Go 1211' },
+  hnod: { h: 'Zona glomerulosa endar á aldósteróni', x: 'Aldósterónsynþasi er bara í þessu lagi. Hér vantar 17α-hýdroxýlasa svo leiðin að kortisóli er lokuð.', b: 'Gu 921, 923; Go 1211' },
+  band: { h: 'Zona fasciculata endar á kortisóli', x: '17α-hýdroxýlasi og 11β-hýdroxýlasi eru hér. Saman búa þeir til kortisól.', b: 'Gu 923; Go 1211' },
+  net: { h: 'Zona reticularis endar á andrógenum', x: 'Sama ensím og setti OH-hóp á kolefni 17 klippir líka hliðarkeðjuna af. Eftir verða DHEA og andróstenedíón.', b: 'Gu 922, 923; Go 1211' },
 }
 export default function Sterarnir({ ramma }: { ramma: Rammi }) {
   const [lag, setLag] = useState<Lagid>('allt'), [bilad, setB] = useState<Bilad>('ekkert'), [v, setV] = useState(1), e21 = bilad === '21' ? v : 1, e11 = bilad === '11b' ? v : 1, f = reikna(e21, e11), T = LAGTEXTI[lag], til = useRef<Flaedi>(f)
   const velja = (x: Bilad) => { setB(x); setV(x === 'ekkert' ? 1 : 0.08); if (x !== 'ekkert') setLag('allt') }
   return <Leiksvid {...ramma} lykill={`${lag}${bilad}`} blad={<><h2>{bilad === '21' ? '21-hýdroxýlasa vantar' : bilad === '11b' ? '11β-hýdroxýlasa vantar' : T.h}</h2>
     <Mal>{bilad === '21' ? <>Kortisól fellur og heiladingullinn svarar með meira ACTH. Leiðin niður er lokuð svo efnið rennur yfir í andrógen. Þetta er langalgengasta orsök meðfæddrar ofvaxtar nýrnahetta. <H b="Ro 756, 757" /></> : bilad === '11b' ? <>Kortisól vantar hér líka og andrógen hækka. En 11-deoxýkortikósterón safnast upp og verkar eins og aldósterón, svo líkaminn heldur í salt. <H b="Ro 756; Gu 922, 923" /></> : <>{T.x} <H b={T.b} /></>}</Mal>
-    {bilad === 'ekkert' && <Takkar merki="Lag" kostir={[['allt', 'Allar leiðir'], ['hnod', 'Hnoðalag'], ['band', 'Knippalag'], ['net', 'Netlag']]} gildi={lag} velja={setLag} />}
+    {bilad === 'ekkert' && <Takkar merki="Lag" kostir={[['allt', 'Allar leiðir'], ['hnod', 'Zona glomerulosa'], ['band', 'Zona fasciculata'], ['net', 'Zona reticularis']]} gildi={lag} velja={setLag} />}
     <Takkar merki="Ensím" kostir={[['ekkert', 'Öll ensím virk'], ['21', 'Skemma 21-hýdroxýlasa'], ['11b', 'Skemma 11β-hýdroxýlasa']]} gildi={bilad} velja={velja} />
     {bilad !== 'ekkert' && <Sledi n="Virkni ensímsins" v={v} set={setV} gildi={`${Math.round(v * 100)}%`} />}
     {(lag === 'allt') && <Maelar merki={[['ACTH', '#ff7a9a'], ['Aldósterón', HLIT.ald], ['Kortisól', HLIT.kort], ['Andrógen', HLIT.andr]]} f={() => { const t = til.current; for (const k of Object.keys(f) as (keyof Flaedi)[]) t[k] += (f[k] - t[k]) * 0.06; return [[t.acth / 3], [t.ald * 0.4], [t.kort * 0.4], [t.andr / 3]] }} />}

@@ -2,7 +2,7 @@ import { w } from './gerd'
 
 export default [
   w('Portvörður', 'portvörður, portvörð, portverði, portvarðar, portvörðurinn, portvörðinn, portverðinum, portvarðarins', 'Þrönga opið neðst í maganum með hringvöðva í kring. Það stjórnar hve hratt maginn tæmist í skeifugörnina.', 'Gr 311; Gu 767'),
-  w('Portvarðarhellir', 'portvarðarhelli, portvarðarhellir, portvarðarhellirinn, portvarðarhellinn, portvarðarhellinum, portvarðarhellisins', 'Neðsti hluti magans, rétt ofan við portvörðinn. Þar hnoðast maturinn mest og þar losnar gastrín.', 'Gr 310; Gu 766, 777'),
+  w('Portvarðarhluti', 'portvarðarhluti, portvarðarhluta, portvarðarhlutinn, portvarðarhlutann, portvarðarhlutanum, portvarðarhlutans', 'Neðsti hluti magans (antrum), rétt ofan við portvörðinn. Þar hnoðast maturinn mest og þar losnar gastrín.', 'Gr 310; Gu 766, 777'),
   w('Magaop', 'magaop, magaopi, magaops, magaopið, magaopinu, magaopsins', 'Staðurinn þar sem vélindað opnast inn í magann.', 'Gr 310'),
   w('Netja', 'minni netj:va, stóra netja, stóru netju, stóru netjuna, stóru netjunni', 'Þunn himna með fitu og æðum sem tengir magann við líffærin í kring.', 'Gr 311'),
   w('Höfuðfruma', 'höfuðfrum:va', 'Fruma í magakirtli sem losar pepsínógen, óvirkt form ensímsins pepsíns.', 'Gu 777, 778'),

@@ -35,7 +35,7 @@ type Stig = 0 | 1 | 2 | 3
 const ORD: [string, string][] = [['eðlilegt', '#7fe0b0'], ['aðeins skert', '#e8d070'], ['mjög skert', '#ff9a5a'], ['ekkert', '#ff5a5a']]
 const AHRIF: Record<Skemmd | 'heil', [Stig, Stig, Stig, Stig]> = { heil: [0, 0, 0, 0], taug: [3, 0, 2, 0], borkur: [0, 1, 1, 0], badir: [2, 2, 2, 2], wernicke: [0, 0, 0, 2] }
 function Hringur({ p, r = 0.045 }: { p: P3; r?: number }) { const m = useRef<THREE.Mesh>(null); useFrame(({ clock, camera }) => { if (m.current) { m.current.scale.setScalar(1 + 0.12 * Math.sin(clock.elapsedTime * 4)); m.current.lookAt(camera.position) } }); return <mesh ref={m} position={p} raycast={() => null}><torusGeometry args={[r, 0.005, 12, 48]} /><meshStandardMaterial color="#ff3a4a" emissive="#ff2a3a" emissiveIntensity={1.3} /></mesh> }
-const STODVAR: [string, P3, number][] = [['Kuðungskjarni', V.kuml, -120], ['Ólífukjarni', V.oliva, 150], ['Neðri hóll', V.holl, 140], ['Innra hnélíki', V.hne, 120], ['Heyrnarbörkur', V.borkur, 60]]
+const STODVAR: [string, P3, number][] = [['Kuðungskjarni', V.kuml, -120], ['Ólífukjarni', V.oliva, 150], ['Neðri hóll', V.holl, 140], ['Miðlægi hnjáhóll', V.hne, 120], ['Heyrnarbörkur', V.borkur, 60]]
 function Senan({ eyra, sk }: { eyra: 'baedi' | 'h' | 'v'; sk: Skemmd | null }) {
   const h = useNet('heili'), e = useNet('eyra'), L = useMemo(leidir, []), gler = useMemo(() => glerefni('#ff9a90', 0.07), []), stofn = useMemo(() => glerefni('#ffd0a0', 0.32), []), gagn = useMemo(() => glerefni('#ffa8c8', 0.2), [])
   const birtist = (l: Leid) => (eyra === 'baedi' || (eyra === 'h') === (l.eyra < 0)), kul = useMemo(() => new THREE.SphereGeometry(1, 28, 20), [])

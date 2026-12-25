@@ -15,9 +15,9 @@ const HLUTAR: Hl[] = [
   { id: 'framhorn', m: 'gratt', n: 'Framhorn', x: 'Hér sitja hreyfitaugafrumurnar sem stjórna vöðvunum. Símar þeirra fara út um framrótina.', b: 'Gu 655, 656; Gr 106' },
   { id: 'afturhorn', m: 'gratt', n: 'Afturhorn', x: 'Skynboð koma hingað inn. Hér skipta boð um sársauka og hita um taugafrumu.', b: 'Gu 573, 580; 242' },
   { id: 'hlidarhorn', m: 'gratt', n: 'Hliðarhorn', x: 'Taugafrumur driftaugakerfisins. Hornið er aðeins í brjósthluta og efst í lendahluta.', b: '242' },
-  { id: 'afturstr', m: 'aftur', n: 'Afturstrengur', x: 'Ber fína snertingu, titring og stöðuskyn beint upp í mænukylfu.', b: 'Gu 573, 574' },
+  { id: 'afturstr', m: 'aftur', n: 'Bakstrengur', x: 'Ber fína snertingu, titring og stöðuskyn beint upp í mænukylfu.', b: 'Gu 573, 574' },
   { id: 'hlidarstr', m: 'hlid', n: 'Hliðarstrengur', x: 'Stærsta hreyfibrautin fer hér niður. Boð um sársauka og hita fara hér upp.', b: 'Gu 580, 669' },
-  { id: 'framstr', m: 'fram', n: 'Framstrengur', x: 'Hluti hreyfibrautanna og grófrar snertingar fer hér um.', b: 'Gu 580, 669' },
+  { id: 'framstr', m: 'fram', n: 'Kviðstrengur', x: 'Fremsti strengurinn. Hluti hreyfibrautanna og grófrar snertingar fer hér um.', b: 'Gu 580, 669' },
   { id: 'gong', m: '', n: 'Miðgangur', x: 'Örmjór gangur eftir endilangri mænunni.', b: 'Gr 100' },
   { id: 'hnod', m: '', n: 'Mænuhnoð', x: 'Hér eru frumubolir allra skyntaugafrumna sem koma inn í mænuna. Þeir eru utan við hana.', b: 'Gr 106' },
   { id: 'afturrot', m: '', n: 'Afturrót', x: 'Aðeins skynboð inn.', b: 'Gr 106' },
@@ -25,9 +25,9 @@ const HLUTAR: Hl[] = [
 ]
 /** Brautirnar sem sjást þegar kveikt er á þeim. */
 const BRAUTIR: { n: string; l: string; b: string; x: string; upp: boolean; s: (i: number, h: number) => P3[] }[] = [
-  { n: 'Afturstrengsbraut', l: '#5fb4ff', x: 'Fín snerting, titringur og stöðuskyn. Fætur innst, handleggir utar.', b: 'Gu 573, 574', upp: true, s: (i, h) => { const a = stadir(i, h); return [[a.innst[0], a.innst[1], 0.13], [a.utar[0], a.utar[1], i < 14 ? 0.13 : 0]] } },
-  { n: 'Mænustúkubraut', l: '#ffc04a', x: 'Sársauki, hiti, kláði og gróf snerting.', b: 'Gu 573, 580', upp: true, s: (i, h) => { const a = stadir(i, h), f = formid(i); return [[a.verkja[0], a.verkja[1], 0.12], [a.verkja[0] * 0.82, a.verkja[1] - 0.17 * f.ry, 0.1]] } },
-  { n: 'Barkarmænubraut', l: '#ff5f6a', x: 'Viljastýrðar hreyfingar. Hún fer niður.', b: 'Gu 669', upp: false, s: (i, h) => { const a = stadir(i, h), f = formid(i); return [[a.hreyfi[0], a.hreyfi[1], 0.17], [h * 0.11, -0.62 * f.ry, 0.06]] } },
+  { n: 'Bakstrengur', l: '#5fb4ff', x: 'Fín snerting, titringur og stöðuskyn. Fætur innst, handleggir utar.', b: 'Gu 573, 574', upp: true, s: (i, h) => { const a = stadir(i, h); return [[a.innst[0], a.innst[1], 0.13], [a.utar[0], a.utar[1], i < 14 ? 0.13 : 0]] } },
+  { n: 'Spinothalamic tract', l: '#ffc04a', x: 'Sársauki, hiti, kláði og gróf snerting.', b: 'Gu 573, 580', upp: true, s: (i, h) => { const a = stadir(i, h), f = formid(i); return [[a.verkja[0], a.verkja[1], 0.12], [a.verkja[0] * 0.82, a.verkja[1] - 0.17 * f.ry, 0.1]] } },
+  { n: 'Heilabarkar- og mænubraut', l: '#ff5f6a', x: 'Viljastýrðar hreyfingar. Hún fer niður.', b: 'Gu 669', upp: false, s: (i, h) => { const a = stadir(i, h), f = formid(i); return [[a.hreyfi[0], a.hreyfi[1], 0.17], [h * 0.11, -0.62 * f.ry, 0.06]] } },
 ]
 export default function Thversnid({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn] = useState<'hlutar' | 'brautir'>(() => undirslod(['hlutar', 'brautir'], 'hlutar')), [i, setI] = useState(5), [v, setV] = useState('framhorn'), leikur = useNafnaleikur(HLUTAR.filter((x) => x.id !== 'hlidarhorn' || (i > 7 && i < 22)), { fjoldi: 8, adeinsNafn: true }), T = TAUGAR[i], hl = i > 7 && i < 22

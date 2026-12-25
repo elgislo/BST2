@@ -22,7 +22,7 @@ function Lagid({ e, h, eftir }: { e: Eggbu; h: MutableRefObject<number>; /** hlu
   useFrame(() => { const i = m.morphTargetInfluences; if (i) [i[0], i[1]] = vaegi(h.current); const N = e.geo.index!.count; e.geo.setDrawRange(0, Math.round((N / 3) * (eftir?.current ?? 1)) * 3); if (eftir) (m.material as THREE.MeshPhysicalMaterial).color.set(FRUMA.a).lerp(VEIK, 1 - eftir.current) })
   return <primitive object={m} dispose={null} />
 }
-/** Kolloidið, skorið slétt að framan. Við mikið TSH kemur ójafn jaðar þar sem frumurnar éta sig inn í það. */
+/** Colloidið, skorið slétt að framan. Við mikið TSH kemur ójafn jaðar þar sem frumurnar éta sig inn í það. */
 function Kvodan({ h, magn }: { h: MutableRefObject<number>; magn?: MutableRefObject<number> }) {
   const r = useRef<THREE.Mesh>(null), { geo, u } = useMemo(() => { const g = new THREE.SphereGeometry(1, 128, 96), P = g.attributes.position; return { geo: g, u: Float32Array.from(P.array as Float32Array) } }, []), m = useMemo(() => vefjaefni(KVODA), []), sidast = useRef(-1), v = useMemo(() => new THREE.Vector3(), [])
   useEffect(() => () => { geo.dispose(); m.dispose() }, [geo, m])

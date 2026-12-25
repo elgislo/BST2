@@ -124,7 +124,7 @@ export default function Bilun({ ramma }: { ramma: Rammi }) {
       <Maelar merki={[['Þrýstingur í kirtli', '#ff8a6a'], ['Munnvatn út í munn', HREIN]]} f={() => [[s.current.p, s.current.p > 0.5 ? 'verkur' : ''], [s.current.r]]} />
       <Mal className="smatt">Stíflaður gangur sýkist oft í kjölfarið. Ofþornun og lítið munnvatn auka líka hættu á sýkingu. <H b="Ro 555" /></Mal></>,
     hettusott: <><h2>{veik ? 'Veira lætur vangakirtlana bólgna' : 'Engin sýking'}</h2>
-      <Mal>{veik ? <>Hettusóttarveiran leggst á munnvatnskirtlana, mest á vangakirtlana. Bólgufrumur safnast í vefinn og kirtlarnir stækka. Smitið berst með munnvatni. <H b="Ro 318, 555" /></> : <>Vangakirtlarnir liggja framan við eyrun og fram á tyggjavöðvana. <H b="Gr 911" /></>}</Mal>
+      <Mal>{veik ? <>Hettusóttarveiran leggst á munnvatnskirtlana, mest á vangakirtlana. Bólgufrumur safnast í vefinn og kirtlarnir stækka. Smitið berst með munnvatni. <H b="Ro 318, 555" /></> : <>Vangakirtlarnir liggja framan við eyrun og fram á tyggivöðvana. <H b="Gr 911" /></>}</Mal>
       <Takkar merki="Ástand" kostir={[['nei', 'Heilbrigt'], ['ja', 'Hettusótt']]} gildi={veik ? 'ja' : 'nei'} velja={(x) => setVeik(x === 'ja')} />
       <Mal className="smatt">Hjá börnum gengur hettusótt oftast yfir af sjálfu sér. Fullorðnir geta fengið bólgu í bris eða eistu. MMR-bóluefnið er með lifandi, veiklaðri veiru. <H b="Ro 555; Ja 701" /></Mal></>,
     brjostabolga: <><h2>{lyf ? 'Bakteríunum fækkar' : p < 0.3 ? 'Bakteríur komast inn um sprungur' : p < 0.7 ? 'Þær setjast að í kirtlinum' : 'Hluti brjóstsins bólgnar'}</h2>

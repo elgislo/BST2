@@ -10,7 +10,7 @@ import { SLIM } from './Likon'
 export interface Bond {
   /** bil á milli raddbandanna aftast */ op: number; /** 1 þegar opið er tígullaga eins og við djúpa innöndun */ tigull: number
   /** útslag titringsins */ slag: number; /** sveiflur á sekúndu á skjánum */ hradi: number; /** teygja, 0 slök og 1 strekkt */ teygja: number
-  /** vasafellingarnar, 1 þegar þær lokast líka */ felling: number; /** hægra bandið situr fast */ lomun: number; hnutar: number; aexli: number
+  /** skútafellingarnar, 1 þegar þær lokast líka */ felling: number; /** hægra bandið situr fast */ lomun: number; hnutar: number; aexli: number
 }
 export const nyBond = (x: Partial<Bond> = {}): Bond => ({ op: 7, tigull: 0, slag: 0, hradi: 1, teygja: 0.2, felling: 0, lomun: 0, hnutar: 0, aexli: 0, ...x })
 export const STODUR = { ondun: { op: 7, tigull: 0, slag: 0, felling: 0 }, djup: { op: 11, tigull: 1, slag: 0, felling: 0 }, rodd: { op: 0.1, tigull: 0, slag: 1.1, felling: 0 }, hvisl: { op: 2.6, tigull: 0, slag: 0, felling: 0 }, areynsla: { op: 0, tigull: 0, slag: 0, felling: 1 } } satisfies Record<string, Partial<Bond>>
@@ -26,7 +26,7 @@ function net() {
   for (let i = 0; i < NS; i++) for (let j = 0; j < NV; j++) { const s = i / (NS - 1), v = j / K, w = mj(1.1, 2.4, v) * (1 - mj(5.3, 6.6, v)) * (1 - 0.55 * mj(0.6, 0.74, s)); c.copy(b).lerp(a, w).toArray(lit, (i * NV + j) * 3); if (i < NS - 1 && j < NV - 1) { const p = i * NV + j; idx.push(p, p + 1, p + NV, p + 1, p + NV + 1, p + NV) } }
   g.setAttribute('color', new THREE.BufferAttribute(lit, 3)); g.setIndex(idx); return g
 }
-/** Vasafellingin: hylla sem vex út úr veggnum fyrir ofan raddbandið. [hlutfall af leið út í vegg, hæð í mm] */
+/** Skútafellingin: hylla sem vex út úr veggnum fyrir ofan raddbandið. [hlutfall af leið út í vegg, hæð í mm] */
 const FV: [number, number][] = [[1, 9], [0.8, 7.4], [0.42, 6.3], [0.1, 5.2], [0, 4], [0.1, 3], [0.42, 2.5], [1, 2.5]], NF = (FV.length - 1) * K + 1
 const FSNID = Array.from({ length: NF }, (_, i) => { const a = Math.min(FV.length - 2, Math.floor(i / K)), t = i / K - a, p = [-1, 0, 1, 2].map((o) => FV[Math.max(0, Math.min(FV.length - 1, a + o))]); return [0, 1].map((k) => 0.5 * (2 * p[1][k] + (p[2][k] - p[0][k]) * t + (2 * p[0][k] - 5 * p[1][k] + 4 * p[2][k] - p[3][k]) * t * t + (3 * p[1][k] - p[0][k] - 3 * p[2][k] + p[3][k]) * t ** 3)) })
 function fnet() { const g = new THREE.BufferGeometry(), idx: number[] = []; g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NS * NF * 3), 3)); for (let i = 0; i < NS - 1; i++) for (let j = 0; j < NF - 1; j++) { const p = i * NF + j; idx.push(p, p + 1, p + NF, p + 1, p + NF + 1, p + NF) } g.setIndex(idx); return g }

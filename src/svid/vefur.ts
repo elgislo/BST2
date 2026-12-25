@@ -8,7 +8,7 @@ float vf(vec3 p){return vs(p)*.55+vs(p*2.3+7.)*.29+vs(p*5.1+3.)*.16;}
 float vw(vec3 x){vec3 i=floor(x),f=fract(x);float d=9.;for(int a=-1;a<2;a++)for(int b=-1;b<2;b++)for(int c=-1;c<2;c++){vec3 g=vec3(a,b,c);vec3 q=i+g;vec3 r=g+vec3(vh(q),vh(q+17.3),vh(q+41.7))*.9-f;d=min(d,dot(r,r));}return sqrt(d);}
 vec3 vhalla(vec3 e,vec3 n,vec2 d,float s){vec3 x=normalize(dFdx(e)),y=normalize(dFdy(e));float l=length(dFdx(e))+1e-7,m=length(dFdy(e))+1e-7;vec3 a=cross(y,n),b=cross(n,x);float k=dot(x,a);vec3 g=sign(k)*(d.x/l*a+d.y/m*b);return normalize(abs(k)*n-s*g);}`
 /** Svæði sem litast, til dæmis roði eða bruni: vS miðja, vSr víddir, vSl litur og vSk styrkur í m.userData.u.
- * Votur, lifandi vefur: hrjúft yfirborð og litbrigði reiknuð í þrívídd, svo engar myndir þarf. blodrur teiknar kirtilbleðla. */
+ * Votur, lifandi vefur: hrjúft yfirborð og litbrigði reiknuð í þrívídd, svo engar myndir þarf. blodrur teiknar bleðla. */
 export function vefjaefni({ a, b, tid = 9, hryf = 0.012, blodrur = 0, btid = 30, gljai = 0.5, gegn = 1, brun = 0.22, tvihlida }: Vefjagerd) {
   const m = new THREE.MeshPhysicalMaterial({ color: a, roughness: 0.46, clearcoat: gljai, clearcoatRoughness: 0.3, envMapIntensity: 0.34, transparent: gegn < 1, opacity: gegn, side: tvihlida ? THREE.DoubleSide : THREE.FrontSide, emissive: a, emissiveIntensity: 0 })
   const u = { vB: { value: new THREE.Color(b ?? new THREE.Color(a).multiplyScalar(0.55)) }, vT: { value: tid }, vH: { value: hryf }, vK: { value: blodrur }, vKt: { value: btid }, vR: { value: brun }, vS: { value: new THREE.Vector3() }, vSr: { value: new THREE.Vector3(1, 1, 1) }, vSl: { value: new THREE.Color('#000') }, vSk: { value: 0 } }

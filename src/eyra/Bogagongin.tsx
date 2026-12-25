@@ -57,7 +57,7 @@ export default function Bogagongin({ ramma }: { ramma: Rammi }) {
   const T: Record<string, [string, string, string, string[]?]> = {
     hvild: ax === 'snua' ? ['Þrír hringir í þremur flötum', 'Hver hringur er fullur af vökva og nemur snúning í sínum fleti. Í hvíld sendir hver hárfruma um 100 boð á sekúndu.', 'Gu 676, 677'] : ax === 'kinka' ? ['Kinkað kolli', 'Kinkaðu kolli. Fremri göngin í báðum eyrum taka við sér þegar nefið fer niður og þau aftari þegar það fer upp.', 'Gu 676', ['huang24']] : ['Eyra að öxl', 'Hallaðu höfðinu til hliðar. Lóðréttu göngin tvö þeim megin sem þú hallar örvast saman.', 'Gu 676', ['huang24']],
     byrja: ['Vökvinn situr eftir', `Höfuðið snýst til ${til} en vökvinn er tregur af stað. Hann þrýstir á hlaupblöðkuna (cupula) og hárin svigna. ${att > 0 ? 'Hægra' : 'Vinstra'} eyrað sendir meira og hitt minna.`, 'Gu 676, 677', ['hageman20']],
-    vanur: ['Nú er eins og ekkert gerist', 'Vökvinn er kominn á sama hraða og göngin og hlaupblaðkan hefur rétt úr sér. Göngin nema breytingu á snúningi en ekki jafnan snúning.', 'Gu 677'],
+    vanur: ['Nú er eins og ekkert gerist', 'Vökvinn er kominn á sama hraða og göngin og cupula hefur rétt úr sér. Göngin nema breytingu á snúningi en ekki jafnan snúning.', 'Gu 677'],
     stopp: ['Vökvinn heldur áfram', 'Höfuðið stöðvast en vökvinn rennur áfram og ýtir hlaupblöðkunni í hina áttina. Boðin eru eins og þú snúist öfugt.', 'Gu 677'],
     takt: ax === 'kinka' ? ['Upp og niður á víxl', 'Línurnar tvær sveiflast hvor á móti annarri. Fremri göng annars vegar og aftari göng hins vegar vinna saman sem par.', '', ['hageman20', 'huang24']] : ['Hlið á móti hlið', 'Þegar boðin aukast öðrum megin minnka þau hinum megin. Heilinn les muninn.', '', ['hageman20', 'huang24']],
   }

@@ -10,7 +10,7 @@ Gagnvirk heimildarsíða í líffærafræði á íslensku. Þrívíður líkami 
 
 Teiknað eftir lýsingu bókarinnar, ekki mælt: leiðslukerfi hjartans, hjartalínuritið, frumuhimnan, frumurnar, vefirnir, húðin, eitlarnir, mænan og himnur hennar, leiðir heilatauganna, húðgeirarnir og hermanirnar á blóðsykri, blóðþrýstingi, sýrustigi og þvagblöðru.
 
-Ef ekkert íslenskt heiti fannst á líkamshluta stendur frumorðið sjálft á síðunni. Engin nýyrði eru búin til.
+Ef ekkert íslenskt heiti fannst á líkamshluta stendur enska heitið á síðunni. Engin nýyrði eru búin til. Mörg íslensku heitin eru úr *Íslenzkum líffæraheitum* eftir Guðmund Hannesson (1941).
 
 ## Keyrsla
 

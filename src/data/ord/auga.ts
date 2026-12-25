@@ -7,7 +7,7 @@ export default [
   w('Sjáaldur', 'sjáaldur, sjáaldri, sjáaldurs, sjáaldrið, sjáaldrinu, sjáaldursins, sjáöldur, sjáöldrin, sjáöldrum, sjáöldrunum', 'Opið í miðri lithimnunni. Það víkkar í myrkri og þrengist í birtu.', 'Gr 947; Gu 602'),
   w('Brárvöðvi', 'brárvöðvi, brárvöðva, brárvöðvinn, brárvöðvann, brárvöðvanum, brárvöðvans', 'Vöðvi í hring utan um augasteininn. Þegar hann dregst saman slaknar á beltisþráðunum.', 'Gu 601; Gr 950'),
   w('Beltisþræðir', 'beltisþræðir, beltisþræði, beltisþráðum, beltisþræðirnir, beltisþræðina, beltisþráðunum, beltisþráðanna', 'Fínir þræðir sem halda augasteininum á sínum stað og toga hann flatan þegar brárvöðvinn er slakur.', 'Gu 601'),
-  w('Brárklakkar', 'brárklakkar, brárklakka, brárklökkum, brárklakkarnir, brárklakkana, brárklökkunum, brárklakkanna', 'Fellingar aftan við lithimnuna sem seyta augnvökvanum.', 'Gu 606', undefined, ['Brárklakkar']),
+  w('Ciliary processes', 'ciliary processes', 'Fellingar aftan við lithimnuna sem seyta augnvökvanum.', 'Gu 606', undefined, ['Ciliary processes']),
   w('Augnvökvi', 'augnvökvi, augnvökva, augnvökvinn, augnvökvann, augnvökvanum, augnvökvans', 'Tær vökvi framan við augasteininn. Hann endurnýjast stöðugt og heldur uppi þrýstingi í auganu.', 'Gu 606, 607'),
   w('Miðgróf', 'miðgróf:kv', 'Lítil dæld í miðri sjónhimnunni þar sem sjónin er skörpust. Þar eru bara keilur.', 'Gu 609, 619'),
   w('Ródópsín', 'ródópsín:hk', 'Ljósnæma efnið í stöfunum. Það er gert úr próteininu opsíni og retínali sem kemur úr A-vítamíni.', 'Gu 611, 612'),
@@ -25,6 +25,6 @@ export default [
   w('Drer', 'drer, dreri, drers, drerið, drerinu, drersins', 'Ský á augasteini. Hann er þá tekinn og gerviaugasteinn settur í staðinn.', 'Gu 604; Gr 947'),
   w('Trissa', 'trissa, trissu, trissan, trissuna, trissunni, trissunnar', 'Lykkja úr trefjabrjóski innan á augntóttinni. Sin efri skávöðvans rennur þar í gegn og skiptir um stefnu.', 'Gr 940', undefined, ['Trissan']),
   w('Tárakirtill', 'tárakirtill, tárakirtil, tárakirtli, tárakirtils, tárakirtillinn, tárakirtilinn, tárakirtlinum, tárakirtilsins', 'Kirtill ofan við augað, fjær nefinu. Hann býr til tárin.', 'Gr 932'),
-  w('Brárhnoð', 'brárhnoð, brárhnoði, brárhnoðs, brárhnoðið, brárhnoðinu, brárhnoðsins', 'Taugahnoð aftan við augað. Þar skipta seftaugar um frumu á leið til lithimnunnar og brárvöðvans.', 'Gr 943'),
-  w('Hnélíki', 'hnélíki, hnélíkis, hnélíkið, hnélíkinu, hnélíkisins', 'Kjarni aftast í stúkunni (corpus geniculatum laterale). Þar er skipt um frumu á leiðinni til sjónbarkarins.', 'Gu 623'),
+  w('Ciliary ganglion', 'ciliary ganglion', 'Taugahnoð aftan við augað. Þar skipta seftaugar um frumu á leið til lithimnunnar og brárvöðvans.', 'Gr 943'),
+  w('Hnjáhóll', 'hnjáhóll, hnjáhól, hnjáhóli, hnjáhóls, hnjáhóllinn, hnjáhólinn, hnjáhólnum, hnjáhólsins', 'Kjarni aftast í stúkunni (corpus geniculatum laterale). Þar er skipt um frumu á leiðinni til sjónbarkarins.', 'Gu 623'),
 ]

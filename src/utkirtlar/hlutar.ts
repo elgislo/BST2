@@ -21,22 +21,22 @@ export const ANDLIT: P3[][] = [
 /** Hlutarnir sem hægt er að smella á. p er staður nafnsins og hl segir hvorum megin það er. */
 export interface Hlutinn { id: string; n: string; l: string; x: string; b: string; r?: string[]; p: P3; hl: -1 | 1 }
 export const HOFUD: Hlutinn[] = [
-  { id: 'vangakirtill', n: 'Vangakirtill', l: 'Glandula parotidea', x: 'Stærsti munnvatnskirtillinn. Hann liggur framan við eyrað og nær fram á miðjan tyggjavöðvann. Munnvatnið úr honum er þunnt og ríkt af amýlasa.', b: 'Gr 911, 913; Gu 775', p: [-6.3, -3.4, 2.4], hl: -1 },
-  { id: 'vangagangur', n: 'Vangakirtilsgangur', l: 'Ductus parotideus', x: 'Fer yfir tyggjavöðvann, beygir inn í gegnum kinnina og opnast við annan jaxlinn í efri gómi.', b: 'Gr 911, 1102', p: [-6.2, -2.1, 4.9], hl: 1 },
+  { id: 'vangakirtill', n: 'Vangakirtill', l: 'Glandula parotidea', x: 'Stærsti munnvatnskirtillinn. Hann liggur framan við eyrað og nær fram á miðjan tyggivöðvann. Munnvatnið úr honum er þunnt og ríkt af amýlasa.', b: 'Gr 911, 913; Gu 775', p: [-6.3, -3.4, 2.4], hl: -1 },
+  { id: 'vangagangur', n: 'Vangakirtilsgangur', l: 'Ductus parotideus', x: 'Fer yfir tyggivöðvann, beygir inn í gegnum kinnina og opnast við annan jaxlinn í efri gómi.', b: 'Gr 911, 1102', p: [-6.2, -2.1, 4.9], hl: 1 },
   { id: 'kjalkakirtill', n: 'Kjálkabarðskirtill', l: 'Glandula submandibularis', x: 'Krókur sem liggur undir kjálkanum og sveigist upp í munnbotninn. Hann losar bæði þunnt munnvatn og slím.', b: 'Gr 1103; Gu 775', p: [-2.6, -5.9, 4.6], hl: -1 },
   { id: 'kjalkagangur', n: 'Kjálkabarðsgangur', l: 'Ductus submandibularis', x: 'Liggur fram eftir munnbotninum og opnast á lítilli vörtu við tunguhaftið. Lyftu tungunni fyrir framan spegil og þú sérð opið.', b: 'Gr 1103', p: [-1.2, -5.8, 6.2], hl: 1 },
   { id: 'tungudalskirtill', n: 'Tungudalskirtill', l: 'Glandula sublingualis', x: 'Minnstur af stóru kirtlunum þremur og á stærð við möndlu. Hann opnast með mörgum litlum göngum undir tungunni.', b: 'Gr 1103, 1104', p: [-1.6, -6.1, 7.2], hl: 1 },
   { id: 'tarakirtill', n: 'Tárakirtill', l: 'Glandula lacrimalis', x: 'Situr ofan við augað, utan til, í gróf í ennisbeininu. Margir litlir gangar tæma hann undir efra augnlokið.', b: 'Gr 932; 286', p: [-4.3, 2.2, 7.4], hl: -1 },
-  { id: 'tarapiplur', n: 'Tárapíplur', l: 'Canaliculi lacrimales', x: 'Tvær fínar pípur, ein í hvoru augnloki. Þær byrja í litlu gati í augnkróknum og soga til sín tárin.', b: 'Gr 932', p: [-1.8, 0.85, 8.15], hl: 1 },
+  { id: 'tarapiplur', n: 'Tárapípur', l: 'Canaliculi lacrimales', x: 'Tvær fínar pípur, ein í hvoru augnloki. Þær byrja í litlu gati í augnkróknum og soga til sín tárin.', b: 'Gr 932', p: [-1.8, 0.85, 8.15], hl: 1 },
   { id: 'tarapoki', n: 'Tárapoki', l: 'Saccus lacrimalis', x: 'Tekur við tárunum úr píplunum. Þegar þú blikkar togar vöðvi í vegginn og pokinn sogar.', b: 'Gr 932', p: [-1.55, 0.45, 7.95], hl: 1 },
-  { id: 'taragangur', n: 'Táragangur', l: 'Ductus nasolacrimalis', x: 'Leiðir tárin niður í nefholið. Þess vegna rennur úr nefinu þegar þú grætur.', b: 'Gr 932; 286', p: [-1.45, -1.2, 7.4], hl: 1 },
-  { id: 'tyggjavodvi', n: 'Tyggjavöðvi', l: 'Musculus masseter', x: 'Lokar munninum þegar þú bítur. Spenntu kjálkann og þú finnur hann undir fingrunum. Vangakirtillinn liggur að hluta ofan á honum.', b: 'Gr 911', p: [-5.3, -5, 3.6], hl: -1 },
+  { id: 'taragangur', n: 'Táragöng', l: 'Ductus nasolacrimalis', x: 'Leiða tárin niður í nefholið. Þess vegna rennur úr nefinu þegar þú grætur.', b: 'Gr 932; 286', p: [-1.45, -1.2, 7.4], hl: 1 },
+  { id: 'tyggjavodvi', n: 'Tyggivöðvi', l: 'Musculus masseter', x: 'Lokar munninum þegar þú bítur. Spenntu kjálkann og þú finnur hann undir fingrunum. Vangakirtillinn liggur að hluta ofan á honum.', b: 'Gr 911', p: [-5.3, -5, 3.6], hl: -1 },
   { id: 'andlitstaug', n: 'Andlitstaug', l: 'Nervus facialis [VII]', x: 'Greinist inni í vangakirtlinum í fimm greinahópa. Hún á því alltaf á hættu að skaddast þegar kirtillinn er fjarlægður.', b: 'Gr 912', p: [-6.6, 1, 4.2], hl: -1 },
 ]
 export const BRJOST: Hlutinn[] = [
   { id: 'varta', n: 'Geirvarta', l: 'Papilla mammaria', x: 'Mjólkurgangarnir opnast hér hver fyrir sig. Fjórða millirifjataugin nemur snertinguna.', b: 'Gr 139', p: [0, -0.95, 6.2], hl: 1 },
   { id: 'gangar', n: 'Mjólkurgangar', l: 'Ductus lactiferi', x: 'Kennslubækur segja að þeir séu 15 til 20. Ómskoðun á konum með barn á brjósti fann að meðaltali 9, og þeir greinast strax innan við vörtubauginn.', b: 'Gr 139', r: ['ramsay05'], p: [-0.2, -0.6, 4], hl: 1 },
-  { id: 'bledlar', n: 'Kirtilbleðlar', l: 'Lobuli glandulae mammariae', x: 'Klasar af blöðrum sem búa til mjólkina. Þeir eru litlir þar til á meðgöngu.', b: 'Gr 139; Gu 1014', p: [-0.2, 3.2, 2.3], hl: -1 },
+  { id: 'bledlar', n: 'Bleðlar', l: 'Lobuli glandulae mammariae', x: 'Klasar af blöðrum sem búa til mjólkina. Þeir eru litlir þar til á meðgöngu.', b: 'Gr 139; Gu 1014', p: [-0.2, 3.2, 2.3], hl: -1 },
   { id: 'fita', n: 'Fita', l: 'Tela adiposa', x: 'Stærstur hluti brjóstsins utan brjóstagjafar. Kirtilvefurinn er meiri meðan mjólk er framleidd.', b: 'Gr 139', p: [0, 5.4, 0.9], hl: 1 },
   { id: 'bond', n: 'Hengibönd', l: 'Ligamenta suspensoria mammaria', x: 'Bandvefsbönd sem festast í leðurhúðina og halda brjóstinu uppi.', b: 'Gr 139', p: [-0.1, 4.6, 2.75], hl: 1 },
   { id: 'brjostvodvi', n: 'Stóri brjóstvöðvi', l: 'Musculus pectoralis major', x: 'Brjóstið hvílir á himnu yfir honum. Þunnt laust lag á milli leyfir því að hreyfast.', b: 'Gr 139', p: [0, 6.8, -0.5], hl: -1 },

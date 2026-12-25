@@ -67,7 +67,7 @@ function Senan({ h, s, blikka }: { h: Hamur; s: MutableRefObject<Vokvi>; blikka:
     <Fljot leid={[[-1.4, -2, 7.2], [-1.2, -2.5, 8], [-1, -2.6, 9.2], [-0.95, -3, 10.2], [-0.95, -3.6, 10.9]]} n={34} litur="#d8f4ff" magn={() => mjuk(0.55, 1, s.current.nef) * (d.op ? 1 : 0)} r={0.055} hradi={0.18} dreif={0.05} ljos={0.6} />
     {[-2.7, -3.4].map((x, i) => <Fljot key={x} leid={[[x, 0.62, 8.05], [x - 0.05, 0.1, 8.75], [x - 0.1, -0.6, 9.16], [x - 0.12, -1.6, 9.5], [x - 0.05, -3, 9.6], [x, -4.6, 9.4], [x + 0.05, -6, 9]]} n={26} litur="#d8f4ff" magn={() => s.current.kinn * (i ? 0.7 : 1)} hradi={0.1} dreif={0.03} ljos={0.06}><sphereGeometry args={[0.095, 20, 16]} /></Fljot>)}
     {h === 'stifla' && <mesh position={[-1.45, -0.7, 7.55]}><sphereGeometry args={[0.2, 24, 18]} /><meshPhysicalMaterial color="#d8483a" roughness={0.5} emissive="#80180a" emissiveIntensity={0.4} /></mesh>}
-    {!MJO && <><Merki position={[-4.3, 2.35, 7.5]} hlid={-70} texti="Tárakirtill" flokkur="lina" /><Merki position={[-1.75, 0.95, 8.15]} hlid={130} texti="Tárapíplur" flokkur="lina" /><Merki position={[-1.5, 0.3, 7.95]} hlid={150} texti="Tárapoki" flokkur="lina" /><Merki position={[-1.45, -1.3, 7.4]} hlid={150} texti="Táragangur" flokkur="lina" /></>}
+    {!MJO && <><Merki position={[-4.3, 2.35, 7.5]} hlid={-70} texti="Tárakirtill" flokkur="lina" /><Merki position={[-1.75, 0.95, 8.15]} hlid={130} texti="Tárapípur" flokkur="lina" /><Merki position={[-1.5, 0.3, 7.95]} hlid={150} texti="Tárapoki" flokkur="lina" /><Merki position={[-1.45, -1.3, 7.4]} hlid={150} texti="Táragöng" flokkur="lina" /></>}
   </group>
 }
 export default function Tarin({ ramma }: { ramma: Rammi }) {

@@ -12,7 +12,7 @@ const VAKA: Braut = {
   med: { h: 'Slökkt á vökuboðunum', x: 'Í heilamyndatöku sat ein tafla í 80 til 90% H1-viðtakanna í berkinum. Þess vegna er lyfið tekið að kvöldi.', r: ['mirpet'] },
 }
 const NORA: Braut = {
-  id: 'noradrenalin', n: 'Noradrenalín', litur: NOR, efni: 'Noradrenalín', upp: { p: LC, n: 'Locus coeruleus' }, hlutar: ['ennisblad', 'hvirfilblad', 'skynborkur'],
+  id: 'noradrenalin', n: 'Noradrenalín', litur: NOR, efni: 'Noradrenalín', upp: { p: LC, n: 'Bláskák (locus coeruleus)' }, hlutar: ['ennisblad', 'hvirfilblad', 'skynborkur'],
   leidir: [[LC, [0.08, 6.92, -0.1], [0.13, 7.0, 0.2], [0.18, 7.1, 0.6]], [LC, [0.09, 6.98, -0.12], [0.18, 7.3, 0.2], [0.24, 7.6, 0.25]], [LC, [0.09, 7, -0.2], [0.2, 7.35, -0.2], [0.26, 7.65, -0.25]]],
   mark: [{ p: [0.2, 7.12, 0.6], r: [0.12, 0.2, 0.1], n: 'Framheilabörkur', hl: 40 }, { p: [0.25, 7.6, 0.22], r: [0.12, 0.08, 0.16] }],
   an: { h: 'Taugin bremsar sig sjálf', x: 'Noradrenalín sest á α2-viðtaka á tauginni sem losaði það. Þá losar hún minna næst.', b: 'RD 170, 500' },

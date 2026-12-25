@@ -15,13 +15,13 @@ const HLUTAR: (Hlutur & { l: string; p: P3; hit: (s: number, h: number) => boole
   { id: 'botn', n: 'Magabotn', l: 'fundus gastricus', p: st(0.1, 5.4), hit: (s) => s < 0.17, x: 'Hvelfingin efst í maganum, ofan við magaopið. Botninn er því efst, þótt nafnið bendi til annars. Hér er helst geymsla.', b: 'Gr 310; 464, 465' },
   { id: 'op', n: 'Magaop', l: 'cardia', p: st(0.17, 1.5), hit: (s, h) => s < 0.28 && Math.abs(h - 1.7) < 0.8, x: 'Svæðið kringum opið þar sem vélindað kemur inn.', b: 'Gr 310' },
   { id: 'bolur', n: 'Magabolur', l: 'corpus gastricum', p: st(0.42, 0.1), hit: (s) => s < 0.66, x: 'Stærsti hlutinn. Hér byrja bylgjurnar sem hnoða matinn og hér eru kirtlarnir sem mynda sýruna.', b: 'Gr 310; Gu 766, 777' },
-  { id: 'hellir', n: 'Portvarðarhellir', l: 'antrum pyloricum', p: st(0.76, 5.9), hit: (s) => s < 0.86, x: 'Neðsti fimmtungurinn. Bylgjurnar eru sterkastar hér og kirtlarnir losa hormónið gastrín.', b: 'Gr 310; Gu 766, 777' },
+  { id: 'hellir', n: 'Portvarðarhluti', l: 'antrum pyloricum', p: st(0.76, 5.9), hit: (s) => s < 0.86, x: 'Neðsti fimmtungurinn. Bylgjurnar eru sterkastar hér og kirtlarnir losa hormónið gastrín.', b: 'Gr 310; Gu 766, 777' },
   { id: 'port', n: 'Portvörður', l: 'pylorus', p: st(PORT, 0.2), hit: () => true, x: 'Þröngt op niður í skeifugörn. Hringvöðvinn er 50 til 100% þykkari hér en ofar í hellinum og er næstum alltaf dálítið spenntur.', b: 'Gr 311; Gu 767' },
   { id: 'minni', n: 'Minni magabugða', l: 'curvatura minor', p: st(0.5, 1.57), hit: () => false, x: 'Stutti, innhverfi kanturinn. Hér festist minni netjan sem tengir magann við lifrina.', b: 'Gr 311, 312' },
   { id: 'staerri', n: 'Stærri magabugða', l: 'curvatura major', p: st(0.5, 4.71), hit: () => false, x: 'Langi, úthverfi kanturinn. Hér festist stóra netjan sem hangir niður yfir þarmana.', b: 'Gr 311' },
 ]
 const LOG: { id: string; n: string; l: string; x: string; b: string; gerd: keyof typeof GERD; thr: 0 | 1 | 2 | 3; gl: number; d: number }[] = [
-  { id: 'hala', n: 'Hálahimna', l: 'tunica serosa', gerd: 'hala', thr: 0, gl: 1.3, d: 0, x: 'Þunn og hál himna yst, hluti af lífhimnunni. Maginn rennur því auðveldlega við líffærin í kring.', b: '465' },
+  { id: 'hala', n: 'Skina', l: 'tunica serosa', gerd: 'hala', thr: 0, gl: 1.3, d: 0, x: 'Þunn og hál himna yst, hluti af lífhimnunni. Maginn rennur því auðveldlega við líffærin í kring.', b: '465' },
   { id: 'lang', n: 'Langvöðvalag', l: 'stratum longitudinale', gerd: 'lang', thr: 1, gl: 1.02, d: 0.07, x: 'Þræðirnir liggja eftir endilöngum maganum. Þetta er ysta vöðvalagið.', b: '465, 466' },
   { id: 'hring', n: 'Hringvöðvalag', l: 'stratum circulare', gerd: 'hring', thr: 2, gl: 0.74, d: 0.15, x: 'Þræðirnir liggja hringinn og þrengja magann. Neðst þykknar lagið og verður að hringvöðva portvarðarins.', b: 'Gr 311; Gu 767; 465' },
   { id: 'ska', n: 'Skávöðvalag', l: 'fibrae obliquae', gerd: 'ska', thr: 3, gl: 0.48, d: 0.23, x: 'Þetta lag er aðeins í maganum. Annars staðar í meltingarveginum eru vöðvalögin tvö, hér eru þau þrjú.', b: '465' },
