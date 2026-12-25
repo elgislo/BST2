@@ -7,7 +7,7 @@ export default [
   w('Netkorn', 'netkorn:hk, ríbósóm:hk', 'Litlar vélar í frumunni sem setja saman prótein eftir uppskrift.', 'Al 244, 246'),
   w('Pýrúvat', 'pýrúvat:hk', 'Það sem verður til þegar glúkósi er klofinn í tvennt.', 'Al 422'),
   w('Asetýl-CoA', 'asetýl-CoA', 'Lítil sameind sem ber kolefni úr sykri og fitu inn í næsta skref orkuvinnslunnar.', 'Al 422'),
-  w('Sítrónusýruhringur', 'sítrónusýruhring:ur, krebs-hring:ur', 'Röð efnahvarfa í hvatberanum. Þar klárast niðurbrot fæðunnar og orkan er fest á rafeindir.', 'Al 422'),
+  w('Sítrónusýruhringur', 'sítrónusýruhring:ur, krebs-hring:ur, krebshring:ur', 'Röð efnahvarfa í hvatberanum. Þar klárast niðurbrot fæðunnar og orkan er fest á rafeindir.', 'Al 422'),
   w('NADH og FADH₂', 'NADH og FADH₂, NADH, FADH₂', 'Sameindir sem bera orkuríkar rafeindir þangað sem ATP verður til.', 'Al 423, 454'),
   w('Rafeindaflutningskeðja', 'rafeindaflutningskeðj:va, rafeindaflutningurinn', 'Röð próteina í himnu hvatberans. Rafeindir ganga á milli þeirra og orkan dælir róteindum yfir himnuna.', 'Al 454, 455'),
   w('Róteind', 'róteind:kv', 'Vetnisatóm sem hefur misst rafeindina sína, skrifað H⁺. Því meira sem er af þeim, því súrara er umhverfið.', 'Al 69'),

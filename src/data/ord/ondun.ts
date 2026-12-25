@@ -18,7 +18,7 @@ export default [
   w('Gómfilla', 'gómfill:va', 'Mjúki hluti gómsins, aftast. Hún lyftist og lokar nefinu af þegar þú kyngir.', 'Gr 1105'),
   w('Nefskeljar', 'nefskel, nefskeljar, nefskeljum, nefskelja, nefskeljarnar, nefskeljunum', 'Bogin bein klædd slímhúð innan í nefholinu. Loftið þyrlast um þær og hitnar.', 'Gr 1070'),
   w('Teningsþekja', 'teningsþekj:va', 'Þekjuvefur úr frumum sem eru um það bil jafnháar og þær eru breiðar.', '75'),
-  w('Blóð-heilaþröskuldur', 'blóð-heilaþröskuld:ur', 'Þéttur veggur háræða í heila. Hann hleypir aðeins sumum efnum úr blóðinu í heilann.', 'Gu 748'),
+  w('Blóð-heilaþröskuldur', 'blóð-heilaþröskuld:ur, blóð-heila-þröskuld:ur', 'Þéttur veggur háræða í heila. Hann hleypir aðeins sumum efnum úr blóðinu í heilann.', 'Gu 748'),
   w('Efnanemi', 'efnanem:ki, efnanæma svæðið, efnanæmu svæði', 'Frumur sem skynja sýru, koltvísýring eða súrefni og láta öndunarstöðina vita.', 'Gu 507, 508'),
   w('Loftleif', 'loftleif:kv', 'Loftið sem verður eftir í lungunum þótt þú blásir öllu frá þér sem þú getur.', 'Gu 469'),
   w('Millirifjavöðvar', 'millirifjavöðvar, millirifjavöðva, millirifjavöðvum, millirifjavöðvarnir, millirifjavöðvunum', 'Vöðvar á milli rifjanna. Þeir ytri lyfta þeim út og upp þegar þú andar að þér.', 'Gu 465; 438', undefined, ['Millirifjavöðvar milli rifja']),

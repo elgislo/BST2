@@ -21,7 +21,7 @@ export default [
   w('Mýelín', 'mýelín:hk', 'Fituríkt efni sem er vafið utan um taugasíma. Það einangrar og gerir taugaboðin miklu hraðari.', 'Gu 67, 68'),
   w('Sími', 'sím:ki, taugasím:ki', 'Langur angi taugafrumu sem ber boðin áfram.', 'Me 48, 50'),
   w('Dultaugakerfi', 'dultaugakerf:efni', 'Sá hluti taugakerfisins sem stýrir hjarta, æðum og meltingu án þess að þú ráðir því.', 'Gu 729'),
-  w('Driftaugakerfi', 'driftaugakerf:efni, driftaug:kv', 'Ósjálfráðar taugar sem búa líkamann undir átök eða hættu. Hjartað slær hraðar og æðar þrengjast.', 'Gu 729, 736'),
+  w('Driftaugakerfi', 'driftaugakerf:efni, driftaug:kv, sympatíska kerfið, sympatíska kerfinu, sympatíska kerfisins, sympatískar taugar, sympatískum taugum, sympatísku taugarnar', 'Ósjálfráðar taugar sem búa líkamann undir átök eða hættu. Hjartað slær hraðar og æðar þrengjast.', 'Gu 729, 736'),
   w('Seftaugakerfi', 'seftaugakerf:efni, seftaug:kv', 'Ósjálfráðar taugar sem ráða í ró. Þær hægja á hjartanu og koma meltingunni í gang.', 'Gu 730, 732'),
   w('Flökkutaug', 'flökkutaug:kv', 'Löng taug úr heilastofninum niður í brjóst og kvið. Hún hægir á hjartanu og örvar meltingu.', 'Gu 730'),
   w('Sínushnútur', 'sínushnút:ur, SA-hnút:ur', 'Náttúrulegur gangráður hjartans. Hann kveikir á hverjum hjartslætti.', 'Gu 115'),

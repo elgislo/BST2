@@ -8,7 +8,7 @@ export default [
   w('Neikvæð afturvirkni', 'neikvæð afturvirkni, neikvæðri afturvirkni, neikvæða afturvirkni, neikvæðrar afturvirkni, neikvæða afturvirknin', 'Svarið vinnur á móti breytingunni og færir gildið aftur á sinn stað, eins og hitastillir á ofni.', 'Gu 7, 8'),
   w('Kollagen', 'kollagen:hk, kollagenþræðir, kollagenþræði, kollagenþráðum, kollagenþráða, kollagenknippi, kollagennet', 'Sterkasta byggingarprótein líkamans. Það myndar langa kaðla sem halda húð, sinum og beinum saman.', 'Al 140, 689'),
   w('Elastín', 'elastín:hk, elastínþráðum, elastínþræðir, elastínþræði, teygjuþræðir, teygjuþræði, teygjuþráðum, teygjuþráða', 'Prótein sem teygist og skreppur aftur saman eins og gúmmí. Það er til dæmis í húð, æðum og lungum.', 'Al 140, 690'),
-  w('Estrógen', 'estrógen:hk', 'Kynhormón, mest úr eggjastokkunum. Það þykkir slímhúð legsins og verndar beinin.', 'Gu 991, 993, 994'),
+  w('Estrógen', 'estrógen:hk, estradíól:hk', 'Kynhormón, mest úr eggjastokkunum. Það þykkir slímhúð legsins og verndar beinin.', 'Gu 991, 993, 994'),
   w('Testósterón', 'testósterón:hk', 'Kynhormón, mest úr eistunum. Það knýr myndun sáðfrumna og stækkar vöðva.', 'Gu 975, 982'),
   w('Eggbú', 'eggbú, eggbús, eggbúi, eggbúum, eggbúa, eggbúið, eggbúinu, eggbúsins, eggbúin, eggbúunum, eggbúanna', 'Lítil blaðra í eggjastokknum með einu óþroskuðu eggi og frumunum sem næra það.', 'Gu 987, 989', undefined, ['Eggbú í vexti', 'Fullþroska eggbú', 'Sprungið eggbú']),
   w('Slagbilsþrýstingur', 'slagbilsþrýstingur, slagbilsþrýsting, slagbilsþrýstingi, slagbilsþrýstings, slagbilsþrýstingurinn, slagbilsþrýstinginn, slagbilsþrýstingnum', 'Efri talan í blóðþrýstingi, um 120. Hún er þrýstingurinn þegar hjartað dælir blóðinu út.', 'Gu 168'),

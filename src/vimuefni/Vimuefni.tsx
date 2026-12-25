@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
@@ -63,15 +64,15 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
     const x = s.st?.[st], L = lykill(e, vara)
     if (x) blad = <>
       <h2>{x.h}</h2>{!s.sena?.startsWith('hradi') && <Rofi n={s.st!.map((y) => y.n)} st={st} velja={stada} />}
-      <p className="meginmal">{x.x} <H b={x.b} r={x.r} /></p>
+      <Mal>{x.x} <H b={x.b} r={x.r} /></Mal>
       {s.lykill && <ul className="lykill i-rod">{s.lykill.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul>}
-      {s.smatt && <p className="smatt">{s.smatt}</p>}
+      {s.smatt && <Mal className="smatt">{s.smatt}</Mal>}
     </>
     if (s.g === 'ferd') {
       const F = v.ferd, y = F[stod], form = [...new Set([y.fra, y.til])].filter((f) => f !== 'tafla')
       horn = hornStodvar(y); sena = <Ferd key={L} lyf={L} stodvar={F} i={stod} onStod={setStod} />
       blad = <>
-        <p className="stodvanumer">{y.n} · {stod + 1} af {F.length}</p><h2>{y.h}</h2><p className="meginmal">{y.x} <H b={y.b} r={y.r} /></p>
+        <p className="stodvanumer">{y.n} · {stod + 1} af {F.length}</p><h2>{y.h}</h2><Mal>{y.x} <H b={y.b} r={y.r} /></Mal>
         <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(L, f) }} />{f === 'virkt' ? e.virkt : f === 'forlyf' ? 'Óvirkt forlyf' : 'Niðurbrotsefni'}</li>)}</ul>
         <div className="takkar afram">
           <button type="button" disabled={stod === 0} onClick={() => setStod(stod - 1)}>Til baka</button>
@@ -86,7 +87,7 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
     } else if (s.g === 'heili') {
       const B = e.brautir!, b = B.find((y) => y.id === val) ?? B[0], t = st ? b.med : b.an
       horn = HORN_BRAUT; sena = <Heilabrautir brautir={B} valin={b.id} lyf={st > 0} onVelja={setVal} />
-      blad = <><h2>{t.h}</h2><Val n={B} valid={b.id} velja={setVal} heiti="Heilabraut" /><Rofi n={[AN, VIMA]} st={st} velja={(j) => setSt(j)} /><p className="meginmal">{t.x} <H b={t.b} r={t.r} /></p></>
+      blad = <><h2>{t.h}</h2><Val n={B} valid={b.id} velja={setVal} heiti="Heilabraut" /><Rofi n={[AN, VIMA]} st={st} velja={(j) => setSt(j)} /><Mal>{t.x} <H b={t.b} r={t.r} /></Mal></>
     } else if (s.g === 'sena') { const S = SENUR[s.sena!]; horn = S.horn; sena = <S.S key={s.sena} st={st} /> }
     else if (s.g === 'tolur') {
       const a = v.tolur.find((y) => y.id === val) ?? v.tolur[0], t = a.tala ?? `${a.lyf} af ${a.af === 1000 ? '1.000' : 100}`
@@ -94,8 +95,8 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
       blad = <>
         <h2>{a.h}</h2><Val n={v.tolur} valid={a.id} velja={setVal} heiti="Skaði" />
         <div className="aukastikur"><div><b>{a.n}</b><span>{t}</span><i><u style={{ width: `${((a.lyf ?? 0) / (a.af ?? 100)) * 100}%`, background: e.litur }} /></i></div></div>
-        <p className="smatt">{a.hopur} Námundað að heilu fólki. <H r={a.rh} /></p><p className="meginmal">{a.x} <H b={a.b} r={a.r} /></p>
-        {a.yfir && <p className="meginmal"><b>Gengur þetta yfir?</b> {a.yfir} <H r={a.ry} /></p>}
+        <Mal className="smatt">{a.hopur} Námundað að heilu fólki. <H r={a.rh} /></Mal><Mal>{a.x} <H b={a.b} r={a.r} /></Mal>
+        {a.yfir && <Mal><b>Gengur þetta yfir?</b> {a.yfir} <H r={a.ry} /></Mal>}
       </>
     } else if (s.g === 'likami' || s.g === 'brad') {
       const brad = s.g === 'brad', A = brad ? v.brad : st === 2 ? v.langt : st ? v.ahrif : v.ahrif.filter((y) => y.an), l = lykill(e, vara, brad ? '-brad' : ['-an', '', '-langt'][st]), a = A.find((y) => y.id === val), t = a && (brad || st ? a.med : a.an ?? a.med)
@@ -103,7 +104,7 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
       blad = <>
         <h2>{t ? t.h : brad ? 'Hringdu strax í 112' : LIKAMI[st][0]}</h2>
         {!brad && <Rofi n={e.stadir ?? [AN, VIMA, LANGT]} st={st} velja={stada} />}
-        <p className="meginmal">{t ? <>{t.x} <H b={t.b} r={t.r} /></> : brad ? 'Þessi einkenni þola enga bið. Segðu hvað var tekið svo rétt hjálp berist. Smelltu á einkenni til að sjá hvað gerist í líkamanum.' : LIKAMI[st][1]}</p>
+        <Mal>{t ? <>{t.x} <H b={t.b} r={t.r} /></> : brad ? 'Þessi einkenni þola enga bið. Segðu hvað var tekið svo rétt hjálp berist. Smelltu á einkenni til að sjá hvað gerist í líkamanum.' : LIKAMI[st][1]}</Mal>
         <Val n={A} valid={a?.id} velja={(id) => setVal(id === a?.id ? null : id)} heiti={brad ? 'Einkenni' : 'Staður'} />
         {brad ? <p className="smatt">Neyðarnúmer: 112. Hjálparsími Rauða krossins: 1717.</p> : st > 0 && <p className="smatt">Þetta kemur ekki fram hjá öllum, en enginn getur vitað það fyrir fram.</p>}
       </>

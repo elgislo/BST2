@@ -98,7 +98,7 @@ function Nidurbrot({ st, teg }: { st: number; teg: 'allt' | 'vin' }) {
       {vin && <Agnir n={7} litur="#8a3fd0" ljos={0.35} f={(i, t, o) => { const s = v.b.current; if (s < 0.03) return false; const a = i * 0.9 + 0.1 * Math.sin(t + i); o.position.set(E2 + 0.05 - 0.35 * (1 - (i % 2)), 0.7 + Math.sin(a) * 0.3 + (1 - s) * 2.6, Math.cos(a) * 0.3 + 0.1); o.rotation.set(i, a, 0.5); o.scale.set(1.25 * s, s, 0.45 * s) }}><dodecahedronGeometry args={[0.22, 0]} /></Agnir>}
       {/* DNA frumunnar. Asetaldehýð rýfur þræðina. */}
       {!vin && <group position={[0, -2.15, 0.2]}><Helix f={(u, o) => { o.set(lerp(-4.6, 4.6, u), 0.16 * Math.sin(u * 7), 0) }} n={110} r={0.34} snun={34} k={0.085} syna={(u) => !skemmd(u)} /></group>}
-      <Merki position={[E1, 1.95, 0]} texti="Ensímið ADH" /><Merki position={[E2, 1.95, 0]} texti="Ensímið ALDH2" />
+      <Merki position={[E1, 1.95, 0]} texti="Alkóhóldehýdrógenasi" /><Merki position={[E2, 1.95, 0]} texti="Ensímið ALDH2" />
       {(vin || st > 0) && <Merki position={[-4.4, -1.15, 0.6]} texti="Etanól" flokkur="daufur" />}
       {(vin || st > 0) && <Merki position={[0, st === (vin ? 1 : 2) ? 2.85 : 1.35, 0.6]} texti={st === (vin ? 1 : 2) ? 'Asetaldehýð safnast upp' : 'Asetaldehýð'} flokkur={st === (vin ? 1 : 2) ? 'fremst' : 'daufur'} />}
       {(vin || st > 0) && <Merki position={[4.2, -0.6, 0.6]} texti="Asetat" flokkur="daufur" />}

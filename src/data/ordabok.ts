@@ -36,7 +36,6 @@ const RADIR: Rod[] = [
   /* Öndun */
   ['Hægra lunga', 'Hægra lungað er með þrjú blöð, efra, mið og neðra.', '435'],
   ['Vinstra lunga', 'Vinstra lungað er með tvö blöð því hjartað tekur pláss vinstra megin.', '435'],
-  ['Þindartaug', 'Taug úr hálshluta mænu sem lætur þindina dragast saman.', '243'],
   ['Bíkarbónat í plasma|Bíkarbónat|H⁺ + HCO₃⁻', 'Um 70% af koltvísýringi í blóði ferðast sem bíkarbónat.', '444'],
   ['H₂CO₃|CO₂ + H₂O', 'CO₂ og vatn mynda kolsýru, H₂CO₃. Hún klofnar í H⁺ og bíkarbónat.', '531'],
   ['Glærhimna', 'Próteinrík himna sem getur lagst innan á lungnablöðrur í alvarlegri veikindum og truflað loftskiptin.', undefined, ['carsana']],
@@ -147,8 +146,6 @@ const RADIR: Rod[] = [
   ['Metýlfenídat', 'Virka efnið í Concerta. Það lokar ferjunum sem sækja dópamín og noradrenalín aftur.', undefined, ['volkow', 'hannestad']],
   ['Dexamfetamín', 'Virka efnið sem verður til úr Elvanse. Það snýr dópamínferjunni við.', undefined, ['delapena', 'sitte']],
   ['Lýsín', 'Amínósýra sem er fest við dexamfetamín í Elvanse. Lyfið er óvirkt á meðan hún situr á því.', undefined, ['pennick13']],
-  ['Dópamínferja', 'Prótein sem dælir dópamíni aftur inn í taugaendann.', undefined, ['volkow']],
-  ['Serótónínferja', 'Prótein sem dælir serótóníni aftur inn í taugaendann.', '234'],
   ['COX-2', 'Ensím sem býr til forvera prostaglandína úr arakídonsýru.', undefined, ['orlando']],
   ['Arakídonsýra', 'Fitusýra úr frumuhimnunni. COX-ensím búa til prostaglandín úr henni.', '325'],
   ['Skaut spólunnar', 'Annar endi spólunnar sem dregur litningana í sundur við mítósu.', '50, 58'],
