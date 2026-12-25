@@ -13,7 +13,7 @@ const LENGD = [248, 242, 198, 190, 182, 171, 159, 145, 138, 134, 135, 133, 114, 
 const HAFT = [0.5, 0.39, 0.46, 0.26, 0.27, 0.36, 0.38, 0.31, 0.35, 0.3, 0.4, 0.27, 0.16, 0.17, 0.19, 0.41, 0.3, 0.22, 0.44, 0.44, 0.26, 0.29, 0.39, 0.22]
 /** Staur með mitti við þráðhaftið og rendum eins og á lituðum litningi. nr er 1 til 22, 23 fyrir X og 24 fyrir Y. */
 export function litningsnet(nr: number, skali = 0.0053) {
-  const h = LENGD[nr - 1] * skali, r = 0.038 + 0.05 * Math.min(1, h), m = h * (1 - HAFT[nr - 1]), n = 44, pr: THREE.Vector2[] = []
+  const h = LENGD[nr - 1] * skali, r = 0.038 + 0.05 * Math.min(1, h), m = h * (1 - HAFT[nr - 1]), n = 160, pr: THREE.Vector2[] = []
   for (let i = 0; i <= n; i++) { const y = (i / n) * h, e = Math.min(y, h - y), endi = e < r ? Math.sqrt(Math.max(0, 1 - (1 - e / r) ** 2)) : 1; pr.push(new THREE.Vector2(Math.max(0.0001, r * endi * (1 - 0.48 * Math.exp(-(((y - m) / (r * 0.6)) ** 2)))), y - h / 2)) }
   const g = new THREE.LatheGeometry(pr, 22), p = g.attributes.position, c = new Float32Array(p.count * 3)
   for (let i = 0; i < p.count; i++) { const b = Math.floor((p.getY(i) + h / 2) / (r * 0.75)), k = 0.5 + 0.6 * slembi(b, nr); c.fill(k, i * 3, i * 3 + 3) }
@@ -24,11 +24,11 @@ export const litur = (nr: number) => (nr === 23 ? '#ff8ac0' : nr === 24 ? '#6fc4
 /** Skærari litur á parið sem skiptir máli. */
 export const skaer = (nr: number) => (nr === 21 ? '#ffa62e' : nr === 14 ? '#4fb0ff' : litur(nr))
 /** auka: litningar umfram parið. vantar: litningar sem vantar. par: hvaða par er dregið fram. hluti: 'flutt' festir langa arm nr. 21 á litning 14, 'blanda' lætur aukalitninginn koma og fara. */
-export interface Sett { par: number; kyn: number[]; auka?: number; hluti?: 'flutt' | 'blanda'; merki: string; undir: string }
+export interface Sett { par: number; kyn: number[]; auka?: number; hluti?: 'flutt' | 'blanda'; /** Sæti í kyn sem kemur og fer. */ blikk?: number; /** Sæti í kyn þar sem stutta arminn vantar. */ styttur?: number; /** Daufur skuggi þar sem kynlitning vantar. */ skuggi?: boolean; merki: string; undir: string }
 const RADIR = [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11, 12], [13, 14, 15, 16, 17, 18], [19, 20, 21, 22, 0]], BRED = [1.62, 1.16, 1.34, 1.6], RY = [2.35, 0.95, -0.35, -1.45]
 const STADIR = RADIR.flatMap((r, i) => r.map((nr, j) => ({ nr, p: [(j - (r.length - 1) / 2) * BRED[i], RY[i], 0] as P3 })))
-function Litn({ nr, p, ljomi, gegn, fell = 0 }: { nr: number; p: P3; ljomi: boolean; gegn?: () => number; fell?: number }) {
-  const g = useLitning(nr), ref = useRef<THREE.Mesh>(null), t = useRef(0), e = useMemo(() => new THREE.MeshPhysicalMaterial({ color: litur(nr), vertexColors: true, roughness: 0.42, clearcoat: 0.5, envMapIntensity: 0.4, transparent: true }), [nr]), k = useMjukt(ljomi ? 1 : 0, 3)
+function Litn({ nr, p, ljomi, gegn, fell = 0, styttur = false }: { nr: number; p: P3; ljomi: boolean; gegn?: () => number; fell?: number; styttur?: boolean }) {
+  const heill = useLitning(nr), g = useMemo(() => { if (!styttur) return heill; const q = heill.clone(), a = q.attributes.position, m = LENGD[nr - 1] * 0.0053 * (0.5 - HAFT[nr - 1]); for (let i = 0; i < a.count; i++) if (a.getY(i) > m) a.setY(i, m + (a.getY(i) - m) * 0.12); q.computeVertexNormals(); return q }, [heill, styttur, nr]), ref = useRef<THREE.Mesh>(null), t = useRef(0), e = useMemo(() => new THREE.MeshPhysicalMaterial({ color: litur(nr), vertexColors: true, roughness: 0.42, clearcoat: 0.5, envMapIntensity: 0.4, transparent: true }), [nr]), k = useMjukt(ljomi ? 1 : 0, 3)
   const bjart = useMemo(() => new THREE.Color(ljomi ? skaer(nr) : litur(nr)), [nr, ljomi]), dimm = useMemo(() => new THREE.Color(litur(nr)).lerp(new THREE.Color('#4a3f58'), 0.72), [nr])
   useFrame((_, dt) => {
     t.current += Math.min(dt, 0.05); e.color.copy(dimm).lerp(bjart, k.current); e.emissive.copy(bjart); e.emissiveIntensity = 0.1 * k.current
@@ -45,7 +45,8 @@ export function Settid({ s }: { s: Sett }) {
   return <group position={sima ? [0.1, 1.05, 0] : [1.05, -0.1, 0]} scale={sima ? 0.46 : 0.98}>
     {STADIR.filter((x) => x.nr).map(({ nr, p }) => <group key={nr}>{[-1, 1].map((h) => <Litn key={h} nr={nr} p={[p[0] + h * bil, p[1], 0]} ljomi={valid(nr)} />)}
       {!sima && !valid(nr) && <Merki position={[p[0], p[1] - LENGD[nr - 1] * 0.00265 - 0.13, 0]} texti={String(nr)} flokkur="daufur litnr" />}</group>)}
-    {s.kyn.map((nr, i) => <Litn key={`k${i}-${nr}`} nr={nr} p={[kyn[0] + (i - (s.kyn.length - 1) / 2) * bil * (kynval ? 2.6 : 2), kyn[1] + 0.12, 0]} ljomi={kynval} fell={kynval && i === 2 ? 1 : 0} />)}
+    {s.kyn.map((nr, i) => <Litn key={`k${i}-${nr}`} nr={nr} p={[kyn[0] + (i - (s.skuggi ? 0.5 : (s.kyn.length - 1) / 2)) * bil * (kynval ? 2.6 : 2), kyn[1] + 0.12, 0]} ljomi={kynval} fell={kynval && i === 2 ? 1 : 0} styttur={s.styttur === i} gegn={s.blikk === i ? () => 0.5 + 0.5 * Math.sin(t.current * 1.6) : undefined} />)}
+    {s.skuggi && <mesh position={[kyn[0] + bil * 1.3, kyn[1] + 0.12, 0]} scale={1.28} raycast={() => null}><capsuleGeometry args={[0.08, 0.66, 8, 20]} /><meshBasicMaterial color="#ff8ac0" transparent opacity={0.16} depthWrite={false} /></mesh>}
     {s.auka && s.hluti !== 'flutt' && <Litn key={s.hluti ?? 'auka'} nr={s.auka} p={[q[0] + bil * 3.3, q[1], 0]} ljomi fell={1} gegn={s.hluti === 'blanda' ? () => 0.5 + 0.5 * Math.sin(t.current * 1.6) : undefined} />}
     {s.hluti === 'flutt' && <Litn key="flutt" nr={21} p={[q14[0] + bil * 1.0, q14[1] + 0.44, 0]} ljomi fell={1} />}
     <Merki key={s.merki} position={[(s.hluti === 'flutt' ? q14 : kynval ? kyn : q)[0] + 0.1, (s.hluti === 'flutt' ? q14[1] - 0.6 : (kynval ? kyn[1] + 0.85 : q[1] - 0.42)), 0.5]} texti={s.merki} flokkur="fremst" />
@@ -61,7 +62,7 @@ const LEIDIR = [[0, 1, 2, 3], [0, 1, 0, 1], [0, 0, 2, 3]], TEL = ['Ekkert', '1 e
 export function Skipting({ v, nr, nr2 = nr, lota = 11 }: { v: number; nr: number; nr2?: number; lota?: number }) {
   const sima = useSima(), t = useRef(0), sidast = useRef(v), fr = useRef<(THREE.Mesh | null)[]>([]), th = useRef<(THREE.Mesh | null)[]>([]), mk = useRef<(THREE.Group | null)[]>([]), g1 = useLitning(nr), g2 = useLitning(nr2)
   const leid = LEIDIR[v], tal = [0, 1, 2, 3].map((k) => leid.filter((x) => x === k).length), k1 = 2.4 / Math.max(0.62, LENGD[nr - 1] * 0.0125)
-  const e = useMemo(() => [new THREE.MeshPhysicalMaterial({ color: HIMNA, transparent: true, opacity: 0.16, roughness: 0.2, clearcoat: 0.8, depthWrite: false }), ...[nr === nr2 ? '#5fb8ff' : litur(nr), skaer(nr2)].map((c) => new THREE.MeshPhysicalMaterial({ color: c, vertexColors: true, emissive: c, emissiveIntensity: 0.12, roughness: 0.4, clearcoat: 0.5 }))], [nr, nr2])
+  const e = useMemo(() => [new THREE.MeshPhysicalMaterial({ color: HIMNA, transparent: true, opacity: 0.16, roughness: 0.2, clearcoat: 0.8, depthWrite: false }), ...[nr === nr2 ? (nr === 23 ? '#b48cf5' : '#5fb8ff') : litur(nr), skaer(nr2)].map((c) => new THREE.MeshPhysicalMaterial({ color: c, vertexColors: true, emissive: c, emissiveIntensity: 0.12, roughness: 0.4, clearcoat: 0.5 }))], [nr, nr2])
   const S = (a: number, b: number) => THREE.MathUtils.smoothstep(t.current % lota, a, b)
   const midja = (k: number, o: THREE.Vector3) => { const a = S(1.6, 3.4), b = S(4.4, 6); return o.set((k < 2 ? -1 : 1) * 1.75 * a, (k % 2 ? -1 : 1) * 1.28 * b, 0) }
   const w = useMemo(() => new THREE.Vector3(), [])
