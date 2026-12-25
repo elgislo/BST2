@@ -641,3 +641,56 @@ if vill('hemo'):
     P = np.array([[float(c) for c in at[i][:3]] for i in hv]); oo = next(b for b in tg if el[b[0]] == el[b[1]] == 'O'); mm = P[list(oo)].mean(0); d = P.mean(0) - mm; y = d / np.linalg.norm(d); x = P[oo[1]] - P[oo[0]]; x -= (x @ y) * y; x /= np.linalg.norm(x); P = (P - mm) @ np.array([x, y, np.cross(x, y)]).T * S
     ut['lyf'] = {'a': [[e, *p.round(3).tolist()] for e, p in zip(el, P)], 't': tg}; ut['oo'] = list(oo); print('O-O', oo, 'stærð', np.ptp(P, 0))
     json.dump(ut, open('src/data/mork/hemo.json', 'w'), separators=(',', ':')); vista(os.path.abspath('likon/mark-hemo.glb'))
+if vill('berklar'):
+    # Berklabakterían: InhA með INH-NAD-hnútnum (2IDZ) og með NAD og fitusýru (1BVR), KatG (2CCA) og RNA-pólýmerasi með rífampisíni (5UHC). Ferill DNA og RNA er úr 8E74, lagður á 5UHC.
+    hreint(); D, C = bpy.data, bpy.context; ut = {}
+    S = 1 / 13
+    A = [a for a in cif('2IDZ.cif') if a[1] != 'HOH']; B = [a for a in cif('1BVR.cif') if a[1] != 'HOH']; pa = [a for a in A if a[5]]; ka = pa[0][2]; pa = [a for a in pa if a[2] == ka]; er = [a for a in A if a[1] == 'ZID']
+    kb = sorted({a[2] for a in B if a[5]}); L = None
+    for k in kb:
+        p = [a for a in B if a[5] and a[2] == k]; m = X([a for a in p if a[0] == 'CA']).mean(0); l = {}
+        for a in B:
+            if a[1] in ('NAD', 'THT'): l.setdefault((a[1], a[2], a[3]), []).append(a)
+        n = [v for q, v in l.items() if min(np.linalg.norm(X([a for a in p if a[0] == 'CA']) - X(v).mean(0), axis=1)) < 7]; print(k, [q[0][1] for q in n])
+        if {'NAD', 'THT'} <= {q[0][1] for q in n}: L = p + [a for v in n for a in v]; break
+    L = leggja(L, pa); nad, fita = [a for a in L if a[1] == 'NAD'], [a for a in L if a[1] == 'THT']; m = X(pa).mean(0)
+    H = X(er + fita); k = H.mean(0); best = None
+    U = np.linalg.svd(H - k)[2]
+    # Sjónásinn er sá sem gerir hnútinn og fituna flöt og hefur sem minnst prótein framan við
+    for i in range(400):
+        y = 1 - (2 * i + 1) / 400; r = math.sqrt(1 - y * y); z = np.array([r * math.cos(i * 2.39996), y, r * math.sin(i * 2.39996)]); d = np.ptp((H - k) @ z); fr = ((X(pa) - k) @ z > 1).mean(); v = d * 1.0 + fr * 16
+        if best is None or v < best[0]: best = (v, z, d, fr)
+    print('INHA', best); z = best[1]; x = U[0] - (U[0] @ z) * z; x /= np.linalg.norm(x); M = np.array([x, np.cross(z, x), z]).T; f = lambda V: med(V, (X(V) - m) @ M); pa, er, nad, fita = map(f, (pa, er, nad, fita)); zz = X(er + fita)[:, 2].mean()
+    yfirbord('inha', pa, 9000, h=0.9, sig=1.8, sker=float(zz) + 0.8); ut['hnutur'], ut['nad'], ut['fita'] = sameind(er), sameind(nad), sameind(fita); nn = {q[0] for q in nad}; ut['inhi'] = [i for i, q in enumerate(er) if q[0] not in nn]; print('INH-HLUTI', len(er), len(nad), [er[i][0] for i in ut['inhi']], sorted(nn - {q[0] for q in er}), X(pa).min(0) / 13, X(pa).max(0) / 13)
+    F = [a for a in cif('2CCA.cif') if a[2] == 'A' and a[5]]; hm = [a for a in cif('2CCA.cif') if a[1] == 'HEM']; hm = [a for a in hm if a[2] == hm[0][2]]; d0 = X(hm).mean(0) - X(F).mean(0); print('KATG', len(F), np.linalg.norm(d0)); S = 1 / 26; q = X(F).mean(0); z = d0 / np.linalg.norm(d0); x = np.cross([0, 1., 0], z); x /= np.linalg.norm(x); M = np.array([x, np.cross(z, x), z]).T; yfirbord('katg', med(F, (X(F) - q) @ M), 7000, h=1.1, sig=2.2)
+    SD = open('vinna/pdb2/isoniazid.sdf').read().split('\n'); na, nb = int(SD[3][:3]), int(SD[3][3:6]); at = [l.split() for l in SD[4:4 + na]]; tg = [(int(l[:3]) - 1, int(l[3:6]) - 1) for l in SD[4 + na:4 + na + nb]]; hv = [i for i, a in enumerate(at) if a[3] != 'H']; nr = {i: j for j, i in enumerate(hv)}; P = np.array([[float(c) for c in at[i][:3]] for i in hv]); P -= P.mean(0); P = P @ np.linalg.svd(P)[2].T / 13
+    ut['inh'] = {'a': [[at[i][3], *p.round(3).tolist()] for i, p in zip(hv, P)], 't': [(nr[a], nr[b]) for a, b in tg if a in nr and b in nr]}
+    # RNA-pólýmerasinn
+    S = 1 / 26
+    A = [a for a in cif('5UHC.cif')]; pr = [a for a in A if a[5] and a[2] in 'ABCDE']; rif = [a for a in A if a[1] == 'RFP']; B = cif('8E74.cif'); kj = {}
+    for a in B: kj.setdefault(a[2], []).append(a)
+    pr = [a for a in pr if a[1] not in ('DA', 'DC', 'DG', 'DT', 'A', 'C', 'G', 'U')]; lengd = {k: len([1 for a in v if a[0] == 'CA']) for k, v in kj.items()}; bk = [k for k, n in lengd.items() if 1000 < n < 1145]; print('LENGD', lengd, bk)
+    B = leggja(B, [a for a in pr if a[2] == 'C']) if False else B
+    def rod(v): return {int(a[3]): a[6] for a in v if a[0] == 'CA'}
+    best = None
+    c = rod([a for a in pr if a[2] == 'C'])
+    for k in bk:
+        q = rod(kj[k])
+        for s in range(-12, 13):
+            r = [i for i in c if i + s in q]
+            if len(r) < 300: continue
+            P, Q = np.array([q[i + s] for i in r]), np.array([c[i] for i in r]); R, t = kabsch(P, Q); e = np.sqrt((((P @ R + t) - Q) ** 2).sum(1)); g = e < np.median(e) * 1.5; R, t = kabsch(P[g], Q[g]); e = float(np.median(np.sqrt((((P @ R + t) - Q) ** 2).sum(1))))
+            if best is None or e < best[0]: best = (e, k, s, R, t)
+    e, k, s, R, t = best; print('8E74 Á 5UHC', round(e, 2), k, s); B = med(B, X(B) @ R + t)
+    ks = {}
+    for a in B:
+        if a[0] == "C1'": ks.setdefault((a[2], a[1] in ('A', 'C', 'G', 'U')), []).append((int(a[3]), a[6]))
+    print('KJARNSÝRUR', {k: (len(v), v[0][0], v[-1][0]) for k, v in ks.items()}); rk = next(k for k in ks if k[1]); rna = np.array([v for _, v in sorted(ks[rk])]); dk = [k for k in ks if not k[1]]; dna = [np.array([v for _, v in sorted(ks[k])]) for k in dk]
+    k = X(rif).mean(0); H = np.concatenate([rna[-10:], X(rif)]); mm = X(pr).mean(0); best = None
+    for i in range(500):
+        y = 1 - (2 * i + 1) / 500; r = math.sqrt(1 - y * y); z = np.array([r * math.cos(i * 2.39996), y, r * math.sin(i * 2.39996)]); d = np.ptp((H - H.mean(0)) @ z); fr = ((X(pr) - H.mean(0)) @ z > 3).mean(); v = d + fr * 45
+        if best is None or v < best[0]: best = (v, z, d, fr)
+    print('RNAP', best); z = best[1]; x = rna[-10] - rna[-1]; x -= (x @ z) * z; x /= np.linalg.norm(x); M = np.array([x, np.cross(z, x), z]).T; g = lambda V: (V - mm) @ M; zz = g(H)[:, 2].mean()
+    yfirbord('rnap', med(pr, g(X(pr))), 26000, h=1.5, sig=2.4, sker=float(zz) + 2.5)
+    ut['rif'] = sameind(med(rif, g(X(rif)))); ut['rna'] = (g(rna) * S).round(3).tolist(); ut['dna'] = [(g(d) * S).round(3).tolist() for d in dna]; ut['kassi'] = [(g(X(pr)).min(0) * S).round(2).tolist(), (g(X(pr)).max(0) * S).round(2).tolist()]; ut['skurdur'] = round(float((zz + 2.5) * S), 3); print(ut['kassi'], ut['skurdur'], 'RIF', (g(X(rif)).mean(0) * S).round(2), 'RNA3', ut['rna'][-1], ut['rna'][-4])
+    json.dump(ut, open('src/data/mork/berklar.json', 'w'), separators=(',', ':')); vista(os.path.abspath('likon/mark-berklar.glb'))
