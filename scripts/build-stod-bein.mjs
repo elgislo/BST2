@@ -2,7 +2,7 @@
 // Notkun: node scripts/build-stod-bein.mjs <BodyParts3D-mappa>, svo node scripts/thjappa.mjs stod-bein
 import fs from 'node:fs'
 import * as THREE from 'three'
-import { einfalda, hopur, lesa, skrifa } from './bp3d.mjs'
+import { einfalda, hopur, lesa, mykja, skrifa } from './bp3d.mjs'
 const V = (x, y, z) => new THREE.Vector3(x, y, z)
 const punktar = (g) => { const o = []; for (let i = 0; i < g.pos.length; i += 3) o.push(V(g.pos[i], g.pos[i + 1], g.pos[i + 2])); return o }
 const midja = (p) => p.reduce((a, b) => a.add(b), V(0, 0, 0)).multiplyScalar(1 / p.length)
@@ -19,15 +19,6 @@ function staersta({ pos, idx }) {
 }
 const nota = ({ pos, idx }) => { const m = new Map(), p = []; const i = idx.map((v) => { if (!m.has(v)) { m.set(v, p.length / 3); p.push(pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]) } return m.get(v) }); return { pos: new Float32Array(p), idx: i } }
 
-/** Loop-skipting: gróf net verða mjúk eins og bein. */
-function mykja({ pos, idx }) {
-  const n = pos.length / 3, jadar = new Map(), nag = Array.from({ length: n }, () => new Set()), k = (a, b) => (a < b ? a * n + b : b * n + a), p = Array.from(pos), P = (i, j) => pos[i * 3 + j]
-  for (let i = 0; i < idx.length; i += 3) for (let e = 0; e < 3; e++) { const a = idx[i + e], b = idx[i + (e + 1) % 3], c = idx[i + (e + 2) % 3]; nag[a].add(b); nag[b].add(a); const q = k(a, b); if (!jadar.has(q)) jadar.set(q, { a, b, c: [] }); jadar.get(q).c.push(c) }
-  for (const e of jadar.values()) { e.i = p.length / 3; for (let j = 0; j < 3; j++) p.push(e.c.length === 2 ? 0.375 * (P(e.a, j) + P(e.b, j)) + 0.125 * (P(e.c[0], j) + P(e.c[1], j)) : 0.5 * (P(e.a, j) + P(e.b, j))) }
-  for (let i = 0; i < n; i++) { const m = nag[i].size; if (m < 3) continue; const b = m === 3 ? 3 / 16 : 3 / (8 * m); for (let j = 0; j < 3; j++) { let t = 0; for (const q of nag[i]) t += P(q, j); p[i * 3 + j] = (1 - m * b) * P(i, j) + b * t } }
-  const o = []; for (let i = 0; i < idx.length; i += 3) { const [a, b, c] = [idx[i], idx[i + 1], idx[i + 2]], x = jadar.get(k(a, b)).i, y = jadar.get(k(b, c)).i, z = jadar.get(k(c, a)).i; o.push(a, x, z, x, b, y, z, y, c, x, y, z) }
-  return { pos: new Float32Array(p), idx: new Uint32Array(o) }
-}
 const K = { laerleggur: ['left femur', 12000, 1], hnéskel: ['left patella', 5000, 2], kollbein: ['left capitate', 6000, 2], hvirfill: ['third lumbar vertebra', 11000, 1], hvirfilbein: ['left parietal bone', 6000, 0] }
 const ut = {}, fullt = {}
 for (const [n, [h, t, l]] of Object.entries(K)) {

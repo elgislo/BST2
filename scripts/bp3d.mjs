@@ -73,3 +73,12 @@ export async function skrifa(hlutar, midja, ut) {
   await new NodeIO().write(ut, doc)
   console.log(ut, (fs.statSync(ut).size / 1e6).toFixed(2), 'MB'); console.log(upp)
 }
+/** Loop-skipting: gróf net verða mjúk eins og bein. */
+export function mykja({ pos, idx }) {
+  const n = pos.length / 3, jadar = new Map(), nag = Array.from({ length: n }, () => new Set()), k = (a, b) => (a < b ? a * n + b : b * n + a), p = Array.from(pos), P = (i, j) => pos[i * 3 + j]
+  for (let i = 0; i < idx.length; i += 3) for (let e = 0; e < 3; e++) { const a = idx[i + e], b = idx[i + (e + 1) % 3], c = idx[i + (e + 2) % 3]; nag[a].add(b); nag[b].add(a); const q = k(a, b); if (!jadar.has(q)) jadar.set(q, { a, b, c: [] }); jadar.get(q).c.push(c) }
+  for (const e of jadar.values()) { e.i = p.length / 3; for (let j = 0; j < 3; j++) p.push(e.c.length === 2 ? 0.375 * (P(e.a, j) + P(e.b, j)) + 0.125 * (P(e.c[0], j) + P(e.c[1], j)) : 0.5 * (P(e.a, j) + P(e.b, j))) }
+  for (let i = 0; i < n; i++) { const m = nag[i].size; if (m < 3) continue; const b = m === 3 ? 3 / 16 : 3 / (8 * m); for (let j = 0; j < 3; j++) { let t = 0; for (const q of nag[i]) t += P(q, j); p[i * 3 + j] = (1 - m * b) * P(i, j) + b * t } }
+  const o = []; for (let i = 0; i < idx.length; i += 3) { const [a, b, c] = [idx[i], idx[i + 1], idx[i + 2]], x = jadar.get(k(a, b)).i, y = jadar.get(k(b, c)).i, z = jadar.get(k(c, a)).i; o.push(a, x, z, x, b, y, z, y, c, x, y, z) }
+  return { pos: new Float32Array(p), idx: new Uint32Array(o) }
+}

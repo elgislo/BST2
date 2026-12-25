@@ -42,7 +42,7 @@ diffuseColor.rgb=mix(him,diffuseColor.rgb,kg);`)
   }
   return m
 }
-export function Kupa() {
+export function Kupa({ merki = true }: { merki?: boolean } = {}) {
   const { nodes } = useLikanskra('./models/stod-kupa.glb') as unknown as { nodes: Record<string, THREE.Mesh> }
   const G = useMemo(() => HLUTAR.map((n) => { const g = nodes[n].geometry; if (!g.attributes.uv1x) g.setAttribute('uv1x', g.attributes.uv); return g }), [nodes])
   const M = useMemo(() => HLUTAR.map((_, i) => kupuefni(i < 7)), []), g = useRef<THREE.Group>(null), a = useRef(KU.a), mo = useRef(0), t = useRef(0), tU = useRef<THREE.Mesh>(null), tN = useRef<THREE.Mesh>(null)
@@ -62,7 +62,7 @@ export function Kupa() {
   const n = (p: number[], k = 1.02) => new THREE.Vector3(p[0], p[1], p[2]).multiplyScalar(k)
   return <group ref={g} position={[0.75, -0.2, 0]} rotation={[0.42, -0.62, 0]}>
     {HLUTAR.map((h, i) => <mesh key={h} ref={i === 9 ? tU : i === 10 ? tN : undefined} geometry={G[i]} material={M[i]} raycast={() => null} frustumCulled={false} />)}
-    <Merki position={n(MOT.framan)} texti="Fremri höfuðmót" breyta={syna((x) => x > 0.2 && x < 0.58)} /><Merki position={n(MOT.fleygV)} texti="Fremri hliðarmót" hlid={1} breyta={syna((x) => x > 0.2 && x < 0.37)} />
-    <Merki position={[0.44, 0.7, 0.1]} texti="Beinkjarni hvirfilbeins" hlid={1} breyta={syna((x) => x < 0.17)} /><Merki position={[0.3, 0.82, 0.32]} texti="Saumur" hlid={1} breyta={syna((x) => x > 0.75)} />
+    {merki && <><Merki position={n(MOT.framan)} texti="Fremri höfuðmót" breyta={syna((x) => x > 0.2 && x < 0.58)} /><Merki position={n(MOT.fleygV)} texti="Fremri hliðarmót" hlid={1} breyta={syna((x) => x > 0.2 && x < 0.37)} />
+    <Merki position={[0.44, 0.7, 0.1]} texti="Beinkjarni hvirfilbeins" hlid={1} breyta={syna((x) => x < 0.17)} /><Merki position={[0.3, 0.82, 0.32]} texti="Saumur" hlid={1} breyta={syna((x) => x > 0.75)} /></>}
   </group>
 }
