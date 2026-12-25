@@ -621,3 +621,23 @@ if vill('glucl'):
     print('IVM', {k: (len(v), X(v).mean(0).round(1).tolist()) for k, v in hop.items()}); print('GLU', {k: (len(v), X(v).mean(0).round(1).tolist()) for k, v in glu.items()})
     json.dump({**ut, 'ivm': [sameind(v) for v in hop.values()], 'glu': [sameind(v) for v in glu.values()]}, open('src/data/mork/glucl.json', 'w'), separators=(',', ':'))
     vista(os.path.abspath('likon/mark-glucl.glb'))
+if vill('hemo'):
+    # Blóðrauði (2DN2), keðjurnar fjórar hver fyrir sig svo þær geti losnað sundur, og plasmepsín II (1SME), ensím malaríusníkilsins sem klippir hann. Hem og artemeter sem atóm í eigin kvarða.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 20
+    A = [a for a in cif('2DN2.cif') if a[1] != 'HOH']; pr = [a for a in A if a[5]]; hem = [a for a in A if a[1] == 'HEM']; kd = sorted({a[2] for a in pr}); print('KEÐJUR', kd, sorted({(a[2], a[3]) for a in hem}))
+    ca = {(a[2], a[3]): a[6] for a in pr if a[0] == 'CA'}; par = {kd[0]: kd[2], kd[1]: kd[3], kd[2]: kd[0], kd[3]: kd[1]}; k = [x for x in ca if (par[x[0]], x[1]) in ca]; P, Q = np.array([ca[x] for x in k]), np.array([ca[(par[x[0]], x[1])] for x in k]); R, t = kabsch(P, Q)
+    w, v = np.linalg.eig(R); as_ = np.real(v[:, np.argmin(abs(w - 1))]); as_ /= np.linalg.norm(as_); m = X(pr).mean(0); z = as_; x = np.array([1., 0, 0]) - z[0] * z; x /= np.linalg.norm(x); y = np.cross(z, x); M = np.array([x, y, z]).T; f = lambda B: med(B, (X(B) - m) @ M); pr, hem = f(pr), f(hem)
+    ut = {'midj': [], 'hemst': []}
+    for i, c in enumerate(kd):
+        B = [a for a in pr if a[2] == c]; q = X(B).mean(0); ut['midj'].append((q * S).round(3).tolist()); yfirbord(f'hb{i}', med(B, X(B) - q), 5200, h=1.1, sig=2.0)
+        H = sorted((a for a in hem), key=lambda a: np.linalg.norm(a[6] - q)); r = (H[0][2], H[0][3]); H = [a for a in hem if (a[2], a[3]) == r]; ut['hemst'].append(sameind(med(H, X(H) - q)))
+    F = [a for a in cif('1SME.cif') if a[5]]; c0 = sorted({a[2] for a in F})[0]; F = [a for a in F if a[2] == c0]; q = X(F).mean(0); hv = [a[6] for a in F if a[1] == 'ASP' and a[0] == 'CG' and str(a[3]) in ('34', '214')]; print('PLAS', len(F), len(hv))
+    d = np.mean(hv, 0) - q; ps = [a for a in cif('1SME.cif') if a[2] != c0 and not a[5]]; U = np.linalg.svd(X([a for a in F if a[0] == 'CA']) - q)[2]; x = U[0]; y = -np.cross(x, U[1]); y = y if y @ d > 0 else -y; M = np.array([x, y, np.cross(x, y)]).T; F = med(F, (X(F) - q) @ M); print('KLAUF', (d @ M).round(1), np.ptp(X(F), 0).round())
+    yfirbord('plasm', F, 8000, h=1.0, sig=2.0)
+    # Hem í eigin sléttu: járnið í núlli, sléttan er xy
+    H = [a for a in hem if (a[2], a[3]) == (hem[0][2], hem[0][3])]; fe = next(a[6] for a in H if a[0] == 'FE'); K = X(H) - fe; U = np.linalg.svd(X([a for a in H if a[0] in ('NA', 'NB', 'NC', 'ND', 'CHA', 'CHB', 'CHC', 'CHD')]) - fe)[2]; n = U[2]; pp = X([a for a in H if a[0] in ('CGA', 'CGD')]).mean(0) - fe; y = -(pp - (pp @ n) * n); y /= np.linalg.norm(y); M = np.array([np.cross(y, n), y, n]).T; H = med(H, K @ M); S = 1 / 8
+    ut['hem'] = sameind([a for a in H if a[0] != 'FE']); ut['meso'] = [round(float(c) * S, 3) for c in next(a[6] for a in H if a[0] == 'CHA')]
+    L = open('vinna/pdb2/artemether.sdf').read().split('\n'); na, nb = int(L[3][:3]), int(L[3][3:6]); at = [l.split() for l in L[4:4 + na]]; tg = [(int(l[:3]) - 1, int(l[3:6]) - 1) for l in L[4 + na:4 + na + nb]]; hv = [i for i, a in enumerate(at) if a[3] != 'H']; nr = {i: j for j, i in enumerate(hv)}; tg = [(nr[a], nr[b]) for a, b in tg if a in nr and b in nr]; el = [at[i][3] for i in hv]
+    P = np.array([[float(c) for c in at[i][:3]] for i in hv]); oo = next(b for b in tg if el[b[0]] == el[b[1]] == 'O'); mm = P[list(oo)].mean(0); d = P.mean(0) - mm; y = d / np.linalg.norm(d); x = P[oo[1]] - P[oo[0]]; x -= (x @ y) * y; x /= np.linalg.norm(x); P = (P - mm) @ np.array([x, y, np.cross(x, y)]).T * S
+    ut['lyf'] = {'a': [[e, *p.round(3).tolist()] for e, p in zip(el, P)], 't': tg}; ut['oo'] = list(oo); print('O-O', oo, 'stærð', np.ptp(P, 0))
+    json.dump(ut, open('src/data/mork/hemo.json', 'w'), separators=(',', ':')); vista(os.path.abspath('likon/mark-hemo.glb'))
