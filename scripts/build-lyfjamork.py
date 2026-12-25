@@ -25,7 +25,7 @@ def leggja(A, B):
 def sidur(A, l):
     """Snýr um lóðréttan ás svo lyfið snúi að áhorfanda og miðjar próteinið."""
     P = X([a for a in A if a[5]]); m = P.mean(0); d = X(l).mean(0) - m; return m, math.atan2(-d[0], d[2]) if math.hypot(d[0], d[2]) > 2 else 0
-def gera(nafn, A, lyf, himna=True, hyrn=20000, fram=1.2, snu=None, miy=None, natt=None, skali=1, auka=0, fylgja=None):
+def gera(nafn, A, lyf, himna=True, hyrn=20000, fram=1.2, snu=None, miy=None, natt=None, skali=1, auka=0, fylgja=None, merki=None):
     """A er próteinið með lyfinu. lyf er fall sem velur atóm lyfsins."""
     global D, C, S
     hreint(); D, C = bpy.data, bpy.context
@@ -41,6 +41,7 @@ def gera(nafn, A, lyf, himna=True, hyrn=20000, fram=1.2, snu=None, miy=None, nat
     for n, B in fylgja.items(): yfirbord(n, B, 9000, h=1.2)
     P = X(pr); k = X(l).mean(0)
     ut = {'lyf': sameind(l), 'vasi': [round(float(q) * S, 3) for q in k], 'kassi': [[round(float(q) * S, 2) for q in P.min(0)], [round(float(q) * S, 2) for q in P.max(0)]]}
+    if merki: ut['merki'] = {k: [round(float(q) * S, 3) for q in X([a for a in pr if f(a)]).mean(0)] for k, f in merki.items()}
     vista(os.path.abspath(f'likon/mark-{nafn}.glb')); os.makedirs('src/data/mork', exist_ok=True); json.dump(ut, open(f'src/data/mork/{nafn}.json', 'w'), separators=(',', ':'))
     print('MARK', nafn, len(pr), 'atóm, vasi', ut['vasi'], 'kassi', ut['kassi'])
 def gprot(A, alfa, bg): return {'galfa': [a for a in A if a[2] == alfa and a[5]], 'gbeta': [a for a in A if a[2] in bg and a[5]]}
@@ -945,3 +946,16 @@ if vill('tamsulosin'):
     O = [a for a in upp(lesa('opm_7b6w.pdb')) if a[2] == 'A' and a[5]]; A = leggja([a for a in lesa('7YMJ.cif') if a[2] == 'A' and ((a[5] and a[3] < 400) or a[1] == 'JGX')], O); N = leggja([a for a in lesa('7YMH.cif') if a[2] == 'A' and ((a[5] and a[3] < 400) or a[1] == 'E5E')], A)
     n = [a for a in N if a[1] == 'E5E']; l = [a for a in A if a[1] == 'JGX']; print('BIL', np.linalg.norm(X(n).mean(0) - X(l).mean(0)).round(1), 'næst', np.linalg.norm(X(n)[:, None] - X(l)[None], axis=2).min().round(1))
     gera('tamsulosin', A, lambda a: a[1] == 'JGX')
+
+if vill('klopidogrel'):
+    # P2Y12-viðtaki úr mönnum með 2MeSADP (4PXZ), nánum ættingja ADP. Samrunaprótein (1000+) er sleppt. Cys17 og Cys270 eru utan á viðtakanum, þar sem virka umbrotsefnið festist (Ding o.fl. 2003).
+    A = [a for a in upp(lesa('opm_4pxz.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '6AD')]
+    cys = lambda n: (lambda a: a[1] == 'CYS' and a[3] == n and a[0] == 'SG')
+    gera('klopidogrel', A, lambda a: a[1] == '6AD', fram=1.5, auka=0, merki={'c17': cys(17), 'c270': cys(270)})
+    q = [a for a in lesa('3ME6.cif') if a[1] == 'CGE']; q = [a for a in q if a[2] == q[0][2] and a[3] == q[0][3]]; j = json.load(open('src/data/mork/klopidogrel.json')); j['forlyf'] = sameind(med(q, X(q) - X(q).mean(0))); print('FORLYF', len(q), j['merki'])
+    json.dump(j, open('src/data/mork/klopidogrel.json', 'w'), separators=(',', ':'))
+if vill('cyp2c19'):   # Lifrarensímið CYP2C19 úr mönnum (4GQS). Hemillinn markar vasann og sést ekki á síðunni.
+    A = [a for a in lesa('4GQS.cif') if a[2] == 'A']
+    gera('cyp2c19', [a for a in A if a[5] or a[1] == '0XV'], lambda a: a[1] == '0XV', himna=False, fram=0.4, fylgja={'heme': [a for a in A if a[1] == 'HEM']})
+if vill('ces1'):   # Esterasinn CES1 úr mannslifur (1MX1). Takrín markar vasann og sést ekki á síðunni.
+    A = [a for a in lesa('1MX1.cif') if a[2] == 'A']; gera('ces1', [a for a in A if a[5] or a[1] == 'THA'], lambda a: a[1] == 'THA', himna=False, hyrn=14000, fram=0.4)
