@@ -1,1 +1,0 @@
-import{fn as e,mn as t}from"./index-CKSiAQAb.js";var n=t(e(),1);function r(e){let[,t]=n.useState(0);n.useEffect(()=>{if(!e)return;let n=setInterval(()=>t(e=>e+1),e);return()=>clearInterval(n)},[e])}export{r as t};
