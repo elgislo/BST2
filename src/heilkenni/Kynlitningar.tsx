@@ -62,12 +62,14 @@ export function Hringur({ s, kirtill, nafn, hormon, lit }: { s: Hringstada; kirt
 
 /* ---------- Hundrað manns ---------- */
 const ROD = (() => { const u = new Array<number>(100); Array.from({ length: 100 }, (_, i) => ({ i, r: slembi(i, 135) })).sort((a, b) => a.r - b.r).forEach((q, n) => { u[q.i] = n }); return u })()
-/** Hundrað manns á gólfi. fjoldi þeirra lýsir. */
-export function Hundrad({ fjoldi, lit = '#ffc45a' }: { fjoldi: number; lit?: string }) {
-  const sima = useSima(), g = useNet('folk'), S = useRef(new Float32Array(100)), ja = useMemo(() => new THREE.Color(lit), [lit]), nei = useMemo(() => new THREE.Color('#6a5a7a'), [])
+/** Mannsmynd án kyneinkenna: búkur og höfuð rennd í einu lagi. */
+const MYND = [[0.01, -8.4], [1.7, -8.4], [1.9, -7.8], [1.7, -3], [2.3, 1.8], [2.35, 3], [1.6, 3.9], [0.75, 4.3], [0.75, 4.7], [1.45, 5.5], [1.65, 6.6], [1.4, 7.7], [0.8, 8.3], [0.01, 8.5]]
+/** Hundrað manns á gólfi. fjoldi þeirra lýsir. hlutlaust sýnir mannsmyndir án kyneinkenna. */
+export function Hundrad({ fjoldi, lit = '#ffc45a', hlutlaust = false }: { fjoldi: number; lit?: string; hlutlaust?: boolean }) {
+  const sima = useSima(), g = useNet('folk'), mynd = useMemo(() => new THREE.LatheGeometry(new THREE.CatmullRomCurve3(MYND.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal').getPoints(64).map((q) => new THREE.Vector2(Math.max(0.001, q.x), q.y)), 24), []), S = useRef(new Float32Array(100)), ja = useMemo(() => new THREE.Color(lit), [lit]), nei = useMemo(() => new THREE.Color('#6a5a7a'), [])
   useFrame((_, dt) => { for (let i = 0; i < 100; i++) S.current[i] += ((ROD[i] < fjoldi ? 1 : 0) - S.current[i]) * Math.min(1, Math.min(dt, 0.05) * 3) })
   return <group position={sima ? [0.2, 0.6, 0] : [0.8, -0.8, 0]} scale={sima ? 0.52 : 0.9}>
-    <Agnir n={100} litur="#fff" lita={(i, c) => { c.copy(nei).lerp(ja, S.current[i]) }} f={(i, t, o) => { const k = 0.072; o.position.set(((i % 10) - 4.5 + (slembi(i, 92) - 0.5) * 0.2) * 0.72, 8.4 * k + 0.05 * S.current[i] * (1 + Math.sin(t * 2 + i)), (4.5 - Math.floor(i / 10) + (slembi(i, 93) - 0.5) * 0.2) * 0.82); o.rotation.y = (slembi(i, 94) - 0.5) * 0.5; o.scale.setScalar(k) }}><primitive object={g.mid} attach="geometry" /></Agnir>
+    <Agnir n={100} litur="#fff" lita={(i, c) => { c.copy(nei).lerp(ja, S.current[i]) }} f={(i, t, o) => { const k = 0.072; o.position.set(((i % 10) - 4.5 + (slembi(i, 92) - 0.5) * 0.2) * 0.72, 8.4 * k + 0.05 * S.current[i] * (1 + Math.sin(t * 2 + i)), (4.5 - Math.floor(i / 10) + (slembi(i, 93) - 0.5) * 0.2) * 0.82); o.rotation.y = (slembi(i, 94) - 0.5) * 0.5; o.scale.setScalar(k) }}><primitive object={hlutlaust ? mynd : g.mid} attach="geometry" /></Agnir>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} raycast={() => null}><circleGeometry args={[6, 72]} /><shaderMaterial transparent depthWrite={false} vertexShader="varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}" fragmentShader="varying vec2 u;void main(){gl_FragColor=vec4(.2,.12,.26,.8*smoothstep(.5,.2,length(u-.5)));}" /></mesh>
   </group>
 }
