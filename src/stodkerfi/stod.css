@@ -5,4 +5,4 @@
 .skipting { display: flex; gap: 2px; height: 26px; border-radius: 6px; overflow: hidden; } .skipting span { flex-basis: 0; display: grid; place-items: center; font: 700 13px var(--titill); color: #1a0a10; }
 .stadreyndir { display: grid; gap: 12px; margin: 0; } .stadreyndir dt { font: 700 18px/1.25 var(--titill); } .stadreyndir dd { margin: 3px 0 0; }
 /* Lægra spjald á síma þar sem bæði sena og lifandi rit þurfa pláss. */
-@media (max-width: 760px) { .leiksvid:has(.rit[aria-label^='Kraftur vöðvans yfir'], .rit[aria-label^='Taugaboð frá Ia'], .rit[aria-label^='Afl leiðanna'], .rit[aria-label^='Kraftur þráðanna']) .blad { max-height: 40dvh; } }
+@media (max-width: 760px) { .leiksvid:has(.rit[aria-label^='Kraftur vöðvans yfir'], .rit[aria-label^='Taugaboð frá Ia'], .rit[aria-label^='Afl leiðanna'], .rit[aria-label^='Kraftur þráðanna'], .rit[aria-label^='Kalk í blóði']) .blad { max-height: 40dvh; } }

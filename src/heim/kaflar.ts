@@ -46,6 +46,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
 export const STODKAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   { hopur: 'Bein', k: [
     { slod: 'stod-beinvefur', nafn: 'Beinvefur', x: 'Brjóttu bein, skerðu í þau og dragðu beinþátt sundur', hluti: ['laerleggir'], leit: 'kollagen hýdroxýapatít kalk beinþáttur osteon frauðbein þétt bein beinbjálkar beinfruma beinhimna mergur beinkröm lögun beina sesambein' },
+    { slod: 'stod-beinvoxtur', nafn: 'Vöxtur og viðgerð', x: 'Fylgdu beini frá fóstri til fullorðins og sjáðu brot gróa', hluti: ['hofudkupa', 'fotleggir'], leit: 'vaxtarplata vaxtarlína brjósk beinkjarni höfuðmót fontanelle saumur rauður mergur gulur mergur kalk pth kalkkirtlahormón rankl opg estrógen beinbrjótur beinmyndunarfruma beinbrot callus achondroplasia' },
   ] },
   { hopur: 'Vöðvar', k: [
     { slod: 'stod-samdrattur', nafn: 'Vöðvasamdráttur', x: 'Frá taugaboði að togi: sarkómerinn, mýósín, kalk og ATP', hluti: ['v_upphandleggur'], leit: 'sarkómer aktín mýósín taugavöðvamót asetýlkólín kippur stífkrampi líkstirðnun bótox kúrare' },
@@ -57,7 +58,7 @@ export const ALLIR_KAFLAR = [...KAFLAR, ...STODKAFLAR].flatMap((h) => h.k)
 /** Kafli hvers svæðis á stoðkerfislíkamanum. */
 export const SLOD_SVAEDIS: Record<string, string> = {
   v_hofud: 'stod-samdrattur', v_brjost: 'stod-samdrattur', v_kvidur: 'stod-samdrattur', v_bak: 'stod-samdrattur', v_rass: 'stod-samdrattur', v_laeri: 'stod-orka', v_kalfi: 'stod-orka',
-  hofudkupa: 'stod-beinvefur', hryggur: 'stod-beinvefur', brjostkassi: 'stod-beinvefur', mjadmagrind: 'stod-beinvefur', axlargrind: 'stod-beinvefur', armleggir: 'stod-beinvefur', hendur: 'stod-beinvefur', laerleggir: 'stod-beinvefur', fotleggir: 'stod-beinvefur', faetur: 'stod-beinvefur',
+  hofudkupa: 'stod-beinvoxtur', hryggur: 'stod-beinvefur', brjostkassi: 'stod-beinvefur', mjadmagrind: 'stod-beinvefur', axlargrind: 'stod-beinvefur', armleggir: 'stod-beinvefur', hendur: 'stod-beinvefur', laerleggir: 'stod-beinvefur', fotleggir: 'stod-beinvoxtur', faetur: 'stod-beinvefur',
   v_oxl: 'stod-kraftur', v_upphandleggur: 'stod-kraftur', v_framhandleggur: 'stod-kraftur',
 }
 export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'sogaedar', milta: 'sogaedar', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'aexlun', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'melting', smatharmar: 'melting', ristill: 'melting', lifur: 'lifur' }
