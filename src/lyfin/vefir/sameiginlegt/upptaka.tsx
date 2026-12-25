@@ -9,7 +9,7 @@ import { FYRRI, SEINNI, Skel } from './taugaendi'
 
 const HR = 0.13, FJ = 46
 /** Ferjur á jaðri taugaendans, þar sem hann er skorinn. Þær lokast í þessari röð. */
-const FERJUR: P3[] = [[-1.72, 0.52, 0.78], [1.98, 0.98, 0.9], [-1.98, 0.98, 0.9], [1.72, 0.52, 0.78], [0.95, 0.32, 0.46]]
+export const FERJUR: P3[] = [[-1.72, 0.52, 0.78], [1.98, 0.98, 0.9], [-1.98, 0.98, 0.9], [1.72, 0.52, 0.78], [0.95, 0.32, 0.46]]
 /** Einn taugaendi. f er hlutfall ferja sem lyfið situr í, mark nafn á líkani ferjunnar og k greinir slembitölur sundur. */
 export function Endi({ x, litur, a, b, k, f, lyfl, mark }: { x: number; litur: string; a: string; b: string; k: number; f: RefObject<number>; lyfl: string; mark: string }) {
   const g = useNet(mark), fe = useVef({ a: '#6fae9c', b: '#2a5c50', tid: 2.4, hryf: 0.03 }), eb = useVef({ a: litur, b: '#4a3a30', tid: 3, hryf: 0.02, gljai: 0.5 }), ev = useVef({ a: '#a884d8', b: '#4c3470', tid: 3, hryf: 0.02 })
