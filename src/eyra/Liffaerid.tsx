@@ -3,7 +3,6 @@ import * as THREE from 'three'
 import { useFrame } from '@react-three/fiber'
 import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
-import { latina } from '../data/nyheiti'
 import { Hluti, Takkar, undirslod, type Rammi } from '../lifur/efni'
 import '../lifur/lifur.css'
 import { useNet } from '../sjukdomar/Senur'
@@ -42,7 +41,7 @@ export default function Liffaerid({ ramma }: { ramma: Rammi }) {
   const nl = useNafnaleikur(HLUTAR.map(({ id, n, x, b }) => ({ id, n, x, b })))
   const valid = nl.virkt ? nl.lyst ?? '' : v, smella = (id: string) => (nl.virkt ? nl.smella(id) : setV(id)), h = LISTI.find((x) => x.id === v)!
   const nofn = LISTI.filter((x) => syn !== 'innra' || !['blodka', 'hlust', 'kokhlust', 'taug7'].includes(x.id)).map((x) => ({ id: x.id, p: cm(x.p), texti: x.n, hlid: x.hl, bent: x.id === valid }))
-  const blad = nl.virkt ? nl.blad : <><Takkar merki="Sýn" kostir={[['utan', 'Utan frá'], ['opid', 'Opnað'], ['innra', 'Mið- og innra eyrað']]} gildi={syn} velja={setSyn} /><h2>{h.n}</h2><p className="latina">{latina(h.n, h.l)}</p><Mal>{h.x} <H b={h.b} /></Mal>
+  const blad = nl.virkt ? nl.blad : <><Takkar merki="Sýn" kostir={[['utan', 'Utan frá'], ['opid', 'Opnað'], ['innra', 'Mið- og innra eyrað']]} gildi={syn} velja={setSyn} /><h2>{h.n}</h2>{h.l && <p className="latina">{h.l}</p>}<Mal>{h.x} <H b={h.b} /></Mal>
     <div className="takkar"><button type="button" className="adal" onClick={() => { setSyn('opid'); nl.byrja() }}>Nafnaleikur</button></div>
     <Mal className="smatt">{syn === 'utan' ? 'Eyrnablaðkan er eitt samhangandi brjósk klætt húð.' : 'Þetta er hægra eyrað, skorið opið og séð framan frá. Mið- og innra eyrað liggja inni í gagnaugabeininu.'} <H b={syn === 'utan' ? 'Gr 954' : 'Gr 953'} /></Mal></>
   return <Leiksvid {...ramma} lykill={`${syn}${valid}${nl.lykill}`} blad={blad}>

@@ -20,14 +20,14 @@ export const HLUTAR: Eyrnahluti[] = [
   { id: 'taug8', n: 'VIII. heilataug', l: 'Nervus vestibulocochlearis', x: 'Ber boð um heyrn og jafnvægi til heilastofnsins. Heyrnarhlutinn kemur úr kuðungnum og jafnvægishlutinn frá hinu.', b: 'Gr 966, 969', net: ['taug8k', 'taug8j'], p: [20, 2, -5], hl: 1, gerd: TAUG },
   { id: 'taug7', n: 'VII. heilataug', l: 'Nervus facialis', x: 'Andlitstaugin. Hún fer í þröngum beingöngum fram hjá miðeyranu á leið sinni í andlitið.', b: 'Gr 960, 963', net: ['taug7'], p: [3.2, -13, -6], hl: -1, gerd: { ...TAUG, a: '#b8e08a', b: '#6e9440' } },
 ]
-/** Hlutar blaðkunnar. Íslensku heitin nema eyrnasnepill eru nýyrði, sjá data/nyheiti.ts. Latínan er fræðiheitið. */
+/** Hlutar blaðkunnar. Þar sem ekkert íslenskt heiti fannst stendur frumorðið sjálft. */
 const BL = { net: [], gerd: HUD }
 export const BLADKA: Eyrnahluti[] = [
-  { ...BL, id: 'helix', n: 'Eyrnabrún', l: 'Helix', x: 'Stóri kanturinn sem rammar inn blöðkuna. Hann endar niðri í eyrnasneplinum.', b: 'Gr 954', p: [-44.5, 18, -12.4], hl: -1 },
-  { ...BL, id: 'antihelix', n: 'Gagnbrún', l: 'Antihelix', x: 'Minni bogi sem fylgir eyrnabrúninni og skiptist í tvennt efst.', b: 'Gr 954', p: [-42.4, 6, -7.5], hl: -1 },
-  { ...BL, id: 'skal', n: 'Eyrnaskál', l: 'Concha', x: 'Dældin í miðjunni. Hlustin opnast í botni hennar.', b: 'Gr 954', p: [-26, 0, -3.5], hl: 1 },
-  { ...BL, id: 'tragus', n: 'Hlustarflipi', l: 'Tragus', x: 'Litla upphækkunin framan við hlustina sem þú ýtir inn þegar þú heldur fyrir eyrun.', b: 'Gr 954', p: [-31, 1, 7.4], hl: 1 },
-  { ...BL, id: 'antitragus', n: 'Gagnflipi', l: 'Antitragus', x: 'Situr andspænis hlustarflipanum, rétt ofan við eyrnasnepilinn.', b: 'Gr 954', p: [-37.6, -9, -5], hl: -1 },
+  { ...BL, id: 'helix', n: 'Helix', l: '', x: 'Stóri kanturinn sem rammar inn blöðkuna. Hann endar niðri í eyrnasneplinum.', b: 'Gr 954', p: [-44.5, 18, -12.4], hl: -1 },
+  { ...BL, id: 'antihelix', n: 'Antihelix', l: '', x: 'Minni bogi sem fylgir helix og skiptist í tvennt efst.', b: 'Gr 954', p: [-42.4, 6, -7.5], hl: -1 },
+  { ...BL, id: 'skal', n: 'Concha', l: '', x: 'Dældin í miðjunni. Hlustin opnast í botni hennar.', b: 'Gr 954', p: [-26, 0, -3.5], hl: 1 },
+  { ...BL, id: 'tragus', n: 'Tragus', l: '', x: 'Litla upphækkunin framan við hlustina sem þú ýtir inn þegar þú heldur fyrir eyrun.', b: 'Gr 954', p: [-31, 1, 7.4], hl: 1 },
+  { ...BL, id: 'antitragus', n: 'Antitragus', l: '', x: 'Situr andspænis tragus, rétt ofan við eyrnasnepilinn.', b: 'Gr 954', p: [-37.6, -9, -5], hl: -1 },
   { ...BL, id: 'snepill', n: 'Eyrnasnepill', l: 'Lobulus', x: 'Eini hluti blöðkunnar án brjósks.', b: 'Gr 954', p: [-36.6, -20, 0], hl: -1 },
 ]
 export const UMGJORD: [string, Vefjagerd][] = [['hud', HUD], ['brjosk', BRJOSK], ['slimhud', SLIM]]

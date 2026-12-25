@@ -27,7 +27,7 @@ export const wernicke: Heilkenni = {
       t: 'Í heilanum', h: 'Þrír viðkvæmir staðir', x: 'Skaðinn er ekki jafn um allan heilann. Hann lendir mest á fáum stöðum djúpt inni.', b: 'Me 318; Ro 835', vissa: 'stadfest', sena: 'Stadirnir',
       kostir: [
         { n: 'Stúka', x: 'Skiptistöð heilans. Skemmd í miðri stúkunni tengist minnisleysinu mest.', b: 'Ro 835; Me 318' },
-        { n: 'Vörtuhnúðar', x: 'Corpora mamillaria á latínu. Tveir litlir hnúðar neðan á undirstúkunni. Þeir skemmast oft.', b: 'Me 318' },
+        { n: 'Corpora mamillaria', x: 'Tveir litlir hnúðar neðan á undirstúkunni. Þeir skemmast oft.', b: 'Me 318' },
         { n: 'Miðheili', x: 'Gráa efnið í kringum vökvarásina í miðheila verður líka fyrir skaða.', b: 'Me 318' },
       ],
       smatt: 'Hnúðarnir og bletturinn í miðheila eru stækkaðir svo þeir sjáist.',
@@ -80,7 +80,7 @@ export const wernicke: Heilkenni = {
     { q: 'Hvaða vítamín vantar í Wernicke-Korsakoff?', o: ['B1', 'B12', 'C', 'D'], x: 'B1 heitir líka þíamín.', b: 'Me 318' },
     { q: 'Hvers vegna er heilinn svona viðkvæmur fyrir skortinum?', o: ['Hann þarf B1 til að nýta glúkósa', 'Hann er búinn til úr B1', 'B1 er boðefni í heilanum', 'B1 heldur heilanum heitum'], x: 'Heilinn lifir á glúkósa.', b: 'Me 318; Go 177' },
     { q: 'Hver er munurinn á Wernicke og Korsakoff?', o: ['Wernicke er bráðastigið og Korsakoff minnisvandinn á eftir', 'Wernicke er í börnum og Korsakoff í fullorðnum', 'Wernicke er arfgengt en Korsakoff ekki', 'Það er enginn munur'], x: 'Korsakoff er afleiðing varanlegs skaða.', b: 'Me 318' },
-    { q: 'Skemmd á hvaða stað tengist minnisleysinu mest?', o: ['Í miðri stúkunni', 'Í hnakkablaði', 'Í mænunni', 'Í hreyfiberki'], x: 'Vörtuhnúðarnir (corpora mamillaria) skemmast líka oft.', b: 'Ro 835' },
+    { q: 'Skemmd á hvaða stað tengist minnisleysinu mest?', o: ['Í miðri stúkunni', 'Í hnakkablaði', 'Í mænunni', 'Í hreyfiberki'], x: 'Corpora mamillaria skemmast líka oft.', b: 'Ro 835' },
     { q: 'Manneskja með Korsakoff segir frá ferð sem var aldrei farin. Hvað er líklegast?', o: ['Heilinn fyllir í eyðu með rangri minningu', 'Hún er að ljúga', 'Hún er að grínast', 'Hún er sofandi'], x: 'Þetta heitir confabulation á ensku.', b: 'Me 318', r: ['wk_yfir'] },
     { q: 'Hver er algengasta ástæðan sem tengist ekki áfengi?', o: ['Mikil uppköst á meðgöngu', 'Of mikið kaffi', 'Svefnleysi', 'Höfuðhögg'], x: 'Magaaðgerðir til að léttast koma líka oft við sögu.', r: ['wk_an'] },
   ],

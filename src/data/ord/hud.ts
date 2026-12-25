@@ -17,6 +17,4 @@ export default [
   w('Blóðleysi', 'blóðleysi, blóðleysis, blóðleysið, blóðleysinu', 'Of lítið er af blóðrauða eða rauðum blóðkornum svo blóðið ber minna súrefni.', 'Gu 420; Ro 408'),
   w('Háræð', 'háræð:kv', 'Grennsta æðin. Súrefni og næring fara í gegnum örþunnan vegginn út í vefinn.', 'Gu 177'),
   w('Karótín', 'karótín:hk', 'Gulrauða litarefnið í gulrótum.', '96'),
-  w('Kælisvitakirtill', 'kælisvitakirtill, kælisvitakirtil, kælisvitakirtli, kælisvitakirtlar, kælisvitakirtla, kælisvitakirtlum, kælisvitakirtlarnir', 'Svitakirtill sem opnast beint á húðina og kælir líkamann. Fræðiheitið er eccrine.', 'Gu 870; 99, 100'),
-  w('Lyktarsvitakirtill', 'lyktarsvitakirtill, lyktarsvitakirtil, lyktarsvitakirtli, lyktarsvitakirtlar, lyktarsvitakirtla, lyktarsvitakirtlum, lyktarsvitakirtlarnir', 'Svitakirtill sem opnast í hársekk og vaknar við kynþroska. Bakteríur brjóta svitann niður og þá kemur lykt. Fræðiheitið er apocrine.', '100'),
 ]

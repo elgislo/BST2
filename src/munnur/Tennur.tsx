@@ -3,7 +3,6 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
-import { latina } from '../data/nyheiti'
 import { Aed, Hluti, ror, Sledi, smellur, Takkar, undirslod, type Rammi } from '../lifur/efni'
 import '../lifur/lifur.css'
 import { useNet, type P3 } from '../sjukdomar/Senur'
@@ -61,7 +60,7 @@ const HL: Hl[] = [
   { id: 'gomur', n: 'Tannhold', l: 'Gingiva', x: 'Slímhúð sem liggur þétt að tönninni og hylur beinið í kring.', b: 'Gr 1114', g: SLIM, p: [-0.72, 0, 0], hl: -1 },
   { id: 'sement', n: 'Tannsement', l: 'Cementum', x: 'Þunnt beinkennt lag utan á rótinni. Það þykknar við álag og með aldri.', b: 'Gu 970', g: { a: '#c89a5a', b: '#96683a', tid: 6, hryf: 0.01, gljai: 0.3 }, p: [0.46, -0.5, 0], hl: 1 },
   { id: 'slidur', n: 'Rótarhimna', l: 'Ligamentum periodontale', x: 'Kollagenþræðir sem ganga úr kjálkabeininu í tannsementið og halda tönninni fastri.', b: 'Gu 970; 460', g: { a: '#f0a0a0', b: '#b8545c', tid: 9, hryf: 0.02, gljai: 0.4 }, p: [-0.5, -0.7, 0], hl: -1 },
-  { id: 'bein', n: 'Tannholukambur', l: 'Processus alveolaris', x: 'Brún kjálkabeinsins sem tennurnar standa í. Rótin situr í holu í beininu. Ef tönnin er tekin eyðist beinið í kringum hana smám saman.', b: 'Gr 1114', g: BEIN, p: [0.85, -1, 0], hl: 1 },
+  { id: 'bein', n: 'Kjálkabein', l: 'Processus alveolaris', x: 'Rótin situr í holu í beininu. Ef tönnin er tekin eyðist beinið í kringum hana smám saman.', b: 'Gr 1114', g: BEIN, p: [0.85, -1, 0], hl: 1 },
 ]
 const ST = 5.6, Y0 = 0.56, hnit = (x: number, y: number, z = 0.02): P3 => [x * ST, (y + Y0) * ST, z * ST]
 interface Holu { hA: { value: THREE.Vector3 }; hAr: { value: THREE.Vector3 }; hB: { value: THREE.Vector3 }; hBr: { value: THREE.Vector3 } }
@@ -128,7 +127,7 @@ export default function Tennur({ ramma }: { ramma: Rammi }) {
     : <>{takki}<h2>{TEG[v].n}: {TEG[v].h.toLowerCase()}</h2><Mal>{TEG[v].x}</Mal><Takkar merki="Tennur" kostir={ORD.map((t) => [t, TEG[t].n])} gildi={v} velja={setV} /><Sledi n="Opna munninn" v={opna} set={setOpna} />
       <div className="takkar"><button type="button" className="adal" onClick={() => { b.current.t = 0; b.current.stig = 0; setT(true) }}>Tyggja</button><button type="button" aria-pressed={!hold} onClick={() => setHold(!hold)}>{hold ? 'Sjá ræturnar' : 'Sýna tannholdið'}</button></div>
       <Mal className="smatt">Barnatennurnar eru 20 og fullorðinstennurnar 28 til 32. <H b="Gu 970" /></Mal></>
-    : syn === 'snid' ? <>{takki}<h2>{L.n}</h2><p className="latina">{latina(L.n, L.l)}</p><Mal>{L.x} <H b={L.b} /></Mal></>
+    : syn === 'snid' ? <>{takki}<h2>{L.n}</h2><p className="latina">{L.l}</p><Mal>{L.x} <H b={L.b} /></Mal></>
     : <>{takki}<h2>{S1[0]}</h2><Mal>{S1[1]}</Mal><Sledi n="Sykur" v={tidni} min={1} max={10} step={1} set={setTidni} gildi={`${tidni} sinnum á dag`} /><Takkar merki="Flúor" kostir={[['nei', 'Án flúors'], ['ja', 'Með flúor']]} gildi={fluor ? 'ja' : 'nei'} velja={(x) => setF(x === 'ja')} />
       <Maelar merki={[['Sýra', '#ff8a4a'], ['Dýpt holunnar', '#c89a5a']]} f={() => { const q = a.current.p, n = q < 0.02 ? 0 : q < 0.47 ? 1 : q < 0.9 ? 2 : 3; if (n !== bil) setBil(n); return [[a.current.syra], [q]] }} />
       <div className="takkar"><button type="button" className="adal" onClick={() => setG(!gangur)}>{gangur ? 'Stöðva tímann' : 'Láta tímann líða'}</button><button type="button" onClick={() => { a.current.p = 0; a.current.dagur = 0; setG(false); setBil(0) }}>Ný tönn</button></div>

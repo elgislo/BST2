@@ -10,7 +10,7 @@ export const HLUTAR: Hlutinn[] = [
   { id: 'malbein', n: 'Málbein', l: 'Os hyoideum', x: 'Lítið bein sem heldur tungunni og barkakýlinu uppi. Rót tungunnar er fest í það.', b: 'Gr 1095, 1098', p: [42, -80], hl: -1 },
   { id: 'skjoldur', n: 'Skjaldbrjósk', l: 'Cartilago thyroidea', x: 'Stærsta brjósk barkakýlisins. Raddböndin festast innan á það, í horninu sem þú finnur framan á hálsinum.', b: 'Gr 1054, 1057', p: [38, -103], hl: -1 },
   { id: 'nefkokeitla', n: 'Nefkokseitla', l: 'Tonsilla pharyngea', x: 'Eitilvefur í þaki nefkoksins. Stækki hún mikið getur hún lokað fyrir og þá er bara hægt að anda um munninn.', b: 'Gr 1046, 1048', p: [19, -11], hl: 1 },
-  { id: 'kokhlust', n: 'Kokhlustarop', l: 'Ostium pharyngeum tubae auditivae', x: 'Hér tengist miðeyrað kokinu. Opið er rétt aftan við góminn, í hliðarvegg nefkoksins.', b: 'Gr 1046', p: [26, -14.5], hl: 1 },
+  { id: 'kokhlust', n: 'Op kokhlustar', l: 'Ostium pharyngeum tubae auditivae', x: 'Hér tengist miðeyrað kokinu. Opið er rétt aftan við góminn, í hliðarvegg nefkoksins.', b: 'Gr 1046', p: [26, -14.5], hl: 1 },
   { id: 'gomfilla', n: 'Mjúki gómur', l: 'Palatum molle', x: 'Loki úr vöðvum. Hann lyftist og lokar upp í nefið þegar þú kyngir og sígur til að loka munninum aftanverðum. Úfurinn hangir í honum.', b: 'Gr 1106', p: [30, -30], hl: 1 },
   { id: 'kokeitla', n: 'Gómeitla', l: 'Tonsilla palatina', x: 'Liggur á milli tveggja fellinga í hliðarvegg munnkoksins. Þetta eru „hálskirtlarnir“ sem sjást þegar munnurinn er opnaður.', b: 'Gr 1048', p: [24, -52], hl: 1 },
   { id: 'lok', n: 'Barkakýlislok', l: 'Epiglottis', x: 'Blað úr teygjanlegu brjóski bak við tunguna. Það sveiflast aftur yfir opið þegar þú kyngir.', b: 'Gu 764; Gr 1064, 1065', p: [28.5, -80], hl: 1 },

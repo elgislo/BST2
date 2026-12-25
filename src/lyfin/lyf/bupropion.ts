@@ -12,7 +12,7 @@ const UMBUN: Braut = {
   med: { h: 'Lítil en stöðug hækkun', x: 'Dópamín staldrar lengur við. Áhrifin eru þó væg: aðeins 14 til 26% dópamínferjanna voru lokuð í heilamyndatöku.', r: ['bupdat', 'bupdat2'] },
 }
 const VAKA: Braut = {
-  id: 'vaka', n: 'Noradrenalín', litur: NOR, efni: 'Noradrenalín', upp: { p: LC, n: 'Blákjarni' }, hlutar: ['ennisblad', 'hvirfilblad', 'hreyfiborkur', 'skynborkur'],
+  id: 'vaka', n: 'Noradrenalín', litur: NOR, efni: 'Noradrenalín', upp: { p: LC, n: 'Locus coeruleus' }, hlutar: ['ennisblad', 'hvirfilblad', 'hreyfiborkur', 'skynborkur'],
   leidir: [[LC, [0.08, 6.92, -0.1], [0.13, 7.0, 0.2], [0.18, 7.1, 0.6]], [LC, [0.09, 6.98, -0.12], [0.18, 7.3, 0.2], [0.24, 7.6, 0.25]], [LC, [0.09, 7, -0.2], [0.2, 7.35, -0.2], [0.26, 7.65, -0.25]], [LC, [0.09, 6.95, -0.3], [0.2, 7.2, -0.55], [0.24, 7.4, -0.75]]],
   mark: [{ p: [0.2, 7.12, 0.6], r: [0.12, 0.2, 0.1] }, { p: [0.25, 7.6, 0.22], r: [0.12, 0.08, 0.16], n: 'Nær allur börkurinn', hl: 40 }, { p: [0.26, 7.63, -0.25], r: [0.12, 0.08, 0.16] }],
   an: { h: 'Noradrenalín heldur þér vakandi', x: 'Lítill kjarni í heilastofni sendir noradrenalín um nær allan heilann. Það á þátt í að vekja þig.', b: '234', r: ['carter'] },

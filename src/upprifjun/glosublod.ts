@@ -36,7 +36,7 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gr 24', '**Yfirhúð** er æðalaus þekjuvefur. **Leðurhúð** er æðaríkur bandvefur. **Húðbeðurinn** (fitu- og bandvefur) liggur undir.'),
     p('Al 139, 706, 707; 96', 'Stofnfrumur í **grunnlaginu** mynda keratínfrumur sem fyllast af **keratíni** og flagna af á um **fjórum vikum**.'),
     p('96', 'Allir hafa álíka margar **sortufrumur**. Húðlitur ræðst af því hve mikið **melanín** þær mynda.'),
-    p('Gu 870; 99, 100', '**Kælisvitakirtlar** (eccrine) kæla með uppgufun. **Lyktarsvitakirtlar** (apocrine) vakna við **kynþroska**.'),
+    p('Gu 870; 99, 100', '**Eccrine** svitakirtlar kæla með uppgufun. **Apocrine** kirtlar vakna við **kynþroska**.'),
     p('107', 'Bruni: **1. stig** er bara í yfirhúð, **2. stig** myndar **blöðrur** og **3. stig** er **dofinn** því taugaendarnir eru ónýtir.'),
     p('106', '**Grunnfrumukrabbamein** er algengast og dreifir sér sjaldan. **Sortuæxli** er fágætt en hættulegast.'),
     p('Gu 868, 872, 873', 'Í hita **víkka** húðæðar og sviti eykst. Í kulda **þrengjast** þær og hárreisivöðvar og skjálfti taka við.'),
