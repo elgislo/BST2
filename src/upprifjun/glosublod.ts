@@ -131,6 +131,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 795, 796', 'Sykrur og amínósýrur fara í **portæðarblóð**. Fita fer sem **kýlómíkrón** í **vessa**.'),
     p('Gu 798', 'Í ristli frásogast afgangsvatn og sölt en bakteríur mynda **K-vítamín**, **B12** og fleiri B-vítamín.'),
   ], ru: p('Gu 784, 791', '**Gall** er ekki ensím. Gallsöltin **sundra** fitu í dropa en **kljúfa** hana ekki efnafræðilega.') },
+  { k: 'magi', kj: 'Maginn geymir matinn, hnoðar hann í súrt mauk og skammtar það svo niður í skeifugörn.', p: [
+    p('Gu 766', 'Boð um **flökkutaug** slaka á veggnum svo maginn rúmar **0,8 til 1,5 lítra** án þess að þrýstingurinn hækki mikið.'),
+    p('Gu 766, 767', 'Bylgjur á **15 til 20 sekúndna** fresti ýta matnum að **portverðinum**. Mest spýtist til baka og blandast.'),
+    p('Gu 777, 778', '**Veggfrumur** losa sýru og **innri þátt**. **Höfuðfrumur** losa **pepsínógen** sem sýran breytir í **pepsín**.'),
+    p('Gu 778, 779; RD 395–397', '**Gastrín** úr G-frumum fær **ECL-frumur** til að losa **histamín** sem kveikir á veggfrumunum. **Asetýlkólín** örvar líka.'),
+    p('Gu 779', 'Seytið eftir máltíð skiptist í **höfuðfasa** (30%), **magafasa** (60%) og **þarmafasa** (10%).'),
+    p('Gu 767, 768', '**Sýra** og **fita** í skeifugörn hægja á tæmingunni, meðal annars með hormóninu **CCK**.'),
+    p('RD 395–397', '**Slím** og **bíkarbónat** halda sýrustiginu við frumurnar nálægt 6 til 7. **Prostaglandín** styrkja þá vörn.'),
+  ], ru: p('Gu 777, 778', '**Veggfrumur** (parietal) losa sýru. **Höfuðfrumur** (chief) losa pepsínógen. Nöfnunum er oft ruglað saman.') },
   { k: 'lifur', kj: 'Allt blóð frá þörmunum fer fyrst í gegnum lifrina. Hún geymir, breytir, hreinsar og sendir svo áfram.', p: [
     p('Gu 838', 'Um 1350 ml af blóði fara í gegn á mínútu: 1050 ml úr **portæðinni** og 300 ml úr **lifrarslagæðinni**.'),
     p('Gu 839, 840', '**Kupffer-frumur** éta bakteríur úr þörmunum. **Lifrarfrumur** búa til um **90%** af próteinum blóðvökvans og breyta ammóníaki í **þvagefni**.'),
