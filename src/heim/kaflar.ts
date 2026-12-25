@@ -40,9 +40,10 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'sogaedar', nafn: 'Sogæðar og eitlar', x: 'Fylgdu vessanum úr vefnum aftur í blóðið', hluti: ['hostarkirtill', 'milta'] },
     { slod: 'varnir', nafn: 'Ónæmiskerfið', x: 'B- og T-frumur, klónval, minni og mótefni', hluti: ['hostarkirtill', 'milta'], leit: 'b- og t-frumur mótefni bólusetning' },
     { slod: 'ofnaemi', nafn: 'Ofnæmi', x: 'Frá fyrsta frjókorni að losti: IgE, leiðirnar inn og gerðirnar fjórar', hluti: ['berkjur', 'smatharmar', 'hostarkirtill'], leit: 'ige mastfruma histamín frjókorn birki rykmaur jarðhneta fæðuofnæmi ofnæmislost bráðaofnæmi ofsakláði exem nikkel snertiofnæmi gell coombs treg þol astmi' },
-    { slod: 'sjukdomar', nafn: 'Sjúkdómar og raskanir', x: 'Hvað bilar, hvernig það versnar og hvaðan einkennin koma', hluti: ['berkjur', 'bris', 'hjarta'], leit: 'sykursýki háþrýstingur astmi hjartabilun liðagigt krabbamein alnæmi hiv lungnabólga covid ofnæmi' },
+    { slod: 'sjukdomar', nafn: 'Sjúkdómar', x: 'Hvað bilar, hvernig það versnar og hvaðan einkennin koma', hluti: ['berkjur', 'bris', 'hjarta'], leit: 'sykursýki háþrýstingur astmi hjartabilun liðagigt krabbamein alnæmi hiv lungnabólga covid ofnæmi' },
   ] },
-  { hopur: 'Taugafjölbreytileiki', k: [
+  { hopur: 'Raskanir og taugafjölbreytileiki', k: [
+    { slod: 'raskanir', nafn: 'Raskanir', x: 'Þunglyndi, kvíði, geðklofi, svefnleysi og hvað gerist í heilanum', hluti: ['heili'], leit: 'geðheilsa geðröskun geðraskanir þunglyndi kvíði kvíðaröskun geðhvörf geðklofi geðrof árátta þráhyggja ocd áfallastreita áfallastreituröskun ptsd lystarstol anorexía átröskun svefnleysi' },
     { slod: 'heilkenni', nafn: 'Heilkenni', x: 'Ólíkir heilar, nýjustu rannsóknir og hvað hefur breyst', hluti: ['heili'], leit: 'tourette túrett kippir kækir adhd athyglisbrestur ofvirkni taugafjölbreytileiki taugsegin neurodivergent neurodiversity taugaþroskaröskun' },
   ] },
   { hopur: 'Lyf og vímuefni', k: [

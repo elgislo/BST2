@@ -6,8 +6,8 @@ import { lerp, type P3 } from '../../lyfin/vefir/sameiginlegt/grunnur'
 import { Agnir } from '../../svid/Agnir'
 import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
-import { useMjukt, useNet, useVef } from '../Senur'
-import type { Senueigindi } from '../sena'
+import { useMjukt, useNet, useVef } from '../../sjukdomar/Senur'
+import type { Senueigindi } from '../gerd'
 
 /** laus: minningin er ekki komin á sinn stað. stokk: hve langt hún stekkur inn í núið. ma: viðbragð möndlu. br: bremsa úr framheila. dr: boð úr dreka um samhengi. */
 const STIG = [

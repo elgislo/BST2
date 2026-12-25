@@ -26,7 +26,7 @@ const UMBEINING: Record<string, string> = {
   spjold: 'upprifjun',
 }
 /** Síður sem hafa færst á milli kafla. */
-const FLUTT: Record<string, string> = { 'sjukdomar/adhd': 'heilkenni/adhd' }
+const FLUTT: Record<string, string> = { 'sjukdomar/adhd': 'heilkenni/adhd', ...Object.fromEntries(['afallastreita', 'aratta', 'gedhvorf', 'gedklofi', 'kvidi', 'lystarstol', 'svefnleysi', 'thunglyndi'].map((x) => [`sjukdomar/${x}`, `raskanir/${x}`])) }
 const lesa = () => {
   const s = location.hash.replace(/^#\/?/, ''), ny = FLUTT[s]
   if (ny) history.replaceState(null, '', `#/${ny}`)

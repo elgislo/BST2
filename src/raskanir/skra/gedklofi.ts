@@ -1,9 +1,9 @@
-import type { Lykill, Sjukdomur } from '../gerd'
+import type { Lykill, Roskun } from '../gerd'
 
 const LYKILL: Lykill = [['#ff7ad0', 'Dópamín'], ['#e4ecf8', 'Áreiti'], ['#e8b25a', 'Stúkan'], ['#8fb6e8', 'Dópamínviðtaki'], ['#7fe0b0', 'Geðrofslyf']]
-const HORN: Sjukdomur['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
-export const gedklofi: Sjukdomur = {
-  id: 'gedklofi', n: 'Geðklofi', flokkur: 'gedheilsa', lina: 'Heilinn á erfitt með að sía og túlka', litur: '#ff8ad0', leit: 'geðrof ranghugmyndir ofskynjanir raddir schizophrenia dópamín geðrofslyf',
+const HORN: Roskun['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
+export const gedklofi: Roskun = {
+  id: 'gedklofi', n: 'Geðklofi', flokkur: 'gedrof', lina: 'Heilinn á erfitt með að sía og túlka', litur: '#ff8ad0', leit: 'geðrof ranghugmyndir ofskynjanir raddir schizophrenia dópamín geðrofslyf',
   hvar: {
     h: 'Net sem tala illa saman', x: 'Geðklofi er ekki klofinn persónuleiki. Hugsun, skynjun og tilfinningar raskast og raunveruleikinn verður óljós. Smelltu á stað.', b: 'Me 634, 636; RD 592',
     stadir: [

@@ -6,8 +6,8 @@ import { Skel } from '../../lyfin/vefir/sameiginlegt/taugaendi'
 import { Agnir } from '../../svid/Agnir'
 import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
-import { useMjukt, useNet, useVef } from '../Senur'
-import type { Senueigindi } from '../sena'
+import { useMjukt, useNet, useVef } from '../../sjukdomar/Senur'
+import type { Senueigindi } from '../gerd'
 
 /** dj: dópamín djúpt í heilanum. fr: dópamín í framheila. sia: hve mikið áreiti sleppur í gegnum stúkuna. bl: hlutfall D2-viðtaka sem lyf situr á. */
 const STIG = [

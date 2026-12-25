@@ -7,9 +7,9 @@ import { beinefni } from '../../stodkerfi/sameiginlegt/beinefni'
 import { Agnir } from '../../svid/Agnir'
 import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
-import { useMjukt, useNet, useVef } from '../Senur'
-import type { Senueigindi } from '../sena'
-import { klippt } from './beinthynning'
+import { useMjukt, useNet, useVef } from '../../sjukdomar/Senur'
+import type { Senueigindi } from '../gerd'
+import { klippt } from '../../sjukdomar/vefir/beinthynning'
 
 /** ork: orka í blóðinu. bil: sekúndur milli slaga. oj: ójafn taktur. ho: hormón úr heiladingli. w: þykkt beinbjálka. */
 const STIG = [

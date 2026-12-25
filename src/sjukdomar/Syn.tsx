@@ -5,19 +5,19 @@ import { Ahrifakort, hornAhrifa, stadur } from '../lyfin/Ferdin'
 import { LYF } from '../lyfin/skra'
 import { syn as lyfjasyn } from '../lyfin/Syn'
 import type { Horn } from '../svid/Leiksvid'
-import type { Lykill, Rannsoknir, Sjukdomur, Texti } from './gerd'
+import { erRoskun, type Lykill, type Rannsoknir, type Sjukdomur, type Texti } from './gerd'
 import { sena } from './sena'
 
-const SKREF = ['Hvar', 'Hvað bilar', 'Hvernig það versnar', 'Einkennin', 'Mælingin', 'Lyfin']
+const SKREF = ['Hvar', 'Hvað bilar', 'Hvernig það versnar', 'Einkennin', 'Mælingin', 'Lyfin'], RSKREF = ['Hvar', 'Hvað breytist', 'Hvernig það þróast', 'Einkennin', 'Matið', 'Lyfin']
 /** Heiti skrefanna. Síðasta skrefið heitir Meðferðin þegar sjúkdómurinn á ekkert lyf í safninu. */
-export const skrefin = (s: Sjukdomur) => s.lyf.length && !s.inngrip ? SKREF : [...SKREF.slice(0, 5), 'Meðferðin']
+export const skrefin = (s: Sjukdomur) => { const S = erRoskun(s) ? RSKREF : SKREF; return s.lyf.length && !s.inngrip ? S : [...S.slice(0, 5), 'Meðferðin'] }
 /** Staða skrefanna. sjuk er rofinn, val er valinn staður, einkenni eða lyf, stig er stig framvindu eða fjöldi hlekkja sem sjást. */
 export interface Stada { s: Sjukdomur; i: number; sjuk: boolean; val: string | null; stig: number; maeling: number; lyf: boolean; k: number; breyta: (n: Partial<Pick<Stada, 'sjuk' | 'val' | 'stig' | 'maeling' | 'lyf' | 'k'>>) => void }
 export interface Syn { blad: ReactNode; sena: ReactNode; horn: Horn }
 
 const T = ({ t }: { t: Texti }) => <><h2>{t.h}</h2><Mal>{t.x} <H b={t.b} r={t.r} /></Mal></>
 /** Raskanir eru ekki kallaðar sjúkdómar og því heitir rofinn annað þar. */
-const Rofi = ({ st, n = st.s.flokkur === 'gedheilsa' ? ['Án einkenna', 'Með einkennum'] : ['Heilbrigt', 'Sjúkt'] }: { st: Stada; n?: [string, string] }) => <div className="takkar" role="group" aria-label="Ástand">{n.map((x, i) => <button key={x} type="button" aria-pressed={st.sjuk === !!i} onClick={() => st.breyta({ sjuk: !!i })}>{x}</button>)}</div>
+const Rofi = ({ st, n = erRoskun(st.s) ? ['Án einkenna', 'Með einkennum'] : ['Heilbrigt', 'Sjúkt'] }: { st: Stada; n?: [string, string] }) => <div className="takkar" role="group" aria-label="Ástand">{n.map((x, i) => <button key={x} type="button" aria-pressed={st.sjuk === !!i} onClick={() => st.breyta({ sjuk: !!i })}>{x}</button>)}</div>
 const Litir = ({ l }: { l?: Lykill }) => l ? <ul className="lykill i-rod">{l.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul> : null
 const Val = ({ v, nu, velja }: { v: { id: string; n: string }[]; nu?: string | null; velja: (id: string) => void }) => <div className="valkostir i-rod">{v.map((y) => <button key={y.id} type="button" aria-pressed={y.id === nu} onClick={() => velja(y.id)}>{y.n}</button>)}</div>
 

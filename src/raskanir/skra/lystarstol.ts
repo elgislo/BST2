@@ -1,9 +1,9 @@
-import type { Lykill, Sjukdomur } from '../gerd'
+import type { Lykill, Roskun } from '../gerd'
 
 const LYKILL: Lykill = [['#ffc84a', 'Orka'], ['#9ab0ff', 'Hormón frá heiladingli'], ['#b48ad8', 'Eggbú']]
-const HORN: Sjukdomur['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
-export const lystarstol: Sjukdomur = {
-  id: 'lystarstol', n: 'Lystarstol', flokkur: 'gedheilsa', lina: 'Líkaminn fer að spara orku', litur: '#ffc84a', iBlodi: true, leit: 'átröskun anorexia lotugræðgi búlimía svelti matur',
+const HORN: Roskun['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
+export const lystarstol: Roskun = {
+  id: 'lystarstol', n: 'Lystarstol', flokkur: 'at', lina: 'Líkaminn fer að spara orku', litur: '#ffc84a', iBlodi: true, leit: 'átröskun anorexia lotugræðgi búlimía svelti matur',
   hvar: {
     h: 'Allur líkaminn sparar', x: 'Lystarstol er geðröskun sem hefur áhrif á flest líffæri. Það er ekki val og getur komið fyrir hvern sem er. Smelltu á stað.', b: 'Ro 295, 296', r: ['ge_lystgen'],
     stadir: [

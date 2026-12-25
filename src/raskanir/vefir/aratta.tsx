@@ -5,8 +5,8 @@ import { lerp, type P3 } from '../../lyfin/vefir/sameiginlegt/grunnur'
 import { Agnir } from '../../svid/Agnir'
 import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
-import { gull, useMjukt, useNet, useVef } from '../Senur'
-import type { Senueigindi } from '../sena'
+import { gull, useMjukt, useNet, useVef } from '../../sjukdomar/Senur'
+import type { Senueigindi } from '../gerd'
 
 /** ly: umferð um lykkjuna í heilanum. kv: hve hátt kvíðinn fer. teg: hugsunin líður hjá, fer hringinn eða er mætt án áráttu. lota: sekúndur í einn hring. */
 const STIG = [

@@ -1,9 +1,9 @@
-import type { Lykill, Sjukdomur } from '../gerd'
+import type { Lykill, Roskun } from '../gerd'
 
 const LYKILL: Lykill = [['#ffa24a', 'Skapið ofan við jafnvægi'], ['#5a86ff', 'Skapið neðan við jafnvægi'], ['#ffffff', 'Núna'], ['#ff7ad0', 'Dópamín'], ['#6fc4f0', 'Noradrenalín']]
-const HORN: Sjukdomur['bilun']['horn'] = { fra: [1, 1.2, 14], a: [0.45, 0, 0] }
-export const gedhvorf: Sjukdomur = {
-  id: 'gedhvorf', n: 'Geðhvörf', flokkur: 'gedheilsa', lina: 'Skapið sveiflast langt upp og langt niður', litur: '#ff9a5a', leit: 'bipolar oflæti örlyndi maníur manía geðlægð tvískautaröskun',
+const HORN: Roskun['bilun']['horn'] = { fra: [1, 1.2, 14], a: [0.45, 0, 0] }
+export const gedhvorf: Roskun = {
+  id: 'gedhvorf', n: 'Geðhvörf', flokkur: 'skap', lina: 'Skapið sveiflast langt upp og langt niður', litur: '#ff9a5a', leit: 'bipolar oflæti örlyndi maníur manía geðlægð tvískautaröskun',
   hvar: {
     h: 'Skap, svefn og orka sveiflast saman', x: 'Geðhvörf koma í lotum. Milli þeirra líður mörgum vel. Smelltu á stað.', b: 'Me 602, 603, 608',
     stadir: [
@@ -23,7 +23,7 @@ export const gedhvorf: Sjukdomur = {
       { n: 'Jafnvægi', h: 'Litlar sveiflur', x: 'Skapið helst á þröngu bili. Svefn og orka fylgja taktinum.', b: 'Me 602, 608' },
       { n: 'Oflæti', h: 'Ósigrandi og svefnlaus', x: 'Hugsanir þjóta og fólk þarf varla svefn. Tímabilið varir í viku eða lengur og getur endað með sjúkrahúsvist.', b: 'Me 603' },
       { n: 'Geðlægð', h: 'Orkan hverfur', x: 'Lífið missir lit. Áhugi, svefn og matarlyst breytast í tvær vikur eða lengur.', b: 'Me 602, 603' },
-      { n: 'Loturnar', h: 'Kemur aftur', x: 'Sjúkdómurinn byrjar oftast milli tvítugs og þrítugs og loturnar geta komið alla ævi.', b: 'Me 604' },
+      { n: 'Loturnar', h: 'Kemur aftur', x: 'Geðhvörf byrja oftast milli tvítugs og þrítugs og loturnar geta komið alla ævi.', b: 'Me 604' },
       { n: 'Milli lota', h: 'Sveiflurnar minnka', x: 'Reglulegur svefn skiptir máli. Lyf sem jafna skapið geta fækkað lotum.', b: 'Me 607; RD 620' },
     ],
     smatt: 'Orsökin er ekki þekkt. Myndin sýnir eina tilgátu um boðefnin. Í hættu er 112. Hjálparsími Rauða krossins, 1717, er opinn allan sólarhringinn.',
@@ -40,7 +40,7 @@ export const gedhvorf: Sjukdomur = {
       { id: 'oflaeti', n: 'Saga um oflæti', heil: 'Góðir dagar trufla ekki lífið.', x: 'Uppspennt skap og mikil orka í viku eða lengur, svo það raskar vinnu eða samskiptum.', b: 'Me 603', s: 0.25 },
       { id: 'laegd', n: 'Saga um geðlægð', heil: 'Leiði sem líður hjá.', x: 'Oft leitar fólk hjálpar í geðlægð. Þá þarf að spyrja um fyrri uppsveiflur.', b: 'Me 603; GG 444', s: 0.5 },
       { id: 'gerd', n: 'Gerð I eða II', heil: 'Á ekki við.', x: 'Gerð I hefur oflæti. Gerð II hefur vægari uppsveiflur og djúpar geðlægðir.', b: 'GG 444', s: 0.75 },
-      { id: 'annad', n: 'Annað útilokað', heil: 'Á ekki við.', x: 'Vímuefni, lyf og aðrir sjúkdómar geta líkst oflæti.', b: 'Me 603', s: 0.75 },
+      { id: 'annad', n: 'Annað útilokað', heil: 'Á ekki við.', x: 'Vímuefni, lyf og sjúkdómar geta líkst oflæti.', b: 'Me 603', s: 0.75 },
     ],
   },
   kedja: ['Erfðir og álag', 'Taktur og boðefni fara úr skorðum', 'Taugafrumur svara of sterkt', 'Lotur af oflæti og geðlægð'],

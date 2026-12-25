@@ -23,6 +23,7 @@ const FOKUS: Record<string, Horn> = {
   heili: { fra: [1.4, 7.1, 5.2], a: [0, 7.0, 0] },
   taugar: { fra: [1.4, 7.1, 5.2], a: [0, 7.0, 0] },
   heilkenni: { fra: [1.4, 7.1, 5.2], a: [0, 7.0, 0] },
+  raskanir: { fra: [1.4, 7.1, 5.2], a: [0, 7.0, 0] },
   ondun: { fra: [0.8, 4.4, 6.2], a: [0, 4.2, 0.2] },
   melting: { fra: [0.6, 1.6, 6.5], a: [0, 1.4, 0.3] },
   nyrun: { fra: [0.6, 1.2, 6.2], a: [0, 1.0, 0] },

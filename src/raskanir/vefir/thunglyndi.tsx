@@ -5,8 +5,8 @@ import { lerp, type P3 } from '../../lyfin/vefir/sameiginlegt/grunnur'
 import { Agnir } from '../../svid/Agnir'
 import { slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
-import { useMjukt, useNet, useVef } from '../Senur'
-import type { Senueigindi } from '../sena'
+import { useMjukt, useNet, useVef } from '../../sjukdomar/Senur'
+import type { Senueigindi } from '../gerd'
 
 /** m: boð með serótóníni og noradrenalíni. k: kortisól. d: drekinn. */
 const STIG = [

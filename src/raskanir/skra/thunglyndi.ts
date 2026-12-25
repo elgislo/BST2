@@ -1,9 +1,9 @@
-import type { Lykill, Sjukdomur } from '../gerd'
+import type { Lykill, Roskun } from '../gerd'
 
 const LYKILL: Lykill = [['#ffc24a', 'Serótónín'], ['#6fc4f0', 'Noradrenalín'], ['#ff5f8f', 'Kortisól'], ['#6fd08a', 'Dreki'], ['#e07a6a', 'Mandla'], ['#e8a0c8', 'Undirstúka og heiladingull']]
-const HORN: Sjukdomur['bilun']['horn'] = { fra: [0.8, 0.8, 14], a: [0.45, 0, 0] }
-export const thunglyndi: Sjukdomur = {
-  id: 'thunglyndi', n: 'Þunglyndi', flokkur: 'gedheilsa', lina: 'Mörg kerfi heilans raskast í einu', litur: '#ffc24a', leit: 'depurð depression geðlægð serótónín kortisól',
+const HORN: Roskun['bilun']['horn'] = { fra: [0.8, 0.8, 14], a: [0.45, 0, 0] }
+export const thunglyndi: Roskun = {
+  id: 'thunglyndi', n: 'Þunglyndi', flokkur: 'skap', lina: 'Mörg kerfi heilans raskast í einu', litur: '#ffc24a', leit: 'depurð depression geðlægð serótónín kortisól',
   hvar: {
     h: 'Ekki á einum stað', x: 'Engin ein heilastöð skýrir þunglyndi. Tengingar á milli svæða virðast raskast og streitukerfið líka. Smelltu á stað.', b: 'RD 603; Me 605',
     stadir: [
@@ -48,7 +48,7 @@ export const thunglyndi: Sjukdomur = {
     { q: 'Hvaðan koma flestar serótónínbrautir heilans?', o: ['Úr heilastofni', 'Úr litla heila', 'Úr hnakkablaði', 'Úr mænunni'], x: 'Frumurnar eru í miðlínukjörnum heilastofns og símarnir ná um stóran hluta heilans.', b: 'Gu 727; Me 72' },
     { q: 'Hvað mælir helst gegn því að skortur á boðefni skýri allt?', o: ['Lyfin breyta boðefnunum strax en batinn tekur vikur', 'Lyfin ná ekki til heilans', 'Serótónín er ekki til í heilanum', 'Allir með þunglyndi mælast með lágt serótónín'], x: 'Hægar breytingar í tengingum heilans virðast skipta máli.', b: 'RD 604' },
     { q: 'Hvaða hormón er oft hátt í þunglyndi?', o: ['Kortisól', 'Insúlín', 'Týroxín', 'Gastrín'], x: 'Undirstúkan losar of mikið CRF og því berst stöðugt kall til nýrnahettna.', b: 'RD 604; Me 605' },
-    { q: 'Hvað sýna tvíburarannsóknir?', o: ['Erfðir skipta máli en ráða ekki öllu', 'Eitt gen veldur þunglyndi', 'Erfðir skipta engu', 'Aðeins umhverfið ræður'], x: 'Ef erfðir réðu öllu fengju báðir eineggja tvíburar alltaf sjúkdóminn.', b: 'Me 604, 605' },
+    { q: 'Hvað sýna tvíburarannsóknir?', o: ['Erfðir skipta máli en ráða ekki öllu', 'Eitt gen veldur þunglyndi', 'Erfðir skipta engu', 'Aðeins umhverfið ræður'], x: 'Ef erfðir réðu öllu fengju báðir eineggja tvíburar alltaf þunglyndi.', b: 'Me 604, 605' },
   ],
   visb: ['Manneskja hættir að svara vinum sínum og vaknar klukkan fjögur á nóttunni.', 'Hún nýtur einskis sem áður gladdi hana.', 'Þetta hefur staðið nær alla daga í meira en tvær vikur.', 'Kortisól er hátt og lækkar lítið á kvöldin.'],
 }

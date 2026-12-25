@@ -1,9 +1,9 @@
-import type { Lykill, Sjukdomur } from '../gerd'
+import type { Lykill, Roskun } from '../gerd'
 
 const LYKILL: Lykill = [['#ff6a5a', 'Viðvörun frá möndlu'], ['#6fc4f0', 'Bremsa úr framheila'], ['#ffc24a', 'Adrenalín'], ['#e07a6a', 'Mandla'], ['#6fd08a', 'Dreki']]
-const HORN: Sjukdomur['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
-export const kvidi: Sjukdomur = {
-  id: 'kvidi', n: 'Kvíðaraskanir', flokkur: 'gedheilsa', lina: 'Viðvörunarkerfið fer í gang án hættu', litur: '#ff7a6a', iBlodi: true, leit: 'kvíði kvíðakast ofsakvíði felmtur fælni félagsfælni mandla adrenalín hræðsla',
+const HORN: Roskun['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
+export const kvidi: Roskun = {
+  id: 'kvidi', n: 'Kvíðaraskanir', flokkur: 'kvidi', lina: 'Viðvörunarkerfið fer í gang án hættu', litur: '#ff7a6a', iBlodi: true, leit: 'kvíði kvíðakast ofsakvíði felmtur fælni félagsfælni mandla adrenalín hræðsla',
   hvar: {
     h: 'Heilinn kveikir og líkaminn svarar', x: 'Kvíði er eðlilegt viðbragð sem ver okkur. Hann er röskun þegar hann truflar daglegt líf. Smelltu á stað.', b: 'Me 560; RD 569',
     stadir: [

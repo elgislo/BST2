@@ -1,9 +1,9 @@
-import type { Lykill, Sjukdomur } from '../gerd'
+import type { Lykill, Roskun } from '../gerd'
 
 const LYKILL: Lykill = [['#ff5a4a', 'Áfallið'], ['#ffd24a', 'Kveikja'], ['#ff7a4a', 'Viðvörun'], ['#6fc4f0', 'Bremsa úr framheila'], ['#7fe0a0', 'Boð um öruggan stað']]
-const HORN: Sjukdomur['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
-export const afallastreita: Sjukdomur = {
-  id: 'afallastreita', n: 'Áfallastreituröskun', flokkur: 'gedheilsa', lina: 'Minningin gerist aftur í stað þess að vera liðin', litur: '#ff8a6a', leit: 'áfall ptsd endurupplifun martraðir ofbeldi slys stríð áfallastreita emdr',
+const HORN: Roskun['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
+export const afallastreita: Roskun = {
+  id: 'afallastreita', n: 'Áfallastreituröskun', flokkur: 'afall', lina: 'Minningin gerist aftur í stað þess að vera liðin', litur: '#ff8a6a', leit: 'áfall ptsd endurupplifun martraðir ofbeldi slys stríð áfallastreita emdr',
   hvar: {
     h: 'Minnið og viðvörunin', x: 'Heilinn bregst við minningu eins og hættan sé enn til staðar. Smelltu á stað.', b: 'Me 584, 585',
     stadir: [

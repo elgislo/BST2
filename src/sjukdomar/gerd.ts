@@ -4,8 +4,13 @@ import type { Spurn } from '../svid/Prof'
 import type { Ahrif } from '../lyfin/gogn'
 
 type P3 = [number, number, number]
-export type Flokkur = 'efnaskipti' | 'hjarta' | 'ondun' | 'gigt' | 'heili' | 'gedheilsa' | 'melting' | 'nyru' | 'aexlun' | 'onaemi' | 'syking' | 'krabbi'
-export const FLOKKAR: [Flokkur, string][] = [['efnaskipti', 'Hormón og efnaskipti'], ['hjarta', 'Hjarta, æðar og blóð'], ['ondun', 'Öndun'], ['gigt', 'Bein, liðir og vöðvar'], ['heili', 'Heili og taugar'], ['gedheilsa', 'Geðheilsa'], ['melting', 'Meltingarvegur'], ['nyru', 'Nýru og þvagfæri'], ['aexlun', 'Æxlunarfæri'], ['onaemi', 'Ónæmi og ofnæmi'], ['syking', 'Sýkingar'], ['krabbi', 'Krabbamein']]
+export type Flokkur = 'efnaskipti' | 'hjarta' | 'ondun' | 'gigt' | 'heili' | 'melting' | 'nyru' | 'aexlun' | 'onaemi' | 'syking' | 'krabbi'
+export const FLOKKAR: [Flokkur, string][] = [['efnaskipti', 'Hormón og efnaskipti'], ['hjarta', 'Hjarta, æðar og blóð'], ['ondun', 'Öndun'], ['gigt', 'Bein, liðir og vöðvar'], ['heili', 'Heili og taugar'], ['melting', 'Meltingarvegur'], ['nyru', 'Nýru og þvagfæri'], ['aexlun', 'Æxlunarfæri'], ['onaemi', 'Ónæmi og ofnæmi'], ['syking', 'Sýkingar'], ['krabbi', 'Krabbamein']]
+/** Flokkarnir í kaflanum Raskanir. Tómir flokkar sjást ekki í skránni. */
+export const RFLOKKAR = [['skap', 'Skap'], ['kvidi', 'Kvíði'], ['aratta', 'Árátta og þráhyggja'], ['afall', 'Áföll og streita'], ['gedrof', 'Geðrof'], ['at', 'Átraskanir'], ['svefn', 'Svefn'], ['fikn', 'Fíkn'], ['personuleiki', 'Persónuleikaraskanir'], ['hugur-likami', 'Skynjun, verkir og starfrænar raskanir'], ['hvot', 'Hvatastjórnun og hegðun']] as const
+export type RFlokkur = (typeof RFLOKKAR)[number][0]
+/** Raskanir eru ekki kallaðar sjúkdómar og fá því önnur orð í viðmótinu. */
+export const erRoskun = (s: { flokkur: string }) => RFLOKKAR.some(([f]) => f === s.flokkur)
 export interface Texti { h: string; x: string; b?: string; r?: string[] }
 export type Lykill = [string, string][]
 /** Sena úr vefir/<id>.tsx. */
@@ -21,7 +26,7 @@ export interface Lyfjahlekkur { id: string; skref: string; hlekkur: number }
 /** Meðferð sem á ekki síðu í Lyfjunum. an og med eru stigin í framvindunni sem sjást án hennar og með henni. */
 export interface Inngrip { id: string; n: string; hlekkur: number; an: number; med: number; h: string; x: string; b?: string; r?: string[] }
 export interface Sjukdomur {
-  id: string; n: string; flokkur: Flokkur; lina: string; litur: string; leit?: string
+  id: string; n: string; flokkur: Flokkur | RFlokkur; lina: string; litur: string; leit?: string
   /** Agnir í blóðinu á líkamanum. Sleppt þegar sjúkdómurinn berst ekki með blóði. */
   iBlodi?: boolean
   /** Staðirnir á líkamanum. an er heilbrigt og med er sjúkt. */

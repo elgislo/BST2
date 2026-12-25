@@ -5,10 +5,10 @@ import type { P3 } from '../../lyfin/vefir/sameiginlegt/grunnur'
 import { Agnir } from '../../svid/Agnir'
 import { slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
-import { useMjukt, useNet, useVef } from '../Senur'
-import type { Senueigindi } from '../sena'
-import { useBodefni } from './sameiginlegt/bodefni'
-import { Jardlag } from './sameiginlegt/jardlag'
+import { useMjukt, useNet, useVef } from '../../sjukdomar/Senur'
+import type { Senueigindi } from '../gerd'
+import { useBodefni } from '../../sjukdomar/vefir/sameiginlegt/bodefni'
+import { Jardlag } from '../../sjukdomar/vefir/sameiginlegt/jardlag'
 
 /** v: skapið sem kúlan situr í. a: hæð bylgjunnar sem gengur undir hana. */
 const STIG = [

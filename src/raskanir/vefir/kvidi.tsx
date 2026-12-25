@@ -5,8 +5,8 @@ import { lerp, type P3 } from '../../lyfin/vefir/sameiginlegt/grunnur'
 import { Agnir } from '../../svid/Agnir'
 import { slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
-import { useMjukt, useNet, useVef } from '../Senur'
-import type { Senueigindi } from '../sena'
+import { useMjukt, useNet, useVef } from '../../sjukdomar/Senur'
+import type { Senueigindi } from '../gerd'
 
 /** m: virkni möndlu. br: bremsa úr framheila. pu: slög á sekúndu í myndinni. ad: adrenalín. dr: dreki tengir ótta við fleira. lota: viðvörunin kemur og fer. */
 const STIG = [

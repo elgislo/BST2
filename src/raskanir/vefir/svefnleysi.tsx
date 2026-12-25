@@ -6,8 +6,8 @@ import { lerp, type P3 } from '../../lyfin/vefir/sameiginlegt/grunnur'
 import { Agnir } from '../../svid/Agnir'
 import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
-import { useMjukt, useNet, useVef } from '../Senur'
-import type { Senueigindi } from '../sena'
+import { useMjukt, useNet, useVef } from '../../sjukdomar/Senur'
+import type { Senueigindi } from '../gerd'
 
 /** vaka: kaflar næturinnar sem fólk er vakandi. or: hve vökukerfin eru virk þótt fólk liggi í rúminu. */
 const STIG: { vaka: [number, number][]; or: number; merki: string }[] = [

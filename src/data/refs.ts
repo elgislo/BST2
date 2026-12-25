@@ -6,6 +6,7 @@ import { REFS_STOD } from './refs-stod'
 import { REFS_OFN } from './refs-ofnaemi'
 import { REFS_LIFF } from './refs-liffaeri'
 import { REFS_HEILK } from './refs-heilkenni'
+import { REFS_RASK } from './refs-raskanir'
 /** Kennslubækur í lyfjafræði, ein færsla fyrir hvern kafla svo blaðsíðutalið fylgi með. */
 const kb = (rit: string) => (id: string, bls: string): Heimild => ({ id, tegund: 'bok', texti: `${rit} Bls. ${bls}.` })
 const rd = kb('Ritter, J. M., Flower, R., Henderson, G., Loke, Y. K., MacEwan, D., & Rang, H. P. (2020). Rang and Dale’s Pharmacology (9. útg.). Elsevier.')
@@ -1210,6 +1211,7 @@ export const REFS: Heimild[] = [
   ...REFS_VIMA,
   ...REFS_STOD,
   ...REFS_HEILK,
+  ...REFS_RASK,
   ...REFS_OFN,
   ...REFS_LIFF,
 ]

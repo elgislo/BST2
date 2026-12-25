@@ -1,9 +1,9 @@
-import type { Lykill, Sjukdomur } from '../gerd'
+import type { Lykill, Roskun } from '../gerd'
 
 const LYKILL: Lykill = [['#ffb45a', 'Vaka'], ['#ff7ad0', 'Draumsvefn (REM)'], ['#6fb7ff', 'Léttur svefn'], ['#5a5cf0', 'Djúpsvefn'], ['#ff9a3c', 'Vökuboð'], ['#8fe0ff', 'Svefnboð']]
-const HORN: Sjukdomur['bilun']['horn'] = { fra: [1, 1.2, 14], a: [0.45, 0, 0] }
-export const svefnleysi: Sjukdomur = {
-  id: 'svefnleysi', n: 'Svefnleysi', flokkur: 'gedheilsa', lina: 'Vökukerfin ná ekki að slökkva á sér', litur: '#7a8cff', leit: 'insomnia andvaka svefn melatónín órexín svefntruflanir',
+const HORN: Roskun['bilun']['horn'] = { fra: [1, 1.2, 14], a: [0.45, 0, 0] }
+export const svefnleysi: Roskun = {
+  id: 'svefnleysi', n: 'Svefnleysi', flokkur: 'svefn', lina: 'Vökukerfin ná ekki að slökkva á sér', litur: '#7a8cff', leit: 'insomnia andvaka svefn melatónín órexín svefntruflanir',
   hvar: {
     h: 'Tvö kerfi toga hvort á móti öðru', x: 'Annað heldur okkur vakandi og hitt svæfir. Í svefnleysi hefur vakan yfirhöndina. Smelltu á stað.', b: '250, 251; Gu 722, 723',
     stadir: [

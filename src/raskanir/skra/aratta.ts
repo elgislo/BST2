@@ -1,9 +1,9 @@
-import type { Lykill, Sjukdomur } from '../gerd'
+import type { Lykill, Roskun } from '../gerd'
 
 const LYKILL: Lykill = [['#ffb04a', 'Boð í lykkjunni'], ['#ff5a4a', 'Kvíði'], ['#6fc4f0', 'Árátta'], ['#6fd08a', 'Léttir']]
-const HORN: Sjukdomur['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
-export const aratta: Sjukdomur = {
-  id: 'aratta', n: 'Áráttu- og þráhyggjuröskun', flokkur: 'gedheilsa', lina: 'Lykkja í heilanum sem slokknar ekki', litur: '#6fc4f0', leit: 'þráhyggja árátta ocd handþvottur athuga aftur sýklahræðsla hreinlæti',
+const HORN: Roskun['bilun']['horn'] = { fra: [1, 0.9, 14], a: [0.45, 0, 0] }
+export const aratta: Roskun = {
+  id: 'aratta', n: 'Áráttu- og þráhyggjuröskun', flokkur: 'aratta', lina: 'Lykkja í heilanum sem slokknar ekki', litur: '#6fc4f0', leit: 'þráhyggja árátta ocd handþvottur athuga aftur sýklahræðsla hreinlæti',
   hvar: {
     h: 'Hringrás sem gengur of hratt', x: 'Börkur, djúpkjarnar og stúka mynda lykkju sem segir hvenær verki er lokið. Smelltu á stað.', b: 'Me 585',
     stadir: [
