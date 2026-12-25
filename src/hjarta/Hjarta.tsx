@@ -2,6 +2,8 @@ import { Blad, useSimavidmot } from '../svid/Blad'
 import { Kastljos } from '../svid/kastljos'
 import { Hledsla } from '../svid/Hledsla'
 import { Hradastilling } from '../svid/hradi'
+import { SimaBlad, Simastillingar, useNytt, useSnerting } from '../svid/Simi'
+import { setjaFellt } from '../svid/Blad'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
@@ -116,7 +118,9 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   const kostir = useMemo(() => { const r = LEID[leid.i + 1]; return r ? stokka([r, ...stokka(LEID.filter((x) => x !== r && x !== LEID[leid.i])).slice(0, 2)]) : [] }, [leid.i])
   const flugstada = useRef(0)
   const rot = useRef<HTMLDivElement>(null)
+  const ny = useNytt(), Spjald = ny ? SimaBlad : Blad
   useSimavidmot(rot, `${ham}-${k}`)
+  useSnerting(rot, ny)
   useHljod(hljod)
   useEffect(() => { klukka.pulsslog = puls }, [puls])
   useEffect(() => { klukka.hradi = flug ? 0.6 : ham === 'rafbod' ? 0.1 : ham === 'hringur' ? 0.25 : ham === 'hlutar' ? 1 : 0.5 }, [ham, flug])
@@ -127,6 +131,8 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   const skipta = (h: Ham) => {
     setHam(h); setK(-1); setValid(null); setFlug(false); klukka.stopp = false
     setOpid(false)
+    // Prófið opnar spjaldið svo hægt sé að velja gerð. Það víkur aftur þegar smellt er á hjartað.
+    if (ny && h === 'prof') setjaFellt(false)
     if (h === 'prof') { setLeid({ i: 0, rett: 0, rangt: '' }); setRod(stokka(PROFHLUTAR)); setProf({ i: 0, rett: 0, svar: null }) }
   }
   const faersla = useCallback((i: number) => {
@@ -143,6 +149,7 @@ export default function Hjarta({ heim }: { heim: () => void }) {
     const n2 = /gattveggur/.test(n) ? n.replace('veggur', '') : n
     const rett = n2 === rod[prof.i]
     setProf({ ...prof, rett: prof.rett + (rett ? 1 : 0), svar: { rett, n } }); setValid(rod[prof.i])
+    if (ny) setjaFellt(true)
   }
   const naesta = () => { setProf({ ...prof, i: prof.i + 1, svar: null }); setValid(null) }
   // Gegnsætt sýnir öll hólfin í einu. Í „Hlutar“ má líka opna hjartað án þess að það verði gegnsætt.
@@ -162,15 +169,16 @@ export default function Hjarta({ heim }: { heim: () => void }) {
     return () => removeEventListener('keydown', f)
   }, [skref, flug, heim])
 
+  const leidarkort = <ol className="leidarkort" aria-label="Leið blóðsins">{FLAEDI.map((x, i) => <li key={x.k} className={i < 3 ? 'blatt' : i === 3 ? 'skipti' : 'rautt'}><button type="button" aria-pressed={i === k || (k < 0 && !!valid && (x.valid === valid || x.holf === valid))} onClick={() => { setFlug(false); setValid(null); setK(i) }}>{x.k}</button></li>)}</ol>
   return (
-    <div className={`leiksvid ${flug ? 'flug' : ''}`} ref={rot}>
-      <div className={`svidsmynd ${tilbuid ? 'inn' : ''}`}><HjartaSena s={s} sjonarhorn={horn} onVelja={ham === 'rafbod' || flug ? undefined : smella} flug={flugstada} faersla={faersla} tilbuid={() => setTilbuid(true)} /></div>
+    <div className={`leiksvid ${flug ? 'flug' : ''} ${ny ? 's-ny' : ''}`} ref={rot}>
+      <div className={`svidsmynd ${tilbuid ? 'inn' : ''}`}><HjartaSena ny={ny} s={s} sjonarhorn={horn} onVelja={ham === 'rafbod' || flug ? undefined : smella} flug={flugstada} faersla={faersla} tilbuid={() => setTilbuid(true)} /></div>
       {!tilbuid && <p className="hledsla">Sæki hjartað</p>}
       <header className="topp"><button type="button" onClick={heim}><span aria-hidden="true">←</span> Líkaminn</button><h1>Hjartað</h1></header>
 
-      <Blad lykill={`${ham}-${k}-${valid}-${flug}`}>
+      <Spjald lykill={`${ham}-${k}-${valid}-${flug}`}>
         {ham === 'flaedi' && !nu && !v && <><h2>Fylgdu blóðinu</h2><Mal>{opid ? 'Hér sjást öll hólfin og lokurnar í einu.' : 'Smelltu á hjartað. Veggurinn opnast þar sem þú smellir.'} Blá blóðkorn eru súrefnissnauð og rauð súrefnisrík.</Mal><Nuna />
-          <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja leiðina</button><button type="button" onClick={() => { flugstada.current = 0; setFlug(true) }}>Fljúga með blóðinu</button><button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button></div>
+          <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja leiðina</button><button type="button" onClick={() => { flugstada.current = 0; setFlug(true); if (ny) setjaFellt(true) }}>Fljúga með blóðinu</button><button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button></div>
           </>}
         {ham === 'rafbod' && !nu && <><h2>Rafboðið</h2><Mal>Hjartað ræsir sig sjálft. Sérhæfðar vöðvafrumur kveikja boð aftur og aftur og aðrar bera það hratt um hjartað. Röðin skiptir öllu: gáttirnar fyrst og hvolfin rétt á eftir. <H b="Gu 115" /></Mal>
           <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja boðið</button></div>
@@ -181,25 +189,29 @@ export default function Hjarta({ heim }: { heim: () => void }) {
         {ham === 'hlutar' && !v && <><h2>Skoðaðu hjartað</h2><Mal>Snúðu því og smelltu á hvað sem er. Veggurinn opnast þar sem þú smellir.</Mal></>}
         {v && ham !== 'prof' && <><h2>{v.nafn}</h2>{v.latina && <p className="latina">{v.latina}</p>}<Mal>{v.x} <H b={v.b} /></Mal>{ham !== 'hlutar' && <div className="takkar"><button type="button" onClick={() => setValid(null)}>Loka</button>{ham === 'flaedi' && <button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button>}</div>}</>}
         {ham === 'hlutar' && <div className="takkar"><button type="button" className="adal" onClick={() => { setOpid(!opidH); setGegn(false); setValid(null) }}>{opidH ? 'Loka hjartanu' : 'Skera í tvennt'}</button><button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button></div>}
-        {ham === 'prof' && <div className="takkar"><button type="button" aria-pressed={gerd === 'finna'} onClick={() => setGerd('finna')}>Finndu hlutann</button><button type="button" aria-pressed={gerd === 'naest'} onClick={() => setGerd('naest')}>Hvert næst?</button></div>}
+        {ham === 'prof' && <div className="takkar s-val"><button type="button" aria-pressed={gerd === 'finna'} onClick={() => { setGerd('finna'); if (ny) setjaFellt(true) }}>Finndu hlutann</button><button type="button" aria-pressed={gerd === 'naest'} onClick={() => { setGerd('naest'); if (ny) setjaFellt(false) }}>Hvert næst?</button></div>}
         {ham === 'prof' && gerd === 'naest' && (leid.i < LEID.length - 1 ? <><p className="talning">{leid.i + 1} / {LEID.length - 1}, {leid.rett} rétt í fyrstu tilraun</p><h2>Blóðið er hér: {NOFN[LEID[leid.i]].nafn.toLowerCase()}</h2><Mal>Hvert fer það næst?</Mal>
           <div className="valkostir">{kostir.map((x) => <button key={x} type="button" className={x === leid.rangt ? 'svar-rangt' : ''} onClick={() => svaraLeid(x)}>{NOFN[x].nafn}</button>)}</div>{leid.rangt && <p className="domur rangt">Ekki þangað. Reyndu aftur.</p>}</>
           : <><h2>Hringnum er lokað</h2><Mal>{leid.rett} af {LEID.length - 1} rétt í fyrstu tilraun. Úr ósæðinni fer blóðið um líkamann og aftur í hægri gátt. <H b="Gu 101" /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => setLeid({ i: 0, rett: 0, rangt: '' })}>Aftur</button></div></>)}
         {ham === 'prof' && gerd === 'finna' && (prof.i < rod.length ? <><p className="talning">{prof.i + 1} / {rod.length}, {prof.rett} rétt</p><h2>Finndu: {NOFN[rod[prof.i]].nafn.toLowerCase()}</h2>
           {prof.svar ? <><p className={`domur ${prof.svar.rett ? 'rett' : 'rangt'}`}>{prof.svar.rett ? 'Rétt.' : `Þetta var ${(NOFN[prof.svar.n]?.nafn ?? 'annar hluti').toLowerCase()}. Rétti hlutinn lýsist upp.`}</p><Mal>{NOFN[rod[prof.i]].x} <H b={NOFN[rod[prof.i]].b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={naesta}>Næsta</button></div></> : <Mal>Smelltu á réttan stað á hjartanu.</Mal>}</>
           : <><h2>{prof.rett} af {rod.length} rétt</h2><div className="takkar"><button type="button" className="adal" onClick={() => skipta('prof')}>Aftur</button></div></>)}
-      </Blad>
+      </Spjald>
       <Kastljos lykill={`${ham}-${k}-${valid}-${flug}`} />
-      <Hledsla /><Hradastilling />
-      <aside className="stillingar">
+      <Hledsla /><Hradastilling stutt={ny} />
+      {ny ? <Simastillingar>
+        <label className="s-reitur" htmlFor="puls"><span>Púls</span><b>{puls}</b><input id="puls" type="range" min="50" max="120" value={puls} onChange={(e) => setPuls(+e.target.value)} /></label>
+        <div className="s-reitur"><span>Hjartahljóð</span><button type="button" aria-pressed={hljod} onClick={() => setHljod(!hljod)}>{hljod ? 'Á' : 'Af'}</button></div>
+      </Simastillingar> : <aside className="stillingar">
         <label htmlFor="puls"><span>Púls</span><b>{puls}</b><input id="puls" type="range" min="50" max="120" value={puls} onChange={(e) => setPuls(+e.target.value)} /></label>
         <button type="button" aria-pressed={hljod} onClick={() => setHljod(!hljod)}>Hljóð</button>
-      </aside>
+      </aside>}
 
       <footer className="botn">
         {(ham === 'rafbod' || ham === 'hringur') && <Rit skrubba={ham === 'hringur'} />}
-        {ham === 'flaedi' && <ol className="leidarkort" aria-label="Leið blóðsins">{FLAEDI.map((x, i) => <li key={x.k} className={i < 3 ? 'blatt' : i === 3 ? 'skipti' : 'rautt'}><button type="button" aria-pressed={i === k || (k < 0 && !!valid && (x.valid === valid || x.holf === valid))} onClick={() => { setFlug(false); setValid(null); setK(i) }}>{x.k}</button></li>)}</ol>}
-        <div className="hamir" role="group" aria-label="Sýn">{HAMIR.map(([h, t]) => <button key={h} type="button" aria-pressed={h === ham} onClick={() => skipta(h)}>{t}</button>)}</div>
+        {ham === 'flaedi' && !ny && leidarkort}
+        {ny && ham === 'flaedi' && (k >= 0 || flug) ? <div className="s-leid"><button type="button" aria-label="Hætta að rekja leiðina" onClick={() => { setFlug(false); setValid(null); setK(-1) }}><span aria-hidden="true">×</span></button>{leidarkort}</div>
+          : <div className="hamir" role="group" aria-label="Sýn">{HAMIR.map(([h, t]) => <button key={h} type="button" aria-pressed={h === ham} onClick={() => skipta(h)}>{t}</button>)}</div>}
       </footer>
     </div>
   )

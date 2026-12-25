@@ -40,7 +40,13 @@ export function bida(f: () => void, ms: number) { let e = ms; const id = setInte
 /** setInterval sem fylgir hraðanum. */
 export function tifa(f: () => void, ms: number) { let s = 0; const id = setInterval(() => { s += hr(); if (s >= 1) { s -= 1; f() } }, ms); return () => clearInterval(id) }
 
-export function Hradastilling() {
+/** Hraðinn sem þrír hnappar, fyrir stillingaspjaldið í síma. */
+export function Hradaval() {
+  useHradi()
+  return <div className="s-reitur"><span>Hraði</span><div role="group" aria-label="Hraði hreyfimynda">{VAL.map((v) => <button key={v} type="button" aria-pressed={HR.k === v} onClick={() => stilla({ k: v, stopp: false })}>{HEITI[v]}</button>)}</div></div>
+}
+
+export function Hradastilling({ stutt = false }: { /** Aðeins pása, án hraðahnappsins. */ stutt?: boolean }) {
   useHradi()
   if (!HR.senur) return null
   return (
@@ -48,7 +54,7 @@ export function Hradastilling() {
       <button type="button" aria-pressed={HR.stopp} aria-label={HR.stopp ? 'Halda áfram' : 'Stöðva hreyfingu'} title={HR.stopp ? 'Halda áfram' : 'Stöðva hreyfingu'} onClick={() => stilla({ stopp: !HR.stopp })}>
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">{HR.stopp ? <path d="M4 2.2v11.6L13.6 8z" fill="currentColor" /> : <path d="M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z" fill="currentColor" />}</svg>
       </button>
-      <button type="button" className={HR.k < 1 ? 'haegt' : ''} title="Breyta hraða" onClick={() => stilla({ k: VAL[(VAL.indexOf(HR.k) + 1) % 3], stopp: false })}>Hraði {HEITI[HR.k]}</button>
+      {!stutt && <button type="button" className={HR.k < 1 ? 'haegt' : ''} title="Breyta hraða" onClick={() => stilla({ k: VAL[(VAL.indexOf(HR.k) + 1) % 3], stopp: false })}>Hraði {HEITI[HR.k]}</button>}
     </div>
   )
 }

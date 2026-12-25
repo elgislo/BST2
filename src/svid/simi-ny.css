@@ -1,0 +1,43 @@
+/* Nýtt símaútlit í prufu, sjá Simi.tsx. Allt er undir .s-ny svo hinir kaflarnir breytast ekki. */
+.leiksvid.s-ny .topp, .leiksvid.s-ny .hradi, .leiksvid.s-ny .s-still, .leiksvid.s-ny .botn, .leiksvid.s-ny .s-blad { transition: opacity .2s; }
+.leiksvid.s-ny[data-snert] :is(.topp, .hradi, .s-still, .botn, .s-blad) { opacity: 0; pointer-events: none; }
+.leiksvid.s-ny[data-snert] .svidsmynd::after { opacity: 0; }
+.leiksvid.s-ny .svidsmynd::after { background: linear-gradient(0deg, rgba(8,3,6,.8) 0, transparent 22%); transition: opacity .2s; }
+
+/* Ein lína efst */
+.leiksvid.s-ny .topp h1 { max-width: calc(100vw - 190px); }
+.leiksvid.s-ny .hradi { right: 68px; }
+.s-still { position: absolute; right: 16px; top: 12px; z-index: 5; }
+.leiksvid.s-ny .s-still > button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+.leiksvid.s-ny .s-still > button[aria-expanded='true'] { background: #fdeee9; color: #3a0f18; }
+.s-spjald { position: absolute; right: 0; top: 52px; width: min(290px, calc(100vw - 32px)); box-sizing: border-box; display: grid; gap: 14px; padding: 16px; border-radius: 18px; border: 1px solid rgba(255,225,215,.22); background: rgba(36,17,26,.97); }
+.s-reitur { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; font: 600 15px/1.2 var(--titill); }
+.s-reitur > input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; accent-color: #e8463f; }
+.s-reitur > div { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.leiksvid.s-ny .s-reitur button { min-height: 44px; padding: 6px 14px; }
+
+/* Spjaldið: ein lína með fyrirsögn, byrjun textans og einum takka. */
+.leiksvid.s-ny .blad.s-blad { left: 10px; right: 10px; bottom: calc(var(--botn, 56px) + 8px); max-height: 48vh; max-height: 48dvh; box-sizing: border-box; padding: 20px 16px 14px; gap: 10px; border: 1px solid rgba(255,225,215,.14); background: rgba(28,11,18,.92); animation: none; overflow: hidden auto; scrollbar-width: none; align-content: start; }
+.leiksvid.s-ny .s-blad .grip { top: -20px; height: 30px; margin: -20px -16px -14px; background: linear-gradient(rgb(28,11,18) 60%, transparent); }
+.leiksvid.s-ny .s-blad .grip::before { top: 7px; width: 40px; height: 4px; margin-left: -20px; }
+.leiksvid.s-ny .s-blad.s-dregid { overflow: hidden; }
+.leiksvid.s-ny .blad.s-lina { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; align-items: center; padding: 16px 10px 9px 16px; overflow: hidden; touch-action: none; cursor: grab; }
+.s-lina > :not(.grip, h2, .meginmal, .domur, .takkar) { display: none !important; }
+.leiksvid.s-ny .s-lina .grip { position: absolute; inset: 0; height: auto; margin: 0; z-index: 0; background: none; }
+.leiksvid.s-ny .s-lina > h2 { grid-column: 1; grid-row: 1; align-self: end; font-size: 17px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leiksvid.s-ny .s-lina > .meginmal, .leiksvid.s-ny .s-lina > .domur { grid-column: 1; grid-row: 2; align-self: start; margin: 0; font: 400 14px/1.35 var(--titill); color: #d9bcb6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.leiksvid.s-ny .s-lina > .domur { font-weight: 600; white-space: normal; } .leiksvid.s-ny .s-lina > .domur.rett { color: #7fe0b0; } .leiksvid.s-ny .s-lina > .domur.rangt { color: #ffc45a; }
+.s-lina .domur ~ .meginmal, .s-lina .meginmal ~ .meginmal, .s-lina > h2 ~ h2 { display: none !important; }
+.s-lina .meginmal .ordhlekkur { text-decoration: none; } .s-lina .meginmal .tilv { display: none; }
+.leiksvid.s-ny .s-lina > .takkar { grid-column: 2; grid-row: 1 / 3; position: relative; z-index: 1; flex-wrap: nowrap; }
+.s-lina > .takkar.s-val, .s-lina > .takkar ~ .takkar:not(.s-val ~ .takkar) { display: none !important; }
+/* Aðaltakkinn einn, annars sá fyrsti. */
+.s-lina > .takkar:has(.adal) > :not(.adal), .s-lina > .takkar:not(:has(.adal)) > :not(:first-child) { display: none; }
+.leiksvid.s-ny .s-lina > .takkar button { min-height: 44px; padding: 8px 16px; white-space: nowrap; }
+
+/* Ein röð neðst */
+.leiksvid.s-ny .s-leid { display: flex; align-items: center; min-width: 0; padding-left: 10px; gap: 8px; }
+.leiksvid.s-ny .s-leid > button { flex: none; width: 40px; min-height: 40px; padding: 0; font-size: 20px; line-height: 1; }
+.leiksvid.s-ny .s-leid .leidarkort { flex: 1; min-width: 0; padding-left: 0; }
+.leiksvid.s-ny .rit { height: 48px; }
+.leiksvid.s-ny .skyrkort { bottom: calc(var(--botn, 56px) + 8px); }

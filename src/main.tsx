@@ -11,6 +11,7 @@ import { ALLIR_KAFLAR } from './heim/kaflar'
 import { SAEKJA } from './heim/forsott'
 import { Heimildagluggi } from './components/Smatt'
 import { Villuvorn } from './svid/Hledsla'
+import { Nytt } from './svid/Simi'
 import Glosur from './glosur/Glosur'
 import { Heimildir } from './heim/Profun'
 
@@ -52,7 +53,9 @@ function Lestur({ slod, flipi, heim }: { slod: string; flipi: number; heim: () =
 
 function Sida() {
   const [[rawSlod, undir], setSlod] = useState(lesa)
-  const slod = UMBEINING[rawSlod] ?? rawSlod
+  // Nýtt símaútlit til prufu á #/simi/hjarta
+  const nytt = rawSlod === 'simi', beidni = nytt ? undir || 'hjarta' : rawSlod
+  const slod = UMBEINING[beidni] ?? beidni
   useEffect(() => { const f = () => setSlod(lesa()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   useEffect(() => {
     const k = ALLIR_KAFLAR.find((x) => x.slod === slod)
@@ -65,7 +68,7 @@ function Sida() {
   const heim = useCallback(() => { location.hash = (prufa ? '/forsida' : '') + (stod ? '/stodkerfi' : prufa ? '' : '/') }, [stod])
   if (slod === 'forsida') { prufa = true; return <Suspense fallback={null}><Forsida stod={undir === 'stodkerfi'} fara={(s) => { location.hash = !s ? '/forsida' : s === 'stodkerfi' ? '/forsida/stodkerfi' : `/${s}` }} /></Suspense> }
   const S = SVID[slod]
-  if (S) return <Villuvorn key={slod} heim={heim}><Suspense fallback={<div className="leiksvid"><p className="hledsla">Sæki kaflann</p></div>}><S heim={heim} /></Suspense></Villuvorn>
+  if (S) return <Villuvorn key={slod + nytt} heim={heim}><Suspense fallback={<div className="leiksvid"><p className="hledsla">Sæki kaflann</p></div>}><Nytt value={nytt}><S heim={heim} /></Nytt></Suspense></Villuvorn>
   if (FLIPAR[slod]) return <Lestur slod={slod} flipi={Number(undir) || 0} heim={heim} />
   return <Heim stod={stod} fara={(s) => { location.hash = '/' + s }} />
 }

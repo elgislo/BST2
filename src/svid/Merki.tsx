@@ -45,7 +45,8 @@ export function Merki({ position, texti, flokkur = '', hlid = 0, breyta, onSmell
     let synt = v.z <= 1 && px > -12 && px < size.width + 12 && !(mjo && py < 62 && x < 205)
     for (let o: THREE.Object3D | null = g.current; o && synt; o = o.parent) synt = o.visible
     e.style.visibility = synt ? 'visible' : 'hidden'
-    breyta?.(e)
+    // Nýr texti er mældur aftur, annars rennur lengra merki út af skjánum.
+    if (breyta) { const t = e.textContent; breyta(e); if (t !== e.textContent) br.current = 0 }
   })
   return <group ref={g} position={position} />
 }

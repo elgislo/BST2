@@ -4,6 +4,7 @@ import { useEffect, useRef, useSyncExternalStore, type PointerEvent, type ReactN
 let fellt = false
 const hlust = new Set<() => void>()
 const setja = (v: boolean) => { fellt = v; hlust.forEach((f) => f()) }
+export const setjaFellt = setja
 export const useFellt = () => useSyncExternalStore((f) => { hlust.add(f); return () => { hlust.delete(f) } }, () => fellt)
 
 export function Blad({ lykill, children }: { lykill: string; children: ReactNode }) {
