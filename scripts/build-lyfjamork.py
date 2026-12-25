@@ -557,3 +557,36 @@ if vill('hylki'):
     pk = np.array([np.mean(B[j:j + 13], 0) for B in G_.values() for j in range(0, len(B), 13)]); allt = np.concatenate([pk @ Rm.T + tv for Rm, tv in M]); m = allt.mean(0); allt -= m; print('HYLKI', len(allt), np.linalg.norm(allt, axis=1).max())
     for n, tris in (('hylki', 26000), ('hylki_sma', 2600)): yfirbord(n, [('CA', 'X', 'A', 0, 'C', True, tuple(p)) for p in allt], tris, h=9, sig=10, iso=1.1)
     vista(os.path.abspath('likon/mark-hylki.glb'))
+if vill('sterol'):
+    # Lanósteról-14α-demetýlasi úr gersvepp, öll sameindin með himnuhelixinum: flúkónazól (4WMZ) og lanósteról (4LXJ) í sama vasa. Lega í himnu: OPM.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    A = [a for a in upp(pdb('opm_4wmz.pdb')) if a[1] != 'HOH']; L = [a for a in upp(pdb('opm_4lxj.pdb')) if a[1] != 'HOH']; L = leggja(L, A)
+    fl, lan, hem = [a for a in A if a[1] == 'TPF'], [a for a in L if a[1] == 'LAN'], [a for a in A if a[1] == 'HEM']; pr = [a for a in A if a[5]]; print('STER', len(pr), len(fl), len(lan), len(hem), X(pr).mean(0).round(1))
+    if X(pr).mean(0)[1] < 0: f0 = lambda B: med(B, X(B) * np.array([1, -1, -1])); pr, fl, lan, hem = map(f0, (pr, fl, lan, hem))
+    # Snúið um lóðréttan ás svo hem-hópurinn sé á rönd og bæði hann og lyfið sjáist í skurðinum
+    fe = X([a for a in hem if a[0] == 'FE'])[0]; k = X(fl).mean(0); d = k - fe; H = X(hem) - X(hem).mean(0); n = np.linalg.svd(H)[2][2]; m = np.array([X(pr).mean(0)[0], 0, X(pr).mean(0)[2]])
+    best = None
+    for g in range(0, 360, 5):
+        t = math.radians(g); B = snua(med(fl + hem, X(fl + hem) - m), t); q = X(B); ut = X(snua(med(pr, X(pr) - m), t)); framan = (ut[:, 2] > q[:, 2].mean()).sum(); breidd = np.ptp(q[:, 2]); v = breidd * 1.0 + framan / len(pr) * 14
+        if best is None or v < best[0]: best = (v, g, breidd, framan)
+    print('SNÚN', best); t = math.radians(best[1]); f = lambda B: snua(med(B, X(B) - m), t); pr, fl, lan, hem = map(f, (pr, fl, lan, hem)); z = X(fl + hem)[:, 2].mean()
+    for n_, B in {'pr': pr, 'fl': fl, 'lan': lan, 'hem': hem}.items(): print(n_, X(B).mean(0).round(1), X(B).min(0).round(), X(B).max(0).round())
+    yfirbord('mark', pr, 24000, sker=float(z) + .5, h=1.0)
+    fe = next(a[6] for a in hem if a[0] == 'FE'); i14 = next(i for i, a in enumerate(lan) if a[0] == 'C8')
+    json.dump({'lyf': sameind(fl), 'lan': sameind(lan), 'metyl': i14, 'hem': sameind([a for a in hem if a[0] != 'FE']), 'fe': [round(float(c) * S, 3) for c in fe]}, open('src/data/mork/sterol.json', 'w'), separators=(',', ':'))
+    vista(os.path.abspath('likon/mark-sterol.glb'))
+if vill('vatpasi'):
+    # Róteindadæla í safabólu gersvepps (7FDA). Snúðurinn er sér svo hann geti snúist. Framhluti statorsins er skorinn frá. Lega í himnu: OPM.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 30
+    A = [a for a in upp(pdb('opm_7fda.pdb')) if a[5]]; kd = {}
+    for a in A: kd.setdefault(a[2], []).append(a)
+    print('KEÐJUR', {k: len([1 for a in B if a[0] == 'CA']) for k, B in kd.items()}); SN = 'MNSTUVWXYZabce'
+    if X(A).mean(0)[1] < 0: A = med(A, X(A) * np.array([1, -1, -1])); print('SNÚIÐ VIÐ')
+    ring = [a for a in A if a[2] in 'VWXYZabcTU']; a_ = [a for a in A if a[2] == 'Q' and abs(a[6][1]) < 18]; m = X(ring).mean(0); m[1] = 0; d = X(a_).mean(0) - m; t = math.atan2(d[2], d[0]) - math.radians(-15); f = lambda B: snua(med(B, X(B) - m), t)
+    A = f(A); q = X([a for a in A if a[2] == 'Q' and abs(a[6][1]) < 18]).mean(0); print('a-eining', q)
+    # Hallinn á miðás snúðsins miðað við lóðrétt
+    rot = [a for a in A if a[2] in SN]; st = [a for a in A if a[2] not in SN]
+    for y0, y1 in ((-20, 20), (20, 60), (60, 110), (110, 170)): h = [a for a in rot if y0 < a[6][1] < y1]; print('ÁS', y0, len(h), X(h).mean(0).round(1) if h else '')
+    a3 = [a for a in A if a[2] in 'ABCDEF']; print('A3B3', X(a3).mean(0).round(1), 'kassi', X(A).min(0).round(), X(A).max(0).round())
+    yfirbord('stator', st, 26000, h=1.6, sig=2.4, sker=1.0); yfirbord('snudur', rot, 16000, h=1.6, sig=2.4)
+    vista(os.path.abspath('likon/mark-vatpasi.glb'))
