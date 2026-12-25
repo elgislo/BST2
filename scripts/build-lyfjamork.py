@@ -143,6 +143,14 @@ if vill('adalimumab'):
     for n, B, v in [('tnf', T, 16000)] + [(f'fab{k}', F[k][0], 9000) for k in range(3)] + [(f'vidtaki{k}', V[k][0], 5000) for k in range(3)]:
         B = g(B); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2), 'hali', P[-60:].mean(0).round(2)); yfirbord(n, B, v, h=1.2)
     print('SKARAST', [int((np.linalg.norm(X(f[0])[:, None] - X(V[0][0])[None, ::3], axis=2).min(1) < 2.5).sum()) for f in F], 'atóm í Fab lenda á viðtaka'); vista(os.path.abspath('likon/mark-adalimumab.glb'))
+if vill('hydroxyklorokin'):
+    # TLR9 úr hesti, tvíliða með tveimur DNA-bútum (3WPC). Samhverfuásinn er lóðréttur og himnuendarnir vísa niður. Lyfið sjálft er ekki í skránni.
+    A = lesa('3WPC.pdb'); pr = [a for a in A if a[2] in 'AB' and a[5]]; dna = [a for a in A if a[1] in ('DA', 'DC', 'DG', 'DT')]; c = {k: {a[3]: np.array(a[6]) for a in pr if a[2] == k and a[0] == 'CA'} for k in 'AB'}; n = sorted(set(c['A']) & set(c['B']))
+    P, Q = np.array([c['A'][k] for k in n]), np.array([c['B'][k] for k in n]); m = (P.mean(0) + Q.mean(0)) / 2; v = snid(P.mean(0) - Q.mean(0)); as_ = (P + Q)[0] / 2 - m; R, t = kabsch(P, Q); w, U = np.linalg.eig(R); as_ = snid(np.real(U[:, np.argmin(abs(w - 1))])); hali = (P[-20:].mean(0) + Q[-20:].mean(0)) / 2 - m
+    if hali @ as_ > 0: as_ = -as_
+    v = snid(v - as_ * (v @ as_)); B3 = np.stack([v, as_, np.cross(v, as_)], 1); hreint(); D, C = bpy.data, bpy.context; S = 1 / 26
+    for nafn, B, h in (('tlr', pr, 26000), ('dna', dna, 5000)): B = med(B, (X(B) - m) @ B3); print('NET', nafn, (X(B) * S).min(0).round(2), (X(B) * S).max(0).round(2)); yfirbord(nafn, B, h, h=1.3)
+    vista(os.path.abspath('likon/mark-hydroxyklorokin.glb'))
 if vill('litium'):
     # Inósítólmónófosfatasi úr mönnum (4AS4), tvíliða, með magnesíumjónum og fosfati. Litíum er sett á magnesíumstað II þar sem kjarnsegulgreining sýndi að það binst (Asp90, Asp93 og Asp220).
     A = [a for a in lesa('4AS4.pdb') if a[5] or (a[1] == 'MG' and a[2] == 'A' and str(a[3]) == '502')]; A = [a if a[5] else ('LI', 'LI', a[2], a[3], 'LI') + tuple(a[5:]) for a in A]; gera('litium', A, lambda a: a[1] == 'LI', himna=False, skali=1.0, fram=0.8, auka=0)
