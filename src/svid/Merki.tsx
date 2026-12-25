@@ -19,9 +19,9 @@ export function Merki({ position, texti, flokkur = '', hlid = 0, breyta, onSmell
   const smell = useRef(onSmell)
   smell.current = onSmell
   useEffect(() => { if (!onSmell) return; const f = () => smell.current?.(); e.classList.add('smellur'); e.addEventListener('click', f); return () => e.removeEventListener('click', f) }, [e, !!onSmell, flokkur, texti])
-  // Merki sem gera ekkert annað segja frá hlutnum ef orðasafnið á skýringu.
+  // Merki sem gera ekkert annað segja frá hlutnum ef orðasafnið á skýringu. Flokkurinn i-leik slekkur á því þar sem skýringin gæfi svarið.
   useEffect(() => {
-    if (onSmell) return
+    if (onSmell || flokkur.includes('i-leik')) return
     let hreinsa = () => {}, lifir = true
     void ordabok().then(({ skyra }) => {
       const s = skyra(texti)

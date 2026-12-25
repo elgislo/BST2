@@ -1,6 +1,6 @@
-import { ORD_STOD } from './stodkerfi'
+import { ORD_STOD, POR_STOD, TOLUR_STOD, type ParIdStod } from './stodkerfi'
 /* ---------- Samanburður ---------- */
-export type ParId = 'stjorn' | 'kirtlar' | 'ans' | 'aedar' | 'ondun' | 'onaemi' | 'skipting' | 'sykur' | 'sviti'
+export type ParId = 'stjorn' | 'kirtlar' | 'ans' | 'aedar' | 'ondun' | 'onaemi' | 'skipting' | 'sykur' | 'sviti' | ParIdStod
 export interface Par { id: ParId; n: string; a: string; b: string; ath: string; bls: string; r: [string, string, string][] }
 /** Hver röð: heiti, vinstri dálkur, hægri dálkur. */
 export const POR: Par[] = [
@@ -22,6 +22,7 @@ export const POR: Par[] = [
     ['Orsök', 'Beta-frumur eyðast og hætta að mynda insúlín', 'Vefir verða ónæmir fyrir insúlíni'], ['Byrjar', 'Oftast í bernsku eða unglingsárum', 'Oftast eftir þrítugt eða seinna'], ['Algengi', 'Um 5 til 10% tilfella', 'Um 90 til 95% tilfella'], ['Meðferð', 'Insúlín alla ævi', 'Mataræði, hreyfing og lyf']] },
   { id: 'sviti', n: 'Svitakirtlar', a: 'Eccrine', b: 'Apocrine', ath: 'Annar kælir líkamann. Hinn vaknar við kynþroska.', bls: '99, 100', r: [
     ['Hvar', 'Nær alls staðar, mest á enni, lófum og iljum', 'Handarkrikar og nári'], ['Opnast', 'Beint á yfirborð húðar', 'Í hársekk'], ['Byrjar', 'Skömmu eftir fæðingu', 'Við kynþroska'], ['Kæling', 'Kælir líkamann með uppgufun', 'Tekur ekki þátt í kælingu']] },
+  ...POR_STOD,
 ]
 
 /* ---------- Tölur ---------- */
@@ -71,8 +72,9 @@ export const TOLUR: Tala[] = [
   T('Æxlun', 'leg', 'Hve löng er meðgangan frá frjóvgun?', 38, 'Um 38 vikur', 'vikur', [10, 80], 'Það eru 40 vikur frá fyrsta degi síðustu blæðinga.', '565'),
   T('Æxlun', 'leg', 'Hve marga daga er fósturvísirinn á leið í bólfestu?', 6, 'Um 6 daga', 'dagar', [1, 60], 'Kímblaðran festist þá í legslímunni.', '568'),
   T('Annað', 'heili', 'Hve margir litningar eru í líkamsfrumu?', 46, '46', 'litningar', [4, 200], 'Það eru 23 pör, annar helmingurinn frá hvoru foreldri.', 'Al 180'),
-  T('Annað', 'beinmergur', 'Hve mörg bein eru í fullorðnum?', 206, '206 bein', 'bein', [30, 1500], 'Þar af eru 80 í möndulgrindinni.', '123'),
+  T('Stoðkerfi', '', 'Hve mörg bein eru í fullorðnum?', 206, '206 bein', 'bein', [30, 1500], 'Þar af eru 80 í möndulgrindinni.', '123'),
   T('Annað', 'heiladingull', 'Hver er eðlilegur kjarnahiti líkamans?', 37, 'Um 37 °C', '°C', [30, 45], 'Undirstúkan heldur kjarnahitanum stöðugum nærri 37 °C (±0,6 °C) með æðavídd, svita og skjálfta.', 'Gu 867, 874'),
+  ...TOLUR_STOD,
 ]
 
 /* ---------- Orðasafn ---------- */

@@ -1,5 +1,5 @@
 import type { Glosublad, Punktur } from './glosublod'
-import type { Ord } from './gogn'
+import type { Ord, Par, Tala } from './gogn'
 
 /** Námsglósur og orðasafn stoðkerfisins. Sér skrá svo hún rekist ekki á hina kaflana. */
 const p = (b: string, x: string, r?: string[]): Punktur => ({ x, b: b || undefined, r })
@@ -141,4 +141,38 @@ export const ORD_STOD: Ord[] = [
   o('Ro 299, 301', 'Beinmeyra', 'osteomalacia', 'Sami vandi og í beinkröm, en hjá fullorðnum. Beinið er mjúkt og veikt.', 'sjukdomar'),
   o('Ro 802', 'Dystrófín', 'dystrophin', 'Prótein sem tengir þræði vöðvafrumu við himnuna. Það vantar í Duchenne.', 'sjukdomar'),
   o('Ro 800, 801', 'Vöðvaslensfár', 'myasthenia gravis', 'Mótefni eyða asetýlkólínviðtökum svo krafturinn dvínar við notkun.', 'sjukdomar'),
+]
+
+/* ---------- Samanburður ---------- */
+export type ParIdStod = 'bein' | 'beinfrumur' | 'grind' | 'oxlmjodm' | 'gigt' | 'thraedir' | 'nemar'
+export const POR_STOD: Par[] = [
+  { id: 'bein', n: 'Bein', a: 'Þétt bein', b: 'Frauðbein', ath: 'Þétt bein er sterkt. Frauðbein er létt og geymir merg.', bls: '114; Gu 960; Gr 13', r: [
+    ['Bygging', 'Súlur sem heita beinþættir', 'Net af mjóum bjálkum'], ['Í holunum', 'Æðar og taugar', 'Mergur'], ['Hvar', 'Yst í beinum og í skafti langra beina', 'Inni í beinum og í beinendum'], ['Hlutfall', 'Um 80% beinagrindarinnar', 'Um 20% beinagrindarinnar']] },
+  { id: 'beinfrumur', n: 'Beinfrumur', a: 'Beinmyndunarfruma', b: 'Beinbrjótur', ath: 'Önnur byggir og hin brýtur. Oftast eru þær í jafnvægi.', bls: '114; Gu 959, 960, 964, 965', r: [
+    ['Vinnan', 'Leggur niður nýtt bein', 'Leysir upp gamalt bein'], ['Kjarnar', 'Einn', 'Allt að 50'], ['Uppruni', 'Stofnfrumur í beinhimnu og beini', 'Skyld einkirningum úr merg'], ['Aðferð', 'Losar kollagen sem kalkast', 'Losar sýru og ensím'], ['Tími á hverjum stað', 'Nokkrir mánuðir', 'Um þrjár vikur'], ['PTH', 'Hefur viðtaka fyrir það', 'Fær boðin frá hinni frumunni']] },
+  { id: 'grind', n: 'Mjaðmagrind', a: 'Grind kvenna', b: 'Grind karla', ath: 'Þetta er munurinn að meðaltali. Víðari grind gefur höfði barns pláss.', bls: 'Gr 448', r: [
+    ['Efra opið', 'Hringlaga', 'Hjartalaga'], ['Skambogi', '80 til 85 gráður', '50 til 60 gráður'], ['Efri brún spjaldbeins', 'Skagar lítið inn', 'Skagar meira inn'], ['Setbeinsnibbur', 'Skaga minna inn í grindina', 'Skaga lengra inn í grindina']] },
+  { id: 'oxlmjodm', n: 'Öxl og mjöðm', a: 'Öxl', b: 'Mjöðm', ath: 'Báðar eru kúluliðir. Dýpt skálarinnar ræður hvort liðurinn er lipur eða traustur.', bls: 'Gr 558–560, 707, 712', r: [
+    ['Skálin', 'Lítil og grunn', 'Djúp og umlykur kúluna að mestu'], ['Gerð fyrir', 'Mikla hreyfingu', 'Að bera þunga'], ['Það sem heldur', 'Aðallega vöðvar axlarhólksins', 'Skálin og þrjú liðbönd utan um'], ['Veikleiki', 'Fer auðveldlega úr lið, oftast fram og niður', 'Kemst ekki eins langt í hverja átt']] },
+  { id: 'gigt', n: 'Gigt', a: 'Slitgigt', b: 'Iktsýki', ath: 'Slitgigt byrjar í brjóskinu. Iktsýki byrjar í liðhimnunni.', bls: 'Ro 782–786', r: [
+    ['Byrjar í', 'Liðbrjóski', 'Liðhimnu'], ['Ástæða', 'Brjóskið slitnar hraðar en það endurnýjast', 'Ónæmiskerfið ræðst á eigin vef'], ['Fingur', 'Ystu liðir og þumalrót', 'Hnúar og miðliðir'], ['Beinið', 'Myndar nabba', 'Eyðist undan pannus'], ['Byrjar oftast', 'Eftir fimmtugt', 'Fyrir fertugt'], ['Vex liðurinn saman?', 'Nei', 'Það getur gerst']] },
+  { id: 'thraedir', n: 'Vöðvaþræðir', a: 'Hægir þræðir', b: 'Hraðir þræðir', ath: 'Hægir þræðir halda út. Hraðir þræðir gefa mikinn kraft í stutta stund.', bls: 'Gu 79, 1036', r: [
+    ['Litur', 'Rauðir af mýóglóbíni', 'Ljósir'], ['Sverleiki', 'Grannir', 'Um tvöfalt sverari'], ['Orkan', 'Mest úr hvatberum með súrefni', 'Mest úr kreatínfosfati og sykri án súrefnis'], ['Úthald', 'Klukkutímar', 'Nokkrar sekúndur til um mínúta'], ['Háræðar', 'Margar', 'Færri'], ['Dæmi', 'Sólavöðvi þegar þú stendur', 'Kálfatvíhöfði þegar þú stekkur']] },
+  { id: 'nemar', n: 'Nemar í vöðva', a: 'Vöðvaspóla', b: 'Golgi-sinanemi', ath: 'Spólan segir hve langur vöðvinn er. Golgi-neminn segir hve fast hann togar.', bls: 'Gu 657–661', r: [
+    ['Mælir', 'Lengd og hve hratt hún breytist', 'Spennu'], ['Hvar', 'Á milli vöðvaþráðanna', 'Í sininni'], ['Viðbragðið', 'Vöðvinn dregst saman', 'Vöðvinn slaknar'], ['Taugasímar', 'Ia og II', 'Ib'], ['Dæmi', 'Hnéviðbragðið', 'Ver sinina fyrir of miklu togi']] },
+]
+/* ---------- Tölur. l er svæði á beinagrindinni sem lýsist upp ---------- */
+const t = (l: string, q: string, v: number, svar: string, ein: string, bil: [number, number], x: string, b: string): Tala => ({ id: q, q, v, svar, ein, bil, x, b, l, efni: 'Stoðkerfi' })
+export const TOLUR_STOD: Tala[] = [
+  t('', 'Hve stór hluti líkamans er beinagrindarvöðvi?', 40, 'Um 40%', '%', [2, 90], 'Sléttir vöðvar og hjartavöðvi bæta um 10% við.', 'Gu 71'),
+  t('', 'Hve stór hluti kalks í líkamanum er í beinum?', 99, 'Um 99%', '%', [5, 100], 'Um 1% er inni í frumum og aðeins 0,1% í utanfrumuvökva.', 'Gu 955'),
+  t('', 'Hve stór hluti beinagrindarinnar er þétt bein?', 80, 'Um 80%', '%', [5, 100], 'Hin 20% eru frauðbein.', '114'),
+  t('laerleggir', 'Hve stór hluti af þyngd þétts beins er kalksölt?', 70, 'Um 70%', '%', [5, 100], 'Hin 30% eru beingrunnur, nær eingöngu kollagen.', 'Gu 957'),
+  t('hryggur', 'Hve margir hálsliðir eru í hryggnum?', 7, '7 hálsliðir', 'liðir', [1, 40], 'Fyrir neðan þá eru 12 brjóstliðir og 5 lendaliðir.', 'Gr 56'),
+  t('hendur', 'Hve mörg bein eru í báðum höndum samanlagt?', 54, '54 bein', 'bein', [4, 200], 'Í hvorri hönd eru 8 úlnliðsbein, 5 miðhandarbein og 14 kjúkur. Þetta er rúmur fjórðungur allra beina.', '123'),
+  t('', 'Hve marga kjarna getur einn beinbrjótur haft?', 50, 'Allt að 50', 'kjarnar', [1, 1000], 'Hann verður til þegar margar frumur renna saman.', 'Gu 959; 114'),
+  t('', 'Hve lengi étur hópur beinbrjóta á sama stað?', 3, 'Um 3 vikur', 'vikur', [0.2, 100], 'Beinmyndunarfrumur fylla svo gatið á nokkrum mánuðum.', 'Gu 959, 960'),
+  t('', 'Hve mörgum vöðvaþráðum stjórnar ein hreyfitaugafruma að meðaltali?', 90, 'Um 80 til 100', 'þræðir', [1, 5000], 'Þar sem þarf nákvæmni eru þeir örfáir. Í sólavöðva geta þeir verið nokkur hundruð.', 'Gu 80'),
+  t('', 'Hve miklu getur hver fersentimetri vöðva lyft?', 3.5, '3 til 4 kg', 'kg', [0.1, 100], 'Þetta er nær eins hjá konum og körlum. Munurinn á krafti ræðst mest af vöðvamagni.', 'Gu 1031'),
+  t('', 'Hve lengi duga ATP og kreatínfosfat í fullum krafti?', 9, '8 til 10 sekúndur', 'sekúndur', [1, 600], 'Það nægir næstum í 100 metra hlaup.', 'Gu 1033'),
 ]
