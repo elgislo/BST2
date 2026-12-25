@@ -4,3 +4,7 @@
 .saga .leiksvid .skrefalina button { width: 34px; height: 34px; padding: 0; font-weight: 700; } .saga .leiksvid .skrefalina .velja { width: auto; padding: 0 14px; margin-right: 6px; font-weight: 600; }
 .saga .nafnabending { display: none; }
 @media (max-width: 760px) { .saga .skrefalina { display: none; } }
+.saga .talning .synval { margin-left: 10px; padding: 3px 10px; font: inherit; color: inherit; background: none; border: 1px solid currentColor; border-radius: 99px; cursor: pointer; }
+/* Svartar rendur eins og í bíómynd á meðan flogið er á milli stöðva. Þær liggja undir hnöppunum. */
+.saga .svidsmynd::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(#000, #000) top / 100% 0 no-repeat, linear-gradient(#000, #000) bottom / 100% 0 no-repeat; transition: background-size .45s cubic-bezier(.3, 0, .2, 1); }
+.saga.flug .svidsmynd::before { background-size: 100% 8vh; }

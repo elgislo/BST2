@@ -66,7 +66,7 @@ export function Letur({ t, litur = '#fff', st = 1, ...r }: { t: string; litur?: 
     const c = document.createElement('canvas'); c.width = 512; c.height = 256
     const x = c.getContext('2d')!; x.fillStyle = litur; x.textAlign = 'center'; x.textBaseline = 'middle'
     const l = t.split('\n'), px = t.length < 3 ? 230 : l.length > 1 ? 88 : 104
-    x.font = `900 ${px}px "Schibsted Grotesk Variable", sans-serif`; l.forEach((s, i) => x.fillText(s, 256, 138 + (i - (l.length - 1) / 2) * px))
+    const letur = (n: number) => { x.font = `900 ${n}px "Schibsted Grotesk Variable", sans-serif` }; letur(px); letur(px * Math.min(1, 496 / Math.max(...l.map((s) => x.measureText(s).width)))); l.forEach((s, i) => x.fillText(s, 256, 138 + (i - (l.length - 1) / 2) * px))
     const k = new THREE.CanvasTexture(c); k.colorSpace = THREE.SRGBColorSpace; k.anisotropy = 8
     return new THREE.MeshBasicMaterial({ map: k, transparent: true, depthWrite: false })
   }, [t, litur])
@@ -195,10 +195,12 @@ export function Atfruma({ snua = false, ...r }: { snua?: boolean } & ThreeElemen
   useFrame(({ clock }) => { const o = 0.12 + 0.5 * Math.abs(Math.sin(clock.elapsedTime * 5)); if (a.current) a.current.rotation.z = o; if (b.current) b.current.rotation.z = Math.PI - o })
   return <group {...r}><group rotation-y={snua ? Math.PI : 0}>{[a, b].map((x, i) => <group key={i} ref={x}><Hl g={HALF} c={LIT.gul} gl={LJOSARI[LIT.gul]} penni={penni} /><mesh material={toon('#7d1f33')} rotation-x={-Math.PI / 2} scale={0.97}><circleGeometry args={[1, 56]} /></mesh></group>)}</group></group>
 }
+/** Frumur sem eru að verða til í mergnum: ungar T-frumur ljósar og B-frumur í sínum lit. */
+const SPROTAR: [number, number, string, number][] = [[-1.32, 0.85, '#efe6b4', 0.15], [-0.62, 0.62, LIT.raud, 0.17], [-0.05, 0.75, LIT.bla, 0.14], [0.98, 1.62, LIT.lime, 0.15], [1.5, 1.78, '#efe6b4', 0.15], [-0.3, -0.35, LIT.raud, 0.14], [-0.12, -1.15, '#efe6b4', 0.11], [0.42, 1.12, LIT.gul, 0.12]]
 /** Efri endi lærleggs, opnaður að framan svo rauði mergurinn sjáist. */
 export function Bein(p: ThreeElements['group']) {
   const n = useNet(FOLK)
-  return <group {...p}><Hl g={n.bein} c={LIT.bein} gl="#f6f1df" /><mesh geometry={n.bein_strik} material={blek} /><Hl g={n.mergur} skuggi={einfalt(n.mergur, 0.5)} c={LIT.mergur} /><Hl g={n.mergur_frumur} c="#b8475f" gl="#dd8093" /></group>
+  return <group {...p}><Hl g={n.bein} c={LIT.bein} gl="#f6f1df" /><mesh geometry={n.bein_strik} material={blek} /><Hl g={n.mergur} skuggi={einfalt(n.mergur, 0.5)} c={LIT.mergur} /><Hl g={n.mergur_aed} skuggi={einfalt(n.mergur_aed, 0.4)} c="#d23a4c" gl="#f08a8f" /><Hl g={n.mergur_net} skuggi={einfalt(n.mergur_net, 0.35)} c="#ead9b8" gl="#fff6de" /><Hl g={n.mergur_raud} c="#e0525c" gl="#ff9d9d" />{SPROTAR.map(([x, y, c, r], i) => <Fig key={i} position={[x, y, 0.3]} f={(g, s) => { const u = (s * 0.22 + i * 0.37) % 1; g.scale.setScalar(r * (0.35 + 0.65 * Math.sin(u * Math.PI))) }}><Hl g={KULA} c={c} gl="#fff3e2" /></Fig>)}</group>
 }
 export function Hostarkirtill(p: ThreeElements['group']) {
   const n = useNet(FOLK)

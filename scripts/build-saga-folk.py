@@ -286,10 +286,30 @@ while len(q) < 95:
     x, z = random.uniform(-1.8, 1.9), random.uniform(-2.1, 2.2)
     if inni(x, z, 0.1) and all(math.hypot(x - a, z - b) > 0.17 for a, b in q): q.append((x, z))
 b = plata([(x, z) for x, z in MG], 0.3, 'x', 0); saman([b] + [kula((x, -0.14, z), (0.15, 0.1, 0.15)) for x, z in q], 'mergur', 0.03, 3, 9000)
+# Frauðbeinið: grind úr bjálkum sem tengjast í net, með mergnum í holunum
+hn = []; t = 0
+while len(hn) < 60 and t < 9000:
+    t += 1; x, z = random.uniform(-1.8, 1.9), random.uniform(-2.1, 2.2)
+    if inni(x, z, 0.16) and all(math.hypot(x - a, z - b) > 0.4 for a, b in hn): hn.append((x, z))
+jad = []
+for i in range(len(MG)):
+    a, b = Vector(MG[i]), Vector(MG[(i + 1) % len(MG)]); k = max(1, round((b - a).length / 0.42)); jad += [tuple(a.lerp(b, (h + 0.5) / k)) for h in range(k)]
+al = hn + jad; l = []; D = lambda a, b: math.hypot(a[0] - b[0], a[1] - b[1])
+for i, a in enumerate(al):
+    for j, b in enumerate(al[:i]):
+        if i >= len(hn) and j >= len(hn): continue
+        if D(a, b) < 0.85 and not any(max(D(a, c), D(b, c)) < D(a, b) for c in al if c is not a and c is not b):
+            P = Vector((a[0], -0.27, a[1])); Q = Vector((b[0], -0.27, b[1])); m = (P + Q) / 2 + Vector((0, 0.05, 0)); l += lidir([P, m, Q], [0.078, 0.042, 0.078])
+saman(l, 'mergur_net', 0.022, 4, 16000)
+# Bláæðastokkur sem greinist upp í gegnum merginn og ber nýju frumurnar burt
+l = []
+for p, r in (([(-0.09, -1.95), (-0.18, -1.2), (-0.05, -0.4), (-0.28, 0.35), (0.1, 0.85), (0.75, 1.35), (1.35, 1.75)], [0.03, 0.06, 0.09, 0.1, 0.09, 0.075, 0.05]), ([(-0.28, 0.35), (-0.75, 0.55), (-1.15, 0.98), (-1.45, 1.05)], [0.1, 0.08, 0.06, 0.04]), ([(-0.05, -0.4), (0.15, 0.1), (0.42, 0.62)], [0.08, 0.055, 0.035])):
+    l += lidir([(x, -0.2, z) for x, z in p], r)
+saman(l, 'mergur_aed', 0.024, 6, 5000)
 v = []
 for x, z in q:
-    if inni(x, z, 0.24) and all(math.hypot(x - a, z - b) > 0.62 for a, b in v): v.append((x, z))
-sam([kula((x, -0.24, z), (r, r * 0.8, r)) for x, z in v for r in [random.uniform(0.12, 0.17)]], 'mergur_frumur')
+    if inni(x, z, 0.13) and all(D((x, z), c) > 0.13 for c in hn) and all(D((x, z), c) > 0.3 for c in v): v.append((x, z))
+sam([kula((x, -0.27, z), (0.075, 0.04, 0.075), (random.uniform(-0.5, 0.5), 0, random.uniform(-0.6, 0.6))) for x, z in v], 'mergur_raud')
 sam([strik(heilt, p, 0.035, 's', 0.012) for p in ([(-0.42, -1.9), (-0.36, -2.2), (-0.4, -2.45)], [(0.2, -1.9), (0.24, -2.2), (0.2, -2.6)], [(-0.05, -2.45), (0.0, -2.8)], [(-1.98, 0.7), (-1.88, 0.75)], [(-1.55, 1.52), (-1.42, 1.42)], [(0.42, 1.75), (0.55, 1.72)], [(2.02, 1.35), (2.12, 1.4)], [(0.62, 0.3), (0.52, 0.18)], [(0.42, -0.6), (0.36, -0.75)], [(-1.2, -0.02), (-1.1, -0.14)])], 'bein_strik')
 bpy.data.objects.remove(heilt)
 # --- Hóstarkirtillinn: tvö blöð úr mörgum smábleðlum, annað hærra ---

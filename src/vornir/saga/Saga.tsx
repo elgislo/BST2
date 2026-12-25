@@ -1,5 +1,6 @@
-import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Canvas, useThree } from '@react-three/fiber'
+import { Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import type * as THREE from 'three'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { CameraControls } from '@react-three/drei'
 import { H } from '../../components/Smatt'
 import { Mal } from '../../components/Mal'
@@ -8,6 +9,7 @@ import { useFellt } from '../../svid/Blad'
 import { Klukkan, rauntimi } from '../../svid/hradi'
 import { Aftur, dagur, Drap, Leit, Mergur, Minni, Nornaveidar, Orvar, Plasma, rit, Skipun, Skolinn, STADIR, T, Taktur, Verkin, type Verk } from './Stodvar'
 import { Ljos, Penni } from './penni'
+import { Ferd, Umhverfi } from './Ferd'
 import { BLEK, LJOS } from './form'
 import './saga.css'
 
@@ -75,13 +77,21 @@ function Samanburdur() {
   return <><p className="talning" ref={p} /><canvas ref={c} style={{ width: '100%', height: 96 }} role="img" aria-label="Magn mótefna: seinna svarið kemur fyrr og verður meira en það fyrra" /><Mal className="smatt">Mótefni í blóði: <b style={{ color: '#ff7a70' }}>fyrsta skiptið</b> og <b style={{ color: '#7fe0b0' }}>annað skiptið</b>. Einfölduð mynd, ekki mæld gildi.</Mal></>
 }
 
+/** Í bíóferðinni sést aðeins stöðin sem sagan er í, og sú síðasta á meðan flogið er burt. */
+function Stod({ n, k, children }: { n: number; k: number; children: ReactNode }) {
+  const g = useRef<THREE.Group>(null), sidast = useRef([k, k])
+  if (sidast.current[1] !== k) sidast.current = [sidast.current[1], k]
+  useFrame(() => { if (g.current) g.current.visible = !T.film || !T.k || T.k === n || (T.t < -0.5 && (sidast.current[0] === n || !sidast.current[0])) })
+  return <group ref={g} position={n ? [...STADIR[n], 0] : [0, 0, 0]}>{children}</group>
+}
 /** Sagan er líka flipi í Ónæmiskerfinu. Þá koma fliparnir og titillinn þaðan. */
 export default function Saga({ heim, flipar }: { heim: () => void; flipar?: { titill: string; ham: string; hamir: [string, string][]; onHam: (x: string) => void } }) {
   const [leid, setLeid] = useState<Leid | null>(null), [i, setI] = useState(0), k = leid ? LEIDIR[leid].s[i] : 0, an = leid === 'an'
   const [gert, setGert] = useState(false), [rangt, setRangt] = useState<number | null>(null), [v, setV] = useState<Verk>('klasa'), [umf, setUmf] = useState(0)
-  useLayoutEffect(() => { Object.assign(T, { k, t: 0, a: -1, an }); setGert(false); setRangt(null); document.body.style.cursor = '' }, [k, an, umf])
+  const [film, setFilm] = useState(() => (T.film = !matchMedia('(prefers-reduced-motion: reduce)').matches)), adur = useRef(0)
+  useLayoutEffect(() => { Object.assign(T, { k, t: film && k && k !== adur.current ? -1.3 : 0, a: -1, an, film, n: T.n + 1 }); adur.current = k; setGert(false); setRangt(null); document.body.style.cursor = '' }, [k, an, umf, film])
   const fara = (l: Leid | null, n = 0) => { setLeid(l); setI(n) }
-  const gera = () => { T.a = 0; setGert(true); setRangt(null) }
+  const gera = () => { T.a = 0; T.n++; setGert(true); setRangt(null) }
   const velja = (i: number) => { if (k !== 3 || gert) return; if (i === 1) gera(); else setRangt(i) }
   const rod = leid ? LEIDIR[leid].s : [], s = an && k === 5 ? AN : SKREF[k], seinna = gert && !!s.t2, sidast = i === rod.length - 1, bidur = (!!s.hn || k === 3) && !gert
   const stodvar = [
@@ -89,9 +99,9 @@ export default function Saga({ heim, flipar }: { heim: () => void; flipar?: { ti
     <Plasma virk={k === 6} />, <Verkin virk={k === 7} v={v} />, <Drap virk={k === 8} />, <Minni virk={k === 9} />, <Aftur virk={k === 10} />,
   ]
   const blad = <>
-    <p className="talning">{leid ? `${i + 1} / ${rod.length}` : 'Teiknimynd um ónæmissvarið'}</p>
+    <p className="talning">{leid ? `${i + 1} / ${rod.length}` : 'Teiknimynd um ónæmissvarið'}<button type="button" className="synval" aria-pressed={film} onClick={() => { T.film = !film; setFilm(!film) }}>{film ? 'Sjá sem teikningu' : 'Sjá í þrívídd'}</button></p>
     <h2>{seinna ? s.t2 : s.t}</h2>
-    {k === 7 ? <><div className="valkostir i-rod" role="group" aria-label="Hvað gera mótefnin?">{(Object.keys(VERK) as Verk[]).map((x) => <button key={x} type="button" aria-pressed={x === v} onClick={() => { T.a = 0; setV(x) }}>{VERK[x][0]}</button>)}</div><Mal>{VERK[v][1]} <H b={VERK[v][2]} /></Mal></>
+    {k === 7 ? <><div className="valkostir i-rod" role="group" aria-label="Hvað gera mótefnin?">{(Object.keys(VERK) as Verk[]).map((x) => <button key={x} type="button" aria-pressed={x === v} onClick={() => { T.a = 0; T.n++; setV(x) }}>{VERK[x][0]}</button>)}</div><Mal>{VERK[v][1]} <H b={VERK[v][2]} /></Mal></>
       : <Mal>{seinna ? s.x2 : s.x} <H b={seinna ? s.b2! : s.b} /></Mal>}
     {k === 10 && <Samanburdur />}
     {!leid ? <><div className="takkar">{(['b', 't', 'allt'] as Leid[]).map((l) => <button key={l} type="button" className="adal" onClick={() => fara(l)}>{LEIDIR[l].n}</button>)}</div>
@@ -103,9 +113,9 @@ export default function Saga({ heim, flipar }: { heim: () => void; flipar?: { ti
     </div>}</>
   return <div className="saga"><Leiksvid {...(flipar ?? { titill: 'Kórónan', ham: 'saga', hamir: [['saga', '']], onHam: () => {} })} heim={heim} lykill={`${leid}${k}${seinna}${v}`} blad={blad}
     nidri={leid && <nav className="skrefalina" aria-label="Skref"><button type="button" className="velja" onClick={() => fara(null)}>Velja leið</button>{rod.map((n, j) => <button key={n} type="button" aria-pressed={j === i} aria-label={SKREF[n].t} title={SKREF[n].t} onClick={() => setI(j)}>{j + 1}</button>)}</nav>}>
-    <Canvas flat dpr={[1, 2]} camera={{ fov: 32, near: 0.5, far: 200, position: [0, -9.2, 88] }} role="img" aria-label={`${s.t}. ${s.x}`}>
+    <Canvas flat dpr={[1, 2]} camera={{ fov: 32, near: 0.1, far: 200, position: [0, -9.2, 88] }} role="img" aria-label={`${s.t}. ${s.x}`}>
       <Klukkan /><Taktur /><color attach="background" args={['#100a18']} /><Ljos /><Penni blek={BLEK} ljos={LJOS} />
-      <Suspense fallback={null}>{stodvar.map((x, i) => <group key={i} position={[...STADIR[i + 1], 0]}>{x}</group>)}</Suspense>
-      <Orvar /><Vel k={k} />
+      <Suspense fallback={null}>{stodvar.map((x, i) => <Stod key={i} n={i + 1} k={k}>{x}</Stod>)}</Suspense>
+      <Stod n={0} k={k}><Orvar /></Stod>{film && k > 0 && <Umhverfi key={k} k={k} />}{film ? <Ferd /> : <Vel k={k} />}
     </Canvas></Leiksvid></div>
 }
