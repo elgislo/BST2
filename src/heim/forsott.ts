@@ -20,6 +20,7 @@ export const SAEKJA: Record<string, Kafli> = {
   blodid: () => import('../blodid/Blodid'),
   liffaerin: () => import('../liffaerin/Liffaerin'),
   sjukdomar: () => import('../sjukdomar/Sjukdomar'),
+  heilkenni: () => import('../heilkenni/Heilkenni'),
   lyf: () => import('../lyfin/Lyfin'),
   vimuefni: () => import('../vimuefni/Vimuefni'),
   aexlun: () => import('../aexlun/Aexlun'),
@@ -42,7 +43,7 @@ export const SAEKJA: Record<string, Kafli> = {
 /** Líkönin sem fyrsti flipi hvers kafla notar. */
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
 const LIKON: Record<string, string[]> = {
-  grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'],
+  grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'], heilkenni: ['heili'],
   melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], fruman: ['fruma'], vefir: ['vefjakubbar'],
   'stod-kraftur': ['stod-armur'],
   'stod-beinvefur': ['stod-bein'],

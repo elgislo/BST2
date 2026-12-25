@@ -15,7 +15,8 @@ export interface Stada { s: Sjukdomur; i: number; sjuk: boolean; val: string | n
 export interface Syn { blad: ReactNode; sena: ReactNode; horn: Horn }
 
 const T = ({ t }: { t: Texti }) => <><h2>{t.h}</h2><p className="meginmal">{t.x} <H b={t.b} r={t.r} /></p></>
-const Rofi = ({ st, n = ['Heilbrigt', 'Sjúkt'] }: { st: Stada; n?: [string, string] }) => <div className="takkar" role="group" aria-label="Ástand">{n.map((x, i) => <button key={x} type="button" aria-pressed={st.sjuk === !!i} onClick={() => st.breyta({ sjuk: !!i })}>{x}</button>)}</div>
+/** Raskanir eru ekki kallaðar sjúkdómar og því heitir rofinn annað þar. */
+const Rofi = ({ st, n = st.s.flokkur === 'gedheilsa' ? ['Án einkenna', 'Með einkennum'] : ['Heilbrigt', 'Sjúkt'] }: { st: Stada; n?: [string, string] }) => <div className="takkar" role="group" aria-label="Ástand">{n.map((x, i) => <button key={x} type="button" aria-pressed={st.sjuk === !!i} onClick={() => st.breyta({ sjuk: !!i })}>{x}</button>)}</div>
 const Litir = ({ l }: { l?: Lykill }) => l ? <ul className="lykill i-rod">{l.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul> : null
 const Val = ({ v, nu, velja }: { v: { id: string; n: string }[]; nu?: string | null; velja: (id: string) => void }) => <div className="valkostir i-rod">{v.map((y) => <button key={y.id} type="button" aria-pressed={y.id === nu} onClick={() => velja(y.id)}>{y.n}</button>)}</div>
 
@@ -32,7 +33,7 @@ function framvinda(st: Stada): Syn {
   const { s } = st, F = s.framvinda, n = F.stig.length - 1, g = Math.min(n, st.stig), S = sena(s.id, F.sena)
   return { horn: F.horn, sena: <S key={s.id + F.sena} s={g / n} stig={g} />, blad: <>
     <p className="stodvanumer">{F.stig[g].n} · {g + 1} af {n + 1}</p><T t={F.stig[g]} />
-    <label className="styrkur"><span>{F.stig[g].n}</span><input type="range" min={0} max={n} step={1} value={g} onChange={(e) => st.breyta({ stig: +e.target.value })} aria-label="Stig sjúkdómsins" aria-valuetext={F.stig[g].n} /></label>
+    <label className="styrkur"><span>{F.stig[g].n}</span><input type="range" min={0} max={n} step={1} value={g} onChange={(e) => st.breyta({ stig: +e.target.value })} aria-label="Stig" aria-valuetext={F.stig[g].n} /></label>
     <div className="takkar"><button type="button" disabled={g === 0} onClick={() => st.breyta({ stig: g - 1 })}>Fyrra stig</button><button type="button" disabled={g === n} onClick={() => st.breyta({ stig: g + 1 })}>Næsta stig</button></div>
     <Litir l={F.lykill} />{F.smatt && <p className="smatt">{F.smatt}</p>}</> }
 }

@@ -25,7 +25,13 @@ const UMBEINING: Record<string, string> = {
   blodsykur: 'bris',
   spjold: 'upprifjun',
 }
-const lesa = () => location.hash.replace(/^#\/?/, '').split('/')
+/** Síður sem hafa færst á milli kafla. */
+const FLUTT: Record<string, string> = { 'sjukdomar/adhd': 'heilkenni/adhd' }
+const lesa = () => {
+  const s = location.hash.replace(/^#\/?/, ''), ny = FLUTT[s]
+  if (ny) history.replaceState(null, '', `#/${ny}`)
+  return (ny ?? s).split('/')
+}
 
 function Lestur({ slod, flipi, heim }: { slod: string; flipi: number; heim: () => void }) {
   const f = FLIPAR[slod], i = f[flipi] ? flipi : 0

@@ -3,6 +3,7 @@ export interface Heimild { id: string; texti: string; url?: string; tegund: 'bok
 const g = (id: string, texti: string, d: string): Heimild => ({ id, texti, url: 'https://doi.org/' + d, tegund: 'grein' })
 import { REFS_VIMA } from './refs-vimuefni'
 import { REFS_STOD } from './refs-stod'
+import { REFS_HEILK } from './refs-heilkenni'
 /** Kennslubækur í lyfjafræði, ein færsla fyrir hvern kafla svo blaðsíðutalið fylgi með. */
 const kb = (rit: string) => (id: string, bls: string): Heimild => ({ id, tegund: 'bok', texti: `${rit} Bls. ${bls}.` })
 const rd = kb('Ritter, J. M., Flower, R., Henderson, G., Loke, Y. K., MacEwan, D., & Rang, H. P. (2020). Rang and Dale’s Pharmacology (9. útg.). Elsevier.')
@@ -815,6 +816,7 @@ export const REFS: Heimild[] = [
   { id: 'eigin', tegund: 'gogn', texti: 'Eigin líkön, gerð í Blender eða reiknuð í kóða: skjaldkirtill, kalkkirtlar og heiladingull, innri kynfæri, lungnablöðrur, nýrungur, taugafruma, blóðfrumur, fruman, húðin, vefjakubbar, eitill, þvagblaðran, vöðvaþráðurinn, sarkómerinn, taugavöðvamótið og sjúkdómasenur. Þau eru teiknuð eftir lýsingu bókarinnar og ekki mæld af fólki.' },
   ...REFS_VIMA,
   ...REFS_STOD,
+  ...REFS_HEILK,
 ]
 export const nr = (id: string) => {
   const i = REFS.findIndex((r) => r.id === id)
