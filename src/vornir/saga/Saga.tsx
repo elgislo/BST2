@@ -7,6 +7,8 @@ import { Leiksvid } from '../../svid/Leiksvid'
 import { useFellt } from '../../svid/Blad'
 import { Klukkan, rauntimi } from '../../svid/hradi'
 import { Aftur, dagur, Drap, Leit, Mergur, Minni, Nornaveidar, Orvar, Plasma, rit, Skipun, Skolinn, STADIR, T, Taktur, Verkin, type Verk } from './Stodvar'
+import { Ljos, Penni } from './penni'
+import { BLEK, LJOS } from './form'
 import './saga.css'
 
 /** t2, x2 og b2 taka við þegar búið er að ýta á hnappinn eða finna réttu frumuna. d er fjarlægð myndavélar. */
@@ -101,7 +103,7 @@ export default function Saga({ heim }: { heim: () => void }) {
   return <div className="saga"><Leiksvid titill="Kórónan" heim={heim} ham="saga" hamir={[['saga', '']]} onHam={() => {}} lykill={`${leid}${k}${seinna}${v}`} blad={blad}
     nidri={leid && <nav className="skrefalina" aria-label="Skref"><button type="button" className="velja" onClick={() => fara(null)}>Velja leið</button>{rod.map((n, j) => <button key={n} type="button" aria-pressed={j === i} aria-label={SKREF[n].t} title={SKREF[n].t} onClick={() => setI(j)}>{j + 1}</button>)}</nav>}>
     <Canvas flat dpr={[1, 2]} camera={{ fov: 32, near: 0.5, far: 200, position: [0, -9.2, 88] }} role="img" aria-label={`${s.t}. ${s.x}`}>
-      <Klukkan /><Taktur /><color attach="background" args={['#100a18']} /><ambientLight intensity={1.5} /><directionalLight position={[-5, 9, 10]} intensity={1.9} />
+      <Klukkan /><Taktur /><color attach="background" args={['#100a18']} /><Ljos /><Penni blek={BLEK} ljos={LJOS} />
       <Suspense fallback={null}>{stodvar.map((x, i) => <group key={i} position={[...STADIR[i + 1], 0]}>{x}</group>)}</Suspense>
       <Orvar /><Vel k={k} />
     </Canvas></Leiksvid></div>

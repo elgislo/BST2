@@ -2,7 +2,7 @@ import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame, type ThreeElements } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useLikanskra } from '../../svid/net'
-import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
+import { LAG, numeraefni } from './penni'
 
 /** Teiknimyndaútlit: þrír skuggatónar og svört útlína. */
 export const BLEK = '#1c1220'
@@ -25,35 +25,10 @@ export const malad = (c: string, glampi: string) => {
   }
   return m
 }
-const linur = new Map<number, THREE.MeshBasicMaterial>()
-const lina = (w: number) => {
-  let m = linur.get(w)
-  if (!m) {
-    m = new THREE.MeshBasicMaterial({ color: BLEK, side: THREE.BackSide })
-    m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normal * ${w.toFixed(4)};`) }
-    m.customProgramCacheKey = () => `lina${w}`
-    linur.set(w, m)
-  }
-  return m
-}
-/** Ljós jaðar utan við svörtu línuna, svo persónurnar sjáist á dökkum bakgrunni síðunnar. Hann er teiknaður fyrst og allt annað fer yfir hann. */
-const jadrar = new Map<number, THREE.MeshBasicMaterial>()
-const jadar = (w: number) => {
-  let m = jadrar.get(w)
-  if (!m) {
-    m = new THREE.MeshBasicMaterial({ color: LJOS, side: THREE.BackSide, depthTest: false, depthWrite: false })
-    m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normal * ${(w * 1.75).toFixed(4)};`) }
-    m.customProgramCacheKey = () => `jadar${w}`
-    jadrar.set(w, m)
-  }
-  return m
-}
-const slett = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>()
-const utlina = (g: THREE.BufferGeometry) => { let u = slett.get(g); if (!u) { u = g.clone(); u.deleteAttribute('uv'); u.deleteAttribute('normal'); u = mergeVertices(u, 1e-3); u.computeVertexNormals(); slett.set(g, u) } return u }
-
-/** Einn hlutur með útlínu. w er breidd línunnar í hnitum hlutarins. */
-export function Hl({ g, c, w = 0.05, gl, children, ...r }: { g: THREE.BufferGeometry; c: string; w?: number; gl?: string; children?: ReactNode } & ThreeElements['group']) {
-  return <group {...r}><mesh geometry={g} material={gl ? malad(c, gl) : toon(c)} />{w > 0 && <><mesh geometry={utlina(g)} material={lina(w)} raycast={() => null} /><mesh geometry={utlina(g)} material={jadar(w)} renderOrder={-1} raycast={() => null} /></>}{children}</group>
+/** Einn hlutur. Seinna netið er á lagi pennans, sem dregur línuna í kringum hann. */
+export function Hl({ g, c, gl, children, ...r }: { g: THREE.BufferGeometry; c: string; gl?: string; children?: ReactNode } & ThreeElements['group']) {
+  const nr = useMemo(numeraefni, [])
+  return <group {...r}><mesh geometry={g} material={gl ? malad(c, gl) : toon(c)} /><mesh geometry={g} material={nr} layers={LAG} raycast={() => null} />{children}</group>
 }
 /** Hópur sem hreyfist í hverjum ramma. */
 export function Fig({ f, children, ...r }: { f: (g: THREE.Group, s: number) => void; children: ReactNode } & ThreeElements['group']) {
@@ -102,7 +77,7 @@ export function Letur({ t, litur = '#fff', st = 1, ...r }: { t: string; litur?: 
 /** Augu. reid hallar brúnunum: 1 reiður, -1 hræddur. */
 export function Augu({ reid = 1, st = 1, bil = 0.3, brun = true, lit = '#fff', ...r }: { reid?: number; st?: number; bil?: number; brun?: boolean; lit?: string } & ThreeElements['group']) {
   return <group {...r}>{[-1, 1].map((h) => <group key={h} position={[h * bil * st, 0, 0]} scale={st}>
-    <Hl g={KULA} c={lit} w={0.14} scale={[0.2, reid > 0 ? 0.15 : 0.23, 0.08]} />
+    <Hl g={KULA} c={lit} scale={[0.2, reid > 0 ? 0.15 : 0.23, 0.08]} />
     <mesh geometry={KULA} material={toon(BLEK)} position={[-h * 0.05, 0, 0.09]} scale={[0.065, 0.075, 0.03]} />
     {brun && <mesh geometry={KUBBUR} material={toon(BLEK)} position={[0, reid > 0 ? 0.15 : 0.3, 0.1]} rotation-z={h * 0.42 * reid} scale={[0.44, 0.07, 0.06]} />}
   </group>)}</group>
@@ -110,11 +85,11 @@ export function Augu({ reid = 1, st = 1, bil = 0.3, brun = true, lit = '#fff', .
 const BROS = new THREE.TorusGeometry(0.4, 0.035, 8, 20, 2.1)
 export const Bros = ({ fyl = false, ...r }: { fyl?: boolean } & ThreeElements['group']) => <group {...r}><mesh geometry={BROS} material={toon(BLEK)} rotation-z={fyl ? 0.52 : Math.PI + 0.52} /></group>
 export function Hnifur(p: ThreeElements['group']) {
-  return <group {...p}><Hl g={BLAD} c="#dfe5ea" w={0.035} /><mesh geometry={SLETTA} material={toon(LIT.eitur)} /><Hl g={KUBBUR} c="#8a8f98" w={0.07} scale={[0.42, 0.1, 0.16]} /><Hl g={STAUR} c="#6b5048" w={0.12} position={[0, -0.25, 0]} scale={[0.18, 0.45, 0.18]} /></group>
+  return <group {...p}><Hl g={BLAD} c="#dfe5ea" /><mesh geometry={SLETTA} material={toon(LIT.eitur)} /><Hl g={KUBBUR} c="#8a8f98" scale={[0.42, 0.1, 0.16]} /><Hl g={STAUR} c="#6b5048" position={[0, -0.25, 0]} scale={[0.18, 0.45, 0.18]} /></group>
 }
 export const Krona = ({ teg = 'V', c = LIT.raud, ...r }: { teg?: Teg; c?: string } & ThreeElements['group']) => <Hl g={KRONA[teg]} c={c} {...r} />
 export const Lykill = (p: ThreeElements['group']) => <Hl g={LYKILL} c={LIT.vaki} {...p} />
-export const Motefni = ({ c = LIT.raud, ...r }: { c?: string } & ThreeElements['group']) => <Hl g={MOTEFNI} c={c} w={0.055} {...r} />
+export const Motefni = ({ c = LIT.raud, ...r }: { c?: string } & ThreeElements['group']) => <Hl g={MOTEFNI} c={c} {...r} />
 
 /** B-fruma með kórónu. Miðjan er í núlli og radíusinn 1. */
 export function Bfruma({ c = LIT.raud, teg = 'V', krona = true, ...r }: { c?: string; teg?: Teg; krona?: boolean } & ThreeElements['group']) {
@@ -122,31 +97,31 @@ export function Bfruma({ c = LIT.raud, teg = 'V', krona = true, ...r }: { c?: st
 }
 /** Net úr líkani sem scripts/build-saga.py smíðar, eftir nafni. */
 const useNet = (likan: string) => { const s = useLikanskra(`./models/${likan}.glb`).scene; return useMemo(() => { const n: Record<string, THREE.BufferGeometry> = {}; s.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) n[m.name || m.parent!.name] = m.geometry }); return n }, [s]) }
-/** Reykur úr vindlinum. */
-const Reykur = ({ p }: { p: [number, number, number] }) => <>{[0, 1, 2].map((i) => <Fig key={i} f={(g, s) => { const u = (s * 0.35 + i / 3) % 1; g.position.set(p[0] + Math.sin(s * 1.3 + i * 2) * 0.1 * u + u * 0.12, p[1] + 0.08 + u * 0.75, p[2]); g.scale.setScalar(0.13 * Math.sin(Math.min(1, u * 1.6) * 1.57) * (1 - Math.max(0, u - 0.6) / 0.4) + 0.001) }}><Hl g={KULA} c="#cfc6c4" w={0.12} /></Fig>)}</>
-const HG = '#64806f', HGL = '#93a283', VINDILL: [number, number, number] = [0.72, -0.24, 1.32]
+/** Reykhnoðrar sem stíga upp frá öskunni og út á við, frá andlitinu. */
+const Reykur = ({ g, p }: { g: THREE.BufferGeometry; p: [number, number, number] }) => <>{[0, 1, 2].map((i) => <Fig key={i} f={(o, s) => { const u = (s * 0.28 + i / 3) % 1; o.position.set(p[0] + u * 0.1 + Math.sin(s * 1.3 + i * 2) * 0.05 * u, p[1] + 0.1 + u * 0.8, p[2]); o.rotation.z = u * 1.2 + i; o.scale.setScalar(0.17 * Math.min(1, u * 3) * (1 - Math.max(0, u - 0.7) / 0.3) + 0.001); o.visible = o.scale.x > 0.05 }}><Hl g={g} c="#f4efec" /></Fig>)}</>
+const HG = '#64806f', HGL = '#93a283', VINDILL: [number, number, number] = [0.96, -0.37, 1.2]
 /** Hönd hjálparfrumunnar. Úlnliðurinn er í núlli og vísifingurinn vísar upp. */
 export function Hjalparhond(p: ThreeElements['group']) {
   const n = useNet('saga-hjalp')
-  return <group {...p}>{['hond', 'fingur', 'thumall'].map((x) => <Hl key={x} g={n[x]} c={HG} gl={HGL} w={0.035} />)}</group>
+  return <group {...p}>{['hond', 'fingur', 'thumall'].map((x) => <Hl key={x} g={n[x]} c={HG} gl={HGL} />)}</group>
 }
 /** T-hjálparfruman, fullgerð eftir teikningunni. */
 export function Hjalparfruma({ hond = true, ...r }: { hond?: boolean } & ThreeElements['group']) {
   const n = useNet('saga-hjalp')
-  return <group {...r}><Hl g={n.bolur} c={HG} gl={HGL} w={0.045} />
-    <Fig f={(g, s) => { g.rotation.z = Math.sin(s * 2.1) * 0.015; g.position.y = Math.max(0, Math.sin(s * 2.1)) * 0.02 }}><Hl g={n.hjalmur} c="#5c7565" gl={HGL} w={0.04} /><mesh geometry={n.merki} material={toon(BLEK)} /></Fig>
-    <Hl g={n.gleraugu} c="#2f4b39" w={0.03} /><mesh geometry={n.glampi} material={toon('#7f9670')} />
-    <mesh geometry={n.munnur} material={toon(BLEK)} /><Hl g={n.tennur} c="#fffdf6" w={0.012} />
-    <Fig f={(g, s) => { g.rotation.x = Math.sin(s * 1.7) * 0.02 }}><Hl g={n.vindill} c="#4a5a35" w={0.03} /><Hl g={n.bordi} c="#c9a53a" w={0.015} /><Hl g={n.aska} c="#ff7a2a" w={0.025} /></Fig><Reykur p={VINDILL} />
-    {hond && <Fig f={(g, s) => { g.rotation.z = -0.15 + Math.sin(s * 2.6) * 0.1; g.position.set(1.3, -0.12 + Math.sin(s * 2.6) * 0.03, 0.25) }}><Hjalparhond /></Fig>}</group>
+  return <group {...r}><Hl g={n.bolur} c={HG} gl={HGL} />
+    <Fig f={(g, s) => { g.rotation.z = Math.sin(s * 2.1) * 0.015; g.position.y = Math.max(0, Math.sin(s * 2.1)) * 0.02 }}><Hl g={n.hjalmur} c="#5c7565" gl={HGL} /><mesh geometry={n.merki} material={toon(BLEK)} /></Fig>
+    <Hl g={n.gleraugu} c="#2f4b39" /><mesh geometry={n.glampi} material={toon('#7f9670')} />
+    <Hl g={n.munnur} c="#24101c" /><mesh geometry={n.efri} material={toon('#fffdf6')} /><mesh geometry={n.nedri} material={toon('#fffdf6')} /><mesh geometry={n.bil} material={toon(BLEK)} />
+    <Hl g={n.vindill} c="#8a5a34" /><Hl g={n.bordi} c="#d9a93c" /><Hl g={n.aska} c="#b9b0ad" /><mesh geometry={n.glod} material={toon('#ff6a1f')} /><Reykur g={n.reykur} p={VINDILL} />
+    {hond && <Fig f={(g, s) => { g.rotation.z = -0.15 + Math.sin(s * 2.6) * 0.1; g.position.set(1.52, -0.05 + Math.sin(s * 2.6) * 0.03, 0.25) }}><Hjalparhond /></Fig>}</group>
 }
 /** T-frumurnar þrjár og óþroskuð T-fruma. */
 export function Tfruma({ g, krona = true, hnifur = true, ...r }: { g: 'drap' | 'hjalp' | 'baeli' | 'ung'; krona?: boolean; hnifur?: boolean } & ThreeElements['group']) {
   if (g === 'hjalp') return <group {...r}><group position={[0, 0.02, 0]} scale={0.92}><Hjalparfruma hond={hnifur} /></group>{krona && <Krona position={[-0.28, 1.68, 0]} rotation-z={0.2} scale={0.8} />}</group>
   return <group {...r}>
     <Hl g={BLOM} c={g === 'drap' ? LIT.gul : g === 'baeli' ? LIT.treg : '#efe6b4'} />
-    {g === 'drap' && <><Augu position={[0, 0.16, 0.36]} st={1.1} /><Bros position={[0, 0.02, 0.36]} />{hnifur && <group position={[-1.05, -0.2, 0.2]}><Hl g={PILLA} c={LIT.gul} w={0.13} rotation-z={1.15} scale={[0.24, 0.36, 0.24]} /><Hl g={KULA} c={LIT.gul} w={0.2} position={[-0.32, 0.12, 0.05]} scale={0.2} /><Hnifur position={[-0.34, 0.42, 0.12]} rotation-z={0.12} /></group>}</>}
-    {g === 'baeli' && <><Hl g={KUBBUR} c="#17131b" w={0.07} position={[0, 0.14, 0.42]} scale={[1.2, 0.3, 0.16]} /><Bros position={[0.05, -0.02, 0.38]} /></>}
+    {g === 'drap' && <><Augu position={[0, 0.16, 0.36]} st={1.1} /><Bros position={[0, 0.02, 0.36]} />{hnifur && <group position={[-1.05, -0.2, 0.2]}><Hl g={PILLA} c={LIT.gul} rotation-z={1.15} scale={[0.24, 0.36, 0.24]} /><Hl g={KULA} c={LIT.gul} position={[-0.32, 0.12, 0.05]} scale={0.2} /><Hnifur position={[-0.34, 0.42, 0.12]} rotation-z={0.12} /></group>}</>}
+    {g === 'baeli' && <><Hl g={KUBBUR} c="#17131b" position={[0, 0.14, 0.42]} scale={[1.2, 0.3, 0.16]} /><Bros position={[0.05, -0.02, 0.38]} /></>}
     {g === 'ung' && <><Augu position={[0, 0.1, 0.36]} reid={-0.4} st={0.95} brun={false} /><Bros position={[0, 0, 0.36]} scale={0.7} /></>}
     {krona && <Krona position={[0, 1.42, 0]} scale={0.8} />}
   </group>
@@ -158,9 +133,9 @@ export function Veira({ gra = false, ...r }: { gra?: boolean } & ThreeElements['
 const TENNUR = [0, 1, 2]
 /** Sýnifruma: ský með kjaft til hægri. */
 export function Synifruma(p: ThreeElements['group']) {
-  return <group {...p}>{[[-1, 0, 0.85], [-0.35, 0.45, 0.85], [0.45, 0.42, 0.8], [-0.35, -0.4, 0.8], [0.4, -0.5, 0.65], [0.1, 0, 0.95]].map(([x, y, s], i) => <Hl key={i} g={KULA} c={LIT.gra} w={0.06} position={[x, y, 0]} scale={[s, s * 0.85, s * 0.8]} />)}
+  return <group {...p}>{[[-1, 0, 0.85], [-0.35, 0.45, 0.85], [0.45, 0.42, 0.8], [-0.35, -0.4, 0.8], [0.4, -0.5, 0.65], [0.1, 0, 0.95]].map(([x, y, s], i) => <Hl key={i} g={KULA} c={LIT.gra} position={[x, y, 0]} scale={[s, s * 0.85, s * 0.8]} />)}
     <mesh geometry={KULA} material={toon('#3a1626')} position={[0.95, -0.12, 0.3]} scale={[0.52, 0.36, 0.5]} />
-    {TENNUR.map((i) => <group key={i}><Hl g={KEILA} c="#fff" w={0.09} position={[0.78 + i * 0.24, 0.1, 0.74 - i * 0.12]} rotation-x={Math.PI} scale={[0.2, 0.26, 0.12]} /><Hl g={KEILA} c="#fff" w={0.09} position={[0.78 + i * 0.24, -0.34, 0.74 - i * 0.12]} scale={[0.2, 0.26, 0.12]} /></group>)}
+    {TENNUR.map((i) => <group key={i}><Hl g={KEILA} c="#fff" position={[0.78 + i * 0.24, 0.1, 0.74 - i * 0.12]} rotation-x={Math.PI} scale={[0.2, 0.26, 0.12]} /><Hl g={KEILA} c="#fff" position={[0.78 + i * 0.24, -0.34, 0.74 - i * 0.12]} scale={[0.2, 0.26, 0.12]} /></group>)}
     <Augu position={[0.35, 0.55, 0.78]} st={1.1} bil={0.27} /></group>
 }
 /** Átfruma sem opnar og lokar kjaftinum. */
@@ -172,19 +147,19 @@ export function Atfruma({ snua = false, ...r }: { snua?: boolean } & ThreeElemen
 const skel = (p: number[][]) => { const c = new THREE.CatmullRomCurve3(p.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'catmullrom', 0.5); return new THREE.Shape(c.getPoints(90).map((v) => new THREE.Vector2(v.x, v.y))) }
 const BEIN = ut(skel([[-0.75, -3], [-0.8, -1.4], [-2, 0.2], [-2.1, 1.5], [-1.2, 1.9], [-0.1, 1.55], [0.7, 2.5], [1.8, 2.5], [2.3, 1.5], [1.7, 0.6], [0.7, 0], [0.55, -1.4], [0.55, -3]]), 0.9, 0.16)
 const MERGUR = ut(skel([[-0.25, -2.75], [-0.35, -1.2], [-1.45, 0.4], [-1.45, 1.2], [-0.9, 1.35], [0.1, 1], [0.95, 1.95], [1.6, 1.95], [1.75, 1.45], [1.3, 1], [0.25, 0.2], [0.05, -1.2], [0.05, -2.75]]), 0.2, 0.04)
-export const Bein = (p: ThreeElements['group']) => <group {...p}><Hl g={BEIN} c={LIT.bein} /><Hl g={MERGUR} c={LIT.mergur} position={[0, 0, 0.62]} w={0.04} /></group>
-export const Hostarkirtill = (p: ThreeElements['group']) => <group {...p}>{[[-0.62, 0.75, 0.6], [-0.72, 0, 0.8], [-0.66, -0.75, 0.75], [0.6, 1.15, 0.55], [0.66, 0.4, 0.75], [0.74, -0.45, 0.85]].map(([x, y, s], i) => <Hl key={i} g={KULA} c={LIT.kirtill} w={0.06} position={[x, y, 0]} scale={[s, s * 0.8, s * 0.8]} />)}</group>
+export const Bein = (p: ThreeElements['group']) => <group {...p}><Hl g={BEIN} c={LIT.bein} /><Hl g={MERGUR} c={LIT.mergur} position={[0, 0, 0.62]} /></group>
+export const Hostarkirtill = (p: ThreeElements['group']) => <group {...p}>{[[-0.62, 0.75, 0.6], [-0.72, 0, 0.8], [-0.66, -0.75, 0.75], [0.6, 1.15, 0.55], [0.66, 0.4, 0.75], [0.74, -0.45, 0.85]].map(([x, y, s], i) => <Hl key={i} g={KULA} c={LIT.kirtill} position={[x, y, 0]} scale={[s, s * 0.8, s * 0.8]} />)}</group>
 /** Vöðvastæltur handleggur. hlid -1 er til vinstri. */
 export function Handleggur({ hlid, beygja, c = LIT.raud }: { hlid: number; beygja: (s: number) => number; c?: string }) {
-  return <group scale={[hlid, 1, 1]}><Hl g={PILLA} c={c} w={0.06} position={[0.45, -0.12, 0]} rotation-z={-1.4} scale={[0.75, 0.65, 0.7]} />
-    <Fig f={(g, s) => { const b = beygja(s); g.scale.set(0.42 + 0.08 * b, 0.36 + 0.16 * b, 0.4) }} position={[0.55, 0.14, 0.08]}><Hl g={KULA} c={c} w={0.09} /></Fig>
-    <Fig f={(g, s) => { g.rotation.z = -0.35 + 0.5 * beygja(s) }} position={[1.02, -0.12, 0.05]}><Hl g={PILLA} c={c} w={0.07} position={[0, 0.5, 0]} scale={[0.5, 0.55, 0.5]} /><Hl g={KULA} c={c} w={0.12} position={[0, 1.1, 0]} scale={[0.36, 0.33, 0.33]} />{[-1, 0, 1].map((i) => <mesh key={i} geometry={KUBBUR} material={toon(BLEK)} position={[i * 0.13, 1.14, 0.33]} scale={[0.03, 0.26, 0.03]} />)}</Fig></group>
+  return <group scale={[hlid, 1, 1]}><Hl g={PILLA} c={c} position={[0.45, -0.12, 0]} rotation-z={-1.4} scale={[0.75, 0.65, 0.7]} />
+    <Fig f={(g, s) => { const b = beygja(s); g.scale.set(0.42 + 0.08 * b, 0.36 + 0.16 * b, 0.4) }} position={[0.55, 0.14, 0.08]}><Hl g={KULA} c={c} /></Fig>
+    <Fig f={(g, s) => { g.rotation.z = -0.35 + 0.5 * beygja(s) }} position={[1.02, -0.12, 0.05]}><Hl g={PILLA} c={c} position={[0, 0.5, 0]} scale={[0.5, 0.55, 0.5]} /><Hl g={KULA} c={c} position={[0, 1.1, 0]} scale={[0.36, 0.33, 0.33]} />{[-1, 0, 1].map((i) => <mesh key={i} geometry={KUBBUR} material={toon(BLEK)} position={[i * 0.13, 1.14, 0.33]} scale={[0.03, 0.26, 0.03]} />)}</Fig></group>
 }
 /** Mótefnið í yfirstærð, skimar eftir sýklum. */
 export function Motefnahetja(p: ThreeElements['group']) {
   return <group {...p}><Krona scale={2.1} /><Augu position={[0, -0.28, 0.48]} st={1.7} /><Bros fyl position={[0, -1, 0.46]} scale={0.8} />
-    <group position={[-1, -0.35, 0.2]}><Hl g={PILLA} c={LIT.raud} w={0.1} position={[-0.25, 0.1, 0]} rotation-z={0.5} scale={[0.36, 0.5, 0.36]} /><Hl g={PILLA} c={LIT.raud} w={0.1} position={[0.18, 0.62, 0.45]} rotation-z={-1.35} scale={[0.32, 0.6, 0.3]} /></group>
-    <group position={[1.1, -0.4, 0.2]}><Hl g={PILLA} c={LIT.raud} w={0.1} position={[0.2, -0.1, 0]} rotation-z={0.9} scale={[0.36, 0.5, 0.36]} /><Fig f={(g, s) => { g.rotation.z = 0.12 * Math.max(0, Math.sin(s * 6)) }} position={[0.6, 0.1, 0.1]}><Hl g={KUBBUR} c="#8b9098" w={0.06} position={[0.45, 0.18, 0]} scale={[1, 0.24, 0.2]} /><Hl g={KUBBUR} c="#5d626b" w={0.09} position={[0.05, -0.12, 0]} scale={[0.22, 0.5, 0.18]} /><Hl g={KULA} c={LIT.raud} w={0.15} position={[0.05, -0.12, 0.06]} scale={0.24} /></Fig></group></group>
+    <group position={[-1, -0.35, 0.2]}><Hl g={PILLA} c={LIT.raud} position={[-0.25, 0.1, 0]} rotation-z={0.5} scale={[0.36, 0.5, 0.36]} /><Hl g={PILLA} c={LIT.raud} position={[0.18, 0.62, 0.45]} rotation-z={-1.35} scale={[0.32, 0.6, 0.3]} /></group>
+    <group position={[1.1, -0.4, 0.2]}><Hl g={PILLA} c={LIT.raud} position={[0.2, -0.1, 0]} rotation-z={0.9} scale={[0.36, 0.5, 0.36]} /><Fig f={(g, s) => { g.rotation.z = 0.12 * Math.max(0, Math.sin(s * 6)) }} position={[0.6, 0.1, 0.1]}><Hl g={KUBBUR} c="#8b9098" position={[0.45, 0.18, 0]} scale={[1, 0.24, 0.2]} /><Hl g={KUBBUR} c="#5d626b" position={[0.05, -0.12, 0]} scale={[0.22, 0.5, 0.18]} /><Hl g={KULA} c={LIT.raud} position={[0.05, -0.12, 0.06]} scale={0.24} /></Fig></group></group>
 }
 const OR = '#c9a9a6'
 const ORSOK = new Map<string, THREE.BufferGeometry>()
