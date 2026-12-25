@@ -34,8 +34,8 @@ export const tourette: Heilkenni = {
       lykill: [['#ffd84a', 'Hreyfing sem var valin'], ['#a8b6cc', 'Hreyfingar sem bíða'], ['#ff6a5a', 'Kippur']],
       kostir: [
         { n: 'Valin hreyfing', x: 'Hringrásin hjálpar til við að framkvæma æfðar hreyfingar og halda aftur af öðrum.', b: 'Gu 690, 691; Me 421' },
-        { n: 'Boð sleppur', vissa: 'ovist', x: 'Ein kenning er að hömlunin bresti á litlum bletti í rákakjarna. Þá sleppur boð í gegn sem átti að bíða.', r: ['tour_likan'] },
-        { n: 'Færri frumur sem tempra', vissa: 'liklegt', x: 'Tvær rannsóknir á heilum alls 11 látinna fundu um helmingi færri frumur í rákakjarna af gerðum sem tempra nágranna sína. Óvíst er hvort það er orsök eða afleiðing.', r: ['tour_milli', 'tour_milli25'] },
+        { n: 'Boð sleppur', vissa: 'ovist', x: 'Ein kenning er að hömlunin bresti á litlum bletti í striatum. Þá sleppur boð í gegn sem átti að bíða.', r: ['tour_likan'] },
+        { n: 'Færri frumur sem tempra', vissa: 'liklegt', x: 'Tvær rannsóknir á heilum alls 11 látinna fundu um helmingi færri frumur í striatum af gerðum sem tempra nágranna sína. Óvíst er hvort það er orsök eða afleiðing.', r: ['tour_milli', 'tour_milli25'] },
       ],
       smatt: 'Boðin eru teiknuð stór og hæg svo þau sjáist.',
     },

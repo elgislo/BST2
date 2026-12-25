@@ -153,7 +153,7 @@ function Heilahringur({ sleppur, milli, dopa, blettur, merki }: { sleppur: numbe
     {dopa === undefined ? <Agnir n={MILLI.length} litur="#7fe0b0" ljos={0.4} f={(i, tt, o) => { const s = Math.min(1, Math.max(0, M.current * MILLI.length - i)); o.position.set(...MILLI[i]); o.rotation.set(i, i * 2, 0); o.scale.setScalar(s * (0.9 + 0.1 * Math.sin(tt * 3 + i))) }}><icosahedronGeometry args={[0.0145, 1]} /></Agnir>
       : <Agnir n={150} litur="#ff7ad0" ljos={1} r={0.0095} f={(i, tt, o) => { if (slembi(i, 81) > D.current) return false; const p = MILLI[i % 30]; o.position.set(p[0] + 0.05 * (slembi(i, 82) - 0.5) + 0.01 * Math.sin(tt * 1.6 + i), p[1] + 0.05 * (slembi(i, 83) - 0.5) + 0.01 * Math.cos(tt * 1.3 + i), p[2] + 0.06 * (slembi(i, 84) - 0.5)); o.scale.setScalar(0.7 + 0.5 * Math.sin(tt * 4 + i * 1.7)) }} />}
     <Merki position={[0.34, 7.76, -0.16]} texti="Hreyfibörkur" flokkur="daufur" />
-    <Merki position={[0.25, 7.1, 0.24]} hlid={sima ? -50 : -110} texti="Rákakjarni" flokkur="lina" />
+    <Merki position={[0.25, 7.1, 0.24]} hlid={sima ? -50 : -110} texti="Striatum" flokkur="lina" />
     <Merki position={[0.12, 7.03, -0.17]} hlid={sima ? 55 : 130} texti="Stúka" flokkur="lina" />
     <Merki position={[0.03, 6.28, -0.22]} hlid={sima ? 0 : 60} texti={merki} flokkur={sima ? 'fremst' : 'lina fremst'} />
   </group></group></group>

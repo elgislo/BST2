@@ -44,7 +44,7 @@ const TEXTI: Record<Heili, { h: string; x: ReactNode; s?: ReactNode; kafa: [stri
     s: <>Taktu eftir skjálftanum áður en höndin fer af stað. Hann er mestur í hvíld og hverfur á meðan höndin hreyfist. Þetta er það sem gerist í <a href="#/sjukdomar/parkinson">Parkinsonsveiki</a>. <H b="Gu 693; Me 675" /></>,
     kafa: [
       ['Hvernig getur skortur hemlað hreyfingu?', <>Tvær leiðir liggja um djúpkjarnana. Bein leið með D1-viðtaka hleypir hreyfingu af stað. Óbein leið með D2-viðtaka heldur aftur af henni. Dópamín eflir þá fyrri og dregur úr þeirri seinni. Þegar það vantar vinnur hemillinn. Myndin er einfölduð og skýrir ekki öll einkennin. <H b="GG 613" /></>],
-      ['Hvaðan kemur dópamínið?', <>Úr taugafrumum í svartefni í miðheilanum. Símar þeirra ná upp í putamen. Einkenni Parkinsonsveiki sjást oftast ekki fyrr en 70 til 80% af þessum frumum eru farin. <H b="Gu 691, 693; GG 611" /></>],
+      ['Hvaðan kemur dópamínið?', <>Úr taugafrumum í sortukjarna í miðheilanum. Símar þeirra ná upp í putamen. Einkenni Parkinsonsveiki sjást oftast ekki fyrr en 70 til 80% af þessum frumum eru farin. <H b="Gu 691, 693; GG 611" /></>],
       ['Er fólkið ónákvæmt?', <>Nei. Í rannsókn þar sem fólk teygði sig að marki hitti fólk með Parkinsonsveiki jafn vel og aðrir. Það valdi hins vegar síður að hreyfa sig hratt. Höfundarnir telja að dópamín ráði því hve mikla orku heilinn vill leggja í hreyfingu. <H r={['mazzoni07']} /></>],
       ['Hvernig hjálpar lyf?', <>Levódópa kemst inn í heilann og breytist þar í dópamín. Sjáðu leiðina í kaflanum um <a href="#/lyf/levodopa">levódópa</a>. <H b="GG 614" /></>],
     ] },
@@ -79,11 +79,11 @@ const HRINGIR: Record<Hringur, { n: string; h: string; x: ReactNode; s?: ReactNo
       ['Hvað gerir hver hluti litla heila?', <>Miðjan stýrir bol og hálsi. Svæðin næst henni stýra höndum og fótum. Ystu hlutarnir vinna með berkinum að því að undirbúa og tímasetja næstu hreyfingu. <H b="Gu 682, 687, 688" /></>],
       ['Af hverju fer leiðin tvisvar yfir miðjuna?', <>Hægra hvelið stýrir vinstri hendi en vinstri hlið litla heila sér um sömu hönd. Boðin þurfa því að fara yfir á leiðinni til litla heila og aftur á leiðinni til baka. <H b="Gu 682, 683" /></>],
     ] },
-  djup: { n: 'Um djúpkjarna', h: 'Hve stórt og hve hratt', l: ['tilDjup', 'fraDjup', 'dop'], m: [['Hreyfibörkur', HOND, -90], ['Putamen', PUTAMEN, -130], ['Stúka', STUKA, 170], ['Svartefni', SVART, 130]],
-    x: <>Börkurinn spyr djúpkjarnana og svarið kemur um stúkuna til baka. Í hvíld halda djúpkjarnarnir aftur af stúkunni. Þegar þeir sleppa kemst hreyfingin af stað. Dópamín úr svartefni auðveldar það og er gult á myndinni. <H b="Gu 690, 692; GG 613" /></>,
+  djup: { n: 'Um djúpkjarna', h: 'Hve stórt og hve hratt', l: ['tilDjup', 'fraDjup', 'dop'], m: [['Hreyfibörkur', HOND, -90], ['Putamen', PUTAMEN, -130], ['Stúka', STUKA, 170], ['Sortukjarni', SVART, 130]],
+    x: <>Börkurinn spyr djúpkjarnana og svarið kemur um stúkuna til baka. Í hvíld halda djúpkjarnarnir aftur af stúkunni. Þegar þeir sleppa kemst hreyfingin af stað. Dópamín úr sortukjarna auðveldar það og er gult á myndinni. <H b="Gu 690, 692; GG 613" /></>,
     s: <>Dragðu úr dópamíninu og sjáðu boðin frá stúkunni fækka.</>,
     kafa: [
-      ['Hvaða hlutar eru þetta?', <>Djúpkjarnarnir eru caudate, putamen, globus pallidus, subthalamic nucleus og svartefni. Leiðin um putamen sér um lærðar hreyfingar, til dæmis að skrifa eða sparka bolta. Leiðin um caudate tengist frekar hugsun og vali. <H b="Gu 689, 690, 691" /></>],
+      ['Hvaða hlutar eru þetta?', <>Djúpkjarnarnir eru caudate, putamen, globus pallidus, subthalamic nucleus og sortukjarni. Leiðin um putamen sér um lærðar hreyfingar, til dæmis að skrifa eða sparka bolta. Leiðin um caudate tengist frekar hugsun og vali. <H b="Gu 689, 690, 691" /></>],
       ['Hvað gerist ef aðrir hlutar skaddast?', <>Það fer eftir staðnum. Skaði í subthalamic nucleus getur valdið snöggum sveiflum á handlegg eða fæti. Skaði í putamen getur valdið smáum kippum. Þá er hemillinn of veikur, öfugt við það sem gerist þegar dópamín vantar. <H b="Gu 691" /></>],
       ['Hver er munurinn á þessu og litla heila?', <>Djúpkjarnarnir hafa áhrif á hvort hreyfing fer af stað, hve stór hún er og hve hröð. Litli heili sér um að hún lendi á réttum stað á réttum tíma. Báðir vinna með berkinum en hvorugur sendir vöðvum skipun beint. <H b="Gu 681, 692" /></>],
     ] },

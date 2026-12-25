@@ -8,7 +8,6 @@ export default [
   w('Ofskynjun', 'ofskynj:un', 'Að heyra, sjá eða finna eitthvað sem er ekki til staðar. Oftast eru það raddir.', 'Me 635; RD 592'),
   w('Dreki', 'drekinn, drekann, drekanum, drekans', 'Svæði í heilanum sem býr til nýjar minningar og setur þær í samhengi.', 'Me 75, 584; Gu 719'),
   w('Framheili', 'framheil:ki', 'Fremsti hluti heilans. Hann skipuleggur, tekur ákvarðanir og hemur viðbrögð.', 'Me 585, 637'),
-  w('Rófukjarni', 'rófukjarni, rófukjarna, rófukjarninn, rófukjarnann, rófukjarnanum, rófukjarnans', 'Einn af djúpkjörnunum. Hann tekur þátt í vana og endurteknum athöfnum.', 'Me 585; 253'),
   w('LH og FSH', 'LH og FSH', 'Tvö hormón úr heiladingli sem setja eggjastokka og eistu í gang.', '314'),
   w('Leptín', 'leptín:hk', 'Hormón úr fituvef. Það segir undirstúkunni hve mikill orkuforðinn er.', 'Gu 846, 849'),
   w('Kalíum', 'kalíum, kalíums, kalíumið', 'Salt sem er mest inni í frumum. Hjarta, vöðvar og taugar þurfa að hafa það í jafnvægi.', 'Gu 361'),

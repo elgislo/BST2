@@ -27,7 +27,7 @@ export default [
   w('Taugapeptíð', 'taugapeptíð:hk', 'Boðefni úr stuttri keðju amínósýra. Það verkar hægar og lengur en önnur boðefni.', 'Gu 551, 552'),
   w('Umbunarbraut', 'umbunarbraut:kv, umbunarkerf:efni', 'Taugabraut í heilanum sem bregst við því sem er gott eða mikilvægt og hvetur okkur til að gera það aftur.', 'Me 74, 166'),
   w('VTA', 'VTA', 'Lítið svæði í miðheila þar sem dópamínbrautirnar sem tengjast hvatningu byrja.', 'Me 166'),
-  w('Svartefni', 'svartefn:efni', 'Dökkt svæði í miðheila. Frumurnar þar losa dópamín og hjálpa til við að hefja hreyfingar.', 'Me 166, 167'),
+  w('Sortukjarni', 'sortukjarni, sortukjarna, sortukjarninn, sortukjarnann, sortukjarnanum, sortukjarnans', 'Dökkt svæði í miðheila (substantia nigra). Frumurnar þar losa dópamín og hjálpa til við að hefja hreyfingar.', 'Me 166, 167'),
   w('Locus coeruleus', 'locus coeruleus', 'Lítill frumuhópur í heilastofninum sem sendir noradrenalín um nær allan heilann.', 'Me 72, 184'),
   w('Saumkjarnar', 'saumkjörnum, saumkjarnar, saumkjarna, saumkjarnarnir', 'Frumuhópar í miðlínu heilastofnsins. Þaðan kemur nær allt serótónín heilans.', 'Me 196'),
   w('Djúpkjarnar', 'djúpkjarna, djúpkjarnar, djúpkjarnarnir, djúpkjörnum, djúpkjarnanna', 'Frumuhópar djúpt í heilanum sem hjálpa til við að hefja hreyfingar og fínstilla þær.', 'Gu 689'),

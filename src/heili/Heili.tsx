@@ -24,7 +24,7 @@ const HLUTAR: Record<string, H1> = {
   undirstuka: { n: 'Undirstúka', t: 'Stjórnstöð samvægis: stýrir dultaugakerfinu og heiladingli, og stillir líkamshita, vatnsjafnvægi, þorsta, hungur og dægursveiflur.', b: 'Gu 715, 716; Me 74', syn: 'midja' },
   heiladingull: { n: 'Heiladingull', t: 'Innkirtill undir undirstúkunni. Framhlutinn seytir stýrihormónum að boði hennar en afturhlutinn losar ADH og oxýtósín frá taugaendum hennar.', b: 'Gu 716, 717; Me 74', syn: 'midja' },
   heilakongull: { n: 'Heilaköngull', t: 'Lítill innkirtill sem fær ljósboð um undirstúku og seytir melatóníni í myrkri.', b: 'Gu 986', syn: 'midja' },
-  midheili: { n: 'Miðheili', t: 'Efsti hluti heilastofnsins. Efri og neðri hólar stýra sjón- og heyrnarviðbrögðum, og hér sitja einnig dópamínkjarnar svartefnis og VTA.', b: 'Me 73, 74', syn: 'midja' },
+  midheili: { n: 'Miðheili', t: 'Efsti hluti heilastofnsins. Efri og neðri hólar stýra sjón- og heyrnarviðbrögðum, og hér eru einnig sortukjarninn og VTA, sem losa dópamín.', b: 'Me 73, 74', syn: 'midja' },
   bru: { n: 'Brú', t: 'Tengir litla heila og hærri svæði, stillir lengd innöndunar með mænukylfunni og hýsir noradrenalín- og serótónínkjarna.', b: 'Gu 506; Me 72, 73', syn: 'midja' },
   maenukylfa: { n: 'Mænukylfa', t: 'Neðsti hluti heilastofnsins með lífsnauðsynlegum stjórnstöðvum fyrir hjartslátt, æðavídd, öndun, uppköst og hósta. Hér víxlast flestar hreyfibrautir.', b: 'Gu 669, 673; Me 72', syn: 'midja' },
   litliheili: { n: 'Litli heili', t: 'Ber ætlaðar hreyfingar saman við raunverulega stöðu líkamans, samhæfir jafnvægi og tímasetningu. Áfengi hamlar honum svo göngulag verður reikað.', b: 'Gu 681, 689; Me 73', syn: 'utan' },

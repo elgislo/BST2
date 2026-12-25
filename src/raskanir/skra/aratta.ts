@@ -8,7 +8,7 @@ export const aratta: Roskun = {
     h: 'Hringrás sem gengur of hratt', x: 'Börkur, djúpkjarnar og stúka mynda lykkju sem segir hvenær verki er lokið. Smelltu á stað.', b: 'Me 585',
     stadir: [
       { id: 'ennis', n: 'Ennisbörkur', p: [0.2, 7.32, 0.85], hl: 90, lif: ['heili'], d: 7, m: 'Viðvörun aftur og aftur', an: { h: 'Metur hættu', x: 'Hann athugar hvort eitthvað sé að og sleppir svo takinu.', b: 'Me 585' }, med: { h: 'Sleppir ekki takinu', x: 'Hugsunin kemur aftur þótt þú vitir að allt sé í lagi.', b: 'Me 585' } },
-      { id: 'rofukjarni', n: 'Rófukjarni', p: [-0.3, 7.1, 0.2], hl: -90, sv: 'blettur', d: 7, m: 'Of virkur', an: { h: 'Velur og hafnar', x: 'Hann er hluti af djúpkjörnunum og hjálpar til við að velja athafnir.', b: 'Me 585' }, med: { h: 'Of virkur', x: 'Virknin eykst þegar eitthvað kveikir á þráhyggjunni.', b: 'Me 585' } },
+      { id: 'rofukjarni', n: 'Caudate', p: [-0.3, 7.1, 0.2], hl: -90, sv: 'blettur', d: 7, m: 'Of virkur', an: { h: 'Velur og hafnar', x: 'Hann er hluti af djúpkjörnunum og hjálpar til við að velja athafnir.', b: 'Me 585' }, med: { h: 'Of virkur', x: 'Virknin eykst þegar eitthvað kveikir á þráhyggjunni.', b: 'Me 585' } },
       { id: 'stuka', n: 'Stúka', p: [0.1, 7, 0], hl: 90, sv: 'blettur', d: 7, m: 'Sendir boðin til baka', an: { h: 'Skiptiborð', x: 'Hún sendir boð áfram upp í börkinn.', b: 'Me 585' }, med: { h: 'Lokar hringnum', x: 'Boðin fara aftur í börkinn og lykkjan heldur áfram.', b: 'Me 585' } },
       { id: 'hendur', n: 'Hendur', p: [2.88, -1.35, 0.45], hl: 90, sv: 'blettur', d: 9, m: 'Sár eftir þvott', an: { h: 'Heil húð', x: 'Venjulegur handþvottur skaðar ekki húðina.', b: 'Me 585' }, med: { h: 'Rauðar og sárar', x: 'Sumir þvo sér svo oft að húðin springur.', b: 'Me 585' } },
     ],
@@ -47,7 +47,7 @@ export const aratta: Roskun = {
   lyf: [{ id: 'zoloft', skref: 'Ferjan', hlekkur: 1 }, { id: 'fluoxetin', skref: 'Ferjan', hlekkur: 1 }, { id: 'escitalopram', skref: 'Ferjan', hlekkur: 1 }],
   spurn: [
     { q: 'Hver er munurinn á þráhyggju og áráttu?', o: ['Þráhyggja er hugsun og árátta er athöfn', 'Þráhyggja er athöfn og árátta er hugsun', 'Enginn', 'Þráhyggja er aðeins hjá börnum'], x: 'Áráttan er tilraun til að létta á kvíðanum sem hugsunin vekur.', b: 'Me 585' },
-    { q: 'Hvaða hringrás er talin of virk?', o: ['Börkur, djúpkjarnar og stúka', 'Hjarta og lungu', 'Mæna og vöðvar', 'Litli heili og mænukylfa'], x: 'Rófukjarninn í djúpkjörnunum er þar í lykilhlutverki.', b: 'Me 585, 587' },
+    { q: 'Hvaða hringrás er talin of virk?', o: ['Börkur, djúpkjarnar og stúka', 'Hjarta og lungu', 'Mæna og vöðvar', 'Litli heili og mænukylfa'], x: 'Caudate í djúpkjörnunum er þar í lykilhlutverki.', b: 'Me 585, 587' },
     { q: 'Af hverju viðheldur áráttan röskuninni?', o: ['Hún léttir á kvíða og festist því í sessi', 'Hún hækkar blóðsykur', 'Hún eyðir serótóníni', 'Hún lengir svefn'], x: 'Léttirinn er stuttur og svo kemur hugsunin aftur.', b: 'Me 585' },
     { q: 'Hvað er gert í berskjöldun með svarhömlun?', o: ['Óttanum er mætt án þess að framkvæma áráttuna', 'Áráttan er endurtekin þar til hún þreytir', 'Hugsunum er bægt frá', 'Fólk er svæft'], x: 'Í samantekt um ungt fólk hættu fáir í meðferðinni, um 10%.', r: ['ge_erp'] },
   ],
