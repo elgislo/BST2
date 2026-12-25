@@ -27,7 +27,8 @@ the licence texts apply.
    Covers the study text, questions and study notes, also where they sit inside
    code files, the images in public/myndir, and these models:
      aexlun, blodfrumur, blodrur, eitill, fruma, hud, kirtlar, kona, kven, nyra,
-     sjuk, taug, lifrarfrumur, vefjakubbar (nema hjartavöðvinn / except the heart muscle)
+     sjuk, taug, lifrarfrumur, vefjakubbar (nema hjartavöðvinn / except the heart muscle),
+     ofnaemi (nema próteinin / except the proteins)
    Höfundar skal getið sem: höfundur BST2, með tengli á síðuna.
    Credit as: höfundur BST2, with a link to the project.
 
@@ -52,7 +53,8 @@ the licence texts apply.
      The changes are also under CC BY 4.0.
 
 4. Prótein og lyf / Proteins and drugs
-   protein, lyf, mark-* eru reiknuð úr atómhnitum í RCSB Protein Data Bank
+   protein, lyf, mark-* og próteinin í / and the proteins in ofnaemi
+   eru reiknuð úr atómhnitum í RCSB Protein Data Bank
    (CC0), PubChem og, fyrir legu í frumuhimnu, OPM. Engin réttindi eru gerð
    tilkall til umfram það sem þau söfn leyfa. Færslurnar eru í src/data/refs.ts.
    Computed from atomic coordinates in the RCSB Protein Data Bank (CC0),
