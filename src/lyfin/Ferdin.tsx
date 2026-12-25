@@ -60,6 +60,7 @@ const lifrin = (m: P3): P3[] => [m, [-0.3, 2.72, 0.32], ...L.blaa.lifur.slice(0,
 interface Vegur { l: P3[][]; horn: Horn; p: P3; hl: number; dreif?: number; hr?: number; uc?: number; pilla?: P3[]; auka?: { p: P3; t: string; hl: number }[] }
 const VEGIR: Record<string, Vegur> = {
   munnur: { l: [], pilla: UPP, horn: { fra: [3, 5.9, 8.6], a: [0, 4.75, 0.2] }, p: [0.15, 6.1, 0.95], hl: 90, auka: [{ p: [0.06, 4.4, -0.1], t: 'Vélinda', hl: 80 }] },
+  tunga: { l: [-1, 1].flatMap((s) => [0, 1].map((k) => [[s * (0.03 + 0.05 * k), 6.02, 0.72 - 0.12 * k], [s * 0.14, 5.86, 0.5], [s * 0.24, 5.6, 0.32], ...L.blaa[s < 0 ? 'halsh' : 'hals'], HG] as P3[])), horn: { fra: [2.4, 5.7, 8.2], a: [0, 5.1, 0.2] }, p: [0.1, 6.02, 0.85], hl: 90, dreif: 0.035, hr: 0.5, auka: [{ p: [0.27, 5.2, 0.27], t: 'Hálsbláæð', hl: 80 }] },
   magi: { l: [MELTING.magi.p], pilla: MELTING.magi.p, horn: { fra: [1.5, 3.2, 6.4], a: [0.45, 2.5, 0.35] }, p: [0.95, 2.6, 0.5], hl: 80, dreif: 0.16, hr: 0.22, uc: 0 },
   tharmar: { l: [GORN.slice(0, 7), GORN.slice(0, 10), GORN.slice(0, 13), GORN].map((x) => [...x, ...PORT]), horn: { fra: [1.4, 2.1, 8], a: [0.05, 1.5, 0.4] }, p: [0.85, 1.05, 0.85], hl: 80, dreif: 0.07, auka: [{ p: [-0.12, 2.15, 0.45], t: 'Portæð', hl: -80 }] },
   lifur: { l: ([[-0.85, 2.55, 0.35], [-0.6, 2.95, 0.3], [-0.3, 2.95, 0.65], [0.35, 2.95, 0.6]] as P3[]).map((m) => [...L.port.tharmar.slice(8), ...lifrin(m)]), horn: { fra: [-1.4, 3.2, 7.4], a: [-0.2, 2.65, 0.3] }, p: [-1, 2.7, 0.6], hl: -70, dreif: 0.1, uc: 0.5, auka: [{ p: [-0.1, 1.75, 0.5], t: 'Portæð', hl: 90 }] },
@@ -84,7 +85,7 @@ const VEGIR: Record<string, Vegur> = {
   vefir: { l: [[...L.slag.laerih.slice(0, 44), [-0.7, 0, 0], [-0.9, 0.45, 0]], [...L.slag.tharmar, [0.4, 1.1, 0.6]], [...L.slag.heili, [0.4, 6.5, 0.1], [0.35, 7.6, 0.2]], [...L.slag.magi, [0.6, 2.6, 0.4]]], horn: { fra: [1.4, 4.6, 16], a: [0, 3.4, 0] }, p: [-0.95, 0.6, 0.1], hl: -60, dreif: 0.09, hr: 1.4, auka: [{ p: [0.75, 1.2, 0.85], t: 'Meltingarvegur', hl: 90 }, { p: [0.4, 7.75, 0], t: 'Hársekkir', hl: 80 }] },
 }
 export const hornStodvar = (s: Stod) => VEGIR[s.vegur].horn
-const HEITI: Record<string, string> = { munnur: 'Munnur', laeri: 'Lærvöðvi', leg: 'Leg', nef: 'Nef', kok: 'Kok', magi: 'Magi', tharmar: 'Smáþarmar', ristill: 'Ristill', lifur: 'Lifur', lifurslag: 'Lifur', hjarta: 'Hjarta', heili: 'Heili', loft: 'Lungu', lungu: 'Lungu', magaaed: 'Magi', gall: 'Lifur', nyru: 'Nýru', hne: 'Bólga í hné', handleggur: 'Lyfjagjöf í bláæð', kvidur: 'Fitan undir húðinni', vefir: 'Beinmergur', frumur: 'Vöðvar', heiladingull: 'Heiladingull' }
+const HEITI: Record<string, string> = { munnur: 'Munnur', tunga: 'Undir tungu', laeri: 'Lærvöðvi', leg: 'Leg', nef: 'Nef', kok: 'Kok', magi: 'Magi', tharmar: 'Smáþarmar', ristill: 'Ristill', lifur: 'Lifur', lifurslag: 'Lifur', hjarta: 'Hjarta', heili: 'Heili', loft: 'Lungu', lungu: 'Lungu', magaaed: 'Magi', gall: 'Lifur', nyru: 'Nýru', hne: 'Bólga í hné', handleggur: 'Lyfjagjöf í bláæð', kvidur: 'Fitan undir húðinni', vefir: 'Beinmergur', frumur: 'Vöðvar', heiladingull: 'Heiladingull' }
 const NK = 150
 export function Ferd({ lyf, stodvar, i, onStod }: { lyf: Lyf; stodvar: Stod[]; i: number; onStod: (n: number) => void }) {
   const s = stodvar[i], v = VEGIR[s.vegur], le = useMemo(() => v.l.map((p) => new Leid(p, 220)), [v]), pi = useMemo(() => (v.pilla || (lyf === 'concerta' && s.vegur === 'tharmar') ? new Leid(v.pilla ?? GORN, 200) : null), [v, lyf, s])
@@ -101,7 +102,7 @@ export function Ferd({ lyf, stodvar, i, onStod }: { lyf: Lyf; stodvar: Stod[]; i
   const teg = lyf === 'elvanse' || lyf === 'omeprazol' ? 'hylki' : 'tafla', uc = v.uc ?? 0.5
   return <group>
     <Grunnur kona={KONA.has(lyf)} lif={birta(s.lif, 0.42)} valid={s.lif} hud={0.5} aed={['hjarta', 'heili', 'hne', 'vefir', 'frumur', 'heiladingull', 'lifurslag', 'magaaed'].includes(s.vegur) ? 0.5 : 0.18} />
-    {s.vegur === 'handleggur' || s.vegur === 'kvidur' || s.vegur === 'lifur' || s.vegur === 'tharmar' ? <Blaaedar s={0.45} /> : null}
+    {s.vegur === 'tunga' || s.vegur === 'handleggur' || s.vegur === 'kvidur' || s.vegur === 'lifur' || s.vegur === 'tharmar' ? <Blaaedar s={0.45} /> : null}
     {le.length > 0 && <Korn n={NK} r={0.034} litur="#fff" f={(k, tt, o) => {
       const x = le[k % le.length], u = (slembi(k) + (tt * 0.75 * (v.hr ?? 1) * (0.85 + slembi(k, 4) * 0.3)) / x.l) % 1; U[k] = u
       if (k / NK > hve || (pi && s.vegur === 'magi' && u < pu.current * 0.5)) return false

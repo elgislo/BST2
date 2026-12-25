@@ -207,5 +207,8 @@ export default [
   w('Mænudeyfing', 'mænudeyf:ing', 'Staðdeyfilyf er sett í vökvann í mænugöngunum, neðarlega í bakinu. Neðri hluti líkamans dofnar en manneskjan er vakandi.', 'GG 578'),
   w('Líftæknilyfshliðstæða', 'líftæknilyfshliðstæða, líftæknilyfshliðstæðu, líftæknilyfshliðstæður, líftæknilyfshliðstæðum, líftæknilyfshliðstæðan', 'Lyf úr lifandi frumum sem er mjög líkt eldra líftæknilyfi. Sýna þarf fram á að það verki jafn vel áður en það er leyft. Á ensku biosimilar.', undefined, ['yufhlid']),
   w('Sítrat', 'sítrat, sítrats, sítrati', 'Salt af sítrónusýru. Það var notað til að halda sýrustigi lyfjablöndunnar stöðugu en getur sviðið undan því.', undefined, ['yufjafn']),
+  w('Hjartadrep', 'hjartadrep:hk', 'Hluti hjartavöðvans deyr af því að blóðflæði til hans stöðvast, oftast vegna blóðtappa í kransæð.', 'Ro 377'),
+  w('Þol', 'þol, þoli, þols, þolið, þolinu', 'Líkaminn svarar sama skammti af lyfi minna með tímanum.', 'RD 286'),
+  w('Methemóglóbín', 'methemóglóbín:hk', 'Blóðrauði þar sem járnið hefur oxast. Hann getur ekki borið súrefni.', 'RD 286'),
   w('CYP1A2', 'CYP1A2', 'Ensím í lifur sem brýtur niður sum lyf, til dæmis teófýllín og lídókaín.', 'GG 1042', ['lidcyp']),
 ]

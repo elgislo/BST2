@@ -975,3 +975,6 @@ if vill('lidokain'):
     gera('lidokain', A, lambda a: a[1] == 'OJ0', hyrn=24000, fram=0.4, auka=0)
     q = [a for a in lesa('3JQZ.cif') if a[1] == 'LQZ']; q = [a for a in q if a[2] == q[0][2] and a[3] == q[0][3]]; j = json.load(open('src/data/mork/lidokain.json')); j['lido'] = sameind(med(q, X(q) - X(q).mean(0))); print('LIDO', len(q))
     json.dump(j, open('src/data/mork/lidokain.json', 'w'), separators=(',', ':'))   # lídókaínið sjálft, lögunin úr 3JQZ
+if vill('nitroglyserin'):
+    # Aldehýðdehýdrógenasi 2 úr mönnum með nítróglýseríni, 4FR8. Ein af fjórum einingum ensímsins. Þrjár amínósýrur í setinu eru stökkbreyttar svo ensímið haldi lyfinu.
+    A = lesa('4FR8.cif'); l = [a for a in A if a[1] == 'TNG'][0]; print('TNG', l[2], l[3]); gera('nitroglyserin', [a for a in A if a[2] == l[2] and (a[5] or a[1] == 'TNG')], lambda a: a[1] == 'TNG', himna=False, skali=1.15, fram=0.4, auka=-40)
