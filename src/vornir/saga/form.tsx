@@ -5,6 +5,8 @@ import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 /** Teiknimyndaútlit: þrír skuggatónar og svört útlína. */
 export const BLEK = '#1c1220'
+/** Ljósi liturinn á síðunni, notaður á örvar og jaðra. */
+export const LJOS = '#fdeee9'
 export const LIT = { raud: '#c1272d', gul: '#ffe51f', graen: '#54695a', treg: '#f0252b', bla: '#2fc3bd', lime: '#5fb52c', vaki: '#ff8a1f', veira: '#8d4bb8', gra: '#c3cdd0', bein: '#e6dfc6', mergur: '#8c2f49', kirtill: '#bfa0cf', bleik: '#dd6f93', eitur: '#3fae3a' }
 
 const stigi = (() => { const t = new THREE.DataTexture(new Uint8Array([120, 195, 255]), 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t })()
@@ -21,12 +23,24 @@ const lina = (w: number) => {
   }
   return m
 }
+/** Ljós jaðar utan við svörtu línuna, svo persónurnar sjáist á dökkum bakgrunni síðunnar. Hann er teiknaður fyrst og allt annað fer yfir hann. */
+const jadrar = new Map<number, THREE.MeshBasicMaterial>()
+const jadar = (w: number) => {
+  let m = jadrar.get(w)
+  if (!m) {
+    m = new THREE.MeshBasicMaterial({ color: LJOS, side: THREE.BackSide, depthTest: false, depthWrite: false })
+    m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normal * ${(w * 1.75).toFixed(4)};`) }
+    m.customProgramCacheKey = () => `jadar${w}`
+    jadrar.set(w, m)
+  }
+  return m
+}
 const slett = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>()
 const utlina = (g: THREE.BufferGeometry) => { let u = slett.get(g); if (!u) { u = g.clone(); u.deleteAttribute('uv'); u.deleteAttribute('normal'); u = mergeVertices(u, 1e-3); u.computeVertexNormals(); slett.set(g, u) } return u }
 
 /** Einn hlutur með útlínu. w er breidd línunnar í hnitum hlutarins. */
 export function Hl({ g, c, w = 0.05, children, ...r }: { g: THREE.BufferGeometry; c: string; w?: number; children?: ReactNode } & ThreeElements['group']) {
-  return <group {...r}><mesh geometry={g} material={toon(c)} />{w > 0 && <mesh geometry={utlina(g)} material={lina(w)} raycast={() => null} />}{children}</group>
+  return <group {...r}><mesh geometry={g} material={toon(c)} />{w > 0 && <><mesh geometry={utlina(g)} material={lina(w)} raycast={() => null} /><mesh geometry={utlina(g)} material={jadar(w)} renderOrder={-1} raycast={() => null} /></>}{children}</group>
 }
 /** Hópur sem hreyfist í hverjum ramma. */
 export function Fig({ f, children, ...r }: { f: (g: THREE.Group, s: number) => void; children: ReactNode } & ThreeElements['group']) {
@@ -140,6 +154,7 @@ export function Motefnahetja(p: ThreeElements['group']) {
     <group position={[-1, -0.35, 0.2]}><Hl g={PILLA} c={LIT.raud} w={0.1} position={[-0.25, 0.1, 0]} rotation-z={0.5} scale={[0.36, 0.5, 0.36]} /><Hl g={PILLA} c={LIT.raud} w={0.1} position={[0.18, 0.62, 0.45]} rotation-z={-1.35} scale={[0.32, 0.6, 0.3]} /></group>
     <group position={[1.1, -0.4, 0.2]}><Hl g={PILLA} c={LIT.raud} w={0.1} position={[0.2, -0.1, 0]} rotation-z={0.9} scale={[0.36, 0.5, 0.36]} /><Fig f={(g, s) => { g.rotation.z = 0.12 * Math.max(0, Math.sin(s * 6)) }} position={[0.6, 0.1, 0.1]}><Hl g={KUBBUR} c="#8b9098" w={0.06} position={[0.45, 0.18, 0]} scale={[1, 0.24, 0.2]} /><Hl g={KUBBUR} c="#5d626b" w={0.09} position={[0.05, -0.12, 0]} scale={[0.22, 0.5, 0.18]} /><Hl g={KULA} c={LIT.raud} w={0.15} position={[0.05, -0.12, 0.06]} scale={0.24} /></Fig></group></group>
 }
+const OR = '#c9a9a6'
 const ORSOK = new Map<string, THREE.BufferGeometry>()
 /** Blekör á milli stöðva. */
 export function Blekor({ p }: { p: [number, number][] }) {
@@ -149,5 +164,5 @@ export function Blekor({ p }: { p: [number, number][] }) {
     const t = c.getTangent(1)
     return { g: ORSOK.get(k)!, e: c.getPoint(1), h: Math.atan2(t.y, t.x) - Math.PI / 2 }
   }, [p])
-  return <><mesh geometry={g} material={toon(BLEK)} /><mesh geometry={KEILA} material={toon(BLEK)} position={e} rotation-z={h} scale={[0.4, 0.55, 0.2]} /></>
+  return <><mesh geometry={g} material={toon(OR)} /><mesh geometry={KEILA} material={toon(OR)} position={e} rotation-z={h} scale={[0.4, 0.55, 0.2]} /></>
 }

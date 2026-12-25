@@ -12,7 +12,7 @@ import './saga.css'
 /** t2, x2 og b2 taka við þegar búið er að ýta á hnappinn eða finna réttu frumuna. d er fjarlægð myndavélar. */
 interface Skref { t: string; x: string; b: string; hn?: string; t2?: string; x2?: string; b2?: string; d: number }
 const SKREF: Skref[] = [
-  { t: 'Sagan af kórónunni', x: 'Fylgdu B- og T-frumum úr beinmergnum og sjáðu hvernig þær finna einn ákveðinn sýkil, stúta honum og muna eftir honum.', b: 'Gu 434; Ja 23', d: 88 },
+  { t: 'Sagan af kórónunni', x: 'Fylgdu B- og T-frumum úr beinmergnum og sjáðu hvernig þær finna einn ákveðinn sýkil, stúta honum og muna eftir honum. Hverri viltu fylgja?', b: 'Gu 434; Ja 23', d: 88 },
   { t: 'Allt byrjar í beinmergnum', x: 'B- og T-frumur verða til í rauðum beinmerg. B-frumurnar þroskast þar áfram, en T-frumurnar fara ungar í hóstarkirtilinn.', b: 'Gu 434, 435', d: 15 },
   { t: 'T-frumur fara í skóla', x: 'Hóstarkirtillinn fellir þær sem ráðast á eigin líkama. Hinar útskrifast sem drápsfrumur eða hjálparfrumur og nokkrar sem bælifrumur. Bælifrumur geta líka orðið til síðar, utan kirtilsins.', b: 'Gu 434, 435; Ja 319, 335, 379', d: 14.5 },
   { t: 'Finndu réttu kórónuna', x: 'Kórónan er viðtaki B-frumunnar og hver fruma ber aðeins eina gerð. Appelsínugulu lyklarnir á sýklinum eru mótefnavakinn. Smelltu á B-frumuna sem passar.', b: 'Gu 435, 438; Ja 15', t2: 'Rétta fruman fundin', x2: 'B-fruman grípur sýkilinn sjálf, án þess að sýnifruma þurfi að sýna henni bút af honum. Hinar passa ekki og gera ekkert.', b2: 'Gu 440; Ja 18, 23', d: 14 },
@@ -24,6 +24,18 @@ const SKREF: Skref[] = [
   { t: 'Skrifað í bókina', x: 'Hluti af klónuðu B- og T-frumunum verður að minnisfrumum sem lifa áfram. Á meðan róa bælifrumur hinar niður, svo svarið skaði ekki líkamann sjálfan.', b: 'Gu 437, 440; Ja 13, 23, 379', d: 14.5 },
   { t: 'Sami sýkill aftur', x: 'Í fyrra skiptið tekur um viku að fá mótefni. Í seinna skiptið eru miklu fleiri frumur með réttu kórónuna tilbúnar og svarið fer oft af stað á fáeinum klukkustundum.', b: 'Gu 437; Ja 23', d: 16 },
 ]
+/** Sama skref þegar hjálparfrumurnar vantar. */
+const AN: Skref = { ...SKREF[5], t: 'Hvað ef enginn svarar?', x: 'B-fruman er búin að grípa sýkilinn og bíður eftir T-hjálparfrumu. Í þessum líkama eru þær næstum allar horfnar.', b: 'Ja 18, 20', t2: 'Næstum ekkert gerist', x2: 'Án hjálparfrumna klóna B-frumur sig lítið og fá mótefni myndast. Drápsfrumurnar fjölga sér líka illa. Þetta gerist í alnæmi, því HIV sýkir einmitt T-hjálparfrumur og þeim fækkar smám saman.', b2: 'Gu 441; Ja 573, 576' }
+/** Leiðirnar í gegnum söguna. s eru númer stöðvanna. */
+type Leid = 'b' | 't' | 'allt' | 'aftur' | 'an'
+const LEIDIR: Record<Leid, { n: string; s: number[]; naest: Leid }> = {
+  b: { n: 'B-frumunni', s: [1, 3, 5, 6, 7, 9, 10], naest: 't' },
+  t: { n: 'T-frumunni', s: [1, 2, 4, 8, 9], naest: 'b' },
+  allt: { n: 'Báðum', s: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], naest: 'an' },
+  aftur: { n: 'Sami sýkill kemur aftur', s: [9, 10], naest: 'an' },
+  an: { n: 'Engar hjálparfrumur', s: [3, 5], naest: 'b' },
+}
+const TILLAGA: Record<Leid, string> = { b: 'Fylgja B-frumunni', t: 'Fylgja T-frumunni', allt: 'Fylgja báðum', aftur: 'Sami sýkill aftur', an: 'Hvað ef hjálparfrumur vantar?' }
 const VERK: Record<Verk, [string, string, string]> = {
   klasa: ['Klasa', 'Hvert mótefni hefur tvær kórónur og getur haldið í tvo sýkla í einu. Þá festast þeir saman í klasa.', 'Gu 438; Ja 27'],
   merkja: ['Merkja', 'Mótefnin þekja sýkilinn og snúa stilknum út. Átfruman grípur í stilkinn og á auðveldara með að éta.', 'Ja 27'],
@@ -52,41 +64,44 @@ function Samanburdur() {
       const e = c.current, x = e?.getContext('2d'); if (!e || !x) return
       const r = Math.min(2, devicePixelRatio), b = e.clientWidth, h = e.clientHeight, d = dagur()
       if (e.width !== Math.round(b * r)) { e.width = Math.round(b * r); e.height = Math.round(h * r) }
-      x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, b, h); x.strokeStyle = '#24152b'; x.lineWidth = 2; x.beginPath(); x.moveTo(1, 0); x.lineTo(1, h - 2); x.lineTo(b, h - 2); x.stroke()
-      for (const s of [false, true]) { x.strokeStyle = s ? '#2f7a34' : '#b3202a'; x.lineWidth = 3.5; x.beginPath(); for (let q = 0; q <= d; q += 0.1) x.lineTo(2 + (q / 14) * (b - 4), h - 4 - rit(q, s)[2] * (h - 12)); x.stroke() }
+      x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, b, h); x.strokeStyle = '#d3aea8'; x.lineWidth = 2; x.beginPath(); x.moveTo(1, 0); x.lineTo(1, h - 2); x.lineTo(b, h - 2); x.stroke()
+      for (const s of [false, true]) { x.strokeStyle = s ? '#7fe0b0' : '#ff7a70'; x.lineWidth = 3.5; x.beginPath(); for (let q = 0; q <= d; q += 0.1) x.lineTo(2 + (q / 14) * (b - 4), h - 4 - rit(q, s)[2] * (h - 12)); x.stroke() }
       if (p.current) p.current.textContent = `Dagur ${Math.floor(d)}`
     }
     f(); return () => cancelAnimationFrame(id)
   }, [])
-  return <><p className="talning" ref={p} /><canvas ref={c} style={{ width: '100%', height: 96 }} role="img" aria-label="Magn mótefna: seinna svarið kemur fyrr og verður meira en það fyrra" /><Mal className="smatt">Mótefni í blóði: <b style={{ color: '#b3202a' }}>fyrsta skiptið</b> og <b style={{ color: '#2f7a34' }}>annað skiptið</b>. Einfölduð mynd, ekki mæld gildi.</Mal></>
+  return <><p className="talning" ref={p} /><canvas ref={c} style={{ width: '100%', height: 96 }} role="img" aria-label="Magn mótefna: seinna svarið kemur fyrr og verður meira en það fyrra" /><Mal className="smatt">Mótefni í blóði: <b style={{ color: '#ff7a70' }}>fyrsta skiptið</b> og <b style={{ color: '#7fe0b0' }}>annað skiptið</b>. Einfölduð mynd, ekki mæld gildi.</Mal></>
 }
 
 export default function Saga({ heim }: { heim: () => void }) {
-  const [k, setK] = useState(0), [gert, setGert] = useState(false), [rangt, setRangt] = useState<number | null>(null), [v, setV] = useState<Verk>('klasa'), [umf, setUmf] = useState(0)
-  useLayoutEffect(() => { Object.assign(T, { k, t: 0, a: -1 }); setGert(false); setRangt(null); document.body.style.cursor = '' }, [k, umf])
+  const [leid, setLeid] = useState<Leid | null>(null), [i, setI] = useState(0), k = leid ? LEIDIR[leid].s[i] : 0, an = leid === 'an'
+  const [gert, setGert] = useState(false), [rangt, setRangt] = useState<number | null>(null), [v, setV] = useState<Verk>('klasa'), [umf, setUmf] = useState(0)
+  useLayoutEffect(() => { Object.assign(T, { k, t: 0, a: -1, an }); setGert(false); setRangt(null); document.body.style.cursor = '' }, [k, an, umf])
+  const fara = (l: Leid | null, n = 0) => { setLeid(l); setI(n) }
   const gera = () => { T.a = 0; setGert(true); setRangt(null) }
   const velja = (i: number) => { if (k !== 3 || gert) return; if (i === 1) gera(); else setRangt(i) }
-  const s = SKREF[k], seinna = gert && !!s.t2, sidast = k === SKREF.length - 1, bidur = (!!s.hn || k === 3) && !gert
+  const rod = leid ? LEIDIR[leid].s : [], s = an && k === 5 ? AN : SKREF[k], seinna = gert && !!s.t2, sidast = i === rod.length - 1, bidur = (!!s.hn || k === 3) && !gert
   const stodvar = [
-    <Mergur virk={k === 1} />, <Skolinn virk={k === 2} />, <Leit virk={k === 3} rangt={rangt} onVelja={velja} />, <Nornaveidar virk={k === 4} />, <Skipun virk={k === 5} />,
+    <Mergur virk={k === 1} />, <Skolinn virk={k === 2} />, <Leit virk={k === 3} rangt={rangt} onVelja={velja} />, <Nornaveidar virk={k === 4} />, <Skipun virk={k === 5} an={an && k === 5} />,
     <Plasma virk={k === 6} />, <Verkin virk={k === 7} v={v} />, <Drap virk={k === 8} />, <Minni virk={k === 9} />, <Aftur virk={k === 10} />,
   ]
   const blad = <>
-    <p className="talning">{k ? `${k} / ${SKREF.length - 1}` : 'Gróf útgáfa til yfirferðar'}</p>
+    <p className="talning">{leid ? `${i + 1} / ${rod.length}` : 'Gróf útgáfa til yfirferðar'}</p>
     <h2>{seinna ? s.t2 : s.t}</h2>
     {k === 7 ? <><div className="valkostir i-rod" role="group" aria-label="Hvað gera mótefnin?">{(Object.keys(VERK) as Verk[]).map((x) => <button key={x} type="button" aria-pressed={x === v} onClick={() => { T.a = 0; setV(x) }}>{VERK[x][0]}</button>)}</div><Mal>{VERK[v][1]} <H b={VERK[v][2]} /></Mal></>
       : <Mal>{seinna ? s.x2 : s.x} <H b={seinna ? s.b2! : s.b} /></Mal>}
     {k === 10 && <Samanburdur />}
-    <div className="takkar">
+    {!leid ? <><div className="takkar">{(['b', 't', 'allt'] as Leid[]).map((l) => <button key={l} type="button" className="adal" onClick={() => fara(l)}>{LEIDIR[l].n}</button>)}</div>
+      <h3 className="lidan">Hvað ef …</h3><div className="takkar">{(['aftur', 'an'] as Leid[]).map((l) => <button key={l} type="button" onClick={() => fara(l)}>{LEIDIR[l].n}</button>)}</div></> : <div className="takkar">
       {s.hn && !gert && <button type="button" className="adal" onClick={gera}>{s.hn}</button>}
-      <button type="button" className={bidur ? '' : 'adal'} onClick={() => setK(sidast ? 0 : k + 1)}>{k === 0 ? 'Byrja' : sidast ? 'Sjá alla myndina' : 'Áfram'}</button>
-      {k > 0 && <button type="button" onClick={() => setK(k - 1)}>Til baka</button>}
-      {k > 0 && <button type="button" onClick={() => setUmf(umf + 1)}>Spila aftur</button>}
-    </div></>
-  return <div className="saga"><Leiksvid titill="Kórónan" heim={heim} ham="saga" hamir={[['saga', '']]} onHam={() => {}} lykill={`${k}${seinna}${v}`} blad={blad}
-    nidri={<nav className="skrefalina" aria-label="Skref">{SKREF.map((x, i) => <button key={i} type="button" aria-pressed={i === k} aria-label={x.t} title={x.t} onClick={() => setK(i)}>{i || '⌂'}</button>)}</nav>}>
+      <button type="button" className={bidur ? '' : 'adal'} onClick={() => (sidast ? fara(LEIDIR[leid].naest) : setI(i + 1))}>{sidast ? TILLAGA[LEIDIR[leid].naest] : 'Áfram'}</button>
+      <button type="button" onClick={() => (i ? setI(i - 1) : fara(null))}>{i ? 'Til baka' : 'Velja aðra leið'}</button>
+      <button type="button" onClick={() => setUmf(umf + 1)}>Spila aftur</button>
+    </div>}</>
+  return <div className="saga"><Leiksvid titill="Kórónan" heim={heim} ham="saga" hamir={[['saga', '']]} onHam={() => {}} lykill={`${leid}${k}${seinna}${v}`} blad={blad}
+    nidri={leid && <nav className="skrefalina" aria-label="Skref"><button type="button" className="velja" onClick={() => fara(null)}>Velja leið</button>{rod.map((n, j) => <button key={n} type="button" aria-pressed={j === i} aria-label={SKREF[n].t} title={SKREF[n].t} onClick={() => setI(j)}>{j + 1}</button>)}</nav>}>
     <Canvas flat dpr={[1, 2]} camera={{ fov: 32, near: 0.5, far: 200, position: [0, -9.2, 88] }} role="img" aria-label={`${s.t}. ${s.x}`}>
-      <Klukkan /><Taktur /><color attach="background" args={['#e8dce6']} /><ambientLight intensity={1.5} /><directionalLight position={[-5, 9, 10]} intensity={1.9} />
+      <Klukkan /><Taktur /><color attach="background" args={['#100a18']} /><ambientLight intensity={1.5} /><directionalLight position={[-5, 9, 10]} intensity={1.9} />
       {stodvar.map((x, i) => <group key={i} position={[...STADIR[i + 1], 0]}>{x}</group>)}
       <Orvar /><Vel k={k} />
     </Canvas></Leiksvid></div>
