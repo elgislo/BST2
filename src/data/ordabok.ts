@@ -19,7 +19,6 @@ const RADIR: Rod[] = [
 
   /* Blóð og æðar */
   ['Rautt blóðkorn|Rauðkorn', 'Fruma án kjarna, full af blóðrauða sem flytur súrefni.', '336, 337'],
-  ['Æðaþel', 'Einfalt lag af flötum frumum sem klæðir allar æðar að innan.', '69, 70'],
   ['Sléttur vöðvi|Sléttur vöðvi í æðavegg', 'Vöðvi í veggjum æða og hola líffæra. Þú stjórnar honum ekki með viljanum.', '88'],
   ['Slagæðlingur', 'Grönn slagæð með sléttum vöðva í veggnum. Hún ræður hve mikið blóð fer í háræðarnar.', '371'],
   ['Bláæðlingur', 'Grönn bláæð sem tekur við blóði úr háræðum.', '371, 372'],
@@ -87,13 +86,10 @@ const RADIR: Rod[] = [
   ['cAMP', 'Boðsameind inni í frumunni. Hún ber boð hormóns áfram frá viðtaka í himnunni.', '308'],
   ['Beinátfruma', 'Stór fruma sem brýtur niður bein og losar kalk út í blóðið.', '114, 317'],
   ['Vaxtarlína|Vaxtarlína úr brjóski|Lokuð vaxtarlína', 'Brjósk nálægt enda langra beina. Þar lengjast beinin þar til brjóskið verður að beini.', '112, 119'],
-  ['Sortufruma', 'Fruma í yfirhúð sem myndar litarefnið melanín.', '95'],
   ['Heilaköngull', 'Lítill kirtill í heilanum sem losar melatónín.', '251, 259'],
   ['Mjólkurgangur|Gangur að geirvörtu', 'Gangur sem ber mjólkina frá mjólkurblöðrunum að geirvörtunni.', '550'],
   ['Mjólkurblaðra', 'Kirtilblaðra í brjósti. Frumurnar í henni mynda mjólk.', '549, 550'],
-  ['Oxýtósín', 'Hormón úr undirstúku. Það lætur legið dragast saman í fæðingu og losar mjólk við brjóstagjöf.', '9, 311'],
   ['Legvöðvi|Vöðvalag|Vöðvalag legsins', 'Þykkt lag af sléttum vöðva í legveggnum. Samdrættir þess fæða barnið.', '548'],
-  ['Hóstarkirtill', 'Kirtill aftan við bringubeinið. T-frumur þroskast í honum.', '409'],
   ['Rauður beinmergur|Úr beinmerg', 'Vefur inni í beinum þar sem öll blóðkorn verða til.', '335, 409'],
   ['Lifrarfruma', 'Aðalfruma lifrar. Hún geymir glýkógen, myndar gall og vinnur úr næringu og lyfjum.', '469, 470'],
   ['Kalk', 'Steinefnið sem herðir beinin. Vöðvar, taugar og blóðstorknun þurfa það líka.', '120'],
@@ -112,7 +108,6 @@ const RADIR: Rod[] = [
   ['Ito-fruma|Ito-frumur', 'Fruma í bili Disse sem geymir A-vítamín. Við langvinna bólgu vaknar hún og myndar örvef.', 'Ro 607'],
   ['Bil Disse', 'Mjóa bilið milli æðaþelsins og lifrarfrumnanna. Þangað síast blóðvökvinn í gegnum göt í æðaþelinu.', 'Gu 837, 838'],
   ['Albúmín', 'Algengasta próteinið í blóðvökvanum. Lifrin býr það til. Það heldur vökva í æðunum og ber fituleysin efni eins og bilirúbín.', 'Gu 840; Ro 604'],
-  ['Bilirúbín', 'Gult niðurbrotsefni úr blóðrauða. Lifrin gerir það vatnsleysið og sendir það út með galli.', 'Gu 840, 841'],
   ['Úróbílínógen', 'Litlaust efni sem þarmabakteríur búa til úr bilirúbíni. Um 5% af því enda í þvagi.', 'Gu 840, 841'],
   ['Sterkóbílín', 'Brúna litarefnið í hægðum. Það verður til úr bilirúbíni.', 'Gu 841'],
   ['Glútaþíon', 'Lítil sameind í frumunum sem grípur hvarfgjörn eiturefni áður en þau skemma prótein.', 'RD 735, 736'],
@@ -150,10 +145,8 @@ const RADIR: Rod[] = [
   ['Eggjastokkur|Ekkert egglos', 'Hér þroskast eggin. Hann myndar líka estrógen og prógesterón.', '545'],
   ['Kögur', 'Totur á enda eggjaleiðarans. Þær sópa egginu inn eftir egglos.', '545, 546'],
   ['Egg|Eggfruma|Eggið losnar|Eitt egg í hverjum hring', 'Eggið er eggmóðurfruma sem losnar úr eggbúi, venjulega eitt í hverjum hring.', '546'],
-  ['Eggbú|Eggbú í vexti|Fullþroska eggbú|Sprungið eggbú', 'Eggmóðurfruma og frumurnar utan um hana. Þær mynda estrógen.', '545'],
   ['Kragafrumur', 'Frumur utan um eggið. Sáðfruman þarf að komast á milli þeirra.', '566'],
   ['Glærhjúpur', 'Gegnsætt lag utan um eggið. Sáðfruman binst honum og ensím hennar opna leið í gegn.', '566'],
-  ['Skautfruma', 'Lítil fruma sem verður afgangs þegar eggið skiptir sér. Hún tekur nær ekkert umfrymi með sér.', '546'],
   ['Innri frumumassi', 'Frumurnar inni í kímblöðrunni. Þær verða að fósturvísinum.', '567, 568'],
   ['Næringarhýði', 'Ysta lag kímblöðrunnar. Það verður að fósturhluta fylgjunnar.', '567, 568'],
   ['Blöðruhol', 'Vökvafyllt hol í kímblöðrunni á 4. til 5. degi.', '567, 568'],
@@ -175,7 +168,6 @@ const RADIR: Rod[] = [
   ['Naglrót', 'Hluti naglarinnar sem er falinn undir húðinni.', '100'],
   ['Vaxtarsvæði|Vaxtarsvæði (matrix)', 'Frumur sem skipta sér og verða að nýrri nögl.', '100, 101'],
   ['Fingurbein', 'Ysta kjúkan í fingrinum, undir naglbeðnum.', '100'],
-  ['Grunnhimna', 'Þunnt lag sem festir þekjuvef við bandvefinn fyrir neðan.', '68'],
   ['Þekja|Heilbrigðar þekjufrumur|Þekja í meltingarvegi', 'Þekjuvefur klæðir líkamann að utan og hol líffæri að innan. Frumurnar liggja þétt saman.', '70'],
   ['Veggblað', 'Ytra blað háluhimnu. Það klæðir vegg líkamsholsins.', '17, 86'],
   ['Líffærisblað', 'Innra blað háluhimnu. Það liggur utan á líffærinu.', '17, 86'],
@@ -232,10 +224,6 @@ const RADIR: Rod[] = [
 
   /* Fruma og erfðir */
   ['DNA|DNA frumunnar', 'Erfðaefni frumunnar. Röð basanna er uppskrift að próteinum.', '35, 55, 56'],
-  ['mRNA', 'Afrit af geni sem ber uppskriftina frá kjarna til netkorns.', '56'],
-  ['RNA-pólýmerasi', 'Ensím sem les DNA og smíðar RNA eftir því.', '56'],
-  ['ATP', 'Orkumynt frumunnar. Orka losnar þegar einn fosfathópur er klofinn af.', '37'],
-  ['Hvatberi|Hvatberi myndar ATP', 'Orkuver frumunnar. Þar verður mest af ATP til.', '53'],
 ]
 
 const lykill = (t: string) => t.toLowerCase().replace(/\s*\(.*?\)\s*/g, ' ').trim()

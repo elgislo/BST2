@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import HimnaSena, { daelan, LITIR_EINDA as L, type HimnuStada, type Leid } from './HimnaSena'
 
@@ -25,38 +26,38 @@ export default function Himna({ heim }: { heim: () => void }) {
   const blad: Record<Leid, ReactNode> = {
     einfalt: (
       <><h2>Beint í gegnum fituna</h2>
-        <p className="meginmal">Fituleysanlegar sameindir eins og súrefni og koltvísýringur smjúga beint í gegnum tvöfalda fitulagið, undan styrkfallanda. Það er óvirkur flutningur og kostar enga orku. <H b="Gu 18, 46; Al 387" /></p>
+        <Mal>Fituleysanlegar sameindir eins og súrefni og koltvísýringur smjúga beint í gegnum tvöfalda fitulagið, undan styrkfallanda. Það er óvirkur flutningur og kostar enga orku. <H b="Gu 18, 46; Al 387" /></Mal>
         <Lykill a={[[L.o2, 'Súrefni'], [L.co2, 'Koltvísýringur']]} /></>),
     gong: (
       <><h2>Göng með hliði</h2>
-        <p className="meginmal">Hlaðnar jónir komast ekki gegnum fituna og þurfa sérhæfð jónagöng sem opnast og lokast með hliði. K⁺ er 10 til 30 sinnum styrkara inni í frumunni og streymir því út þegar hliðið opnast. <H b="Al 387, 392; Gu 46" /></p>
+        <Mal>Hlaðnar jónir komast ekki gegnum fituna og þurfa sérhæfð jónagöng sem opnast og lokast með hliði. K⁺ er 10 til 30 sinnum styrkara inni í frumunni og streymir því út þegar hliðið opnast. <H b="Al 387, 392; Gu 46" /></Mal>
         <Lykill a={[[L.k, 'Kalíumjónir, K⁺']]} />
         <div className="takkar"><button type="button" className="adal" onClick={() => velja({ hlid: !s.hlid })}>{s.hlid ? 'Loka hliðinu' : 'Opna hliðið'}</button></div></>),
     ferja: (
       <><h2>Glúkósi fær far</h2>
-        <p className="meginmal">Glúkósi og flestar amínósýrur komast inn með auðvelduðu flæði: sameindin binst ferjupróteini sem skiptir um lögun og sleppir henni hinum megin. Insúlín getur aukið glúkósaflutning um GLUT4 allt að 10 til 20-falt. <H b="Gu 49, 50" /></p>
+        <Mal>Glúkósi og flestar amínósýrur komast inn með auðvelduðu flæði: sameindin binst ferjupróteini sem skiptir um lögun og sleppir henni hinum megin. Insúlín getur aukið glúkósaflutning um GLUT4 allt að 10 til 20-falt. <H b="Gu 49, 50" /></Mal>
         <Lykill a={[[L.glu, 'Glúkósi']]} />
         <div className="takkar"><button type="button" className="adal" onClick={() => velja({ insulin: !s.insulin })}>{s.insulin ? 'Taka insúlín' : 'Bæta við insúlíni'}</button></div></>),
     osmosa: (
       <><h2>{s.lausn === 0 ? 'Jafnseltin lausn' : s.lausn === -1 ? 'Undirseltin lausn' : 'Yfirseltin lausn'}</h2>
-        <p className="meginmal">{s.lausn === 0 ? 'Í jafnseltinni lausn (0,9% NaCl) er vatnsstyrkurinn jafn beggja vegna himnunnar og rauða blóðkornið hvorki bólgnar né skreppur saman.' : s.lausn === -1 ? 'Í undirseltinni lausn (<0,9% NaCl) er lægri styrkur ógegndræpra efna úti. Vatn streymir inn í kornið svo það þenst út og getur sprungið (blóðrof).' : 'Í yfirseltinni lausn (>0,9% NaCl) er hærri styrkur uppleystra efna úti. Vatn streymir út úr korninu svo það skreppur saman og krumpast.'} <H b="Gu 292" /></p>
+        <Mal>{s.lausn === 0 ? 'Í jafnseltinni lausn (0,9% NaCl) er vatnsstyrkurinn jafn beggja vegna himnunnar og rauða blóðkornið hvorki bólgnar né skreppur saman.' : s.lausn === -1 ? 'Í undirseltinni lausn (<0,9% NaCl) er lægri styrkur ógegndræpra efna úti. Vatn streymir inn í kornið svo það þenst út og getur sprungið (blóðrof).' : 'Í yfirseltinni lausn (>0,9% NaCl) er hærri styrkur uppleystra efna úti. Vatn streymir út úr korninu svo það skreppur saman og krumpast.'} <H b="Gu 292" /></Mal>
         <Lykill a={[[L.vatn, 'Vatn']]} />
         <div className="takkar">{LAUSNIR.map(([v, t]) => <button key={v} type="button" aria-pressed={s.lausn === v} onClick={() => velja({ lausn: v })}>{t}</button>)}</div></>),
     daela: (
       <><h2>Dælt á móti straumnum</h2>
-        <p className="meginmal">Na⁺-K⁺ dælan vinnur eins og austursdæla á móti styrkhallanum með ATP-orku. Hún dælir þremur Na⁺ út fyrir tvær K⁺ inn, heldur Na⁺ 10–30× lægra inni og skapar neikvæða spennu inni í frumunni. <H b="Al 391, 392; Gu 53, 54" /></p>
+        <Mal>Na⁺-K⁺ dælan vinnur eins og austursdæla á móti styrkhallanum með ATP-orku. Hún dælir þremur Na⁺ út fyrir tvær K⁺ inn, heldur Na⁺ 10–30× lægra inni og skapar neikvæða spennu inni í frumunni. <H b="Al 391, 392; Gu 53, 54" /></Mal>
         <Daeluskref /><Lykill a={[[L.na, 'Natríumjónir, Na⁺'], [L.k, 'Kalíumjónir, K⁺'], [L.pi, 'Fosfat']]} /></>),
     inn: (
       <><h2>Fruman drekkur</h2>
-        <p className="meginmal">Í frumudrykkju (pinocytosis) leggst himnan inn á við og klemmir af örsmáa bólu (100–200 nm) með vökva og stórum sameindum sem renna til leysikorna. Í agnaáti (phagocytosis) gleypir fruman stórar agnir eins og bakteríur. <H b="Gu 18, 19; Al 20, 516" /></p>
+        <Mal>Í frumudrykkju (pinocytosis) leggst himnan inn á við og klemmir af örsmáa bólu (100–200 nm) með vökva og stórum sameindum sem renna til leysikorna. Í agnaáti (phagocytosis) gleypir fruman stórar agnir eins og bakteríur. <H b="Gu 18, 19; Al 20, 516" /></Mal>
         <Lykill a={[[L.vatn, 'Efni í utanfrumuvökva']]} /></>),
     ut: (
       <><h2>Fruman seytir</h2>
-        <p className="meginmal">Seytibóla rennur saman við frumuhimnuna og losar innihaldið út í utanfrumuvökvann. Þannig seytir fruman hormónum, meltingarensímum og taugaboðefnum, og bætir um leið nýrri himnu við yfirborðið. <H b="Al 21, 515" /></p>
+        <Mal>Seytibóla rennur saman við frumuhimnuna og losar innihaldið út í utanfrumuvökvann. Þannig seytir fruman hormónum, meltingarensímum og taugaboðefnum, og bætir um leið nýrri himnu við yfirborðið. <H b="Al 21, 515" /></Mal>
         <Lykill a={[[L.bodefni, 'Efni sem er seytt']]} /></>),
   }
   return (
-    <Leiksvid titill="Frumuhimnan" heim={heim} ham={s.leid} hamir={HAMIR} onHam={(leid) => { daelan.t = 0; velja({ leid }) }} lykill={s.leid + s.lausn} blad={<>{blad[s.leid]}<p className="smatt">Skýringarmynd. Sameindir eru ekki í réttum stærðarhlutföllum.</p></>}>
+    <Leiksvid titill="Frumuhimnan" heim={heim} ham={s.leid} hamir={HAMIR} onHam={(leid) => { daelan.t = 0; velja({ leid }) }} lykill={s.leid + s.lausn} blad={<>{blad[s.leid]}<Mal className="smatt">Skýringarmynd. Sameindir eru ekki í réttum stærðarhlutföllum.</Mal></>}>
       <Strigi horn={HORN[s.leid]} hlidrun={0.12} ljomi={0.3} lysing="Þrívíð frumuhimna með sameindum á ferð"><HimnaSena s={s} /></Strigi>
     </Leiksvid>
   )
