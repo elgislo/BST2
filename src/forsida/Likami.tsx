@@ -22,9 +22,10 @@ export function Aukaliffaeri({ a, birta, valid, ljost, onVelja, onYfir }: { a: A
   // Líffæri inni í eða undir gleri hefur forgang, til dæmis hjartað undir lungunum.
   const undir = (e: ThreeEvent<PointerEvent | MouseEvent>) => e.intersections.some((i) => !net.includes((i.object as THREE.Mesh).geometry))
   const af = (bendill: boolean) => { if (!yfir) return; setYfir(false); if (bendill) { onYfir(null); document.body.style.cursor = '' } }
+  const virkt = birta > 0.05
   return (
     <group ref={hopur}>
-      {net.map((g) => <mesh key={g.uuid} geometry={g} material={efni} renderOrder={3}
+      {net.map((g) => <mesh key={g.uuid + virkt} geometry={g} material={efni} renderOrder={3} {...(virkt ? {} : { raycast: () => null })}
         onClick={(e) => { if (e.delta < 6 && !undir(e)) { e.stopPropagation(); onVelja(a.n) } }}
         onPointerMove={(e) => { if (undir(e)) { af(false); return } e.stopPropagation(); if (!yfir) { setYfir(true); onYfir(a.n); document.body.style.cursor = 'pointer' } }}
         onPointerOut={() => af(true)} />)}

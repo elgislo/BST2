@@ -2,7 +2,9 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactN
 import { forsaekja } from '../heim/forsott'
 import { Uppsetning } from '../heim/Uppsetning'
 import { hlustaGoogle, naGoogle } from '../glosur/google'
-import { einfalt, YFIRLIT, type FlokkurId } from './skipan'
+import { SIDUR } from './sidur'
+import { einfalt, flokkurKafla, YFIRLIT, type FlokkurId } from './skipan'
+import { ALLIR_KAFLAR, type Kaflaheiti } from '../heim/kaflar'
 import { THEMU, useThema, veljaThema } from './themu'
 
 function Gluggi({ heiti, flokkur, loka, children }: { heiti: string; flokkur: string; loka: () => void; children: ReactNode }) {
@@ -25,14 +27,19 @@ export function AllirKaflar({ loka, opna }: { loka: () => void; opna: (s: string
   )
 }
 
+/** Síður inni í kafla koma aðeins í leitina þegar eitthvað er skrifað. */
+const UNDIR = SIDUR.map((s): { k: Kaflaheiti; h: string; f?: FlokkurId } => ({ k: { ...s, hluti: [] }, h: ALLIR_KAFLAR.find((k) => k.slod === s.slod.split('/')[0])?.nafn ?? '', f: flokkurKafla(s.slod.split('/')[0]) }))
+/** Beygingar: „nýrnahettuna“ á að finna „nýrnahettan“. */
+const likt = (a: string, q: string) => { let i = 0; while (i < q.length && a[i] === q[i]) i++; return i >= 5 && i >= q.length - 4 }
+
 export function Leit({ loka, opna, flokkur }: { loka: () => void; opna: (s: string) => void; flokkur?: FlokkurId }) {
   const [x, setX] = useState(''), [i, setI] = useState(0), listi = useRef<HTMLUListElement>(null), q = einfalt(x.trim())
   // Heiti kafla vegur þyngst, svo lýsingin og loks leitarorðin. Flokkurinn sem er opinn kemur á undan.
   const svor = useMemo(() => {
     const allt = [...YFIRLIT].sort((a, b) => Number(!!flokkur && b.flokkur === flokkur) - Number(!!flokkur && a.flokkur === flokkur)).flatMap((h) => h.k.map((k) => ({ k, h: h.nafn })))
     if (!q) return allt
-    const stig = ({ k, h }: (typeof allt)[0]) => { const n = einfalt(k.nafn); return n.startsWith(q) ? 4 : n.includes(q) ? 3 : einfalt(k.x).includes(q) ? 2 : einfalt(`${h} ${k.leit ?? ''}`).includes(q) ? 1 : 0 }
-    return allt.map((a) => ({ ...a, s: stig(a) })).filter((a) => a.s).sort((a, b) => b.s - a.s)
+    const stig = ({ k, h }: { k: Kaflaheiti; h: string }) => { const n = einfalt(k.nafn), o = einfalt(k.leit ?? '').split(' '); return n.startsWith(q) ? 5 : k.slod.includes('/') && o.includes(q) ? 4.5 : likt(n, q) ? 4 : n.includes(q) ? 3 : o.some((w) => likt(w, q)) ? 1.5 : einfalt(k.x).includes(q) ? 2 : einfalt(`${h} ${k.leit ?? ''}`).includes(q) ? 1 : 0 }
+    return [...allt, ...UNDIR].map((a) => ({ ...a, s: stig(a) })).filter((a) => a.s).sort((a, b) => b.s - a.s)
   }, [q, flokkur])
   useEffect(() => { listi.current?.children[i]?.scrollIntoView({ block: 'nearest' }) }, [i])
   return (
@@ -44,7 +51,7 @@ export function Leit({ loka, opna, flokkur }: { loka: () => void; opna: (s: stri
           else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setI((n) => Math.max(0, Math.min(svor.length - 1, n + (e.key === 'ArrowDown' ? 1 : -1)))) }
           else if (e.key === 'Enter' && svor[i]) { e.preventDefault(); opna(svor[i].k.slod) }
         }} />
-      <ul id="f-svor" role="listbox" aria-label="Kaflar" ref={listi}>{svor.map(({ k, h }, j) => <li key={k.slod} id={`f-svar-${k.slod}`} role="option" aria-selected={i === j} onPointerMove={() => { if (i !== j) setI(j); forsaekja(k.slod) }} onClick={() => opna(k.slod)}><b>{k.nafn}</b><small>{h}</small><span>{k.x}</span></li>)}</ul>
+      <ul id="f-svor" role="listbox" aria-label="Kaflar" ref={listi}>{svor.map(({ k, h }, j) => <li key={k.slod} id={`f-svar-${k.slod}`} role="option" aria-selected={i === j} onPointerMove={() => { if (i !== j) setI(j); forsaekja(k.slod.split('/')[0]) }} onClick={() => opna(k.slod)}><b>{k.nafn}</b><small>{h}</small><span>{k.x}</span></li>)}</ul>
       {!svor.length && <p role="status">Enginn kafli fannst. Prófaðu styttra leitarorð.</p>}
     </Gluggi>
   )

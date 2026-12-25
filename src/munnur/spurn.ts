@@ -1,13 +1,7 @@
 import type { Spurn } from '../svid/Prof'
 
-/** Spurningar um munn, kok og rödd, samdar fyrir þessa síðu. Rétta svarið er alltaf fyrst og svörunum er ruglað í Prof. */
+/** Spurningar um munn og kok, samdar fyrir þessa síðu. Rétta svarið er alltaf fyrst og svörunum er ruglað í Prof. */
 export const SPURN: Spurn[] = [
-  { q: 'Hvaða vöðvi opnar raddböndin?', o: ['Posterior cricoarytenoid', 'Lateral cricoarytenoid', 'Cricothyroid', 'Thyroarytenoid'], x: 'Hann snýr könnubrjóskunum út á við. Enginn annar vöðvi sér um þetta.', b: 'Gr 1062' },
-  { q: 'Söngvari hækkar tóninn. Hvað gerist í barkakýlinu?', o: ['Skjaldbrjóskið hallar fram og böndin strekkjast', 'Könnubrjóskin snúast út á við', 'Barkakýlislokið leggst yfir opið', 'Vestibular folds byrja að titra'], x: 'Cricothyroid lengir böndin. Þau þynnast og sveiflast hraðar.', b: 'Gr 1059, 1062; Gu 474' },
-  { q: 'Efri barkakýlistaug skaddast öðrum megin. Hvaða vöðvi missir boðin?', o: ['Cricothyroid', 'Posterior cricoarytenoid', 'Arytenoid muscles', 'Allir vöðvar barkakýlisins'], x: 'Raddbandataugin stýrir öllum hinum.', b: 'Gr 1062' },
-  { q: 'Hvaða brjósk barkakýlisins nær allan hringinn?', o: ['Hringbrjóskið', 'Skjaldbrjóskið', 'Könnubrjóskið', 'Barkakýlislokið'], x: 'Það er breitt að aftan og mjótt að framan, eins og innsiglishringur.', b: 'Gr 1053' },
-  { q: 'Af hverju getur lungnakrabbamein valdið hæsi?', o: ['Vinstri raddbandataugin liggur um brjóstholið', 'Hóstinn slítur raddböndin', 'Lungun ná ekki að mynda loftstraum', 'Hægri þindartaugin stýrir raddböndunum'], x: 'Taugin fer undir ósæðarbogann og stækkaðir eitlar geta þrýst á hana.', b: 'Gr 221' },
-  { q: 'Hvar er öndunarvegurinn opnaður í neyð þegar allt er stíflað fyrir ofan raddböndin?', o: ['Í gegnum bandið milli skjaldbrjósks og hringbrjósks', 'Í gegnum himnuna að málbeini', 'Í gegnum skjaldbrjóskið sjálft', 'Rétt ofan við bringubeinið'], x: 'Bandið liggur grunnt undir húðinni og er neðan við raddböndin.', b: 'Gr 1057, 1065' },
   { q: 'Hvað ver öndunarveginn mest þegar þú kyngir?', o: ['Raddböndin klemmast saman', 'Barkakýlislokið eitt og sér', 'Tungan lokar barkanum', 'Úfurinn lokar barkanum'], x: 'Lokið hjálpar til en raddböndin skipta mestu.', b: 'Gu 764, 765' },
   { q: 'Mjúki gómurinn lyftist ekki þegar þú kyngir. Hvað gerist?', o: ['Matur getur farið upp í nefið', 'Matur fer í barkann', 'Vélindað opnast ekki', 'Bitinn kemst ekki aftur í kok'], x: 'Gómurinn lokar á milli koks og nefs á meðan bitinn fer hjá.', b: 'Gu 764; Gr 1046' },
   { q: 'Hvaða hluta kyngingarinnar stýrir þú sjálf(ur)?', o: ['Þegar tungan ýtir bitanum aftur í kok', 'Þegar barkakýlið lyftist', 'Þegar efri hringvöðvi vélindans opnast', 'Bylgjuna niður vélindað'], x: 'Þegar bitinn snertir kokið tekur heilastofninn við.', b: 'Gu 763, 764' },
@@ -19,7 +13,16 @@ export const SPURN: Spurn[] = [
   { q: 'Andlitstaugin lamast ofan við greinina til tungunnar. Hvar hverfur bragðið?', o: ['Á fremri tveimur þriðju tungunnar sömu megin', 'Á aftasta þriðjungi tungunnar', 'Á allri tungunni', 'Bara í kokinu'], x: 'Tungu- og koktaugin sér um aftasta hlutann.', b: 'Gu 647' },
   { q: 'Hvaða bragð finnst í minnstu magni?', o: ['Beiskt', 'Sætt', 'Salt', 'Súrt'], x: 'Það ver okkur gegn eitri. Mörg eitur í plöntum eru beisk.', b: 'Gu 646' },
   { q: 'Hvernig nemur bragðfruma salt?', o: ['Natríum fer beint inn um göng', 'Natríum sest á viðtaka sem kveikir á boðefnum', 'Klóríð brennir himnuna', 'Glútamat losnar úr saltinu'], x: 'Sætt og beiskt fara hins vegar um viðtaka og boðefni inni í frumunni.', b: 'Gu 647' },
+  { q: 'Hvað vekur þann sem er með kæfisvefn aftur og aftur?', o: ['Súrefnið lækkar og koltvísýringurinn hækkar', 'Hjartað stöðvast', 'Raddböndin titra', 'Vélindað lokast'], x: 'Kokið leggst saman og enginn loftstraumur er í 10 sekúndur eða lengur.', b: 'Gu 513' },
+]
+/** Spurningar um barkakýlið og röddina. */
+export const SPURN_RODD: Spurn[] = [
+  { q: 'Hvaða vöðvi opnar raddböndin?', o: ['Posterior cricoarytenoid', 'Lateral cricoarytenoid', 'Cricothyroid', 'Thyroarytenoid'], x: 'Hann snýr könnubrjóskunum út á við. Enginn annar vöðvi sér um þetta.', b: 'Gr 1062' },
+  { q: 'Söngvari hækkar tóninn. Hvað gerist í barkakýlinu?', o: ['Skjaldbrjóskið hallar fram og böndin strekkjast', 'Könnubrjóskin snúast út á við', 'Barkakýlislokið leggst yfir opið', 'Vestibular folds byrja að titra'], x: 'Cricothyroid lengir böndin. Þau þynnast og sveiflast hraðar.', b: 'Gr 1059, 1062; Gu 474' },
+  { q: 'Efri barkakýlistaug skaddast öðrum megin. Hvaða vöðvi missir boðin?', o: ['Cricothyroid', 'Posterior cricoarytenoid', 'Arytenoid muscles', 'Allir vöðvar barkakýlisins'], x: 'Raddbandataugin stýrir öllum hinum.', b: 'Gr 1062' },
+  { q: 'Hvaða brjósk barkakýlisins nær allan hringinn?', o: ['Hringbrjóskið', 'Skjaldbrjóskið', 'Könnubrjóskið', 'Barkakýlislokið'], x: 'Það er breitt að aftan og mjótt að framan, eins og innsiglishringur.', b: 'Gr 1053' },
+  { q: 'Af hverju getur lungnakrabbamein valdið hæsi?', o: ['Vinstri raddbandataugin liggur um brjóstholið', 'Hóstinn slítur raddböndin', 'Lungun ná ekki að mynda loftstraum', 'Hægri þindartaugin stýrir raddböndunum'], x: 'Taugin fer undir ósæðarbogann og stækkaðir eitlar geta þrýst á hana.', b: 'Gr 221' },
+  { q: 'Hvar er öndunarvegurinn opnaður í neyð þegar allt er stíflað fyrir ofan raddböndin?', o: ['Í gegnum bandið milli skjaldbrjósks og hringbrjósks', 'Í gegnum himnuna að málbeini', 'Í gegnum skjaldbrjóskið sjálft', 'Rétt ofan við bringubeinið'], x: 'Bandið liggur grunnt undir húðinni og er neðan við raddböndin.', b: 'Gr 1057, 1065' },
   { q: 'Hvað ræður mestu um það hvort þú heyrir í eða a?', o: ['Lögun munns og koks', 'Hversu hratt raddböndin titra', 'Hversu mikið loft er í lungunum', 'Stærð barkakýlisloksins'], x: 'Suðið úr raddböndunum er eins. Tungan, kjálkinn og varirnar breyta því í sérhljóð.', b: 'Gu 475' },
   { q: 'Af hverju breytist röddin þegar nefið er stíflað?', o: ['Nefið er eitt af holrúmunum sem magna hljóðið', 'Raddböndin slakna', 'Barkakýlislokið lokast', 'Loftið kemst ekki í lungun'], x: 'Munnur, nef, kok og ennis- og kinnholur magna röddina.', b: 'Gu 475' },
-  { q: 'Hvað vekur þann sem er með kæfisvefn aftur og aftur?', o: ['Súrefnið lækkar og koltvísýringurinn hækkar', 'Hjartað stöðvast', 'Raddböndin titra', 'Vélindað lokast'], x: 'Kokið leggst saman og enginn loftstraumur er í 10 sekúndur eða lengur.', b: 'Gu 513' },
 ]

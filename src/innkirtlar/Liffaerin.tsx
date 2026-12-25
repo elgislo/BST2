@@ -20,7 +20,7 @@ const AFTAN: Record<string, [number, number, number]> = { skjaldkirtill: [-0.23,
 /** Sjást ekki framan frá og fá þar bara nafn þegar þau eru valin. */
 const FALID = ['kalkkirtlar', 'velinda']
 export default function Liffaerin({ ramma }: { ramma: Rammi }) {
-  const [syn, setSyn] = useState<Syn>(() => undirslod(['hals', 'aftan', 'kvidur'] as const, 'hals')), [v0, setV] = useState('skjaldkirtill')
+  const [syn, setSyn] = useState<Syn>(() => undirslod(['hals', 'aftan', 'kvidur'] as const, 'hals')), [v0, setV] = useState(() => undirslod(HALS.map((x) => x.id), 'skjaldkirtill', 4))
   const LISTI = syn === 'kvidur' ? KVIDUR : HALS, v = LISTI.some((x) => x.id === v0) ? v0 : LISTI[0].id, nl = useNafnaleikur(LISTI.map(({ id, n, x, b }) => ({ id, n, x, b })))
   const valid = nl.virkt ? nl.lyst ?? '' : v, smella = (id: string) => (nl.virkt ? nl.smella(id) : setV(id)), h = LISTI.find((x) => x.id === v)!, ym = syn === 'kvidur' ? 2.05 : 5.25, f = syn === 'aftan' ? -1 : 1
   const nofn = LISTI.map((x) => ({ x, q: (syn === 'aftan' && AFTAN[x.id]) || x.p })).map(({ x, q }) => ({ id: x.id, p: [q[0] * K, (q[1] - ym) * K, q[2] * K] as [number, number, number], texti: x.n, hlid: syn === 'aftan' && (x.id === 'barki' || x.id === 'velinda') ? -x.hl * f : x.hl * f, bent: x.id === valid }))

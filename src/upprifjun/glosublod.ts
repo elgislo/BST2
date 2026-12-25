@@ -170,14 +170,16 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 662, 663', 'Stigið á nagla: fóturinn **beygist** en hinn **réttir úr sér**. Vöðvum sem toga á móti er **hamlað**.'),
     p('Gr 901', 'Skaði á heilataug: **III** auga niður og út, **VI** kemst ekki út, **XII** tunga að sködduðu hliðinni og **X** úfur að heilbrigðu hliðinni.'),
   ], ru: p('Gr 921', 'Lamað **enni** bendir á andlitstaugina sjálfa. Ef ennið **hrukkast** er skaðinn í heilanum **hinum megin**.') },
-  { k: 'munnur', kj: 'Kokið er sameiginleg leið fyrir loft og mat. Barkakýlið ver öndunarveginn og býr til hljóðið sem munnurinn mótar í tal.', p: [
+  { k: 'munnur', kj: 'Kokið er sameiginleg leið fyrir loft og mat. Hér byrjar meltingin og bragðið.', p: [
     p('Gu 763, 764', 'Kynging: fyrsta skrefið er **viljastýrt**. Þegar bitinn snertir kokið tekur **heilastofninn** við og öndun stöðvast.'),
     p('Gu 764, 765; Gr 1065', '**Mjúki gómurinn** lokar upp í nefið. **Raddböndin** lokast og barkakýlið lyftist undir **barkakýlislokið**.'),
-    p('Gr 1062', '**Posterior cricoarytenoid** er sá eini sem **opnar** raddböndin. **Cricothyroid** strekkir á þeim og fær boð frá efri barkakýlistaug.'),
-    p('Gu 474, 475', 'Strekkt og þunn bönd gefa **háan tón**. **Varir, tunga og mjúki gómur** móta hljóðið og holrúmin magna það.'),
     p('Gu 969–971', '**Glerungur** endurnýjast ekki. Sýklar mynda **sýru** úr sykri og **tíðnin** skiptir meira máli en magnið. Holan stækkar hratt í **tannbeini**.'),
     p('Gu 645–647', 'Fimm brögð: **sætt, salt, súrt, beiskt og umami**. Salt og súrt fara um **göng**. Sætt og beiskt nota **viðtaka og boðefni**.'),
     p('Gu 647', 'Bragð frá fremri **2/3** tungunnar fer með **andlitstaug (VII)** og frá aftasta **1/3** með **tungu- og koktaug (IX)**.'),
+  ], ru: p('Gu 763, 764', 'Kynging: fremst í munni ræður **þú**, í kokinu ræður **heilastofninn**.') },
+  { k: 'rodd', kj: 'Barkakýlið ver öndunarveginn og býr til hljóðið sem munnurinn mótar í tal.', p: [
+    p('Gr 1062', '**Posterior cricoarytenoid** er sá eini sem **opnar** raddböndin. **Cricothyroid** strekkir á þeim og fær boð frá efri barkakýlistaug.'),
+    p('Gu 474, 475', 'Strekkt og þunn bönd gefa **háan tón**. **Varir, tunga og mjúki gómur** móta hljóðið og holrúmin magna það.'),
   ], ru: p('Gr 221', '**Vinstri** raddbandataugin fer niður í **brjósthol** og undir ósæðarbogann. Hæsi getur því bent til sjúkdóms í **lunga**.') },
   { k: 'innkirtlar', kj: 'Skjaldkirtillinn á birgðir til margra vikna. Nýrnahettan er tveir kirtlar í einum, börkur sem býr til stera og mergur sem svarar taug.', p: [
     p('Gu 907–909', '**Joð** fer inn með **natríum**, festist á **týrósín** í **þýróglóbúlíni** og verður að T3 og T4. **Peroxíðasi** þarf að vera til staðar.'),

@@ -2,7 +2,7 @@ export interface Kaflaheiti { slod: string; nafn: string; x: string; hluti: stri
 export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   { hopur: 'Grunnur, frumur og vefir', k: [
     { slod: 'grunnur', nafn: 'Grunnurinn', x: 'Áttir, snið, líkamshol, samvægi og öldrun', hluti: [] },
-    { slod: 'liffaerin', nafn: 'Líffærin', x: 'Lærðu nöfnin á öllum helstu líffærunum', hluti: [] },
+    { slod: 'liffaerin', nafn: 'Lærðu nöfnin', x: 'Öll helstu líffærin og nafnaleikur', hluti: [] },
     { slod: 'fruman', nafn: 'Fruman', x: 'Frumulíffærin, hvatberinn og leið próteins út', hluti: [] },
     { slod: 'himna', nafn: 'Frumuhimnan', x: 'Flæði, osmósa, dælan og blöðrur', hluti: [] },
     { slod: 'frumuskipting', nafn: 'Frumuskipting', x: 'Mítósa, meiósa, víxlun og kynfrumur', hluti: [], leit: 'mítósa meiósa litningar' },
@@ -14,7 +14,8 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'blodras', nafn: 'Blóðrásin', x: 'Vertu blóðkorn og rataðu um æðarnar', hluti: ['aedar'] },
     { slod: 'blodid', nafn: 'Blóðið', x: 'Settu það í skilvindu, stöðvaðu blæðingu og gefðu blóð', hluti: ['aedar'] },
     { slod: 'ondun', nafn: 'Lungun', x: 'Andaðu, farðu á fjall og ofan í sjó og sjáðu hvað fer úrskeiðis', hluti: ['berkjur'] },
-    { slod: 'munnur', nafn: 'Munnur og rödd', x: 'Tyggðu, smakkaðu, kyngdu og láttu raddböndin titra', hluti: [], leit: 'munnur kok barkakýli raddbönd rödd tal sérhljóð kynging tunga bragð bragðlaukar sætt súrt salt beiskt umami tennur tönn glerungur tannbein tannkvika tannáta tannskemmd flúor jaxlar gómur úfur barkakýlislok hósti kæfisvefn hrotur hæsi raddhnútar nefkirtlar hálskirtlar' },
+    { slod: 'munnur', nafn: 'Munnur og kok', x: 'Tyggðu, smakkaðu og kyngdu', hluti: [], leit: 'munnur kok kynging tunga bragð bragðlaukar sætt súrt salt beiskt umami tennur tönn glerungur tannbein tannkvika tannáta tannskemmd flúor jaxlar gómur úfur barkakýlislok kæfisvefn hrotur nefkirtlar hálskirtlar' },
+    { slod: 'rodd', nafn: 'Barkakýli og rödd', x: 'Opnaðu barkakýlið, láttu raddböndin titra og mótaðu hljóð í tal', hluti: [], leit: 'barkakýli raddbönd rödd tal sérhljóð barkakýlislok hósti hæsi raddhnútar aðskotahlutur skjaldbrjósk hringbrjósk könnubrjósk' },
   ] },
   { hopur: 'Stjórnkerfi líkamans', k: [
     { slod: 'taugar', nafn: 'Taugafruman', x: 'Sendu boð, opnaðu göngin og fylgdu boðefninu', hluti: ['heili'] },

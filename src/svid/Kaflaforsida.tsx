@@ -20,8 +20,8 @@ addEventListener('click', (e) => { if (e.target instanceof HTMLCanvasElement) sm
 /** Kafli opnast á forsíðu með samantekt og öllum síðunum. lykill breytist þegar smellt er á líkanið og þá fer notandinn beint inn. */
 export function useKaflaforsida<T extends string>(hamir: [T, string][], ham: T, onHam: (h: T) => void, lykill: string) {
   const er = () => { const [s, u] = slod(); return hamir.length > 1 && !u && inni !== s && !AN.includes(s) && ALLIR_KAFLAR.some((k) => k.slod === s) }
-  // Kafli sem hefur síðuna ekki í slóðinni opnast aftur á síðunni sem farið var frá.
-  const [aftur] = useState(() => { const [s, u] = slod(), h = u ? undefined : hamir.find(([x]) => x === komidAftur(s))?.[0]; if (h) inni = s; return h })
+  // Kafli sem hefur síðuna ekki í slóðinni opnast aftur á síðunni sem farið var frá. Slóð með síðu, t.d. #/nyrun/bladra, opnar hana í öllum köflum.
+  const [aftur] = useState(() => { const [s, u] = slod(), h = hamir.find(([x]) => x === (u ?? komidAftur(s)))?.[0]; if (h && !u) inni = s; return h })
   useLayoutEffect(() => { if (aftur && aftur !== ham) onHam(aftur) }, [])
   const [a, setA] = useState(er), til = !AN.includes(slod()[0]) && hamir.length > 1, fyrri = useRef(lykill), nu = useRef({ ham, onHam }); nu.current = { ham, onHam }
   const inn = () => { inni = slod()[0]; setA(false) }, merkja = () => { if (!slod()[1] && !merkt()) history.pushState({ inni: slod()[0] }, '') }

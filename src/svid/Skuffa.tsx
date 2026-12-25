@@ -3,11 +3,11 @@ import { LAUST } from './Simi'
 import './skuffa.css'
 
 /** Listi í síma: kaflar flokksins á forsíðunni eða síður kaflans. Hann er ein lína sem má draga upp eða smella á og líkanið minnkar á meðan hann er opinn. */
-export function Skuffa({ heiti, haus, adal, takki, lokud = 68, opin, setOpin, children }: { heiti: string; /** Það sem sést í línunni, annars heitið. */ haus?: ReactNode; /** Aðaltakkinn hægra megin í línunni. */ adal?: ReactNode; takki: string; /** Hæð línunnar í punktum. */ lokud?: number; opin: boolean; setOpin: (x: boolean) => void; children: ReactNode }) {
+export function Skuffa({ heiti, haus, adal, takki, lokud = 68, efni, opin, setOpin, children }: { /** Breytist þegar listinn skiptir um innihald, svo hæðin sé mæld aftur. */ efni?: string; heiti: string; /** Það sem sést í línunni, annars heitið. */ haus?: ReactNode; /** Aðaltakkinn hægra megin í línunni. */ adal?: ReactNode; takki: string; /** Hæð línunnar í punktum. */ lokud?: number; opin: boolean; setOpin: (x: boolean) => void; children: ReactNode }) {
   const e = useRef<HTMLElement>(null), d = useRef<{ id: number; y: number; h: number; y1: number; t1: number; v: number; af: boolean } | null>(null), dro = useRef(0), LOKUD = lokud
   // Stuttur listi opnast aðeins eins langt og hann nær.
   const mest = () => Math.min(Math.round(innerHeight * 0.56), LOKUD + ((e.current?.querySelector('.f-skuffuefni > * > *') as HTMLElement | null)?.offsetHeight ?? 9999) + 14)
-  useLayoutEffect(() => { LAUST.blad = opin ? mest() : LOKUD; e.current!.style.height = `${LAUST.blad}px` }, [opin])
+  useLayoutEffect(() => { LAUST.blad = opin ? mest() : LOKUD; e.current!.style.height = `${LAUST.blad}px` }, [opin, efni])
   useLayoutEffect(() => { const f = () => { LAUST.blad = opin ? mest() : LOKUD; e.current!.style.height = `${LAUST.blad}px` }; addEventListener('resize', f); return () => removeEventListener('resize', f) }, [opin])
   const nidur = (x: RPointer) => { if (!d.current) d.current = { id: x.pointerId, y: x.clientY, h: e.current!.offsetHeight, y1: x.clientY, t1: x.timeStamp, v: 0, af: false } }
   const faera = (x: RPointer) => {

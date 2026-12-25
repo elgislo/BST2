@@ -1,10 +1,12 @@
 import { ALLIR_KAFLAR } from '../heim/kaflar'
-import { FLOKKAR, flokkurKafla } from '../forsida/skipan'
+import { heimaKafla, heitiStadar } from '../forsida/skipan'
 
 /** Staður sem notandinn stökk frá, svo til baka skili honum þangað aftur. */
 interface Upphaf { hash: string; heiti: string; /** Síðan sem var opin, fyrir kafla sem hafa hana ekki í slóðinni. */ ham?: string; /** Byrjun slóðarinnar sem stokkið var á. Fari notandinn þaðan sjálfur gleymist staðurinn. */ til: string }
 const STAFLI: Upphaf[] = []
 let endurkoma: Upphaf | null = null
+/** Staðurinn á forsíðunni sem kaflinn var opnaður úr, t.d. liffaeri/meltingarfaeri. */
+let forstadur: string | null = null
 const hlutar = (h: string) => h.replace(/^[^#]*#?\/?/, '').split('/'), kafli = (s: string) => ALLIR_KAFLAR.find((k) => k.slod === s)
 const passar = (u: Upphaf) => `${hlutar(location.hash).join('/')}/`.startsWith(`${u.til}/`)
 /** Leiksvid merkir staðinn á rammann: heiti hlutarins sem er skoðaður og síðuna sem er opin. */
@@ -19,14 +21,21 @@ export function stokkva(til: string) {
 addEventListener('hashchange', (e) => {
   const fra = hlutar(e.oldURL.includes('#') ? e.oldURL : ''), nu = hlutar(location.hash), efst = STAFLI.at(-1)
   endurkoma = null
-  if (efst?.hash === location.hash) { endurkoma = STAFLI.pop()!; return }
+  if (efst?.hash === location.hash) { endurkoma = STAFLI.pop()!; if (!kafli(nu[0])) forstadur = null; return }
   const k = kafli(fra[0])
+  if (!kafli(nu[0])) forstadur = null
+  else if (!k && fra[0] !== 'heimildir') forstadur = fra.join('/')
   if (!kafli(nu[0])) STAFLI.length = 0
   else if (k && fra[0] !== nu[0]) { const { heiti, ham } = stadur(); STAFLI.push({ hash: `#/${fra.join('/')}`, heiti: heiti ?? k.nafn, ham, til: nu[0] }) }
+  // Síða sem var opnuð beint af forsíðunni, t.d. nýrnahettan úr Kirtlum, skilar beint þangað en ekki á yfirlit kaflans.
+  else if (!k && forstadur !== null && nu[1]) STAFLI.push({ hash: `#/${forstadur}`, heiti: heitiStadar(forstadur), til: nu.slice(0, 2).join('/') })
   else while (STAFLI.length && !passar(STAFLI.at(-1)!)) STAFLI.pop()
 })
 /** Síðan sem var opin þegar farið var úr kaflanum, ef notandinn er að koma þangað aftur. */
 export const komidAftur = (slod: string) => (endurkoma && hlutar(endurkoma.hash)[0] === slod ? endurkoma.ham : undefined)
+
+/** Slóðin á forsíðunni sem kaflinn skilar á. */
+export const forsidustadur = (slod: string) => forstadur ?? heimaKafla(slod)
 
 export interface Bak { heiti: string; fara: () => void }
 /** Til baka: þangað sem notandinn stökk frá, annars eitt þrep upp: yfirlit kaflans, flokkurinn og loks líkaminn. */
@@ -34,6 +43,6 @@ export function tilBaka(heim: () => void, yfirlit?: () => void): Bak {
   const u = STAFLI.at(-1)
   if (u && passar(u)) return { heiti: u.heiti, fara: () => { location.hash = u.hash } }
   if (yfirlit) return { heiti: 'Yfirlit', fara: yfirlit }
-  const s = hlutar(location.hash)[0], f = FLOKKAR.find((x) => x.id === flokkurKafla(s))
-  return { heiti: (f?.nafn === kafli(s)?.nafn ? f?.heiti : f?.nafn) ?? 'Líkaminn', fara: heim }
+  const s = hlutar(location.hash)[0]
+  return { heiti: heitiStadar(forsidustadur(s), kafli(s)?.nafn), fara: heim }
 }

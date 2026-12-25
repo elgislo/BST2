@@ -35,9 +35,9 @@ function aedaefni(litur: string, stefna: number) {
 }
 function hud() {
   return new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { s: { value: 1 } },
-    vertexShader: 'varying vec3 n,v;varying float y;void main(){vec4 p=modelViewMatrix*vec4(position,1.);y=position.y;n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
-    fragmentShader: 'uniform float s;varying vec3 n,v;varying float y;void main(){float f=pow(1.-abs(dot(normalize(n),normalize(v))),2.6);gl_FragColor=vec4(mix(vec3(.75,.32,.42),vec3(.5,.46,.85),smoothstep(-6.,7.,y)),(.025+f*.5)*s);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
+    transparent: true, depthWrite: false, uniforms: { s: { value: 1 }, k: { value: 0 } },
+    vertexShader: 'varying vec3 n,v,o;varying float y;void main(){vec4 p=modelViewMatrix*vec4(position,1.);y=position.y;o=position;n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
+    fragmentShader: 'uniform float s,k;varying vec3 n,v,o;varying float y;void main(){float g=1.;if(k>.5){float d=length((o-vec3(0.,-1.15,.75))/vec3(.4,.65,.5));if(d<1.)discard;g=smoothstep(1.,1.35,d);}float f=pow(1.-abs(dot(normalize(n),normalize(v))),2.6);gl_FragColor=vec4(mix(vec3(.75,.32,.42),vec3(.5,.46,.85),smoothstep(-6.,7.,y)),(.025+f*.5)*s*g);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',
   })
 }
 
@@ -78,7 +78,7 @@ function Aed({ g, efni, s, fl }: { g: THREE.BufferGeometry; efni: THREE.ShaderMa
   return <mesh geometry={g} material={efni} renderOrder={2} raycast={() => null} />
 }
 
-export interface KroppStada { birta: (n: string) => number; valid: string[]; puls?: string[]; aed: (n: string) => [number, number]; portaed?: boolean; vagga?: boolean; merki?: boolean; hud?: number }
+export interface KroppStada { birta: (n: string) => number; valid: string[]; puls?: string[]; aed: (n: string) => [number, number]; portaed?: boolean; vagga?: boolean; merki?: boolean; hud?: number; /** Líkanið er af karli. Þetta felur kynfærin á húðinni þegar kvenlíffærin sjást. */ kona?: boolean }
 export default function Kroppur({ s, onVelja, onYfir, children }: { s: KroppStada; children?: ReactNode; onVelja?: (n: string) => void; onYfir?: (n: string | null) => void }) {
   const lik = geo('./models/likami.glb'), lif = geo('./models/liffaeri.glb'), aed = geo('./models/aedar.glb')
   const hopur = useRef<THREE.Group>(null)
@@ -89,6 +89,7 @@ export default function Kroppur({ s, onVelja, onYfir, children }: { s: KroppStad
     tif(dt)
     uBylgja.value = (klukka.slog + klukka.t / lengd()) * 0.5
     skinn.uniforms.s.value += ((s.hud ?? 1) - skinn.uniforms.s.value) * (1 - Math.exp(-dt * 4))
+    skinn.uniforms.k.value = s.kona ? 1 : 0
     if (!hopur.current) return
     t.current += dt
     const m = s.vagga && !matchMedia('(prefers-reduced-motion: reduce)').matches ? Math.sin(t.current * 0.22) * 0.5 : 0

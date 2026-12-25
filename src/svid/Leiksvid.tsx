@@ -67,7 +67,7 @@ function lesaStriga(c: HTMLCanvasElement, hlutfall: number) {
   const [x0, x1] = endar(X), [y0, y1] = endar(Y)
   return { x0, x1, y0, y1, magn }
 }
-function Vel({ horn, hlidrun, min, max, simavidd }: { horn: Horn; hlidrun: number; min: number; max: number; simavidd: number }) {
+function Vel({ horn, hlidrun, min, max, simavidd, maela }: { maela: boolean; horn: Horn; hlidrun: number; min: number; max: number; simavidd: number }) {
   const cc = useRef<CameraControls>(null), fyrst = useRef(true)
   useEffect(() => rauntimi(cc.current), [])
   const { size, camera, gl } = useThree()
@@ -110,7 +110,7 @@ function Vel({ horn, hlidrun, min, max, simavidd }: { horn: Horn; hlidrun: numbe
   // Forgangur 2 er á eftir teikningunni, annars er striginn tómur þegar hann er lesinn.
   useFrame(() => {
     const M = maeling.current, c = cc.current, nu = performance.now()
-    if (!ny || !c) return
+    if (!ny || !c || !maela) return
     if (M.lykill !== lykill) Object.assign(M, { lykill, t: nu + 650, magn: -1, snert: false })
     const g = MAELT.get(lykill)
     if (M.snert || nu < M.t || (g && (!g.b || g.n > 7))) return
@@ -146,7 +146,7 @@ function Vel({ horn, hlidrun, min, max, simavidd }: { horn: Horn; hlidrun: numbe
   return <CameraControls ref={cc} makeDefault minDistance={ny ? min * 0.6 : min} maxDistance={ny ? max * 1.4 : max} smoothTime={0.5} draggingSmoothTime={0.12} />
 }
 
-export function Strigi({ horn, bakgrunnur = '#100a18', ljomi = 0.35, hlidrun = 0.09, min = 2, max = 40, simavidd = 1, lysing, children }: { /** Breidd myndar í síma sem kemst ekki öll fyrir. Hærra tala sýnir meira. */ simavidd?: number; horn: Horn; bakgrunnur?: string; ljomi?: number; hlidrun?: number; min?: number; max?: number; lysing: string; children: ReactNode }) {
+export function Strigi({ horn, bakgrunnur = '#100a18', ljomi = 0.35, hlidrun = 0.09, min = 2, max = 40, simavidd = 1, maela = true, lysing, children }: { /** Ósatt þegar sjónarhornið er þegar reiknað í plássið og á ekki að mælast eftir myndinni. */ maela?: boolean; /** Breidd myndar í síma sem kemst ekki öll fyrir. Hærra tala sýnir meira. */ simavidd?: number; horn: Horn; bakgrunnur?: string; ljomi?: number; hlidrun?: number; min?: number; max?: number; lysing: string; children: ReactNode }) {
   const [upphaf] = useState(horn)
   return (
     <Canvas dpr={SKERPA} camera={{ fov: 32, near: 0.05, far: 200, position: upphaf.fra }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }} scene={{ environmentIntensity: 0.55 }} role="img" aria-label={lysing}>
@@ -156,7 +156,7 @@ export function Strigi({ horn, bakgrunnur = '#100a18', ljomi = 0.35, hlidrun = 0
       <directionalLight position={[-8, 2, -5]} intensity={1.1} color="#8fa6ff" />
       <directionalLight position={[4, -6, -3]} intensity={0.6} color="#ff6a8c" />
       {children}
-      <Vel horn={horn} hlidrun={hlidrun} min={min} max={max} simavidd={simavidd} />
+      <Vel horn={horn} hlidrun={hlidrun} min={min} max={max} simavidd={simavidd} maela={maela} />
       <Ljomi styrkur={ljomi} throskuldur={1} />
     </Canvas>
   )

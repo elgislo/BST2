@@ -60,8 +60,12 @@ function Eitlurnar({ e }: { e: MutableRefObject<number> }) {
 function Eltir({ s, mark, e, til }: { s: MutableRefObject<Stada>; mark: Partial<Stada>; e: MutableRefObject<number>; til: number }) { useFrame((_, dt) => { elta(s.current, { ...HVILD, ...mark }, Math.min(1, dt * 5)); e.current += (til - e.current) * Math.min(1, dt * 5) }); return null }
 
 type Radd = 'rodd' | 'ondun'
-export default function Bilun({ ramma }: { ramma: Rammi }) {
-  const [syn, setSyn0] = useState<Syn>(() => undirslod(SYNIR.map((x) => x[0]), 'kaefi')), [cpap, setCpap] = useState(false), [hvar, setHvar] = useState<Hvar>('fast'), [p, setP] = useState(0.8), [radd, setRadd] = useState<Radd>('rodd'), [hljod, setHljod] = useState(false)
+const val = (...s: Syn[]) => SYNIR.filter((x) => s.includes(x[0])) as unknown as [Syn, string][]
+const MUNNUR = val('kaefi', 'eitlur'), RODD = val('hnutar', 'lomun', 'krabb', 'hlutur')
+export const Munnbilun = ({ ramma }: { ramma: Rammi }) => <Bilun ramma={ramma} synir={MUNNUR} />
+export const Raddbilun = ({ ramma }: { ramma: Rammi }) => <Bilun ramma={ramma} synir={RODD} />
+function Bilun({ ramma, synir }: { ramma: Rammi; synir: [Syn, string][] }) {
+  const [syn, setSyn0] = useState<Syn>(() => undirslod(synir.map((x) => x[0]), synir[0][0])), [cpap, setCpap] = useState(false), [hvar, setHvar] = useState<Hvar>('fast'), [p, setP] = useState(0.8), [radd, setRadd] = useState<Radd>('rodd'), [hljod, setHljod] = useState(false)
   const s = useRef(nyStada()), sv = useRef<Svefn>({ o2: 0.92, co2: 0.4, lok: 0, t: 0, hle: false, rask: 0 }), tt = useRef(0), thr = useRef(0), e = useRef(0.8), b = useRef(nyBond()), r = useRef<Rodd | null>(null)
   const setSyn = (x: Syn) => { setSyn0(x); setP(0.8); setHvar('fast'); setRadd('rodd'); setHljod(false); setCpap(false); s.current = nyStada(); sv.current = { o2: 0.92, co2: 0.4, lok: 0, t: 0, hle: false, rask: 0 } }
   const band = syn === 'hnutar' || syn === 'lomun' || syn === 'krabb', titrar = band && radd === 'rodd', hasi = syn === 'lomun' ? 0.55 : syn === 'hnutar' ? 0.35 * p : 0.6 * p, munnur = syn === 'eitlur' && p > 0.6
@@ -84,7 +88,7 @@ export default function Bilun({ ramma }: { ramma: Rammi }) {
     krabb: <><h2>{p < 0.15 ? 'Heil raddbönd' : 'Æxli á raddbandinu'}</h2><Mal>{p < 0.15 ? <>Bandið er slétt og titrar frjálst. <H b="Gr 1065" /></> : <>Æxlið stífir bandið svo það titrar illa. Hæsin kemur því snemma og um 90% þessara æxla finnast áður en þau fara út fyrir barkakýlið. <H b="Ro 514" /></>}</Mal><Sledi n="Stærð æxlis" v={p} set={setP} />{hnappar}
       <Mal className="smatt">Nær allir sem veikjast hafa reykt. Um 95% eru flöguþekjukrabbamein. <H b="Ro 514" /></Mal></>,
   }
-  return <Leiksvid {...ramma} lykill={`${syn}${cpap}${hvar}${radd}`} blad={<><Takkar merki="Vandi" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{B[syn]}</>}>
+  return <Leiksvid {...ramma} lykill={`${syn}${cpap}${hvar}${radd}`} blad={<><Takkar merki="Vandi" kostir={synir} gildi={syn} velja={setSyn} />{B[syn]}</>}>
     <Strigi key={band ? 'band' : 'snid'} horn={band ? ROP : HORN} hlidrun={band ? 0.12 : 0.145} min={5} max={90} ljomi={0.2} lysing={SYNIR.find((x) => x[0] === syn)![1]}><Suspense fallback={null}>
       {band ? <group scale={KV}><Fylgja s={b} mark={mark} /><Raddbond s={b}><Andi s={b} att={() => 0.35} magn={() => (titrar ? 0.5 + 0.4 * hasi : 1)} />
         {syn === 'hnutar' && p > 0.2 && <Merki position={[0.06, 0.32, 0.1]} hlid={130} texti="Raddhnútur" flokkur="lina" />}{syn === 'lomun' && <Merki position={[-0.3, 0, 0.1]} hlid={-150} texti="Lamað raddband" flokkur="lina" />}{syn === 'krabb' && p > 0.2 && <Merki position={[-0.24, 0.3, 0.2]} hlid={-150} texti="Æxli" flokkur="lina" />}</Raddbond></group>

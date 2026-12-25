@@ -68,7 +68,7 @@ function nySpurning(sidast?: string): Spurning {
 
 export default function Hormonar({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('ferd')
-  const [kId, setK] = useState<string | null>(null)
+  const [kId, setK] = useState<string | null>(() => { const u = location.hash.split('/')[2]; return KIRTLAR.some((x) => x.id === u) ? u : null })
   const [hId, setH] = useState<string | null>(null)
   const [fasi, setFasi] = useState<Fasi>(0)
   const [komid, setKomid] = useState<Mark[]>([])

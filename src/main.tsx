@@ -8,7 +8,8 @@ import './svid/simi.css'
 import Forsida from './forsida/Forsida'
 import { raesaApp } from './heim/Uppsetning'
 import { ALLIR_KAFLAR } from './heim/kaflar'
-import { FLOKKAR, flokkurKafla } from './forsida/skipan'
+import { FLOKKAR } from './forsida/skipan'
+import { forsidustadur } from './svid/leid'
 import { SAEKJA } from './heim/forsott'
 import { Heimildagluggi } from './components/Smatt'
 import { Villuvorn } from './svid/Hledsla'
@@ -28,7 +29,7 @@ const UMBEINING: Record<string, string> = {
   spjold: 'upprifjun',
 }
 /** Síður sem hafa færst á milli kafla. */
-const FLUTT: Record<string, string> = { 'sjukdomar/adhd': 'heilkenni/adhd', ...Object.fromEntries(['afallastreita', 'aratta', 'gedhvorf', 'gedklofi', 'kvidi', 'lystarstol', 'svefnleysi', 'thunglyndi'].map((x) => [`sjukdomar/${x}`, `raskanir/${x}`])) }
+const FLUTT: Record<string, string> = { 'sjukdomar/adhd': 'heilkenni/adhd', ...Object.fromEntries(['barkakyli', 'roddin', 'talid'].map((x) => [`munnur/${x}`, `rodd/${x}`])), ...Object.fromEntries(['afallastreita', 'aratta', 'gedhvorf', 'gedklofi', 'kvidi', 'lystarstol', 'svefnleysi', 'thunglyndi'].map((x) => [`sjukdomar/${x}`, `raskanir/${x}`])) }
 const lesa = () => {
   // simi/ og forsida/ voru prufuslóðir útlitsins sem er nú alls staðar.
   const h = location.hash.replace(/^#\/?/, ''), s = h.replace(/^(simi|forsida)(\/|$)/, ''), ny = FLUTT[s] ?? (s !== h ? s : undefined)
@@ -60,7 +61,7 @@ function Sida() {
     if (slod === 'heimildir' && undir) requestAnimationFrame(() => { const e = document.getElementById(`heimild-${undir}`); e?.scrollIntoView({ block: 'center' }); e?.classList.add('bent') })
     else scrollTo(0, 0)
   }, [slod, undir])
-  const heim = useCallback(() => { location.hash = `/${flokkurKafla(slod) ?? ''}` }, [slod])
+  const heim = useCallback(() => { location.hash = `/${forsidustadur(slod)}` }, [slod])
   const S = SVID[slod]
   if (S) return <Villuvorn key={slod} heim={heim}><Suspense fallback={<div className="leiksvid"><p className="hledsla">Sæki kaflann</p></div>}><S heim={heim} /></Suspense></Villuvorn>
   if (FLIPAR[slod]) return <Lestur slod={slod} flipi={Number(undir) || 0} heim={heim} />
