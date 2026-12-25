@@ -3,7 +3,7 @@ import { HOFUD } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const loratadin: Lyfjagogn = {
-  id: 'loratadin', n: 'Lóratadín', efni: 'Lóratadín', flokkur: 'ondun', lina: 'Frjókornaofnæmi', litur: '#d4f06a', form: { forlyf: 'Lóratadín', virkt: 'Deslóratadín', ovirkt: 'Niðurbrotsefni' },
+  id: 'loratadin', n: 'Lóratadín', efni: 'Lóratadín', serheiti: ['Claritin'], flokkur: 'ondun', lina: 'Frjókornaofnæmi', litur: '#d4f06a', form: { forlyf: 'Lóratadín', virkt: 'Deslóratadín', ovirkt: 'Niðurbrotsefni' },
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Hratt inn í blóðið', x: 'Lyfið frásogast hratt úr smáþörmunum. Portæðin ber það svo beint til lifrarinnar.', b: '396', r: ['lordisp'], vegur: 'tharmar', fra: 'forlyf', til: 'forlyf', lif: SMA },

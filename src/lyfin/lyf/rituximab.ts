@@ -5,7 +5,7 @@ import type { Lyfjagogn } from '../gerd'
 const LYF = '#e07a9a', CD20 = '#e8d060', B = '#5a9fd0'
 
 export const rituximab: Lyfjagogn = {
-  id: 'rituximab', n: 'Rítúxímab', efni: 'Rítúxímab', flokkur: 'gigt', lina: 'Liðagigt, æðabólga og eitilkrabbamein', litur: LYF,
+  id: 'rituximab', n: 'Rítúxímab', efni: 'Rítúxímab', serheiti: ['MabThera', 'Rituxan'], flokkur: 'gigt', lina: 'Liðagigt, æðabólga og eitilkrabbamein', litur: LYF,
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Gefið hægt í æð', x: 'Lyfið er mótefni, stórt prótein sem maginn myndi melta. Við liðagigt eru oft gefnir tveir skammtar með tveggja vikna millibili.', b: 'RD 73, 727', r: ['rtxra'], vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Lyfið finnur flestar B-frumurnar í blóði, milta og eitlum.', ['rtxverk']),

@@ -3,7 +3,7 @@ import { HOFUD, ENNI, LAERI } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const diazepam: Lyfjagogn = {
-  id: 'diazepam', n: 'Díazepam', efni: 'Díazepam', flokkur: 'heili', lina: 'Kvíði, flog og vöðvakrampar', litur: '#7fd6ff', form: { virkt: 'Díazepam', ovirkt: 'Niðurbrotsefni' },
+  id: 'diazepam', n: 'Díazepam', efni: 'Díazepam', serheiti: ['Valium'], flokkur: 'heili', lina: 'Kvíði, flog og vöðvakrampar', litur: '#7fd6ff', form: { virkt: 'Díazepam', ovirkt: 'Niðurbrotsefni' },
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt frásogast', x: 'Á fastandi maga kemst nær allt lyfið hratt inn í blóðið. Matur getur tafið það.', r: ['diafras'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

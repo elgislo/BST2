@@ -3,7 +3,7 @@ import { KVID } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const omeprazol: Lyfjagogn = {
-  id: 'omeprazol', n: 'Ómeprazól', efni: 'Ómeprazól', flokkur: 'melting', lina: 'Magasár og bakflæði', litur: '#c48aff',
+  id: 'omeprazol', n: 'Ómeprazól', efni: 'Ómeprazól', serheiti: ['Losec', 'Prilosec'], flokkur: 'melting', lina: 'Magasár og bakflæði', litur: '#c48aff',
   ferd: [
     munnur('Hylkið er gleypt', 'Magasýra eyðileggur ómeprazól. Þess vegna er hjúpur um kornin svo þau leysist ekki upp í maganum.', ['adamiak']),
     { id: 'tharmar', n: 'Þarmar', h: 'Hjúpurinn leysist upp', x: 'Í þörmunum er sýran minni. Þar opnast hjúpurinn og lyfið frásogast út í blóðið. Það er enn óvirkt.', b: '467, 471', r: ['adamiak', 'shin08'], vegur: 'tharmar', fra: 'forlyf', til: 'forlyf', lif: SMA },

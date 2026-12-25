@@ -6,7 +6,7 @@ const LYF = '#4fd8ff', HORN = { fra: [0.8, 0.8, 14] as [number, number, number],
 const SAMAN = 'Samantekt á 30 rannsóknum. Fæstar höfðu lyfleysuhóp svo ekki er víst að allt sé lyfinu að kenna.'
 
 export const isotretinoin: Lyfjagogn = {
-  id: 'isotretinoin', n: 'Ísótretínóín', efni: 'Ísótretínóín', flokkur: 'hud', lina: 'Slæmar þrymlabólur', litur: LYF,
+  id: 'isotretinoin', n: 'Ísótretínóín', efni: 'Ísótretínóín', serheiti: ['Accutane'], flokkur: 'hud', lina: 'Slæmar þrymlabólur', litur: LYF,
   ferd: [
     munnur('Hylki með feitu efni', 'Ísótretínóín er náskylt A-vítamíni og leysist í fitu en ekki í vatni.', ['isosnun']),
     { id: 'tharmar', n: 'Þarmar', h: 'Fer inn með mat', x: 'Um 40% af lyfinu komast í blóðið þegar það er tekið með mat.', b: 'GG 1944', vegur: 'tharmar', fra: 'virkt', til: 'virkt', hlut: 0.4, lif: SMA },

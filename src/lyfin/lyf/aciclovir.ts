@@ -5,7 +5,7 @@ import { hjarta, munnur, SMA, THVAG } from '../gogn'
 const LYF = '#4fe0ff', NYRA: [number, number, number] = [0.75, 2.55, 0.1]
 
 export const aciclovir: Lyfjagogn = {
-  id: 'aciclovir', n: 'Aciclóvír', efni: 'Aciclóvír', flokkur: 'syking', lina: 'Frunsur, ristill og aðrar herpessýkingar', litur: LYF,
+  id: 'aciclovir', n: 'Aciclóvír', efni: 'Aciclóvír', serheiti: ['Zovirax'], flokkur: 'syking', lina: 'Frunsur, ristill og aðrar herpessýkingar', litur: LYF,
   ferd: [
     munnur('Lyfið er gleypt', 'Það er líka til sem krem og sem dreypi í æð.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Lítið kemst inn', x: 'Aðeins um 10 til 30% fara í blóðið. Valaciclóvír er forlyf sem ferja í þarminum tekur upp. Úr því fæst þrisvar til fimm sinnum meira.', b: 'GG 1597', r: ['acvfrasog'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', hlut: 0.3, lif: SMA },

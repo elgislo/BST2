@@ -3,7 +3,7 @@ import { hjarta, HJ, munnur, SMA, THVAG } from '../gogn'
 import type { Lyfjagogn } from '../gerd'
 
 export const ondansetron: Lyfjagogn = {
-  id: 'ondansetron', n: 'Ondansetrón', efni: 'Ondansetrón', flokkur: 'melting', lina: 'Ógleði og uppköst', litur: '#ffa8d0',
+  id: 'ondansetron', n: 'Ondansetrón', efni: 'Ondansetrón', serheiti: ['Zofran'], flokkur: 'melting', lina: 'Ógleði og uppköst', litur: '#ffa8d0',
   ferd: [
     munnur('Taflan er gleypt', 'Það er líka til sem tafla sem leysist upp á tungunni og í æð.', ['ondborn', 'ondlyfja']),
     { id: 'tharmar', n: 'Þarmar', h: 'Allt frásogast hratt', x: 'Lyfið er í hámarki í blóði eftir hálfan til tvo tíma. Þess vegna er það gefið áður en ógleðin á að koma.', r: ['ondlyfja'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

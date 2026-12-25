@@ -4,7 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 const LYF = '#6fe0c0', PYR = '#5aa8ff', PUR = '#ffb45a'
 
 export const leflunomid: Lyfjagogn = {
-  id: 'leflunomid', n: 'Leflúnómíð', efni: 'Leflúnómíð', flokkur: 'gigt', lina: 'Liðagigt og sóragigt', litur: LYF,
+  id: 'leflunomid', n: 'Leflúnómíð', efni: 'Leflúnómíð', serheiti: ['Arava'], flokkur: 'gigt', lina: 'Liðagigt og sóragigt', litur: LYF,
   ferd: [
     munnur('Taflan er gleypt', 'Leflúnómíð er forlyf. Það verkar varla fyrr en líkaminn hefur breytt því.', ['lefyfir']),
     { id: 'tharmar', n: 'Þarmar og lifur', h: 'Lyfið verður virkt', x: 'Nær allt breytist í teríflúnómíð í þarmavegg og lifur. Teríflúnómíð er líka selt sem lyf við MS.', r: ['lefkin', 'lefyfir', 'lefms'], vegur: 'tharmar', fra: 'forlyf', til: 'virkt', lif: [...SMA, 'lifur'] },

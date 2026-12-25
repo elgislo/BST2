@@ -5,7 +5,7 @@ import type { Lyfjagogn } from '../gerd'
 const LYF = '#58c8d8', IL6 = '#e05a7a', CRP = '#ffb04a'
 
 export const tosilizumab: Lyfjagogn = {
-  id: 'tosilizumab', n: 'Tósílízúmab', efni: 'Tósílízúmab', flokkur: 'gigt', lina: 'Liðagigt, barnagigt og risafrumuæðabólga', litur: LYF,
+  id: 'tosilizumab', n: 'Tósílízúmab', efni: 'Tósílízúmab', serheiti: ['RoActemra', 'Actemra'], flokkur: 'gigt', lina: 'Liðagigt, barnagigt og risafrumuæðabólga', litur: LYF,
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Sprautað undir húðina', x: 'Lyfið er mótefni, stórt prótein sem maginn myndi melta. Það er líka gefið beint í æð, þá á fjögurra vikna fresti.', b: 'RD 73, 74, 355', r: ['tczsubq'], vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Mest er af lyfinu í blóði 2 til 3 dögum eftir sprautu. Um 80% skammtsins skila sér.', ['tczkin', 'tczsubq']),

@@ -6,7 +6,7 @@ const LYF = '#4fd8ff', HORN = { fra: [0.8, 0.8, 14] as [number, number, number],
 const FIT = '2.027 konur með samfallinn hryggjarlið og lága beinþéttni, í þrjú ár.'
 
 export const alendronat: Lyfjagogn = {
-  id: 'alendronat', n: 'Alendrónat', efni: 'Alendrónat', flokkur: 'gigt', lina: 'Beinþynning', litur: LYF,
+  id: 'alendronat', n: 'Alendrónat', efni: 'Alendrónat', serheiti: ['Fosamax'], flokkur: 'gigt', lina: 'Beinþynning', litur: LYF,
   ferd: [
     munnur('Tafla sem þarf að komast hratt niður', 'Taflan ertir slímhúðina í vélindanu ef hún situr þar föst.', ['alevel']),
     { id: 'tharmar', n: 'Þarmar', h: 'Mjög lítið kemst inn', x: 'Minna en 1% fer í blóðið. Með mat fer enn minna, því lyfið festist við kalsíum í fæðunni.', b: 'GG 1294, 1296', r: ['alekin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', hlut: 0.1, lif: SMA },

@@ -6,7 +6,7 @@ const NIR = '#35dba0', RIT = '#ffb02a', HORN = { fra: [0.8, 0.8, 14] as [number,
 const HR = '2.246 óbólusettir fullorðnir í áhættuhópi, í fimm daga.'
 
 export const nirmatrelvir: Lyfjagogn = {
-  id: 'nirmatrelvir', n: 'Nirmatrelvír og rítónavír', efni: 'Nirmatrelvír og rítónavír', flokkur: 'syking', lina: 'COVID-19', litur: NIR, heiti: 'Lyfin',
+  id: 'nirmatrelvir', n: 'Nirmatrelvír og rítónavír', efni: 'Nirmatrelvír og rítónavír', serheiti: ['Paxlovid'], flokkur: 'syking', lina: 'COVID-19', litur: NIR, heiti: 'Lyfin',
   ferd: [
     munnur('Tvö lyf tekin saman', 'Nirmatrelvír vinnur á veirunni. Rítónavír er með til að hitt lyfið endist lengur.', ['nirkin']),
     { id: 'tharmar', n: 'Þarmar', h: 'Fara inn í blóðið úr þörmunum', x: 'Mest er af nirmatrelvíri í blóðinu um þremur tímum eftir að það er tekið.', r: ['nirkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

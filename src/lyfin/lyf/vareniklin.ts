@@ -5,7 +5,7 @@ import type { Lyfjagogn } from '../gerd'
 const LYF = '#5fdcb0', NIK = '#ffd24a', JON = '#7fb8ff', DOP = '#ff9ad0', HORN = { fra: [1.2, 1.2, 14.5] as [number, number, number], a: [0.4, 0, 0] as [number, number, number] }
 
 export const vareniklin: Lyfjagogn = {
-  id: 'vareniklin', n: 'Vareniklín', efni: 'Vareniklín', flokkur: 'heili', lina: 'Að hætta að reykja', litur: LYF,
+  id: 'vareniklin', n: 'Vareniklín', efni: 'Vareniklín', serheiti: ['Champix', 'Chantix'], flokkur: 'heili', lina: 'Að hætta að reykja', litur: LYF,
   ferd: [
     munnur('Tafla sem er gleypt', 'Matur breytir engu um hve mikið af lyfinu kemst í blóðið.', ['varyfir']),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst í blóðið', x: 'Magnið í blóðinu er mest 3 til 4 klukkustundum eftir að taflan er tekin.', b: 'GG 1987', r: ['varyfir'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

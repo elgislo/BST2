@@ -3,7 +3,7 @@ import type { Lyfjagogn } from '../gerd'
 import { HJ, hjarta, munnur, SMA, THVAG } from '../gogn'
 
 export const ibufen: Lyfjagogn = {
-  id: 'ibufen', n: 'Íbúfen', efni: 'Íbúprófen', flokkur: 'verkir', lina: 'Verkir, bólga og hiti', litur: '#ff7a9a',
+  id: 'ibufen', n: 'Íbúfen', efni: 'Íbúprófen', serheiti: ['Advil'], flokkur: 'verkir', lina: 'Verkir, bólga og hiti', litur: '#ff7a9a',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Hröð upptaka', x: 'Íbúprófen frásogast hratt og nær allt skilar sér í blóðið. Þaðan fer það um portæð til lifrar.', b: '396', r: ['davies98'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

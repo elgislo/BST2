@@ -3,7 +3,7 @@ import { KVID, LAERI } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const atorvastatin: Lyfjagogn = {
-  id: 'atorvastatin', n: 'Atorvastatín', efni: 'Atorvastatín', flokkur: 'hjarta', lina: 'Kólesteról í blóði', litur: '#ffb14a',
+  id: 'atorvastatin', n: 'Atorvastatín', efni: 'Atorvastatín', serheiti: ['Lipitor'], flokkur: 'hjarta', lina: 'Kólesteról í blóði', litur: '#ffb14a',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Allt frásogast, ekki allt kemst áfram', x: 'Atorvastatín frásogast nær allt úr þörmunum. En ensímið CYP3A4 er líka í þarmaveggnum og brýtur hluta lyfsins niður strax þar.', r: ['lennernas'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -6,7 +6,7 @@ const LYF = '#4aa8ff', HORN = { fra: [0.8, 0.8, 14] as [number, number, number],
 const IBIS = '7.154 konur í aukinni hættu á brjóstakrabbameini. Lyfið var tekið í fimm ár og fylgst með í 16 ár.'
 
 export const tamoxifen: Lyfjagogn = {
-  id: 'tamoxifen', n: 'Tamoxífen', efni: 'Tamoxífen', flokkur: 'krabbi', lina: 'Brjóstakrabbamein með estrógenviðtaka', litur: LYF,
+  id: 'tamoxifen', n: 'Tamoxífen', efni: 'Tamoxífen', serheiti: ['Nolvadex'], flokkur: 'krabbi', lina: 'Brjóstakrabbamein með estrógenviðtaka', litur: LYF,
   ferd: [
     munnur('Tafla einu sinni á dag', 'Lyfið er tekið í mörg ár, oftast eftir að meinið hefur verið fjarlægt með skurðaðgerð.', ['br_tamox']),
     { id: 'tharmar', n: 'Þarmar', h: 'Fer vel inn í blóðið', x: 'Mest er af lyfinu í blóðinu 3 til 7 klukkustundum eftir töku.', b: 'GG 1757', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

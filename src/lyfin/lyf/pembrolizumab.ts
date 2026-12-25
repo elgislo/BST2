@@ -6,7 +6,7 @@ const HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] a
 const HOP = '969 manns eftir skurðaðgerð á sortuæxli. Helmingurinn fékk lyfið í allt að eitt ár.'
 
 export const pembrolizumab: Lyfjagogn = {
-  id: 'pembrolizumab', n: 'Pembrólízúmab', efni: 'Pembrólízúmab', flokkur: 'krabbi', lina: 'Sortuæxli, lungnakrabbamein og fleiri krabbamein', litur: LYF,
+  id: 'pembrolizumab', n: 'Pembrólízúmab', efni: 'Pembrólízúmab', serheiti: ['Keytruda'], flokkur: 'krabbi', lina: 'Sortuæxli, lungnakrabbamein og fleiri krabbamein', litur: LYF,
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Gefið hægt í æð', x: 'Lyfið er mótefni, stórt prótein sem maginn myndi melta. Í rannsóknum var það oftast gefið á þriggja vikna fresti.', b: 'RD 72', r: ['pemauk'], vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Mótefnið er lengi í blóðinu og síast hægt út í vefina.', ['pempk']),

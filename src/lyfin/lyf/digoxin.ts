@@ -3,7 +3,7 @@ import { HOFUD, KVID } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const digoxin: Lyfjagogn = {
-  id: 'digoxin', n: 'Dígoxín', efni: 'Dígoxín', flokkur: 'hjarta', lina: 'Hjartabilun og gáttatif', litur: '#ff7ad9',
+  id: 'digoxin', n: 'Dígoxín', efni: 'Dígoxín', serheiti: ['Lanoxin'], flokkur: 'hjarta', lina: 'Hjartabilun og gáttatif', litur: '#ff7ad9',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Mest kemst í gegn', x: 'Um 70 til 80% frásogast, mest efst í smáþörmum. Dælur í þarmaveggnum ýta hluta af lyfinu aftur út. Hjá sumum breyta þarmabakteríur því í óvirkt efni.', r: ['dighvarf', 'digpgp', 'digorverur'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

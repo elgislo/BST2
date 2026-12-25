@@ -3,7 +3,7 @@ import { HOFUD, LAERI } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const furosemid: Lyfjagogn = {
-  id: 'furosemid', n: 'Fúrósemíð', efni: 'Fúrósemíð', flokkur: 'hjarta', lina: 'Bjúgur og hjartabilun', litur: '#ffd24a',
+  id: 'furosemid', n: 'Fúrósemíð', efni: 'Fúrósemíð', serheiti: ['Lasix'], flokkur: 'hjarta', lina: 'Bjúgur og hjartabilun', litur: '#ffd24a',
   ferd: [
     munnur('Taflan er gleypt', 'Lyfið er líka gefið beint í æð þegar mikið liggur á.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Misjafnt hve mikið nýtist', x: 'Að meðaltali kemst um helmingur af töflunni í blóðið. Það er mjög breytilegt milli manna. Bjúgur í þarmaveggnum hægir líka á.', r: ['jcmdiu'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

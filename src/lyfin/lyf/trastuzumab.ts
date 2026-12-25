@@ -6,7 +6,7 @@ const HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] a
 const HERA = 'Konur með HER2-jákvætt brjóstakrabbamein sem fengu lyfið í eitt ár eftir aðra meðferð.'
 
 export const trastuzumab: Lyfjagogn = {
-  id: 'trastuzumab', n: 'Trastúzúmab', efni: 'Trastúzúmab', flokkur: 'krabbi', lina: 'Brjóstakrabbamein með HER2', litur: LYF,
+  id: 'trastuzumab', n: 'Trastúzúmab', efni: 'Trastúzúmab', serheiti: ['Herceptin'], flokkur: 'krabbi', lina: 'Brjóstakrabbamein með HER2', litur: LYF,
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Gefið hægt í æð', x: 'Lyfið er mótefni, stórt prótein sem maginn myndi melta. Það er oft gefið á þriggja vikna fresti.', b: 'GG 1737; RD 72', r: ['trzhera'], vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Mótefnið er lengi í blóðinu og síast hægt út í vefina.', ['trzpk']),

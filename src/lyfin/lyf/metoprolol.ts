@@ -5,7 +5,7 @@ import type { Lyfjagogn } from '../gerd'
 const BETA = 'Fólk með hjartabilun í 9 rannsóknum á betablokkum. Myndin sýnir þá sem bætast við miðað við lyfleysu.'
 
 export const metoprolol: Lyfjagogn = {
-  id: 'metoprolol', n: 'Metóprólól', efni: 'Metóprólól', flokkur: 'hjarta', lina: 'Háþrýstingur og hjartabilun', litur: '#5ff0c8',
+  id: 'metoprolol', n: 'Metóprólól', efni: 'Metóprólól', serheiti: ['Seloken', 'Lopressor'], flokkur: 'hjarta', lina: 'Háþrýstingur og hjartabilun', litur: '#5ff0c8',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Næstum allt frásogast', x: 'Lyfið kemst hratt og nær allt úr þörmunum yfir í blóðið og fer svo beint til lifrarinnar.', b: '396', r: ['metocyp'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

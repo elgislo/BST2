@@ -6,7 +6,7 @@ const LYF = '#4fd88a', ACH = '#ffd24a'
 const SAMAN = 'Fólk með langvinna lungnateppu, úr 35 rannsóknum. 12.929 á lyfinu og 11.626 á lyfleysu.'
 
 export const tiotropium: Lyfjagogn = {
-  id: 'tiotropium', n: 'Tíótrópíum', efni: 'Tíótrópíum', flokkur: 'ondun', lina: 'Langvinn lungnateppa og astmi', litur: LYF,
+  id: 'tiotropium', n: 'Tíótrópíum', efni: 'Tíótrópíum', serheiti: ['Spiriva'], flokkur: 'ondun', lina: 'Langvinn lungnateppa og astmi', litur: LYF,
   ferd: [
     { id: 'lungu', n: 'Lungu', h: 'Andað beint á staðinn', x: 'Um fimmtungur af duftinu nær lungunum. Hitt lendir í munni og koki.', r: ['tiopk'], vegur: 'loft', fra: 'virkt', til: 'virkt', lif: ['barki', 'lungu'] },
     { id: 'tharmar', n: 'Þarmar', h: 'Hitt er gleypt en nýtist lítið', x: 'Sameindin er hlaðin og kemst illa gegnum frumuhimnur. Lítið fer því úr þörmum í blóðið.', b: 'GG 230; RD 377', r: ['tiopk'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', hlut: 0.9, lif: SMA },

@@ -6,7 +6,7 @@ const LYF = '#4f8dff', NO = '#ff8a5c', CG = '#ffd84a'
 const ALLIR = 'Karlar með ristruflun í 67 rannsóknum. 6.207 á algengasta upphafsskammti og 6.602 á lyfleysu.'
 
 export const sildenafil: Lyfjagogn = {
-  id: 'sildenafil', n: 'Síldenafíl', efni: 'Síldenafíl', flokkur: 'hjarta', lina: 'Ristruflun og háþrýstingur í lungnaslagæðum', litur: LYF,
+  id: 'sildenafil', n: 'Síldenafíl', efni: 'Síldenafíl', serheiti: ['Viagra', 'Revatio'], flokkur: 'hjarta', lina: 'Ristruflun og háþrýstingur í lungnaslagæðum', litur: LYF,
   ferd: [
     munnur('Taflan er gleypt', 'Virka efnið er tilbúið. Líkaminn þarf ekki að breyta því fyrst.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Matur tefur fyrir', x: 'Eftir máltíð kemur hámarkið um klukkutíma síðar og er þriðjungi lægra.', r: ['silkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

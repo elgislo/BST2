@@ -7,7 +7,7 @@ const HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] a
 const CURE = '12.562 með bráðan kransæðasjúkdóm. Allir tóku líka magnýl. Þeir voru á lyfinu í 3 til 12 mánuði.'
 
 export const klopidogrel: Lyfjagogn = {
-  id: 'klopidogrel', n: 'Klópídógrel', efni: 'Klópídógrel', flokkur: 'hjarta', lina: 'Varnar blóðtappa í slagæðum', litur: LYF,
+  id: 'klopidogrel', n: 'Klópídógrel', efni: 'Klópídógrel', serheiti: ['Plavix'], flokkur: 'hjarta', lina: 'Varnar blóðtappa í slagæðum', litur: LYF,
   form: { forlyf: 'Klópídógrel', virkt: 'Virka umbrotsefnið' },
   ferd: [
     munnur('Tafla einu sinni á dag', 'Taflan geymir forlyf. Það gerir ekkert fyrr en lifrin hefur breytt því.', ['klokes']),

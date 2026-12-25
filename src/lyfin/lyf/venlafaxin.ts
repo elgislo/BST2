@@ -20,7 +20,7 @@ const VAKA: Braut = {
 }
 
 export const venlafaxin: Lyfjagogn = {
-  id: 'venlafaxin', n: 'Venlafaxín', efni: 'Venlafaxín', flokkur: 'heili', lina: 'Þunglyndi og kvíði', litur: '#ff6f91',
+  id: 'venlafaxin', n: 'Venlafaxín', efni: 'Venlafaxín', serheiti: ['Effexor'], flokkur: 'heili', lina: 'Þunglyndi og kvíði', litur: '#ff6f91',
   ferd: [
     munnur('Hylki eða tafla', 'Lyfið er oftast í forðahylki sem losar það hægt. Þá verður ógleðin minni.', ['rdvenla']),
     { id: 'tharmar', n: 'Þarmar', h: 'Forðinn tæmist smám saman', x: 'Úr venjulegri töflu er mest af lyfinu í blóði eftir um 2 tíma. Forðahylkið dreifir upptökunni yfir daginn.', r: ['ggvenkin', 'rdvenla'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

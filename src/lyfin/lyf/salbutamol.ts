@@ -3,7 +3,7 @@ import { HOFUD } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const salbutamol: Lyfjagogn = {
-  id: 'salbutamol', n: 'Salbútamól', efni: 'Salbútamól', flokkur: 'ondun', lina: 'Astmi', litur: '#5ff0e0',
+  id: 'salbutamol', n: 'Salbútamól', efni: 'Salbútamól', serheiti: ['Ventolin'], flokkur: 'ondun', lina: 'Astmi', litur: '#5ff0e0',
   ferd: [
     { id: 'lungu', n: 'Lungu', h: 'Andað beint á staðinn', x: 'Lyfið fer með loftinu niður barkann og út í berkjurnar. Aðeins 10 til 20% af skammtinum komast alla leið. Mest af hinu lendir í hálsinum.', b: '435', r: ['lipworth'], vegur: 'loft', fra: 'virkt', til: 'virkt', lif: ['barki', 'lungu'] },
     { id: 'tharmar', n: 'Þarmar', h: 'Hitt er gleypt', x: 'Um 60 til 80% lenda í hálsinum og eru gleypt. Sá hluti fer sömu leið og matur.', r: ['lipworth'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

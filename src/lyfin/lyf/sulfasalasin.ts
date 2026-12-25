@@ -5,7 +5,7 @@ import type { Lyfjagogn } from '../gerd'
 const SP = '#4aa8ff', ASA = '#ffae3a', DIGUR = ['botnristill', 'risristill', 'thverristill', 'fallristill']
 
 export const sulfasalasin: Lyfjagogn = {
-  id: 'sulfasalasin', n: 'Súlfasalasín', efni: 'Súlfasalasín', flokkur: 'gigt', lina: 'Liðagigt og sáraristilbólga', litur: ASA,
+  id: 'sulfasalasin', n: 'Súlfasalasín', efni: 'Súlfasalasín', serheiti: ['Salazopyrin', 'Azulfidine'], flokkur: 'gigt', lina: 'Liðagigt og sáraristilbólga', litur: ASA,
   ferd: [
     munnur('Taflan er gleypt', 'Lyfið er tvö efni fest saman: súlfapýridín, sem er súlfalyf, og 5-ASA, sem er skylt aspiríni.', ['goodman', 'rangdale']),
     { id: 'tharmar', n: 'Þarmar', h: 'Fer að mestu fram hjá', x: 'Aðeins um 3 til 12% komast heil í blóðið. Hitt heldur áfram niður í ristil.', b: 'GG 1355', r: ['sszklotz'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: ['asgorn', 'dausgorn'] },

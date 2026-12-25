@@ -3,7 +3,7 @@ import { hjarta, munnur, SMA, THVAG } from '../gogn'
 import type { Lyfjagogn } from '../gerd'
 
 export const famotidin: Lyfjagogn = {
-  id: 'famotidin', n: 'Famótidín', efni: 'Famótidín', flokkur: 'melting', lina: 'Brjóstsviði og magasár', litur: '#8fd6ff',
+  id: 'famotidin', n: 'Famótidín', efni: 'Famótidín', serheiti: ['Pepcid'], flokkur: 'melting', lina: 'Brjóstsviði og magasár', litur: '#8fd6ff',
   ferd: [
     munnur('Taflan er gleypt', 'Lyfið verkar ekki beint á sýruna í maganum. Það þarf fyrst að komast út í blóðið.', ['famkin', 'fampar']),
     { id: 'tharmar', n: 'Þarmar', h: 'Tæpur helmingur kemst inn', x: 'Um 40 til 50% af lyfinu frásogast. Mest er í blóðinu eftir 2 til 4 tíma.', r: ['famkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', hlut: 0.5, lif: SMA },

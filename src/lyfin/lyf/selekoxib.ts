@@ -5,7 +5,7 @@ import { HJ, hjarta, munnur, SMA, THVAG } from '../gogn'
 const LYF = '#ff7a9a'
 
 export const selekoxib: Lyfjagogn = {
-  id: 'selekoxib', n: 'Selekoxíb', efni: 'Selekoxíb', flokkur: 'gigt', lina: 'Verkir og bólga í liðum', litur: LYF,
+  id: 'selekoxib', n: 'Selekoxíb', efni: 'Selekoxíb', serheiti: ['Celebrex'], flokkur: 'gigt', lina: 'Verkir og bólga í liðum', litur: LYF,
   ferd: [
     munnur('Hylkið er gleypt', 'Lyfið er í sama flokki og íbúprófen, bólgueyðandi lyf sem eru ekki sterar. Það var hannað til að hlífa maganum.', ['selbygg', 'selkin']),
     { id: 'tharmar', n: 'Þarmar', h: 'Mest í blóði eftir 2 til 4 tíma', x: 'Upptakan er í meðallagi hröð. Ekki er vitað hve stór hluti kemst inn í blóðið.', b: 'GG 991', r: ['selkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

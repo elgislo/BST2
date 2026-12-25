@@ -6,7 +6,7 @@ const LYF = '#ffd23a', JON = '#cfd8e6', MR = '#ff6a5a', TA = '#7fe08a', TP = '#3
 const LANGT = 'Fólk með ýmsa langvinna kvilla sem tók lyfið í að minnsta kosti sex mánuði.', HUD: [number, number, number] = [-0.75, 4.35, 0.75]
 
 export const doxycyklin: Lyfjagogn = {
-  id: 'doxycyklin', n: 'Doxýcýklín', efni: 'Doxýcýklín', flokkur: 'syking', lina: 'Klamydía, Lyme-sjúkdómur og lungnabólga', litur: LYF,
+  id: 'doxycyklin', n: 'Doxýcýklín', efni: 'Doxýcýklín', serheiti: ['Vibramycin'], flokkur: 'syking', lina: 'Klamydía, Lyme-sjúkdómur og lungnabólga', litur: LYF,
   ferd: [
     munnur('Lyfið er gleypt', 'Vélindað ýtir því niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt fer í blóðið', x: 'Um 95% frásogast í maga og efst í smáþörmum. Járn og sýrubindandi lyf geta þó haldið því eftir í þarminum.', b: 'GG 1523', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

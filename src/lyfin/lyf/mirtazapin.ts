@@ -20,7 +20,7 @@ const NORA: Braut = {
 }
 
 export const mirtazapin: Lyfjagogn = {
-  id: 'mirtazapin', n: 'Mirtazapín', efni: 'Mirtazapín', flokkur: 'heili', lina: 'Þunglyndi', litur: LYF,
+  id: 'mirtazapin', n: 'Mirtazapín', efni: 'Mirtazapín', serheiti: ['Remeron'], flokkur: 'heili', lina: 'Þunglyndi', litur: LYF,
   ferd: [
     munnur('Tekið að kvöldi', 'Sumar töflur leysast upp á tungunni. Flestir taka lyfið fyrir svefninn því það sljóvgar.', ['mirpet']),
     { id: 'tharmar', n: 'Þarmar', h: 'Hröð upptaka', x: 'Mest er af lyfinu í blóði innan 2 tíma. Matur breytir litlu.', r: ['mirkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

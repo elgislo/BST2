@@ -6,7 +6,7 @@ const LYF = '#5fd0ff', OPI = '#ffc23d', MU = '#7f8fe0'
 const HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] as [number, number, number] }
 
 export const naloxon: Lyfjagogn = {
-  id: 'naloxon', n: 'Naloxón', efni: 'Naloxón', flokkur: 'verkir', lina: 'Ofskömmtun ópíóíða', litur: LYF,
+  id: 'naloxon', n: 'Naloxón', efni: 'Naloxón', serheiti: ['Narcan'], flokkur: 'verkir', lina: 'Ofskömmtun ópíóíða', litur: LYF,
   ferd: [
     { id: 'nef', n: 'Nef', h: 'Úði í nef eða sprauta', x: 'Lyfið fer í gegnum slímhúðina og beint í blóðið. Taflan dugar ekki, því lifrin eyðir nær öllu áður en það nær út í líkamann.', b: 'Go 539; GG 512', r: ['nallyfh'], vegur: 'nef', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Þaðan er stutt til heilans.'),

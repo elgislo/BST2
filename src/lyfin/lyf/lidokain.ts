@@ -3,7 +3,7 @@ import { HJ, THVAG } from '../gogn'
 import type { Lyfjagogn } from '../gerd'
 
 export const lidokain: Lyfjagogn = {
-  id: 'lidokain', n: 'Lídókaín', efni: 'Lídókaín', flokkur: 'verkir', lina: 'Staðdeyfing', litur: '#5fe0c8', stadbundid: 'Lyfið virkar þar sem það er sett',
+  id: 'lidokain', n: 'Lídókaín', efni: 'Lídókaín', serheiti: ['Xylocaine'], flokkur: 'verkir', lina: 'Staðdeyfing', litur: '#5fe0c8', stadbundid: 'Lyfið virkar þar sem það er sett',
   ferd: [
     { id: 'stunga', n: 'Stungustaður', h: 'Sett beint að tauginni', x: 'Lyfinu er oft sprautað þar sem á að deyfa. Það er líka til sem krem, gel, úði og plástur. Blóðið þarf ekki að flytja það á staðinn.', b: 'GG 572, 575; Go 994', vegur: 'handleggur', merki: 'Stungustaður', fra: 'virkt', til: 'virkt', lif: [] },
     { id: 'hjarta', n: 'Blóðrás', h: 'Blóðið tekur lyfið burt', x: 'Þá dvínar deyfingin. Lungun taka til sín mikið af lyfinu þegar það fer þar um og halda aftur af toppnum í blóðinu.', b: 'Go 995, 996', vegur: 'hjarta', fra: 'virkt', til: 'virkt', lif: ['hjarta', 'lungu'] },

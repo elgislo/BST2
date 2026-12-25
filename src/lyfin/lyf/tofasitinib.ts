@@ -5,7 +5,7 @@ import type { Lyfjagogn } from '../gerd'
 const LYF = '#ff9a5a', IL2 = '#4fb878', FOS = '#ffe070', DIGUR = ['risristill', 'thverristill', 'fallristill']
 
 export const tofasitinib: Lyfjagogn = {
-  id: 'tofasitinib', n: 'Tófasítíníb', efni: 'Tófasítíníb', flokkur: 'gigt', lina: 'Liðagigt, sóragigt og sáraristilbólga', litur: LYF,
+  id: 'tofasitinib', n: 'Tófasítíníb', efni: 'Tófasítíníb', serheiti: ['Xeljanz'], flokkur: 'gigt', lina: 'Liðagigt, sóragigt og sáraristilbólga', litur: LYF,
   ferd: [
     munnur('Taflan er gleypt', 'Þetta er lítil sameind sem kemst inn í frumur. Stóru gigtarlyfin eru prótein og þeim þarf að sprauta.', ['tofkin', 'adabygg']),
     { id: 'tharmar', n: 'Þarmar', h: 'Kemst hratt í blóðið', x: 'Mest er af lyfinu í blóðinu eftir um klukkustund.', r: ['tofkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

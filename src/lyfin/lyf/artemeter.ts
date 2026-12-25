@@ -5,7 +5,7 @@ import { HJ, hjarta, munnur, SMA } from '../gogn'
 const LYF = '#b4e83c', HEILI: [number, number, number] = [0.05, 7.4, 0.6], MILTA: [number, number, number] = [0.95, 2.75, 0.2]
 
 export const artemeter: Lyfjagogn = {
-  id: 'artemeter', n: 'Artemeter', efni: 'Artemeter með lúmefantríni', flokkur: 'syking', lina: 'Malaría', litur: LYF,
+  id: 'artemeter', n: 'Artemeter', efni: 'Artemeter með lúmefantríni', serheiti: ['Coartem', 'Riamet'], flokkur: 'syking', lina: 'Malaría', litur: LYF,
   ferd: [
     munnur('Tvö lyf í einni töflu', 'Artemeter er alltaf með öðru malaríulyfi, oftast lúmefantríni.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Fita hjálpar lyfjunum inn', x: 'Bæði leysast í fitu. Með sojamjólk fór fimm sinnum meira af lúmefantríni í blóðið en á fastandi maga.', b: 'GG 1389, 1395', r: ['artfita'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

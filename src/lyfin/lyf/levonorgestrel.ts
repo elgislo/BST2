@@ -6,7 +6,7 @@ const LYF = '#6fe0d0'
 const COCHRANE = 'Konur sem tóku levónorgestrel í samantekt Cochrane 2026. Enginn hópur fékk lyfleysu.'
 
 export const levonorgestrel: Lyfjagogn = {
-  id: 'levonorgestrel', n: 'Levónorgestrel', efni: 'Levónorgestrel', flokkur: 'hormon', lina: 'Neyðargetnaðarvörn', litur: LYF,
+  id: 'levonorgestrel', n: 'Levónorgestrel', efni: 'Levónorgestrel', serheiti: ['Plan B'], flokkur: 'hormon', lina: 'Neyðargetnaðarvörn', litur: LYF,
   ferd: [
     munnur('Ein tafla, eins fljótt og hægt er', 'Lyfið er tekið eftir óvarið kynlíf eða þegar önnur vörn brást. Það er ætlað innan 72 klukkustunda.', ['levwho', 'levdagar']),
     { id: 'tharmar', n: 'Þarmar', h: 'Inn í blóðið', x: 'Hormónið er fituleysanlegt og smýgur gegnum þarmavegginn.', r: ['prgpk'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

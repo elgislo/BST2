@@ -3,7 +3,7 @@ import { KVID } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const metformin: Lyfjagogn = {
-  id: 'metformin', n: 'Metformín', efni: 'Metformín', flokkur: 'hormon', lina: 'Sykursýki 2', litur: '#5fd0ff',
+  id: 'metformin', n: 'Metformín', efni: 'Metformín', serheiti: ['Glucophage'], flokkur: 'hormon', lina: 'Sykursýki 2', litur: '#5fd0ff',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Um helmingur kemst inn', x: 'Smáþarmarnir taka lyfið upp og um 55% af skammtinum ná út í blóðið. Afgangurinn verður eftir í þörmunum.', r: ['graham11'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

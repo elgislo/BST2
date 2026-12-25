@@ -6,7 +6,7 @@ const LYF = '#ffd24a', NA = '#ff9a5a', KA = '#b98aff', ALD = '#5fd8a0', BOD = '#
 const TOP = 'Fólk með hjartabilun, fylgt í um 3 ár. 1.722 fengu lyfið og 1.723 lyfleysu.', SAFA = 'Konur með þrymlabólur í 24 vikur. 201 fékk lyfið og 209 lyfleysu.'
 
 export const spironolakton: Lyfjagogn = {
-  id: 'spironolakton', n: 'Spírónólaktón', efni: 'Spírónólaktón', flokkur: 'hjarta', lina: 'Hjartabilun, bjúgur og háþrýstingur', litur: LYF,
+  id: 'spironolakton', n: 'Spírónólaktón', efni: 'Spírónólaktón', serheiti: ['Aldactone'], flokkur: 'hjarta', lina: 'Hjartabilun, bjúgur og háþrýstingur', litur: LYF,
   ferd: [
     munnur('Taflan er gleypt', 'Lyfið er forlyf að hluta. Lifrin býr til fleiri virk efni úr því.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Um 65% komast áfram', x: 'Lyfið frásogast aðeins að hluta.', b: 'GG 694', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

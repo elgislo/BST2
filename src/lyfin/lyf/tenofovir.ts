@@ -6,7 +6,7 @@ const TEN = '#35d07a', FTC = '#4aa8ff', RNA = '#e8485a', DNA = '#ff8a3c'
 const IPERGAY = '400 karlar og trans konur án HIV sem tóku lyfin í kringum kynlíf, í um 9 mánuði að miðgildi.'
 
 export const tenofovir: Lyfjagogn = {
-  id: 'tenofovir', n: 'Tenófóvír og emtrícítabín', efni: 'Tenófóvír og emtrícítabín', flokkur: 'syking', lina: 'HIV, meðferð og forvörn', litur: TEN, heiti: 'Lyfin',
+  id: 'tenofovir', n: 'Tenófóvír og emtrícítabín', efni: 'Tenófóvír og emtrícítabín', serheiti: ['Truvada'], flokkur: 'syking', lina: 'HIV, meðferð og forvörn', litur: TEN, heiti: 'Lyfin',
   ferd: [
     munnur('Tvö lyf í einni töflu', 'Bæði lyfin stöðva sama ensím í HIV. Þau eru notuð með fleiri lyfjum við HIV og ein og sér til að koma í veg fyrir smit.', ['tfvprep']),
     { id: 'tharmar', n: 'Þarmar', h: 'Tenófóvír þarf hjálp inn', x: 'Tenófóvír kemst illa inn og er því gefið sem forlyf sem klofnar fljótt. Um 25% þess ná í blóðið en 93% af emtrícítabíni.', b: 'GG 1630, 1637', vegur: 'tharmar', fra: 'forlyf', til: 'virkt', hlut: 0.9, lif: SMA },

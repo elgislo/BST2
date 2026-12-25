@@ -3,7 +3,7 @@ import { HOFUD, MAGI, ENNI } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const sumatriptan: Lyfjagogn = {
-  id: 'sumatriptan', n: 'Súmatriptan', efni: 'Súmatriptan', flokkur: 'heili', lina: 'Mígreni', litur: '#5fd0ff', form: { virkt: 'Súmatriptan', ovirkt: 'Niðurbrotsefni' },
+  id: 'sumatriptan', n: 'Súmatriptan', efni: 'Súmatriptan', serheiti: ['Imigran', 'Imitrex'], flokkur: 'heili', lina: 'Mígreni', litur: '#5fd0ff', form: { virkt: 'Súmatriptan', ovirkt: 'Niðurbrotsefni' },
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga. Í mígrenikasti tæmist maginn oft hægar og lyfið kemst þá seinna áfram.', ['sumhrad']),
     { id: 'tharmar', n: 'Þarmar', h: 'Hratt inn í blóðið', x: 'Lyfið frásogast hratt úr smáþörmunum. Portæðin ber það beint til lifrarinnar.', b: '396', r: ['sumkyn'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

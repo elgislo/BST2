@@ -6,7 +6,7 @@ const LYF = '#ff5fa8', LEU = '#c88cff', ARA = '#f0c04a', ASP = '#ff6a4a'
 const SKOLI = 'Börn með astma, 6 til 14 ára, í 8 vikur. 566 á lyfinu og 566 á lyfleysu.'
 
 export const montelukast: Lyfjagogn = {
-  id: 'montelukast', n: 'Montelúkast', efni: 'Montelúkast', flokkur: 'ondun', lina: 'Astmi og ofnæmisnefbólga', litur: LYF,
+  id: 'montelukast', n: 'Montelúkast', efni: 'Montelúkast', serheiti: ['Singulair'], flokkur: 'ondun', lina: 'Astmi og ofnæmisnefbólga', litur: LYF,
   ferd: [
     munnur('Tafla, ekki innúði', 'Flest astmalyf eru andað inn. Þetta er gleypt og fer með blóðinu til lungnanna.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Um 60% komast í blóðið', x: 'Hámarkið kemur um þremur tímum eftir töfluna.', b: 'GG 1956', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

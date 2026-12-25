@@ -16,7 +16,7 @@ const KAFLAR: Record<string, Kafli & Partial<Lyfjagogn>> = { ...LYF, [samanburdu
  * Slóðin segir hvað er opið: #/lyf er skápurinn, #/lyf/<id> eitt lyf, #/lyf/samanburdur og #/lyf/prof.
  * Til baka í vafranum fer því milli lyfja. null þýðir að slóðin er ekki í þessum kafla.
  */
-const SERHEITI: Record<string, string> = Object.fromEntries(LYFIN.flatMap((l) => (l.serheiti ?? []).map((n) => [n.toLowerCase(), l.id])))
+const SERHEITI: Record<string, string> = Object.fromEntries(LYFIN.flatMap((l) => (l.serheiti ?? []).map((n) => [n.toLowerCase().replace(/ /g, '-'), l.id])))
 const lesaSlod = () => { const [k, slod = ''] = location.hash.replace(/^#\/?/, '').split('/'), id = SERHEITI[slod.toLowerCase()] ?? slod; return k !== 'lyf' ? null : id === 'prof' || Object.hasOwn(KAFLAR, id) ? id : '' }
 
 const Strengur = ({ s, i, fara }: { s: Skref[]; i: number; fara: (n: number) => void }) => <ol className="leidarkort">{s.map((x, n) => <li key={x.t} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{x.t}</button></li>)}</ol>

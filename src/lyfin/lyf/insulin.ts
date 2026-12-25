@@ -3,7 +3,7 @@ import { HOFUD, KVID, ENNI } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const insulin: Lyfjagogn = {
-  id: 'insulin', n: 'Insúlín', efni: 'Insúlín', flokkur: 'hormon', lina: 'Sykursýki', litur: '#ffc23a', form: { virkt: 'Insúlín', ovirkt: 'Amínósýrur' },
+  id: 'insulin', n: 'Insúlín', efni: 'Insúlín', serheiti: ['NovoRapid', 'Humalog', 'Lantus'], flokkur: 'hormon', lina: 'Sykursýki', litur: '#ffc23a', form: { virkt: 'Insúlín', ovirkt: 'Amínósýrur' },
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Sprautað undir húðina', x: 'Insúlín er prótein og meltingin myndi brjóta það niður. Þess vegna er því sprautað í fituna undir húðinni. Þaðan fer það inn í háræðar.', b: '93', r: ['insfras'], vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(),

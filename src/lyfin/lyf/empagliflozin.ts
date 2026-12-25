@@ -3,7 +3,7 @@ import { HOFUD, KVID } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const empagliflozin: Lyfjagogn = {
-  id: 'empagliflozin', n: 'Empagliflózín', efni: 'Empagliflózín (Jardiance)', flokkur: 'hormon', lina: 'Sykursýki 2, hjarta og nýru', litur: '#8fe0b0',
+  id: 'empagliflozin', n: 'Empagliflózín', efni: 'Empagliflózín', serheiti: ['Jardiance'], flokkur: 'hormon', lina: 'Sykursýki 2, hjarta og nýru', litur: '#8fe0b0',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Smáþarmar', h: 'Fljótt í blóðið', x: 'Mest er af lyfinu í blóðinu eftir einn og hálfan til tvo tíma.', r: ['kanada13'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

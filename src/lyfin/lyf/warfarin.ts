@@ -3,7 +3,7 @@ import { HOFUD, MAGI, KVID } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const warfarin: Lyfjagogn = {
-  id: 'warfarin', n: 'Warfarín', efni: 'Warfarín', flokkur: 'hjarta', lina: 'Blóðþynning', litur: '#ffd24a', form: { ovirkt: 'Niðurbrotsefni' },
+  id: 'warfarin', n: 'Warfarín', efni: 'Warfarín', serheiti: ['Coumadin', 'Marevan'], flokkur: 'hjarta', lina: 'Blóðþynning', litur: '#ffd24a', form: { ovirkt: 'Niðurbrotsefni' },
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Allt lyfið kemst inn', x: 'Nær allur skammturinn frásogast úr smáþörmunum og fer með portæðinni til lifrarinnar.', r: ['warfyf'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

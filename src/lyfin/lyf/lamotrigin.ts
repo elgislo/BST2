@@ -3,7 +3,7 @@ import { hjarta, munnur, SMA, THVAG } from '../gogn'
 import type { Lyfjagogn } from '../gerd'
 
 export const lamotrigin: Lyfjagogn = {
-  id: 'lamotrigin', n: 'Lamótrigín', efni: 'Lamótrigín', flokkur: 'heili', lina: 'Flogaveiki og geðhvörf', litur: '#ff8fa8',
+  id: 'lamotrigin', n: 'Lamótrigín', efni: 'Lamótrigín', serheiti: ['Lamictal'], flokkur: 'heili', lina: 'Flogaveiki og geðhvörf', litur: '#ff8fa8',
   ferd: [
     munnur('Tafla sem er kyngt', 'Næstum allt lyfið í töflunni nýtist líkamanum.', ['lamkin']),
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast hratt', x: 'Um 98% komast inn í blóðið. Mest er af lyfinu þar innan þriggja klukkustunda.', r: ['lamkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

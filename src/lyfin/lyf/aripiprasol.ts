@@ -29,7 +29,7 @@ const HREYFING: Braut = {
 }
 
 export const aripiprasol: Lyfjagogn = {
-  id: 'aripiprasol', n: 'Aripíprasól', efni: 'Aripíprasól', flokkur: 'heili', lina: 'Geðklofi, geðhvörf og þunglyndi', litur: LYF,
+  id: 'aripiprasol', n: 'Aripíprasól', efni: 'Aripíprasól', serheiti: ['Abilify'], flokkur: 'heili', lina: 'Geðklofi, geðhvörf og þunglyndi', litur: LYF,
   ferd: [
     munnur('Tafla eða forðasprauta', 'Sprautan fer í vöðva og endist í um mánuð.', ['aripop']),
     { id: 'tharmar', n: 'Þarmar', h: 'Um 87% komast í blóðið', x: 'Mest er af lyfinu í blóði eftir um þrjá tíma.', r: ['ariyfir'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

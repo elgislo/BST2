@@ -6,7 +6,7 @@ import { HJ, munnur, hjarta, SMA, THVAG } from '../gogn'
 const FANGAR = '200 karlar á aldrinum 16 til 25 ára í fangelsi, í 8 vikur. Þeir tóku aðeins um helming skammtanna.'
 
 export const concerta: Lyfjagogn = {
-  id: 'concerta', n: 'Concerta', efni: 'Metýlfenídat', flokkur: 'heili', lina: 'ADHD', litur: '#ff6a78',
+  id: 'concerta', n: 'Concerta', efni: 'Metýlfenídat', serheiti: ['Ritalin'], flokkur: 'heili', lina: 'ADHD', litur: '#ff6a78',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti. Lyfið er enn í töflunni.'),
     { id: 'magi', n: 'Magi', h: 'Húðin leysist upp', x: 'Um 22% af lyfinu eru í húð töflunnar og losna fyrst. Lítið af því brotnar niður í maganum. Fyrsti toppur í blóði kemur eftir um klukkustund.', r: ['childress'], vegur: 'magi', fra: 'tafla', til: 'virkt', hlut: 0.22, lif: ['magi'] },

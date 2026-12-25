@@ -3,7 +3,7 @@ import { MAGI } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const parasetamol: Lyfjagogn = {
-  id: 'parasetamol', n: 'Parasetamól', efni: 'Parasetamól', flokkur: 'verkir', lina: 'Verkir og hiti', litur: '#ffffff',
+  id: 'parasetamol', n: 'Parasetamól', efni: 'Parasetamól', serheiti: ['Tylenol', 'Panadol'], flokkur: 'verkir', lina: 'Verkir og hiti', litur: '#ffffff',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Maginn ræður hraðanum', x: 'Lyfið frásogast hratt úr þörmunum. Því fyrr sem maginn tæmist, því fyrr kemst það í blóðið.', r: ['prescott'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -6,7 +6,7 @@ const LYF = '#e07a9a', CD20 = '#e8d060', B = '#5a9fd0', MUS = '#e07a3a', MADUR =
 const ORAT = 'Um 730 manns með síversnandi MS. Allir fengu líka stera fyrir hverja gjöf.'
 
 export const okrelizumab: Lyfjagogn = {
-  id: 'okrelizumab', n: 'Ókrelízúmab', efni: 'Ókrelízúmab', flokkur: 'heili', lina: 'MS', litur: LYF,
+  id: 'okrelizumab', n: 'Ókrelízúmab', efni: 'Ókrelízúmab', serheiti: ['Ocrevus'], flokkur: 'heili', lina: 'MS', litur: LYF,
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Tvisvar á ári', x: 'Lyfið er mótefni og myndi meltast í maga. Það er gefið hægt í æð á 24 vikna fresti. Það er líka til sem sprauta undir húð.', b: 'RD 528', r: ['ocropera', 'ocrsc'], vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Lyfið mætir B-frumunum í blóði, milta og eitlum.', ['ocrcd20']),

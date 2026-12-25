@@ -3,7 +3,7 @@ import type { Lyfjagogn } from '../gerd'
 import { hjarta, munnur, SMA, THVAG } from '../gogn'
 
 export const oseltamivir: Lyfjagogn = {
-  id: 'oseltamivir', n: 'Oseltamivír', efni: 'Oseltamivír', flokkur: 'syking', lina: 'Inflúensa (Tamiflu)', litur: '#d9f25c', virkt: 'Virka efnið, oseltamivírkarboxýlat',
+  id: 'oseltamivir', n: 'Oseltamivír', efni: 'Oseltamivír', serheiti: ['Tamiflu'], flokkur: 'syking', lina: 'Inflúensa (Tamiflu)', litur: '#d9f25c', virkt: 'Virka efnið, oseltamivírkarboxýlat',
   ferd: [
     munnur('Hylkið er gleypt', 'Vélindað ýtir hylkinu niður í maga með bylgjusamdrætti. Í því er óvirkt forlyf.', ['oselkin']),
     { id: 'tharmar', n: 'Þarmar', h: 'Forlyfið smýgur inn', x: 'Lyfið frásogast hratt úr þörmunum. Matur breytir litlu um hve mikið kemst inn.', r: ['oselkin'], vegur: 'tharmar', fra: 'forlyf', til: 'forlyf', lif: SMA },

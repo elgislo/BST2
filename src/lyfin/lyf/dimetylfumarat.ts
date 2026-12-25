@@ -6,7 +6,7 @@ const LYF = '#f078c8', NRF = '#f0963a', KEAP = '#4f8fc0'
 const DEFINE = '818 manns með MS í tveggja ára rannsókn. Annar hópurinn fékk lyfið tvisvar á dag og hinn lyfleysu.'
 
 export const dimetylfumarat: Lyfjagogn = {
-  id: 'dimetylfumarat', n: 'Dímetýlfúmarat', efni: 'Dímetýlfúmarat', flokkur: 'heili', lina: 'MS og sóri', litur: LYF,
+  id: 'dimetylfumarat', n: 'Dímetýlfúmarat', efni: 'Dímetýlfúmarat', serheiti: ['Tecfidera'], flokkur: 'heili', lina: 'MS og sóri', litur: LYF,
   virkt: 'Mónómetýlfúmarat',
   ferd: [
     munnur('Hylkið er gleypt', 'Húð á lyfinu ver það fyrir magasýrunni. Þannig ertir það magann minna.', ['dmfyfir']),

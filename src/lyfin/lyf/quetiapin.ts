@@ -29,7 +29,7 @@ const VAKA: Braut = {
 }
 
 export const quetiapin: Lyfjagogn = {
-  id: 'quetiapin', n: 'Quetíapín', efni: 'Quetíapín', flokkur: 'heili', lina: 'Geðklofi og geðhvörf', litur: LYF,
+  id: 'quetiapin', n: 'Quetíapín', efni: 'Quetíapín', serheiti: ['Seroquel'], flokkur: 'heili', lina: 'Geðklofi og geðhvörf', litur: LYF,
   ferd: [
     munnur('Venjuleg tafla eða forðatafla', 'Úr forðatöflu losnar lyfið hægar.', ['quexr']),
     { id: 'tharmar', n: 'Þarmar', h: 'Hröð upptaka', x: 'Mest er af lyfinu í blóði eftir 1 til 2 tíma. Matur breytir litlu.', r: ['quekin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

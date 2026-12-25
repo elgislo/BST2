@@ -3,7 +3,7 @@ import { hjarta, HJ, munnur, THVAG } from '../gogn'
 import type { Lyfjagogn } from '../gerd'
 
 export const loperamid: Lyfjagogn = {
-  id: 'loperamid', n: 'Lóperamíð', efni: 'Lóperamíð', flokkur: 'melting', lina: 'Niðurgangur', litur: '#7fe0d0',
+  id: 'loperamid', n: 'Lóperamíð', efni: 'Lóperamíð', serheiti: ['Imodium'], flokkur: 'melting', lina: 'Niðurgangur', litur: '#7fe0d0',
   ferd: [
     munnur('Hylkið er gleypt', 'Lyfið er ópíóíð, í sömu ætt og morfín. Það verkar samt nær eingöngu í þörmunum.', ['lopmor']),
     { id: 'tharmar', n: 'Þarmar', h: 'Hér á lyfið að verka', x: 'Lyfið fer inn í þarmavegginn og sest á taugafrumur þar. Dælur í þekjunni henda hluta þess aftur út í þarminn, svo lítið kemst í blóðið.', r: ['lopmor'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', hlut: 0.6, lif: ['asgorn', 'dausgorn', 'risristill', 'thverristill', 'fallristill'] },

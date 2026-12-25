@@ -3,7 +3,7 @@ import { HOFUD, KVID, LAERI } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const fluoxetin: Lyfjagogn = {
-  id: 'fluoxetin', n: 'Flúoxetín', efni: 'Flúoxetín', flokkur: 'heili', lina: 'Þunglyndi, þráhyggja og lotugræðgi', litur: '#ffd24a',
+  id: 'fluoxetin', n: 'Flúoxetín', efni: 'Flúoxetín', serheiti: ['Prozac'], flokkur: 'heili', lina: 'Þunglyndi, þráhyggja og lotugræðgi', litur: '#ffd24a',
   ferd: [
     munnur('Hylkið er gleypt', 'Vélindað ýtir hylkinu niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast vel', x: 'Lyfið kemst vel úr þörmunum yfir í blóðið og fer með portæðinni til lifrarinnar.', r: ['flukin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

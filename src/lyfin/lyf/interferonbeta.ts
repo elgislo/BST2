@@ -6,7 +6,7 @@ const LYF = '#ff9a4a', R1 = '#5f8fd0', R2 = '#58b0a0', TB = '#6fc4f0', VCAM = '#
 const ADV = '1.012 manns með MS í 48 vikur. Annar hópurinn fékk langvirka gerð á tveggja vikna fresti og hinn lyfleysu.'
 
 export const interferonbeta: Lyfjagogn = {
-  id: 'interferonbeta', n: 'Interferón beta', efni: 'Interferón beta', flokkur: 'heili', lina: 'MS', litur: LYF,
+  id: 'interferonbeta', n: 'Interferón beta', efni: 'Interferón beta', serheiti: ['Avonex', 'Rebif'], flokkur: 'heili', lina: 'MS', litur: LYF,
   ferd: [
     { id: 'hud', n: 'Húð eða vöðvi', h: 'Sprautað inn', x: 'Interferón beta er prótein og myndi meltast í maga. Það er gefið frá annan hvern dag upp í á tveggja vikna fresti, eftir gerð.', b: 'RD 73, 74; GG 1026', r: ['ifnadv'], vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Af langvirku gerðinni er mest í blóði eftir 1 til 1,5 dag.', ['ifnkin']),

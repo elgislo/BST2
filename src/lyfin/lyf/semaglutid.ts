@@ -5,7 +5,7 @@ import type { Lyfjagogn } from '../gerd'
 const STEP = '3.379 fullorðnir með offitu eða ofþyngd, í 68 vikur.'
 
 export const semaglutid: Lyfjagogn = {
-  id: 'semaglutid', n: 'Ozempic og Wegovy', efni: 'Semaglútíð', flokkur: 'hormon', lina: 'Sykursýki 2 og offita', litur: '#ff7ad0',
+  id: 'semaglutid', n: 'Ozempic og Wegovy', efni: 'Semaglútíð', serheiti: ['Wegovy', 'Rybelsus'], flokkur: 'hormon', lina: 'Sykursýki 2 og offita', litur: '#ff7ad0',
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Sprautað undir húðina', x: 'Lyfið er peptíð og fer í fituna undir húðinni einu sinni í viku. Þar eru æðar sem taka það hægt upp. Það er líka til í töflum en þá kemst innan við 1% í blóðið.', b: '93', r: ['jensen17', 'orals'], vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(),

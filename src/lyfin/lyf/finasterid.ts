@@ -5,7 +5,7 @@ const LYF = '#5fe0b0', TES = '#8fc0ff', DHT = '#ff9a3a', HORN = { fra: [0.8, 0.8
 const PCPT = 'Um 18.900 karlar, 55 ára og eldri, í sjö ár. Þeir tóku stærri skammtinn, sem er notaður við stækkuðum blöðruhálskirtli.'
 
 export const finasterid: Lyfjagogn = {
-  id: 'finasterid', n: 'Fínasteríð', efni: 'Fínasteríð', flokkur: 'hormon', lina: 'Stækkaður blöðruhálskirtill og skalli', litur: LYF,
+  id: 'finasterid', n: 'Fínasteríð', efni: 'Fínasteríð', serheiti: ['Proscar', 'Propecia'], flokkur: 'hormon', lina: 'Stækkaður blöðruhálskirtill og skalli', litur: LYF,
   ferd: [
     munnur('Tafla einu sinni á dag', 'Við skalla er skammturinn fimmtungur af því sem er notað við stækkuðum blöðruhálskirtli.', ['finhar', 'finblo']),
     { id: 'tharmar', n: 'Þarmar', h: 'Fer vel inn í blóðið', x: 'Um 63% af lyfinu nýtast. Mest er af því í blóðinu 1 til 2 klukkustundum eftir töku.', b: 'GG 1932', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

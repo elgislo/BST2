@@ -12,7 +12,7 @@ const HREYFING: Braut = {
 }
 
 export const levodopa: Lyfjagogn = {
-  id: 'levodopa', n: 'Levódópa', efni: 'Levódópa og karbídópa', flokkur: 'heili', lina: 'Parkinsonsveiki', litur: '#ffc24a', virkt: 'Dópamín',
+  id: 'levodopa', n: 'Levódópa', efni: 'Levódópa og karbídópa', serheiti: ['Sinemet'], flokkur: 'heili', lina: 'Parkinsonsveiki', litur: '#ffc24a', virkt: 'Dópamín',
   form: { forlyf: 'Levódópa' },
   ferd: [
     munnur('Tvö efni í sömu töflu', 'Levódópa er efnið sem heilinn breytir í dópamín. Karbídópa ver það á leiðinni.', ['levyfir']),

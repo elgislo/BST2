@@ -4,7 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 const THV = '#f0cc3a', LYF = '#3fe0c8', NA = '#ff8fb0', HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] as [number, number, number] }
 
 export const tamsulosin: Lyfjagogn = {
-  id: 'tamsulosin', n: 'Tamsúlósín', efni: 'Tamsúlósín', flokkur: 'thvag', lina: 'Þvagtregða vegna stækkaðs blöðruhálskirtils', litur: LYF,
+  id: 'tamsulosin', n: 'Tamsúlósín', efni: 'Tamsúlósín', serheiti: ['Flomax'], flokkur: 'thvag', lina: 'Þvagtregða vegna stækkaðs blöðruhálskirtils', litur: LYF,
   ferd: [
     munnur('Hylki sem losar lyfið hægt', 'Kornin í hylkinu gefa frá sér lyfið smám saman.', ['tamskin']),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst í blóðið', x: 'Sé hylkið tekið á fastandi maga nýtist nær allur skammturinn. Matur breytir upptökunni.', b: 'GG 1981', r: ['tamskin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -2,7 +2,7 @@ import { hjarta, munnur, SMA } from '../gogn'
 import type { Lyfjagogn } from '../gerd'
 
 export const losartan: Lyfjagogn = {
-  id: 'losartan', n: 'Losartan', efni: 'Losartan', flokkur: 'hjarta', lina: 'Háþrýstingur', litur: '#7ce08a',
+  id: 'losartan', n: 'Losartan', efni: 'Losartan', serheiti: ['Cozaar'], flokkur: 'hjarta', lina: 'Háþrýstingur', litur: '#7ce08a',
   form: { forlyf: 'Losartan', virkt: 'E-3174, sterkara efnið' },
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),

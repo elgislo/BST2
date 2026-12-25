@@ -7,7 +7,7 @@ const HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] a
 const ASTRAL = '1.035 manns á sófosbúvíri og velpatasvíri og 116 á lyfleysu í 12 vikur.'
 
 export const sofosbuvir: Lyfjagogn = {
-  id: 'sofosbuvir', n: 'Sófosbúvír', efni: 'Sófosbúvír', flokkur: 'syking', lina: 'Lifrarbólga C', litur: SOF, heiti: 'Sófosbúvír',
+  id: 'sofosbuvir', n: 'Sófosbúvír', efni: 'Sófosbúvír', serheiti: ['Sovaldi'], flokkur: 'syking', lina: 'Lifrarbólga C', litur: SOF, heiti: 'Sófosbúvír',
   ferd: [
     { ...munnur('Gefið með öðru veirulyfi', 'Sófosbúvír er gefið með lyfi sem stöðvar annað prótein í veirunni, til dæmis velpatasvíri.', ['hcvastral']), b: '462; RD 683' },
     { id: 'tharmar', n: 'Þarmar', h: 'Hlífar koma því inn', x: 'Sófosbúvír er forlyf. Á því eru tvær hlífar sem fela hleðslu þess svo það komist gegnum frumuhimnur.', r: ['hcvvirkjun'], vegur: 'tharmar', fra: 'forlyf', til: 'forlyf', lif: SMA },

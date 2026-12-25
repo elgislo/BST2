@@ -7,7 +7,7 @@ const GIST = 'Fólk sem tók ímatíníb eða lyfleysu í eitt ár eftir aðger�
 const HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] as [number, number, number] }
 
 export const imatinib: Lyfjagogn = {
-  id: 'imatinib', n: 'Ímatíníb', efni: 'Ímatíníb', flokkur: 'krabbi', lina: 'Langvinnt mergfrumuhvítblæði (CML)', litur: LYF,
+  id: 'imatinib', n: 'Ímatíníb', efni: 'Ímatíníb', serheiti: ['Glivec'], flokkur: 'krabbi', lina: 'Langvinnt mergfrumuhvítblæði (CML)', litur: LYF,
   ferd: [
     munnur('Tafla á hverjum degi', 'Lyfið er oftast tekið árum saman.', ['imlangt', 'imeln']),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt fer inn', x: '98% af lyfinu komast í blóðið, með mat eða án.', b: 'GG 1733', r: ['imlyfjahvorf'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -2,7 +2,7 @@ import { hjarta, HJ, THVAG } from '../gogn'
 import type { Lyfjagogn } from '../gerd'
 
 export const adrenalin: Lyfjagogn = {
-  id: 'adrenalin', n: 'Adrenalín', efni: 'Adrenalín', flokkur: 'ondun', lina: 'Bráðaofnæmi', litur: '#6fe39a', form: { virkt: 'Adrenalín', ovirkt: 'Niðurbrotsefni' },
+  id: 'adrenalin', n: 'Adrenalín', efni: 'Adrenalín', serheiti: ['EpiPen'], flokkur: 'ondun', lina: 'Bráðaofnæmi', litur: '#6fe39a', form: { virkt: 'Adrenalín', ovirkt: 'Niðurbrotsefni' },
   ferd: [
     { id: 'laeri', n: 'Lærvöðvi', h: 'Sprautað í vöðva', x: 'Lyfið fer í vöðvann utan á miðju læri. Þaðan skilaði það sér betur út í blóðið en úr upphandlegg.', r: ['adrlaeri', 'adrwao'], vegur: 'laeri', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Fyrri toppur í blóði kemur oftast eftir 5 til 10 mínútur og annar síðar.', ['adrpk']),

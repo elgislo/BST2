@@ -4,7 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 const FRE = '843 manns með MS í tveggja ára rannsókn. Annar hópurinn fékk lyfið í venjulegum skammti og hinn lyfleysu.'
 
 export const fingolimod: Lyfjagogn = {
-  id: 'fingolimod', n: 'Fingólímóð', efni: 'Fingólímóð', flokkur: 'heili', lina: 'MS', litur: '#ffa05a',
+  id: 'fingolimod', n: 'Fingólímóð', efni: 'Fingólímóð', serheiti: ['Gilenya'], flokkur: 'heili', lina: 'MS', litur: '#ffa05a',
   virkt: 'Fingólímóðfosfat',
   ferd: [
     munnur('Hylkið er gleypt', 'Lyfið líkist fituefni sem frumur líkamans nota sem boðefni.', ['finhvorf']),

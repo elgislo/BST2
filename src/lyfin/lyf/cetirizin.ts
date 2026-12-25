@@ -6,7 +6,7 @@ const LYF = '#ff6fc0', HIS = '#ff9a4d', HYD = '#7fe0a0'
 const BORN = 'Börn á aldrinum 6 til 11 ára með frjókornaofnæmi, í 14 daga. 231 í hvorum hópi.', HUD: [number, number, number] = [-0.75, 4.35, 0.75]
 
 export const cetirizin: Lyfjagogn = {
-  id: 'cetirizin', n: 'Cetírizín', efni: 'Cetírizín', flokkur: 'ondun', lina: 'Frjókornaofnæmi og ofsakláði', litur: LYF,
+  id: 'cetirizin', n: 'Cetírizín', efni: 'Cetírizín', serheiti: ['Zyrtec'], flokkur: 'ondun', lina: 'Frjókornaofnæmi og ofsakláði', litur: LYF,
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Mest af því fer í blóðið', x: 'Meira en 70% af skammtinum nýtast. Mest er af lyfinu í blóði eftir um klukkutíma.', b: 'GG 1913', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

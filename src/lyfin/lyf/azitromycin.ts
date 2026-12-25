@@ -6,7 +6,7 @@ const LYF = '#ffb02e', TA = '#7fe08a', TP = '#3fb4cc', MR = '#ff6a5a', AMS = '#c
 const LANGT = 'Fólk með ýmsa langvinna kvilla sem tók lyfið í að minnsta kosti sex mánuði.'
 
 export const azitromycin: Lyfjagogn = {
-  id: 'azitromycin', n: 'Azítrómýcín', efni: 'Azítrómýcín', flokkur: 'syking', lina: 'Lungnabólga, kíghósti og klamydía', litur: LYF,
+  id: 'azitromycin', n: 'Azítrómýcín', efni: 'Azítrómýcín', serheiti: ['Zithromax'], flokkur: 'syking', lina: 'Lungnabólga, kíghósti og klamydía', litur: LYF,
   ferd: [
     munnur('Lyfið er gleypt', 'Vélindað ýtir því niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Fer hratt í blóðið', x: 'Matur og sýrubindandi lyf geta truflað frásogið. Heildarmagnið helst þó óbreytt með sýrubindandi lyfjum en toppurinn lækkar.', b: 'GG 1531', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -2,7 +2,7 @@ import { hjarta, munnur, SMA, THVAG } from '../gogn'
 import type { Lyfjagogn } from '../gerd'
 
 export const amoxicillin: Lyfjagogn = {
-  id: 'amoxicillin', n: 'Amoxicillín', efni: 'Amoxicillín', flokkur: 'syking', lina: 'Bakteríusýkingar', litur: '#ffe15a',
+  id: 'amoxicillin', n: 'Amoxicillín', efni: 'Amoxicillín', serheiti: ['Amoxil'], flokkur: 'syking', lina: 'Bakteríusýkingar', litur: '#ffe15a',
   ferd: [
     munnur('Lyfið er gleypt', 'Vélindað ýtir því niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Um þrír fjórðu komast inn', x: 'Um 77% af skammtinum frásogast úr smáþörmunum. Afgangurinn heldur áfram niður í ristil og hittir bakteríurnar þar.', r: ['amoxkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

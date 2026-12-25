@@ -5,7 +5,7 @@ import { HJ, hjarta, munnur, SMA, THVAG } from '../gogn'
 const LYF = '#5cf0b8', LAN = '#ff9430', LIFUR: [number, number, number] = [-0.6, 2.7, 0.75]
 
 export const flukonazol: Lyfjagogn = {
-  id: 'flukonazol', n: 'Flúkónazól', efni: 'Flúkónazól', flokkur: 'syking', lina: 'Sveppasýkingar, til dæmis í munni og leggöngum', litur: LYF,
+  id: 'flukonazol', n: 'Flúkónazól', efni: 'Flúkónazól', serheiti: ['Diflucan'], flokkur: 'syking', lina: 'Sveppasýkingar, til dæmis í munni og leggöngum', litur: LYF,
   ferd: [
     munnur('Lyfið er gleypt', 'Það er líka til sem dreypi í æð.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Fer nær allt í blóðið', x: 'Hvorki matur né magasýra breyta því hve mikið kemst inn.', b: 'GG 1579', r: ['flulyfhvarf'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', hlut: 0.95, lif: SMA },

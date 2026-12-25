@@ -6,7 +6,7 @@ import { HJ, hjarta, munnur, SMA, THVAG } from '../gogn'
 const FULLORDNIR = '159 fullorðnir með ADHD, í 10 vikur.'
 
 export const elvanse: Lyfjagogn = {
-  id: 'elvanse', n: 'Elvanse', efni: 'Lísdexamfetamín', flokkur: 'heili', lina: 'ADHD', litur: '#ffd24a', virkt: 'Dexamfetamín',
+  id: 'elvanse', n: 'Elvanse', efni: 'Lísdexamfetamín', serheiti: ['Vyvanse'], flokkur: 'heili', lina: 'ADHD', litur: '#ffd24a', virkt: 'Dexamfetamín',
   ferd: [
     munnur('Hylkið er gleypt', 'Vélindað ýtir hylkinu niður í maga með bylgjusamdrætti. Í því er lísdexamfetamín, óvirkt forlyf.', ['wigal']),
     { id: 'tharmar', n: 'Þarmar', h: 'Flutningsprótein sækir forlyfið', x: 'Forlyfið er tekið upp úr smáþörmunum með virkum flutningi. Líklega sér peptíðferjan PEPT1 um það. Mest er af forlyfinu í blóði eftir 1 til 2 tíma.', r: ['childress'], vegur: 'tharmar', fra: 'forlyf', til: 'forlyf', lif: SMA },

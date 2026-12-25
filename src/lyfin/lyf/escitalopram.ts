@@ -3,7 +3,7 @@ import { HOFUD, KVID } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const escitalopram: Lyfjagogn = {
-  id: 'escitalopram', n: 'Escítalópram', efni: 'Escítalópram', flokkur: 'heili', lina: 'Þunglyndi og kvíði', litur: '#8fb8ff',
+  id: 'escitalopram', n: 'Escítalópram', efni: 'Escítalópram', serheiti: ['Cipralex', 'Lexapro'], flokkur: 'heili', lina: 'Þunglyndi og kvíði', litur: '#8fb8ff',
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Matur skiptir engu', x: 'Lyfið frásogast hratt, hvort sem maginn er tómur eða fullur. Mest er af því í blóði eftir 3 til 4 tíma.', r: ['escferd'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

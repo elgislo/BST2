@@ -4,7 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 
 const LITUR = '#ff7ac0'
 export const gabapentin: Lyfjagogn = {
-  id: 'gabapentin', n: 'Gabapentín', efni: 'Gabapentín', flokkur: 'heili', lina: 'Taugaverkir og flog', litur: LITUR,
+  id: 'gabapentin', n: 'Gabapentín', efni: 'Gabapentín', serheiti: ['Neurontin'], flokkur: 'heili', lina: 'Taugaverkir og flog', litur: LITUR,
   ferd: [
     { ...munnur('Hylki eða tafla sem er kyngt', 'Lyfið er tilbúið til verkunar strax. Líkaminn þarf ekki að breyta því.'), b: '462; GG 600' },
     { id: 'tharmar', n: 'Þarmar', h: 'Þarf far yfir þarmavegginn', x: 'Burðarprótein sem flytja amínósýrur taka lyfið með sér. Þau eru fá, svo hluti lyfsins verður eftir.', b: 'RD 589', r: ['gabadg'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
