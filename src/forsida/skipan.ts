@@ -10,7 +10,7 @@ import { KAFLAR, SLOD_LIFFAERIS, SLOD_SVAEDIS, STODKAFLAR, type Kaflaheiti } fro
 interface Kortalysing { nafn: string; slodir: string[]; festa?: string; naerri?: [number, number, number]; lysir?: (n: string) => boolean }
 const KORT: Kortalysing[] = [
   { nafn: 'Heili, taugar og skynfæri', slodir: ['taugar', 'heili', 'auga', 'eyra'], festa: 'heili' },
-  { nafn: 'Hormón og kirtlar', slodir: ['kirtlar', 'jafnvaegi', 'utkirtlar'], festa: 'heiladingull' },
+  { nafn: 'Hormón og kirtlar', slodir: ['kirtlar', 'innkirtlar', 'jafnvaegi', 'utkirtlar'], festa: 'heiladingull' },
   { nafn: 'Varnir líkamans', slodir: ['sogaedar', 'varnir', 'ofnaemi'], festa: 'hostarkirtill' },
   { nafn: 'Hjarta, blóð og öndun', slodir: ['hjarta', 'blodras', 'blodid', 'ondun'], festa: 'hjarta' },
   { nafn: 'Melting', slodir: ['melting', 'magi', 'tharmar', 'ensim', 'bris', 'lifur'], festa: 'lifur' },
