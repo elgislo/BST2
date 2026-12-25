@@ -47,4 +47,13 @@ export default [
   w('CPAP', 'CPAP', 'Tæki sem heldur stöðugum loftþrýstingi í öndunarvegi. Skammstöfunin stendur fyrir „continuous positive airway pressure“.', 'Gu 513', ['kaef_spi']),
   w('Ristilspeglun', 'ristilspeglun, ristilspeglunar, ristilspeglunin, ristilspeglunina, ristilspegluninni', 'Slöngu með myndavél er rennt inn í ristilinn til að skoða slímhúðina.', 'Ro 580'),
   w('Stökkbreyting', 'stökkbreyt:ing', 'Varanleg breyting á röð basa í DNA.', 'Al 218'),
+  w('Þjótak', 'þjótak, þjótaki, þjótaks, þjótakið', 'Verkur sem leiðir frá baki eða rassi niður aftanverðan fótinn. Hann kemur þegar rætur settaugar ertast.', 'Gr 118'),
+  w('Settaug', 'settaug:kv', 'Stærsta taug líkamans. Hún liggur úr mjaðmagrind niður aftanvert læri og greinist niður í fót.', 'Gr 118; 243'),
+  w('Miðtaug', 'miðtaug:kv', 'Taug sem liggur niður framhandlegginn og í gegnum úlnliðinn. Hún sér um skyn í þumli og næstu fingrum.', '206; Gr 763', undefined, ['Miðtaugin']),
+  w('Ölnartaug', 'ölnartaug:kv', 'Taug sem liggur litla fingurs megin í handleggnum. Hún sér um skyn í litla fingri.', 'Gr 798'),
+  w('Sinaslíður', 'sinaslíður, sinaslíðrið, sinaslíðrin, sinaslíðrum, sinaslíðrunum, sinaslíðra', 'Hál himna utan um sin. Hún minnkar núning þegar sinin rennur til.', '206; Gr 798'),
+  w('Taugaleiðnipróf', 'taugaleiðnipróf:hk', 'Vægt rafboð er gefið á einum stað á taug og mælt á öðrum. Þannig sést hve hratt boðin fara.', 'Gr 763'),
+  w('Botnristill', 'botnristill, botnristil, botnristli, botnristils, botnristillinn, botnristilinn, botnristlinum', 'Byrjun ristilsins neðst til hægri í kviðnum. Smágirnið tæmist í hann.', '477', undefined, ['Botnristill']),
+  w('Saurkökkur', 'saurkökkur, saurkökk, saurkekki, saurkekkir', 'Harður köggull úr hægðum. Hann getur setið fastur í opi botnlangans.', 'Ro 600'),
+  w('Lífhimnubólga', 'lífhimnubólg:va', 'Bráð bólga í himnunni sem klæðir kviðarholið. Hún kemur oftast af því að bakteríur berast þangað.', '458'),
 ]

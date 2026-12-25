@@ -7,6 +7,7 @@ import { SPURN as fruman } from '../fruman/gogn'
 import { SPURN as grunnur } from '../grunnur/gogn'
 import { SPURN as heili } from '../heili/spurn'
 import { SPURN as hjarta } from '../hjarta/spurn'
+import { SPURN as auga } from '../auga/spurn'
 import { SPURN as hudin } from '../hudin/gogn'
 import { SPURN as jafnvaegi } from '../jafnvaegi/gogn'
 import { SPURN as lifur } from '../lifur/spurn'
@@ -33,11 +34,11 @@ export const hormonaspurn = (): Spurn[] => { const K = [...new Set(HORMON.map((x
   { q: `Hvað gerir ${h.n}?`, o: [h.gerir, ...val(G, 3, h.gerir)], x: `${h.n} kemur úr: ${k.n.toLowerCase()}.`, b: h.b },
 ]) }
 export interface Pottspurn extends Spurn { k: string }
-const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, sogaedar, ondun, taugar, heili, melting, magi, tharmar, lifur, bris, nyrun, aexlun, kirtlar: hormonaspurn(), ensim, varnir, jafnvaegi, sjukdomar, heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir }
+const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, sogaedar, ondun, taugar, heili, auga, melting, magi, tharmar, lifur, bris, nyrun, aexlun, kirtlar: hormonaspurn(), ensim, varnir, jafnvaegi, sjukdomar, heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir }
 export const POTTUR: Pottspurn[] = Object.entries(SAFN).flatMap(([k, s]) => s.map(({ q, o, x, b, r }) => ({ q, o, x, b, r, k })))
 export const PKAFLAR = Object.keys(SAFN)
 export const nafnKafla = (k: string) => ALLIR_KAFLAR.find((x) => x.slod === k)?.nafn ?? k
-export const LIFKAFLA: Record<string, string> = { hjarta: 'hjarta', blodras: 'osaed', blodid: 'beinmergur', sogaedar: 'milta', ondun: 'lungu', taugar: 'maena', heili: 'heili', melting: 'magi', magi: 'magi', tharmar: 'dausgorn', lifur: 'lifur', bris: 'bris', nyrun: 'nyru', aexlun: 'leg', kirtlar: 'heiladingull', ensim: 'bris', varnir: 'hostarkirtill', jafnvaegi: 'hjarta', sjukdomar: 'berkjur', heilkenni: 'heili', lyf: 'heili' }
+export const LIFKAFLA: Record<string, string> = { hjarta: 'hjarta', blodras: 'osaed', blodid: 'beinmergur', sogaedar: 'milta', ondun: 'lungu', taugar: 'maena', heili: 'heili', auga: 'augu', melting: 'magi', magi: 'magi', tharmar: 'dausgorn', lifur: 'lifur', bris: 'bris', nyrun: 'nyru', aexlun: 'leg', kirtlar: 'heiladingull', ensim: 'bris', varnir: 'hostarkirtill', jafnvaegi: 'hjarta', sjukdomar: 'berkjur', heilkenni: 'heili', lyf: 'heili' }
 
 /* ---------- Árangur, geymdur í vafranum ---------- */
 const LYKILL = 'liffaerin-prof'

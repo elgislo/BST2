@@ -121,7 +121,7 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Ja 602, 620, 621', '**Leiðin inn** ræður einkennunum: nef og berkjur, þarmar, húð eða allur líkaminn í gegnum **blóðið**.'),
     p('Ro 110–119; Ja 628–633', '**Gerð I** er IgE, **gerð II** mótefni á frumu, **gerð III** mótefnafléttur og **gerð IV** T-frumur.'),
     p('Ja 621; Gu 280', 'Í **ofnæmislosti** víkka æðar og **leka** um allan líkamann og **loftvegir** þrengjast.'),
-  ], ru: p('Ja 602, 624, 634, 635; Ro 577, 579', '**Ofnæmi** er IgE-svar við próteini. **Laktósaóþol** er skortur á **laktasa**. **Selíak** er **T-frumusvar** við glúteni.') },
+  ], ru: p('Ja 602, 624, 634, 635, 644; Ro 577, 579', '**Ofnæmi** er oftast IgE-svar við próteini að utan. **Sjálfsofnæmi** beinist að **eigin frumum**. **Laktósaóþol** er skortur á **laktasa**. **Selíak** er **T-frumusvar** við glúteni.') },
   { k: 'ondun', kj: 'Loft fer þangað sem þrýstingurinn er lægri, og það sama gildir um súrefni og koltvísýring.', p: [
     p('Gu 465, 466', 'Innöndun: **þindin** dregst saman, brjóstholið **stækkar**, blöðruþrýstingurinn **fellur** og loft streymir inn.'),
     p('Gu 465, 468', 'Róleg útöndun er **óvirk**. Þindin slakar á og teygjanleiki lungnanna kreistir loftið út.'),
@@ -131,6 +131,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 499, 500', 'Blóðrauði sleppir súrefni helst þar sem þess er þörf: þar er **heitt**, **súrt** og mikið **CO₂** (Bohr-áhrif).'),
     p('Gu 507, 508', 'Það er fyrst og fremst **koltvísýringur** (gegnum H⁺ í mænukylfu) sem knýr öndunina við sjávarmál, ekki súrefnisskortur.'),
   ], ru: p('Gu 465, 495, 496', '**Ytri öndun** er skipti í lungum. **Innri öndun** er skipti í vefjum. **Frumuöndun** er efnaskipti inni í frumu.') },
+  { k: 'auga', kj: 'Hornhimna og augasteinn varpa skarpri mynd á sjónhimnuna. Hún breytir ljósinu í boð sem heilinn les.', p: [
+    p('Gu 600, 601', '**Hornhimnan** sér um tvo þriðju af ljósbrotinu. **Augasteinninn** stillir fókusinn þegar **brárvöðvinn** dregst saman.'),
+    p('Gu 603', '**Nærsýni**: augað of langt, **íhvolft** gler. **Fjarsýni**: augað of stutt, **kúpt** gler.'),
+    p('Gu 606–608', '**Augnvökvinn** kemur frá brárklökkunum og fer út um síuna í **Schlemm-ganginn**. Þrýstingurinn er um **15 mmHg**.'),
+    p('Gu 609, 619', '**Stafir** eru um 100 milljónir og nema birtu. **Keilur** eru um 3 milljónir og nema liti. Í **miðgrófinni** eru bara keilur.'),
+    p('Gu 612, 613', 'Ljós ræsir **ródópsín**, þá **transdúsín**, **cGMP** eyðist og natríumgöngin **lokast**. Stafurinn **yfirskautast**.'),
+    p('Gr 937–940', 'Vöðvarnir sex: **VI** stýrir hliðlæga beina, **IV** efri skávöðva og **III** öllum hinum.'),
+    p('Gu 627', 'Rof á **sjóntaug**: eitt auga blint. **Víxl**: ytri helmingar hverfa. **Sjónbraut**: gagnstæður helmingur hverfur á báðum.'),
+  ], ru: p('Gu 612, 613', 'Stafir losa **mest boðefni í myrkri**. Ljósið slekkur á þeim, öfugt við flesta aðra skynnema.') },
   { k: 'melting', kj: 'Matnum er sundrað þangað til bitarnir komast í gegnum þarmavegginn. Næstum allt það gerist í smáþörmum.', p: [
     p('Gu 789', 'Í munni byrjar **munnvatnsamýlasi** á sterkju og klýfur hana í maltósa og stuttar keðjur.'),
     p('Gu 777, 778', 'Í maga losa **veggfrumur** saltsýru og innri þátt, en **höfuðfrumur** pepsínógen. Sýran virkjar það í **pepsín**.'),

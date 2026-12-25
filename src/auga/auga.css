@@ -1,0 +1,13 @@
+/* Aðeins það sem kaflinn um augað þarf umfram leiksvid.css. */
+.sjonin { margin: 0; display: grid; gap: 4px; }
+.sjonin svg { display: block; width: 100%; border-radius: 14px; overflow: hidden; background: #1b1420; }
+.sjonin figcaption { font-size: 13px; color: #bfa09b; }
+@media (max-width: 760px) { .sjonin svg { max-height: 92px; } .sjonin figcaption { display: none; } }
+.ferill { display: block; width: 100%; font: 500 11px var(--titill); }
+.merki.valinn { background: #ffbe4a; }
+.attir { display: grid; grid-template-columns: repeat(3, 44px); gap: 5px; margin: 10px 0; }
+.leiksvid .attir button { min-height: 0; height: 36px; padding: 0; justify-content: center; text-align: center; font-size: 16px; }
+.vodvalisti { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.35; min-height: 92px; align-content: start; }
+.vodvalisti b { display: block; font-size: 12px; opacity: .7; }
+.saman { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+.saman .attir { grid-template-columns: repeat(3, 34px); }

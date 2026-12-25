@@ -10,7 +10,7 @@ import { sena } from './sena'
 
 const SKREF = ['Hvar', 'Hvað bilar', 'Hvernig það versnar', 'Einkennin', 'Mælingin', 'Lyfin']
 /** Heiti skrefanna. Síðasta skrefið heitir Meðferðin þegar sjúkdómurinn á ekkert lyf í safninu. */
-export const skrefin = (s: Sjukdomur) => s.lyf.length ? SKREF : [...SKREF.slice(0, 5), 'Meðferðin']
+export const skrefin = (s: Sjukdomur) => s.lyf.length && !s.inngrip ? SKREF : [...SKREF.slice(0, 5), 'Meðferðin']
 /** Staða skrefanna. sjuk er rofinn, val er valinn staður, einkenni eða lyf, stig er stig framvindu eða fjöldi hlekkja sem sjást. */
 export interface Stada { s: Sjukdomur; i: number; sjuk: boolean; val: string | null; stig: number; maeling: number; lyf: boolean; k: number; breyta: (n: Partial<Pick<Stada, 'sjuk' | 'val' | 'stig' | 'maeling' | 'lyf' | 'k'>>) => void }
 export interface Syn { blad: ReactNode; sena: ReactNode; horn: Horn }
@@ -63,21 +63,23 @@ function maeling(st: Stada): Syn {
       <input type="range" min={M.min} max={M.max} step={M.skref} value={v} onChange={(e) => st.breyta({ maeling: +e.target.value })} aria-label={M.heiti} aria-valuetext={`${kommu(v, M.skref)} ${M.eining}, ${b.n}`} /></div>
     <div aria-live="polite"><Mal><b>{b.n}.</b> {b.x}</Mal></div></> }
 }
+/** Inngrip og lyf í einum lista þegar sjúkdómur er með hvort tveggja. */
+const leidir = (s: Sjukdomur) => [...(s.inngrip ?? []), ...s.lyf.map((x) => ({ id: x.id, n: LYF[x.id].n }))]
 function medferd(st: Stada): Syn {
   const { s } = st, v = s.inngrip!.find((x) => x.id === st.val) ?? s.inngrip![0], F = s.framvinda, S = sena(s.id, F.sena), g = st.lyf ? v.med : v.an
   return { horn: F.horn, sena: <S key={s.id + F.sena} s={Math.min(1, g / (F.stig.length - 1))} stig={g} />, blad: <>
     <h2>Hvar er hægt að grípa inn í?</h2><ol className="kedja medlyfi">{s.kedja.map((x, n) => <li key={x} className={n === v.hlekkur ? 'nu' : ''}>{x}</li>)}</ol>
-    <Val v={s.inngrip!} nu={v.id} velja={(id) => st.breyta({ val: id, lyf: false })} />
+    <Val v={leidir(s)} nu={v.id} velja={(id) => st.breyta({ val: id, lyf: false, k: st.k + 1 })} />
     <div className="lyfjahluti"><T t={v} /><div className="takkar" role="group" aria-label="Meðferð">{['Án meðferðar', 'Með meðferð'].map((x, i) => <button key={x} type="button" aria-pressed={st.lyf === !!i} onClick={() => st.breyta({ lyf: !!i })}>{x}</button>)}</div></div><Mal className="smatt">Röðin segir ekkert um hvað á við. Það metur læknir.</Mal></> }
 }
 function lyfin(st: Stada): Syn {
-  if (!st.s.lyf.length) return medferd(st)
+  if (!st.s.lyf.length || (st.s.inngrip && !st.s.lyf.some((x) => x.id === st.val))) return medferd(st)
   const { s } = st, v = s.lyf.find((x) => x.id === st.val) ?? s.lyf[0], L = LYF[v.id], i = L.skref.findIndex((x) => x.t === v.skref)
   if (i < 0) throw new Error(`${v.id} er ekki með skrefið ${v.skref}`)
   const S = lyfjasyn({ kafli: L, l: L, i, lyf: st.lyf, k: st.k, gildi: 0, stod: 0, val: null, lyfjaval: null, fara: () => {}, setLyf: (lyf) => st.breyta({ lyf, k: st.k + 1 }), senda: () => st.breyta({ k: st.k + 1 }), setGildi: () => {}, setStod: () => {}, setVal: () => {} })
   return { ...S, blad: <>
-    <h2>Hvar grípa lyfin inn í?</h2><ol className="kedja medlyfi">{s.kedja.map((x, n) => <li key={x} className={n === v.hlekkur ? 'nu' : ''}>{x}</li>)}</ol>
-    <Val v={s.lyf.map((x) => ({ id: x.id, n: LYF[x.id].n }))} nu={v.id} velja={(id) => st.breyta({ val: id, lyf: false, k: st.k + 1 })} />
+    <h2>{st.s.inngrip ? 'Hvar er hægt að grípa inn í?' : 'Hvar grípa lyfin inn í?'}</h2><ol className="kedja medlyfi">{s.kedja.map((x, n) => <li key={x} className={n === v.hlekkur ? 'nu' : ''}>{x}</li>)}</ol>
+    <Val v={leidir(s)} nu={v.id} velja={(id) => st.breyta({ val: id, lyf: false, k: st.k + 1 })} />
     <div className="lyfjahluti">{S.blad}</div><Mal className="smatt">Röðin segir ekkert um hvaða lyf á við. <a href={`#/lyf/${v.id}`}>Opna {L.n} í Lyfjunum</a></Mal></> }
 }
 const SNID = [hvar, bilun, framvinda, einkenni, maeling, lyfin]
