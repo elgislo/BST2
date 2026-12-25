@@ -11,8 +11,13 @@ def beita(o, teg, **k):
     virkja(o); m = o.modifiers.new('m', teg)
     for a, b in k.items(): setattr(m, a, b)
     bpy.ops.object.modifier_apply(modifier='m')
+FINGUR = [0]
+def fing(i, l):
+    """Merkir form sem fingur númer i (1-5), svo penninn dragi alltaf heila línu á milli fingra en aldrei við rótina."""
+    for o in l: o['fingur'] = i
+    return l
 def kula(p, s, snu=(0, 0, 0)):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, location=p, rotation=snu); o = bpy.context.object; o.scale = s; return o
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, location=p, rotation=snu); o = bpy.context.object; o.scale = s; o['fingur'] = FINGUR[0]; return o
 def pylsa(a, b, ra, rb=None):
     """Hylki frá a til b með ólíkum radíus í endunum."""
     a, b = Vector(a), Vector(b); rb = rb or ra; n = max(2, int((b - a).length / (min(ra, rb) * 0.35)))
@@ -22,12 +27,21 @@ def saman(l, nafn, vox=0.03, slett=6, fletir=5000):
     for x in bpy.context.selected_objects: x.select_set(False)
     for o in l: o.select_set(True)
     bpy.context.view_layer.objects.active = l[0]
+    kort = [(o.location.copy(), sum(o.scale) / 3, o.get('fingur', 0)) for o in l] if any(o.get('fingur', 0) for o in l) else None
     if len(l) > 1: bpy.ops.object.join()
     o = bpy.context.object
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     if vox: beita(o, 'REMESH', mode='VOXEL', voxel_size=vox, use_smooth_shade=True); beita(o, 'SMOOTH', factor=0.5, iterations=slett)
     if len(o.data.polygons) * 2 > fletir: beita(o, 'DECIMATE', ratio=fletir / (len(o.data.polygons) * 2))
     for p in o.data.polygons: p.use_smooth = True
+    if kort:
+        import numpy as np
+        c = np.array([k[0] for k in kort]); r = np.array([k[1] for k in kort]); f = np.array([k[2] for k in kort]); v = np.array([p.co for p in o.data.vertices])
+        d = np.linalg.norm(v[:, None] - c[None], axis=2) - r; D = np.stack([d[:, f == i].min(axis=1) if (f == i).any() else np.full(len(v), 9.0) for i in range(6)], axis=1)
+        # x: hvaða fingur er næstur, y: hvort það er fingur eða lófi. Gildin líða mjúklega yfir mörkin svo línan verði slétt.
+        q = np.argsort(D[:, 1:], axis=1); n = np.arange(len(v)); i, j = q[:, 0] + 1, q[:, 1] + 1; w = 0.03
+        x = i + (j - i) * np.clip(0.5 - (D[n, j] - D[n, i]) / (2 * w), 0, 0.5) / np.maximum(1, np.abs(j - i)); y = np.clip(0.5 + (D[:, 0] - D[n, i]) / (2 * w), 0, 1)
+        o.data.attributes.new('_fingur', 'FLOAT2', 'POINT').data.foreach_set('vector', np.stack([x / 8, y], axis=1).astype(np.float32).ravel())
     o.name = o.data.name = nafn; print('SAGA', nafn, len(o.data.polygons)); return o
 def kubbur(p, s, snu=(0, 0, 0), av=0.03):
     bpy.ops.mesh.primitive_cube_add(size=1, location=p, rotation=snu); o = bpy.context.object; o.scale = s
@@ -58,7 +72,7 @@ def renna(p0, stefna, snid, nafn, n=28):
     return o
 def flytja_allt(nafn):
     for x in bpy.data.objects: x.data.materials.clear()
-    bpy.ops.export_scene.gltf(filepath=os.path.join(R, nafn + '.glb'), export_format='GLB', export_normals=True, export_texcoords=False, export_materials='NONE')
+    bpy.ops.export_scene.gltf(filepath=os.path.join(R, nafn + '.glb'), export_format='GLB', export_normals=True, export_texcoords=False, export_materials='NONE', export_attributes=True)
 def lidir(p, r):
     """Fingur í gegnum liðina p, með radíus r í hverjum lið."""
     return sum((pylsa(p[i], p[i + 1], r[i], r[i + 1]) for i in range(len(p) - 1)), [])

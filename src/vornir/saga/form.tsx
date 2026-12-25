@@ -91,7 +91,7 @@ export function Hnifur(p: ThreeElements['group']) {
 /** Handleggur drápsfrumunnar með hníf. Öxlin er í núlli og hnefinn til hægri. */
 export function Hnifarmur({ hnifur = true, ...r }: { hnifur?: boolean } & ThreeElements['group']) {
   const n = useNet(FOLK)
-  return <group {...r}><Hl g={n.drap_armur} skuggi={einfalt(n.drap_armur, 0.75)} c={LIT.gul} />{hnifur && <Hnifur position={[0.8, 0.34, 0.03]} rotation-z={-0.1} />}</group>
+  return <group {...r}><Hl g={n.drap_armur} skuggi={einfalt(n.drap_armur)} c={LIT.gul} />{hnifur && <Hnifur position={[0.8, 0.36, 0.02]} rotation-z={-0.12} />}</group>
 }
 export const Krona = ({ teg = 'V', c = LIT.raud, ...r }: { teg?: Teg; c?: string } & ThreeElements['group']) => <Hl g={KRONA[teg]} c={c} {...r} />
 export const Lykill = (p: ThreeElements['group']) => <Hl g={LYKILL} c={LIT.vaki} {...p} />
@@ -105,12 +105,13 @@ export const Stafur = () => <Hl g={useNet(FOLK).stafur_b} c="#fff" />
 /** Svipbrigði. Andlitið er ekki fast: svip er spurt í hverjum ramma. Situr á kúlu með radíus 1. */
 export type Svip = 'glott' | 'reid' | 'hissa' | 'hraedd' | 'glad' | 'slapp' | 'daud'
 const SVIPIR: Svip[] = ['glott', 'reid', 'hissa', 'hraedd', 'glad', 'slapp', 'daud']
-export function Andlit({ svip }: { svip: () => Svip }) {
-  const n = useNet(FOLK), r = useRef<Partial<Record<Svip, THREE.Group | null>>>({}), f = useMemo(() => Math.random() * 9, [])
-  useFrame(({ clock }) => { const v = svip(), s = (clock.elapsedTime + f) % 3.7; for (const k of SVIPIR) { const g = r.current[k]; if (g) g.visible = k === v } blikk(augu.current[v], s) })
-  const augu = useRef<Partial<Record<Svip, THREE.Group | null>>>({})
-  return <>{SVIPIR.map((k) => <group key={k} ref={(g) => { r.current[k] = g }} visible={false}><group ref={(g) => { augu.current[k] = g }}>{n[k + '_hvitt'] && <Hl g={n[k + '_hvitt']} c="#fff" />}<mesh geometry={n[k + '_svart']} material={blek} /></group>
-    {n[k + '_munnur'] && <Hl g={n[k + '_munnur']} c={k === 'daud' ? '#d6607f' : '#3c0f1e'} />}{n[k + '_tennur'] && <mesh geometry={n[k + '_tennur']} material={toon('#fffdf6')} />}</group>)}</>
+export const Andlit = ({ svip }: { svip: () => Svip }) => <Svipir svip={svip} allir={SVIPIR} />
+const LOKUD = ['glad', 'daud', 'kat']
+function Svipir<K extends string>({ svip, allir, for: f = '' }: { svip: () => K; allir: K[]; for?: string }) {
+  const n = useNet(FOLK), r = useRef<Record<string, THREE.Group | null>>({}), augu = useRef<Record<string, THREE.Group | null>>({}), fas = useMemo(() => Math.random() * 9, [])
+  useFrame(({ clock }) => { const v = svip(); for (const k of allir) { const g = r.current[k]; if (g) g.visible = k === v } if (!LOKUD.includes(v)) blikk(augu.current[v], (clock.elapsedTime + fas) % 3.9) })
+  return <>{allir.map((k) => { const q = f + k; return <group key={k} ref={(g) => { r.current[k] = g }} visible={false}><group ref={(g) => { augu.current[k] = g }}>{n[q + '_hvitt'] && <Hl g={n[q + '_hvitt']} c="#fff" />}<mesh geometry={n[q + '_svart']} material={blek} /></group>
+    {n[q + '_munnur'] && <Hl g={n[q + '_munnur']} c={k === 'daud' ? '#d6607f' : '#3c0f1e'} />}{n[q + '_tennur'] && <mesh geometry={n[q + '_tennur']} material={toon('#fffdf6')} />}{n[q + '_lina'] && <mesh geometry={n[q + '_lina']} material={blek} />}</group> })}</>
 }
 /** Augun hverfa í línu í örstutta stund. */
 const blikk = (g: THREE.Group | null | undefined, s: number, y = 0.1) => { if (!g) return; const k = s < 0.13 ? 0.12 : 1; g.scale.y = k; g.position.y = y * (1 - k) }
@@ -155,15 +156,12 @@ export function Tfruma({ g, krona = true, hnifur = true, svip, ...r }: { g: 'dra
   if (g === 'hjalp') return <group {...r}><group position={[0, 0.02, 0]} scale={0.92}><Hjalparfruma hond={hnifur} /></group>{krona && <Krona position={[-0.28, 1.68, 0]} rotation-z={0.2} scale={0.8} />}</group>
   return <group {...r}>{g === 'drap' ? <Drapsfruma hnifur={hnifur} svip={svip} /> : g === 'baeli' ? <Baelifruma /> : <Ungfruma />}{krona && <Krona position={[0.3, 1.66, 0]} rotation-z={-0.2} scale={0.72} />}</group>
 }
-type Dsvip = 'venju' | 'glott' | 'hlydin'
-function Drapsfruma({ hnifur, svip }: { hnifur: boolean; svip?: () => Dsvip }) {
-  const n = useNet(FOLK), v = useRef<THREE.Group>(null), h = useRef<THREE.Group>(null), m = useRef<THREE.Group>(null), gl = useRef<THREE.Group>(null), f = useMemo(() => Math.random() * 9, [])
-  useFrame(({ clock }) => { const k = svip?.() ?? 'venju', s = (clock.elapsedTime + f) % 4.3; v.current!.visible = k !== 'hlydin'; h.current!.visible = k === 'hlydin'; m.current!.visible = k === 'venju'; gl.current!.visible = k === 'glott'; blikk(v.current, s) })
-  return <><Hl g={n.drap} skuggi={einfalt(n.drap, 0.8)} c={LIT.gul} gl={LJOSARI[LIT.gul]} />
-    <group ref={v}><Hl g={n.drap_augu} c="#fff" /><mesh geometry={n.drap_strik} material={blek} /></group><group ref={m}><mesh geometry={n.drap_munnur} material={blek} /></group>
-    <group ref={gl}><Hl g={n.drap_glott} c="#3c0f1e" /><mesh geometry={n.drap_glott_tennur} material={toon('#fffdf6')} /><mesh geometry={n.drap_glott_bil} material={blek} /></group>
-    <group ref={h}><Hl g={n.drap_hlydin_augu} c="#fff" /><mesh geometry={n.drap_hlydin_strik} material={blek} /></group>
-    {hnifur && <Fig f={(g, s) => { g.rotation.z = Math.sin(s * 2.7) * 0.07 }} position={[-0.72, -0.22, 0.05]}><Hnifarmur scale={[-1, 1, 1]} /></Fig>}</>
+export type Dsvip = 'venju' | 'glott' | 'hlydin' | 'leitar' | 'hissa' | 'kat'
+const DSVIPIR: Dsvip[] = ['venju', 'glott', 'hlydin', 'leitar', 'hissa', 'kat'], venju = (): Dsvip => 'venju'
+function Drapsfruma({ hnifur, svip = venju }: { hnifur: boolean; svip?: () => Dsvip }) {
+  const n = useNet(FOLK)
+  return <><Hl g={n.drap} skuggi={einfalt(n.drap)} c={LIT.gul} gl={LJOSARI[LIT.gul]} /><Svipir svip={svip} allir={DSVIPIR} for="drap_" />
+    {hnifur && <Fig f={(g, s) => { g.rotation.z = Math.sin(s * 2.7) * 0.07 }} position={[-0.86, -0.2, -0.22]}><Hnifarmur scale={[-1, 1, 1]} /></Fig>}</>
 }
 /** Bælifruman. Höndin flýtur laus og róar mannskapinn. */
 function Baelifruma() {
@@ -182,7 +180,7 @@ export function Veira({ svip = () => 'glott', ...r }: { svip?: () => Svip } & Th
 /** Sýnifruma: ský með tenntan kjaft til hægri. */
 export function Synifruma(p: ThreeElements['group']) {
   const n = useNet(FOLK)
-  return <group {...p}><Hl g={n.syni} skuggi={einfalt(n.syni, 0.7)} c={LIT.gra} gl={LJOSARI[LIT.gra]} /><mesh geometry={n.syni_blettir} material={toon('#98a3a8')} /><Hl g={n.syni_auga} c="#fff" /><mesh geometry={n.syni_strik} material={blek} /></group>
+  return <group {...p}><Hl g={n.syni} skuggi={einfalt(n.syni, 0.92)} c={LIT.gra} gl={LJOSARI[LIT.gra]} /><mesh geometry={n.syni_blettir} material={toon('#98a3a8')} /><Hl g={n.syni_gomur} c="#6b1f38" /><Hl g={n.syni_tunga} c="#d6607f" /><Hl g={n.syni_tennur} c="#fffdf6" /><Hl g={n.syni_auga} c="#fff" /><mesh geometry={n.syni_strik} material={blek} /></group>
 }
 /** Venjuleg líkamsfruma, sýkt eða heilbrigð. Radíusinn er 1. */
 export function Likfruma({ c = LIT.bleik, svip, ...r }: { c?: string; svip: () => Svip } & ThreeElements['group']) {
@@ -202,7 +200,7 @@ export const Hostarkirtill = (p: ThreeElements['group']) => <group {...p}>{[[-0.
 /** Vöðvastæltur handleggur plasmafrumunnar, öxlin er í núlli. hlid -1 er til vinstri. */
 export function Handleggur({ hlid, beygja }: { hlid: number; beygja: (s: number) => number }) {
   const n = useNet(FOLK)
-  return <group scale={[hlid, 1, 1]}><Fig f={(g, s) => { const b = beygja(s); g.rotation.z = -0.12 + 0.2 * b; g.scale.set(1 - 0.03 * b, 1 + 0.05 * b, 1 + 0.08 * b) }}><Hl g={n.plasma_armur} skuggi={einfalt(n.plasma_armur, 0.45)} c={LIT.raud} gl={LJOSARI[LIT.raud]} /></Fig></group>
+  return <group scale={[hlid, 1, 1]}><Fig f={(g, s) => { const b = beygja(s); g.rotation.z = -0.12 + 0.2 * b; g.scale.set(1 - 0.03 * b, 1 + 0.05 * b, 1 + 0.08 * b) }}><Hl g={n.plasma_armur} skuggi={einfalt(n.plasma_armur)} c={LIT.raud} /></Fig></group>
 }
 /** Plasmafruman öll. */
 export function Plasmafruma({ beygja, krona = true, ...r }: { beygja: (s: number) => number; krona?: boolean } & ThreeElements['group']) {
@@ -212,9 +210,24 @@ export function Plasmafruma({ beygja, krona = true, ...r }: { beygja: (s: number
 /** Mótefnið í yfirstærð, skimar eftir sýklum. */
 export function Motefnahetja(p: ThreeElements['group']) {
   const n = useNet(FOLK), R = LIT.raud, RL = LJOSARI[R]
-  return <group {...p}><Hl g={n.hetja} skuggi={einfalt(n.hetja, 0.5)} c={R} gl={RL} /><Hl g={n.hetja_augu} c="#fff" /><mesh geometry={n.hetja_strik} material={blek} /><mesh geometry={n.hetja_skuggi} material={blek} />
-    <Fig f={(g, s) => { g.rotation.z = Math.sin(s * 1.4) * 0.025 }}><Hl g={n.hetja_skima} skuggi={einfalt(n.hetja_skima, 0.6)} c={R} gl={RL} /></Fig>
-    <Fig f={(g, s) => { g.rotation.z = 0.05 + Math.sin(s * 1.9) * 0.05 }}><Hl g={n.hetja_armur} skuggi={einfalt(n.hetja_armur, 0.6)} c={R} gl={RL} /><Hl g={n.byssa} c="#9a9fa7" gl="#c5c9cf" /><Hl g={n.byssa_skefti} c="#5d626b" /></Fig></group>
+  return <group {...p}><Hl g={n.hetja} skuggi={einfalt(n.hetja, 0.5)} c={R} gl={RL} /><Hl g={n.hetja_augu} c="#fff" /><mesh geometry={n.hetja_strik} material={blek} /><mesh geometry={n.hetja_skuggi} material={toon('#8c1a21')} />
+    <Fig f={(g, s) => { g.rotation.z = Math.sin(s * 1.4) * 0.025 }}><Hl g={n.hetja_skima} skuggi={einfalt(n.hetja_skima)} c={R} /></Fig>
+    <Fig f={(g, s) => { g.rotation.z = 0.05 + Math.sin(s * 1.9) * 0.05 }}><Hl g={n.hetja_armur} skuggi={einfalt(n.hetja_armur)} c={R} /><Hl g={n.byssa} c="#9a9fa7" gl="#c5c9cf" /><Hl g={n.byssa_skefti} c="#5d626b" /></Fig></group>
+}
+/** Frumuhimna: bakhliðin er heil, framhliðin gegnsæ, svo það sem er inni í henni sést. Penninn teiknar aðeins ytri línuna. */
+const HIMNA = (() => { const g = new THREE.SphereGeometry(1, 72, 48), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.035 * Math.sin(3 * Math.atan2(y, x) + 0.6) * Math.hypot(x, y) + 0.02 * Math.sin(5 * Math.atan2(y, x)) * Math.hypot(x, y); p.setXYZ(i, x * k, y * k, z) } g.computeVertexNormals(); return g })()
+const himnubak = new THREE.MeshToonMaterial({ color: '#8f7aa9', gradientMap: stigi, side: THREE.BackSide })
+const himnufram = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: new THREE.Color('#d9c6ec') } }, vertexShader: 'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 c;varying vec3 n,v;void main(){vec3 m=normalize(n);float f=1.-abs(dot(m,normalize(v)));float a=.1+.28*step(.62,f)+.45*step(.94,dot(m,normalize(vec3(-.5,.72,.5))));gl_FragColor=vec4(c,a);\n#include <colorspace_fragment>\n}' })
+export function Himna({ children, ...r }: ThreeElements['group']) {
+  const nr = useMemo(() => { const m = numeraefni(); m.side = THREE.BackSide; return m }, [])
+  return <group {...r}><mesh geometry={HIMNA} material={himnubak} /><mesh geometry={HIMNA} material={nr} layers={LAG} raycast={() => null} />{children}<mesh geometry={HIMNA} material={himnufram} renderOrder={5} raycast={() => null} /></group>
+}
+/** Minnisfruman: bók inni í frumuhimnu. opin er 0 til 1. */
+export function Minnisfruma({ opin, ...r }: { opin: () => number } & ThreeElements['group']) {
+  const kap = useRef<THREE.Group>(null)
+  useFrame(() => { if (kap.current) kap.current.rotation.y = -1.75 * opin() })
+  return <group {...r}><Himna scale={2.15} /><group rotation={[0.12, 0.3, -0.2]} scale={0.8}><Hl g={KUBBUR} c="#f7f3e6" position={[0.02, 0, 0]} scale={[1.75, 2.4, 0.4]} /><Hl g={KUBBUR} c="#75614f" position={[0, 0, -0.26]} scale={[1.95, 2.6, 0.1]} /><Hl g={KUBBUR} c="#75614f" position={[-0.95, 0, 0]} scale={[0.1, 2.6, 0.6]} />
+    <group ref={kap} position={[-0.97, 0, 0.27]}><Hl g={KUBBUR} c="#8a735e" position={[0.97, 0, 0]} scale={[1.95, 2.6, 0.1]} /><Letur t={'Minnis-\nfrumur'} litur="#241529" st={0.88} position={[0.97, 0.3, 0.09]} /></group></group></group>
 }
 const OR = '#c9a9a6'
 const ORSOK = new Map<string, THREE.BufferGeometry>()
