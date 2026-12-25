@@ -100,6 +100,12 @@ export default [
   w('Pannus', 'pannus', 'Bólginn og ofvaxinn vefur úr liðhimnunni sem skríður yfir brjóskið í iktsýki.', 'Ro 785'),
   w('Þvagsýrugigtarhnútur', 'þvagsýrugigtarhnút:ur', 'Harður hnútur úr þvagsýrukristöllum og bólgufrumum. Hann myndast eftir mörg ár með þvagsýrugigt.', 'Ro 787, 788'),
   w('Sin', 'sin, sinin, sinina, sininni, sinar, sinum, sinarnar', 'Sterkur strengur sem festir vöðva við bein.', 'Gu 71; 175', undefined, ['Beygisin']),
+  w('Réttisin', 'réttisin, réttisinin, réttisinina, réttisininni, réttisinar', 'Sin ofan á fingrinum sem réttir úr honum. Hún klofnar í miðband og tvö ytri bönd.', 'TG 116', undefined, ['Réttisin']),
+  w('Miðband fingurs', 'miðbandið, miðband', 'Sá hluti réttisinarinnar sem festist á miðkjúkuna og réttir miðliðinn.', 'TG 116'),
+  w('Ytri bönd fingurs', 'ytri böndin, ytri böndunum', 'Tvö bönd úr réttisininni sem fara fram hjá miðliðnum og rétta ysta lið fingursins.', 'TG 116', undefined, ['Ytra band']),
+  w('Miðliður', 'miðliður, miðliðinn, miðliðurinn, miðliðnum', 'Miðliðamót fingursins, á milli hnúans og ysta liðarins (PIP).', 'TG 116–117'),
+  w('Úlnliðsréttir', 'úlnliðsréttir, úlnliðsréttarnir, úlnliðsréttana, úlnliðsréttunum, úlnliðsrétta, úlnliðsréttanna', 'Þrír vöðvar aftan á framhandleggnum sem reisa úlnliðinn og halda honum stöðugum þegar þú grípur.', 'TG 104', undefined, ['Reisa úlnliðinn']),
+  w('Sinafell', 'sinafell:hk, sinafellið, sinafellinu', 'Breið og sterk himna úr kollageni. Hún festir vöðva eða ver sinar, til dæmis í lófanum.', 'TG 4–5'),
   w('Hringband', 'hringband:hk, hringbönd, hringböndum, hringbandanna', 'Þverband sem heldur beygisininni þétt að fingurbeinunum.', 'Gr 801'),
   w('Megapaskal', 'MPa', 'Mælieining fyrir þrýsting. Eitt megapaskal er um tífaldur þrýstingur andrúmsloftsins.', undefined, ['wilke99']),
 

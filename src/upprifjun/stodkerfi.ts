@@ -59,6 +59,16 @@ export const GLOSUR_STOD: Glosublad[] = [
     p('TG 172–173', '**Þindin** fer niður þegar hún dregst saman og upp þegar hún slaknar.'),
     p('TG 123, 126, 129, 159', 'Taug sem slitnar: **geislabeinstaug** gefur lafandi hönd, **miðtaug** máttlausan þumal, **ölnartaug** klóhönd og **dálkstaug** lafandi fót.'),
   ], ru: p('TG 125', 'Vöðva- og húðtaugin stjórnar **BBC**: biceps, brachialis og coracobrachialis.') },
+  { k: 'stod-sinar', kj: 'Sin framleiðir ekki kraft. Hún flytur tog vöðvans í beinið og getur geymt orku á leiðinni.', p: [
+    p('TG 4', 'Sin er **kollagenþræðir** sem liggja samsíða í **togáttina**. Fáar frumur eru á milli þeirra.'),
+    p('TG 12', 'Togið slakar fyrst á **bylgjunum** í þráðunum. Svo stífnar sinin og beinið hreyfist.', ['hansen01']),
+    p('', 'Hásinin er **gormur**: hún geymir orku þegar þú stígur í fótinn og skilar henni í **spyrnunni**.', ['kharazi21']),
+    p('TG 145', '**Hásinin** er sameiginleg sin **kálfatvíhöfða** og **sólavöðva**. Slitni hún kemstu ekki **upp á tær**.'),
+    p('TG 104, 118', 'Þegar þú grípur halda **úlnliðsréttarnir** á móti. Annars beygja fingursinarnar úlnliðinn og gripið veikist.'),
+    p('TG 116, 117', 'Réttisin fingurs: **miðbandið** réttir miðliðinn og **ytri böndin** ysta liðinn. Slitni ytri böndin verður **hamarfingur**. Slitni miðbandið verður **hnappagatsfingur**.'),
+    p('TG 93', '**Tennisolnbogi** er skaði í festu **úlnliðsréttanna** utan á olnboganum.'),
+    p('TG 111', 'Í **Dupuytren-kreppu** skreppur **sinafellið** í lófanum saman. Oftast dragast **baugfingur** og **litlifingur** inn.'),
+  ], ru: p('Gr 623', 'Slitin **hásin** er oft lýst eins og **sparkað** hafi verið aftan í ökklann þótt enginn sé þar.') },
   { k: 'stod-samdrattur', kj: 'Þræðirnir styttast aldrei. Þeir renna hvor inn á milli annars.', p: [
     p('Gu 71', 'Vöðvi, **knippi**, **þráður** (ein fruma), **trefill** og loks **sarkómer**, frá einni **Z-línu** til þeirrar næstu.'),
     p('Gu 83, 84', 'Taugaboð opnar **Ca²⁺-göng** í taugaendanum. **Asetýlkólín** losnar og opnar göng fyrir **Na⁺** í vöðvanum.'),

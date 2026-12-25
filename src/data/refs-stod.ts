@@ -26,4 +26,11 @@ export const REFS_STOD: Heimild[] = [
   g('neidlinger06', 'Neidlinger-Wilke, C., Wuertz, K., Urban, J. P. G., o.fl. (2006). Regulation of gene expression in intervertebral disc cells by low and high hydrostatic pressure. European Spine Journal, 15(S3), 372–378.', '10.1007/s00586-006-0112-1'),
   g('chiu15', 'Chiu, C.-C., Chuang, T.-Y., Chang, K.-H., o.fl. (2015). The probability of spontaneous regression of lumbar herniated disc: A systematic review. Clinical Rehabilitation, 29(2), 184–195.', '10.1177/0269215514540919'),
   g('petrof93', 'Petrof, B. J., Shrager, J. B., Stedman, H. H., o.fl. (1993). Dystrophin protects the sarcolemma from stresses developed during muscle contraction. Proceedings of the National Academy of Sciences, 90(8), 3710–3714.', '10.1073/pnas.90.8.3710'),
+  g('kharazi21', 'Kharazi, M., Bohm, S., Theodorakis, C., o.fl. (2021). Quantifying mechanical loading and elastic strain energy of the human Achilles tendon during walking and running. Scientific Reports, 11.', '10.1038/s41598-021-84847-w'),
+  g('lai14', 'Lai, A., Schache, A. G., Lin, Y.-C., o.fl. (2014). Tendon elastic strain energy in the human ankle plantar-flexors and its role with increased running speed. Journal of Experimental Biology.', '10.1242/jeb.100826'),
+  g('hansen01', 'Hansen, K. A., Weiss, J. A., & Barton, J. K. (2001). Recruitment of tendon crimp with applied tensile strain. Journal of Biomechanical Engineering, 124(1), 72–77.', '10.1115/1.1427698'),
+  g('franchi07', 'Franchi, M., Fini, M., Quaranta, M., o.fl. (2006). Crimp morphology in relaxed and stretched rat Achilles tendon. Journal of Anatomy, 210(1), 1–7.', '10.1111/j.1469-7580.2006.00666.x'),
+  g('heinemeier13', 'Heinemeier, K. M., Schjerling, P., Heinemeier, J., o.fl. (2013). Lack of tissue renewal in human adult Achilles tendon is revealed by nuclear bomb ¹⁴C. The FASEB Journal, 27(5), 2074–2079.', '10.1096/fj.12-225599'),
+  g('bhardwaj11', 'Bhardwaj, P., Nayak, S. S., Kiswar, A. M., o.fl. (2011). Effect of static wrist position on grip strength. Indian Journal of Plastic Surgery, 44(1), 55.', '10.4103/0970-0358.81440'),
+  g('hess10', 'Hess, G. W. (2009). Achilles tendon rupture. Foot & Ankle Specialist, 3(1), 29–32.', '10.1177/1938640009355191'),
 ]

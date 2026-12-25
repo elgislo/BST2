@@ -56,13 +56,13 @@ export function Fylgja({ lidur, hlid = 0, p, children }: { lidur: number; hlid?:
 }
 const HL: P3 = [0, 2.6, 0]
 export const KV = 0.3
-/** Allur líkaminn: bein og vöðvar beggja vegna, hreyfðir með sömu 15 liðum hvorum megin. */
+/** Allur líkaminn: bein og vöðvar beggja vegna, hreyfðir með sömu 17 liðum hvorum megin. */
 export function Likami({ children, beinlitur }: { children?: ReactNode; beinlitur?: string }) {
   const V = useLikanskra('./models/stod-vodvar.glb').nodes, A = useLikanskra('./models/stod-hond.glb').nodes, L = useLikanskra('./models/stod-leggur.glb').nodes, B = useLikanskra('./models/stod-heim.glb').nodes
   const { gl, camera } = useThree(), rot = useRef<THREE.Group>(null)
   const D = useMemo(() => {
     const G = net(V as Record<string, THREE.Mesh>, A as Record<string, THREE.Mesh>, L as Record<string, THREE.Mesh>, B as Record<string, THREE.Mesh>); VO.net = G
-    const beinV = [0, 1].map(() => Array.from({ length: LIDIR }, () => new THREE.Bone())), I = Array.from({ length: LIDIR }, () => new THREE.Matrix4()), sk = beinV.map((x) => new THREE.Skeleton(x, I)), T = [stodutafla(), stodutafla()], mV = [vodvaefni(T[0], NR.thind), vodvaefni(T[1], NR.thind)], mB = festubein(beinlitur)
+    const beinV = [0, 1].map(() => Array.from({ length: LIDIR }, () => new THREE.Bone())), I = Array.from({ length: LIDIR }, () => new THREE.Matrix4()), sk = beinV.map((x) => new THREE.Skeleton(x, I)), T = [stodutafla(), stodutafla()], mV = [vodvaefni(T[0], NR.thind), vodvaefni(T[1], NR.thind, 1)], mB = festubein(beinlitur)
     const ny = (g: THREE.BufferGeometry, m: THREE.Material, s: number) => { const x = new THREE.SkinnedMesh(g, m); x.bindMode = 'detached'; x.bind(sk[s], new THREE.Matrix4()); x.frustumCulled = false; x.raycast = () => {}; return x }
     const O = [ny(G.vodvar[0], mV[0], 0), ny(G.vodvar[1], mV[1], 1), ny(G.bein[0], mB, 0), ny(G.bein[1], mB, 1), ny(G.midja, mB, 0)]
     return { O, beinV, T, mV, mB, st: Float32Array.from(VO.stada), stad: new THREE.Vector3() }

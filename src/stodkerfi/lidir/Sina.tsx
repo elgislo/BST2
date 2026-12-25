@@ -8,26 +8,14 @@ import { efni } from '../sameiginlegt/Eintok'
 import type { P3 } from '../sameiginlegt/form'
 import { grindefni, sameina } from '../sameiginlegt/grindefni'
 import { um } from './beinasafn'
-import J from './lidir.json'
+import { AX, H0, LOFI, Q, V, st, upph, yfirbord } from './fingur'
 
 /** Beygisin vísifingurs. tog 0–1, bond: hringböndin heil, bolga: hnúður á sininni. beygt og skagar eru mæld. */
 export const SI = { tog: 0, bond: 1, bolga: 0, beygt: 0, skagar: 0 }
-const V = (p: number[]) => new THREE.Vector3(...(p as P3)), Q = J.fingur[1].map(V)
-const AFTUR = V(J.hond.m2).multiplyScalar(2).sub(Q[0])
-const AX = Q[1].clone().sub(Q[0]).cross(Q[2].clone().sub(Q[1])).normalize()
-const upph = [AFTUR, ...Q], st = [0, 1, 2, 3].map((i) => upph[i + 1].clone().sub(upph[i]).normalize())
-const H0 = [0, 1, 2].map((i) => Math.atan2(st[i].clone().cross(st[i + 1]).dot(AX), st[i].dot(st[i + 1])))
 const MAX = [1.35, 1.7, 1.05]
 // Festipunktar sinarinnar: bein, hlutfall eftir beininu og bil frá yfirborði þess.
 const FEST: [number, number, number][] = [[0, 0.05, 0.035], [0, 0.45, 0.03], [0, 0.85, 0.032], [1, 0.32, 0.03], [1, 0.66, 0.028], [2, 0.5, 0.027], [3, 0.5, 0.008]]
 const HRINGIR: [number, number][] = [[0, 0.87], [1, 0.3], [1, 0.68], [2, 0.5]]
-const LOFI = st.map((s) => AX.clone().cross(s).normalize())
-/** Yfirborð beins lófamegin við hlutfallið u: hæð, hliðrun til hliðar og hálf breidd. */
-function yfirbord(g: THREE.BufferGeometry, b: number, u: number) {
-  const p = g.attributes.position, o = upph[b].clone().lerp(upph[b + 1], u), v = new THREE.Vector3(); let h = 0, x0 = 1, x1 = -1
-  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p as THREE.BufferAttribute, i).sub(o); if (Math.abs(v.dot(st[b])) > 0.035) continue; const x = v.dot(AX); x0 = Math.min(x0, x); x1 = Math.max(x1, x); h = Math.max(h, v.dot(LOFI[b])) }
-  return { h, x: (x0 + x1) / 2, b: (x1 - x0) / 2 }
-}
 const BLATT = new THREE.Color('#4fa8e0'), RAUTT = new THREE.Color('#ff6a4a')
 export function Sina() {
   const { nodes: A } = useLikanskra('./models/stod-hond.glb') as unknown as { nodes: Record<string, THREE.Mesh> }
