@@ -1,0 +1,5 @@
+/* Aðeins það sem kaflinn um eyrað þarf umfram leiksvid.css. */
+.heyrnarlinurit { margin: 0; }
+.heyrnarlinurit svg { display: block; width: 100%; border-radius: 14px; background: #1b1420; }
+.heyrnarlinurit figcaption { display: flex; gap: 14px; font-size: 12.5px; margin-top: 4px; }
+@media (max-width: 760px) { .heyrnarlinurit svg { max-height: 108px; } }

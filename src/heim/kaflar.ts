@@ -23,6 +23,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   ] },
   { hopur: 'Skynfærin', k: [
     { slod: 'auga', nafn: 'Augað', x: 'Stilltu fókusinn, slökktu ljósið og finndu blinda blettinn þinn', hluti: ['heili'], leit: 'augað sjón hornhimna lithimna sjáaldur ljósop augasteinn sjónhimna stafir keilur litblinda nærsýni fjarsýni gleraugu gláka drer sjóntaug augnvöðvar tvísýni tár blindi bletturinn náttblinda norðurljós' },
+    { slod: 'eyra', nafn: 'Eyrað', x: 'Láttu hljóðhimnuna titra, rúllaðu upp kuðungnum og snúðu þér þar til þig svimar', hluti: ['heili'], leit: 'eyra heyrn hljóð hljóðhimna hamar steðji ístað kuðungur hárfrumur kokhlust jafnvægi bogagöng svimi eyrnasteinar sjóveiki heyrnarskerðing heyrnartap hávaði desibel tíðni eyrnamergur hella fyrir eyrum' },
   ] },
   { hopur: 'Melting, nýru og æxlun', k: [
     { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['magi', 'smatharmar', 'ristill'] },

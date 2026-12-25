@@ -9,7 +9,7 @@ import { vefjaefni } from '../svid/vefur'
 import { LIFFAERI, type Kerfi, type Liffaeri } from './gogn'
 
 type P3 = [number, number, number]
-const SKRAR = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
+const SKRAR = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar', 'eyru']
 export const MZ: [number, number][] = [[6.4, -0.2], [6, -0.3], [5.5, -0.38], [5, -0.44], [4.5, -0.52], [4, -0.6], [3.5, -0.56], [3, -0.46], [2.5, -0.33], [2.2, -0.26]]
 /** Leg og eggjastokkar eru í sentimetrum og snúið á sinn stað í grindinni. */
 export const LEGSTADA = new THREE.Matrix4().compose(new THREE.Vector3(0, 0.12, -0.12), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0)), new THREE.Vector3(0.082, 0.082, 0.082))

@@ -140,6 +140,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gr 937–940', 'Vöðvarnir sex: **VI** stýrir hliðlæga beina, **IV** efri skávöðva og **III** öllum hinum.'),
     p('Gu 627', 'Rof á **sjóntaug**: eitt auga blint. **Víxl**: ytri helmingar hverfa. **Sjónbraut**: gagnstæður helmingur hverfur á báðum.'),
   ], ru: p('Gu 612, 613', 'Stafir losa **mest boðefni í myrkri**. Ljósið slekkur á þeim, öfugt við flesta aðra skynnema.') },
+  { k: 'eyra', kj: 'Hljóð er titringur í lofti. Eyrað færir hann yfir í vökva og hárfrumur breyta honum í taugaboð. Aðrar hárfrumur skynja halla og snúning.', p: [
+    p('Gu 633', '**Hljóðhimna**, **hamar**, **steðji** og **ístað** auka þrýstinginn **22-falt** á leið inn í vökvann.'),
+    p('Gu 634–636', '**Háir tónar** lenda við **gluggana**, **djúpir** í **toppi** kuðungsins. Staðurinn segir til um tónhæðina.'),
+    p('Gu 637', 'Hárin svigna, **kalíum** streymir **inn** og fruman **afskautast**. **Innri** hárfrumur senda boðin, **ytri** magna.'),
+    p('Gu 642', '**Leiðnitap**: vandi í hlust eða miðeyra, góð heyrn í gegnum bein. **Skyntap**: vandi í kuðungi eða taug, hvort tveggja lækkar.'),
+    p('Gu 641', 'Áttin finnst af **tímamun** (djúpir tónar) og **styrkmun** (háir tónar) milli eyrna.'),
+    p('Gu 676, 677', '**Bogagöngin** nema **breytingu á snúningi**. Vökvinn situr eftir og sveigir hlaupblöðkuna.'),
+    p('Gu 674–676', '**Skjóða** og **posi** nema **halla** og **hröðun** með kalkkristöllum ofan á hárfrumum.'),
+  ], ru: p('Gu 676, 677', 'Jafnvægisskynfærið nemur **breytingar**. Jafn hraði og jafn snúningur finnast ekki.') },
   { k: 'melting', kj: 'Matnum er sundrað þangað til bitarnir komast í gegnum þarmavegginn. Næstum allt það gerist í smáþörmum.', p: [
     p('Gu 789', 'Í munni byrjar **munnvatnsamýlasi** á sterkju og klýfur hana í maltósa og stuttar keðjur.'),
     p('Gu 777, 778', 'Í maga losa **veggfrumur** saltsýru og innri þátt, en **höfuðfrumur** pepsínógen. Sýran virkjar það í **pepsín**.'),
