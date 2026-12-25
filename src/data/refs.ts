@@ -3,6 +3,7 @@ export interface Heimild { id: string; texti: string; url?: string; tegund: 'bok
 const g = (id: string, texti: string, d: string): Heimild => ({ id, texti, url: 'https://doi.org/' + d, tegund: 'grein' })
 import { REFS_VIMA } from './refs-vimuefni'
 import { REFS_STOD } from './refs-stod'
+import { REFS_OFN } from './refs-ofnaemi'
 import { REFS_HEILK } from './refs-heilkenni'
 /** Kennslubækur í lyfjafræði, ein færsla fyrir hvern kafla svo blaðsíðutalið fylgi með. */
 const kb = (rit: string) => (id: string, bls: string): Heimild => ({ id, tegund: 'bok', texti: `${rit} Bls. ${bls}.` })
@@ -904,6 +905,7 @@ export const REFS: Heimild[] = [
   ...REFS_VIMA,
   ...REFS_STOD,
   ...REFS_HEILK,
+  ...REFS_OFN,
 ]
 export const nr = (id: string) => {
   const i = REFS.findIndex((r) => r.id === id)

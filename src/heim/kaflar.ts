@@ -32,6 +32,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   { hopur: 'Varnir og sjúkdómar', k: [
     { slod: 'sogaedar', nafn: 'Sogæðar og eitlar', x: 'Fylgdu vessanum úr vefnum aftur í blóðið', hluti: ['hostarkirtill', 'milta'] },
     { slod: 'varnir', nafn: 'Ónæmiskerfið', x: 'B- og T-frumur, klónval, minni og mótefni', hluti: ['hostarkirtill', 'milta'], leit: 'b- og t-frumur mótefni bólusetning' },
+    { slod: 'ofnaemi', nafn: 'Ofnæmi', x: 'Frá fyrsta frjókorni að losti: IgE, leiðirnar inn og gerðirnar fjórar', hluti: ['berkjur', 'smatharmar', 'hostarkirtill'], leit: 'ige mastfruma histamín frjókorn birki rykmaur jarðhneta fæðuofnæmi ofnæmislost bráðaofnæmi ofsakláði exem nikkel snertiofnæmi gell coombs treg þol astmi' },
     { slod: 'sjukdomar', nafn: 'Sjúkdómar og raskanir', x: 'Hvað bilar, hvernig það versnar og hvaðan einkennin koma', hluti: ['berkjur', 'bris', 'hjarta'], leit: 'sykursýki háþrýstingur astmi hjartabilun liðagigt krabbamein alnæmi hiv lungnabólga covid ofnæmi' },
   ] },
   { hopur: 'Taugafjölbreytileiki', k: [
