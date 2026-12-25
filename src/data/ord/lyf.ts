@@ -47,4 +47,8 @@ export default [
   w('Ristruflun', 'ristruflun, ristruflunar, ristruflanir, ristruflana', 'Þegar limur nær ekki eða heldur ekki nægri stinningu til samfara.', 'Gu 986'),
   w('Raynauds-fyrirbæri', 'Raynauds-fyrirbæri:hk', 'Litlar æðar í fingrum og tám herpast í kulda. Húðin hvítnar, blánar og roðnar svo aftur.', 'RD 307'),
   w('Lungnaháþrýstingur', 'lungnaháþrýsting:ur', 'Hár þrýstingur í slagæðum lungna. Hann reynir á hægri hluta hjartans.', 'GG 1059; RD 307, 308'),
+  w('5-LOX', '5-LOX, 5-lípoxýgenasi, 5-lípoxýgenasa', 'Ensím í hvítum blóðkornum sem breytir arakídonsýru í leukótríen. Það heitir fullu nafni 5-lípoxýgenasi.', 'GG 940', ['monlox']),
+  w('Aspirínastmi', 'aspirínastmi, aspirínastma', 'Astmi þar sem aspirín og skyld verkjalyf geta kveikt slæmt kast.', 'RD 375'),
+  w('PGE2', 'PGE2', 'Prostaglandín sem heldur aftur af losun leukótríena í berkjum. Það víkkar líka æðar og tekur þátt í hita og verkjum.', 'RD 239, 240', ['monpge']),
+  w('Zafírlúkast', 'zafírlúkast, zafírlúkasti', 'Lyf sem lokar CysLT1 eins og montelúkast.', 'RD 377'),
 ]

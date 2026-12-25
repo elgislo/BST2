@@ -124,6 +124,10 @@ if vill('bupropion'):
 if vill('mirtazapin'):
     # H1-viðtaki úr mönnum með doxepíni (3RZE). Engin bygging fannst með mirtazapíni en merkt doxepín var notað til að mæla bindingu þess á sama stað. T4-lýsósímbútnum (1000+) er sleppt.
     A = [a for a in upp(lesa('opm_3rze.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '5EH')]; gera('mirtazapin', A, lambda a: a[1] == '5EH', hyrn=24000, fram=0.4, auka=-75)
+if vill('montelukast'):   # CysLT1-viðtaki úr mönnum með zafírlúkasti (6RZ5), skyldu lyfi. Engin opin bygging fannst með montelúkasti. Samrunapróteininu BRIL (224–329 í OPM-skránni) er sleppt.
+    A = [a for a in upp(lesa('opm_6rz5.pdb')) if a[2] == 'A' and (a[5] and not 224 <= a[3] <= 329 or a[1] == 'ZLK')]; gera('montelukast', A, lambda a: a[1] == 'ZLK', hyrn=24000, fram=0.4, auka=0)
+if vill('lox'):   # 5-lípoxýgenasi úr mönnum (3O8Y), ensímið sem byrjar smíði leukótríena
+    A = [a for a in lesa('3O8Y.cif') if a[2] == 'A' and a[5]]; q = X(A) - X(A).mean(0); R = np.linalg.svd(q, full_matrices=False)[2]; R[2] = np.cross(R[0], R[1]); A = med(A, q @ R.T); hreint(); D, C = bpy.data, bpy.context; S = 1 / 34; yfirbord('mark', A, 12000, h=1.5); q = X(A) * S; print('MARK lox', q.min(0), q.max(0)); vista(os.path.abspath('likon/mark-lox.glb'))
 if vill('sildenafil'):   # Virki hluti PDE5 úr mönnum með síldenafíli (1TBF)
     A = [a for a in lesa('1TBF.cif') if a[5] or a[1] == 'VIA']; gera('sildenafil', A, lambda a: a[1] == 'VIA', himna=False, skali=1.4, fram=0.4)
 for nafn, skra, lit in (('pde6', '8UGB.cif', 'A'), ('sgc', '8HBH.cif', 'B')):   # PDE6 úr stöfum nautgripa og NO-viðtakinn (guanýlatsýklasi) úr mönnum. Upphaf keðjunnar vísar upp, virki hlutinn niður.
