@@ -44,3 +44,5 @@
 .einkennatafla p { margin: 2px 0 0; max-width: none; font: 500 12.5px/1.4 var(--titill); color: #d9b9b2; } .einkennatafla p .stundum { margin-left: 12px; }
 .blad .einkennatafla { display: none; }
 @media (max-width: 760px) { .botn .einkennatafla { display: none; } .blad .einkennatafla { display: block; width: 100%; padding: 0; background: none; } .blad .einkennatafla thead th { font-size: 10.5px; letter-spacing: -.03em; } .blad .einkennatafla thead td, .blad .einkennatafla tbody th { width: 25%; } .blad .einkennatafla :is(td, th), .leiksvid .blad .einkennatafla button { height: 30px; } .leiksvid .blad .einkennatafla button { padding: 0 4px; } .leiksvid:has(.blad .einkennatafla) .blad, .leiksvid:has(.tvotafla) .blad { max-height: 44vh; } }
+/* Löng orð í töflum mega skiptast milli lína á síma */
+:is(.samtafla, .tvotafla) .ordhlekkur { white-space: normal; }

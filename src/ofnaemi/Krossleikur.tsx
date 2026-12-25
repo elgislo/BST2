@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
 import { Agnir } from '../svid/Agnir'
 import { mjuk, slembi } from '../svid/Leiksvid'
@@ -153,7 +154,7 @@ export function useKrossleikur() {
   const byrja = (i: number) => { setBord(i); setUmf((u) => u + 1); setTengd(0); setReynt(0); setSvar(null) }
   const onSvar = (u: Utkoma, k: Teg) => { setSvar(SVAR(u, k)); if (u !== 'upptekid') setReynt((n) => n + 1); if (u === 'kross') setTengd((n) => n + 1) }
   const blad = <><p className="talning">Borð {bord + 1} af {BORD.length}, tengingar: {tengd} af {MARK}</p><h2>{buid ? 'Það kviknaði á frumunni' : B.t}</h2>
-    {buid ? <><p className="meginmal">{B.lok} <H b={B.b} r={B.r} /></p><p className="smatt">Fjöldi tilrauna: {reynt}.{bord === 2 && ' Lögun annarra vaka en birkis og eplis er teiknuð.'}</p></> : <div aria-live="polite" style={{ minHeight: '4.9em' }}>{svar ? <p className={`domur ${svar[0] ? 'rett' : 'rangt'}`}>{svar[1]}</p> : <p className="meginmal">{B.x}</p>}</div>}
+    {buid ? <><Mal>{B.lok} <H b={B.b} r={B.r} /></Mal><p className="smatt">Fjöldi tilrauna: {reynt}.{bord === 2 && ' Lögun annarra vaka en birkis og eplis er teiknuð.'}</p></> : <div aria-live="polite" style={{ minHeight: '4.9em' }}>{svar ? <p className={`domur ${svar[0] ? 'rett' : 'rangt'}`}>{svar[1]}</p> : <Mal>{B.x}</Mal>}</div>}
     {buid ? <div className="takkar"><button type="button" className="adal" onClick={() => byrja((bord + 1) % BORD.length)}>{bord < 2 ? 'Næsta borð' : 'Spila aftur'}</button><button type="button" onClick={() => byrja(bord)}>Sama borð aftur</button></div>
       : <><p className="smatt">Dragðu vakana eða sendu þá héðan:</p><div className="takkar" role="group" aria-label="Senda vaka að frumunni">{teg.map((k) => <button key={k} type="button" onClick={() => BRU.senda?.(k)}>{NOFN[k]}</button>)}</div></>}</>
   const nidri = <ol className="leidarkort">{BORD.map((b, i) => <li key={b.n}><button type="button" aria-pressed={i === bord} onClick={() => byrja(i)}>{b.n}</button></li>)}</ol>

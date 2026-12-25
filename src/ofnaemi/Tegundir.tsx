@@ -2,6 +2,7 @@ import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
 import { Leid } from '../hormon/Ferd'
 import { Eitt, useLikan } from '../liffaerin/Senur'
@@ -86,5 +87,5 @@ export function Einkennatafla({ valin, onVelja }: { valin: Teg[]; onVelja: (k: T
 }
 const RADIR: [string, 'vaki' | 'inn' | 'svar' | 'timi' | 'verst'][] = [['Vakinn', 'vaki'], ['Fer inn um', 'inn'], ['Hvað svarar', 'svar'], ['Hvenær', 'timi'], ['Versta útkoma', 'verst']]
 export function Tvotafla({ a, b }: { a: Teg; b: Teg }) {
-  return <table className="partafla tvotafla"><thead><tr><th /><th scope="col">{TEGUNDIR[a].n}</th><th scope="col">{TEGUNDIR[b].n}</th></tr></thead><tbody>{RADIR.map(([n, r]) => <tr key={r}><th scope="row">{n}</th><td>{TEGUNDIR[a][r]}</td><td>{TEGUNDIR[b][r]}</td></tr>)}</tbody></table>
+  return <Mal sem="div" className="tvotafluhylki"><table className="partafla tvotafla"><thead><tr><th /><th scope="col">{TEGUNDIR[a].n}</th><th scope="col">{TEGUNDIR[b].n}</th></tr></thead><tbody>{RADIR.map(([n, r]) => <tr key={r}><th scope="row">{n}</th><td>{TEGUNDIR[a][r]}</td><td>{TEGUNDIR[b][r]}</td></tr>)}</tbody></table></Mal>
 }

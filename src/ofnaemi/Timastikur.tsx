@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { hr } from '../svid/hradi'
 import type { Gerd } from './Gerdir'
 import { HNUTAR, klst, ordTimi, sid, snemm, stada, TI } from './timi'
+import { Mal } from '../components/Mal'
 import { H as Tilvisun } from '../components/Smatt'
 import { KEDJA, SAMAN } from './gogn'
 import type { Sam } from './Samanburdur'
@@ -47,7 +48,7 @@ export function Gerdatimi({ g, onVelja }: { g: Gerd; onVelja: (g: Gerd) => void 
 /** Samanburðartafla. Sést undir senunni á tölvu og í spjaldinu á síma. */
 export function Samtafla({ k }: { k: Sam }) {
   const s = SAMAN[k]
-  return <div className="samtafla"><table><thead><tr><td /><th scope="col">{s.v}</th><th scope="col">{s.h}</th></tr></thead><tbody>{s.rod.map(([r, a, b]) => <tr key={r}><th scope="row">{r}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table><p><Tilvisun b={s.br} r={s.rr} /></p></div>
+  return <Mal sem="div" className="samtafla"><table><thead><tr><td /><th scope="col">{s.v}</th><th scope="col">{s.h}</th></tr></thead><tbody>{s.rod.map(([r, a, b]) => <tr key={r}><th scope="row">{r}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table><p><Tilvisun b={s.br} r={s.rr} /></p></Mal>
 }
 /** Keðjan frá vaka að einkennum. Hlekkirnir þar sem inngripið verkar eru litaðir. */
 export function Inngripskedja({ hvar, virkt }: { hvar: number[]; virkt: boolean }) {

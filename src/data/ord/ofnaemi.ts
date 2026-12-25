@@ -13,7 +13,7 @@ export default [
   w('Snemmviðbragð', 'snemmviðbragð:hk', 'Fyrri bylgja ofnæmis. Hún kemur á mínútum og stafar af efnum sem mastfruman losar strax.', 'Ro 112; Ja 618'),
   w('Síðviðbragð', 'síðviðbragð:hk', 'Seinni bylgja ofnæmis. Hún byrjar eftir nokkrar klukkustundir þegar hvít blóðkorn hafa safnast í vefinn.', 'Ro 112, 113; Ja 618'),
   w('Rauðkyrningur', 'rauðkyrning:ur', 'Hvítt blóðkorn sem losar eitruð prótein. Þau vinna á ormum en skemma líka eigin vef í ofnæmi.', 'Ja 616, 617', undefined, ['Rauðkyrningar', 'Rauðkyrningur']),
-  w('Barksteri', 'barksteri, barkstera, barksterar, barksterum, barksterarnir, barksterunum', 'Lyf sem líkjast hormóninu kortisóli. Þau fækka bólgufrumum sem safnast í vefinn.', 'Ja 618; RD 378'),
+  w('Barksteri', 'barkster:ki', 'Lyf sem líkjast hormóninu kortisóli. Þau fækka bólgufrumum sem safnast í vefinn.', 'Ja 618; RD 378'),
   w('Rykmaur', 'rykmaur, rykmaurar, rykmaura, rykmaurum, rykmaurinn, rykmaursins', 'Örsmá áttfætla sem lifir í húsryki. Vakinn er í skítnum, sem þyrlast upp og andast inn.', 'Ja 602, 603', undefined, ['Rykmaur']),
   w('Þéttitengi', 'þéttiteng:efni', 'Samskeyti sem loka bilinu milli þekjufrumna svo efni komist ekki þar á milli.', 'Ja 603, 606'),
   w('Astmi', 'astm:ki, ofnæmisastm:ki', 'Raskun þar sem berkjurnar bólgna og þrengjast í köstum. Þá verður erfitt að anda frá sér.', 'Ja 602, 620; Gu 444', undefined, ['Berklingurinn þrengist']),
@@ -47,4 +47,9 @@ export default [
   w('CysLT1', 'CysLT1, CysLT1-viðtak:ki', 'Viðtaki fyrir leukótríen, meðal annars á sléttum vöðva í berkjum. Þegar hann er virkur þrengjast þær.', 'RD 377; Ja 626', undefined, ['CysLT1-viðtakinn er setinn', 'Leukótríen á CysLT1-viðtaka']),
   w('H1-viðtaki', 'H1-viðtak:ki', 'Viðtaki fyrir histamín á æðum og taugaendum. Þegar histamín sest á hann lekur æðin og það klæjar.', 'Ja 626', undefined, ['H1-viðtakinn er setinn', 'Histamín sest á H1-viðtaka']),
   w('α- og β-viðtakar', 'α-viðtak:ki, β-viðtak:ki', 'Viðtakar fyrir adrenalín. α-viðtakar draga æðar saman. β-viðtakar slaka á berkjum og örva hjartað.', 'Ja 621, 626', undefined, ['α: æðin dregst saman', 'β: berkjan opnast', 'β: minni losun']),
+  w('Vaki', 'vakinn, vakann, vakanum, vakans, birkivak:ki, eplavak:ki', 'Efni sem ónæmiskerfið þekkir og bregst við. Í ofnæmi er það oftast meinlaust prótein, til dæmis úr frjókorni.', 'Ja 14, 602'),
+  w('Interferón-gamma', 'interferón-gamma', 'Boðefni frá T-frumum og drápsfrumum. Það gerir stórætur duglegri við að drepa það sem þær hafa étið.', 'Ja 126, 374'),
+  w('Ofsabjúgur', 'ofsabjúgur, ofsabjúg, ofsabjúgs, ofsabjúgurinn, ofsabjúginn, ofsabjúgnum', 'Snögg bólga djúpt í húð eða slímhúð, til dæmis í vörum, tungu eða koki. Hún er hættuleg ef hún þrengir að öndunarveginum.', 'GG 736; RD 301, 379'),
+  w('C1-hemill', 'C1-hemill, C1-hemil, C1-hemli, C1-hemils, C1-hemillinn, C1-hemilinn', 'Prótein í blóði sem heldur aftur af þáttakerfinu og myndun bradýkíníns. Vanti það leka æðar og bjúgur kemur í köstum.', 'Ja 68–70, 553; RD 247'),
+  w('Vöðvaslensfár', 'vöðvaslensfár, vöðvaslensfári, vöðvaslensfárs, vöðvaslensfárið', 'Sjálfsofnæmissjúkdómur þar sem mótefni loka viðtökunum sem taka við boðum frá taugum í vöðva. Vöðvarnir verða máttlausir.', 'Ja 655, 663'),
 ]
