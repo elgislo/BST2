@@ -162,6 +162,17 @@ if vill('sulfasalasin'):
     for n, B, o, R, v in [('ensim', pe, m, be, 16000), ('nfkb', [a for a in pn if a[2] != 'D'], mn, bn, 14000), ('ikb', [a for a in pn if a[2] == 'D'], mn, bn, 8000), ('adna', pg, md, bg, 14000), ('dna', dg, md, bg, 5000)]:
         B = med(B, (X(B) - o) @ R); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, v, h=1.2)
     vista(os.path.abspath('likon/mark-sulfasalasin.glb'))
+if vill('tosilizumab'):
+    # IL-6, IL-6R og gp130 í heilu lagi (8D82), Fab-armur tósílízúmabs á IL-6R (8J6F) lagður á sama viðtaka, og CRP-fimmliða (1B09). Annað IL-6R sést ekki í miðjum hópnum en er með. Hnit eru sameiginleg svo allt fellur saman.
+    A = [a for a in lesa('8D82.pdb') if a[5]]; v = lambda c, lo=0, hi=9999: [a for a in A if a[2] in c and lo <= int(a[3]) <= hi]; mid = lambda B: X(B).mean(0)
+    y = snid(mid(v('DH')) - mid(v('AE', 520))); x = mid(v('A', 520)) - mid(v('E', 520)); x = snid(x - y * (x @ y)); R = np.stack([x, y, np.cross(x, y)], 1); o = mid(v('AE', 520))
+    F = [a for a in lesa('8J6F.pdb') if a[5]]; ca = lambda B: {int(a[3]): a[6] for a in B if a[0] == 'CA'}; p, q = ca([a for a in F if a[2] == 'I']), ca(v('C')); k = sorted(set(p) & set(q)); Rk, tk = kabsch(np.array([p[i] for i in k]), np.array([q[i] for i in k])); print('RMSD', len(k), np.sqrt((np.linalg.norm(np.array([p[i] for i in k]) @ Rk + tk - np.array([q[i] for i in k]), axis=1) ** 2).mean()).round(2))
+    print('ENDI', ((ca(v('C'))[max(ca(v('C')))] - o) @ R / 17).round(2), ((ca(v('A'))[max(ca(v('A')))] - o) @ R / 17).round(2))
+    Fb = [a for a in F if a[2] in 'HL']; Fb = med(Fb, X(Fb) @ Rk + tk); U = lesa('1B09.pdb'); U = [a for a in U if a[5]]; mu = mid(U); W = np.linalg.svd(X(U) - mu, full_matrices=False)[2]
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    for n, B, oo, RR, h in [('gpa', v('A'), o, R, 11000), ('gpb', v('E'), o, R, 11000), ('ra', v('C'), o, R, 7000), ('rb', v('G'), o, R, 7000), ('il6a', v('D'), o, R, 5000), ('il6b', v('H'), o, R, 5000), ('fab', Fb, o, R, 9000), ('crp', U, mu, W.T, 12000)]:
+        B = med(B, (X(B) - oo) @ RR); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, h, h=1.2)
+    vista(os.path.abspath('likon/mark-tosilizumab.glb'))
 if vill('tofasitinib'):
     # Kínasahluti JAK1 úr mönnum með tófasítíníbi í ATP-vasanum (3EYG).
     A = [a for a in lesa('3EYG.pdb') if a[5] or a[1] in ('MI1', 'PTR')]; gera('tofasitinib', [a if a[1] == 'MI1' else a[:5] + (True,) + tuple(a[6:]) for a in map(tuple, A)], lambda a: a[1] == 'MI1', himna=False, skali=1.35, fram=0.5, auka=30)

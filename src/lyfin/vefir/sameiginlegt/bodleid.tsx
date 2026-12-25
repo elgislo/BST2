@@ -16,10 +16,10 @@ const KJ: P3 = [4.15, -1.35, -0.4], KR = 2.35
 const LAUST: P3[] = [[-2.6, -0.2, 0.6], [-2.2, -2.15, 1.1]], VID: P3[] = [[0.1, -1.5, 1.35], [1.2, -0.6, 1.25]]
 
 /**
- * virkt: boðefnið kemst á viðtakann. stopp: lyfið lokar kínösunum.
+ * virkt: boðefnið kemst á viðtakann, annars svífur það hjá, svif til hægri. stopp: lyfið lokar kínösunum.
  * vidtaki fær bil (0 = keðjurnar saman, 1 = í sundur) og teiknar sig í einingum líkansins, himnan er við y = -2.6.
  */
-export function Bodleid({ virkt = true, stopp = false, lyflitur, bodlitur = '#4fb878', vidtaki, bodefni, children }: { virkt?: boolean; stopp?: boolean; lyflitur: string; bodlitur?: string; vidtaki?: (hlid: 0 | 1) => ReactNode; bodefni?: ReactNode; children?: ReactNode }) {
+export function Bodleid({ virkt = true, stopp = false, lyflitur, bodlitur = '#4fb878', vidtaki, bodefni, svif = 2.9, children }: { virkt?: boolean; stopp?: boolean; lyflitur: string; bodlitur?: string; vidtaki?: (hlid: 0 | 1) => ReactNode; bodefni?: ReactNode; svif?: number; children?: ReactNode }) {
   const sima = useThree((q) => q.size.width < q.size.height), g = useNet('mark-tofabod'), S = useMjukt(stopp ? 1 : 0, 0.7), W = useMjukt(virkt ? 1 : 0, 0.7), T = useRef(0), gen = useRef(0), par = useRef(0)
   const il = useVef({ a: bodlitur, b: '#1c4a30', tid: 3, hryf: 0.02 }), va = useVef({ a: '#6f8fc8', b: '#2c3f68', tid: 3, hryf: 0.02 }), vb = useVef({ a: '#8f9fc0', b: '#3c4660', tid: 3, hryf: 0.02 }), ja = useVef({ a: '#9478d8', b: '#432f74', tid: 3, hryf: 0.02 }), jb = useVef({ a: '#c07ab4', b: '#602e58', tid: 3, hryf: 0.02 }), st = useVef({ a: '#4fa8a4', b: '#1e504e', tid: 3, hryf: 0.02 }), su = useVef({ a: '#3f8f9a', b: '#184048', tid: 3, hryf: 0.02 }), kh = useVef({ a: '#8f6aa8', b: '#4a2f5c', tid: 4, hryf: 0.03, tvihlida: true }), ki = useVef({ a: '#33213f', b: '#180f20', tid: 2, hryf: 0.01, tvihlida: true })
   const G = useMemo(() => ({ k: new THREE.SphereGeometry(KR, 72, 48, Math.PI, Math.PI), b: new THREE.RingGeometry(KR - 0.12, KR, 96), h: new THREE.CapsuleGeometry(0.13, 1.5, 6, 14) }), [])
@@ -28,7 +28,8 @@ export function Bodleid({ virkt = true, stopp = false, lyflitur, bodlitur = '#4f
     T.current += Math.min(dt, 0.05); const t = T.current % LOTA, u = 1 - mjuk(12.2, 13, t), w = W.current, s = 1 - S.current
     const sest = mjuk(0.3, 1.8, t) * u * w, saman = mjuk(1.4, 2.6, t) * u * w, kveikt = mjuk(2.6, 3.4, t) * u * w * s, komid = mjuk(3.4, 4.8, t) * u * w * s, p = mjuk(5.4, 6.6, t) * u * w * s, inn = mjuk(6.6, 8.6, t) * u * w * s
     gen.current = mjuk(8.6, 9.6, t) * u * w * s; par.current = kveikt
-    if (boe.current) { boe.current.position.y = (1 - sest) * 2.4; boe.current.scale.setScalar(Math.max(0.001, Math.min(1, sest * 3))) }
+    /* Komist boðefnið ekki að svífur það við hlið viðtakans. */
+    if (boe.current) { const q = 1 - w; boe.current.position.set(q * svif, lerp((1 - sest) * 2.4, -0.6 + 0.15 * Math.sin(T.current * 0.8), q), q * 0.4); boe.current.scale.setScalar(Math.max(0.001, lerp(Math.min(1, sest * 3), 1, q))) }
     const bil = (1 - saman) * 0.45; kv.current?.position.setX(bil); kh2.current?.position.setX(-bil)
     ;[sA, sB].forEach((r, i) => { const o = r.current; if (!o) return; const L = LAUST[i], q = VID[i], f = Math.sin(T.current * 0.6 + i * 2) * 0.12 * (1 - komid)
       const x = lerp(L[0], q[0], komid), y = lerp(L[1], q[1], komid) + f, z = lerp(L[2], q[2], komid), px = lerp(1.4, KJ[0], inn), py = lerp(-1.4, KJ[1], inn) + 0.5 * Math.sin(Math.PI * inn), pz = lerp(1.2, 0.1, inn)
