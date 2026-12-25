@@ -1,0 +1,15 @@
+/* Sími: líkanið á að sjást. Titillinn fer í efstu línuna við hliðina á til baka-takkanum og spjaldið tekur mest um þriðjung skjásins.
+   Textinn skrunar inni í spjaldinu og það má áfram draga niður. Hlaðið á eftir leiksvid.css. */
+@media (max-width: 760px) {
+  .leiksvid:not(.heimili) .topp { top: 12px; display: flex; align-items: center; gap: 10px; }
+  .leiksvid:not(.heimili) .topp button { flex: none; width: 44px; height: 44px; padding: 0; font-size: 0; } .leiksvid:not(.heimili) .topp button span { font-size: 20px; }
+  .leiksvid:not(.heimili) .topp h1, .leiksvid:not(.heimili) .topp h1.langt { max-width: calc(100vw - 250px); font-size: 20px; line-height: 1.05; letter-spacing: -.015em; overflow-wrap: anywhere; text-wrap: balance; text-shadow: 0 1px 8px #160a10; }
+  .leiksvid .hradi { top: 12px; }
+  .leiksvid .botn { gap: 6px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .leiksvid .botn .hamir button, .leiksvid .botn .leidarkort button { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+  .leiksvid .blad, .leiksvid:has(.leidarkort) .blad { max-height: 37vh; max-height: 37dvh; overflow-x: hidden; gap: 8px; padding: 14px 14px 12px; }
+  .leiksvid .blad h2 { font-size: 19px; }
+  .leiksvid .blad button:not(.grip) { min-height: 40px; }
+  .leiksvid .blad .grip { height: 34px; margin: -14px -14px -12px; }
+  .leiksvid .blad .afram { margin: 0 -14px -12px; padding: 8px 14px 12px; bottom: -12px; }
+}
