@@ -57,6 +57,16 @@ async function senda(lysing: object | null, gogn: Blob, id = '', svid = 'id,modi
 
 let kaflar: () => Kafli[] = () => [], bidur = 0, gangur = false, aftur = false, sidast = 0
 export const setjaKafla = (f: () => Kafli[]) => { kaflar = f }
+/** Stillingar eru í eigin skrá í földu möppunni, óháðar glósunum. Fallið fær það sem er í Drive og skilar því sem á að skrifa, eða null. */
+let stillingar: ((sky: unknown) => object | null) | null = null
+export const setjaStillingar = (f: (sky: unknown) => object | null) => { stillingar = f; bidjaUmSamstillingu() }
+export const bidjaUmSamstillingu = () => { if (minni.tengt && gildur()) seinna(1500) }
+async function samstillaStillingar() {
+  if (!stillingar) return
+  const l = await (await kalla(`${DRIF}?spaces=appDataFolder&orderBy=createdTime&fields=files(id)&q=${encodeURIComponent("name='stillingar.json' and trashed=false")}`)).json() as { files: { id: string }[] }, id = l.files[0]?.id
+  const nytt = stillingar(id ? await (await kalla(`${DRIF}/${id}?alt=media`)).json() : null)
+  if (nytt) await senda(id ? null : { name: 'stillingar.json', parents: ['appDataFolder'] }, new Blob([JSON.stringify(nytt)], { type: 'application/json' }), id)
+}
 /** Sækir glósur úr Drive, sameinar þær við þessa vél og skrifar báðum megin. */
 export async function samstilla(syna = false) {
   if (!minni.tengt) return
@@ -75,6 +85,8 @@ export async function samstilla(syna = false) {
     if (k.length && (breytt || !skjal)) { const b = docx(k), s = await senda(skjal ? null : { name: 'Glósur, Líkaminn', mimeType: TEG.skjal }, b, skjal?.id); skjal = { id: s.id, mt: s.modifiedTime } }
     if (breytt || skjal?.id !== sky.skjal?.id || !id) { const b = new Blob([JSON.stringify({ ...mitt, skjal })], { type: 'application/json' }); await senda(id ? null : { name: 'glosur.json', parents: ['appDataFolder'] }, b, id) }
     minni.samt = Object.fromEntries(Object.entries(mitt.sidur).map(([s, v]) => [s, v.t])); sidast = Date.now(); minni.skjal = skjal ? slod(skjal.id) : ''; muna(); breyta({ stada: 'tengt', hvenaer: sidast, skjal: minni.skjal })
+    // Glósurnar eru komnar í höfn. Villa í stillingum á ekki að líta út eins og villa í glósum.
+    try { await samstillaStillingar() } catch { /* reynt aftur við næstu samstillingu */ }
   } catch { breyta({ stada: gildur() ? 'villa' : 'utrunnid' }) } finally { gangur = false; if (aftur) { aftur = false; seinna(3000) } }
 }
 const seinna = (ms: number) => { clearTimeout(bidur); bidur = window.setTimeout(() => { void samstilla() }, ms) }

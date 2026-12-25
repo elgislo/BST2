@@ -15,6 +15,9 @@ import Glosur from './glosur/Glosur'
 import { Heimildir } from './heim/Profun'
 
 const SVID = Object.fromEntries(Object.entries(SAEKJA).map(([s, f]) => [s, lazy(f)]))
+/** Ný forsíða til prufu á #/forsida. Kaflar sem eru opnaðir þaðan fara þangað aftur. */
+const Forsida = lazy(() => import('./forsida/Forsida'))
+let prufa = false
 const FLIPAR: Record<string, [string, () => ReactNode][]> = {
   heimildir: [['Heimildir', () => <Heimildir />]],
 }
@@ -59,7 +62,8 @@ function Sida() {
     else scrollTo(0, 0)
   }, [slod, undir])
   const stod = slod === 'stodkerfi' || slod.startsWith('stod-')
-  const heim = useCallback(() => { location.hash = stod ? '/stodkerfi' : '/' }, [stod])
+  const heim = useCallback(() => { location.hash = (prufa ? '/forsida' : '') + (stod ? '/stodkerfi' : prufa ? '' : '/') }, [stod])
+  if (slod === 'forsida') { prufa = true; return <Suspense fallback={null}><Forsida stod={undir === 'stodkerfi'} fara={(s) => { location.hash = !s ? '/forsida' : s === 'stodkerfi' ? '/forsida/stodkerfi' : `/${s}` }} /></Suspense> }
   const S = SVID[slod]
   if (S) return <Villuvorn key={slod} heim={heim}><Suspense fallback={<div className="leiksvid"><p className="hledsla">Sæki kaflann</p></div>}><S heim={heim} /></Suspense></Villuvorn>
   if (FLIPAR[slod]) return <Lestur slod={slod} flipi={Number(undir) || 0} heim={heim} />
