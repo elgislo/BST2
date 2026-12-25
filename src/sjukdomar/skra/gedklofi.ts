@@ -44,7 +44,7 @@ export const gedklofi: Sjukdomur = {
       { id: 'erfdir', n: 'Ættarsaga', heil: 'Um 1% fólks fær geðklofa.', x: 'Ef eineggja tvíburi er með geðklofa eru um helmingslíkur á að hinn fái hann. Erfðir ráða því miklu en ekki öllu.', b: 'RD 593; Me 640', s: 0.25 },
     ],
   },
-  kedja: ['Erfðir og þroski heilans', 'Glútamat stýrir illa', 'Of mikið dópamín djúpt í heilanum', 'Ofskynjanir og ranghugmyndir'], lyf: [],
+  kedja: ['Erfðir og þroski heilans', 'Glútamat stýrir illa', 'Of mikið dópamín djúpt í heilanum', 'Ofskynjanir og ranghugmyndir'], lyf: [{ id: 'quetiapin', skref: 'Taugamótin', hlekkur: 2 }, { id: 'aripiprasol', skref: 'Jafnvægið', hlekkur: 2 }],
   inngrip: [
     { id: 'lyf', n: 'Geðrofslyf', hlekkur: 2, an: 2, med: 4, h: 'Setjast á dópamínviðtaka', x: 'Þau loka D2-viðtökum og boðin dofna. Virknin næst þegar um 80% viðtakanna eru setin. Lyfin loka þeim líka annars staðar, og því geta fylgt stirðleiki, hærra prólaktín og þyngdaraukning.', b: 'RD 593, 598–600' },
     { id: 'snemma', n: 'Stuðningur snemma', hlekkur: 3, an: 3, med: 4, h: 'Teymi strax í fyrstu lotu', x: 'Fólk fær lyf, samtöl, stuðning fyrir fjölskyldu og hjálp við nám og vinnu á sama stað. Lífsgæði urðu betri og bakslög færri.', r: ['ge_snemma'] },

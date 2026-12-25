@@ -44,7 +44,7 @@ export const gedhvorf: Sjukdomur = {
     ],
   },
   kedja: ['Erfðir og álag', 'Taktur og boðefni fara úr skorðum', 'Taugafrumur svara of sterkt', 'Lotur af oflæti og geðlægð'],
-  lyf: [{ id: 'litium', skref: 'Innri boðin', hlekkur: 2 }, { id: 'lamotrigin', skref: 'Natríumgöngin', hlekkur: 2 }],
+  lyf: [{ id: 'litium', skref: 'Innri boðin', hlekkur: 2 }, { id: 'lamotrigin', skref: 'Natríumgöngin', hlekkur: 2 }, { id: 'quetiapin', skref: 'Taugamótin', hlekkur: 1 }],
   spurn: [
     { q: 'Hvað greinir geðhvörf frá þunglyndi?', o: ['Tímabil með oflæti eða vægari uppsveiflum', 'Þreyta', 'Svefnvandi', 'Breytt matarlyst'], x: 'Hin einkennin geta komið í báðum.', b: 'Me 602, 603; GG 444' },
     { q: 'Hvað getur komið oflæti af stað hjá fólki með geðhvörf?', o: ['Svefnleysi', 'D-vítamín', 'Vatnsdrykkja', 'Reglulegur háttatími'], x: 'Flugþreyta, sorg og næturvökur geta gert það.', b: 'Me 607' },
