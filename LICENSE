@@ -29,6 +29,8 @@ the licence texts apply.
      aexlun, blodfrumur, blodrur, lungnablodra, ondunarhimna, eitill, fruma, hud, kirtlar, kona, kven, nyra, nyrnahetta,
      raddop, sjuk, taug, tonn, lifrarfrumur, vefjakubbar (nema hjartavöðvinn / except the heart muscle),
      ofnaemi (nema próteinin / except the proteins)
+   Mænan, taugarnar, himnurnar og húðgeirarnir í src/maena eru reiknuð í kóða.
+   The spinal cord, nerves, meninges and dermatomes in src/maena are computed in code.
    Höfundar skal getið sem: höfundur BST2, með tengli á síðuna.
    Credit as: höfundur BST2, with a link to the project.
 
@@ -46,10 +48,11 @@ the licence texts apply.
      stod-armur, stod-bein, stod-fotur, stod-heim, stod-hond, stod-hryggur,
      stod-kupa, stod-leggur, stod-oxl, stod-rif, stod-vodvar, tharmar, vefir
    Líkön reiknuð út frá þeim / models derived from them:
-     folk, holin, lifrin, loft, snid, sogaedar, geirar, lungnaaedar, lungnablöðin í / the lung lobes in ondun, barkakyli, munnsnid, tennur, hjartavöðvinn í / the heart muscle in
+     folk, holin, hryggjarsula, lifrin, loft, snid, sogaedar, geirar, lungnaaedar, lungnablöðin í / the lung lobes in ondun, barkakyli, munnsnid, tennur, hjartavöðvinn í / the heart muscle in
      vefjakubbar, ytra eyrað í / the outer ear in eyra,
      utkirtlar nema vangakirtill og tyggjavöðvi / utkirtlar except the parotid gland and masseter, maginn og skeifugörnin í / the stomach and duodenum in
-     src/magi/*.json, þarmarnir í / the intestines in src/tharmar/leid.json
+     src/magi/*.json, þarmarnir í / the intestines in src/tharmar/leid.json,
+     lega mænuganganna í / the course of the vertebral canal in src/maena/gongin.json
      og leiðirnar í / and the paths in src/data/*.json sem fylgja
      þeim. Breytingarnar eru líka undir CC BY 4.0.
      The changes are also under CC BY 4.0.

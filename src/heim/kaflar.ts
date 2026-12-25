@@ -19,6 +19,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   { hopur: 'Stjórnkerfi líkamans', k: [
     { slod: 'taugar', nafn: 'Taugafruman', x: 'Sendu boð, opnaðu göngin og fylgdu boðefninu', hluti: ['heili'] },
     { slod: 'heili', nafn: 'Taugakerfið', x: 'Taktu heilann í sundur, flýðu hund og sláðu á hné', hluti: ['heili'] },
+    { slod: 'maena', nafn: 'Mænan og taugarnar', x: 'Skerðu mænuna, stígðu á nagla og prófaðu heilataugarnar tólf', hluti: ['heili'], leit: 'mæna mænutaugar heilataugar húðgeirar húðgeiri dermatome vöðvageiri mænustunga utanbast deyfing mænuvökvi mænuskaði lömun þverlömun ferlömun brown sequard mænusjokk mænuviðbragð viðbrögð brjósklos þjótak þjótaug settaug ristill andlitslömun bell þrenndartaug flökkutaug andlitstaug tungutaug augnhreyfitaug hryggur hryggjarliðir mænutagl cauda equina' },
     { slod: 'kirtlar', nafn: 'Hormónin', x: 'Veldu kirtil og fylgdu hormóninu á markstað', hluti: ['heiladingull', 'undirstuka', 'hostarkirtill', 'milta'] },
     { slod: 'innkirtlar', nafn: 'Innkirtlarnir', x: 'Farðu inn í skjaldkirtilinn og nýrnahettuna, smíðaðu hormónin og sjáðu hvað bilar', hluti: ['nyrnahettur'], leit: 'innkirtlar skjaldkirtill nýrnahetta nýrnahettur T3 T4 TSH ACTH joð joðskortur struma eggbú kolloid þýróglóbúlín Graves Hashimoto Addison Cushing Conn feókrómócýtóma kortisól aldósterón andrógen adrenalín noradrenalín sterar kólesteról börkur mergur kalkkirtlar' },
     { slod: 'jafnvaegi', nafn: 'Jafnvægið', x: 'Raskaðu blóðþrýstingi og sýrustigi og sjáðu líkamann svara', hluti: [] },

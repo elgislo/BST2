@@ -1,0 +1,27 @@
+import { w } from './gerd'
+
+export default [
+  w('Mænutagl', 'mænutagl:hk', 'Taugarætur sem hanga niður úr enda mænunnar eins og tagl. Þær eru á leið að neðstu opunum í hryggnum.', 'Gr 107'),
+  w('Framhorn', 'framhorn:hk', 'Fremri hluti gráa efnisins í mænunni. Þar eru hreyfitaugafrumurnar sem stjórna vöðvunum.', 'Gu 655'),
+  w('Afturhorn', 'afturhorn:hk', 'Aftari hluti gráa efnisins í mænunni. Þar taka taugafrumur við skynboðum.', 'Gu 573, 580'),
+  w('Hliðarhorn', 'hliðarhorn:hk', 'Lítið horn á gráa efninu í brjósthluta mænunnar. Þar eru taugafrumur driftaugakerfisins.', '242'),
+  w('Afturstrengur', 'afturstrengur, afturstreng, afturstrengnum, afturstrenginn, afturstrengurinn, afturstrengsins, afturstrengir', 'Hvítt efni aftast í mænunni. Þar fara boð um fína snertingu, titring og stöðu upp í heila.', 'Gu 573'),
+  w('Hörð himna', 'hörð himna, harða himnan, hörðu himnuna, hörðu himnunni, hörðu himnunnar, harðri himnu', 'Ysta og sterkasta himnan utan um heila og mænu.', 'Gr 103'),
+  w('Reifahimna', 'reifahimn:va', 'Innsta himnan. Hún liggur þétt að mænunni og heilanum.', 'Gr 103'),
+  w('Utanbast', 'utanbast:hk', 'Bilið á milli hörðu himnunnar og beinsins. Þar er fita og bláæðar og þangað fer deyfing við fæðingu.', 'Gr 104, 106'),
+  w('Millitaugafruma', 'millitaugafrum:va', 'Taugafruma inni í mænu eða heila sem tengir aðrar taugafrumur. Í mænunni eru þær um 30 sinnum fleiri en hreyfitaugafrumurnar.', 'Gu 655, 656'),
+  w('Gagnkvæm hömlun', 'gagnkvæm hömlun, gagnkvæma hömlun, gagnkvæmri hömlun', 'Þegar einn vöðvi spennist hamlar mænan vöðvanum sem togar á móti.', 'Gu 663'),
+  w('Mænusjokk', 'mænusjokk:hk', 'Tímabilið eftir mænuskaða þegar öll viðbrögð hverfa fyrir neðan hann. Það varir oft í vikur eða mánuði.', 'Gu 665'),
+  w('Þverlömun', 'þverlömun, þverlömunar, þverlömunin, þverlömunina, þverlömuninni', 'Lömun í báðum fótum.', '261'),
+  w('Ferlömun', 'ferlömun, ferlömunar, ferlömunin, ferlömunina, ferlömuninni', 'Lömun í báðum handleggjum og báðum fótum.', '261'),
+  w('Brown-Séquard-heilkenni', 'Brown-Séquard-heilkenni, Brown-Séquard-heilkennis, Brown-Séquard', 'Annar helmingur mænunnar er skaddaður. Hreyfing tapast sömu megin en sársauki og hiti hinum megin.', 'Gu 590'),
+  w('Lyktartaug', 'lyktartaug:kv', 'Fyrsta heilataugin. Hún ber lykt frá nefþakinu til heilans.', 'Gr 896'),
+  w('Augnhreyfitaug', 'augnhreyfitaug:kv', 'Þriðja heilataugin. Hún stjórnar fjórum af sex vöðvum augans, lyftir augnlokinu og þrengir ljósopið.', 'Gr 897'),
+  w('Trissutaug', 'trissutaug:kv', 'Fjórða heilataugin. Hún stjórnar vöðva sem liggur um trissu í augntóttinni og beinir auganu niður.', 'Gr 897, 940'),
+  w('Fráfæritaug', 'fráfæritaug:kv', 'Sjötta heilataugin. Hún snýr auganu út til hliðar.', 'Gr 895, 898'),
+  w('Heyrnar- og jafnvægistaug', 'heyrnar- og jafnvægistaug:kv', 'Áttunda heilataugin. Hún ber boð frá kuðungi og bogagöngum.', 'Gr 899'),
+  w('Aukataug', 'aukataug:kv', 'Ellefta heilataugin. Hún kemur úr hálsmænunni og stjórnar hálsvöðva og sjalvöðva.', 'Gr 900'),
+  w('Tungutaug', 'tungutaug:kv', 'Tólfta heilataugin. Hún hreyfir tunguna.', 'Gr 900'),
+  w('Bell-lömun', 'Bell-lömun, Bell-lömunar, Bell-lömunin', 'Lömun í öðrum helmingi andlitsins þegar andlitstaugin sjálf bilar.', 'Gr 921; 194'),
+  w('Ískías', 'ískías, ískíasverkur', 'Verkur í svæði settaugarinnar, oft í rasskinn og niður eftir fætinum.', 'Gr 118'),
+]

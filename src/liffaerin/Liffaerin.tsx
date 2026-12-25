@@ -8,7 +8,7 @@ import { Atlas, hornFyrir, useLikan } from './Senur'
 
 const HEILL: Horn = { fra: [0.5, 2.6, 21], a: [0, 2.4, 0] }
 const HORN: Partial<Record<Kerfi, Horn>> = { innkirtlar: { fra: [0.4, 3, 20], a: [0, 2.7, 0] }, tauga: { fra: [4.4, 6, 13], a: [0, 4.8, 0] }, kona: { fra: [0.6, 0.5, 4.6], a: [0, -0.25, 0.1] }, karl: { fra: [2.4, 0, 6.4], a: [0, -0.7, 0.2] }, thvag: { fra: [0.5, 1.2, 9.5], a: [0, 0.8, 0] }, ondun: { fra: [0.6, 4.4, 9.5], a: [0, 4, 0] }, melting: { fra: [0.6, 3, 19], a: [0, 2.5, 0] }, blodras: { fra: [0.5, 3.2, 11], a: [0, 3, 0] }, eitlar: { fra: [0.6, 2.6, 14], a: [0, 2.2, 0] } }
-const KAFLI: Record<string, string> = { melting: 'Meltingin', lifur: 'Lifrin', bris: 'Brisið', ondun: 'Lungun', hjarta: 'Hjartað', blodras: 'Blóðrásin', nyrun: 'Nýrun', kirtlar: 'Hormónin', varnir: 'B- og T-frumur', blodid: 'Blóðið', heili: 'Taugakerfið', aexlun: 'Æxlunin', sogaedar: 'Sogæðar og eitlar' }
+const KAFLI: Record<string, string> = { melting: 'Meltingin', lifur: 'Lifrin', bris: 'Brisið', ondun: 'Lungun', hjarta: 'Hjartað', blodras: 'Blóðrásin', nyrun: 'Nýrun', kirtlar: 'Hormónin', varnir: 'B- og T-frumur', blodid: 'Blóðið', heili: 'Taugakerfið', maena: 'Mænan', aexlun: 'Æxlunin', sogaedar: 'Sogæðar og eitlar' }
 
 function Svid({ kerfi, valid, nofn, leikur, onVelja }: { kerfi: Kerfi | 'allt'; valid: string | null; nofn: boolean; leikur: boolean; onVelja: (id: string) => void }) {
   const L = useLikan(), l = LIFFAERI.find((x) => x.id === valid)

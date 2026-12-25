@@ -160,6 +160,16 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 1015, 1016', '**Prólaktín** býr mjólkina til. **Oxýtósín** kreistir hana út með **vöðvaþekjufrumum**.'),
     p('Ro 131, 132', '**Heilkenni Sjögrens**: eitilfrumur eyða tára- og munnvatnskirtlum. Augu og munnur **þorna**.'),
   ], ru: p('Gr 912, 1104', '**Andlitstaugin** fer í gegnum vangakirtilinn en **örvar hann ekki**. Það gerir tungu- og koktaugin.') },
+  { k: 'maena', kj: 'Mænan flytur boð á milli heila og líkama og svarar sumum sjálf. Hver taug á sitt húðsvæði og sína vöðva, svo einkennin sýna hvar skaðinn er.', p: [
+    p('Gr 99, 109', 'Mænan endar við **L1/L2**. Pörin eru **31**: 8 háls, 12 brjóst, 5 lend, 5 spjald og 1 rófa. C1 til C7 koma út **ofan við** sinn lið og aðrar **neðan við**.'),
+    p('Gr 106', '**Afturrót** ber skyn inn og **framrót** hreyfingu út. Frumubolir skyntauganna eru í **mænuhnoði**.'),
+    p('Gu 573, 574, 580', '**Fín snerting**, titringur og staða fara yfir í **mænukylfu**. **Sársauki** og hiti fara yfir í **mænunni** sjálfri.'),
+    p('Gu 590, 669', 'Hálfur skurður: **hreyfing** og fín snerting tapast **sömu megin** en sársauki og hiti **hinum megin**.'),
+    p('Gr 268, 290, 696', 'Húðgeirar: **C6** þumall, **C8** litlifingur, **T6** neðan við bringubein, **T10** nafli og **L1** nári.'),
+    p('Gr 118, 162', '**C3, C4 og C5** stjórna þindinni. Skaði þar fyrir ofan stöðvar öndunina.'),
+    p('Gu 662, 663', 'Stigið á nagla: fóturinn **beygist** en hinn **réttir úr sér**. Vöðvum sem toga á móti er **hamlað**.'),
+    p('Gr 901', 'Skaði á heilataug: **III** auga niður og út, **VI** kemst ekki út, **XII** tunga að sködduðu hliðinni og **X** úfur að heilbrigðu hliðinni.'),
+  ], ru: p('Gr 921', 'Lamað **enni** bendir á andlitstaugina sjálfa. Ef ennið **hrukkast** er skaðinn í heilanum **hinum megin**.') },
   { k: 'munnur', kj: 'Kokið er sameiginleg leið fyrir loft og mat. Barkakýlið ver öndunarveginn og býr til hljóðið sem munnurinn mótar í tal.', p: [
     p('Gu 763, 764', 'Kynging: fyrsta skrefið er **viljastýrt**. Þegar bitinn snertir kokið tekur **heilastofninn** við og öndun stöðvast.'),
     p('Gu 764, 765; Gr 1065', '**Mjúki gómurinn** lokar upp í nefið. **Raddböndin** lokast og barkakýlið lyftist undir **barkakýlislokið**.'),
