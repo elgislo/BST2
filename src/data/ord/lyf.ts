@@ -75,4 +75,10 @@ export default [
   w('Gýrasi', 'gýrasi, gýrasa, gýrasinn, gýrasans, gýrasanum, gýrasann', 'Ensím í bakteríum sem klippir DNA, hleypir öðrum hluta þess í gegn og límir aftur. Þannig losnar um spennu í DNA.', 'GG 1470, 1472', ['cipverkun']),
   w('Sinafruma', 'sinafrum:va', 'Fruma sem liggur á milli kollagenþráða í sin. Hún býr til kollagenið og heldur því við.', undefined, ['cipsinafruma']),
   w('E. coli', 'E. coli', 'Baktería sem lifir í ristlinum. Sumar gerðir valda þvagfærasýkingu eða niðurgangi.', 'Gu 404; GG 1473'),
+  w('Herpesveira', 'herpesveir:va', 'Stór DNA-veira. Hún getur legið í dvala í frumum alla ævi og vaknað aftur. Frunsa, hlaupabóla og ristill eru af völdum slíkra veira.', 'Ja 568, 571'),
+  w('Þýmidínkínasi', 'þýmidínkín:asi', 'Ensím sem festir fosfat á byggingarefni DNA. Herpesveirur koma með sitt eigið.', 'GG 1598; RD 685'),
+  w('Frunsa', 'frunsa, frunsu, frunsur, frunsum, frunsan, frunsuna, frunsunni, frunsunnar, áblástur', 'Blöðrur á vör af völdum herpesveiru. Veiran sefur í skyntaug á milli og getur vaknað aftur.', 'Ja 571; 108'),
+  w('Hlaupabóla', 'hlaupabóla, hlaupabólu, hlaupabólan, hlaupabóluna, hlaupabólunni, hlaupabólunnar', 'Útbrot með blöðrum um allan líkamann, oftast í æsku. Sama veira getur síðar valdið ristli.', 'Ja 572; 261'),
+  w('Heilabólga', 'heilabólg:va', 'Bólga í heilavefnum sjálfum, oft af völdum veiru. Hún getur valdið rugli, krömpum og meðvitundarleysi.', 'GG 1599', ['acvheili']),
+  w('Gúanósín', 'gúanósín, gúanósíni, gúanósíns, gúanósínið', 'Stafurinn G í DNA með sykru. Hann er ein af fjórum byggingareiningum DNA.', 'Al 177'),
 ]

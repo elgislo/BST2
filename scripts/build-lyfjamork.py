@@ -499,3 +499,61 @@ if vill('gyrasi'):
     n1 = len(cp) // 2
     json.dump({'lyf': [sameind([a for a in cp if a[3] == r]) for r in (101, 102)], 'mg': [[round(float(c) * S, 3) for c in p] for p in X(mg)], 'skurdur': round(SK * S, 3)}, open('src/data/mork/gyrasi.json', 'w'), separators=(',', ':'))
     vista(os.path.abspath('likon/mark-gyrasi.glb'))
+if vill('herpes'):
+    # DNA-fjölliðari herpesveiru (UL30 með UL42) með DNA og aciclóvírþrífosfati (8V1T). DNA er sér svo það geti skrúfast áfram um eitt basapar í einu.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    A = [a for a in lesa('8V1T.cif') if a[1] != 'HOH']; av = [a for a in A if a[1] == 'AVP']; NT = ('DA', 'DC', 'DG', 'DT', 'DOC'); p_ = [a for a in A if a[2] == 'P' and a[1] in NT]; t_ = [a for a in A if a[2] == 'T' and a[1] in NT]
+    c1 = lambda B: {a[3]: np.array(a[6]) for a in B if a[0] == "C1'"}; P1, T1 = c1(p_), c1(t_); print('RAÐIR', sorted(P1), sorted(T1))
+    par = {i: min(T1, key=lambda j: abs(np.linalg.norm(T1[j] - P1[i]) - 10.6)) for i in P1}; en = max(P1); print('PÖR', par)
+    mg = [a for a in A if a[1] == 'MG' and np.linalg.norm(np.array(a[6]) - X(av).mean(0)) < 12]
+    # Skrúfgangurinn: basapar i lagt ofan á i - 1
+    su = int(np.median([i + j for i, j in par.items()])); c4 = lambda B: {a[3]: np.array(a[6]) for a in B if a[0] == "C4'"}; P4, T4 = c4(p_), c4(t_); r = [i for i in range(en - 13, en - 1) if i in P1 and su - i in T1]
+    q = lambda i: [P1[i], P4[i], T1[su - i], T4[su - i]]; R1, t1 = kabsch(np.array([x for i in r[1:] for x in q(i)]), np.array([x for i in r[1:] for x in q(i - 1)]))
+    th = math.acos((np.trace(R1) - 1) / 2); w, V = np.linalg.eig(R1.T); ax = snid(np.real(V[:, np.argmin(abs(w - 1))])); ris = t1 @ ax
+    if ris < 0: ax, ris = -ax, -ris
+    pt = np.linalg.lstsq((np.eye(3) - R1).T, t1 - ax * ris, rcond=None)[0]
+    print('SKRÚFA', round(math.degrees(th), 1), 'gráður', round(float(ris), 2), 'Å')
+    pr = [a for a in A if a[2] == 'A' and a[5]]; m = X(av).mean(0); x = -ax; ut = X(pr).mean(0) - m; ut -= x * (ut @ x); z = snid(-ut); z = snid(z - x * (z @ x)); y = np.cross(z, x); R = np.stack([x, y, z], 1); f = lambda B: med(B, (X(B) - m) @ R)
+    # Jafnt DNA: eitt vel myndað basapar endurtekið með skrúfganginum
+    i0 = en - 7; ein = [a for a in p_ if a[3] == i0]; mot = [a for a in t_ if a[3] == su - i0]
+    def rod(B, a, b):
+        ut = []
+        for k in range(a, b):
+            Q = X(B)
+            for _ in range(abs(k)): Q = Q @ R1 + t1 if k > 0 else (Q - t1) @ R1.T
+            ut += med(B, Q)
+        return ut
+    vor, mal = f(rod(ein, -7, 22)), f(rod(mot, -7, 22)); laust = f([a for a in t_ if a[3] < su - en]); print('LAUST', len(laust))
+    # Venjulegt kirni í stað lyfsins: næstsíðasta kirni nýja strengsins fært aftur á bak um tvö sæti
+    kd = [a for a in p_ if a[3] == en - 1]; Q = X(kd)
+    for _ in range(2): Q = (Q - t1) @ R1.T
+    kd = f(med(kd, Q)); oh = next(a[6] for a in kd if a[0] == "O3'"); oe = next(a[6] for a in f(med([a for a in p_ if a[3] == en - 1], (X([a for a in p_ if a[3] == en - 1]) - t1) @ R1.T)) if a[0] == "O3'"); print('KIRNI', kd[0][1], len(kd), oh, oe)
+    pa, pb = f(pr), f([a for a in A if a[2] == 'B' and a[5]]); av = f(av); mg = f(mg); o = (pt - m) @ R
+    # rétt átt skrúfunnar í nýju hnitunum
+    Rn = R.T @ R1 @ R; a_ = np.array([1., 0, 0]) if False else (ax @ R); s_ = np.array([0, 1., 0]) if abs(a_[1]) < .9 else np.array([1., 0, 0]); s_ = snid(s_ - a_ * (s_ @ a_)); hr = math.atan2(np.cross(s_, s_ @ Rn) @ a_, s_ @ (s_ @ Rn))
+    for n, B in {'pol': pa, 'ul42': pb, 'vor': vor, 'mal': mal, 'lyf': av}.items(): print('HERPES', n, X(B).mean(0).round(1), X(B).min(0).round(), X(B).max(0).round())
+    yfirbord('pol', pa, 26000, h=1.2, sig=1.9, sker=-3.0); yfirbord('ul42', pb, 9000, h=1.2, sig=1.9)
+    yfirbord('vor', vor, 9000, h=.8, sig=1.3); yfirbord('mal', mal, 9000, h=.8, sig=1.3); yfirbord('laust', laust, 3000, h=.8, sig=1.3)
+    json.dump({'lyf': sameind(av), 'kirni': sameind(kd), 'oh': [round(float(c) * S, 3) for c in oh], 'oe': [round(float(c) * S, 3) for c in oe], 'mg': [[round(float(c) * S, 3) for c in p] for p in X(mg)], 'as': [round(float(c), 4) for c in a_], 'mid': [round(float(c) * S, 3) for c in o], 'snun': round(hr, 4), 'ris': round(float(ris) * S, 4)}, open('src/data/mork/herpes.json', 'w'), separators=(',', ':'))
+    print('SNÚN', hr, a_, o); vista(os.path.abspath('likon/mark-herpes.glb'))
+if vill('kinasi'):
+    # Þýmidínkínasi herpesveiru með aciclóvíri (2KI5), tvennd. Lítill hlutur inni í frumu.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    A = lesa('2KI5.cif'); lf = [a for a in A if a[1] == 'AC2']; m = X([a for a in A if a[5]]).mean(0); f = lambda B: med(B, X(B) - m); print([(a[2], a[3]) for a in lf][::16])
+    for n, k in (('kin_a', 'A'), ('kin_b', 'B')): yfirbord(n, f([a for a in A if a[2] == k and a[5]]), 3000, h=1.4, sig=2.1)
+    vista(os.path.abspath('likon/mark-kinasi.glb'))
+if vill('hylki'):
+    # Próteinhylki herpesveiru (5ZAP) með öllum 60 samhverfuaðgerðunum. Fáar kúlur á hvert prótein, svo hexónin sjáist.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 600; txt = open(os.path.join(VAL and sys.argv[sys.argv.index('--') + 1], '5ZAP.cif')).read().split('\n')
+    import shlex
+    i = next(k for k, l in enumerate(txt) if l.startswith('_pdbx_struct_oper_list.vector[3]')) + 1; M = []; buf = []
+    while not txt[i].startswith('#'):
+        buf += shlex.split(txt[i]); i += 1
+    for k in range(0, len(buf), 16):
+        if not buf[k].isdigit(): continue          # P er aðeins hnitaskipti, ekki eintak
+        v = [float(q) for q in buf[k + 4:k + 16]]; M.append((np.array([v[0:3], v[4:7], v[8:11]]), np.array([v[3], v[7], v[11]])))
+    M = [x for i, x in enumerate(M) if not any(np.allclose(x[0], y[0]) and np.allclose(x[1], y[1]) for y in M[:i])]; print('AÐGERÐIR', len(M)); A = [a for a in lesa('5ZAP.cif') if a[0] == 'CA']; G_ = {}
+    for a in A: G_.setdefault(a[2], []).append(a[6])
+    pk = np.array([np.mean(B[j:j + 13], 0) for B in G_.values() for j in range(0, len(B), 13)]); allt = np.concatenate([pk @ Rm.T + tv for Rm, tv in M]); m = allt.mean(0); allt -= m; print('HYLKI', len(allt), np.linalg.norm(allt, axis=1).max())
+    for n, tris in (('hylki', 26000), ('hylki_sma', 2600)): yfirbord(n, [('CA', 'X', 'A', 0, 'C', True, tuple(p)) for p in allt], tris, h=9, sig=10, iso=1.1)
+    vista(os.path.abspath('likon/mark-hylki.glb'))
