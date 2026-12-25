@@ -21,4 +21,5 @@ export const REFS_LIFF: Heimild[] = [
   g('kent03', 'Kent, J. C., Ramsay, D. T., Doherty, D., o.fl. (2003). Response of breasts to different stimulation patterns of an electric breast pump. Journal of Human Lactation, 19(2), 179–186.', '10.1177/0890334403252473'),
   g('nguyen01', 'Nguyen, D. A., Parlow, A. F. og Neville, M. C. (2001). Hormonal regulation of tight junction closure in the mouse mammary epithelium during the transition from pregnancy to lactation. Journal of Endocrinology, 170(2), 347–356.', '10.1677/joe.0.1700347'),
   g('monks16', 'Monks, J., Dzieciatkowska, M., Bales, E. S., o.fl. (2016). Xanthine oxidoreductase mediates membrane docking of milk-fat droplets but is not essential for apocrine lipid secretion. The Journal of Physiology, 594(20), 5899–5921.', '10.1113/jp272390'),
+  g('vinson16', 'Vinson, G. P. (2016). Functional zonation of the adult mammalian adrenal cortex. Frontiers in Neuroscience, 10, 238.', '10.3389/fnins.2016.00238'),
 ]

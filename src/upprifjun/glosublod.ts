@@ -158,6 +158,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 1015, 1016', '**Prólaktín** býr mjólkina til. **Oxýtósín** kreistir hana út með **vöðvaþekjufrumum**.'),
     p('Ro 131, 132', '**Heilkenni Sjögrens**: eitilfrumur eyða tára- og munnvatnskirtlum. Augu og munnur **þorna**.'),
   ], ru: p('Gr 912, 1104', '**Andlitstaugin** fer í gegnum vangakirtilinn en **örvar hann ekki**. Það gerir tungu- og koktaugin.') },
+  { k: 'innkirtlar', kj: 'Skjaldkirtillinn á birgðir til margra vikna. Nýrnahettan er tveir kirtlar í einum, börkur sem býr til stera og mergur sem svarar taug.', p: [
+    p('Gu 907–909', '**Joð** fer inn með **natríum**, festist á **týrósín** í **þýróglóbúlíni** og verður að T3 og T4. **Peroxíðasi** þarf að vera til staðar.'),
+    p('Gu 909', '**DIT + DIT = T4**. **MIT + DIT = T3**. Birgðirnar í eggbúunum duga í **2 til 3 mánuði**.'),
+    p('Gu 916, 917', '**Graves**: mótefni örva TSH-viðtakann og TSH er **lágt**. **Joðskortur**: TSH er **hátt** og kirtillinn stækkar.'),
+    p('Gu 921, 922', 'Utan frá og inn: **aldósterón**, **kortisól**, **andrógen**. Angíótensín II og kalíum stýra ysta laginu, **ACTH** hinum tveimur.'),
+    p('Gu 922', '**Kólesteról → pregnenólón** er skrefið sem ræður hraðanum í allri sterasmíðinni.'),
+    p('Gu 730, 736', 'Taugin í **merginn** kemur **beint úr mænu**. Um **80%** af því sem losnar er adrenalín.'),
+    p('Gu 934–936', '**Addison**: of lítið af barkarhormónum. **Cushing**: of mikið **kortisól**. **Conn**: of mikið **aldósterón**, lágt kalíum og lágt renín.'),
+  ], ru: p('Gu 934; Ro 753, 754', '**ACTH** er **hátt** í Addison en **lágt** þegar sykursterar eru teknir sem lyf. Þá rýrna innri lögin tvö.') },
   { k: 'melting', kj: 'Matnum er sundrað þangað til bitarnir komast í gegnum þarmavegginn. Næstum allt það gerist í smáþörmum.', p: [
     p('Gu 789', 'Í munni byrjar **munnvatnsamýlasi** á sterkju og klýfur hana í maltósa og stuttar keðjur.'),
     p('Gu 777, 778', 'Í maga losa **veggfrumur** saltsýru og innri þátt, en **höfuðfrumur** pepsínógen. Sýran virkjar það í **pepsín**.'),

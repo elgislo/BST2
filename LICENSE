@@ -26,7 +26,7 @@ the licence texts apply.
    public/models/:
    Covers the study text, questions and study notes, also where they sit inside
    code files, the images in public/myndir, and these models:
-     aexlun, blodfrumur, blodrur, eitill, fruma, hud, kirtlar, kona, kven, nyra,
+     aexlun, blodfrumur, blodrur, eitill, fruma, hud, kirtlar, kona, kven, nyra, nyrnahetta,
      sjuk, taug, lifrarfrumur, vefjakubbar (nema hjartavöðvinn / except the heart muscle),
      ofnaemi (nema próteinin / except the proteins)
    Höfundar skal getið sem: höfundur BST2, með tengli á síðuna.
