@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { H } from '../../components/Smatt'
+import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
 import { useTif } from '../sameiginlegt/tif'
 import { GI, Gigt, type Gerd } from './Gigt'
@@ -46,33 +47,33 @@ export default function Alag({ heim }: { heim: () => void }) {
   const skal = <>
     <div className="valkostir i-rod">{['Hreyfa', 'Toga úr lið', 'Skálarnar'].map((n, i) => <button key={n} type="button" aria-pressed={sk === i} onClick={() => { setSk(i); iLid(); setSv(0) }}>{n}</button>)}</div>
     <h2>{sk === 2 ? 'Grunn skál og djúp' : sk === 1 ? (ur && mur ? 'Báðir úr lið' : ur ? 'Öxlin fór úr lið' : mur ? 'Mjöðmin fór úr lið' : 'Hvor gefur fyrst eftir?') : sv > 45 ? 'Mjöðmin stoppar, öxlin heldur áfram' : 'Hreyfanleiki eða stöðugleiki'}</h2>
-    <p className="meginmal lagmark">{sk === 2 ? <>Axlarskálin er lítil og grunn, svo stór hluti kúlunnar stendur út úr. Mjaðmarskálin nær næstum alveg utan um lærleggshöfuðið. Brjóskvör dýpkar báðar. <H b="Gr 558, 707" /></>
+    <Mal className="meginmal lagmark">{sk === 2 ? <>Axlarskálin er lítil og grunn, svo stór hluti kúlunnar stendur út úr. Mjaðmarskálin nær næstum alveg utan um lærleggshöfuðið. Brjóskvör dýpkar báðar. <H b="Gr 558, 707" /></>
       : sk === 1 ? (ur ? <>Kúlan rann fram og niður. Þannig fara nánast allar axlir úr lið. Brjóskvörin getur rifnað með og þá gerist það frekar aftur. <H b="Gr 712" /></> : vo ? <>Vöðvarnir í kringum öxlina draga kúluna inn í skálina. Þess vegna þolir hún meira tog þegar þeir eru spenntir. <H b="Gr 707, 709" r={['parsons02']} /></> : <>Öxlin treystir mest á vöðva, sinar og liðbönd. Mjöðmin hefur djúpa skál og þrjú sterk liðbönd. <H b="Gr 558–560, 707" /></>)
-        : <>Sama kúla í skál en ólík hönnun. Öxlin nær langt af því að skálin er grunn. Mjöðmin ber líkamann og fórnar hreyfingu fyrir stöðugleika. <H b="Gr 558, 707" /></>}</p>
+        : <>Sama kúla í skál en ólík hönnun. Öxlin nær langt af því að skálin er grunn. Mjöðmin ber líkamann og fórnar hreyfingu fyrir stöðugleika. <H b="Gr 558, 707" /></>}</Mal>
     {sk === 0 && <><div className="styrkur"><label>Lyfta út til hliðar<input type="range" min={0} max={100} value={sv} onChange={(e) => setSv(+e.target.value)} /></label></div><Stika n="Öxl" v={(sv * 1.7) / 180} l="#ffb14a" /><Stika n="Mjöðm" v={Math.min(45, sv * 1.7) / 180} l="#4fe0b0" /></>}
     {sk === 1 && <><div className="styrkur"><label>Tog<input type="range" min={0} max={100} value={tog} onChange={(e) => setTog(+e.target.value)} /></label></div>
       <div className="takkar"><button type="button" aria-pressed={vo} onClick={() => setVo(!vo)}>Spenna axlarvöðva</button><button type="button" aria-pressed={!lb} onClick={() => setLb(!lb)}>Klippa mjaðmarliðbönd</button>{(ur || mur) ? <button type="button" className="adal" onClick={iLid}>Setja aftur í lið</button> : null}</div>
       <Stika n="Öxlin heldur" v={SK.oxl} l={SK.oxl > 0.4 ? '#8fc7a0' : '#ff7a4a'} /><Stika n="Mjöðmin heldur" v={SK.mjodm} l={SK.mjodm > 0.4 ? '#8fc7a0' : '#ff7a4a'} /></>}
     {sk === 2 && <ul className="lykill i-rod"><li><i style={{ background: '#5fa8a0' }} />Brjóskvör</li><li><i style={{ background: '#4a7f92' }} />Liðbrjósk</li></ul>}
-    <p className="smatt">{sk === 0 ? <>Herðablaðið snýst með þegar handleggurinn fer upp fyrir öxl. Án þess kemst höndin ekki upp fyrir höfuð. Mjaðmagrindin er höfð kyrr hér. <H b="Gr 89, 99" /></> : sk === 1 ? <>Styrkurinn er sýndur í hlutföllum en ekki mældum krafti. Holhandartaugin liggur rétt neðan við öxlina og getur skaðast. <H b="Gr 712" /></> : <>Upphandleggurinn og lærleggurinn eru teknir burt svo sjáist ofan í skálarnar.</>}</p>
+    <Mal className="smatt">{sk === 0 ? <>Herðablaðið snýst með þegar handleggurinn fer upp fyrir öxl. Án þess kemst höndin ekki upp fyrir höfuð. Mjaðmagrindin er höfð kyrr hér. <H b="Gr 89, 99" /></> : sk === 1 ? <>Styrkurinn er sýndur í hlutföllum en ekki mældum krafti. Holhandartaugin liggur rétt neðan við öxlina og getur skaðast. <H b="Gr 712" /></> : <>Upphandleggurinn og lærleggurinn eru teknir burt svo sjáist ofan í skálarnar.</>}</Mal>
   </>
 
   const S = KN.spenna, laus = KN.slit.fremra && ytt > 25 ? 'fram' : KN.slit.aftara && ytt < -25 ? 'aftur' : KN.slit.innra && hl > 25 ? 'inn' : KN.slit.ytra && hl < -25 ? 'ut' : ''
   const mest = BOND.reduce((a, b) => (S[b[0]] > S[a[0]] ? b : a))
   const hne = <>
     <h2>{thr ? 'Óheppna þrennan' : thm ? 'Þrennt slitnar í einu' : laus === 'fram' ? 'Leggurinn rennur fram' : laus === 'aftur' ? 'Leggurinn sígur aftur' : laus ? 'Liðurinn gapir' : S[mest[0]] > 0.55 ? `${mest[1]} heldur á móti` : be < 6 ? 'Læst í réttu' : 'Fjögur bönd halda hnénu'}</h2>
-    <p className="meginmal lagmark">{thr || thm ? <>Högg utan á hnéð þvingar það inn á við. Innra hliðarbandið slitnar og svo fremra krossbandið. Innri liðþófinn er fastur við hliðarbandið og rifnar oft með. <H b="Gr 607, 613" /></>
+    <Mal className="meginmal lagmark">{thr || thm ? <>Högg utan á hnéð þvingar það inn á við. Innra hliðarbandið slitnar og svo fremra krossbandið. Innri liðþófinn er fastur við hliðarbandið og rifnar oft með. <H b="Gr 607, 613" /></>
       : laus === 'fram' ? <>Fremra krossbandið hindrar að sköflungurinn renni fram undan lærleggnum. Læknir togar legginn svona fram þegar bandið er prófað. <H b="Gr 612, 614" /></>
         : laus === 'aftur' ? <>Aftara krossbandið hindrar að sköflungurinn renni aftur. Það er prófað með því að ýta leggnum aftur á beygðu hné. <H b="Gr 612, 615" /></>
           : laus ? <>Hliðarböndin halda hjöruliðnum í einum fleti. Slitni annað þeirra opnast hnéð þeim megin. <H b="Gr 611, 615" /></>
             : be < 6 ? <>Í fullri réttu snýst lærleggurinn aðeins inn og öll böndin strekkjast. Þá þarf nánast engan vöðvakraft til að standa. <H b="Gr 612–613" /></>
-              : <>Lærleggurinn stendur á næstum flötum sköflungi. Krossböndin stöðva skrið fram og aftur en hliðarböndin halla til hliðanna. <H b="Gr 611–612" /></>}</p>
+              : <>Lærleggurinn stendur á næstum flötum sköflungi. Krossböndin stöðva skrið fram og aftur en hliðarböndin halla til hliðanna. <H b="Gr 611–612" /></>}</Mal>
     <div className="rofabond">{BOND.map(([k, n]) => <button key={k} type="button" className="fordi" aria-pressed={!!slit[k]} title={slit[k] ? 'Laga bandið' : 'Slíta bandið'} onClick={() => setSlit({ ...slit, [k]: slit[k] ? 0 : 1 })}><span>{n}</span>{slit[k] ? <em>slitið</em> : <i><b style={{ width: `${S[k] * 100}%`, background: hiti(S[k]) }} /></i>}</button>)}</div>
     <div className="styrkur"><label>Beygja hnéð<input type="range" min={0} max={100} value={be} onChange={(e) => setBe(+e.target.value)} /></label></div>
     <div className="styrkur"><label>Ýta leggnum aftur – toga fram<input type="range" min={-100} max={100} value={ytt} onChange={(e) => setYtt(+e.target.value)} /></label></div>
     <div className="styrkur"><label>Þvinga hnéð út – inn<input type="range" min={-100} max={100} value={hl} onChange={(e) => setHl(+e.target.value)} /></label></div>
     <div className="takkar"><button type="button" className="adal" disabled={thr} onClick={thrennan}>Högg utan á hnéð</button><button type="button" onClick={nyttHne}>Heilt hné</button></div>
-    <p className="smatt">Smelltu á band til að slíta það. Fremra krossbandið tekur mest þegar hnéð er lítið beygt en það aftara nálægt 90 gráðum. <H b="" r={['markolf95', 'li04']} /> Hnéskelin er tekin af og bilið er ýkt.</p>
+    <Mal className="smatt">Smelltu á band til að slíta það. Fremra krossbandið tekur mest þegar hnéð er lítið beygt en það aftara nálægt 90 gráðum. <H b="" r={['markolf95', 'li04']} /> Hnéskelin er tekin af og bilið er ýkt.</Mal>
   </>
 
   const cm = (1 - vatn(t)) * 1.8, P = STELL[st], los = TF.ut > 0.2
@@ -80,30 +81,30 @@ export default function Alag({ heim }: { heim: () => void }) {
     <div className="valkostir i-rod">{([['dagur', 'Sólarhringur'], ['stada', 'Stellingar'], ['los', 'Brjósklos']] as [Thofaham, string][]).map(([k, n]) => <button key={k} type="button" aria-pressed={th === k} onClick={() => setTh(k)}>{n}</button>)}</div>
     {th === 'dagur' && <>
       <h2>{t < 1 ? 'Hæst á morgnana' : t <= 16 ? 'Þófarnir þynnast yfir daginn' : t < 23 ? 'Vatnið sogast inn í svefni' : 'Aftur í fulla hæð'}</h2>
-      <p className="meginmal lagmark">Hlaupkjarninn heldur í vatn og ber þungann. Undir álagi dagsins fer vatn úr þófunum og hryggurinn styttist um allt að tæpa tvo sentimetra. Það gengur til baka í hvíld. <H b="Gr 78; 133" r={['jentzsch20']} /></p>
+      <Mal className="meginmal lagmark">Hlaupkjarninn heldur í vatn og ber þungann. Undir álagi dagsins fer vatn úr þófunum og hryggurinn styttist um allt að tæpa tvo sentimetra. Það gengur til baka í hvíld. <H b="Gr 78; 133" r={['jentzsch20']} /></Mal>
       <div className="styrkur"><label>Klukkan {klukka(t)}<input type="range" min={0} max={24} step={0.25} value={t} onChange={(e) => { setSpila(false); setT(+e.target.value) }} /></label></div>
       <div className="takkar"><button type="button" className="adal" aria-pressed={spila} onClick={() => { if (t >= 24) setT(0); setSpila(!spila) }}>{spila ? 'Stansa' : 'Láta daginn líða'}</button></div>
       <Stika n="Vatn í þófanum" v={0.55 + 0.45 * vatn(t)} l="#4fb4ff" /><div className="fordi"><span>Líkamshæð</span><b>{cm < 0.05 ? 'full' : `−${cm.toFixed(1).replace('.', ',')} cm`}</b></div>
     </>}
     {th === 'stada' && <>
       <h2>{st === 0 ? 'Hvíld fyrir þófann' : st === 3 ? 'Margfaldur þrýstingur' : st === 2 ? 'Svipað og að standa' : 'Þunginn hvílir á þófanum'}</h2>
-      <p className="meginmal lagmark">{st === 3 ? <>Þegar þú lyftir þungu með bogið bak toga bakvöðvarnir fast á móti og þrýstingurinn fer upp í um 2,3 MPa. <H b="" r={['wilke99', 'neidlinger06']} /></>
+      <Mal className="meginmal lagmark">{st === 3 ? <>Þegar þú lyftir þungu með bogið bak toga bakvöðvarnir fast á móti og þrýstingurinn fer upp í um 2,3 MPa. <H b="" r={['wilke99', 'neidlinger06']} /></>
         : st === 0 ? <>Þrýstingurinn er lægstur þegar þú liggur, um 0,1 MPa. Þá kemst vatn aftur inn. <H b="" r={['wilke99']} /></>
           : st === 2 ? <>Eldri mælingar sýndu hærri þrýsting í sitjandi stöðu. Nýrri mæling bendir til þess að hann sé svipaður eða lægri en þegar staðið er. <H b="" r={['wilke99']} /></>
-            : <>Í uppréttri stöðu er þrýstingurinn um 0,5 MPa. Hlaupkjarninn dreifir honum jafnt á endaplöturnar og trefjahringinn. <H b="Gr 78" r={['wilke99']} /></>}</p>
+            : <>Í uppréttri stöðu er þrýstingurinn um 0,5 MPa. Hlaupkjarninn dreifir honum jafnt á endaplöturnar og trefjahringinn. <H b="Gr 78" r={['wilke99']} /></>}</Mal>
       <div className="valkostir i-rod">{STELL.map((x, i) => <button key={x.n} type="button" aria-pressed={st === i} onClick={() => setSt(i)}>{x.n}</button>)}</div>
       <Stika n="Þrýstingur" v={TF.p / 2.3} l={hiti(TF.p / 2.3)} />
-      <p className="smatt">{P.n === 'Sitja' ? 'Vatn flæðir betur um þófann þegar þú skiptir oft um stellingu. ' : ''}Tölurnar koma úr einum einstaklingi með nema í þófanum milli L4 og L5. <H b="" r={['wilke99']} /></p>
+      <Mal className="smatt">{P.n === 'Sitja' ? 'Vatn flæðir betur um þófann þegar þú skiptir oft um stellingu. ' : ''}Tölurnar koma úr einum einstaklingi með nema í þófanum milli L4 og L5. <H b="" r={['wilke99']} /></Mal>
     </>}
     {th === 'los' && <>
       <h2>{rifa > 65 && man > 6 ? 'Líkaminn étur bútinn' : los ? 'Kjarninn þrýstir á taugarót' : rifa > 20 ? 'Rifan nær lengra út' : 'Heill trefjahringur'}</h2>
-      <p className="meginmal lagmark">{rifa > 65 && man > 6 ? <>Brjósklos getur minnkað af sjálfu sér á mánuðum. Það á helst við þegar stór biti er kominn út fyrir hringinn en síður um litla bungu. <H b="" r={['chiu15']} /></>
+      <Mal className="meginmal lagmark">{rifa > 65 && man > 6 ? <>Brjósklos getur minnkað af sjálfu sér á mánuðum. Það á helst við þegar stór biti er kominn út fyrir hringinn en síður um litla bungu. <H b="" r={['chiu15']} /></>
         : los ? <>Kjarninn fer oftast aftur og út til hliðar því þar er taugarótin rétt hjá. Verkurinn finnst þá niður eftir fætinum þótt meinið sé í bakinu. <H b="Gr 78, 79" /></>
-          : <>Trefjahringurinn er úr lögum sem liggja á víxl og halda kjarnanum inni. Með aldri og sliti koma rifur í hann. <H b="Gr 78" /></>}</p>
+          : <>Trefjahringurinn er úr lögum sem liggja á víxl og halda kjarnanum inni. Með aldri og sliti koma rifur í hann. <H b="Gr 78" /></>}</Mal>
       <div className="styrkur"><label>Rifa í trefjahringnum<input type="range" min={0} max={100} value={rifa} onChange={(e) => { setRifa(+e.target.value); setMan(0) }} /></label></div>
       {rifa > 65 && <div className="styrkur"><label>{man ? `${man} ${man === 1 ? 'mánuður' : 'mánuðir'} liðnir` : 'Mánuðir líða'}<input type="range" min={0} max={12} value={man} onChange={(e) => setMan(+e.target.value)} /></label></div>}
       <Stika n="Þrýst á taugarót" v={TF.thrystir} l="#ff5230" />
-      <p className="smatt">Skurðurinn er rétt vinstra megin við miðju, horft er frá vinstri.</p>
+      <Mal className="smatt">Skurðurinn er rétt vinstra megin við miðju, horft er frá vinstri.</Mal>
     </>}
   </>
 
@@ -111,13 +112,13 @@ export default function Alag({ heim }: { heim: () => void }) {
   const gigt = <>
     <div className="valkostir i-rod">{(Object.keys(GIGT) as Gerd[]).map((k) => <button key={k} type="button" aria-pressed={gi === k} onClick={() => { setGi(k); setGt(0); GI.kast = 0 }}>{GIGT[k].n}</button>)}</div>
     <h2>{gi === 'slit' ? (gt < 15 ? 'Heilbrigður liður' : gt < 55 ? 'Brjóskið trosnar' : 'Bein við bein') : gi === 'ikt' ? (gt < 10 ? 'Heilbrigður liður' : gt < 45 ? 'Liðhimnan bólgnar' : gt < 80 ? 'Pannus étur brjóskið' : 'Fingurnir skekkjast') : K ? 'Kast' : gt < 45 ? 'Kristallar í vökvanum' : 'Hnútur úr þvagsýru'}</h2>
-    <p className="meginmal lagmark">{gi === 'slit' ? <>Byrjar í brjóskinu. Það missir próteóglýkön, trosnar og eyðist. Beinið undir þéttist og myndar nabba við jaðrana. Bólgan er lítil. <H b="Ro 782–783; Gr 614" /></>
+    <Mal className="meginmal lagmark">{gi === 'slit' ? <>Byrjar í brjóskinu. Það missir próteóglýkön, trosnar og eyðist. Beinið undir þéttist og myndar nabba við jaðrana. Bólgan er lítil. <H b="Ro 782–783; Gr 614" /></>
       : gi === 'ikt' ? <>Byrjar í liðhimnunni. Ónæmiskerfið ræðst á hana, hún þykknar og vex inn yfir brjóskið sem pannus. Hann eyðir bæði brjóski og beini. <H b="Ro 784–786" /></>
-        : <>Byrjar með þvagsýrukristöllum. Átfrumur gleypa þá og losa IL-1 sem kallar á daufkyrninga. Kastið gengur yfir á dögum eða vikum. <H b="Ro 786–789" /></>}</p>
+        : <>Byrjar með þvagsýrukristöllum. Átfrumur gleypa þá og losa IL-1 sem kallar á daufkyrninga. Kastið gengur yfir á dögum eða vikum. <H b="Ro 786–789" /></>}</Mal>
     <div className="styrkur"><label>Árin líða<input type="range" min={0} max={100} value={gt} onChange={(e) => setGt(+e.target.value)} /></label></div>
     {gi === 'urat' && <div className="takkar"><button type="button" className="adal" onClick={() => { GI.kast = 1 }}>Koma af stað kasti</button></div>}
     <Stika n="Brjósk eftir" v={GI.brjosk} l="#6fb0cc" /><Stika n="Bólga" v={GI.bolga} l="#ff5230" /><Stika n="Breytt bein" v={GI.bein} l="#e0c48a" />
-    <p className="smatt">{gi === 'slit' ? <>Leggst á hné, mjaðmir, hrygg, þumalrót og ystu fingurliði. Beinin gróa ekki saman. <H b="Ro 782–783" /></> : gi === 'ikt' ? <>Leggst á sömu smáliði beggja handa en hlífir oftast ystu fingurliðunum. <H b="Ro 784–786" /></> : <>Um helmingur fyrstu kasta er í grunnlið stóru táar. <H b="Ro 786–789" /></>} <a href={`#/sjukdomar/${X.slod}`}>{X.n} í sjúkdómaskránni</a></p>
+    <Mal className="smatt">{gi === 'slit' ? <>Leggst á hné, mjaðmir, hrygg, þumalrót og ystu fingurliði. Beinin gróa ekki saman. <H b="Ro 782–783" /></> : gi === 'ikt' ? <>Leggst á sömu smáliði beggja handa en hlífir oftast ystu fingurliðunum. <H b="Ro 784–786" /></> : <>Um helmingur fyrstu kasta er í grunnlið stóru táar. <H b="Ro 786–789" /></>} <a href={`#/sjukdomar/${X.slod}`}>{X.n} í sjúkdómaskránni</a></Mal>
   </>
   const LY: Record<Ham, string> = { skal: 'Axlarliður og mjaðmarliður hlið við hlið', hne: 'Hné með krossböndum, hliðarböndum og liðþófum', thofi: 'Lendhryggur skorinn langsum með hryggþófa milli L4 og L5', gigt: `Liður með merkjum um ${GIGT[gi].n.toLowerCase()}` }
   return (

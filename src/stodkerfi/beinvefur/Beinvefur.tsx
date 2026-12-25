@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from 'react'
 import { H } from '../../components/Smatt'
+import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
 import { LO, Logun, type Bein } from './Logun'
 import { BP, nyttBein, Prof, stifni, togthol } from './Prof'
@@ -38,55 +39,55 @@ export default function Beinvefur({ heim }: { heim: () => void }) {
 
   const prof = <>
     <h2>{brot ? (c < 50 ? 'Brast eins og krít' : 'Beinið brotnaði') : k <= 30 && P > 20 ? 'Bognar eins og gúmmí' : 'Tvö efni í einu beini'}</h2>
-    <p className="meginmal lagmark">{brot ? (c < 50 ? <>Án kollagens er ekkert sem heldur á móti togi. Beinið gefur sig fyrirvaralaust. Í beinstökkva (osteogenesis imperfecta) er kollagenið gallað. <H b="Gu 958; Ro 767" /></> : <>Brotið byrjar að neðan, þar sem beinið togast í sundur. <H b="Gu 958" /></>)
+    <Mal className="meginmal lagmark">{brot ? (c < 50 ? <>Án kollagens er ekkert sem heldur á móti togi. Beinið gefur sig fyrirvaralaust. Í beinstökkva (osteogenesis imperfecta) er kollagenið gallað. <H b="Gu 958; Ro 767" /></> : <>Brotið byrjar að neðan, þar sem beinið togast í sundur. <H b="Gu 958" /></>)
       : k <= 30 && P > 20 ? <>Án kalksalta heldur beinið ekki lögun. Það gerist í beinkröm hjá börnum, þegar D-vítamín vantar og fæturnir bogna. <H b="Ro 299, 301" /></>
-        : <>Kollagen þolir tog og kalksölt þola þrýsting. Þau vinna saman eins og járn og steypa. Um 70% af þyngd þétts beins eru kalksölt. <H b="Gu 957, 958; Al 688" /></>}</p>
+        : <>Kollagen þolir tog og kalksölt þola þrýsting. Þau vinna saman eins og járn og steypa. Um 70% af þyngd þétts beins eru kalksölt. <H b="Gu 957, 958; Al 688" /></>}</Mal>
     <div className="valkostir i-rod">{BLONDUR.map(([t, x, y]) => <button key={t} type="button" aria-pressed={k === x && c === y} onClick={() => { setK(x); setC(y); nytt() }}>{t}</button>)}</div>
     <div className="styrkur"><label>Kalksölt: {k}%<input type="range" min={0} max={100} value={k} disabled={brot} onChange={(x) => setK(+x.target.value)} /></label></div>
     <div className="styrkur"><label>Kollagen: {c}%<input type="range" min={0} max={100} value={c} disabled={brot} onChange={(x) => setC(+x.target.value)} /></label></div>
     <div className="styrkur"><label>Þungi: {P}%<input type="range" min={0} max={100} value={P} disabled={brot} onChange={(x) => setP(+x.target.value)} /></label></div>
     {brot ? <div className="takkar"><button type="button" className="adal" onClick={nytt}>Nýtt bein</button></div>
       : <div className="maelar thett"><div><span>Sveigja</span><b>{tala(beygja)}-föld</b></div><div><span>Þolir</span><b>{k <= 30 ? 'brotnar ekki' : `${Math.round(togthol(c / 100) * 100)}%`}</b></div></div>}
-    <p className="smatt">Einfalt líkan. Hundrað prósent er það sem heilbrigða beinið þolir og sveigjan er ýkt svo hún sjáist.</p>
+    <Mal className="smatt">Einfalt líkan. Hundrað prósent er það sem heilbrigða beinið þolir og sveigjan er ýkt svo hún sjáist.</Mal>
   </>
   const t1 = thol(hol / 100), s1 = stifn(hol / 100)
   const ror = <>
     <h2>{af[0] && !af[1] ? 'Rörið heldur enn' : af[0] && af[1] ? 'Bæði gáfu sig' : 'Sama efni, betri nýting'}</h2>
-    <p className="meginmal lagmark">{af[0] && !af[1] ? <>Jafn mikið bein, en rörið ber meira. Efnið er allt komið út á brún þar sem beygjan reynir mest á.</> : <>Þegar stöng bognar teygist hún öðrum megin og þjappast hinum megin. Í miðjunni gerist nær ekkert, svo beinið má vera holt. <H b="Gr 13" /></>}</p>
+    <Mal className="meginmal lagmark">{af[0] && !af[1] ? <>Jafn mikið bein, en rörið ber meira. Efnið er allt komið út á brún þar sem beygjan reynir mest á.</> : <>Þegar stöng bognar teygist hún öðrum megin og þjappast hinum megin. Í miðjunni gerist nær ekkert, svo beinið má vera holt. <H b="Gr 13" /></>}</Mal>
     <div className="styrkur"><label>Hol: {hol}% af þvermáli<input type="range" min={0} max={80} value={hol} onChange={(x) => { setHol(+x.target.value) }} /></label></div>
     <div className="styrkur"><label>Þungi á báðar<input type="range" min={0} max={240} value={Q} onChange={(x) => setQ(+x.target.value)} /></label></div>
     <div className="takkar"><button type="button" onClick={nyttR}>Nýjar stangir</button></div>
     <div className="maelar thett"><div><span>Rörið er stífara</span><b>{tala(s1)}-falt</b></div><div><span>Rörið ber</span><b>{tala(t1)}-falt</b></div></div>
     <ul className="lykill i-rod"><li><i style={{ background: '#ff6b1f' }} />Tog</li><li><i style={{ background: '#3380ff' }} />Þrýstingur</li></ul>
-    <p className="smatt">Reiknað með venjulegri burðarþolsfræði fyrir stangir með sömu þyngd. Mjög þunnt rör getur þó lagst saman, og það er ekki með í reikningnum.</p>
+    <Mal className="smatt">Reiknað með venjulegri burðarþolsfræði fyrir stangir með sömu þyngd. Mjög þunnt rör getur þó lagst saman, og það er ekki með í reikningnum.</Mal>
   </>
   const alagBlad = <>
     <h2>{alag < 30 ? 'Bein sem fær ekkert að gera' : alag > 70 ? 'Bein sem er látið vinna' : 'Bjálkar eftir kraftlínum'}</h2>
-    <p className="meginmal lagmark">{alag < 30 ? <>Án álags er beini eytt hraðar en það er byggt. Fótur í gifsi getur tapað allt að 30% af kalkinu á nokkrum vikum. <H b="Gu 960" /></>
+    <Mal className="meginmal lagmark">{alag < 30 ? <>Án álags er beini eytt hraðar en það er byggt. Fótur í gifsi getur tapað allt að 30% af kalkinu á nokkrum vikum. <H b="Gu 960" /></>
       : alag > 70 ? <>Bein þykknar þar sem mest reynir á. Bein íþróttafólks verða því talsvert þyngri en annarra. <H b="Gu 960" /></>
-        : <>Mjaðmarliðurinn situr til hliðar við skaftið og reynir að beygja hálsinn. Bjálkarnir raða sér þannig að þeir taki við kraftinum. <H b="Gu 960" /></>}</p>
+        : <>Mjaðmarliðurinn situr til hliðar við skaftið og reynir að beygja hálsinn. Bjálkarnir raða sér þannig að þeir taki við kraftinum. <H b="Gu 960" /></>}</Mal>
     <div className="styrkur"><label>Álag síðustu mánuði<input type="range" min={0} max={100} value={alag} onChange={(x) => setAlag(+x.target.value)} /></label></div>
     <div className="valkostir i-rod">{([[8, 'Í gifsi'], [50, 'Venjulegt líf'], [95, 'Hlaup og lyftingar']] as [number, string][]).map(([x, t]) => <button key={t} type="button" aria-pressed={alag === x} onClick={() => setAlag(x)}>{t}</button>)}</div>
     <div className="takkar"><button type="button" aria-pressed={litir} onClick={() => setLitir(!litir)}>{litir ? 'Fela kraftana' : 'Sýna kraftana'}</button></div>
     {litir && <ul className="lykill i-rod"><li><i style={{ background: '#3380ff' }} />Þrýstingur</li><li><i style={{ background: '#ff8019' }} />Tog</li></ul>}
-    <p className="smatt">Efri endi lærleggs, skorinn í miðju. Bjálkarnir eru stækkaðir og stefna þeirra einfölduð.</p>
+    <Mal className="smatt">Efri endi lærleggs, skorinn í miðju. Bjálkarnir eru stækkaðir og stefna þeirra einfölduð.</Mal>
   </>
   const thattur = <>
     <h2>{ut < 15 ? 'Þétt bein er ekki þétt' : ut < 70 ? 'Hringir utan um æð' : 'Lifandi frumur í steini'}</h2>
-    <p className="meginmal lagmark">{ut < 15 ? <>Þétt bein er knippi af súlum sem heita beinþættir (osteon). Í miðju hverrar súlu er gangur með æðum og taug. <H b="114; Gu 960" /></>
+    <Mal className="meginmal lagmark">{ut < 15 ? <>Þétt bein er knippi af súlum sem heita beinþættir (osteon). Í miðju hverrar súlu er gangur með æðum og taug. <H b="114; Gu 960" /></>
       : ut < 70 ? <>Beinbrjótar grafa göng í gamalt bein. Beinmyndunarfrumur fylla þau svo lag fyrir lag, utan frá og inn, þar til æðin ein er eftir. Innsti hringurinn er yngstur. <H b="Gu 959, 960" /></>
-        : <>Beinfrumur eru beinmyndunarfrumur sem lokuðust inni. Þær teygja anga eftir örmjóum göngum og senda næringu frá æðinni á milli sín. <H b="114; Gu 958, 959" /></>}</p>
+        : <>Beinfrumur eru beinmyndunarfrumur sem lokuðust inni. Þær teygja anga eftir örmjóum göngum og senda næringu frá æðinni á milli sín. <H b="114; Gu 958, 959" /></>}</Mal>
     <div className="styrkur"><label>Draga sundur<input type="range" min={0} max={100} value={ut} onChange={(x) => setUt(+x.target.value)} /></label></div>
     <ul className="lykill i-rod"><li><i style={{ background: '#5b2a63' }} />Beinfruma</li><li><i style={{ background: '#ff9a5a' }} />Næring berst</li><li><i style={{ background: '#c98b7e' }} />Beinhimna</li></ul>
-    <p className="smatt">Rákirnar sýna að kollagenið skiptir um stefnu á milli hringja, svipað og í krossviði. Beinhimnan er full af taugum en beinið sjálft hefur fáar. Bein án beinhimnu deyr. <H b="Gr 13" /></p>
+    <Mal className="smatt">Rákirnar sýna að kollagenið skiptir um stefnu á milli hringja, svipað og í krossviði. Beinhimnan er full af taugum en beinið sjálft hefur fáar. Bein án beinhimnu deyr. <H b="Gr 13" /></Mal>
   </>
   const V = BEIN.find((x) => x.k === bein)!
   const logun = <>
     <div className="valkostir i-rod">{BEIN.map((x) => <button key={x.k} type="button" aria-pressed={bein === x.k} onClick={() => setBein(x.k)}>{x.n}</button>)}</div>
     <h2>{V.h}</h2>
-    <p className="meginmal lagmark">{V.t} <H b={V.b} /></p>
+    <Mal className="meginmal lagmark">{V.t} <H b={V.b} /></Mal>
     <div className="styrkur"><label>Skera í beinið<input type="range" min={0} max={100} value={sk} onChange={(x) => setSk(+x.target.value)} /></label></div>
-    <p className="smatt">Beinin eru ekki í sömu stærð innbyrðis. Um 80% af beinagrindinni er þétt bein og 20% frauðbein. <H b="114" /></p>
+    <Mal className="smatt">Beinin eru ekki í sömu stærð innbyrðis. Um 80% af beinagrindinni er þétt bein og 20% frauðbein. <H b="114" /></Mal>
   </>
   return (
     <Leiksvid titill="Beinvefur" heim={heim} ham={ham} hamir={[['prof', 'Kalk og kollagen'], ['ror', 'Af hverju holt?'], ['alag', 'Sniðið að álagi'], ['thattur', 'Inn í beinið'], ['logun', 'Lögun beina']]} onHam={setHam} lykill={ham} blad={{ prof, ror, alag: alagBlad, thattur, logun }[ham]}>

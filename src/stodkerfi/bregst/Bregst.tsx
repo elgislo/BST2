@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../../components/Smatt'
+import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
 import type { Gerd } from '../alag/Gigt'
 import { LinaGraf } from '../sameiginlegt/LinaGraf'
@@ -55,26 +56,26 @@ export default function Bregst({ heim }: { heim: () => void }) {
   const m0 = massi(ald, kona) * (forskot ? 1.1 : 1)
   const thynning = <>
     <h2>{BT.brot ? (BT.brot === 1 ? 'Liðbolur féll saman' : `${BT.brot} liðbolir hafa fallið saman`) : m0 > 0.93 ? 'Þétt og samtengt' : m0 > 0.72 ? 'Bjálkarnir þynnast' : 'Tengslin eru slitin'}</h2>
-    <p className="meginmal lagmark">{BT.brot ? <>Liðbolurinn fleygast að framan, bakið bognar og hæðin minnkar. Oft er þetta það fyrsta sem segir til um sjúkdóminn. <H b="Ro 768–770" /></>
-      : m0 > 0.93 ? <>Mestur er beinmassinn á fyrstu fullorðinsárum. Eftir það brjóta beinátfrumur örlítið meira niður en beinmyndunarfrumur ná að byggja. <H b="Ro 768" /></>
-        : <>Láréttu bjálkarnir hverfa fyrst og þá svigna þeir lóðréttu. Kalkið í beininu er eðlilegt, það er bara orðið of lítið af því. <H b="Ro 768–769; Gu 969" /></>}</p>
+    <Mal className="meginmal lagmark">{BT.brot ? <>Liðbolurinn fleygast að framan, bakið bognar og hæðin minnkar. Oft er þetta það fyrsta sem segir til um sjúkdóminn. <H b="Ro 768–770" /></>
+      : m0 > 0.93 ? <>Mestur er beinmassinn á fyrstu fullorðinsárum. Eftir það brjóta beinbrjótar örlítið meira niður en beinmyndunarfrumur ná að byggja. <H b="Ro 768" /></>
+        : <>Láréttu bjálkarnir hverfa fyrst og þá svigna þeir lóðréttu. Kalkið í beininu er eðlilegt, það er bara orðið of lítið af því. <H b="Ro 768–769; Gu 969" /></>}</Mal>
     <LinaGraf x={[30, 90]} y={[0.3, 1.15]} h={132} linur={[{ p: ferill(false, forskot ? 1.1 : 1), litur: '#7fb6e8', brot: kona }, { p: ferill(true, forskot ? 1.1 : 1), litur: '#ff9ac8', brot: !kona }]} nu={() => [ald, m0]} asar={['Aldur', 'Frauðbein']} merki={[40, 50, 60, 70, 80].map((x) => ({ x, t: String(x) }))} lysing="Frauðbein eftir aldri kvenna og karla" onDrag={(x) => setAld(Math.round(x))} />
     <div className="styrkur"><label>{ald} ára<input type="range" min={30} max={90} value={ald} onChange={(e) => setAld(+e.target.value)} /></label></div>
     <div className="valkostir i-rod"><button type="button" aria-pressed={kona} onClick={() => setKona(true)}>Kona</button><button type="button" aria-pressed={!kona} onClick={() => setKona(false)}>Karl</button><button type="button" aria-pressed={forskot} onClick={() => setForskot(!forskot)}>Sterkari bein á yngri árum</button></div>
     <div className="takkar"><button type="button" className="adal" disabled={BT.i || BT.brot >= FLEST} onClick={() => { BT.lyfta++ }}>Lyfta innkaupapoka</button>{BT.brot > 0 && <button type="button" onClick={heillHryggur}>Heill hryggur</button>}</div>
     <Stika n="Reynir á liðbol" v={reynir()} l={reynir() > 1 ? '#ff5230' : reynir() > 0.75 ? '#ffb14a' : '#8fc7a0'} />{BT.brot > 0 && <div className="fordi"><span>Hæðartap</span><b>{BT.cm.toFixed(1).replace('.', ',')} cm</b></div>}
-    <p className="smatt">Estrógen heldur aftur af beinátfrumum og því tapast bein hraðar eftir tíðahvörf. Ferlarnir eru einfaldaðir. <H b="Ro 768–769" /> <a href="#/sjukdomar/beinthynning">Beinþynning í sjúkdómaskránni</a></p>
+    <Mal className="smatt">Estrógen heldur aftur af beinbrjótum og því tapast bein hraðar eftir tíðahvörf. Ferlarnir eru einfaldaðir. <H b="Ro 768–769" /> <a href="#/sjukdomar/beinthynning">Beinþynning í sjúkdómaskránni</a></Mal>
   </>
   const krom = <>
     <div className="valkostir i-rod"><button type="button" aria-pressed={barn} onClick={() => setBarn(true)}>Barn: beinkröm</button><button type="button" aria-pressed={!barn} onClick={() => setBarn(false)}>Fullorðinn: beinmeyra</button></div>
     <h2>{KR.s < 0.08 ? 'Beinið harðnar jafnóðum' : barn ? (KR.s < 0.5 ? 'Vaxtarplöturnar þykkna' : 'Fæturnir svigna') : KR.s < 0.5 ? 'Nýja beinið harðnar ekki' : 'Sprungur í veiku beini'}</h2>
-    <p className="meginmal lagmark">{KR.s < 0.08 ? <>Beinmyndunarfrumur leggja fyrst niður mjúkan grunn úr kollageni. Svo setjast kalsíum og fosfat í hann. D-vítamín sér til þess að nóg frásogist úr fæðunni. <H b="Ro 299–301; Gu 968" /></>
+    <Mal className="meginmal lagmark">{KR.s < 0.08 ? <>Beinmyndunarfrumur leggja fyrst niður mjúkan grunn úr kollageni. Svo setjast kalsíum og fosfat í hann. D-vítamín sér til þess að nóg frásogist úr fæðunni. <H b="Ro 299–301; Gu 968" /></>
       : barn ? <>Brjóskið í vaxtarplötunni nær ekki að kalkast. Það hleðst upp og beinendarnir breikka. Mjúk beinin bogna svo undan þunganum þegar barnið gengur. <H b="Ro 300–301" /></>
-        : <>Vaxtarplöturnar eru lokaðar svo lögunin helst. Nýja beinið er samt mjúkt og veikt og það koma fíngerðar sprungur, helst í hryggjarliði og lærleggsháls. <H b="Ro 301" /></>}</p>
+        : <>Vaxtarplöturnar eru lokaðar svo lögunin helst. Nýja beinið er samt mjúkt og veikt og það koma fíngerðar sprungur, helst í hryggjarliði og lærleggsháls. <H b="Ro 301" /></>}</Mal>
     <div className="styrkur"><label>D-vítamín<input type="range" min={0} max={100} value={dv} onChange={(e) => setDv(+e.target.value)} /></label></div>
     <div className="styrkur"><label>{man === 1 ? '1 mánuður liðinn' : `${man} mánuðir liðnir`}<input type="range" min={0} max={24} value={man} onChange={(e) => setMan(+e.target.value)} /></label></div>
     <Stika n="Kalkað bein" v={1 - 0.5 * KR.s} l="#e0c48a" /><Stika n="Mjúkur grunnur" v={0.06 + 0.5 * KR.s} l="#e0708f" />
-    <p className="smatt">Blóðkalkið helst nálægt eðlilegu af því að kalkkirtlarnir sækja kalk í beinin. Fosfatið fellur. Sveigjan er ýkt og beinin eru af fullorðnum. <H b="Ro 300; Gu 968" /></p>
+    <Mal className="smatt">Blóðkalkið helst nálægt eðlilegu af því að kalkkirtlarnir sækja kalk í beinin. Fosfatið fellur. Sveigjan er ýkt og beinin eru af fullorðnum. <H b="Ro 300; Gu 968" /></Mal>
   </>
   const KOL: Record<Kollagen, [string, string, string]> = {
     heilt: ['Átta heilar sameindir', 'Kollagen af gerð I er þrjár keðjur sem vefjast í gorm. Það gefur beininu seiglu svo það svignar örlítið undan höggi.', 'Ro 767'],
@@ -84,11 +85,11 @@ export default function Bregst({ heim }: { heim: () => void }) {
   const stokk = <>
     <div className="valkostir i-rod">{([['heilt', 'Heilbrigt'], ['minna', 'Of lítið'], ['gallad', 'Gallaðar keðjur']] as [Kollagen, string][]).map(([k, n]) => <button key={k} type="button" aria-pressed={kg === k} onClick={() => setKg(k)}>{n}</button>)}</div>
     <h2>{OI.brotid ? 'Beinið hrökk í sundur' : KOL[kg][0]}</h2>
-    <p className="meginmal lagmark">{KOL[kg][1]} <H b={KOL[kg][2]} /></p>
+    <Mal className="meginmal lagmark">{KOL[kg][1]} <H b={KOL[kg][2]} /></Mal>
     <div className="styrkur"><label>Fallhæð<input type="range" min={5} max={100} value={haed} onChange={(e) => setHaed(+e.target.value)} /></label></div>
     <div className="takkar"><button type="button" className="adal" disabled={OI.brotid} onClick={() => { OI.sleppa++ }}>Sleppa lóðinu</button>{OI.brotid && <button type="button" onClick={nyttOI}>Nýtt bein</button>}</div>
     <div className="fordi"><span>Heilar sameindir</span><b>{kg === 'heilt' ? '8 af 8' : kg === 'minna' ? '4 af 4' : '2 af 8'}</b></div>
-    <p className="smatt">Osteogenesis imperfecta sést líka utan beina: augnhvítan getur verið blá, heyrnin skert og tennurnar litlar. {kg === 'gallad' && 'Tvær af þremur keðjum gormsins eru eins. Sé helmingur þeirra gallaður lendir gölluð keðja í þremur af hverjum fjórum gormum. '}Fallhæðin er ekki mælikvarði. <H b="Ro 767" /></p>
+    <Mal className="smatt">Osteogenesis imperfecta sést líka utan beina: augnhvítan getur verið blá, heyrnin skert og tennurnar litlar. {kg === 'gallad' && 'Tvær af þremur keðjum gormsins eru eins. Sé helmingur þeirra gallaður lendir gölluð keðja í þremur af hverjum fjórum gormum. '}Fallhæðin er ekki mælikvarði. <H b="Ro 767" /></Mal>
   </>
   const bein = <><div className="valkostir i-rod">{([['thynning', 'Beinþynning'], ['krom', 'Beinkröm'], ['stokk', 'Stökk bein']] as [Beinham, string][]).map(([k, n]) => <button key={k} type="button" aria-pressed={be === k} onClick={() => setBe(k)}>{n}</button>)}</div>{{ thynning, krom, stokk }[be]}</>
 
@@ -96,42 +97,42 @@ export default function Bregst({ heim }: { heim: () => void }) {
   const lidir = <>
     <div className="valkostir i-rod">{(Object.keys(GIGT) as Gerd[]).map((k) => <button key={k} type="button" aria-pressed={gi === k} onClick={() => setGi(k)}>{GIGT[k].n}</button>)}</div>
     <h2>{gi === 'slit' ? 'Ystu liðirnir og þumalrótin' : gi === 'ikt' ? 'Hnúarnir, báðum megin' : 'Stóra táin fyrst'}</h2>
-    <p className="meginmal lagmark">{gi === 'slit' ? <>Beinnabbar mynda harða hnúta við ystu fingurliðina, sem kallast Heberdenshnútar. Hnúarnir sleppa yfirleitt. Annars leggst slitgigt á hné, mjaðmir og hrygg. <H b="Ro 783" /></>
+    <Mal className="meginmal lagmark">{gi === 'slit' ? <>Beinnabbar mynda harða hnúta við ystu fingurliðina, sem kallast Heberdenshnútar. Hnúarnir sleppa yfirleitt. Annars leggst slitgigt á hné, mjaðmir og hrygg. <H b="Ro 783" /></>
       : gi === 'ikt' ? <>Bólgan er samhverf og leggst á hnúa, miðliði fingra og úlnlið. Ystu liðirnir sleppa oftast. Þegar liðböndin gefa sig hallast fingurnir út að litla fingri. <H b="Ro 785" /></>
-        : <>Um helmingur fyrstu kasta er í grunnlið stóru táar. Síðar bætast við rist, ökkli og hæll. Eftir mörg ár hlaðast kristallar upp í hnúta. <H b="Ro 786–789" /></>}</p>
+        : <>Um helmingur fyrstu kasta er í grunnlið stóru táar. Síðar bætast við rist, ökkli og hæll. Eftir mörg ár hlaðast kristallar upp í hnúta. <H b="Ro 786–789" /></>}</Mal>
     <div className="styrkur"><label>Árin líða<input type="range" min={0} max={100} value={gt} onChange={(e) => setGt(+e.target.value)} /></label></div>
     <dl className="stadreyndir"><div><dt>Hvar byrjar hún?</dt><dd>{gi === 'slit' ? 'Í brjóskinu sem slitnar og trosnar.' : gi === 'ikt' ? 'Í liðhimnunni sem ónæmiskerfið ræðst á.' : 'Í liðvökvanum þar sem þvagsýra kristallast.'}</dd></div></dl>
-    <p className="smatt"><a href="#/stod-alag">Sjáðu inn í liðinn</a> eða opnaðu <a href={`#/sjukdomar/${X.slod}`}>{X.n.toLowerCase()} í sjúkdómaskránni</a>. Lyf sem tengjast: {X.lyf.map(([s, n], i) => <span key={s}>{i ? ', ' : ''}<a href={`#/lyf/${s}`}>{n}</a></span>)}.</p>
+    <Mal className="smatt"><a href="#/stod-alag">Sjáðu inn í liðinn</a> eða opnaðu <a href={`#/sjukdomar/${X.slod}`}>{X.n.toLowerCase()} í sjúkdómaskránni</a>. Lyf sem tengjast: {X.lyf.map(([s, n], i) => <span key={s}>{i ? ', ' : ''}<a href={`#/lyf/${s}`}>{n}</a></span>)}.</Mal>
   </>
 
   const dys = <>
     <div className="valkostir i-rod">{DYS.map(([k, n]) => <button key={k} type="button" aria-pressed={dy === k} onClick={() => setDy(k)}>{n}</button>)}</div>
     {!syni ? <>
       <h2>{dy === 'heilt' ? 'Fjöðrun innan við himnuna' : dy === 'becker' ? 'Stytt dystrófín' : DY.rof > 0.3 ? 'Himnan rifnar við samdrátt' : 'Tengingin er horfin'}</h2>
-      <p className="meginmal lagmark">{dy === 'heilt' ? <>Dystrófín tengir aktínið við prótein í himnunni og grindina fyrir utan. Þegar vöðvinn togar dreifist krafturinn og himnan helst heil. <H b="Ro 802" r={['petrof93']} /></>
+      <Mal className="meginmal lagmark">{dy === 'heilt' ? <>Dystrófín tengir aktínið við prótein í himnunni og grindina fyrir utan. Þegar vöðvinn togar dreifist krafturinn og himnan helst heil. <H b="Ro 802" r={['petrof93']} /></>
         : dy === 'becker' ? <>Genið skilar einhverju dystrófíni en það er oft gallað. Himnan rifnar sjaldnar og sjúkdómurinn er vægari og hægari. <H b="Ro 802–803" /></>
-          : <>Ekkert dystrófín myndast. Kalsíum flæðir inn um rifurnar og kreatínkínasi lekur út í blóðið. Þræðirnir deyja hraðar en þeir ná að endurnýjast. <H b="Ro 802–803" r={['petrof93']} /></>}</p>
+          : <>Ekkert dystrófín myndast. Kalsíum flæðir inn um rifurnar og kreatínkínasi lekur út í blóðið. Þræðirnir deyja hraðar en þeir ná að endurnýjast. <H b="Ro 802–803" r={['petrof93']} /></>}</Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => { DY.eftir += 1 }}>Dragast saman</button><button type="button" onClick={() => { DY.eftir += 6 }}>Hlaupa upp stiga</button></div>
       <Stika n="Rifur í himnu" v={DY.rof} l="#ff5230" /><Stika n="Kreatínkínasi í blóði" v={DY.ck} l="#ff9a3a" />
     </> : <>
       <h2>{dy === 'heilt' ? 'Jafnir þræðir' : DY.vodvi > 0.8 ? 'Misstórir þræðir' : DY.vodvi > 0.4 ? 'Fita og örvefur koma í staðinn' : 'Lítið eftir af vöðva'}</h2>
-      <p className="meginmal lagmark">{dy === 'heilt' ? <>Þræðirnir eru svipaðir að stærð og kjarnarnir liggja út við himnuna. <H b="Ro 803" /></> : <>Kálfarnir geta litið út fyrir að vera sterkir en stækka af því að fita og bandvefur fylla í skörðin. Kjarnar lenda inni í þráðum sem hafa endurnýjast. <H b="Ro 802–803" /></>}</p>
+      <Mal className="meginmal lagmark">{dy === 'heilt' ? <>Þræðirnir eru svipaðir að stærð og kjarnarnir liggja út við himnuna. <H b="Ro 803" /></> : <>Kálfarnir geta litið út fyrir að vera sterkir en stækka af því að fita og bandvefur fylla í skörðin. Kjarnar lenda inni í þráðum sem hafa endurnýjast. <H b="Ro 802–803" /></>}</Mal>
       <div className="styrkur"><label>{ar} ára<input type="range" min={2} max={22} value={ar} onChange={(e) => setAr(+e.target.value)} /></label></div>
       <div className="skipting"><span style={{ flexGrow: DY.vodvi, background: '#e0707a' }}>{DY.vodvi > 0.2 ? 'Vöðvi' : ''}</span><span style={{ flexGrow: DY.fita, background: '#f0c64a' }}>{DY.fita > 0.14 ? 'Fita' : ''}</span><span style={{ flexGrow: DY.or, background: '#c9a58f' }}>{DY.or > 0.2 ? 'Örvefur' : ''}</span></div>
     </>}
     <div className="valkostir i-rod"><button type="button" aria-pressed={!syni} onClick={() => setSyni(false)}>Himnan</button><button type="button" aria-pressed={syni} onClick={() => setSyni(true)}>Vöðvasýni</button></div>
-    <p className="smatt">Genið er á X-litningi og leggst því nánast bara á drengi, um 1 af hverjum 3.500. Einkennin sjást fyrir fimm ára aldur og flestir nota hjólastól á unglingsárum. Hjartavöðvinn skemmist líka. <H b="Ro 802–803" /></p>
+    <Mal className="smatt">Genið er á X-litningi og leggst því nánast bara á drengi, um 1 af hverjum 3.500. Einkennin sjást fyrir fimm ára aldur og flestir nota hjólastól á unglingsárum. Hjartavöðvinn skemmist líka. <H b="Ro 802–803" /></Mal>
   </>
   const sjuk = SL.S
   const slen = <>
     <div className="valkostir i-rod">{SLE.map(([k, n]) => <button key={k} type="button" aria-pressed={sl === k} onClick={() => { setSl(k); setLyf(false) }}>{n}</button>)}</div>
     <h2>{sl === 'heilt' ? 'Mikið upp á að hlaupa' : sl === 'slen' ? (lyf ? 'Boðefnið endist lengur' : SL.afl < 0.45 ? 'Augnlokin síga' : 'Rétt yfir þröskuldinum') : SL.ta > 3 ? 'Krafturinn eykst við notkun' : 'Of lítið boðefni losnar'}</h2>
-    <p className="meginmal lagmark">{sl === 'heilt' ? <>Hvert boð er um þrefalt sterkara en þarf. Þótt boðefnið minnki aðeins við mikla notkun svara allir þræðirnir. <H b="Gu 85" /></>
+    <Mal className="meginmal lagmark">{sl === 'heilt' ? <>Hvert boð er um þrefalt sterkara en þarf. Þótt boðefnið minnki aðeins við mikla notkun svara allir þræðirnir. <H b="Gu 85" /></>
       : sl === 'slen' ? (lyf ? <>Kólínesterasahemill hægir á niðurbroti asetýlkólíns. Það vegur upp á móti því hve fáir viðtakar eru eftir. <H b="Ro 801; Gu 86–87" /></> : <>Mótefni eyða asetýlkólínviðtökum. Í byrjun dugir boðið en við notkun losnar minna boðefni og einn þráður af öðrum dettur út. <H b="Ro 800–801; Gu 86" /></>)
-        : <>Hér ráðast mótefni á kalsíumgöng í taugaendanum. Lítið losnar í fyrstu en kalsíum safnast upp við endurtekin boð. Kólínesterasahemill hjálpar ekki. <H b="Ro 801" /></>}</p>
+        : <>Hér ráðast mótefni á kalsíumgöng í taugaendanum. Lítið losnar í fyrstu en kalsíum safnast upp við endurtekin boð. Kólínesterasahemill hjálpar ekki. <H b="Ro 801" /></>}</Mal>
     <div className="takkar"><button type="button" className="adal" aria-pressed={upp} onClick={() => setUpp(!upp)}>{upp ? 'Hvíla augun' : 'Horfa upp og halda'}</button>{sl !== 'heilt' && <button type="button" aria-pressed={lyf} onClick={() => setLyf(!lyf)}>Kólínesterasahemill</button>}</div>
     <Stika n="Þræðir sem svara" v={SL.afl} l={SL.afl > 0.7 ? '#8fc7a0' : SL.afl > 0.4 ? '#ffb14a' : '#ff5230'} /><Stika n="Styrkur boðsins" v={sjuk / 3} l="#a89bff" />
-    <p className="smatt">{sl === 'le' ? <>Lambert-Eaton fylgir oft smáfrumukrabbameini í lunga. <H b="Ro 801" /></> : <>Vöðvaslensfár byrjar oft í augnvöðvum, með sigin augnlok og tvísýni. Hóstarkirtillinn er stækkaður hjá um 60% sjúklinga. <H b="Ro 800–801" /></>} <a href="#/sjukdomar/vodvaslensfar">Vöðvaslensfár í sjúkdómaskránni</a></p>
+    <Mal className="smatt">{sl === 'le' ? <>Lambert-Eaton fylgir oft smáfrumukrabbameini í lunga. <H b="Ro 801" /></> : <>Vöðvaslensfár byrjar oft í augnvöðvum, með sigin augnlok og tvísýni. Hóstarkirtillinn er stækkaður hjá um 60% sjúklinga. <H b="Ro 800–801" /></>} <a href="#/sjukdomar/vodvaslensfar">Vöðvaslensfár í sjúkdómaskránni</a></Mal>
   </>
   const vodvar = <><div className="valkostir i-rod">{([['dys', 'Vöðvarýrnun'], ['slen', 'Vöðvaslensfár']] as [Vodvaham, string][]).map(([k, n]) => <button key={k} type="button" aria-pressed={vd === k} onClick={() => setVd(k)}>{n}</button>)}</div>{{ dys, slen }[vd]}</>
 
