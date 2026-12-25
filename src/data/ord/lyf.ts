@@ -223,4 +223,9 @@ export default [
   w('Ofansleglahraðtaktur', 'ofansleglahraðtaktur, ofansleglahraðtakt, ofansleglahraðtakti, ofansleglahraðtakts, ofansleglahraðtakturinn', 'Kast þar sem hjartað slær mjög hratt af því að rafboðið kemur ofan frá gáttunum, oft í hring um AV-hnútinn.', 'GG 830; Gu 149'),
   w('Norverapamíl', 'norverapamíl:hk', 'Efni sem lifrin býr til úr verapamíli. Það verkar eins en mun veikar.', 'GG 759'),
   w('Klasahöfuðverkur', 'klasahöfuðverk:ur', 'Mjög sárir verkir öðrum megin í höfði sem koma í köstum, dag eftir dag um tíma.', 'RD 223'),
+  w('β1-viðtaki', 'β1-viðtak:ki, β1, β1-viðtökum', 'Viðtaki fyrir adrenalín og noradrenalín, helst í hjartanu. Þegar kveikt er á honum slær hjartað hraðar og fastar.', 'RD 199'),
+  w('β2-viðtaki', 'β2-viðtak:ki, β2, β2-viðtökum', 'Viðtaki fyrir adrenalín í berkjum, æðum, lifur og vöðvum. Þegar kveikt er á honum slakna sléttir vöðvar og sykur losnar úr lifrinni.', 'RD 199'),
+  w('Betablokki', 'betablokk:ki', 'Lyf sem sest í β-viðtaka án þess að kveikja á þeim. Adrenalín kemst þá ekki að og hjartað slær hægar.', 'RD 210'),
+  w('Æðaæxli', 'æðaæxl:hk', 'Góðkynja hnúður úr æðafrumum. Á ungbörnum vex hann fyrstu mánuðina og hjaðnar svo yfirleitt af sjálfu sér.', 'RD 212'),
+  w('Góðkynja skjálfti', 'góðkynja skjálfti, góðkynja skjálfta, góðkynja skjálftinn, góðkynja skjálftann, góðkynja skjálftanum', 'Taktfastur titringur, oftast í höndum, sem versnar við áreynslu og geðshræringu. Hann er ættgengur og ekki Parkinsonsveiki.', 'RD 212'),
 ]

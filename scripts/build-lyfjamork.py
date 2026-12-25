@@ -1018,3 +1018,7 @@ if vill('heparin'):
 if vill('verapamil'):
     # Kalsíumgöng CaV1.1 úr kanínu með verapamíli í miðju opinu, 6JPA. Aðeins alfa-einingin. Lega í himnu eftir 7JPX í OPM.
     B = [a for a in upp(lesa('opm_7jpx.pdb')) if a[2] == 'A']; A = [a for a in lesa('6JPA.cif') if a[2] == 'A' and (a[5] or a[1] == '4YH')]; gera('verapamil', leggja(A, B), lambda a: a[1] == '4YH', hyrn=24000, fram=0.4, auka=70)
+if vill('propranolol'):
+    # Beta2-viðtaki úr mönnum með própranólóli (SNP), 6PS5. T4-lýsósím (1002 til 1161) úr tilrauninni er tekið burt. Lega í himnu eftir 7DHI í OPM.
+    B = [a for a in upp(lesa('opm_7dhi.pdb')) if a[2] == 'R' and a[5]]; A = [a for a in lesa('6PS5.cif') if (a[2] == 'A' and a[5] and int(a[3]) < 1000) or a[1] == 'SNP']
+    gera('propranolol', leggja(A, B), lambda a: a[1] == 'SNP', hyrn=22000, auka=-80)
