@@ -296,4 +296,12 @@ export default [
   w('Þrenndartaugarverkur', 'þrenndartaugarverk:ur', 'Stutt og mjög sár verkjaköst öðrum megin í andliti sem létt snerting getur kveikt.', 'Gr 921; Gu 590', ['thr_yfir']),
   w('Kveikjusvæði', 'kveikjusvæði, kveikjusvæðið, kveikjusvæðinu, kveikjusvæðis', 'Lítill blettur á húð eða í munni þar sem létt snerting setur verkjakast af stað.', 'Gu 590', ['thr_yfir']),
   w('Carbamazepín', 'carbamazepín:hk', 'Lyf sem hægir á natríumgöngum í taugum. Það er notað við flogum og þrenndartaugarverk.', 'GG 594–595; RD 560', ['thr_ean']),
+  w('Æxlisgen', 'æxlisgen, æxlisgenið, æxlisgeni, æxlisgeninu, æxlisgena, æxlisgenum', 'Gen sem sendir stöðug vaxtarboð. Það verður til þegar eðlilegt vaxtargen stökkbreytist.', 'Ro 178, 179'),
+  w('Tækifærissýking', 'tækifærissýk:ing', 'Sýking af völdum sýkils sem gerir heilbrigðu fólki sjaldan mein en nær sér á strik þegar ónæmiskerfið er veikt.', 'Ro 151, 152'),
+  w('CD4', 'CD4', 'Prótein á yfirborði hjálpar-T-frumna. HIV festist á það til að komast inn í frumuna.', 'Ro 145, 146'),
+  w('Integrasi', 'integr:asi', 'Ensím úr HIV sem festir DNA veirunnar inn í DNA frumunnar.', 'Ro 146'),
+  w('Pneumókokkur', 'pneumókokkur, pneumókokk, pneumókokki, pneumókokks, pneumókokkar, pneumókokka, pneumókokkum, pneumókokkarnir', 'Baktería sem er algengasta orsök lungnabólgu utan sjúkrahúsa. Hún heitir Streptococcus pneumoniae.', 'Ro 487, 488'),
+  w('Gaddaprótein', 'gaddaprótein, gaddapróteinið, gaddapróteini, gaddapróteininu, gaddapróteins, gaddapróteinin, gaddapróteina, gaddapróteinum', 'Prótein sem stendur út úr hjúpi kórónuveirunnar. Hún festir sig með því á frumur.', undefined, ['jackson']),
+  w('ACE2', 'ACE2', 'Prótein á yfirborði sumra frumna, til dæmis í öndunarvegi. Kórónuveiran SARS-CoV-2 festist á það.', undefined, ['hoffmann', 'jackson']),
+  w('TMPRSS2', 'TMPRSS2', 'Ensím á yfirborði frumna. Það klippir gaddaprótein kórónuveirunnar svo hún kemst inn.', undefined, ['hoffmann', 'jackson']),
 ]
