@@ -113,6 +113,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Ja 423, 424, 426', '**IgM** kemur fyrst. **IgG** fer yfir fylgju. **IgA** er í brjóstamjólk og slímseyti. **IgE** tengist ofnæmi.'),
     p('Gu 437; Ja 23, 474, 732', '**Minnisfrumur** gera seinna svarið hraðara og öflugra. Bólusetning nýtir einmitt það.'),
   ], ru: p('Gu 442; Ja 426; 422', '**Virkt** ónæmi: þú myndar mótefnin og minnið sjálf. **Óvirkt**: þú færð tilbúin mótefni sem endast stutt.') },
+  { k: 'ofnaemi', kj: 'Ofnæmi er rétt svar við röngu efni: líkaminn ver sig gegn einhverju sem er skaðlaust.', p: [
+    p('Ja 603–605', 'Við **fyrstu snertingu** verða til **Th2-frumur** og B-frumur skipta yfir í **IgE**. Engin einkenni koma þá.'),
+    p('Ja 613; Gu 443', 'IgE situr á **FcεRI-viðtökum** mastfrumna. Vakinn þarf að **krossbinda** tvö IgE til að kveikja á frumunni.'),
+    p('Ro 112; Ja 614, 615', '**Snemmviðbragð** kemur á 5 til 30 mínútum: **histamín** og **leukótríen**.'),
+    p('Ro 112, 113; Ja 616–618', '**Síðviðbragð** kemur eftir 2 til 8 klukkustundir og er vegna **rauðkyrninga** og Th2-frumna.'),
+    p('Ja 602, 620, 621', '**Leiðin inn** ræður einkennunum: nef og berkjur, þarmar, húð eða allur líkaminn í gegnum **blóðið**.'),
+    p('Ro 110–119; Ja 628–633', '**Gerð I** er IgE, **gerð II** mótefni á frumu, **gerð III** mótefnafléttur og **gerð IV** T-frumur.'),
+    p('Ja 621; Gu 280', 'Í **ofnæmislosti** víkka æðar og **leka** um allan líkamann og **loftvegir** þrengjast.'),
+  ], ru: p('Ja 602, 624, 634, 635; Ro 577, 579', '**Ofnæmi** er IgE-svar við próteini. **Laktósaóþol** er skortur á **laktasa**. **Selíak** er **T-frumusvar** við glúteni.') },
   { k: 'ondun', kj: 'Loft fer þangað sem þrýstingurinn er lægri, og það sama gildir um súrefni og koltvísýring.', p: [
     p('Gu 465, 466', 'Innöndun: **þindin** dregst saman, brjóstholið **stækkar**, blöðruþrýstingurinn **fellur** og loft streymir inn.'),
     p('Gu 465, 468', 'Róleg útöndun er **óvirk**. Þindin slakar á og teygjanleiki lungnanna kreistir loftið út.'),

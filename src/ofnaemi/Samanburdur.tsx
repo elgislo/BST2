@@ -21,7 +21,7 @@ function Tvi({ nofn, y = 0.1, k = 0.69, my = 0.65, bak, children }: { nofn: [str
 /* ---------- Mjólk: ofnæmi og laktósaóþol ---------- */
 /** Punktur á yfirborði totu nr. i í hæð y. */
 const Hyfi = (i: number, y: number, a: number): P3 => { const r = 0.34 + 0.1 * Math.sin(Math.min(1, y / 2.85) * 2.6 + 0.4); return [TOTX[i] + 0.1 * Math.sin(y * 1.6 + TOTX[i] * 3) + r * Math.cos(a), y, -0.05 + r * Math.sin(a)] }
-function Laktosi({ V, laktasi }: { V: () => number; laktasi: boolean }) {
+export function Laktosi({ V, laktasi }: { V: () => number; laktasi: boolean }) {
   const K = useMjukt(laktasi ? 1 : 0, 0.8), v = () => V()
   const ens = useMemo(() => mergeGeometries([new THREE.SphereGeometry(0.075, 14, 10), new THREE.SphereGeometry(0.06, 14, 10).translate(0.075, 0.05, 0.02)]), [])
   return <group><Tharmaveggur gerd="heil" />

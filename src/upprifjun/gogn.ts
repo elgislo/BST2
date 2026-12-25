@@ -1,6 +1,7 @@
+import type { ParIdOfn } from '../ofnaemi/PorOfn'
 import { ORD_STOD, POR_STOD, TOLUR_STOD, type ParIdStod } from './stodkerfi'
 /* ---------- Samanburður ---------- */
-export type ParId = 'stjorn' | 'kirtlar' | 'ans' | 'aedar' | 'ondun' | 'onaemi' | 'skipting' | 'sykur' | 'sviti' | ParIdStod
+export type ParId = 'stjorn' | 'kirtlar' | 'ans' | 'aedar' | 'ondun' | 'onaemi' | 'skipting' | 'sykur' | 'sviti' | ParIdOfn | ParIdStod
 export interface Par { id: ParId; n: string; a: string; b: string; ath: string; bls: string; r: [string, string, string][] }
 /** Hver röð: heiti, vinstri dálkur, hægri dálkur. */
 export const POR: Par[] = [
@@ -22,6 +23,10 @@ export const POR: Par[] = [
     ['Orsök', 'Beta-frumur eyðast og hætta að mynda insúlín', 'Vefir verða ónæmir fyrir insúlíni'], ['Byrjar', 'Oftast í bernsku eða unglingsárum', 'Oftast eftir þrítugt eða seinna'], ['Algengi', 'Um 5 til 10% tilfella', 'Um 90 til 95% tilfella'], ['Meðferð', 'Insúlín alla ævi', 'Mataræði, hreyfing og lyf']] },
   { id: 'sviti', n: 'Svitakirtlar', a: 'Eccrine', b: 'Apocrine', ath: 'Annar kælir líkamann. Hinn vaknar við kynþroska.', bls: '99, 100', r: [
     ['Hvar', 'Nær alls staðar, mest á enni, lófum og iljum', 'Handarkrikar og nári'], ['Opnast', 'Beint á yfirborð húðar', 'Í hársekk'], ['Byrjar', 'Skömmu eftir fæðingu', 'Við kynþroska'], ['Kæling', 'Kælir líkamann með uppgufun', 'Tekur ekki þátt í kælingu']] },
+  { id: 'ofngerd', n: 'Ofnæmisgerðir', a: 'Gerð I', b: 'Gerð IV', ath: 'Mótefnin bíða tilbúin á mastfrumunum. T-frumurnar þurfa fyrst að berast á staðinn.', bls: 'Ja 613, 614, 630–633; Ro 110–113, 118, 119', r: [
+    ['Hvað bregst', 'IgE á mastfrumum', 'T-frumur, engin mótefni'], ['Kemur fram', 'Á 5 til 30 mínútum', 'Á 1 til 3 dögum'], ['Helsta boðefnið', 'Histamín', 'Frumuboðefni sem kalla á stórætur'], ['Dæmi', 'Frjókornaofnæmi', 'Snertiofnæmi fyrir nikkeli']] },
+  { id: 'ofnothol', n: 'Ofnæmi og óþol', a: 'Mjólkurofnæmi', b: 'Laktósaóþol', ath: 'Ofnæmi er svar við próteini. Óþol er skortur á ensími.', bls: 'Ja 602, 624; Ro 577, 579; Gu 790, 804', r: [
+    ['Kveikjan', 'Prótein í mjólkinni', 'Mjólkursykur'], ['Hvað bregst', 'IgE og mastfrumur', 'Ekkert ónæmissvar, laktasa vantar'], ['Einkenni', 'Uppköst, niðurgangur og ofsakláði', 'Uppþemba og niðurgangur'], ['Getur valdið', 'Ofnæmislosti', 'Óþægindum sem hætta án mjólkursykurs']] },
   ...POR_STOD,
 ]
 
