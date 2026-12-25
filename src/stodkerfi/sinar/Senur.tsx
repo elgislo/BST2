@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { Slanga, mjuk } from '../../svid/Leiksvid'
 import { efni } from '../sameiginlegt/Eintok'
 import type { P3 } from '../sameiginlegt/form'
-import { SIN, SLIT } from '../vodvar/efni'
+import { RIFA, RIFI, SIN, SLIT } from '../vodvar/efni'
 import { GOLF, LENGD, NR, faera, stada, type Vodvi } from '../vodvar/likan'
 import { Fylgja, Likami, VO, Vodvamerki, deyfa, hreinsaVirkni, sya, virkja } from '../vodvar/Likami'
 import { MEIN, type Mein } from './mein'
@@ -15,7 +15,7 @@ export const SE = { u: 0, haegt: true, gengur: true, ulnl: 20, kreppa: 0, rettar
 const KALFAR: Vodvi[] = ['kalf_innri', 'kalf_ytri', 'solavodvi', 'hasin']
 function Golf() { const m = useMemo(() => new THREE.MeshBasicMaterial({ color: '#2b2036', transparent: true, opacity: 0.75, depthWrite: false }), []); return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, GOLF - 0.03, 0]} material={m} raycast={() => null}><circleGeometry args={[6.4, 64]} /></mesh> }
 /** Senurnar taka við líkamanum af vöðvakaflanum og skila honum hreinum. */
-function useLikama(synd: Vodvi[]) { const lykill = synd.join(); useEffect(() => { const n = new Set(lykill.split(',')); VO.valinn = -1; VO.fest = null; VO.anda = 0; VO.smella = null; sya((k) => (n.has(k) ? 1 : 0)); deyfa(() => 0); SIN.value = 1; return () => { SIN.value = 0; SLIT.value.z = 0; hreinsaVirkni(); deyfa(() => 0) } }, [lykill]) }
+function useLikama(synd: Vodvi[]) { const lykill = synd.join(); useEffect(() => { const n = new Set(lykill.split(',')); VO.valinn = -1; VO.fest = null; VO.anda = 0; VO.smella = null; sya((k) => (n.has(k) ? 1 : 0)); deyfa(() => 0); SIN.value = 1; return () => { SIN.value = 0; SLIT.value.z = 0; RIFI.value.set(-1, 0); hreinsaVirkni(); deyfa(() => 0) } }, [lykill]) }
 
 const NG = 220, BLATT = new THREE.Color('#7f8fb8'), GULL = new THREE.Color('#ffb03a')
 /** Gormur utan um hásinina. Hann lengist og lýsir með kraftinum í sininni. */
@@ -85,6 +85,7 @@ function Meinstjorn({ m }: { m: Mein }) {
     const d = Math.min(dt, 0.05); t.current += d; const u = (t.current % 4) / 4, k = u < 0.6 ? mjuk(0.12, 0.42, u) : 1 - mjuk(0.62, 0.92, u), A = SE.sjuk ? S[2] : S[0], B = SE.sjuk ? S[3] : S[1]
     for (let j = 0; j < LENGD; j++) VO.stada[j] = A[j] + (B[j] - A[j]) * k
     VO.hradi = 12; hreinsaVirkni(); if (m.slit) SLIT.value.z += ((SE.sjuk ? 1 : 0) - SLIT.value.z) * (1 - Math.exp(-d * 9))
+    if (m.rifa) { RIFI.value.x = NR[m.rifa[0]]; RIFA.value.set(...m.rifa[1], m.rifa[2]); RIFI.value.y += ((SE.sjuk ? 1 : 0) - RIFI.value.y) * (1 - Math.exp(-d * 9)) }
     if (u > 0.1 && u < 0.64) m.togar.forEach(([L, tg]) => L.forEach((v) => { if (!(m.slit && SE.sjuk && v === 'hasin')) virkja(v, 0, tg) }))
   })
   return null

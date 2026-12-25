@@ -55,6 +55,7 @@ export const GLOSUR_STOD: Glosublad[] = [
     p('TG 87', '**Snúningshettan** er fjórir vöðvar sem halda kúlunni í axlarskálinni.'),
     p('TG 138', '**Miðlægi rassvöðvinn** heldur grindinni láréttri þegar þú stígur í fótinn. Ef hann er máttlaus sígur hún **hinum megin**.'),
     p('TG 142–145', 'Að standa upp: **stóri rassvöðvinn** réttir mjöðm og **fjórhöfðinn** hné. Upp á tær: **kálfinn** togar í hásinina.'),
+    p('Gr 599, 640; TG 148', '**Tognun** er tvennt: þræðir sem rifna í **vöðva** eða rifið **liðband**. Á ökklanum er það oftast bandið að utan og framan.'),
     p('TG 166', 'Bolurinn snýst með **ytri skávöðva** öðrum megin og **innri skávöðva** hinum megin.'),
     p('TG 172–173', '**Þindin** fer niður þegar hún dregst saman og upp þegar hún slaknar.'),
     p('TG 123, 126, 129, 159', 'Taug sem slitnar: **geislabeinstaug** gefur lafandi hönd, **miðtaug** máttlausan þumal, **ölnartaug** klóhönd og **dálkstaug** lafandi fót.'),
@@ -139,17 +140,26 @@ export const ORD_STOD: Ord[] = [
   o('Gr 78, 79', 'Brjósklos', 'disc herniation', 'Kjarni hryggþófans þrýstist út um rifu og getur klemmt taugarót.', 'alag'),
   o('Gr 612, 614', 'Fremra krossband', 'anterior cruciate ligament (ACL)', 'Band í hnénu sem hindrar að sköflungurinn renni fram.', 'alag'),
   o('Gr 607', 'Liðþófi', 'meniscus', 'C-laga brjóskpúði í hnénu.', 'alag'),
-  o('Gr 707, 709', 'Axlarhólkur', 'rotator cuff', 'Fjórir vöðvar sem halda upphandleggnum í axlarskálinni.', 'alag'),
   o('Ro 782, 783', 'Slitgigt', 'osteoarthritis', 'Brjóskið í liðnum eyðist og beinið myndar nabba.', 'alag'),
   o('Ro 784, 785', 'Iktsýki', 'rheumatoid arthritis', 'Ónæmiskerfið ræðst á liðhimnuna og bólgan eyðir brjóski og beini.', 'alag'),
   o('Ro 786, 787', 'Þvagsýrugigt', 'gout', 'Þvagsýrukristallar í lið kalla fram bólguköst.', 'alag'),
   o('TG 89', 'Axlarvöðvi', 'deltoid', 'Lyftir handleggnum út frá síðunni.', 'vodvar'),
-  o('TG 87', 'Snúningshetta', 'rotator cuff', 'Fjórir vöðvar sem halda kúlunni í axlarskálinni.', 'vodvar'),
+  o('TG 87; Gr 709', 'Snúningshetta', 'rotator cuff', 'Fjórir vöðvar sem halda kúlunni í axlarskálinni.', 'vodvar'),
   o('TG 84', 'Sjalvöðvi', 'trapezius', 'Stór vöðvi á efri hluta baks sem hreyfir herðablaðið.', 'vodvar'),
   o('TG 143', 'Stóri rassvöðvi', 'gluteus maximus', 'Réttir úr mjöðminni þegar þú stendur upp.', 'vodvar'),
   o('TG 141, 142', 'Aftanlærisvöðvar', 'hamstrings', 'Beygja hné og rétta úr mjöðm.', 'vodvar'),
   o('TG 145', 'Hásin', 'Achilles tendon', 'Sin kálfavöðvanna sem festist á hælbeinið.', 'vodvar'),
   o('TG 126', 'Karpalgangaheilkenni', 'carpal tunnel syndrome', 'Miðtaugin klemmist í úlnliðnum.', 'vodvar'),
+  o('TG 87', 'Ofankambsvöðvi', 'supraspinatus', 'Kemur handleggnum af stað út til hliðar.', 'vodvar'),
+  o('TG 147', 'Dálksvöðvar', 'fibularis (peroneus)', 'Snúa ilinni út og verja ökklann gegn því að snúast inn.', 'vodvar'),
+  o('Gr 599', 'Vöðvatognun', 'muscle strain', 'Þræðir rifna í vöðva. Fáir í vægri tognun, allir í þeirri verstu.', 'vodvar'),
+  o('TG 148; Gr 640', 'Liðbandstognun', 'sprain', 'Liðband rifnar, oftast utan á ökklanum.', 'vodvar'),
+  o('TG 116; Gr 802', 'Réttisin', 'extensor tendon', 'Sin ofan á fingrinum sem réttir úr honum.', 'sinar'),
+  o('TG 117', 'Hamarfingur', 'mallet finger', 'Ysti liðurinn lafir því sinin sem réttir hann er slitin.', 'sinar'),
+  o('TG 117', 'Hnappagatsfingur', 'boutonnière deformity', 'Miðliðurinn festist í beygju því miðbandið er slitið.', 'sinar'),
+  o('TG 93', 'Tennisolnbogi', 'lateral epicondylitis', 'Ert vöðvafesta utan á olnboganum.', 'sinar'),
+  o('TG 111; Gr 800', 'Sinafell í lófa', 'palmar aponeurosis', 'Sterk himna undir húðinni í lófanum sem þekur beygisinarnar.', 'sinar'),
+  o('TG 111', 'Lófakreppa', 'Dupuytren contracture', 'Sinafellið í lófanum skreppur saman og dregur fingur inn í lófann.', 'sinar'),
   o('Gu 71', 'Vöðvatrefill', 'myofibril', 'Langur strengur inni í vöðvafrumu, röð af sarkómerum.', 'samdrattur'),
   o('Gu 71', 'Sarkómer', 'sarcomere', 'Minnsta eining vöðvans sem getur styst, á milli tveggja Z-lína.', 'samdrattur'),
   o('Gu 75, 76', 'Trópónín', 'troponin', 'Prótein á aktínþræði sem bindur Ca²⁺ og hleypir samdrætti af stað.', 'samdrattur'),
@@ -171,7 +181,7 @@ export const ORD_STOD: Ord[] = [
 ]
 
 /* ---------- Samanburður ---------- */
-export type ParIdStod = 'bein' | 'beinfrumur' | 'grind' | 'oxlmjodm' | 'gigt' | 'thraedir' | 'nemar'
+export type ParIdStod = 'bein' | 'beinfrumur' | 'grind' | 'oxlmjodm' | 'gigt' | 'thraedir' | 'nemar' | 'sinband' | 'hemlun'
 export const POR_STOD: Par[] = [
   { id: 'bein', n: 'Bein', a: 'Þétt bein', b: 'Frauðbein', ath: 'Þétt bein er sterkt. Frauðbein er létt og geymir merg.', bls: '114; Gu 960; Gr 13', r: [
     ['Bygging', 'Súlur sem heita beinþættir', 'Net af mjóum bjálkum'], ['Í holunum', 'Æðar og taugar', 'Mergur'], ['Hvar', 'Yst í beinum og í skafti langra beina', 'Inni í beinum og í beinendum'], ['Hlutfall', 'Um 80% beinagrindarinnar', 'Um 20% beinagrindarinnar']] },
@@ -180,13 +190,17 @@ export const POR_STOD: Par[] = [
   { id: 'grind', n: 'Mjaðmagrind', a: 'Grind kvenna', b: 'Grind karla', ath: 'Þetta er munurinn að meðaltali. Víðari grind gefur höfði barns pláss.', bls: 'Gr 448', r: [
     ['Efra opið', 'Hringlaga', 'Hjartalaga'], ['Skambogi', '80 til 85 gráður', '50 til 60 gráður'], ['Efri brún spjaldbeins', 'Skagar lítið inn', 'Skagar meira inn'], ['Setbeinsnibbur', 'Skaga minna inn í grindina', 'Skaga lengra inn í grindina']] },
   { id: 'oxlmjodm', n: 'Öxl og mjöðm', a: 'Öxl', b: 'Mjöðm', ath: 'Báðar eru kúluliðir. Dýpt skálarinnar ræður hvort liðurinn er lipur eða traustur.', bls: 'Gr 558–560, 707, 712', r: [
-    ['Skálin', 'Lítil og grunn', 'Djúp og umlykur kúluna að mestu'], ['Gerð fyrir', 'Mikla hreyfingu', 'Að bera þunga'], ['Það sem heldur', 'Aðallega vöðvar axlarhólksins', 'Skálin og þrjú liðbönd utan um'], ['Veikleiki', 'Fer auðveldlega úr lið, oftast fram og niður', 'Kemst ekki eins langt í hverja átt']] },
+    ['Skálin', 'Lítil og grunn', 'Djúp og umlykur kúluna að mestu'], ['Gerð fyrir', 'Mikla hreyfingu', 'Að bera þunga'], ['Það sem heldur', 'Aðallega vöðvar snúningshettunnar', 'Skálin og þrjú liðbönd utan um'], ['Veikleiki', 'Fer auðveldlega úr lið, oftast fram og niður', 'Kemst ekki eins langt í hverja átt']] },
   { id: 'gigt', n: 'Gigt', a: 'Slitgigt', b: 'Iktsýki', ath: 'Slitgigt byrjar í brjóskinu. Iktsýki byrjar í liðhimnunni.', bls: 'Ro 782–786', r: [
     ['Byrjar í', 'Liðbrjóski', 'Liðhimnu'], ['Ástæða', 'Brjóskið slitnar hraðar en það endurnýjast', 'Ónæmiskerfið ræðst á eigin vef'], ['Fingur', 'Ystu liðir og þumalrót', 'Hnúar og miðliðir'], ['Beinið', 'Myndar nabba', 'Eyðist undan pannus'], ['Byrjar oftast', 'Eftir fimmtugt', 'Fyrir fertugt'], ['Vex liðurinn saman?', 'Nei', 'Það getur gerst']] },
   { id: 'thraedir', n: 'Vöðvaþræðir', a: 'Hægir þræðir', b: 'Hraðir þræðir', ath: 'Hægir þræðir halda út. Hraðir þræðir gefa mikinn kraft í stutta stund.', bls: 'Gu 79, 1036', r: [
     ['Litur', 'Rauðir af mýóglóbíni', 'Ljósir'], ['Sverleiki', 'Grannir', 'Um tvöfalt sverari'], ['Orkan', 'Mest úr hvatberum með súrefni', 'Mest úr kreatínfosfati og sykri án súrefnis'], ['Úthald', 'Klukkutímar', 'Nokkrar sekúndur til um mínúta'], ['Háræðar', 'Margar', 'Færri'], ['Dæmi', 'Sólavöðvi þegar þú stendur', 'Kálfatvíhöfði þegar þú stekkur']] },
   { id: 'nemar', n: 'Nemar í vöðva', a: 'Vöðvaspóla', b: 'Golgi-sinanemi', ath: 'Spólan segir hve langur vöðvinn er. Golgi-neminn segir hve fast hann togar.', bls: 'Gu 657–661', r: [
     ['Mælir', 'Lengd og hve hratt hún breytist', 'Spennu'], ['Hvar', 'Á milli vöðvaþráðanna', 'Í sininni'], ['Viðbragðið', 'Vöðvinn dregst saman', 'Vöðvinn slaknar'], ['Taugasímar', 'Ia og II', 'Ib'], ['Dæmi', 'Hnéviðbragðið', 'Ver sinina fyrir of miklu togi']] },
+  { id: 'sinband', n: 'Sin og liðband', a: 'Sin', b: 'Liðband', ath: 'Bæði eru úr kollageni sem liggur í sömu átt og togið. Sin hreyfir beinið. Liðband heldur því á sínum stað.', bls: 'TG 4, 145, 148; Gr 18, 612, 640', r: [
+    ['Tengir', 'Vöðva við bein', 'Bein við bein'], ['Verkefnið', 'Ber tog vöðvans í beinið', 'Styrkir liðinn og takmarkar hreyfingu'], ['Dæmi', 'Hásinin', 'Fremra krossbandið í hnénu'], ['Þegar það slitnar', 'Vöðvinn togar en beinið hreyfist ekki', 'Liðurinn verður óstöðugur'], ['Dæmi um áverka', 'Slitin hásin í íþróttum', 'Snúinn ökkli']] },
+  { id: 'hemlun', n: 'Vöðvavinna', a: 'Vöðvi sem styttist', b: 'Vöðvi sem hemlar', ath: 'Vöðvinn togar í báðum tilvikum. Munurinn er hvort hann hefur betur en þyngdin.', bls: 'TG 30, 88', r: [
+    ['Lengdin', 'Styttist', 'Lengist'], ['Hvað hann gerir', 'Býr til hreyfinguna', 'Stýrir hraðanum'], ['Pottur á eldavél', 'Þú lyftir honum', 'Þú leggur hann rólega niður'], ['Axlarvöðvinn', 'Lyftir handleggnum', 'Lætur hann síga hægt'], ['Á ensku', 'Concentric', 'Eccentric']] },
 ]
 /* ---------- Tölur. l er svæði á beinagrindinni sem lýsist upp ---------- */
 const t = (l: string, q: string, v: number, svar: string, ein: string, bil: [number, number], x: string, b: string): Tala => ({ id: q, q, v, svar, ein, bil, x, b, l, efni: 'Stoðkerfi' })

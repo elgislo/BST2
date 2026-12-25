@@ -33,4 +33,9 @@ export const REFS_STOD: Heimild[] = [
   g('heinemeier13', 'Heinemeier, K. M., Schjerling, P., Heinemeier, J., o.fl. (2013). Lack of tissue renewal in human adult Achilles tendon is revealed by nuclear bomb ¹⁴C. The FASEB Journal, 27(5), 2074–2079.', '10.1096/fj.12-225599'),
   g('bhardwaj11', 'Bhardwaj, P., Nayak, S. S., Kiswar, A. M., o.fl. (2011). Effect of static wrist position on grip strength. Indian Journal of Plastic Surgery, 44(1), 55.', '10.4103/0970-0358.81440'),
   g('hess10', 'Hess, G. W. (2009). Achilles tendon rupture. Foot & Ankle Specialist, 3(1), 29–32.', '10.1177/1938640009355191'),
+  g('minagawa13', 'Minagawa, H., Yamamoto, N., Abe, H., o.fl. (2013). Prevalence of symptomatic and asymptomatic rotator cuff tears in the general population: From mass-screening in one village. Journal of Orthopaedics, 10(1), 8–12.', '10.1016/j.jor.2013.01.008'),
+  g('higashihara14', 'Higashihara, A., Nagano, Y., Ono, T., o.fl. (2014). Relationship between the peak time of hamstring stretch and activation during sprinting. European Journal of Sport Science, 16(1), 36–41.', '10.1080/17461391.2014.973913'),
+  g('ono14', 'Ono, T., Higashihara, A., Shinohara, J., o.fl. (2014). Estimation of tensile force in the hamstring muscles during overground sprinting. International Journal of Sports Medicine, 36(2), 163–168.', '10.1055/s-0034-1385865'),
+  g('yagiz24', 'Yağız, G., Fredianto, M., Ulfa, M., o.fl. (2024). A retrospective comparison of the biceps femoris long head muscle structure in athletes with and without hamstring strain injury history. PLOS ONE, 19(2), e0298146.', '10.1371/journal.pone.0298146'),
+  g('fong09', 'Fong, D. T.-P., Chan, Y.-Y., Mok, K.-M., o.fl. (2009). Understanding acute ankle ligamentous sprain injury in sports. BMC Sports Science, Medicine and Rehabilitation, 1, 14.', '10.1186/1758-2555-1-14'),
 ]

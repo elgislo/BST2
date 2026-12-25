@@ -30,6 +30,9 @@ export default [
   w('Sköflungstaug', 'sköflungstaug, sköflungstaugin, sköflungstaugina, sköflungstauginni, sköflungstaugarinnar', 'Grein settaugar til kálfans og iljarinnar (n. tibialis).', 'TG 159'),
   w('Dálkstaug', 'dálkstaug, dálkstaugin, dálkstaugina, dálkstauginni, dálkstaugarinnar', 'Grein settaugar sem vefst um dálkinn neðan við hnéð. Hún lyftir ristinni (n. fibularis).', 'TG 159'),
   w('Karpalgangaheilkenni', 'karpalgangaheilkenni, karpalgangaheilkennið, karpalgangaheilkennis', 'Miðtaugin klemmist í þröngum göngum í úlnliðnum. Það veldur dofa og máttleysi í þumalfingri og næstu fingrum.', 'TG 111, 126'),
+  w('Dálksvöðvar', 'dálksvöðvar, dálksvöðvarnir, dálksvöðvana, dálksvöðvunum, dálksvöðva', 'Tveir vöðvar utan á fótleggnum. Þeir snúa ilinni út og verja ökklann (fibularis eða peroneus).', 'TG 147'),
+  w('Tognun', 'tognun:kv, tognunin, tognunar', 'Þræðir rifna í vöðva eða liðbandi. Rifan getur verið lítil eða náð í gegn.', 'Gr 599; TG 148'),
+  w('Axlarhyrna', 'axlarhyrna, axlarhyrnan, axlarhyrnuna, axlarhyrnunni, axlarhyrnu, axlarhyrnunnar', 'Beinbrún á herðablaðinu. Þú finnur hana efst og yst á öxlinni (acromion).', 'TG 80; Gr 690'),
   /* Bein */
   w('Kalksölt', 'kalksölt, kalksalta, kalksöltum, kalksöltin', 'Hörð steinefni úr kalsíum og fosfati. Þau gera beinið stíft svo það þoli þrýsting.', 'Gu 957, 958'),
   w('Þétt bein', 'þétt bein, þétts beins, þéttu beini', 'Harða ytra lagið á beinum. Það er gert úr þéttum súlum utan um æðar.', '114; Gu 960'),

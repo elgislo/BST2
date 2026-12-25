@@ -15,6 +15,7 @@ import { svampefni } from '../stodkerfi/sameiginlegt/svampefni'
 import { Agnir } from '../svid/Agnir'
 import { glerefni, mjuk, Slanga, slembi } from '../svid/Leiksvid'
 import { useLikanskra } from '../svid/net'
+import { Lidamot } from './PorVodvi'
 import type { ParIdStod } from './stodkerfi'
 
 /* ---------- Þétt bein og frauðbein ---------- */
@@ -152,5 +153,6 @@ const PAR: Record<ParIdStod, [ReactNode, ReactNode]> = {
   grind: [<Grind kona />, <Grind kona={false} />], oxlmjodm: [<Lidur hvor="oxl" />, <Lidur hvor="mjodm" />],
   gigt: [<group position={[0, -1.75, 0]} scale={2.25}><EinHond gerd="slit" /></group>, <group position={[0, -1.75, 0]} scale={2.25}><EinHond gerd="ikt" /></group>],
   thraedir: [<Threytan hradur={false} />, <Threytan hradur />], nemar: [<Spola />, <Golgi />],
+  sinband: [<Lidamot gerd="sin" />, <Lidamot gerd="band" />], hemlun: [<Lidamot gerd="styttist" />, <Lidamot gerd="hemlar" />],
 }
 export default function PorStod({ id, hlid }: { id: ParIdStod; hlid: number }) { return <>{PAR[id][hlid]}</> }
