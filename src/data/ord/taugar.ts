@@ -4,7 +4,7 @@ export default [
   w('Griplur', 'gripl:va', 'Greinóttir angar taugafrumu sem taka við boðum frá öðrum frumum.', 'Me 48, 49'),
   w('Frumubolur', 'frumubol:ur', 'Aðalhluti taugafrumunnar með kjarnanum.', 'Me 48'),
   w('Símahóll', 'símahól:ur, símahóll', 'Staðurinn þar sem síminn vex út úr frumubolnum. Þar kviknar taugaboðið.', 'Me 61, 63'),
-  w('Símaendi', 'símaend:ki, símaendum, símahnúð:ur', 'Endi taugasímans. Þaðan losna boðefnin til næstu frumu.', 'Me 48, 50'),
+  w('Símaendi', 'símaend:ki, símaendum, símahnúð:ur', 'Endi taugasímans. Þaðan losna boðefnin til næstu frumu.', 'Me 48, 50', undefined, ['Símaendar', 'Inni í símahnúðnum', 'Símahnúður']),
   w('Hvíldarspenna', 'hvíldarspenn:va', 'Spennan yfir frumuhimnuna þegar taugafruman bíður. Hún er um −70 mV og neikvæð að innan.', 'Me 58, 59'),
   w('Afskautun', 'afskaut:un, afskautast', 'Spennan í frumunni færist nær núlli af því að jákvæðar jónir streyma inn. Þá eru meiri líkur á boði.', 'Me 60, 61'),
   w('Ofskautun', 'ofskaut:un, ofskautast, ofskautar', 'Fruman verður enn neikvæðari að innan. Þá er erfiðara að kveikja á boði.', 'Me 60, 62'),

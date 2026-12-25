@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
@@ -62,17 +63,17 @@ export default function Nyrun({ heim }: { heim: () => void }) {
   const E = SPA[efni], nyttEfni = (e: EfniId) => { setEfni(e); setSpa(null); setSyki(false); setHl(null) }
   const eBlad = (
     <><div className="valkostir i-rod">{(Object.keys(EFNI) as EfniId[]).map((e) => <button key={e} type="button" aria-pressed={e === efni} onClick={() => nyttEfni(e)}><i className="doppa" style={{ background: EFNI[e].litur }} />{EFNI[e].n}{buid.includes(e) ? ' ✓' : ''}</button>)}</div>
-      {hl ? <><h2>{HLUTAR[hl].n}</h2><p className="meginmal">{HL[hl].t} <H b={HL[hl].b} /></p><div className="takkar"><button type="button" onClick={() => setHl(null)}>Aftur að efninu</button></div></>
+      {hl ? <><h2>{HLUTAR[hl].n}</h2><Mal>{HL[hl].t} <H b={HL[hl].b} /></Mal><div className="takkar"><button type="button" onClick={() => setHl(null)}>Aftur að efninu</button></div></>
         : spa === null ? <><h2>Hve mikið af því sem síast endar í þvagi?</h2><div className="valkostir">{SVOR.map((x, i) => <button key={x} type="button" onClick={() => { setSpa(i); setBuid([...new Set([...buid, efni])]) }}>{x}</button>)}</div></>
-          : <><p className={`domur ${spa === E.rett ? 'rett' : 'rangt'}`}>{spa === E.rett ? 'Rétt' : `Nei. Svarið er: ${SVOR[E.rett].toLowerCase()}`}</p><p className="meginmal">{E.t} <H b={E.b} /></p><p className="talning">{E.tala}</p>{efni === 'glukosi' && <div className="takkar"><button type="button" aria-pressed={syki} onClick={() => setSyki(!syki)}>Of hár blóðsykur</button></div>}</>}
+          : <><p className={`domur ${spa === E.rett ? 'rett' : 'rangt'}`}>{spa === E.rett ? 'Rétt' : `Nei. Svarið er: ${SVOR[E.rett].toLowerCase()}`}</p><Mal>{E.t} <H b={E.b} /></Mal><p className="talning">{E.tala}</p>{efni === 'glukosi' && <div className="takkar"><button type="button" aria-pressed={syki} onClick={() => setSyki(!syki)}>Of hár blóðsykur</button></div>}</>}
       {!hl && <div className="valkostir i-rod">{(Object.keys(HLUTAR) as Hluti[]).map((h) => <button key={h} type="button" onClick={() => setHl(h)}>{HLUTAR[h].n}</button>)}</div>}</>
   )
   const T = til === null ? null : TILVIK[til]
   const vBlad = (
     <><div className="valkostir i-rod">{TILVIK.map((x, i) => <button key={x.n} type="button" aria-pressed={i === til} onClick={() => { setTil(i); setSv(null); setAdh(0.5) }}>{x.n}</button>)}</div>
-      {!T ? <><h2>Hve mikið vatn viltu halda í?</h2><p className="meginmal">Bláu droparnir eru vatn á leið um safnpípluna. Þeir komast aðeins til baka í blóðið um vatnsgöng í frumunum. Hormónið ADH ræður hve mörg göng eru opin. <H b="Gu 339" /></p></>
+      {!T ? <><h2>Hve mikið vatn viltu halda í?</h2><Mal>Bláu droparnir eru vatn á leið um safnpípluna. Þeir komast aðeins til baka í blóðið um vatnsgöng í frumunum. Hormónið ADH ræður hve mörg göng eru opin. <H b="Gu 339" /></Mal></>
         : sv === null ? <><h2>{T.q}</h2><div className="valkostir">{T.o.map(([x], i) => <button key={x} type="button" onClick={() => { setSv(i); setAdh(T.adh) }}>{x}</button>)}</div></>
-          : <><p className={`domur ${sv === T.rett ? 'rett' : 'rangt'}`}>{sv === T.rett ? 'Rétt' : `Nei, það ${T.o[T.rett][0].toLowerCase()}`}</p><p className="meginmal">{T.t} <H b={T.b} /></p></>}
+          : <><p className={`domur ${sv === T.rett ? 'rett' : 'rangt'}`}>{sv === T.rett ? 'Rétt' : `Nei, það ${T.o[T.rett][0].toLowerCase()}`}</p><Mal>{T.t} <H b={T.b} /></Mal></>}
       <div className="styrkur"><label>ADH í blóði<input type="range" min={0} max={1} step={0.01} value={adh} onChange={(e) => { setAdh(+e.target.value); if (sv === null) setTil(null) }} /></label></div>
       <div className="maelar"><div><span>Þvag</span><b>{magn(adh)}</b></div><div><span>Litur</span><b>{adh > 0.7 ? 'dökkur' : adh < 0.3 ? 'nær glær' : 'gulur'}</b></div></div></>
   )
@@ -80,24 +81,24 @@ export default function Nyrun({ heim }: { heim: () => void }) {
   const mael = <div className="maelistikur"><div><span>Blóðþrýstingur{bth < 0.7 ? ', of lágur' : bth > 0.92 ? ', of hár' : ', eðlilegur'}</span><i className="bth"><u style={{ width: `${bth * 64}%`, background: bth < 0.7 || bth > 0.92 ? '#ffc45a' : '#7fe0b0' }} /></i></div></div>
   const byrja = (x: 'lagur' | 'har') => { setKed(x); setK(0); setSm(''); setVill(0) }
   const kveikja = <div className="takkar"><button type="button" className={ked ? '' : 'adal'} onClick={() => byrja('lagur')}>Of lágur</button><button type="button" className={ked ? '' : 'adal'} onClick={() => byrja('har')}>Of hár</button></div>
-  const kBlad = !K ? <><h2>Náðu jafnvægi</h2><p className="meginmal">Taugar, hormón og nýru halda blóðþrýstingnum réttum. Hvernig er hann núna?</p>{kveikja}</>
-    : !S ? <><h2>Aftur í jafnvægi</h2>{mael}<p className="meginmal">{K.lok}</p>{kveikja}</> : (
-      <><p className="talning">{K.n}, {k + 1} / {K.s.length}</p>{mael}<h2>{S.q}</h2>{k === 0 && !sm && <p className="meginmal">{K.x}</p>}
+  const kBlad = !K ? <><h2>Náðu jafnvægi</h2><Mal>Taugar, hormón og nýru halda blóðþrýstingnum réttum. Hvernig er hann núna?</Mal>{kveikja}</>
+    : !S ? <><h2>Aftur í jafnvægi</h2>{mael}<Mal>{K.lok}</Mal>{kveikja}</> : (
+      <><p className="talning">{K.n}, {k + 1} / {K.s.length}</p>{mael}<h2>{S.q}</h2>{k === 0 && !sm && <Mal>{K.x}</Mal>}
         {sm && !rett && <p className="domur rangt">{NOFN[sm]} er ekki rétt svar. {vill > 1 ? 'Rétta líffærið blikkar núna.' : 'Reyndu aftur.'}</p>}
-        {!sm && <p className="smatt">Líffærin sem blikka eru svarmöguleikarnir. Smelltu á eitt þeirra.</p>}
-        {rett && <><p className="domur rett">{NOFN[S.rett]}</p><p className="meginmal">{S.t} <H b={S.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setK(k + 1); setSm(''); setVill(0) }}>Áfram</button></div></>}</>
+        {!sm && <Mal className="smatt">Líffærin sem blikka eru svarmöguleikarnir. Smelltu á eitt þeirra.</Mal>}
+        {rett && <><p className="domur rett">{NOFN[S.rett]}</p><Mal>{S.t} <H b={S.b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setK(k + 1); setSm(''); setVill(0) }}>Áfram</button></div></>}</>
     )
-  const P = PARTAR[part], sBlad = <><h2>{P.n}</h2><p className="meginmal">{P.x} <H b={P.b} /></p><div className="maelar"><div><span>Blóð inn</span><b>um 1,1 l á mínútu</b></div><div><span>Þvag út</span><b>1 til 2 l á dag</b></div></div><div className="valkostir i-rod">{Object.entries(PARTAR).map(([n, x]) => <button key={n} type="button" aria-pressed={n === part} onClick={() => setPart(n)}>{x.n}</button>)}</div></>
+  const P = PARTAR[part], sBlad = <><h2>{P.n}</h2><Mal>{P.x} <H b={P.b} /></Mal><div className="maelar"><div><span>Blóð inn</span><b>um 1,1 l á mínútu</b></div><div><span>Þvag út</span><b>1 til 2 l á dag</b></div></div><div className="valkostir i-rod">{Object.entries(PARTAR).map(([n, x]) => <button key={n} type="button" aria-pressed={n === part} onClick={() => setPart(n)}>{x.n}</button>)}</div></>
   const [, tikk] = useState(0)
   useEffect(() => { if (ham !== 'bladra') return; nullaBl(); const id = setInterval(() => tikk((x) => x + 1), 120); return () => clearInterval(id) }, [ham])
   const B = BL, sk = B.laeti ? 3 : B.v < 200 ? 0 : B.v < 420 ? 1 : 2
-  const blBlad = <><h2>Þvagblaðran</h2><p className="meginmal">{[
-    'Þvagið kemur í bylgjum niður þvagleiðarana. Fellingar í slímhúðinni gefa eftir og blaðran stækkar, svo þrýstingurinn hækkar lítið í fyrstu.', 'Nú teygist á veggnum og nemar þar senda boð til mænunnar. Blaðran herpist í stuttum hviðum sem ganga yfir. Þær þéttast eftir því sem hún fyllist og þú finnur þörfina.', 'Yfir 300 til 400 ml hækkar þrýstingurinn hratt og viðbragðið er orðið sterkt. Samt lekur ekkert, því heilinn hemur það og þú heldur ytri hringvöðvanum lokuðum með viljanum.', 'Heilinn gefur leyfi og sefboð frá mænunni draga blöðruvöðvann saman. Það teygir enn meira á nemunum, svo viðbragðið magnar sjálft sig. Ytri hringvöðvinn slaknar og blaðran tæmist nánast alveg.'][sk]} <H b="Gu 308, 309, 310" /></p>
+  const blBlad = <><h2>Þvagblaðran</h2><Mal>{[
+    'Þvagið kemur í bylgjum niður þvagleiðarana. Fellingar í slímhúðinni gefa eftir og blaðran stækkar, svo þrýstingurinn hækkar lítið í fyrstu.', 'Nú teygist á veggnum og nemar þar senda boð til mænunnar. Blaðran herpist í stuttum hviðum sem ganga yfir. Þær þéttast eftir því sem hún fyllist og þú finnur þörfina.', 'Yfir 300 til 400 ml hækkar þrýstingurinn hratt og viðbragðið er orðið sterkt. Samt lekur ekkert, því heilinn hemur það og þú heldur ytri hringvöðvanum lokuðum með viljanum.', 'Heilinn gefur leyfi og sefboð frá mænunni draga blöðruvöðvann saman. Það teygir enn meira á nemunum, svo viðbragðið magnar sjálft sig. Ytri hringvöðvinn slaknar og blaðran tæmist nánast alveg.'][sk]} <H b="Gu 308, 309, 310" /></Mal>
     <div className="maelar thett"><div><span>Þvag</span><b>{Math.round(B.v / 10) * 10} ml</b></div><div><span>Innri</span><b>{B.i > 0.3 ? 'opinn' : 'lokaður'}</b></div><div><span>Ytri</span><b>{B.e > 0.3 ? 'opinn' : 'lokaður'}</b></div></div>
     <div className="maelistikur"><div><span>Fylling</span><i><u style={{ width: `${Math.min(100, B.v / 8)}%`, background: B.v > 420 ? '#ffc45a' : '#ffe06a' }} /></i></div></div>
     <div className="takkar"><button type="button" className="adal" disabled={B.barn || (!B.laeti && B.v < 110)} onClick={() => { B.halda = B.laeti }}>{B.laeti ? 'Halda í sér' : 'Pissa'}</button><button type="button" onClick={hosta}>Hósta</button></div>
     <div className="takkar"><button type="button" aria-pressed={B.barn} onClick={() => nullaBl({ barn: !B.barn })}>Ungbarn</button><button type="button" aria-pressed={B.veik} onClick={() => { B.veik = !B.veik }}>Veikir hringvöðvar</button></div>
-    {(B.barn || B.veik) && <p className="smatt">{B.barn ? 'Taugarnar til ytri hringvöðvans eru ekki fullþroskaðar. Blaðran tæmist sjálfkrafa þegar hún er nógu full.' : 'Áreynsluþvagleki. Hósti, hlátur eða lyftingar auka þrýsting í kviðnum og þvag lekur.'} <H b="518" /></p>}</>
+    {(B.barn || B.veik) && <Mal className="smatt">{B.barn ? 'Taugarnar til ytri hringvöðvans eru ekki fullþroskaðar. Blaðran tæmist sjálfkrafa þegar hún er nógu full.' : 'Áreynsluþvagleki. Hósti, hlátur eða lyftingar auka þrýsting í kviðnum og þvag lekur.'} <H b="518" /></Mal>}</>
   const lyst = ['nyru', 'lifur', 'berkjur', 'nyrnahettur', 'heiladingull', 'hjarta', 'heili']
   return (
     <Leiksvid titill="Nýrun" heim={heim} ham={ham} hamir={[['efni', 'Fylgdu efninu'], ['vatn', 'Stýrðu vatninu'], ['thryst', 'Blóðþrýstingur'], ['sneid', 'Nýrað í sneið'], ['bladra', 'Þvagblaðran'], ['prof', 'Prófa mig']]} onHam={setHam} lykill={ham + (ham === 'efni' ? `${efni}${spa}${hl}` : ham === 'vatn' ? `${til}${sv}` : ham === 'thryst' ? `${ked}${k}${rett}` : ham === 'sneid' ? part : '')} blad={ham === 'efni' ? eBlad : ham === 'vatn' ? vBlad : ham === 'thryst' ? kBlad : ham === 'sneid' ? sBlad : ham === 'bladra' ? blBlad : <Prof spurningar={SPURN} />}>

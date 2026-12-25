@@ -1,0 +1,28 @@
+import { w } from './gerd'
+
+export default [
+  w('Hlutþrýstingur', 'hlutþrýsting:ur', 'Þrýstingurinn sem ein lofttegund á í blöndunni. Hún flæðir þaðan sem hann er hár þangað sem hann er lágur.', 'Gu 485, 486'),
+  w('Öndunarhimna', 'öndunarhimn:va', 'Örþunni veggurinn á milli lofts og blóðs í lungunum.', 'Gu 489'),
+  w('Bohr-áhrif', 'Bohr-áhrif:hk, Bohr-áhrifum', 'Meiri sýra og koltvísýringur láta blóðrauðann sleppa súrefninu auðveldar.', 'Gu 499'),
+  w('Súrefnisferill blóðrauða', 'súrefnisferill, súrefnisferil, súrefnisferli, súrefnisferils', 'Ferill sem sýnir hve fullur blóðrauðinn er af súrefni við hvern hlutþrýsting.', 'Gu 498, 499'),
+  w('Súrefnismettun', 'súrefnismett:un, súrefnismettunar', 'Hve stór hluti blóðrauðans ber súrefni, í prósentum.', 'Gu 498'),
+  w('Yfirborðsspennuefni', 'yfirborðsspennuefn:efni, surfactant', 'Efni innan á lungnablöðrum sem dregur úr yfirborðsspennu. Án þess félli blaðran saman.', 'Gu 467, 468'),
+  w('Gerð II-fruma', 'gerð II-frumum, gerð II-frumur, gerð II-fruma', 'Fruma í vegg lungnablöðru sem losar yfirborðsspennuefni.', 'Gu 468'),
+  w('Aðalberkja', 'aðalberkja, aðalberkju, aðalberkjur, aðalberkjum, aðalberkjurnar, aðalberkjunum, aðalberkjan', 'Stór loftvegur úr barkanum í lungað, einn hvorum megin.', 'Gr 172'),
+  w('Blaðberkja', 'blaðberkja, blaðberkju, blaðberkjur, blaðberkjum, blaðberkjurnar, blaðberkjan', 'Loftvegur sem sér um eitt lungnablað.', 'Gr 173'),
+  w('Geiraberkja', 'geiraberkja, geiraberkju, geiraberkjur, geiraberkjum, geiraberkjurnar, geiraberkjan', 'Loftvegur sem sér um einn geira, minni hluta af lungnablaði.', 'Gr 173'),
+  w('Berklingur', 'berkling:ur', 'Grönn grein í loftvegunum, án brjósks. Sléttur vöðvi í veggnum getur þrengt hana eða víkkað.', 'Gu 472; 433', undefined, ['Berklingur með sléttum vöðva', 'Berklingur opinn', 'Berklingur þrengist']),
+  w('Endaberklingur', 'endaberkling:ur', 'Síðasta greinin sem ber bara loft. Handan við hana hefjast loftskiptin.', 'Gu 472; 433'),
+  w('Öndunarberklingur', 'öndunarberkling:ur', 'Fyrsti hluti loftveganna með lungnablöðrum. Hér hefjast loftskiptin.', 'Gu 472, 489'),
+  w('Speldi', 'speldi, speldis, speldið, speldinu, speldisins, barkalok:hk', 'Lok úr brjóski sem lokar barkakýlinu þegar þú kyngir.', '432'),
+  w('Gómfilla', 'gómfill:va', 'Mjúki hluti gómsins, aftast. Hún lyftist og lokar nefinu af þegar þú kyngir.', 'Gr 1105'),
+  w('Nefskeljar', 'nefskel, nefskeljar, nefskeljum, nefskelja, nefskeljarnar, nefskeljunum', 'Bogin bein klædd slímhúð innan í nefholinu. Loftið þyrlast um þær og hitnar.', 'Gr 1070'),
+  w('Teningsþekja', 'teningsþekj:va', 'Þekjuvefur úr frumum sem eru um það bil jafnháar og þær eru breiðar.', '75'),
+  w('Blóð-heilaþröskuldur', 'blóð-heilaþröskuld:ur', 'Þéttur veggur háræða í heila. Hann hleypir aðeins sumum efnum úr blóðinu í heilann.', 'Gu 748'),
+  w('Efnanemi', 'efnanem:ki, efnanæma svæðið, efnanæmu svæði', 'Frumur sem skynja sýru, koltvísýring eða súrefni og láta öndunarstöðina vita.', 'Gu 507, 508'),
+  w('Loftleif', 'loftleif:kv', 'Loftið sem verður eftir í lungunum þótt þú blásir öllu frá þér sem þú getur.', 'Gu 469'),
+  w('Millirifjavöðvar', 'millirifjavöðvar, millirifjavöðva, millirifjavöðvum, millirifjavöðvarnir, millirifjavöðvunum', 'Vöðvar á milli rifjanna. Þeir ytri lyfta þeim út og upp þegar þú andar að þér.', 'Gu 465; 438', undefined, ['Millirifjavöðvar milli rifja']),
+  w('Öndunarstöð', 'öndunarstöð, öndunarstöðvar, öndunarstöðin, öndunarstöðina, öndunarstöðinni, öndunarstöðvarinnar', 'Taugafrumur í heilastofni sem stýra takti öndunar.', 'Gu 505', undefined, ['Öndunarstöð í mænukylfu']),
+  w('Hvítkornaefni', 'hvítkornaefn:efni', 'Bólguboðefni sem mastfrumur losa. Þau þrengja berklinga af miklum krafti og heita líka levkótríen.', 'Gu 443; 325'),
+  w('Undirþrýstingur', 'undirþrýsting:ur', 'Þrýstingur sem er lægri en loftþrýstingurinn úti. Í fleiðruholinu heldur hann lungunum þöndum.', 'Gu 466'),
+]

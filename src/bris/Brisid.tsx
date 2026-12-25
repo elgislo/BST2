@@ -1,6 +1,7 @@
 import { bida, tifa } from '../svid/hradi'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { BRISHLUTAR } from '../data/organs'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
@@ -114,7 +115,7 @@ function Leikur() {
   const gefa = (h: 'i' | 'k') => { S[h] = Math.min(1, S[h] + 0.22) }
   useEffect(() => { const f = (e: KeyboardEvent) => { if (e.repeat) return; if (e.key === 'ArrowLeft') gefa('i'); if (e.key === 'ArrowRight') gefa('k') }; addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [])
   const p = s.alls ? Math.round((s.inni / s.alls) * 100) : 0
-  if (!s.gangur) return <>{s.buid ? <><p className="talning">Besti árangur {Math.max(met, p)}%</p><h2>{p}% tímans í jafnvægi</h2><p className="meginmal">Bris í heilbrigðum líkama gerir þetta allan sólarhringinn með neikvæðri afturvirkni. <H b="Gu 949" /></p></> : <><h2>Vertu brisið</h2><p className="meginmal">Matur og hreyfing breyta blóðsykrinum. Þú losar hormónin. Haltu grænu línunni í beltinu í eina mínútu.</p><p className="smatt">Tvö hormón togast á: insúlín niður á við og glúkagon upp á við. Örvatakkarnir virka líka.</p></>}
+  if (!s.gangur) return <>{s.buid ? <><p className="talning">Besti árangur {Math.max(met, p)}%</p><h2>{p}% tímans í jafnvægi</h2><Mal>Bris í heilbrigðum líkama gerir þetta allan sólarhringinn með neikvæðri afturvirkni. <H b="Gu 949" /></Mal></> : <><h2>Vertu brisið</h2><Mal>Matur og hreyfing breyta blóðsykrinum. Þú losar hormónin. Haltu grænu línunni í beltinu í eina mínútu.</Mal><Mal className="smatt">Tvö hormón togast á: insúlín niður á við og glúkagon upp á við. Örvatakkarnir virka líka.</Mal></>}
     <div className="takkar"><button type="button" className="adal" onClick={byrja}>{s.buid ? 'Aftur' : 'Byrja'}</button></div></>
   return <><p className="talning">{Math.ceil(s.t)} sekúndur eftir, {p}% í jafnvægi</p><h2>{s.nu}</h2>
     <div className="hormonatakkar"><button type="button" style={{ ['--c' as string]: LIT.i }} onPointerDown={() => gefa('i')} onClick={(e) => { if (e.detail === 0) gefa('i') }}><b>Insúlín</b><span>lækkar</span></button><button type="button" style={{ ['--c' as string]: LIT.k }} onPointerDown={() => gefa('k')} onClick={(e) => { if (e.detail === 0) gefa('k') }}><b>Glúkagon</b><span>hækkar</span></button></div></>
@@ -155,17 +156,17 @@ export default function Brisid({ heim }: { heim: () => void }) {
   const fr = valin ? FRUMUR[valin] : null
 
   const blad = ham === 'hlutar' ? (
-    <><h2>{v.nafn}</h2><p className="latina">{v.latina}</p><p className="meginmal">{v.texti} <H b={v.bls} r={v.refs} /></p>
+    <><h2>{v.nafn}</h2><p className="latina">{v.latina}</p><Mal>{v.texti} <H b={v.bls} r={v.refs} /></Mal>
       <div className="takkar">{([['allt', 'Yfirlit'], ['gangar', 'Gangar'], ['slag', 'Slagæðar'], ['blaa', 'Bláæðar']] as [Sjonarhorn, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={k === syn} onClick={() => { setSyn(k); setValid(FYRST[k]) }}>{t}</button>)}</div>
       <div className="takkar"><button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Sýna nöfn</button></div></>
   ) : ham === 'safi' ? (
-    <><h2>{bordar ? 'Eftir máltíð' : 'Milli mála'}</h2><p className="meginmal">{bordar ? <>Súrt mauk og fita koma í skeifugörn. Hún losar CCK og sekretín; Oddi-hringvöðvinn slakar á, gallblaðran tæmist og basískur brissafi streymir út. <H b="Gu 782, 783, 785" /></> : <>Oddi-hringvöðvinn við skeifugörn er lokaður. Gallið frá lifrinni safnast í gallblöðruna og þykknar þar 5- til 20-falt. <H b="Gu 784, 785" /></>}</p>
+    <><h2>{bordar ? 'Eftir máltíð' : 'Milli mála'}</h2><Mal>{bordar ? <>Súrt mauk og fita koma í skeifugörn. Hún losar CCK og sekretín; Oddi-hringvöðvinn slakar á, gallblaðran tæmist og basískur brissafi streymir út. <H b="Gu 782, 783, 785" /></> : <>Oddi-hringvöðvinn við skeifugörn er lokaður. Gallið frá lifrinni safnast í gallblöðruna og þykknar þar 5- til 20-falt. <H b="Gu 784, 785" /></>}</Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => setBordar(!bordar)}>{bordar ? 'Fasta' : 'Borða'}</button><button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Sýna nöfn</button></div>
       <ul className="lykill i-rod"><li><i style={{ background: '#7ce0ff' }} />Brissafi, pH um 8,0 (8,0–8,3)</li><li><i style={{ background: '#c8f03a' }} />Gall</li></ul>
-      <p className="smatt">Brissafinn hlutleysir magasýru, stöðvar pepsín og flytur ensím. Gallsölt og lesitín sundra fitunni í örsmáa dropa. <H b="Gu 775, 783, 792" /></p></>
+      <Mal className="smatt">Brissafinn hlutleysir magasýru, stöðvar pepsín og flytur ensím. Gallsölt og lesitín sundra fitunni í örsmáa dropa. <H b="Gu 775, 783, 792" /></Mal></>
   ) : ham === 'stjorn' ? (
     <><div className="valkostir i-rod" role="group" aria-label="Hver">{FOLK.map(([m, t]) => <button key={m} type="button" aria-pressed={m === hver} onClick={() => velja(m)}>{t}</button>)}</div>
-      <p className="meginmal">{f[2]} <H b={f[3]} /></p>
+      <Mal>{f[2]} <H b={f[3]} /></Mal>
       <h3 className="lidan">Hvað á að gera?</h3>
       <div className="takkar"><button type="button" className="adal" onClick={() => { S.matur = Math.min(2, S.matur + 0.9) }}>Borða máltíð</button><button type="button" aria-pressed={hlaup} onClick={() => { S.hlaup = !hlaup; setHlaup(!hlaup) }}>{hlaup ? 'Hætta að hlaupa' : 'Hlaupa'}</button><button type="button" onClick={() => { S.matur = 0; S.fasta = 10 }}>Fasta</button>{hver !== 'heill' && <button type="button" onClick={() => { S.i = Math.min(1.6, S.i + (hver === 't2' ? 1.2 : 0.55)) }}>Sprauta insúlíni</button>}</div>
       <Nuna /></>
@@ -176,22 +177,22 @@ export default function Brisid({ heim }: { heim: () => void }) {
         <button type="button" aria-pressed={frumaSyn === 'beta'} onClick={() => { setFrumaSyn('beta'); setSkref(0); glu(0.2) }}>Inni í beta-frumu</button>
       </div>
       {frumaSyn === 'beta' ? (
-        <><p className="talning">{skref + 1} / {SKREF.length}</p><h2>{sk.t}</h2><p className="meginmal">{sk.x} <H r={sk.r} /></p>
+        <><p className="talning">{skref + 1} / {SKREF.length}</p><h2>{sk.t}</h2><Mal>{sk.x} <H r={sk.r} /></Mal>
           <div className="takkar"><button type="button" disabled={!skref} onClick={() => { setSkref(skref - 1); glu(SKREF[skref - 1].g) }}>Til baka</button><button type="button" className="adal" onClick={() => { const n = (skref + 1) % SKREF.length; setSkref(n); glu(SKREF[n].g) }}>{skref === SKREF.length - 1 ? 'Byrja aftur' : 'Áfram'}</button></div>
           <div className="styrkur"><label><span>Glúkósi í blóði</span><input type="range" min="0" max="1" step="0.01" value={g} onChange={(e) => glu(+e.target.value)} /></label></div>
-          <p className="smatt">Dragðu sleðann og sjáðu hvenær göngin lokast og insúlín losnar.</p></>
+          <Mal className="smatt">Dragðu sleðann og sjáðu hvenær göngin lokast og insúlín losnar.</Mal></>
       ) : (
         <><div className="valkostir i-rod" role="group" aria-label="Tegund"><button type="button" aria-pressed={teg === 'madur'} onClick={() => { setTeg('madur'); setValin(null) }}>Maður</button><button type="button" aria-pressed={teg === 'mus'} onClick={() => { setTeg('mus'); setValin(null) }}>Mús</button></div>
           <ul className="hormonaval">{hl.map(([t, h]) => <li key={t}><button type="button" aria-pressed={t === valin} onClick={() => setValin(t === valin ? null : t)}><i style={{ background: TLIT[t] }} /><b>{FRUMUR[t].n} {h}</b><span>{FRUMUR[t].h}</span></button></li>)}</ul>
-          {fr ? <p className="meginmal">{fr.x} <H b={fr.b} r={fr.r} /></p> : <p className="meginmal">{teg === 'madur' ? <>Í brisinu eru 1 til 2 milljónir Langerhans-eyja (um 1% kirtilfrumnanna). Í manni eru frumugerðirnar dreifðar um eyjuna. <H b="Gu 939" r={['cabrera']} /></> : <>Í nagdýrum mynda beta-frumur kjarna með möttli úr öðrum frumum. Sneiddu eyjuna til að sjá það. <H r={['cabrera']} /></>}</p>}
+          {fr ? <Mal>{fr.x} <H b={fr.b} r={fr.r} /></Mal> : <Mal>{teg === 'madur' ? <>Í brisinu eru 1 til 2 milljónir Langerhans-eyja (um 1% kirtilfrumnanna). Í manni eru frumugerðirnar dreifðar um eyjuna. <H b="Gu 939" r={['cabrera']} /></> : <>Í nagdýrum mynda beta-frumur kjarna með möttli úr öðrum frumum. Sneiddu eyjuna til að sjá það. <H r={['cabrera']} /></>}</Mal>}
           <div className="styrkur"><label><span>Sneiða eyjuna</span><input type="range" min="0" max="1" step="0.01" value={sneid} onChange={(e) => setSneid(+e.target.value)} /></label></div>
-          <p className="smatt">{teg === 'madur' ? <>Hlutföll úr brisi eins heilbrigðs gjafa. <H r={['ionescu']} /> Þau eru breytileg milli eyja. </> : null}Skýringarmynd.</p></>
+          <Mal className="smatt">{teg === 'madur' ? <>Hlutföll úr brisi eins heilbrigðs gjafa. <H r={['ionescu']} /> Þau eru breytileg milli eyja. </> : null}Skýringarmynd.</Mal></>
       )}
     </>
   ) : ham === 'bilun' ? (
-    <><h2>{B.n}</h2><p className="meginmal">{B.x} <H b={B.b} r={B.r} /></p><p className="smatt">{B.y} <H b={B.yb} r={B.yr} /></p>
+    <><h2>{B.n}</h2><Mal>{B.x} <H b={B.b} r={B.r} /></Mal><Mal className="smatt">{B.y} <H b={B.yb} r={B.yr} /></Mal>
       <div className="takkar">{(Object.keys(BIL) as Bilun[]).map((k) => <button key={k} type="button" aria-pressed={k === bilun} onClick={() => setBilun(k)}>{BIL[k].n}</button>)}</div>
-      {bilun === 'bolga' && <p className="smatt">Í arfgengri brisbólgu getur brisið líklega ekki óvirkjað trypsín eins og það á að gera. <H r={['whit']} /></p>}
+      {bilun === 'bolga' && <Mal className="smatt">Í arfgengri brisbólgu getur brisið líklega ekki óvirkjað trypsín eins og það á að gera. <H r={['whit']} /></Mal>}
       {!MJO && <div className="takkar"><button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Sýna nöfn</button></div>}</>
   ) : <Prof spurningar={SPURN} />
 

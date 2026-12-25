@@ -2,6 +2,7 @@ import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from '
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { useMjukt, type P3 } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { tifa } from '../svid/hradi'
@@ -110,8 +111,8 @@ function Leikur() {
   useEffect(() => { if (!s.gangur) return; const f = (e: KeyboardEvent) => { const k = '123456'.indexOf(e.key); if (k >= 0 && !e.repeat) beita(TAKKAR[k].a) }; addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [s.gangur])
   if (!s.gangur) {
     const e = s.endir && ENDIR[s.endir], F = FRODLEIKUR[s.verst]
-    return <>{s.buid ? <div aria-live="polite"><p className="talning">Besti árangur {s.met} stig</p><h2>{e ? e.n : s.stig > 90 ? 'Lifur í toppformi' : 'Líkaminn lifði af'}</h2><p className="meginmal">{e ? <>{e.x} <H b={e.b} /></> : s.stig > 95 ? <>Þú hélst nærri því öllu í lagi allan tímann. Lifrin gerir þetta allan sólarhringinn án þess að þú takir eftir því.</> : <><b>{F.n}.</b> {F.x} <H b={F.b} /></>}</p><p className="smatt">Þú fékkst {s.stig} stig af 100. {e ? 'Leikurinn endaði of snemma og því dragast stig frá.' : 'Stigin sýna hve lengi mælarnir voru í lagi.'}</p></div>
-      : <><h2>Vertu lifrin!</h2><p className="meginmal">Allt sem þú borðar kemur fyrst til þín. Haltu fjórum mælum á græna svæðinu í {LENGD} sekúndur meðan máltíðir, sprettir og bakteríur dynja á þér.</p><p className="smatt">Hver takki kostar orku. Tölutakkarnir 1 til 6 virka líka. Hraðinn í leiknum er ekki raunverulegur.{s.met ? ` Metið þitt er ${s.met} stig.` : ''}</p></>}
+    return <>{s.buid ? <div aria-live="polite"><p className="talning">Besti árangur {s.met} stig</p><h2>{e ? e.n : s.stig > 90 ? 'Lifur í toppformi' : 'Líkaminn lifði af'}</h2><Mal>{e ? <>{e.x} <H b={e.b} /></> : s.stig > 95 ? <>Þú hélst nærri því öllu í lagi allan tímann. Lifrin gerir þetta allan sólarhringinn án þess að þú takir eftir því.</> : <><b>{F.n}.</b> {F.x} <H b={F.b} /></>}</Mal><Mal className="smatt">Þú fékkst {s.stig} stig af 100. {e ? 'Leikurinn endaði of snemma og því dragast stig frá.' : 'Stigin sýna hve lengi mælarnir voru í lagi.'}</Mal></div>
+      : <><h2>Vertu lifrin!</h2><Mal>Allt sem þú borðar kemur fyrst til þín. Haltu fjórum mælum á græna svæðinu í {LENGD} sekúndur meðan máltíðir, sprettir og bakteríur dynja á þér.</Mal><Mal className="smatt">Hver takki kostar orku. Tölutakkarnir 1 til 6 virka líka. Hraðinn í leiknum er ekki raunverulegur.{s.met ? ` Metið þitt er ${s.met} stig.` : ''}</Mal></>}
       <div className="takkar"><button type="button" className="adal" onClick={() => setS({ ...nyStada(), gangur: true })}>{s.buid ? 'Aftur' : 'Byrja'}</button></div></>
   }
   const [glu, nh, bili, oh] = s.g
@@ -155,9 +156,9 @@ function Voruhus({ spola, setSpola }: { spola: boolean; setSpola: (b: boolean) =
     { n: 'Býr til nýjan glúkósa', x: 'Glýkógenið er á þrotum. Lifrin býr nú til glúkósa úr amínósýrum og glýseróli og þá eykst þvagefnið.', b: 'Gu 839, 852' },
     { n: 'Sendir ketóna til heilans', x: 'Lifrin brýtur niður fitusýrur og sendir frá sér ketóna sem hún getur lítið notað sjálf. Í langri föstu fær heilinn um tvo þriðju af orku sinni úr þeim.', b: 'Gu 823, 852' },
   ][s.a], d = Math.floor(s.klst / 24), k = Math.floor(s.klst % 24)
-  return <><p className="talning">{d ? `${d} ${d === 1 ? 'dagur' : 'dagar'} og ` : ''}{k} klst.</p><h2>{T.n}</h2><p className="meginmal">{T.x} <H b={T.b} /></p>
+  return <><p className="talning">{d ? `${d} ${d === 1 ? 'dagur' : 'dagar'} og ` : ''}{k} klst.</p><h2>{T.n}</h2><Mal>{T.x} <H b={T.b} /></Mal>
     <div className="takkar"><button type="button" className="adal" onClick={() => { W.matur += 1.1; setSpola(false) }}>Máltíð</button><button type="button" onClick={() => { W.protein += 1; W.matur += 0.15; setSpola(false) }}>Prótein</button><button type="button" aria-pressed={s.hlaup} onClick={() => { W.hlaup = W.hlaup > 0 ? 0 : 3 }}>Hlaup</button><button type="button" aria-pressed={spola} onClick={() => setSpola(!spola)}>{spola ? 'Hægja á' : 'Fasta og spóla'}</button></div>
-    <ul className="lykill i-rod"><li><i style={{ background: '#f0a92e' }} />Glýkógen</li><li><i style={{ background: '#7df0c0' }} />Ketónar</li><li><i style={{ background: LITIR.thvag }} />Þvagefni</li></ul><p className="smatt">Ein sekúnda er ein klukkustund. Línurnar sýna stefnuna, ekki mældar tölur.</p></>
+    <ul className="lykill i-rod"><li><i style={{ background: '#f0a92e' }} />Glýkógen</li><li><i style={{ background: '#7df0c0' }} />Ketónar</li><li><i style={{ background: LITIR.thvag }} />Þvagefni</li></ul><Mal className="smatt">Ein sekúnda er ein klukkustund. Línurnar sýna stefnuna, ekki mældar tölur.</Mal></>
 }
 const SPOLA = { a: false }
 
@@ -192,10 +193,10 @@ export default function Vertu({ ramma }: { ramma: Rammi }) {
   const eftirman = q.man ? Math.max(0, 1 - man / q.man) : 0
   const blad = <><Takkar merki="Sýn" kostir={[['leikur', 'Leikurinn'], ['voruhus', 'Vöruhúsið'], ['skapur', 'Birgðaskápurinn']]} gildi={syn} velja={setSyn} />
     {syn === 'leikur' ? <Leikur /> : syn === 'voruhus' ? <Voruhus spola={spola} setSpola={setSpola} /> : <>
-      <h2>{q.n}</h2><p className="meginmal">{q.x} <H b={q.b} /></p>
-      {q.man > 0 && <><Sledi n="Mánuðir án vítamína úr mat" gildi={String(man)} v={man} set={setMan} max={24} step={1} /><p className="smatt">{eftirman === 0 ? 'Krukkan er tóm.' : `Um ${Math.round(eftirman * 100)}% eftir ef birgðirnar minnka jafnt og þétt.`}</p></>}
+      <h2>{q.n}</h2><Mal>{q.x} <H b={q.b} /></Mal>
+      {q.man > 0 && <><Sledi n="Mánuðir án vítamína úr mat" gildi={String(man)} v={man} set={setMan} max={24} step={1} /><Mal className="smatt">{eftirman === 0 ? 'Krukkan er tóm.' : `Um ${Math.round(eftirman * 100)}% eftir ef birgðirnar minnka jafnt og þétt.`}</Mal></>}
       {valin === 'jarn' && <div className="takkar"><button type="button" className="adal" onClick={() => setBlaeding(!blaeding)}>{blaeding ? 'Borða járnríkan mat' : 'Járn vantar í blóðið'}</button></div>}
-      {valin === 'k' && <><div className="takkar"><button type="button" className="adal" onClick={() => setK(!k)}>{k ? 'Taka K-vítamínið burt' : 'Gefa K-vítamín'}</button></div>{!k && <p className="smatt">Styrkur storkuþáttanna fellur og blóðið nær varla að storkna. <H b="Gu 840" /></p>}</>}</>}</>
+      {valin === 'k' && <><div className="takkar"><button type="button" className="adal" onClick={() => setK(!k)}>{k ? 'Taka K-vítamínið burt' : 'Gefa K-vítamín'}</button></div>{!k && <Mal className="smatt">Styrkur storkuþáttanna fellur og blóðið nær varla að storkna. <H b="Gu 840" /></Mal>}</>}</>}</>
   return <Leiksvid {...ramma} lykill={syn === 'skapur' ? `s${valin}` : syn} blad={blad} nidri={syn === 'voruhus' && <Rit />}>
     <Strigi key={syn} horn={HORN[syn]} hlidrun={0.11} ljomi={0.3} min={5} max={34} lysing={syn === 'skapur' ? 'Fimm glerkrukkur með birgðum lifrarinnar' : 'Glær lifur með glýkógeni og ögnum sem streyma inn með portæð og út með holæð, galli og þvagefni'}><Suspense fallback={null}>
       {syn === 'skapur' ? <Skapur man={man} k={k} blaeding={blaeding} valin={valin} velja={setValin} /> : <Vinnan leikur={syn === 'leikur'} />}

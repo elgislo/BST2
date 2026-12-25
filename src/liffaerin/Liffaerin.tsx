@@ -1,5 +1,6 @@
 import { Suspense, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { useNafnaleikur } from '../svid/Nafnaleikur'
 import { KERFI, LIFFAERI, type Kerfi } from './gogn'
@@ -18,7 +19,7 @@ export default function Liffaerin({ heim }: { heim: () => void }) {
   const [kerfi, setKerfi] = useState<Kerfi | 'allt'>('allt'), [valid, setValid] = useState<string | null>(null), [nofn, setNofn] = useState(true)
   const listi = useMemo(() => LIFFAERI.filter((l) => (kerfi === 'allt' ? l.k[0] !== 'karl' && l.id !== 'tennur' && l.id !== 'augu' : l.k.includes(kerfi))), [kerfi]), leikur = useNafnaleikur(listi, { fjoldi: 12 }), l = LIFFAERI.find((x) => x.id === valid)
   const blad = leikur.virkt ? leikur.blad : l ? (
-    <><button type="button" className="til-baka" onClick={() => setValid(null)}>{kerfi === 'allt' ? 'Allur líkaminn' : KERFI[kerfi]}</button><h2>{l.n}</h2><p className="undirtitill">{l.k.map((k) => KERFI[k]).join(', ')}</p><p className="meginmal">{l.x} <H b={l.b} /></p>
+    <><button type="button" className="til-baka" onClick={() => setValid(null)}>{kerfi === 'allt' ? 'Allur líkaminn' : KERFI[kerfi]}</button><h2>{l.n}</h2><p className="undirtitill">{l.k.map((k) => KERFI[k]).join(', ')}</p><Mal>{l.x} <H b={l.b} /></Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => setValid(listi[(listi.indexOf(l) + 1) % listi.length].id)}>Næsta líffæri</button>{l.slod && <button type="button" onClick={() => { location.hash = `/${l.slod}` }}>Kaflinn {KAFLI[l.slod]}</button>}</div></>
   ) : (
     <><h2>{kerfi === 'allt' ? 'Veldu kerfi eða smelltu á líffæri' : KERFI[kerfi]}</h2>

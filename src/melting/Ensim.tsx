@@ -1,5 +1,6 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurnensim'
@@ -50,15 +51,15 @@ export default function Ensim({ heim }: { heim: () => void }) {
       <div className="valkostir i-rod">{(Object.keys(ENSIM) as EnsimId[]).map((x) => <button key={x} type="button" aria-pressed={x === e} onClick={() => velja(x)}><i className="doppa" style={{ background: ELIT[x] }} />{ENSIM[x].n}</button>)}</div>
       <h3 className="lidan">Gefðu því mat</h3>
       <div className="valkostir i-rod">{(Object.keys(EFNI) as Efni[]).map((x) => <button key={x} type="button" aria-pressed={x === f} onClick={() => { setF(x); nyr() }}>{EFNI[x]}</button>)}</div>
-      <div><p className={`domur ${gott ? 'rett' : 'rangt'}`}>{stada[0]}</p><p className="meginmal">{stada[1]} <H b={stada[2]} /></p></div>
+      <div><p className={`domur ${gott ? 'rett' : 'rangt'}`}>{stada[0]}</p><Mal>{stada[1]} <H b={stada[2]} /></Mal></div>
       <div className="styrkur"><label><span>Hiti: {hiti < 0.3 ? 'kalt' : hiti < 0.6 ? 'líkamshiti' : 'of heitt'}</span><input type="range" min="0" max="1" step="0.01" value={hiti} onChange={(x) => stilla(+x.target.value, ph)} /></label>
         <label><span>pH {ph.toFixed(1).replace('.', ',')}{ph < 3 ? ', eins og í maga' : ph > 7 && ph < 8.3 ? ', eins og í brissafa' : ''}</span><input type="range" min="1" max="10" step="0.1" value={ph} onChange={(x) => stilla(hiti, +x.target.value)} /></label></div></>
   ) : ham === 'hradi' ? (
-    <><h2>Af hverju er hámarkshraði?</h2><p className="meginmal">{s > 14 ? 'Flest ensímin eru upptekin. Meira hvarfefni breytir litlu, því hvert ensím þarf að klára áður en það tekur næsta.' : s < 2 ? 'Flest ensímin bíða. Hér ræður styrkur hvarfefnisins hraðanum.' : 'Við styrkinn Km er helmingur ensímanna upptekinn og hraðinn er hálfur Vmax.'} <H r={['johnson']} /></p>
+    <><h2>Af hverju er hámarkshraði?</h2><Mal>{s > 14 ? 'Flest ensímin eru upptekin. Meira hvarfefni breytir litlu, því hvert ensím þarf að klára áður en það tekur næsta.' : s < 2 ? 'Flest ensímin bíða. Hér ræður styrkur hvarfefnisins hraðanum.' : 'Við styrkinn Km er helmingur ensímanna upptekinn og hraðinn er hálfur Vmax.'} <H r={['johnson']} /></Mal>
       <Ferill s={s} n={n} />
       <div className="styrkur"><label><span>Hvarfefni</span><input type="range" min="0" max="20" step="0.5" value={s} onChange={(x) => { HR.s = +x.target.value; setS(HR.s) }} /></label><label><span>Fjöldi ensíma: {n}</span><input type="range" min="2" max="16" step="1" value={n} onChange={(x) => { HR.n = +x.target.value; setN(HR.n) }} /></label></div></>
   ) : ham === 'virkjun' ? (
-    <><p className="talning">{v + 1} / 3</p><h2>{VIRK[v][0]}</h2><p className="meginmal">{VIRK[v][1]} <H b="Gu 781" r={VIRK[v][2]} /></p>
+    <><p className="talning">{v + 1} / 3</p><h2>{VIRK[v][0]}</h2><Mal>{VIRK[v][1]} <H b="Gu 781" r={VIRK[v][2]} /></Mal>
       <div className="takkar"><button type="button" disabled={!v} onClick={() => setV(v - 1)}>Til baka</button><button type="button" className="adal" onClick={() => setV((v + 1) % 3)}>{v === 2 ? 'Byrja aftur' : 'Áfram'}</button></div></>
   ) : <Prof spurningar={SPURN} onStada={spurning} />
   return (

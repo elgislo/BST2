@@ -8,7 +8,7 @@ export default [
   w('Glóbúlín', 'glóbúlín:hk', 'Hópur próteina í blóðinu. Sum þeirra eru mótefni og önnur flytja efni.', 'Gu 833'),
   w('Osmótískur dráttarkraftur', 'osmótískum dráttarkrafti, osmótískur dráttarkraftur, osmótískan dráttarkraft', 'Próteinin í blóðinu draga vatn að sér svo það haldist inni í æðunum.', 'Gu 184'),
   w('Fíbrínógen', 'fíbrínógen:hk', 'Uppleyst prótein í blóðinu. Þegar æð rofnar breytist það í þræðina í storkunni.', 'Gu 453, 454'),
-  w('Fíbrín', 'fíbrín:hk, fíbrínþræðir, fíbrínþræði, fíbrínþræðina, fíbrínþráðum, fíbrínnet:hk', 'Límkenndir þræðir sem mynda net og halda storkunni saman.', 'Gu 453, 454'),
+  w('Fíbrín', 'fíbrín:hk, fíbrínþræðir, fíbrínþræði, fíbrínþræðina, fíbrínþráðum, fíbrínnet:hk', 'Límkenndir þræðir sem mynda net og halda storkunni saman.', 'Gu 453, 454', undefined, ['Fíbrínþræðir']),
   w('Blóðflaga', 'blóðflaga, blóðflögu, blóðflögur, blóðflögum, blóðflögurnar, blóðflögunum, blóðflagna, blóðflagnanna', 'Örsmátt frumubrot í blóðinu. Þær loða saman og loka gati á æð.', 'Gu 424, 451'),
   w('Risakjarnafruma', 'risakjarnafrum:va', 'Mjög stór fruma í beinmergnum. Blóðflögurnar brotna af henni.', 'Gu 424, 451'),
   w('Kolsýruanhýdrasi', 'kolsýruanhýdr:asi', 'Ensím í rauðum blóðkornum. Það breytir koltvísýringi svo blóðið geti flutt meira af honum.', 'Gu 413, 502'),

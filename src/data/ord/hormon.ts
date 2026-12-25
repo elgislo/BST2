@@ -20,7 +20,7 @@ export default [
   w('cAMP', 'cAMP, cAMP-boðferil, cAMP-boðferli', 'Boðsameind inni í frumunni. Hún ber boð hormónsins áfram frá himnunni.', 'Gu 888, 889'),
   w('cGMP', 'cGMP', 'Boðsameind inni í frumunni. Hún lætur slétta vöðva slaka á, til dæmis í æðum.', 'Gu 195, 888'),
   w('Peptíð', 'peptíð:hk, peptíðhormón:hk', 'Stutt keðja af amínósýrum.', 'Gu 882; Al 74'),
-  w('Vaxtarlína', 'vaxtarlín:va', 'Brjósk nálægt enda langra beina. Þar lengjast beinin þar til það verður að beini.', 'Gu 900'),
+  w('Vaxtarlína', 'vaxtarlín:va', 'Brjósk nálægt enda langra beina. Þar lengjast beinin þar til það verður að beini.', 'Gu 900', undefined, ['Vaxtarlína úr brjóski', 'Lokuð vaxtarlína']),
   w('Þýróglóbúlín', 'þýróglóbúlín:hk', 'Stórt prótein í skjaldkirtlinum. Hormónin T3 og T4 eru búin til á því úr joði.', 'Gu 908, 909'),
   w('Sjálfsmótefni', 'sjálfsmótefn:efni', 'Mótefni sem binst eigin vefjum líkamans í stað sýkla.', 'Gu 916'),
   w('Graves-sjúkdómur', 'Graves-sjúkdómur, Graves-sjúkdómi, Graves-sjúkdóm, Graves-sjúkdóms', 'Mótefni örva skjaldkirtilinn stanslaust svo hann losar of mikið af hormónum.', 'Gu 916'),

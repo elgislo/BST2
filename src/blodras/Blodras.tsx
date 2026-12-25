@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
@@ -40,12 +41,12 @@ export default function Blodras({ heim }: { heim: () => void }) {
   const hh = HARAED[h], G = GERDIR[g]
   const val = <div className="valkostir i-rod">{AFANGAR.map((x, k) => <button key={x.id} type="button" onClick={() => byrja(k)}>{merkt.includes(x.id) ? '✓ ' : ''}{x.n}</button>)}</div>
   const ferdblad = !a ? (
-    <><h2>Vertu blóðkorn</h2><p className="meginmal">Veldu áfangastað og rataðu þangað og heim aftur um réttar æðar.</p>{val}<p className="smatt">Meginhringrás sér öllum vefjum líkamans nema lungunum fyrir blóði, en lungnahringrás fer um lungun. <H b="Gu 157" /></p></>
+    <><h2>Vertu blóðkorn</h2><Mal>Veldu áfangastað og rataðu þangað og heim aftur um réttar æðar.</Mal>{val}<Mal className="smatt">Meginhringrás sér öllum vefjum líkamans nema lungunum fyrir blóði, en lungnahringrás fer um lungun. <H b="Gu 157" /></Mal></>
   ) : lok ? (
-    <><h2>Hringnum er lokað</h2><p className="meginmal">{villur === 0 ? 'Þú rataðir alla leið án þess að villast.' : `Þú villtist ${villur} sinnum.`} Leiðin:</p><p className="smatt">{a.leggir.map((x) => x.n).join(' → ')}</p>{val}</>
+    <><h2>Hringnum er lokað</h2><Mal>{villur === 0 ? 'Þú rataðir alla leið án þess að villast.' : `Þú villtist ${villur} sinnum.`} Leiðin:</Mal><Mal className="smatt">{a.leggir.map((x) => x.n).join(' → ')}</Mal>{val}</>
   ) : (
     <><p className="talning">{a.n}, {i + 1} / {a.leggir.length}</p>
-      {ferd ? <><h2>{leggur.n}</h2><p className="meginmal">{leggur.x} <H b={leggur.b} /></p>{leggur.haraed && komid && <p className="meginmal">{leggur.haraed}</p>}
+      {ferd ? <><h2>{leggur.n}</h2><Mal>{leggur.x} <H b={leggur.b} /></Mal>{leggur.haraed && komid && <Mal>{leggur.haraed}</Mal>}
         <div className="takkar"><button type="button" className="adal" disabled={!komid} onClick={() => { setI(i + 1); setFerd(false); setKomid(false); setRangt(NONA) }}>{komid ? 'Áfram' : 'Á leiðinni'}</button></div></>
         : <><h2>{leggur.q}</h2><div className="valkostir">{kostir.map(([, x, k]) => <button key={x} type="button" disabled={rangt.includes(k)} className={rangt.includes(k) ? 'svar-rangt' : ''} onClick={() => { if (k === 0) { setKomid(false); setFerd(true) } else { setRangt([...rangt, k]); setVillur(villur + 1) } }}>{x}</button>)}</div>
           {rangt.length > 0 && <p className="domur rangt">Þar er lokað. Reyndu aðra leið.</p>}</>}
@@ -53,20 +54,20 @@ export default function Blodras({ heim }: { heim: () => void }) {
   )
   const aedablad = (
     <><div className="valkostir i-rod aedaval" role="group" aria-label="Æðagerð">{GERDIR.map((x, k) => <button key={x.id} type="button" aria-pressed={k === g} onClick={() => setG(k)}>{x.n}</button>)}</div>
-      <h2>{G.t}</h2><p className="talning">{G.mm}</p><p className="meginmal">{G.x} <H b={G.b} /></p>
+      <h2>{G.t}</h2><p className="talning">{G.mm}</p><Mal>{G.x} <H b={G.b} /></Mal>
       {(G.id === 'slag' || G.id === 'lingur' || G.id === 'har') && <><label className="sleda">Þrengja<input type="range" min="0" max="1" step="0.01" value={vidd} aria-label="Vídd slagæðlings" onChange={(e) => setVidd(+e.target.value)} />Víkka</label>
-        <p className="meginmal">{vidd < 0.35 ? 'Slagæðlingurinn er þröngur. Viðnámið vex í fjórða veldi þegar æðin þrengist, þrýstingurinn safnast upp í slagæðunum og minna blóð kemst í háræðarnar.' : vidd > 0.65 ? 'Slagæðlingurinn er víður. Viðnámið fellur skarpt, blóðþrýstingurinn í slagæðunum lækkar og háræðarnar fyllast.' : 'Þrengdu slagæðlinginn og sjáðu hvernig þrýstingurinn breytist báðum megin við hann.'} <H b="Gu 157, 163, 164" /></p></>}
+        <Mal>{vidd < 0.35 ? 'Slagæðlingurinn er þröngur. Viðnámið vex í fjórða veldi þegar æðin þrengist, þrýstingurinn safnast upp í slagæðunum og minna blóð kemst í háræðarnar.' : vidd > 0.65 ? 'Slagæðlingurinn er víður. Viðnámið fellur skarpt, blóðþrýstingurinn í slagæðunum lækkar og háræðarnar fyllast.' : 'Þrengdu slagæðlinginn og sjáðu hvernig þrýstingurinn breytist báðum megin við hann.'} <H b="Gu 157, 163, 164" /></Mal></>}
       {G.id === 'blaa' && <div className="takkar"><button type="button" className="adal" onClick={() => { AED.dael = 1 }}>Spenna vöðvann</button></div>}
       {G.id === 'har' && <div className="takkar"><button type="button" onClick={() => setHam('haraed')}>Fara inn í háræð</button></div>}</>
   )
   const haraed = (
-    <><p className="talning">{h + 1} / {HARAED.length}</p><h2>{hh[1]}</h2><p className="meginmal">{hh[2]} <H b={hh[3]} /></p>
+    <><p className="talning">{h + 1} / {HARAED.length}</p><h2>{hh[1]}</h2><Mal>{hh[2]} <H b={hh[3]} /></Mal>
       <ul className="lykill">
         {hh[0] !== 'vokvi' && <><li><i style={{ background: '#ff4038' }} />Súrefni</li><li><i style={{ background: '#8ea2c9' }} />Koltvísýringur</li></>}
         {hh[0] !== 'loft' && <><li><i style={{ background: '#49c6ff' }} />Vökvi</li><li><i style={{ background: '#7fe0b0' }} />Vessi</li></>}
       </ul>
       <div className="takkar"><button type="button" className="adal" onClick={() => setH((h + 1) % HARAED.length)}>{h === HARAED.length - 1 ? 'Aftur á byrjun' : 'Áfram'}</button></div>
-      <p className="smatt">Sameindir eru ekki í réttum stærðarhlutföllum.</p></>
+      <Mal className="smatt">Sameindir eru ekki í réttum stærðarhlutföllum.</Mal></>
   )
   return (
     <Leiksvid titill="Blóðrásin" heim={heim} ham={ham} hamir={[['ferd', 'Vertu blóðkorn'], ['aedar', 'Æðarnar'], ['haraed', 'Inni í háræð'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setAf(-1) }} lykill={ham === 'ferd' ? `f${af}${i}${ferd}` : `${ham}${h}${g}`} blad={ham === 'ferd' ? ferdblad : ham === 'aedar' ? aedablad : ham === 'haraed' ? haraed : <Prof spurningar={SPURN} />} nidri={ham === 'aedar' && <Thrystirit gerd={G.id} onVelja={(x) => setG(GERDIR.findIndex((y) => y.id === x))} />}>

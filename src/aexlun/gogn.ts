@@ -6,7 +6,7 @@ export const SAD: T[] = [
   { t: 'Eista', h: 'Hér byrjar ferðin', x: 'Í sáðpíplum eistnanna myndast allt að um 120 milljónir sáðfrumna á dag. Pungurinn heldur þeim nokkrum gráðum svalari en kviðarholinu, sem er nauðsynlegt fyrir eðlilega sáðfrumumyndun.', b: 'Gu 973, 975, 978; Gr 472' },
   { t: 'Sáðpípla', h: 'Hver stýrir hverju?', x: '', b: '' },
   { t: 'Eistnalyppa', h: 'Lært að synda', x: 'Um sex metra löng, hlykkjótt pípa þar sem sáðfrumurnar geymast og þroskast þar til þær verða hreyfanlegar og geta frjóvgað egg.', b: 'Gu 975, 976; Gr 471' },
-  { t: 'Sáðrás', h: 'Upp í kviðinn', x: 'Sáðrásin liggur upp úr pungnum inn í grindarholið, aftan við þvagblöðruna, og sameinast gangi sáðblöðrunnar í sáðfallsras.', b: 'Gr 472, 473' },
+  { t: 'Sáðrás', h: 'Upp í kviðinn', x: 'Sáðrásin liggur upp úr pungnum inn í grindarholið, aftan við þvagblöðruna, og sameinast gangi sáðblöðrunnar í sáðfallsrás.', b: 'Gr 472, 473' },
   { t: 'Sáðblöðrur', h: 'Orka og vernd', x: 'Kirtlar milli blöðru og endaþarms sem leggja til meginhluta sæðisvökvans, ríkan af frúktósa (orku handa sáðfrumunum) og prostaglandínum sem auðvelda leiðina upp legið.', b: 'Gu 976; Gr 473' },
   { t: 'Blöðruhálskirtill', h: 'Mjólkurlitur basískur vökvi', x: 'Umlykur þvagrásina neðan við blöðruna og losar þunnan, mjólkurlitan vökva sem hlutleysir sýru í leggöngum og örvar hreyfingu sáðfrumnanna.', b: 'Gu 976; Gr 468, 470' },
   { t: 'Þvagrás', h: 'Út úr líkamanum', x: 'Meðalstórt sáðlát er um 3,5 ml af sæði sem inniheldur sæðisvökva úr kirtlunum og hundruð milljóna sáðfrumna.', b: 'Gu 976, 978; Gr 470' },

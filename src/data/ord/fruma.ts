@@ -1,7 +1,7 @@
 import { w } from './gerd'
 
 export default [
-  w('Hvatberi', 'hvatber:ki, hvatberum, hvatberunum', 'Orkuver frumunnar. Þar verður mest af ATP til, orkunni sem fruman notar.', 'Al 17, 452'),
+  w('Hvatberi', 'hvatber:ki, hvatberum, hvatberunum', 'Orkuver frumunnar. Þar verður mest af ATP til, orkunni sem fruman notar.', 'Al 17, 452', undefined, ['Hvatberi myndar ATP']),
   w('ATP', 'ATP', 'Orkumynt frumunnar. Fruman klýfur ATP þegar hún þarf orku í eitthvert verk.', 'Al 57, 109'),
   w('ADP', 'ADP', 'Það sem er eftir af ATP þegar orkan hefur verið notuð. Blóðflögur nota það líka sem boð hver til annarrar.', 'Al 109; Gu 452'),
   w('Netkorn', 'netkorn:hk, ríbósóm:hk', 'Litlar vélar í frumunni sem setja saman prótein eftir uppskrift.', 'Al 244, 246'),
@@ -20,8 +20,6 @@ export default [
   w('Sterahormón', 'sterahormón:hk', 'Hormón sem er búið til úr kólesteróli. Það leysist í fitu og kemst beint inn í frumur.', 'Gu 882; Al 533'),
   w('Frumugrind', 'frumugrind:kv', 'Net próteinþráða sem heldur lögun frumunnar og hjálpar henni að hreyfast.', 'Al 21'),
   w('Aktín', 'aktín:hk, aktínþræðir, aktínþráðum, aktínþræði, aktínþráða', 'Prótein í þunnum þráðum. Þeir halda lögun frumunnar og eiga þátt í öllum vöðvasamdrætti.', 'Al 583, 592'),
-  w('Örpípla', 'örpípl:va', 'Hol pípa úr próteini, hluti af grind frumunnar. Farmur er dreginn eftir henni eins og lest eftir teinum.', 'Al 572, 577'),
-  w('Túbúlín', 'túbúlín:hk', 'Próteinið sem örpíplur eru byggðar úr.', 'Al 572'),
   w('Kínesín og dýneín', 'kínesín:hk, dýneín:hk, dýneín-mótorum', 'Mótorprótein sem ganga eftir örpíplum og draga farm með sér.', 'Al 577, 578'),
   w('Skiptispóla', 'skiptispól:va, örpípluspól:va, spólan, spóluna, spólunni, spólunnar, spóluþræðir, spóluþræði, spóluþráðum, spóluþræðirnir', 'Grind úr örpíplum sem dregur litningana í sundur þegar fruma skiptir sér.', 'Al 619'),
   w('Örtotur', 'örtot:va', 'Örsmáar totur á yfirborði frumu. Þær stækka það svo fruman geti tekið meira upp.', 'Al 583, 696'),

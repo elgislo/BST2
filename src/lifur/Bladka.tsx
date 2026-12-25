@@ -2,6 +2,7 @@ import { Suspense, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { blodkorn } from '../hormon/Ahrif'
 import { useMjukt, useNet, useTimi, useVef, type P3 } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
@@ -36,7 +37,7 @@ const SLIT = ['', '#ff6a5c', '#f2b45c', '#5c86e6']
 type Efni = 'surefni' | 'afengi' | 'para' | 'allyl'
 const BRUNI: Record<Efni, { n: string; s: 1 | 3; x: string; b: string }> = {
   surefni: { n: 'Súrefnisskortur', s: 3, x: 'Frumurnar næst miðbláæðinni fá blóðið síðast, þegar mest af súrefninu er búið. Þær deyja fyrst þegar hjartað bilar eða blóðrásin hrynur.', b: 'Ro 633; Go 328' },
-  afengi: { n: 'Áfengi', s: 3, x: 'Ensímin sem brjóta áfengið niður, ADH og CYP2E1, eru mest í frumunum næst miðbláæðinni. Þar byrjar bandvefurinn líka að myndast.', b: 'Go 328, 330; Ro 621' },
+  afengi: { n: 'Áfengi', s: 3, x: 'Ensímin sem brjóta áfengið niður, alkóhóldehýdrógenasi og CYP2E1, eru mest í frumunum næst miðbláæðinni. Þar byrjar bandvefurinn líka að myndast.', b: 'Go 328, 330; Ro 621' },
   para: { n: 'Parasetamól í ofskammti', s: 3, x: 'Hér er mest af CYP2E1, sem býr til skaðlega milliefnið NAPQI, og minna af glútaþíoni til að gera það óvirkt.', b: 'Go 328, 330, 473' },
   allyl: { n: 'Allýlalkóhól', s: 1, x: 'Þetta iðnaðarefni skemmir frumur með súrefnisstakeindum. Skaðinn verður því þar sem súrefnið er mest, næst portæðargreinunum.', b: 'Go 328, 330' },
 }
@@ -135,16 +136,16 @@ export default function Bladka({ ramma }: { ramma: Rammi }) {
   const blad = <><Takkar merki="Sýn" kostir={[['bladka', 'Blaðkan'], ['frumur', 'Frumurnar'], ['gestir', 'Sendu gest inn'], ['bruni', 'Hvar brennur fyrst?']]} gildi={syn} velja={(s) => { setSyn(s); setGestur(null); setSvar(null); setEfni(null); setAgisk(null); if (s === 'bruni') setSvoth('blodbera'); if (s === 'bladka') setSvoth('bladka') }} />
     {syn === 'bladka' ? <><Takkar merki="Hvernig er skipt" kostir={[['bladka', 'Lifrarblaðka'], ['blodbera', 'Blóðberasvæði (acinus)']]} gildi={svoth} velja={setSvoth} />
       <h2>{svoth === 'bladka' ? 'Lifrarblaðkan' : 'Svæðin þrjú'}</h2>
-      <p className="meginmal">{svoth === 'bladka' ? <>Lifrin er gerð úr 50.000 til 100.000 blöðkum sem eru 0,8 til 2 mm í þvermál. Blóðið kemur inn við hornin og rennur milli frumuplatnanna inn í miðbláæðina. Gallið fer öfuga leið. <H b="Gu 837" /></> : <>Hér er sama blaðka lituð eftir blóðflæði. Svæði 1 fær blóðið fyrst og hefur tvöfalt meira súrefni en svæði 3. Svæði 3 hefur mest af ensímunum sem afeitra. <H b="Go 328" /></>}</p>
+      <Mal>{svoth === 'bladka' ? <>Lifrin er gerð úr 50.000 til 100.000 blöðkum sem eru 0,8 til 2 mm í þvermál. Blóðið kemur inn við hornin og rennur milli frumuplatnanna inn í miðbláæðina. Gallið fer öfuga leið. <H b="Gu 837" /></> : <>Hér er sama blaðka lituð eftir blóðflæði. Svæði 1 fær blóðið fyrst og hefur tvöfalt meira súrefni en svæði 3. Svæði 3 hefur mest af ensímunum sem afeitra. <H b="Go 328" /></>}</Mal>
       <Sledi n="Opna blöðkuna" v={sneid} set={setSneid} />
       <div className="takkar"><button type="button" aria-pressed={gall} onClick={() => setGall(!gall)}>Sýna gallið</button></div></>
-    : syn === 'frumur' ? <><h2>{f.n}</h2><p className="meginmal">{f.x} <H b={f.b} /></p><p className="smatt">Smelltu á frumurnar. Sínusinn er opnaður að framan svo sjáist inn í hann.</p></>
-    : syn === 'gestir' ? !g ? <><h2>Sendu gest inn</h2><p className="meginmal">Veldu gest og giskaðu á hvað verður um hann í sínusnum.{rett.length ? ` Þú hefur náð ${rett.length} af 5.` : ''}</p><div className="valkostir">{(Object.keys(GESTIR) as Gestur[]).map((k) => <button key={k} type="button" className={rett.includes(k) ? 'svar-rett' : ''} onClick={() => { setGestur(k); setSvar(null) }}>{GESTIR[k].n}</button>)}</div></>
-      : <><h2>{g.n}</h2>{!svar ? <><p className="meginmal">Hvað verður um hann?</p><div className="valkostir">{SVOR.map(([k, t]) => <button key={k} type="button" onClick={() => { setSvar(k); if (k === g.s && !rett.includes(gestur!)) setRett([...rett, gestur!]) }}>{t}</button>)}</div></>
-        : <div aria-live="polite"><p className={`domur ${svar === g.s ? 'rett' : 'rangt'}`}>{svar === g.s ? 'Rétt' : `Ekki rétt. ${SVOR.find((s) => s[0] === g.s)![1]}.`}</p><p className="meginmal">{g.x} <H b={g.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setGestur(null); setSvar(null) }}>{rett.length === 5 ? 'Allir komnir' : 'Næsti gestur'}</button></div></div>}</>
-    : !B ? <><h2>Hvar brennur fyrst?</h2><p className="meginmal">Frumurnar í blöðkunni eru ekki allar eins viðkvæmar. Veldu skaðvald og giskaðu hvar hann skemmir fyrst.</p><div className="valkostir">{(Object.keys(BRUNI) as Efni[]).map((k) => <button key={k} type="button" onClick={() => { setEfni(k); setAgisk(null) }}>{BRUNI[k].n}</button>)}</div></>
-      : <><h2>{B.n}</h2>{!agisk ? <><p className="meginmal">Hvar deyja frumurnar fyrst?</p><div className="valkostir"><button type="button" onClick={() => setAgisk(1)}>Svæði 1, næst portæðargreinunum</button><button type="button" onClick={() => setAgisk(3)}>Svæði 3, næst miðbláæðinni</button></div></>
-        : <div aria-live="polite"><p className={`domur ${agisk === B.s ? 'rett' : 'rangt'}`}>{agisk === B.s ? 'Rétt' : `Ekki rétt. Það er svæði ${B.s}.`}</p><p className="meginmal">{B.x} <H b={B.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setEfni(null); setAgisk(null) }}>Næsti skaðvaldur</button></div></div>}</>}</>
+    : syn === 'frumur' ? <><h2>{f.n}</h2><Mal>{f.x} <H b={f.b} /></Mal><Mal className="smatt">Smelltu á frumurnar. Sínusinn er opnaður að framan svo sjáist inn í hann.</Mal></>
+    : syn === 'gestir' ? !g ? <><h2>Sendu gest inn</h2><Mal>Veldu gest og giskaðu á hvað verður um hann í sínusnum.{rett.length ? ` Þú hefur náð ${rett.length} af 5.` : ''}</Mal><div className="valkostir">{(Object.keys(GESTIR) as Gestur[]).map((k) => <button key={k} type="button" className={rett.includes(k) ? 'svar-rett' : ''} onClick={() => { setGestur(k); setSvar(null) }}>{GESTIR[k].n}</button>)}</div></>
+      : <><h2>{g.n}</h2>{!svar ? <><Mal>Hvað verður um hann?</Mal><div className="valkostir">{SVOR.map(([k, t]) => <button key={k} type="button" onClick={() => { setSvar(k); if (k === g.s && !rett.includes(gestur!)) setRett([...rett, gestur!]) }}>{t}</button>)}</div></>
+        : <div aria-live="polite"><p className={`domur ${svar === g.s ? 'rett' : 'rangt'}`}>{svar === g.s ? 'Rétt' : `Ekki rétt. ${SVOR.find((s) => s[0] === g.s)![1]}.`}</p><Mal>{g.x} <H b={g.b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setGestur(null); setSvar(null) }}>{rett.length === 5 ? 'Allir komnir' : 'Næsti gestur'}</button></div></div>}</>
+    : !B ? <><h2>Hvar brennur fyrst?</h2><Mal>Frumurnar í blöðkunni eru ekki allar eins viðkvæmar. Veldu skaðvald og giskaðu hvar hann skemmir fyrst.</Mal><div className="valkostir">{(Object.keys(BRUNI) as Efni[]).map((k) => <button key={k} type="button" onClick={() => { setEfni(k); setAgisk(null) }}>{BRUNI[k].n}</button>)}</div></>
+      : <><h2>{B.n}</h2>{!agisk ? <><Mal>Hvar deyja frumurnar fyrst?</Mal><div className="valkostir"><button type="button" onClick={() => setAgisk(1)}>Svæði 1, næst portæðargreinunum</button><button type="button" onClick={() => setAgisk(3)}>Svæði 3, næst miðbláæðinni</button></div></>
+        : <div aria-live="polite"><p className={`domur ${agisk === B.s ? 'rett' : 'rangt'}`}>{agisk === B.s ? 'Rétt' : `Ekki rétt. Það er svæði ${B.s}.`}</p><Mal>{B.x} <H b={B.b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setEfni(null); setAgisk(null) }}>Næsti skaðvaldur</button></div></div>}</>}</>
   const nett = syn === 'bladka' || syn === 'bruni'
   return <Leiksvid {...ramma} lykill={`${syn}${syn === 'bladka' ? svoth : syn === 'frumur' ? fr : `${gestur}${svar}${efni}${agisk}`}`} blad={blad}>
     <Strigi key={nett ? 'b' : 's'} horn={HORN[syn]} hlidrun={0.11} ljomi={0.28} min={5} max={40} lysing={nett ? 'Sexhyrnd lifrarblaðka úr hundruðum lifrarfrumna með miðbláæð og æðagreinum í hornum' : 'Lifrarsínus opnaður langsum, með götóttu æðaþeli og frumunum í kring'}><Suspense fallback={null}>
