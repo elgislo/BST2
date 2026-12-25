@@ -11,6 +11,7 @@ import { Merki } from '../../svid/Merki'
 import { gull, useMjukt, useVef } from '../Senur'
 import type { Senueigindi } from '../sena'
 import { useBodefni } from './sameiginlegt/bodefni'
+import { IRIS, Lok } from './sameiginlegt/auga'
 import { Lag } from './sameiginlegt/pipa'
 
 /** ab: mótefni á TSH-viðtökum. t: skjaldkirtilshormón. tsh: boð frá heiladingli. h: hæð frumnanna. au: þroti á bak við augað. */
@@ -23,9 +24,6 @@ const STIG = [
 ]
 const EGG: P3 = [-1.75, 0.75, 0], RE = 1.75, AED = -2.85, AUGA: P3 = [3.25, 0.75, 0], UPP = new THREE.Vector3(0, 1, 0), NV = 60, MV = 18
 const FRUMUR = gull(190).filter((v) => v.z < 0.12), JADAR = Array.from({ length: 22 }, (_, i) => (i / 22) * Math.PI * 2)
-const IRIS = /* glsl */ `vec3 q=normalize(vO);float d=acos(clamp(q.x,-1.,1.)),n=vs(vec3(q.yz*22.,d*3.));vec3 lit=mix(vec3(.12,.3,.42),vec3(.35,.6,.66),n);
-diffuseColor.rgb=mix(diffuseColor.rgb,lit,smoothstep(.56,.53,d));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.01),smoothstep(.24,.22,d));
-diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.7,.12,.1),smoothstep(.66,.76,vs(q*vec3(5.,15.,15.)))*smoothstep(.6,.9,d)*.7*kR);`
 /** Augnvöðvar ofan og neðan við augað. Miðlínan er geymd svo hægt sé að breyta þykktinni. */
 const VODVAR = [1, -1].map((m) => { const c = new THREE.CatmullRomCurve3(([[-1.55, 0.12 * m, -0.05], [-0.8, 0.62 * m, 0], [-0.2, 0.86 * m, 0], [0.3, 0.76 * m, 0]] as P3[]).map((p) => new THREE.Vector3(...p))); return { c, mid: Array.from({ length: NV + 1 }, (_, i) => c.getPointAt(i / NV)) } })
 /** Eggbú sem mótefni halda stöðugt í gangi og auga sem þrýstist fram þegar vefurinn á bak við það þrútnar. */
@@ -70,11 +68,6 @@ export function Ofvirkni({ s, stig }: Senueigindi) {
     </group>
     <Merki position={[EGG[0] - 1.2, EGG[1] + 1.35, 0.4]} hlid={sima ? 0 : -40} texti={a.merki} flokkur={stig || s ? 'lina fremst' : 'lina'} />{!sima && <Merki position={[EGG[0], EGG[1], 0.5]} texti="Forði" flokkur="daufur" />}<Merki position={[2.2, AED, 0.7]} texti={a.t > 0.6 ? 'Mikið T₃ og T₄ í blóði' : 'T₃ og T₄ í blóði'} flokkur={a.t > 0.6 ? '' : 'daufur'} />
   </group>
-}
-/** Augnlok: fjórðungur úr kúluskel sem nær frá brúninni fram að miðju augans. Neðra lokið er spegilmynd. */
-function Lok({ nedra }: { nedra: boolean }) {
-  const g = useMemo(() => { const n = 30, m = 14, P: number[] = [], ix: number[] = []; for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const h = (j / m) * 1.05, b = (i / n - 0.5) * 2.1, x = Math.cos(h) * Math.cos(b), y = Math.sin(h) * (nedra ? -1 : 1), z = Math.cos(h) * Math.sin(b); P.push(nedra ? -x : x, y, z) } for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i; ix.push(a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1) } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setIndex(ix); q.computeVertexNormals(); return q }, [nedra])
-  return <primitive object={g} attach="geometry" />
 }
 /** Skurðflötur forðans. Jaðarinn verður tenntur þegar frumurnar taka hratt úr honum. */
 function Kvika({ r, f }: { r: () => number; f: () => number }) {

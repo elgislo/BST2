@@ -10,7 +10,7 @@ import { forhlada } from './sena'
 import { Skapur } from './Skapur'
 import { FYRSTU, SJUK, SJUKDOMAR } from './skra'
 import { SPURN } from './spurn'
-import { SKREF, syn, type Stada } from './Syn'
+import { skrefin, syn, type Stada } from './Syn'
 
 const SPURNINGAR = [...SJUKDOMAR.flatMap((s) => s.spurn), ...SPURN], HORN_LIKAMI: Horn = { fra: [1.2, 4.7, 16.5], a: [0, 3.5, 0] }
 const erFyrstu = (id: string) => FYRSTU.find((x) => x.id === id)
@@ -37,15 +37,15 @@ export default function Sjukdomar({ heim }: { heim: () => void }) {
   if (fyrst) return <Fyrstu key={ham} ham={fyrst.id} hamir={hamir} onHam={onHam} heim={heim} skapur={skapur} />
   const S = s && syn({ s, i, ...st, breyta: (n) => setSt((g) => ({ ...g, ...n })) })
   let blad: ReactNode = S?.blad, sena: ReactNode = S?.sena, horn = S?.horn ?? HORN_LIKAMI
-  if (S) blad = <>{blad}<div className="takkar afram">{i > 0 && <button type="button" onClick={() => fara(i - 1)}>Til baka</button>}{i < SKREF.length - 1 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {SKREF[i + 1]}</button> : <button type="button" className="adal" onClick={opnaSkap}>Velja næsta sjúkdóm</button>}</div></>
+  if (S) blad = <>{blad}<div className="takkar afram">{i > 0 && <button type="button" onClick={() => fara(i - 1)}>Til baka</button>}{i < 5 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {skrefin(s!)[i + 1]}</button> : <button type="button" className="adal" onClick={opnaSkap}>Velja næsta sjúkdóm</button>}</div></>
   else {
     if (svar) { horn = hornAhrifa(svar.id, null); sena = <Ahrifakort key={svar.id} lyf={svar.id} medLyfi kyrrt={!svar.iBlodi} valid={null} onVelja={() => {}} /> } else sena = <Likami lysa={[]} />
     blad = ham === 'hvad' ? <Leikur onSvar={setSvar} opna={opna} /> : <Prof spurningar={SPURNINGAR} />
   }
   return (
     <Leiksvid titill="Sjúkdómar" heim={heim} ham={ham} hamir={hamir} onHam={onHam} lykill={`${ham}${i}${st.sjuk}${st.val}${s && i === 2 ? st.stig : ''}`} blad={blad}
-      nidri={s && <ol className="leidarkort">{SKREF.map((t, n) => <li key={t} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{t}</button></li>)}</ol>}>
-      <Strigi horn={horn} hlidrun={0.1} ljomi={0.35} lysing={s ? `Þrívíddarmynd: ${s.n}, ${SKREF[i].toLowerCase()}` : 'Þrívíddarmynd af líkamanum'}><Suspense fallback={null}>{sena}</Suspense></Strigi>
+      nidri={s && <ol className="leidarkort">{skrefin(s).map((t, n) => <li key={t} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{t}</button></li>)}</ol>}>
+      <Strigi horn={horn} hlidrun={0.1} ljomi={0.35} lysing={s ? `Þrívíddarmynd: ${s.n}, ${skrefin(s)[i].toLowerCase()}` : 'Þrívíddarmynd af líkamanum'}><Suspense fallback={null}>{sena}</Suspense></Strigi>
       <p className="heimildarlina">Fræðsla, ekki læknisráð.</p>
       {skapur}
     </Leiksvid>

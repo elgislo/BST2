@@ -5,7 +5,7 @@ import type { Ahrif } from '../lyfin/gogn'
 
 type P3 = [number, number, number]
 export type Flokkur = 'efnaskipti' | 'hjarta' | 'ondun' | 'gigt' | 'heili' | 'gedheilsa' | 'melting' | 'nyru' | 'aexlun' | 'onaemi' | 'syking' | 'krabbi'
-export const FLOKKAR: [Flokkur, string][] = [['efnaskipti', 'Hormón og efnaskipti'], ['hjarta', 'Hjarta og æðar'], ['ondun', 'Öndun'], ['gigt', 'Gigt og liðir'], ['heili', 'Heili og taugar'], ['gedheilsa', 'Geðheilsa'], ['melting', 'Meltingarvegur'], ['nyru', 'Nýru og þvagfæri'], ['aexlun', 'Æxlunarfæri'], ['onaemi', 'Ónæmi og ofnæmi'], ['syking', 'Sýkingar'], ['krabbi', 'Krabbamein']]
+export const FLOKKAR: [Flokkur, string][] = [['efnaskipti', 'Hormón og efnaskipti'], ['hjarta', 'Hjarta, æðar og blóð'], ['ondun', 'Öndun'], ['gigt', 'Bein, liðir og vöðvar'], ['heili', 'Heili og taugar'], ['gedheilsa', 'Geðheilsa'], ['melting', 'Meltingarvegur'], ['nyru', 'Nýru og þvagfæri'], ['aexlun', 'Æxlunarfæri'], ['onaemi', 'Ónæmi og ofnæmi'], ['syking', 'Sýkingar'], ['krabbi', 'Krabbamein']]
 export interface Texti { h: string; x: string; b?: string; r?: string[] }
 export type Lykill = [string, string][]
 /** Sena úr vefir/<id>.tsx. */
@@ -18,6 +18,8 @@ export interface Maeling { h: string; x: string; b?: string; r?: string[]; heiti
 export interface Rannsoknir { h: string; x: string; b?: string; r?: string[]; lidir: { id: string; n: string; heil: string; x: string; b?: string; r?: string[]; s: number }[] }
 /** Skref í lyfinu sem sýnir hvar það grípur inn í. hlekkur er númer hlekks í kedja. */
 export interface Lyfjahlekkur { id: string; skref: string; hlekkur: number }
+/** Meðferð sem á ekki síðu í Lyfjunum. an og med eru stigin í framvindunni sem sjást án hennar og með henni. */
+export interface Inngrip { id: string; n: string; hlekkur: number; an: number; med: number; h: string; x: string; b?: string; r?: string[] }
 export interface Sjukdomur {
   id: string; n: string; flokkur: Flokkur; lina: string; litur: string; leit?: string
   /** Agnir í blóðinu á líkamanum. Sleppt þegar sjúkdómurinn berst ekki með blóði. */
@@ -30,6 +32,8 @@ export interface Sjukdomur {
   maeling: Maeling | Rannsoknir
   /** Keðja sjúkdómsins sem lyfin grípa inn í. */
   kedja: string[]; lyf: Lyfjahlekkur[]
+  /** Kemur í stað lyfjanna þegar ekkert lyf í safninu á við. Þá er lyf tómt. */
+  inngrip?: Inngrip[]
   spurn: Spurn[]
   /** Vísbendingar í leiknum, frá þeirri óljósustu að þeirri skýrustu. */
   visb: string[]
