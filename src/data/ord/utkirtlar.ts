@@ -1,0 +1,23 @@
+import { w } from './gerd'
+
+export default [
+  w('Vangakirtill', 'vangakirtill, vangakirtil, vangakirtli, vangakirtils, vangakirtillinn, vangakirtilinn, vangakirtlinum, vangakirtilsins, vangakirtlar, vangakirtla, vangakirtlarnir, vangakirtlana', 'Stærsti munnvatnskirtillinn. Hann liggur framan við eyrað og losar þunnt munnvatn með amýlasa.', 'Gr 911, 913; Gu 775'),
+  w('Kjálkabarðskirtill', 'kjálkabarðskirtill, kjálkabarðskirtil, kjálkabarðskirtli, kjálkabarðskirtils, kjálkabarðskirtillinn, kjálkabarðskirtilinn', 'Munnvatnskirtill undir kjálkanum. Hann losar bæði þunnt munnvatn og slím.', 'Gr 1103; Gu 775'),
+  w('Tungudalskirtill', 'tungudalskirtill, tungudalskirtil, tungudalskirtli, tungudalskirtils, tungudalskirtillinn, tungudalskirtilinn', 'Minnstur af stóru munnvatnskirtlunum. Hann liggur í munnbotninum og opnast með mörgum litlum göngum.', 'Gr 1103, 1104'),
+  w('Kirtilblaðra', 'kirtilblaðr:va', 'Kúla úr kirtilfrumum utan um lítið hol. Frumurnar losa vökva í holið og þaðan rennur hann út í gang.', 'Gu 775'),
+  w('Tárapíplur', 'tárapíplur, tárapíplurnar, tárapíplum, tárapíplunum', 'Tvær fínar pípur í augnkróknum. Þær leiða tárin í tárapokann.', 'Gr 932'),
+  w('Tárapoki', 'tárapok:ki', 'Lítill poki við augnkrókinn sem tekur við tárunum og hleypir þeim niður í nef.', 'Gr 932'),
+  w('Táragangur', 'táragangur, táragang, táragangi, táragangs, táragangurinn, táraganginn, táraganginum, táragangsins', 'Gangur úr tárapokanum niður í nefholið. Þess vegna rennur úr nefinu þegar þú grætur.', 'Gr 932; 286'),
+  w('Lýsósím', 'lýsósím:hk', 'Ensím í tárum og munnvatni sem ver okkur gegn bakteríum.', '286; Gu 776'),
+  w('Andlitstaug', 'andlitstaug, andlitstaugar, andlitstaugin, andlitstaugina, andlitstauginni, andlitstaugarinnar', 'Sjöunda heilataugin. Hún hreyfir andlitið og örvar tárakirtil og munnvatnskirtlana í munnbotninum.', 'Gr 912, 933, 1104'),
+  w('Tungu- og koktaug', 'tungu- og koktaug, tungu- og koktaugin, tungu- og koktaugina, tungu- og koktauginni', 'Níunda heilataugin. Hún ber meðal annars boð til vangakirtilsins.', 'Gr 912, 1104'),
+  w('Tyggjavöðvi', 'tyggjavöðvi, tyggjavöðva, tyggjavöðvann, tyggjavöðvanum, tyggjavöðvans, tyggjavöðvana, tyggjavöðvinn', 'Sterkur vöðvi í kinninni sem lokar munninum þegar þú bítur.', 'Gr 911'),
+  w('Geirvarta', 'geirvarta, geirvörtu, geirvartan, geirvörtuna, geirvörtunni, geirvörtunnar', 'Mjólkurgangarnir opnast hér. Taugaendar í henni nema þegar barnið sýgur.', 'Gr 139; Gu 1016'),
+  w('Vörtubaugur', 'vörtubaug, vörtubaugur, vörtubauginn, vörtubaugurinn, vörtubaugnum', 'Dökki hringurinn í húðinni utan um geirvörtuna.', 'Gr 139'),
+  w('Kirtilbleðlar', 'kirtilbleðlar, kirtilbleðlana, bleðlar, bleðlarnir, bleðlana, bleðlunum, bleðlanna', 'Klasar af mjólkurblöðrum í brjóstinu. Þeir þroskast á meðgöngu.', 'Gr 139; Gu 1014'),
+  w('Mjólkurgangar', 'mjólkurgangar, mjólkurganga, mjólkurgangarnir, mjólkurgangana, mjólkurgöngum, mjólkurgöngunum', 'Göng sem leiða mjólkina frá bleðlunum að geirvörtunni.', 'Gr 139', ['ramsay05'], ['Mjólkurgangur']),
+  w('Kasein', 'kasein:hk', 'Aðalpróteinið í mjólk. Það er meira af því í kúamjólk en brjóstamjólk.', 'Gu 1016'),
+  w('Heilkenni Sjögrens', 'heilkenni sjögrens', 'Sjálfsofnæmissjúkdómur þar sem ónæmiskerfið eyðir munnvatns- og tárakirtlum. Munnur og augu þorna.', 'Ro 131, 132'),
+  w('Pílókarpín', 'pílókarpín:hk', 'Lyf sem virkjar múskarínviðtaka. Það getur aukið munnvatn og tár.', 'RD 166'),
+  w('Hettusótt', 'hettusótt, hettusóttar, hettusóttin, hettusóttina, hettusóttinni', 'Veirusýking þar sem munnvatnskirtlar bólgna, mest vangakirtlarnir.', 'Ro 555'),
+]

@@ -47,7 +47,8 @@ the licence texts apply.
      stod-kupa, stod-leggur, stod-oxl, stod-rif, stod-vodvar, tharmar, vefir
    Líkön reiknuð út frá þeim / models derived from them:
      folk, holin, lifrin, loft, snid, sogaedar, hjartavöðvinn í / the heart muscle in
-     vefjakubbar, ytra eyrað í / the outer ear in eyra, maginn og skeifugörnin í / the stomach and duodenum in
+     vefjakubbar, ytra eyrað í / the outer ear in eyra,
+     utkirtlar nema vangakirtill og tyggjavöðvi / utkirtlar except the parotid gland and masseter, maginn og skeifugörnin í / the stomach and duodenum in
      src/magi/*.json, þarmarnir í / the intestines in src/tharmar/leid.json
      og leiðirnar í / and the paths in src/data/*.json sem fylgja
      þeim. Breytingarnar eru líka undir CC BY 4.0.

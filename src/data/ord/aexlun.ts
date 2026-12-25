@@ -22,7 +22,7 @@ export default [
   w('Prógestín', 'prógestín:hk', 'Efni sem líkir eftir prógesteróni. Það er til dæmis í getnaðarvarnartöflum.', 'Gu 1001'),
   w('Naflaslagæð', 'naflaslagæð:kv', 'Æð sem ber súrefnissnautt blóð frá fóstrinu til fylgjunnar.', 'Gu 1005, 1022'),
   w('Naflabláæð', 'naflabláæð:kv', 'Æð sem ber súrefnisríkt blóð frá fylgjunni til fóstursins.', 'Gu 1005, 1022'),
-  w('Broddur', 'næringarríkur broddur, broddmjólk', 'Fyrsta mjólkin eftir fæðingu. Hún er fitulítil en rík af próteini og mótefnum.', 'Gu 1014'),
+  w('Broddur', 'næringarríkur broddur, broddmjólk', 'Fyrsta mjólkin eftir fæðingu. Í henni er næstum engin fita en álíka mikið prótein og í mjólkinni síðar.', 'Gu 1014'),
   w('Vöðvaþekjufruma', 'vöðvaþekjufrum:va', 'Fruma utan um mjólkurblöðru. Hún kreistir mjólkina út þegar oxýtósín kemur.', 'Gu 906, 1014'),
   w('Fósturvísir', 'fósturvís:ur, fósturvísi', 'Það sem frjóvgaða eggið verður á fyrstu vikunum, áður en það heitir fóstur.', 'Gu 1005; 568'),
 ]

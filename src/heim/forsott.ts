@@ -9,6 +9,7 @@ export const SAEKJA: Record<string, Kafli> = {
   tharmar: () => import('../tharmar/Tharmarnir'),
   auga: () => import('../auga/Augad'),
   eyra: () => import('../eyra/Eyrad'),
+  utkirtlar: () => import('../utkirtlar/Utkirtlar'),
   hjarta: () => import('../hjarta/Hjarta'),
   blodras: () => import('../blodras/Blodras'),
   himna: () => import('../fruman/Himna'),
@@ -54,7 +55,7 @@ export const SAEKJA: Record<string, Kafli> = {
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar', 'eyru']
 const LIKON: Record<string, string[]> = {
   grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'], heilkenni: ['heili'],
-  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], magi: ['atlas', 'likami', 'heili', 'ondun', 'stod-heim', 'mark-omeprazol'], tharmar: ['likami', 'tharmar'], auga: ['auga', 'heili', 'sjonbraut'], eyra: ['eyra', 'heili', 'hofud'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], ofnaemi: ['ofnaemi', 'sjuk', 'vefjakubbar'], fruman: ['fruma'], vefir: ['vefjakubbar'],
+  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], magi: ['atlas', 'likami', 'heili', 'ondun', 'stod-heim', 'mark-omeprazol'], tharmar: ['likami', 'tharmar'], auga: ['auga', 'heili', 'sjonbraut'], eyra: ['eyra', 'heili', 'hofud'], utkirtlar: ['utkirtlar', 'hofud', 'brjost', 'heili'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], ofnaemi: ['ofnaemi', 'sjuk', 'vefjakubbar'], fruman: ['fruma'], vefir: ['vefjakubbar'],
   'stod-kraftur': ['stod-armur'],
   'stod-vodvar': ['stod-vodvar', 'stod-hond', 'stod-leggur', 'stod-heim'],
   'stod-sinar': ['stod-leggur', 'stod-vodvar', 'stod-hond', 'stod-heim'],

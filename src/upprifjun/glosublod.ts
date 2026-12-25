@@ -149,6 +149,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 676, 677', '**Bogagöngin** nema **breytingu á snúningi**. Vökvinn situr eftir og sveigir hlaupblöðkuna.'),
     p('Gu 674–676', '**Skjóða** og **posi** nema **halla** og **hröðun** með kalkkristöllum ofan á hárfrumum.'),
   ], ru: p('Gu 676, 677', 'Jafnvægisskynfærið nemur **breytingar**. Jafn hraði og jafn snúningur finnast ekki.') },
+  { k: 'utkirtlar', kj: 'Útkirtlar losa efni um gang. Kirtilblaðra býr vökvann til og gangurinn breytir honum á leiðinni út.', p: [
+    p('Gu 775', '**Vangakirtill** losar þunnt munnvatn með **amýlasa**. **Kjálkabarðs-** og **tungudalskirtill** losa líka **slím**.'),
+    p('Gu 775, 776', 'Gangurinn tekur **natríum** og **klóríð** til baka. Við **hratt rennsli** verður meira salt eftir.'),
+    p('Gr 912, 933, 1104', '**IX** örvar vangakirtil. **VII** örvar tárakirtil og kirtlana í munnbotninum en liggur líka **í gegnum** vangakirtilinn.'),
+    p('Gr 932', 'Tárin fara um **tárapíplur**, **tárapoka** og **táragang** niður í **nefhol**.'),
+    p('Gu 1014, 1015', '**Estrógen** þroskar ganga og **prógesterón** bleðla. Bæði **hamla mjólkinni** þar til fylgjan fæðist.'),
+    p('Gu 1015, 1016', '**Prólaktín** býr mjólkina til. **Oxýtósín** kreistir hana út með **vöðvaþekjufrumum**.'),
+    p('Ro 131, 132', '**Heilkenni Sjögrens**: eitilfrumur eyða tára- og munnvatnskirtlum. Augu og munnur **þorna**.'),
+  ], ru: p('Gr 912, 1104', '**Andlitstaugin** fer í gegnum vangakirtilinn en **örvar hann ekki**. Það gerir tungu- og koktaugin.') },
   { k: 'melting', kj: 'Matnum er sundrað þangað til bitarnir komast í gegnum þarmavegginn. Næstum allt það gerist í smáþörmum.', p: [
     p('Gu 789', 'Í munni byrjar **munnvatnsamýlasi** á sterkju og klýfur hana í maltósa og stuttar keðjur.'),
     p('Gu 777, 778', 'Í maga losa **veggfrumur** saltsýru og innri þátt, en **höfuðfrumur** pepsínógen. Sýran virkjar það í **pepsín**.'),
