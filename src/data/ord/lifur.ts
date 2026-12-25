@@ -8,7 +8,6 @@ export default [
   w('NAPQI', 'NAPQI', 'Hvarfgjarnt eiturefni sem verður til úr litlum hluta af parasetamóli. Glútaþíon gerir það óvirkt.', 'Go 473, 474'),
   w('Glútaþíon', 'glútaþíon:hk', 'Lítil sameind í frumunum sem grípur hvarfgjörn eiturefni áður en þau skemma prótein.', 'RD 735, 736'),
   w('NAC', 'NAC, N-asetýlsystein', 'Efni sem líkaminn notar til að búa til nýtt glútaþíon.', 'Go 473'),
-  w('Forlyf', 'forlyf:hk', 'Lyf sem er óvirkt þar til líkaminn breytir því í virka efnið.', 'RD 137'),
   w('Helmingunartími', 'helmingunartím:ki', 'Tíminn þar til helmingur lyfsins er horfinn úr blóðinu.', 'RD 146'),
   w('Fyrstu umferðar umbrot', 'fyrstu umferðar umbrot, fyrstu umferðar umbrotum', 'Lifrin eyðir hluta af lyfinu á leið þess frá þörmunum, áður en það kemst út í líkamann.', 'RD 136'),
   w('OH-hópur', 'OH-hóp:ur', 'Súrefni og vetni fast við sameind. Þar er hægt að festa fleira og hópurinn laðar að vatn.', 'RD 133'),
