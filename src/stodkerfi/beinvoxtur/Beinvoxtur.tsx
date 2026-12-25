@@ -11,6 +11,8 @@ import { KU, Kupa } from './Kupa'
 import { ME, Mergur } from './Mergur'
 import { nyPlata, PL, Plata } from './Plata'
 import { Vaxa, VX } from './Vaxa'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/beinvoxtur'
 import '../stod.css'
 
 type Ham = 'vaxa' | 'kupa' | 'mergur' | 'banki' | 'brot'
@@ -28,17 +30,25 @@ const timi = (d: number) => (d < 1 ? 'Rétt eftir brotið' : d < 14 ? `${Math.ro
 const Stika = ({ n, v, l }: { n: string; v: number; l: string }) => <div className="fordi"><span>{n}</span><i><b style={{ width: `${Math.min(100, v * 100)}%`, background: l }} /></i></div>
 
 export default function Beinvoxtur({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('vaxa'), [a, setA] = useState(45), [plata, setPlata] = useState(false), [gh, setGh] = useState(50), [kyn, setKyn] = useState(false), [fgfr, setFgfr] = useState(false)
+  const PS = useProfa<Ham>('vaxa', SPURN), { ham, setHam } = PS, [a, setA] = useState(45), [plata, setPlata] = useState(false), [gh, setGh] = useState(50), [kyn, setKyn] = useState(false), [fgfr, setFgfr] = useState(false)
   const [ka, setKa] = useState(31), [mot, setMot] = useState(false), [ar, setAr] = useState(25), [st, setSt] = useState({ kalk: 100, dvit: true, est: true, kirtlar: true })
   const [t, setT] = useState(0), [hreyf, setHreyf] = useState(false), [stig, setStig] = useState(false), [spilar, setSpilar] = useState(false)
   useTif(ham === 'banki' || (ham === 'vaxa' && plata) ? 300 : 0)
   const nyP = () => { nyPlata(); setKyn(false) }, nyB = () => { nullBanki(); setSt({ kalk: 100, dvit: true, est: true, kirtlar: true }) }
-  useEffect(() => { nyP(); setPlata(false); setGh(50); setFgfr(false); setMot(false); nyB(); setT(0); setHreyf(false); setStig(false); setSpilar(false) }, [ham]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { nyP(); setPlata(false); setGh(50); setFgfr(false); setMot(false); nyB(); setT(0); setHreyf(false); setStig(false); setSpilar(false) }, [ham, PS.T]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { VX.a = a / 100 }, [a]); useEffect(() => { PL.gh = gh / 100; PL.kyn = kyn ? 1 : 0; PL.fgfr = fgfr ? 1 : 0 }, [gh, kyn, fgfr])
   useEffect(() => { KU.a = ka / 100; KU.mot = mot ? 1 : 0 }, [ka, mot]); useEffect(() => { ME.ar = ar }, [ar])
   useEffect(() => { Object.assign(BA, { kalk: st.kalk / 100, dvit: st.dvit ? 1 : 0.15, est: st.est ? 1 : 0, kirtlar: st.kirtlar ? 1 : 0 }) }, [st])
   useEffect(() => { GR.d = dagar(t); GR.hreyfing = hreyf ? 1 : 0; GR.stig = stig ? 1 : 0 }, [t, hreyf, stig])
   useEffect(() => { if (!spilar) return; const id = setInterval(() => setT((x) => { if (x >= 100) { setSpilar(false); return 100 } return Math.min(100, x + 0.5) }), 60); return () => clearInterval(id) }, [spilar])
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h, x) => {
+    if (h === 'vaxa') { if (Number.isNaN(parseInt(x))) { setPlata(true); setKyn(x === 'kyn'); setFgfr(x === 'fgfr') } else setA(+x) }
+    if (h === 'kupa') { setMot(x === 'mot'); setKa(x === 'mot' ? 31 : +x) }
+    if (h === 'mergur') setAr(+x)
+    if (h === 'banki') setSt({ kalk: x === 'kalk' ? 10 : 100, dvit: true, est: x !== 'est', kirtlar: x !== 'kirtlar' })
+    if (h === 'brot') { setT(x === 'hreyf' ? 64 : x === 'stig' ? 38 : +x); setHreyf(x === 'hreyf'); setStig(x === 'stig') }
+  })
 
   const vaxaVal = <div className="valkostir i-rod"><button type="button" aria-pressed={!plata} onClick={() => setPlata(false)}>Allt beinið</button><button type="button" aria-pressed={plata} onClick={() => { nyP(); setPlata(true) }}>Inn í vaxtarplötuna</button></div>
   const lokud = PL.H < 0.03
@@ -117,7 +127,7 @@ export default function Beinvoxtur({ heim }: { heim: () => void }) {
     <Mal className="smatt">Tímarnir og styrkurinn eru einfölduð. Brot gróa mishratt og hægar í gömlu eða veiku beini. Hjá börnum brotnar skaftið oft bara öðrum megin, eins og grænn kvistur. <H b="Ro 773; Gr 16" /></Mal>
   </>
   return (
-    <Leiksvid titill="Vöxtur og viðgerð" heim={heim} ham={ham} hamir={[['vaxa', 'Brjósk verður bein'], ['kupa', 'Höfuð nýbura'], ['mergur', 'Rauði mergurinn'], ['banki', 'Kalkbankinn'], ['brot', 'Beinbrot']]} onHam={setHam} lykill={`${ham}${plata ? 'p' : ''}`} blad={{ vaxa, kupa, mergur, banki, brot }[ham]}
+    <Leiksvid titill="Vöxtur og viðgerð" heim={heim} ham={PS.flipi} hamir={[['vaxa', 'Brjósk verður bein'], ['kupa', 'Höfuð nýbura'], ['mergur', 'Rauði mergurinn'], ['banki', 'Kalkbankinn'], ['brot', 'Beinbrot'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : `${ham}${plata ? 'p' : ''}`} blad={PS.blad ?? { vaxa, kupa, mergur, banki, brot }[ham]}
       nidri={ham === 'banki' ? <Sagarit rodir={[{ saga: () => BA.saga, litur: '#e8fbff' }]} bil={[1.1, 3]} linur={[{ v: 2.4, t: 'Eðlilegt, 2,4 mmól/L', litur: '#8fd08a' }, { v: 1.5, t: 'Krampar byrja', litur: '#ff7a4a' }]} eining={(v) => tala(v, 2)} nafn="Kalk í blóði" /> : undefined}>
       {ham === 'vaxa' ? (plata ? <Strigi key="p" horn={PLA} hlidrun={0.12} ljomi={0.3} lysing="Vaxtarplata í nærmynd með súlum af brjóskfrumum"><Plata /></Strigi> : <Strigi key="v" horn={VAX} hlidrun={0.12} ljomi={0.3} lysing="Lærleggur sem breytist úr brjóski í bein"><Suspense fallback={null}><Vaxa /></Suspense></Strigi>)
         : ham === 'kupa' ? <Strigi key="k" horn={KUP} hlidrun={0.12} ljomi={0.3} lysing="Höfuðkúpa sem vex frá fóstri til fullorðins með höfuðmótum og saumum"><Suspense fallback={null}><Kupa /></Suspense></Strigi>

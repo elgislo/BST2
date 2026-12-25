@@ -6,6 +6,8 @@ import { LO, Logun, type Bein } from './Logun'
 import { BP, nyttBein, Prof, stifni, togthol } from './Prof'
 import { Hals, nullRO, RO, Rorid, stifn, thol, WO } from './Rorid'
 import { TH, Thattur } from './Thattur'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/beinvefur'
 import '../stod.css'
 
 type Ham = 'prof' | 'ror' | 'alag' | 'thattur' | 'logun'
@@ -26,15 +28,23 @@ const BEIN: { k: Bein; n: string; h: string; t: string; b: string }[] = [
 ]
 
 export default function Beinvefur({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('prof'), [k, setK] = useState(100), [c, setC] = useState(100), [P, setP] = useState(0), [brot, setBrot] = useState(false)
+  const PS = useProfa<Ham>('prof', SPURN), { ham, setHam } = PS, [k, setK] = useState(100), [c, setC] = useState(100), [P, setP] = useState(0), [brot, setBrot] = useState(false)
   const [hol, setHol] = useState(55), [Q, setQ] = useState(40), [af, setAf] = useState<[boolean, boolean]>([false, false])
   const [alag, setAlag] = useState(50), [litir, setLitir] = useState(false), [ut, setUt] = useState(0), [bein, setBein] = useState<Bein>('laerleggur'), [sk, setSk] = useState(0)
   const nytt = () => { nyttBein(); setBrot(false); setP(0) }, nyttR = () => { nullRO(); setAf([false, false]); setQ(0) }
-  useEffect(() => { nytt(); nullRO(); setAf([false, false]); setQ(40); setUt(ham === 'thattur' ? 45 : 0); setSk(ham === 'logun' ? 70 : 0) }, [ham]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { nytt(); nullRO(); setAf([false, false]); setQ(40); setUt(ham === 'thattur' ? 45 : 0); setSk(ham === 'logun' ? 70 : 0) }, [ham, PS.T]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { BP.k = k / 100; BP.c = c / 100; if (!brot) BP.P = P / 100 }, [k, c, P, brot])
   useEffect(() => { RO.h = hol / 100; RO.P = Q / 100 }, [hol, Q])
   useEffect(() => { WO.alag = alag / 100; WO.litir = litir ? 1 : 0 }, [alag, litir])
   useEffect(() => { TH.ut = ut / 100 }, [ut]); useEffect(() => { LO.skurd = sk / 100 }, [sk])
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h, x) => {
+    if (h === 'prof') { setK(x === 'kalk' ? 20 : 100); setC(x === 'koll' ? 15 : x === 'heilt' ? 90 : 100); setP(x === 'kalk' ? 60 : 100) }
+    if (h === 'ror') { setHol(55); setQ(90) }
+    if (h === 'alag') setAlag(+x)
+    if (h === 'thattur') setUt(+x)
+    if (h === 'logun') setBein(x as Bein)
+  })
   const beygja = Math.min(1.5, (0.13 * P) / 100 / stifni(k / 100)) / 0.13
 
   const prof = <>
@@ -90,7 +100,7 @@ export default function Beinvefur({ heim }: { heim: () => void }) {
     <Mal className="smatt">Beinin eru ekki í sömu stærð innbyrðis. Um 80% af beinagrindinni er þétt bein og 20% frauðbein. <H b="114" /></Mal>
   </>
   return (
-    <Leiksvid titill="Beinvefur" heim={heim} ham={ham} hamir={[['prof', 'Kalk og kollagen'], ['ror', 'Af hverju holt?'], ['alag', 'Sniðið að álagi'], ['thattur', 'Inn í beinið'], ['logun', 'Lögun beina']]} onHam={setHam} lykill={ham} blad={{ prof, ror, alag: alagBlad, thattur, logun }[ham]}>
+    <Leiksvid titill="Beinvefur" heim={heim} ham={PS.flipi} hamir={[['prof', 'Kalk og kollagen'], ['ror', 'Af hverju holt?'], ['alag', 'Sniðið að álagi'], ['thattur', 'Inn í beinið'], ['logun', 'Lögun beina'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : ham} blad={PS.blad ?? { prof, ror, alag: alagBlad, thattur, logun }[ham]}>
       {ham === 'prof' ? <Strigi key="p" horn={PROF} hlidrun={0.12} ljomi={0.3} lysing="Lærleggur í beygjuprófi með lóðum"><Suspense fallback={null}><Prof rofna={() => setBrot(true)} /></Suspense></Strigi>
         : ham === 'ror' ? <Strigi key="r" horn={ROR} hlidrun={0.12} ljomi={0.3} lysing="Gegnheil stöng og holt rör undir sama þunga"><Rorid h={hol / 100} rofna={(i) => setAf((a) => (i ? [a[0], true] : [true, a[1]]))} /></Strigi>
           : ham === 'alag' ? <Strigi key="a" horn={HALS} hlidrun={0.12} ljomi={0.3} lysing="Skorinn lærleggsháls með beinbjálkum"><Suspense fallback={null}><Hals /></Suspense></Strigi>

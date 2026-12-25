@@ -10,6 +10,8 @@ import { HRE, Hreyfing } from './Hreyfing'
 import { SI, Sina } from './Sina'
 import { SV, Svampur } from './Svampur'
 import { TH, Thrir } from './Thrir'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/lidir'
 import '../stod.css'
 
 type Ham = 'thrir' | 'svampur' | 'sex' | 'hreyf' | 'sina'
@@ -50,13 +52,13 @@ function stada(h: number, l: Lidur, v: number): Stada {
 const munur = (a: Stada, b: Stada) => { let d = 0; for (const n of Object.keys(a) as (keyof Stada)[]) { const x = [a[n]].flat(), y = [b[n]].flat(); x.forEach((v, i) => { d = Math.max(d, Math.abs(v - y[i])) }) } return d }
 
 export default function Lidir({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('thrir'), [kr, setKr] = useState(0)
+  const PS = useProfa<Ham>('thrir', SPURN), { ham, setHam } = PS, [kr, setKr] = useState(0)
   const [thungi, setThungi] = useState(0), [ganga, setGanga] = useState(false), [gag, setGag] = useState(true)
   const [gerd, setGerd] = useState<Gerd>('hjor'), [v, setV] = useState<P3>([0, 0, 0]), [laest, setLaest] = useState(-1)
   const [h, setH] = useState(0), [l, setL] = useState<Lidur>('oxl'), [hv, setHv] = useState(0), [mark, setMark] = useState<{ h: number; l: Lidur; v: number } | null>(null), [stig, setStig] = useState(0), [nadi, setNadi] = useState(false)
   const [tog, setTog] = useState(0), [bond, setBond] = useState(true), [bolga, setBolga] = useState(false), sidast = useRef(-1)
   useTif(ham === 'svampur' || ham === 'sina' ? 160 : 0)
-  useEffect(() => { setKr(0); setThungi(0); setGanga(false); setGag(true); setV([0, 0, 0]); setHv(0); setMark(null); setNadi(false); setStig(0); setTog(0); setBond(true); setBolga(false) }, [ham])
+  useEffect(() => { setKr(0); setThungi(0); setGanga(false); setGag(true); setV([0, 0, 0]); setHv(0); setMark(null); setNadi(false); setStig(0); setTog(0); setBond(true); setBolga(false) }, [ham, PS.T])
   useEffect(() => { TH.kraftur = kr / 100 }, [kr])
   useEffect(() => { SV.thungi = thungi / 100; SV.ganga = ganga ? 1 : 0; SV.gag = gag ? 1 : 0 }, [thungi, ganga, gag])
   useEffect(() => { LI.v = v.map((x) => x / 100) as P3 }, [v])
@@ -68,6 +70,14 @@ export default function Lidir({ heim }: { heim: () => void }) {
     if (m && !nadi && munur(s, m) < 0.16) { setNadi(true); setStig((x) => x + 1) }
   }, [h, l, hv, mark, nadi])
   useEffect(() => { SI.tog = tog / 100; SI.bond = bond ? 1 : 0; SI.bolga = bolga ? 1 : 0 }, [tog, bond, bolga])
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h2, x, y, z) => {
+    if (h2 === 'thrir') setKr(70)
+    if (h2 === 'svampur') { setGanga(x === 'ganga'); setGag(x !== 'gag'); if (x === 'gag') setThungi(60) }
+    if (h2 === 'sex') setGerd(x as Gerd)
+    if (h2 === 'hreyf') { setH(+x); setL(y as Lidur); setHv(+z) }
+    if (h2 === 'sina') { setTog(65); setBond(x !== 'bond'); setBolga(x === 'bolga') }
+  })
   const nyrSkuggi = () => {
     let a = 0; do a = Math.floor(Math.random() * HREYF.length); while (a === sidast.current); sidast.current = a
     const L = HREYF[a].lidir, b = L[Math.floor(Math.random() * L.length)], ein = (a === 0 && (b === 'olnbogi' || b === 'hne' || b === 'mjodm')) || (a === 1 && b === 'oxl'), s = ein || Math.random() > 0.4 ? 1 : -1
@@ -131,7 +141,7 @@ export default function Lidir({ heim }: { heim: () => void }) {
   </>
   const LY: Record<Ham, string> = { thrir: 'Höfuðkúpa, hryggjarliðir og olnbogi undir sama krafti', svampur: 'Þversnið af lið þar sem brjósk þjappast saman', sex: `${G.n} með hreyfiásum`, hreyf: 'Beinagrind sem hreyfir vinstri handlegg og fótlegg', sina: 'Fingur með beygisin í slíðri' }
   return (
-    <Leiksvid titill="Liðir og brjósk" heim={heim} ham={ham} hamir={[['thrir', 'Þrjár gerðir'], ['svampur', 'Brjósksvampur'], ['sex', 'Sex liðir'], ['hreyf', 'Hreyfingar'], ['sina', 'Sinar í slíðri']]} onHam={setHam} lykill={`${ham}${ham === 'sex' ? gerd : ''}`} blad={{ thrir, svampur, sex, hreyf, sina }[ham]}>
+    <Leiksvid titill="Liðir og brjósk" heim={heim} ham={PS.flipi} hamir={[['thrir', 'Þrjár gerðir'], ['svampur', 'Brjósksvampur'], ['sex', 'Sex liðir'], ['hreyf', 'Hreyfingar'], ['sina', 'Sinar í slíðri'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : `${ham}${ham === 'sex' ? gerd : ''}`} blad={PS.blad ?? { thrir, svampur, sex, hreyf, sina }[ham]}>
       <Strigi key={ham} horn={HORN[ham]} hlidrun={0.12} ljomi={0.3} lysing={LY[ham]}><Suspense fallback={null}>{{ thrir: <Thrir />, svampur: <Svampur />, sex: <Asar key={gerd} gerd={gerd} />, hreyf: <Hreyfing />, sina: <Sina /> }[ham]}</Suspense></Strigi>
     </Leiksvid>
   )

@@ -12,6 +12,8 @@ import { Laeristognun, LENGST, MSMAX, Okklatognun, RIFNAR, SVAR, TO, halli, leng
 import { SPURNINGAR, stokka } from './leikur'
 import { TAUGNOFN, VOD, type Svaedi } from './gogn'
 import { LITIR } from './efni'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/vodvar'
 import '../stod.css'
 import './vodvar.css'
 
@@ -28,18 +30,19 @@ const TOGHORN: Record<'laeri' | 'okkli', Horn> = { laeri: { fra: [3.1, -0.15, -3
 const Taug = ({ k }: { k: Vodvi }) => { const t = VOD[k].t; return t ? <>{TAUGNOFN[t][0]} <i>({TAUGNOFN[t][1]})</i></> : <>Engin, þetta er bandvefur</> }
 
 export default function Vodvar({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('hreyf'), [i, setI] = useState(0), [bil, setBil] = useState(-1), [f, setF] = useState(0), [gengur, setGengur] = useState(true), [allir, setAllir] = useState(false), sledi = useRef<HTMLInputElement>(null)
+  const PS = useProfa<Ham>('hreyf', SPURN), { ham, setHam } = PS, [i, setI] = useState(0), [bil, setBil] = useState(-1), [f, setF] = useState(0), [gengur, setGengur] = useState(true), [allir, setAllir] = useState(false), sledi = useRef<HTMLInputElement>(null)
   const [lag, setLag] = useState(0), [sv, setSv] = useState(0), [valinn, setValinn] = useState<Vodvi | null>(null), [flett, setFlett] = useState<Vodvi[]>([])
   const [ta, setTa] = useState(0), [slitin, setSlitin] = useState(false), [bo, setBo] = useState(0)
   const [rod, setRod] = useState<number[]>(() => stokka()), [nr, setNr] = useState(0), [stig, setStig] = useState(0), [svar, setSvar] = useState<{ k: Vodvi; rett: boolean } | null>(null)
   const [tog, setTog] = useState<'laeri' | 'okkli'>('laeri'), [rif, setRif] = useState(0), [spennt, setSpennt] = useState(false)
   useEffect(() => { TO.rif = rif / 100; if (!rif) TO.gengur = true }, [rif]); useEffect(() => { TO.spennt = spennt; TO.ms = 0; TO.gengur = true }, [spennt, tog, ham]); useEffect(() => { if (ham !== 'tognun') setRif(0) }, [ham])
   useEffect(() => { HR.gengur = gengur }, [gengur])
-  useEffect(() => { setGengur(true); setBil(-1); setF(0) }, [i, ham])
+  useEffect(() => { if (PS.profa) return; setGengur(true); setBil(-1); setF(0) }, [i, ham, PS.profa])
   const h = HREYFINGAR[i], B = bil >= 0 ? h.bilanir[bil] : null, F = h.fasar[Math.min(f, h.fasar.length - 1)]
   const onFasi = useCallback((x: number) => setF(x), [])
   // Skoðun: flettu lögum og einstökum vöðvum burt.
   useEffect(() => {
+    if (PS.profa) { VO.smella = null; return }
     if (ham === 'taug' || ham === 'bolur') { VO.smella = (k) => { if (k) skoda(k) }; return }
     if (ham === 'leikur') return
     if (ham === 'hreyf') { VO.smella = (k) => { if (k) skoda(k) }; return }
@@ -47,7 +50,16 @@ export default function Vodvar({ heim }: { heim: () => void }) {
     sya((k) => (k === valinn ? 1 : VOD[k].lag < lag || flett.includes(k) || (v && VOD[k].lag < v.lag && (VOD[k].sv === v.sv || SKYLD[v.sv]?.includes(VOD[k].sv))) ? 0 : 1)); deyfa((k) => (valinn && k !== valinn ? 0.82 : 0))
     VO.valinn = valinn ? NR[valinn] : -1; VO.fest = valinn
     VO.smella = (k) => setValinn(k)
-  }, [ham, lag, valinn, flett])
+  }, [ham, lag, valinn, flett, PS.profa])
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h2, x, y) => {
+    const nr = (L: { id: string }[]) => Math.max(0, L.findIndex((m) => m.id === x))
+    setValinn(null); setAllir(false)
+    if (h2 === 'hreyf') { setI(nr(HREYFINGAR)); setBil(y ? +y : -1); setF(0); setGengur(true) }
+    if (h2 === 'taug') { setTa(nr(TAUGAR)); setSlitin(true) }
+    if (h2 === 'bolur') setBo(nr(BOLUR))
+    if (h2 === 'tognun') { setTog(x as 'laeri' | 'okkli'); setSpennt(false); setRif(x === 'okkli' ? 60 : 0) }
+  })
   const skoda = (k: Vodvi) => { setFlett([]); setLag(0); setValinn(k); const s = SVAEDI.findIndex((x) => x.sv[0] === VOD[k].sv); setSv(s > 0 ? s : 0); setHam('skoda') }
   const sp = SPURNINGAR[rod[nr % rod.length]]
   const svara = useCallback((k: Vodvi, hl: 0 | 1) => setSvar((x) => { if (x?.rett) return x; const rett = sp.rett.some((r) => r.k === k && (r.hl === 'b' || (r.hl === 'v') === (hl === 0) || !sp.hlid)); if (rett && !x) setStig((n) => n + 1); return { k, rett } }), [sp])
@@ -117,7 +129,7 @@ export default function Vodvar({ heim }: { heim: () => void }) {
     {flett.length > 0 && <div className="takkar"><button type="button" onClick={() => setFlett([])}>Setja {flett.length === 1 ? 'vöðvann' : `${flett.length} vöðva`} aftur á</button></div>}
   </>
   return (
-    <Leiksvid titill="Vöðvarnir" heim={heim} ham={ham} hamir={[['hreyf', 'Hreyfingar'], ['skoda', 'Flettu þeim af'], ['taug', 'Taugarnar'], ['bolur', 'Bolur og öndun'], ['tognun', 'Tognun'], ['leikur', 'Finndu togið']]} onHam={(x) => { setHam(x); setValinn(null); setSlitin(false) }} lykill={`${ham}${{ hreyf: h.id + bil, skoda: valinn ?? lag, taug: T.id + slitin, bolur: Bo.id, tognun: tog + spennt, leikur: nr }[ham]}`} blad={{ hreyf, skoda: skodun, taug, bolur, tognun, leikur }[ham]}>
+    <Leiksvid titill="Vöðvarnir" heim={heim} ham={PS.flipi} hamir={[['hreyf', 'Hreyfingar'], ['skoda', 'Flettu þeim af'], ['taug', 'Taugarnar'], ['bolur', 'Bolur og öndun'], ['tognun', 'Tognun'], ['leikur', 'Finndu togið'], ['profa', 'Prófa mig']]} onHam={(x) => { setHam(x); setValinn(null); setSlitin(false) }} lykill={PS.profa ? 'profa' : `${ham}${{ hreyf: h.id + bil, skoda: valinn ?? lag, taug: T.id + slitin, bolur: Bo.id, tognun: tog + spennt, leikur: nr }[ham]}`} blad={PS.blad ?? { hreyf, skoda: skodun, taug, bolur, tognun, leikur }[ham]}>
       <Strigi key={ham === 'tognun' ? tog : ham} horn={horn} hlidrun={0.12} ljomi={0.28} lysing={{ hreyf: `Beinagrind sem hreyfir sig: ${h.n}. Vöðvarnir sem vinna lýsast.`, skoda: 'Líkami með öllum vöðvum sem hægt er að fletta burt', taug: `${T.n} frá mænu og út í vöðvana. ${slitin ? T.nl : ''}`, bolur: `Bolurinn: ${Bo.n}`, tognun: tog === 'laeri' ? 'Hlaupandi beinagrind með vöðvana aftan á lærinu' : 'Ökkli séður utan frá með þremur liðböndum', leikur: 'Líkami sem endurtekur eina hreyfingu' }[ham]}><Suspense fallback={null}>
         {ham === 'hreyf' ? <Hreyfisena i={i} bilun={bil} allir={allir} onFasi={onFasi} sledi={sledi} merki={[]} /> : ham === 'taug' ? <Atridasena a={T} slitin={slitin} /> : ham === 'bolur' ? <Atridasena a={Bo} slitin={false} /> : ham === 'tognun' ? tog === 'laeri' ? <Laeristognun /> : <Okklatognun /> : ham === 'leikur' ? <Leiksena i={sp.i} bil={sp.bil} synt={!!svar?.rett} onSmella={svara} /> : <Skodun merki={valinn} />}
       </Suspense></Strigi>

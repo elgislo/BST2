@@ -55,7 +55,7 @@ function Hluti({ n, g, valid, daufur, u, virkt, onVelja }: { n: string; g: THREE
 }
 
 /** Beinagrind og vöðvar á forsíðunni. Skurður rennur þvert yfir líkamann þegar skipt er um lag. */
-export default function Stodgrind({ synt, lag, valid, onVelja }: { synt: boolean; lag: Lag; valid: string[]; onVelja: (n: string, heiti: string) => void }) {
+export default function Stodgrind({ synt, lag, valid, nofn = true, onVelja }: { nofn?: boolean; synt: boolean; lag: Lag; valid: string[]; onVelja: (n: string, heiti: string) => void }) {
   const { scene } = useLikanskra('./models/stod-heim.glb'), hopur = useRef<THREE.Group>(null)
   const g = useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene])
   const u = useMemo<Skurdur>(() => ({ skil: { value: 4.2 }, haed: { value: NIDRI } }), [])
@@ -67,5 +67,5 @@ export default function Stodgrind({ synt, lag, valid, onVelja }: { synt: boolean
     if (!synt || u.haed.value > 2 || rolegt) u.skil.value += rolegt ? d : Math.sign(d) * Math.min(Math.abs(d), t * (1.5 + Math.abs(d) * 2.2))
     if (hopur.current) hopur.current.visible = u.haed.value > NIDRI + 0.1
   })
-  return <group ref={hopur}>{NOFN.filter((n) => g[n]).map((n) => <Hluti key={n} n={n} g={g[n]} valid={valid.includes(n)} daufur={valid.length > 0 && !valid.includes(n)} u={u} virkt={synt} onVelja={onVelja} />)}</group>
+  return <group ref={hopur}>{NOFN.filter((n) => g[n]).map((n) => <Hluti key={n} n={n} g={g[n]} valid={valid.includes(n)} daufur={valid.length > 0 && !valid.includes(n)} u={u} virkt={synt && nofn} onVelja={onVelja} />)}</group>
 }

@@ -10,6 +10,8 @@ import { LIT, SA, Sarkomer, spenna, SPENNUFERILL } from './Sarkomer'
 import { EC, ecSkref, naest, nullEC, Tenging, type Bilun } from './Tenging'
 import { Haushringur, HS, naestaSkref, nullHaus } from './Haus'
 import { Kippir, KP, nullKippir } from './Kippir'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/samdrattur'
 import '../stod.css'
 
 type Ham = 'inn' | 'bod' | 'haus' | 'lengd' | 'tidni'
@@ -44,7 +46,7 @@ const HAUS: { h: string; t: string; b: string }[] = [
   { h: 'ATP klofnar', t: 'Orkan fer í að rétta hausinn upp aftur, eins og þegar gormur er spenntur. ADP og fosfat sitja áfram í honum.', b: 'Gu 76' },
   { h: 'Tilbúinn aftur', t: 'Hausinn er spenntur og leitar að næsta festistað, nær Z-línunni en síðast.', b: 'Gu 76' },
 ]
-const L2: Horn = { fra: [2, 1.9, 17.5], a: [0.35, -0.1, 0] }, BODH: Horn = { fra: [2.4, 1.9, 16.2], a: [0.1, 0.15, 0] }, HAUSH: Horn = { fra: [1.4, 1, 13.4], a: [0.2, 0.1, 0] }
+const L2: Horn = { fra: [2, 1.9, 17.5], a: [0.35, -0.1, 0] }, L2LANGT: Horn = { fra: [2, 2.2, 22.5], a: [0.1, -0.1, 0] }, BODH: Horn = { fra: [2.4, 1.9, 16.2], a: [0.1, 0.15, 0] }, HAUSH: Horn = { fra: [1.4, 1, 13.4], a: [0.2, 0.1, 0] }
 const tala = (x: number, n = 1) => x.toFixed(n).replace('.', ',')
 
 function lengdartexti(L: number): [string, string, string] {
@@ -61,15 +63,25 @@ function tidnitexti(hz: number): [string, string, string] {
 }
 
 export default function Samdrattur({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('inn'), [stig, setStig] = useState(0), [stytt, setStytt] = useState(false)
+  const PS = useProfa<Ham>('inn', SPURN), { ham, setHam } = PS, [stig, setStig] = useState(0), [stytt, setStytt] = useState(false)
   const [bilun, setBilun] = useState<Bilun>('heilt'), [L, setL] = useState(2.1), [hz, setHz] = useState(5), [ca, setCa] = useState(true), [atp, setAtp] = useState(true), [spila, setSpila] = useState(true)
   useTif(ham === 'bod' || ham === 'haus' ? 100 : 0)
   useEffect(() => {
     if (ham === 'inn') { SA.mL = stig === 4 && stytt ? 1.9 : 2.6; SA.mVirkni = stig === 4 && stytt ? 1 : 0 }
     if (ham === 'lengd') { SA.mL = L; SA.mVirkni = 1 }
   }, [ham, stig, stytt, L])
-  useEffect(() => { if (ham === 'bod') { EC.saga = []; nullEC(bilun) } if (ham === 'haus') { nullHaus(); setCa(true); setAtp(true); setSpila(true) } if (ham === 'tidni') nullKippir() }, [ham])
+  useEffect(() => { if (ham === 'bod') { EC.saga = []; nullEC(bilun) } if (ham === 'haus') { nullHaus(); setCa(true); setAtp(true); setSpila(true) } if (ham === 'tidni') nullKippir() }, [ham, PS.T])
   useEffect(() => { KP.hz = hz }, [hz])
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h, x, y) => {
+    if (h === 'inn') { setStig(+x); setStytt(y === 'stytt') }
+    if (h === 'bod') { setBilun(x as Bilun); nullEC(x as Bilun) }
+    if (h === 'haus' && x === 'atp') { HS.mAtp = false; HS.spila = true; HS.mark = -1; setAtp(false) }
+    // Fyrst án kalsíums, svo kemur það og trópómýósínið færist frá.
+    if (h === 'haus' && x === 'ca') { HS.mCa = false; setCa(false); const id = setTimeout(() => { HS.mCa = true; setCa(true) }, 2600); return () => clearTimeout(id) }
+    if (h === 'lengd') setL(+x)
+    if (h === 'tidni') setHz(+x)
+  })
   const S = STIG[stig], e = ecSkref(), E = ECSKREF[e], stodvad = !EC.beint && !naest(bilun) && EC.t > 3.9
   const h = HAUS[HS.skref], rig = !atp && HS.atp < 0.3
   const blad = ham === 'inn' ? (
@@ -101,13 +113,13 @@ export default function Samdrattur({ heim }: { heim: () => void }) {
         <div className="valkostir i-rod">{([[4, 'Kippir'], [16, 'Samlagning'], [45, 'Stífkrampi']] as const).map(([k, n]) => <button key={k} type="button" aria-pressed={hz === k} onClick={() => setHz(k)}>{n}</button>)}</div>
         <Mal className="smatt">Sýnt á fjórðungshraða. Kippurinn hér er um 0,1 s. Í augnvöðva tekur hann innan við 1/50 úr sekúndu en um 1/5 í sólavöðva, svo tíðnin sem þarf er misjöfn. <H b="Gu 79" /></Mal></>) })()
   return (
-    <Leiksvid titill="Vöðvasamdráttur" heim={heim} ham={ham} hamir={[['inn', 'Inn í vöðvann'], ['bod', 'Frá taug til vöðva'], ['haus', 'Mýósínhausinn'], ['lengd', 'Lengd og kraftur'], ['tidni', 'Tíðni boða']]} onHam={setHam} lykill={ham + (ham === 'inn' ? stig : '')} blad={blad}
+    <Leiksvid titill="Vöðvasamdráttur" heim={heim} ham={PS.flipi} hamir={[['inn', 'Inn í vöðvann'], ['bod', 'Frá taug til vöðva'], ['haus', 'Mýósínhausinn'], ['lengd', 'Lengd og kraftur'], ['tidni', 'Tíðni boða'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : ham + (ham === 'inn' ? stig : '')} blad={PS.blad ?? blad}
       nidri={ham === 'bod' ? <Sagarit key="e" nafn="Himnuspenna vöðvaþráðarins við endaplötuna" bil={[-95, 45]} rodir={[{ saga: () => EC.saga, litur: '#fdeee9' }]} linur={[{ v: -60, t: 'Þröskuldur', litur: '#ffc45a' }, { v: -85, t: 'Hvíld −85 mV', litur: '#a98e8a' }]} eining={(v) => `${v > 0 ? '+' : '−'}${Math.abs(Math.round(v))} mV`} />
         : ham === 'tidni' ? <Sagarit key="k" nafn="Kraftur og kalsíum yfir tíma" bil={[-0.12, 1.08]} rodir={[{ saga: () => KP.saga, litur: '#ff9ac8' }, { saga: () => KP.sagaCa, litur: LIT.ca }]} linur={[{ v: 1, t: 'Mesti kraftur', litur: '#ffc45a' }]} eining={(v) => `${Math.round(Math.max(0, v) * 100)}%`} /> : undefined}>
       {ham === 'inn' ? <Strigi key="i" horn={INN_HORN[stig]} hlidrun={0.1} min={0.09} max={30} ljomi={0.3} lysing="Vöðvi sem opnast inn í knippi, þráð, vöðvatrefil og sarkómer"><InnISarkomer stig={stig} /></Strigi>
         : ham === 'bod' ? <Strigi key="b" horn={BODH} hlidrun={0.1} ljomi={0.35} lysing="Taugavöðvamót, T-pípla, frymisnet og vöðvatreflar í sneið"><Tenging bilun={bilun} /></Strigi>
           : ham === 'haus' ? <Strigi key="h" horn={HAUSH} hlidrun={0.12} ljomi={0.35} lysing="Mýósínhausar sem ganga eftir aktínþræði"><Haushringur /></Strigi>
-            : <Strigi key="s" horn={matchMedia('(max-width: 760px)').matches ? { fra: [0, 0.5, 31], a: [0, -3.2, 0] } : L2} hlidrun={0.12} ljomi={0.3} lysing="Sarkómer með aktíni, mýósíni og títíni">{ham === 'tidni' && <Kippir />}<Sarkomer /></Strigi>}
+            : <Strigi key="s" horn={matchMedia('(max-width: 760px)').matches ? { fra: [0, 0.5, 31], a: [0, -3.2, 0] } : ham === 'lengd' && L > 3 ? L2LANGT : L2} hlidrun={0.12} ljomi={0.3} lysing="Sarkómer með aktíni, mýósíni og títíni">{ham === 'tidni' && <Kippir />}<Sarkomer /></Strigi>}
     </Leiksvid>
   )
 }

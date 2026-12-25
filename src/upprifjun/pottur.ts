@@ -21,6 +21,7 @@ import { SPURN as ensim } from '../melting/spurnensim'
 import { SPURN as nyrun } from '../nyru/spurn'
 import { SPURN as ondun } from '../ondun/spurn'
 import { SPURN as sjukdomar } from '../sjukdomar/spurn'
+import { SPURN_STOD } from '../stodkerfi/spurn'
 import { SPURN as sogaedar } from '../sogaedar/spurn'
 import { SPURN as taugar } from '../taugar/spurn'
 import { SPURN as vefir } from '../vefir/gogn'
@@ -28,7 +29,7 @@ import { SPURN as varnir } from '../vornir/spurn'
 import { HEILKENNI } from '../heilkenni/skra'
 import { RASKANIR } from '../raskanir/skra'
 import { HORMON } from '../hormon/gogn'
-import { ALLIR_KAFLAR } from '../heim/kaflar'
+import { ALLIR_KAFLAR, STODKAFLAR } from '../heim/kaflar'
 
 const val = <T,>(a: T[], n: number, ut: T) => { const u: T[] = [], b = a.filter((x) => x !== ut); while (u.length < n && b.length) u.push(b.splice(Math.floor(Math.random() * b.length), 1)[0]); return u }
 /** Spurningar um hormónin eru búnar til úr gögnum kaflans. */
@@ -37,9 +38,12 @@ export const hormonaspurn = (): Spurn[] => { const K = [...new Set(HORMON.map((x
   { q: `Hvað gerir ${h.n}?`, o: [h.gerir, ...val(G, 3, h.gerir)], x: `${h.n} kemur úr: ${k.n.toLowerCase()}.`, b: h.b },
 ]) }
 export interface Pottspurn extends Spurn { k: string }
-const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, sogaedar, ondun, taugar, heili, auga, eyra, utkirtlar, melting, magi, tharmar, lifur, bris, nyrun, aexlun, kirtlar: hormonaspurn(), ensim, varnir, jafnvaegi, sjukdomar, raskanir: RASKANIR.flatMap((s) => s.spurn), heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir }
+const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, sogaedar, ondun, taugar, heili, auga, eyra, utkirtlar, melting, magi, tharmar, lifur, bris, nyrun, aexlun, kirtlar: hormonaspurn(), ensim, varnir, jafnvaegi, sjukdomar, raskanir: RASKANIR.flatMap((s) => s.spurn), heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir, ...SPURN_STOD }
 export const POTTUR: Pottspurn[] = Object.entries(SAFN).flatMap(([k, s]) => s.map(({ q, o, x, b, r }) => ({ q, o, x, b, r, k })))
 export const PKAFLAR = Object.keys(SAFN)
+export const erStod = (k: string) => k.startsWith('stod-')
+/** Svæðin á líkamanum sem lýsast þegar spurt er úr stoðkerfinu. */
+export const svaediKafla = (k: string) => STODKAFLAR.flatMap((f) => f.k).find((x) => x.slod === k)?.hluti ?? []
 export const nafnKafla = (k: string) => ALLIR_KAFLAR.find((x) => x.slod === k)?.nafn ?? k
 export const LIFKAFLA: Record<string, string> = { hjarta: 'hjarta', blodras: 'osaed', blodid: 'beinmergur', sogaedar: 'milta', ondun: 'lungu', taugar: 'maena', heili: 'heili', auga: 'augu', eyra: 'eyru', utkirtlar: 'munnvatn', melting: 'magi', magi: 'magi', tharmar: 'dausgorn', lifur: 'lifur', bris: 'bris', nyrun: 'nyru', aexlun: 'leg', kirtlar: 'heiladingull', ensim: 'bris', varnir: 'hostarkirtill', jafnvaegi: 'hjarta', sjukdomar: 'berkjur', raskanir: 'heili', heilkenni: 'heili', lyf: 'heili' }
 

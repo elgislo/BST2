@@ -9,6 +9,8 @@ import { aflAf, HL, hlutar, klukka, nyttHlaup, VEGIR } from './hlaup'
 import { IDKUN, MOS, Mosaik, nullTH, TH, Tveir } from './Thraedir'
 import { OLIT, Vel } from './Vel'
 import { Voxtur, VX, type Saga } from './Voxtur'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/orka'
 import '../stod.css'
 
 type Ham = 'hlaup' | 'gerdir' | 'threyta' | 'voxtur'
@@ -31,13 +33,13 @@ const haldkr = (s: number) => 1 / (1 + Math.exp((s - 55) / 13))
 const Fordi = ({ nafn, v, litur }: { nafn: string; v: number; litur: string }) => <div className="fordi"><span>{nafn}</span><i><b style={{ width: `${Math.round(v * 100)}%`, background: litur }} /></i></div>
 
 export default function Orka({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('hlaup'), [veg, setVeg] = useState(0), [hr, setHr] = useState<number>(VEGIR[0].v), [met, setMet] = useState<Record<number, number>>({})
+  const PS = useProfa<Ham>('hlaup', SPURN), { ham, setHam } = PS, [veg, setVeg] = useState(0), [hr, setHr] = useState<number>(VEGIR[0].v), [met, setMet] = useState<Record<number, number>>({})
   const [syn, setSyn] = useState<'tveir' | 'folk'>('tveir'), [vinna, setVinna] = useState(false), [idk, setIdk] = useState(2)
   const [thr, setThr] = useState<Thr>('sprettur'), [min, setMin] = useState(0), [mat, setMat] = useState(1), [lmin, setLmin] = useState(0), [sek, setSek] = useState(0)
   const [saga, setSaga] = useState<Saga>('thjalfun'), [vik, setVik] = useState(0), [dag, setDag] = useState(0), [man, setMan] = useState(0)
   useTif(ham === 'hlaup' || (ham === 'gerdir' && vinna) ? 110 : 0)
   const nullstilla = (i: number) => Object.assign(HL, nyttHlaup(), { m: VEGIR[i].m, x: VEGIR[i].x })
-  useEffect(() => { nullstilla(ham === 'hlaup' ? veg : 0); nullTH(); setVinna(false) }, [ham]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { nullstilla(ham === 'hlaup' ? veg : 0); nullTH(); setVinna(false) }, [ham, PS.T]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { HL.vm = hr }, [hr])
   useEffect(() => { TH.vinna = vinna }, [vinna])
   useEffect(() => { MOS.hlutf = IDKUN[idk][1] }, [idk])
@@ -57,6 +59,13 @@ export default function Orka({ heim }: { heim: () => void }) {
   useEffect(() => { if (HL.buinn && !(met[veg] <= HL.t)) setMet((m) => ({ ...m, [veg]: HL.t })) })
   const velja = (i: number) => { setVeg(i); setHr(VEGIR[i].v); nullstilla(i); HL.vm = VEGIR[i].v }
   const afStad = () => { nullstilla(veg); HL.vm = hr; HL.gangur = true }
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h2, x) => {
+    if (h2 === 'hlaup') { velja(+x); HL.gangur = true }
+    if (h2 === 'gerdir') { setSyn('tveir'); setVinna(true) }
+    if (h2 === 'threyta') { setThr(x as Thr); if (x === 'sprettur') setMin(3); if (x === 'lang') { setMat(1); setLmin(125) } if (x === 'halda') setSek(60) }
+    if (h2 === 'voxtur') { setSaga(x as Saga); if (x === 'thjalfun') setVik(8); if (x === 'gifs') setDag(14); if (x === 'taug') setMan(22) }
+  })
 
   const h = hlutar(HL), tomt = HL.gk <= 0.011, dett = HL.gangur && HL.t > 6 && HL.v < Math.min(7.5, HL.vm) * 0.93, mest = HL.p > HL.g && HL.p > HL.a ? 0 : HL.g > HL.a ? 1 : 2
   const hlaupBlad = <>
@@ -137,7 +146,7 @@ export default function Orka({ heim }: { heim: () => void }) {
   </>
   const rodVel = useMemo(() => [{ saga: () => HL.saga[0], litur: OLIT.p }, { saga: () => HL.saga[1], litur: OLIT.g }, { saga: () => HL.saga[2], litur: OLIT.a }], [])
   return (
-    <Leiksvid titill="Orka og þjálfun" heim={heim} ham={ham} hamir={[['hlaup', 'Hlaupið'], ['gerdir', 'Þráðagerðir'], ['threyta', 'Af hverju stopparðu?'], ['voxtur', 'Þjálfun og gifs']]} onHam={setHam} lykill={ham} blad={{ hlaup: hlaupBlad, gerdir: gerBlad, threyta: thrBlad, voxtur: voxBlad }[ham]}
+    <Leiksvid titill="Orka og þjálfun" heim={heim} ham={PS.flipi} hamir={[['hlaup', 'Hlaupið'], ['gerdir', 'Þráðagerðir'], ['threyta', 'Af hverju stopparðu?'], ['voxtur', 'Þjálfun og gifs'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : ham} blad={PS.blad ?? { hlaup: hlaupBlad, gerdir: gerBlad, threyta: thrBlad, voxtur: voxBlad }[ham]}
       nidri={ham === 'hlaup' ? <Sagarit key="h" nafn="Afl leiðanna þriggja" bil={[-0.1, Math.max(1.3, Math.min(4.2, aflAf(hr) * 1.1))]} rodir={rodVel} linur={[{ v: Math.min(4.05, aflAf(hr)) * 0.98, t: 'Kreatínfosfat', litur: OLIT.p }, { v: Math.min(4.05, aflAf(hr)) * 0.5, t: 'Sykur án O₂', litur: OLIT.g }, { v: 0, t: 'Með súrefni', litur: OLIT.a }]} eining={() => ''} />
         : ham === 'gerdir' && syn === 'tveir' ? <Sagarit key="t" nafn="Kraftur þráðanna tveggja" bil={[-0.05, 1.08]} rodir={[{ saga: () => TH.sK, litur: '#ffb7a0' }, { saga: () => TH.sH, litur: '#e0485a' }]} linur={[{ v: 1, t: 'Hraður', litur: '#ffb7a0' }, { v: 0.5, t: 'Hægur', litur: '#e0485a' }]} eining={() => ''} /> : undefined}>
       {ham === 'hlaup' || ham === 'threyta' ? <Strigi key={ham} horn={VEL} hlidrun={0.13} ljomi={0.35} lysing="Þrjár leiðir til að búa til ATP inni í vöðvaþræði"><Vel sjalf={ham === 'hlaup'} /></Strigi>

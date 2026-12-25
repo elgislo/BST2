@@ -13,6 +13,8 @@ import { HORN, MAL } from './mal'
 import { nyttSlen, SL, Slen, type Slengerd } from './Slen'
 import { nyttOI, OI, Stokk, type Kollagen } from './Stokk'
 import { BT, FLEST, heillHryggur, reynir, Thynning } from './Thynning'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/sjukdomar'
 import '../stod.css'
 
 type Ham = 'bein' | 'lidir' | 'vodvar' | 'gata'
@@ -29,7 +31,7 @@ const SLE: [Slengerd, string][] = [['heilt', 'Heilbrigt'], ['slen', 'Vöðvaslen
 const stokka = <T,>(L: T[]) => { const A = [...L]; for (let i = A.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [A[i], A[j]] = [A[j], A[i]] } return A }
 
 export default function Bregst({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('bein'), [be, setBe] = useState<Beinham>('thynning'), [vd, setVd] = useState<Vodvaham>('dys')
+  const PS = useProfa<Ham>('bein', SPURN), { ham, setHam } = PS, [be, setBe] = useState<Beinham>('thynning'), [vd, setVd] = useState<Vodvaham>('dys')
   const [ald, setAld] = useState(35), [kona, setKona] = useState(true), [forskot, setForskot] = useState(false)
   const [dv, setDv] = useState(100), [man, setMan] = useState(0), [barn, setBarn] = useState(true)
   const [kg, setKg] = useState<Kollagen>('heilt'), [haed, setHaed] = useState(40)
@@ -41,7 +43,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
   const M = nr < rod.length ? rod[nr] : null, kostir = useMemo(() => (M ? stokka([M.rett, ...Object.keys(M.rangt)]) : []), [M])
   const nyttMal = (i: number) => { setNr(i); setGert([]); setRangt([]); setLeyst(false); setHeilt(false); setNalaegt(null) }
   // Senur kaflans deila ástandi með þrautinni svo hver flipi stillir sitt upp á nýtt.
-  useEffect(() => { heillHryggur(); nyttOI(); nyDys(); nyttSlen(); setUpp(false); setLyf(false); if (ham === 'gata') M?.byrja() }, [ham, M])
+  useEffect(() => { heillHryggur(); nyttOI(); nyDys(); nyttSlen(); setUpp(false); setLyf(false); if (ham === 'gata') M?.byrja() }, [ham, M, PS.T])
   useEffect(() => { if (ham !== 'bein') return; BT.massi = massi(ald, kona) * (forskot ? 1.1 : 1) }, [ham, ald, kona, forskot])
   useEffect(() => { if (ham !== 'bein') return; KR.skortur = 1 - dv / 100; KR.timi = man / 24; KR.barn = barn }, [ham, dv, man, barn])
   useEffect(() => { if (ham !== 'bein') return; nyttOI(); OI.gerd = kg }, [ham, kg, be])
@@ -51,7 +53,25 @@ export default function Bregst({ heim }: { heim: () => void }) {
   useEffect(() => { DY.ald = ar }, [ar])
   useEffect(() => { if (ham !== 'vodvar') return; nyttSlen(); setUpp(false); SL.gerd = sl }, [ham, sl])
   useEffect(() => { if (ham === 'vodvar') { SL.lyf = lyf; SL.upp = upp } }, [ham, lyf, upp])
-  useEffect(() => { const f = ham === 'gata' && !leyst; document.body.classList.toggle('leyna-merki', f); return () => document.body.classList.remove('leyna-merki') }, [ham, leyst])
+  useEffect(() => {
+    if (ham !== 'gata' || leyst) return
+    document.body.classList.add('leyna-merki'); return () => document.body.classList.remove('leyna-merki')
+  }, [ham, leyst])
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h, x) => {
+    const seinna = (f: () => void) => { const id = setTimeout(f, 700); return () => clearTimeout(id) }
+    if (h === 'bein') {
+      if (x === 'thynning' || x === 'brot') { setBe('thynning'); setAld(75); setKona(true); setForskot(false); if (x === 'brot') return seinna(() => { BT.lyfta++ }) }
+      else if (x === 'krom' || x === 'meyra') { setBe('krom'); setBarn(x === 'krom'); setDv(0); setMan(24) }
+      else { setBe('stokk'); setKg(x as Kollagen); setHaed(75); return seinna(() => { OI.sleppa++ }) }
+    }
+    if (h === 'lidir') { setGi(x as Gerd); setGt(90) }
+    if (h === 'vodvar') {
+      if (x === 'slen' || x === 'le') { setVd('slen'); setSl(x); setLyf(false); return seinna(() => setUpp(true)) }
+      setVd('dys'); setSyni(x === 'syni'); setAr(12); setDy(x === 'becker' ? 'becker' : 'duchenne')
+      if (x !== 'syni') return seinna(() => { DY.eftir += 4 })
+    }
+  })
 
   const m0 = massi(ald, kona) * (forskot ? 1.1 : 1)
   const thynning = <>
@@ -156,7 +176,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
   const lysing = ham === 'gata' ? M?.lysing ?? 'Hryggur' : ham === 'bein' ? { thynning: 'Hryggur og frauðbein sem gisnar', krom: 'Fótleggir og bjálki úr beini', stokk: 'Lærleggur undir lóði og kollagen' }[be] : ham === 'lidir' ? 'Hendur eða fótur með merktum liðum' : vd === 'dys' ? 'Himna vöðvaþráðar með dystrófíni' : 'Augu og vöðvaþræðir'
   const slenrit = (ham === 'vodvar' && vd === 'slen') || (ham === 'gata' && M?.id === 'slen')
   return (
-    <Leiksvid titill="Stoðkerfið bregst" heim={heim} ham={ham} hamir={[['bein', 'Bein'], ['lidir', 'Liðir'], ['vodvar', 'Vöðvar'], ['gata', 'Hvað bilaði?']]} onHam={setHam} lykill={lykill} blad={{ bein, lidir, vodvar, gata }[ham]}
+    <Leiksvid titill="Stoðkerfið bregst" heim={heim} ham={PS.flipi} hamir={[['bein', 'Bein'], ['lidir', 'Liðir'], ['vodvar', 'Vöðvar'], ['gata', 'Hvað bilaði?'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : lykill} blad={PS.blad ?? { bein, lidir, vodvar, gata }[ham]}
       nidri={slenrit ? <Sagarit key="s" nafn="Endaplötuspenna miðað við þröskuld" bil={[0, 3.3]} rodir={[{ saga: () => SL.saga, litur: '#c4b6ff' }]} linur={[{ v: 1, t: 'Þröskuldur', litur: '#ffc45a' }]} eining={(v) => `${v.toFixed(1).replace('.', ',')}×`} /> : undefined}>
       <Strigi key={ham === 'gata' ? `g${M?.id}` : ham === 'bein' ? be : ham === 'vodvar' ? vd + syni : ham} horn={horn} hlidrun={0.12} ljomi={0.3} lysing={lysing}><Suspense fallback={null}>
         {ham === 'gata' ? M?.sena() ?? <Thynning /> : ham === 'bein' ? { thynning: <Thynning />, krom: <Beinkrom />, stokk: <Stokk /> }[be] : ham === 'lidir' ? <Hendur /> : vd === 'dys' ? (syni ? <Vodvasyni /> : <Dystrofin />) : <Slen />}

@@ -8,6 +8,8 @@ import { RE, Rettisin, type Fingurmein } from './Rettisin'
 import { Gripsena, Hlaupasena, Meinsena, SE, grip, slokkvaRetta } from './Senur'
 import { MEIN } from './mein'
 import { HRADAR, orka, type Hradi } from './skref'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/sinar'
 import '../stod.css'
 
 type Ham = 'bygging' | 'gormur' | 'grip' | 'retti' | 'mein'
@@ -28,9 +30,17 @@ const FINGUR: { id: Fingurmein; hn: string; n: string; t: React.ReactNode }[] = 
 ]
 
 export default function Sinar({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('bygging'), [e, setE] = useState(0), [hr, setHr] = useState<Hradi>('skokk'), [haegt, setHaegt] = useState(true), [ulnl, setUlnl] = useState(20), [kreppa, setKreppa] = useState(false), [slokkt, setSlokkt] = useState(false), [fi, setFi] = useState(0), [kr, setKr] = useState(0), [me, setMe] = useState(0), [sjuk, setSjuk] = useState(false)
+  const PS = useProfa<Ham>('bygging', SPURN), { ham, setHam } = PS, [e, setE] = useState(0), [hr, setHr] = useState<Hradi>('skokk'), [haegt, setHaegt] = useState(true), [ulnl, setUlnl] = useState(20), [kreppa, setKreppa] = useState(false), [slokkt, setSlokkt] = useState(false), [fi, setFi] = useState(0), [kr, setKr] = useState(0), [me, setMe] = useState(0), [sjuk, setSjuk] = useState(false)
   useEffect(() => { BY.e = e }, [e]); useEffect(() => { SE.haegt = haegt }, [haegt]); useEffect(() => { SE.ulnl = ulnl }, [ulnl]); useEffect(() => { SE.kreppa = kreppa ? 1 : 0 }, [kreppa, ham]); useEffect(() => { if (ham === 'grip') slokkvaRetta(slokkt) }, [slokkt, ham])
   useEffect(() => { RE.mein = FINGUR[fi].id; RE.kreppt = kr / 100 }, [fi, kr]); useEffect(() => { SE.sjuk = sjuk }, [sjuk, me, ham])
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h2, x) => {
+    setSjuk(h2 === 'mein'); setKreppa(h2 === 'grip'); setSlokkt(false)
+    if (h2 === 'bygging') setE(+x)
+    if (h2 === 'grip') setUlnl(+x)
+    if (h2 === 'retti') { setFi(FINGUR.findIndex((m) => m.id === x)); setKr(0) }
+    if (h2 === 'mein') setMe(MEIN.findIndex((m) => m.id === x))
+  })
   const h = HRADAR[hr], F = FINGUR[fi], M = MEIN[me]
   const bygging = <>
     <h2>{e < 0.4 ? 'Þræðirnir liggja í bylgjum' : e < SLETT ? 'Bylgjurnar réttast' : 'Nú berst togið í beinið'}</h2>
@@ -79,7 +89,7 @@ export default function Sinar({ heim }: { heim: () => void }) {
   </>
   const LY: Record<Ham, string> = { bygging: 'Hásin séð aftan frá með bylgjóttum þráðum á milli vöðva og hælbeins', gormur: `Beinagrind á ferð með gorm utan um hásinina: ${h.n}`, grip: 'Framhandleggur og hönd sem kreppir hnefa', retti: `Vísifingur með réttisin: ${F.n}`, mein: sjuk ? M.ns : M.n }
   return (
-    <Leiksvid titill="Sinar" heim={heim} ham={ham} hamir={[['bygging', 'Úr vöðva í bein'], ['gormur', 'Hásinin'], ['grip', 'Gripið'], ['retti', 'Réttisinin'], ['mein', 'Þegar sin gefur sig']]} onHam={(x) => { setHam(x); setSjuk(false); setKreppa(false); setSlokkt(false) }} lykill={`${ham}${{ bygging: '', gormur: hr, grip: `${slokkt}${ulnl < -8}`, retti: F.id, mein: M.id + sjuk }[ham]}`} blad={{ bygging, gormur, grip: gripblad, retti, mein }[ham]}>
+    <Leiksvid titill="Sinar" heim={heim} ham={PS.flipi} hamir={[['bygging', 'Úr vöðva í bein'], ['gormur', 'Hásinin'], ['grip', 'Gripið'], ['retti', 'Réttisinin'], ['mein', 'Þegar sin gefur sig'], ['profa', 'Prófa mig']]} onHam={(x) => { setHam(x); setSjuk(false); setKreppa(false); setSlokkt(false) }} lykill={PS.profa ? 'profa' : `${ham}${{ bygging: '', gormur: hr, grip: `${slokkt}${ulnl < -8}`, retti: F.id, mein: M.id + sjuk }[ham]}`} blad={PS.blad ?? { bygging, gormur, grip: gripblad, retti, mein }[ham]}>
       <Strigi key={ham} horn={simahorn(ham === 'mein' ? M.horn : HORN[ham])} hlidrun={0.12} ljomi={ham === 'retti' ? 0.12 : 0.3} lysing={LY[ham]}><Suspense fallback={null}>
         {ham === 'bygging' ? <Bylgjur /> : ham === 'gormur' ? <Hlaupasena h={hr} /> : ham === 'grip' ? <Gripsena /> : ham === 'retti' ? <Rettisin /> : <Meinsena i={me} />}
       </Suspense></Strigi>

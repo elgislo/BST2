@@ -9,6 +9,8 @@ import { SU, Hryggur } from './Hryggur'
 import { KJ, Kjalki } from './Kjalki'
 import { MJ, Mjodm } from './Mjodm'
 import { OND, Rif } from './Rif'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/beinagrind'
 import '../stod.css'
 
 type Ham = 'as' | 'hryggur' | 'rif' | 'kjalki' | 'mjodm' | 'fotur'
@@ -37,7 +39,7 @@ const tala = (x: number, n = 1) => x.toFixed(n).replace('.', ',')
 const aldur = (a: number) => (a < 28 ? 'Fóstur' : a < 38 ? 'Nýfætt barn' : a < 56 ? 'Heldur höfði' : a < 74 ? 'Situr' : a < 92 ? 'Stendur og gengur' : 'Fullorðinn')
 
 export default function Beinagrind({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('as')
+  const PS = useProfa<Ham>('as', SPURN), { ham, setHam } = PS
   const [sundur, setSundur] = useState(0), [val, setVal] = useState<Svaedi | ''>('')
   const [ald, setAld] = useState(100), [lag, setLag] = useState<'' | 'beint' | 'skekkja' | 'kryppa' | 'fetta'>('')
   const [hl, setHl] = useState<'allt' | 'pumpa' | 'fata'>('allt'), [inn, setInn] = useState(-1)
@@ -47,13 +49,22 @@ export default function Beinagrind({ heim }: { heim: () => void }) {
   useTif(ham === 'as' ? 0 : 160)
   useEffect(() => {
     setSundur(0); setVal(''); setAld(100); setLag(''); setHl('allt'); setInn(-1); setOp(0); setKj({ lom: false, tyggja: false, bita: false, glaer: false }); setKyn(0); setMj({ sitja: false, brot: false }); setFae(-1); setAlag(35); setFo({ flatur: false, fell: true, hlaup: false }); SU.topp = 0
-  }, [ham])
+  }, [ham, PS.T])
   useEffect(() => { AS.sundur = sundur / 100; AS.valid = val }, [sundur, val])
   useEffect(() => { SU.ald = ald / 100; for (const k of ['beint', 'skekkja', 'kryppa', 'fetta'] as const) SU[k] = lag === k ? 1 : 0; SU.topp = 0 }, [ald, lag])
   useEffect(() => { OND.inn = inn < 0 ? -1 : inn / 100; OND.hlutur = hl }, [inn, hl])
   useEffect(() => { KJ.op = op / 100; KJ.lom = kj.lom ? 1 : 0; KJ.tyggja = kj.tyggja ? 1 : 0; KJ.bita = kj.bita ? 1 : 0; KJ.glaer = kj.glaer ? 1 : 0 }, [op, kj])
   useEffect(() => { MJ.kyn = kyn / 100; MJ.sitja = mj.sitja ? 1 : 0; MJ.brot = mj.brot ? 1 : 0; MJ.faeding = fae < 0 ? -1 : fae / 100 }, [kyn, mj, fae])
   useEffect(() => { FO.alag = alag / 100; FO.flatur = fo.flatur ? 1 : 0; FO.fell = fo.fell ? 1 : 0; FO.hlaup = fo.hlaup ? 1 : 0 }, [alag, fo])
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h, x) => {
+    if (h === 'as') setVal(x as Svaedi)
+    if (h === 'hryggur') { if (+x) setAld(+x); else setLag(x as 'skekkja' | 'fetta') }
+    if (h === 'rif') setHl(x as 'allt' | 'pumpa')
+    if (h === 'kjalki') { setOp(80); setKj({ lom: x === 'lom', tyggja: false, bita: false, glaer: x === 'opna' }) }
+    if (h === 'mjodm') { setKyn(100); setMj({ sitja: x === 'sitja', brot: x === 'brot' }) }
+    if (h === 'fotur') setAlag(80)
+  })
 
   const u = val ? UM[val] : null
   const as = <>
@@ -134,7 +145,7 @@ export default function Beinagrind({ heim }: { heim: () => void }) {
   </>
   const LY: Record<Ham, string> = { as: 'Beinagrind þar sem ásinn og útlimirnir eru í tveimur litum', hryggur: 'Hryggur með mjaðmagrind og höfuðkúpu séð frá hlið', rif: 'Brjóstkassi sem andar', kjalki: 'Höfuðkúpa með kjálka sem opnast og lokast', mjodm: 'Mjaðmagrind með leið þungans', fotur: 'Fótur með boga sem gefur eftir undir þunga' }
   return (
-    <Leiksvid titill="Burðargrindin" heim={heim} ham={ham} hamir={[['as', 'Ás og útlimir'], ['hryggur', 'Hryggur'], ['rif', 'Rif'], ['kjalki', 'Kjálki'], ['mjodm', 'Mjaðmagrind'], ['fotur', 'Fótbogi']]} onHam={setHam} lykill={ham} blad={{ as, hryggur, rif, kjalki, mjodm, fotur }[ham]}>
+    <Leiksvid titill="Burðargrindin" heim={heim} ham={PS.flipi} hamir={[['as', 'Ás og útlimir'], ['hryggur', 'Hryggur'], ['rif', 'Rif'], ['kjalki', 'Kjálki'], ['mjodm', 'Mjaðmagrind'], ['fotur', 'Fótbogi'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : ham} blad={PS.blad ?? { as, hryggur, rif, kjalki, mjodm, fotur }[ham]}>
       <Strigi key={ham} horn={HORN[ham]} hlidrun={0.12} ljomi={0.3} lysing={LY[ham]}><Suspense fallback={null}>{{ as: <As onVal={(s) => setVal((x) => (x === s ? '' : s))} />, hryggur: <Hryggur />, rif: <Rif />, kjalki: <Kjalki />, mjodm: <Mjodm />, fotur: <Fotur /> }[ham]}</Suspense></Strigi>
     </Leiksvid>
   )

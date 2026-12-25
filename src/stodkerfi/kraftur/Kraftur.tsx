@@ -10,6 +10,8 @@ import { Einingar, HE, nullHE, STAERD, virkar } from './Einingar'
 import { G3, Gerdir, nullG3, type Gerd } from './Gerdir'
 import { kippa, Nemar, NLIT, nullSK, SK } from './Nemar'
 import { Treflar, TR } from './Treflar'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/kraftur'
 import '../stod.css'
 
 type Ham = 'stong' | 'hradi' | 'einingar' | 'nemar' | 'gerdir'
@@ -39,17 +41,25 @@ const GERDIR: Record<Exclude<Gerd, 'allar'>, { h: string; t: string; b: string }
 }
 
 export default function Kraftur({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('stong'), [phi, setPhi] = useState(90), [lod, setLod] = useState(5), [upp, setUpp] = useState(false)
+  const PS = useProfa<Ham>('stong', SPURN), { ham, setHam } = PS, [phi, setPhi] = useState(90), [lod, setLod] = useState(5), [upp, setUpp] = useState(false)
   const [P, setP] = useState(0.5), [a, setA] = useState(1), [inn, setInn] = useState(false), [rep, setRep] = useState(0), [aftur, setAftur] = useState(false)
   const [drif, setDrif] = useState(0.12), [takt, setTakt] = useState(false), [teyg, setTeyg] = useState(0), [alfa, setAlfa] = useState(0), [gamma, setGamma] = useState(true), [gerd, setGerd] = useState<Gerd>('allar'), [hz, setHz] = useState(1)
   useTif(ham === 'hradi' || ham === 'nemar' || ham === 'einingar' ? 120 : 0)
-  useEffect(() => { AR.sjalf = ham === 'hradi'; AR.bid = 0; if (ham === 'stong') AR.mPhi = phi; if (ham === 'einingar') nullHE(); if (ham === 'nemar') { nullSK(); setTeyg(0); setAlfa(0) } if (ham === 'gerdir') nullG3() }, [ham])
+  useEffect(() => { AR.sjalf = ham === 'hradi'; AR.bid = 0; if (ham === 'stong') AR.mPhi = phi; if (ham === 'einingar') nullHE(); if (ham === 'nemar') { nullSK(); setTeyg(0); setAlfa(0) } if (ham === 'gerdir') nullG3() }, [ham, PS.T])
   useEffect(() => { AR.mPhi = phi; AR.lod = lod; AR.upp = upp }, [phi, lod, upp])
   useEffect(() => { AR.P = P; AR.a = a }, [P, a])
   useEffect(() => { TR.m = (rep / 70) * (aftur ? 0.3 : 1) }, [rep, aftur])
   useEffect(() => { HE.drif = drif; HE.takt = takt }, [drif, takt])
   useEffect(() => { SK.mTeyg = teyg; SK.mAlfa = alfa; SK.gamma = gamma }, [teyg, alfa, gamma])
   useEffect(() => { G3.hz = hz }, [hz])
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h, x) => {
+    if (h === 'stong') { setPhi(90); setLod(5); setUpp(x === 'upp') }
+    if (h === 'hradi') { setInn(x === 'spe'); setAftur(false); setA(1); if (x === 'spe') setRep(70); else setP(+x) }
+    if (h === 'einingar') { setTakt(false); setDrif(+x) }
+    if (h === 'nemar') { setGamma(x !== 'gamma'); setAlfa(x === 'alfa' ? 1 : x === 'gamma' ? 0.7 : 0); if (x === 'kipp') { const id = setTimeout(kippa, 900); return () => clearTimeout(id) } }
+    if (h === 'gerdir') { setGerd(x as Gerd); setHz(x === 'hjarta' ? 20 : 1) }
+  })
   const ferill = useMemo(() => FERILL.map(([x, y]) => [x, y * a] as [number, number]), [a])
   const F = togkraftur(phi, lod, upp), rV = armarVodva(phi, upp), rL = armurLods(phi)
 
@@ -121,7 +131,7 @@ export default function Kraftur({ heim }: { heim: () => void }) {
     {gerd === 'allar' && <Mal className="smatt">Rauntími. Hjartað og slétti vöðvinn eru ert með rafskauti hér, en í líkamanum stjórna þau sér að miklu leyti sjálf.</Mal>}
   </>
   return (
-    <Leiksvid titill="Kraftur" heim={heim} ham={ham} hamir={[['stong', 'Vogarstöngin'], ['hradi', 'Lyfta og síga'], ['einingar', 'Hreyfieiningar'], ['nemar', 'Nemar í vöðva og sin'], ['gerdir', 'Þrjár vöðvagerðir']]} onHam={setHam} lykill={ham} blad={{ stong, hradi: hradiBlad, einingar: einBlad, nemar: nemBlad, gerdir: gerBlad }[ham]}
+    <Leiksvid titill="Kraftur" heim={heim} ham={PS.flipi} hamir={[['stong', 'Vogarstöngin'], ['hradi', 'Lyfta og síga'], ['einingar', 'Hreyfieiningar'], ['nemar', 'Nemar í vöðva og sin'], ['gerdir', 'Þrjár vöðvagerðir'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : ham} blad={PS.blad ?? { stong, hradi: hradiBlad, einingar: einBlad, nemar: nemBlad, gerdir: gerBlad }[ham]}
       nidri={ham === 'einingar' ? <Sagarit key="e" nafn="Kraftur vöðvans yfir tíma" bil={[-0.04, 1]} rodir={[{ saga: () => HE.saga, litur: '#ff9ac8' }]} linur={[{ v: 0, t: 'Slakur', litur: '#a98e8a' }]} eining={(x) => `${Math.round(x * 100)}%`} />
         : ham === 'nemar' ? <Sagarit key="n" nafn="Taugaboð frá Ia, II og Ib" bil={[-0.1, 3.8]} rodir={[{ saga: () => SK.saga[0], litur: NLIT.ia }, { saga: () => SK.saga[1], litur: NLIT.ii }, { saga: () => SK.saga[2], litur: NLIT.ib }]} linur={[{ v: 2.7, t: 'Ia: lengd, hraði', litur: NLIT.ia }, { v: 1.35, t: 'II: lengd', litur: NLIT.ii }, { v: 0, t: 'Ib: spenna', litur: NLIT.ib }]} eining={() => ''} />
           : ham === 'gerdir' ? <Sagarit key="g" nafn="Samdráttur vöðvagerðanna þriggja" bil={[-0.05, 1.05]} rodir={[...(gerd === 'allar' || gerd === 'beina' ? [{ saga: () => G3.sB, litur: '#ff9ac8' }] : []), ...(gerd === 'allar' || gerd === 'hjarta' ? [{ saga: () => G3.sH, litur: '#ffc45a' }] : []), ...(gerd === 'allar' || gerd === 'slettur' ? [{ saga: () => G3.sS, litur: '#8fd0ff' }] : [])]} linur={gerd === 'allar' ? [{ v: 0.95, t: 'Beinagrindar', litur: '#ff9ac8' }, { v: 0.5, t: 'Hjarta', litur: '#ffc45a' }, { v: 0.05, t: 'Sléttur', litur: '#8fd0ff' }] : []} eining={gerd === 'allar' ? () => '' : (x) => `${Math.round(Math.max(0, x) * 100)}%`} /> : undefined}>

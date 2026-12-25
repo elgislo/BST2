@@ -7,6 +7,8 @@ import { GI, Gigt, type Gerd } from './Gigt'
 import { Hne, KN, type Band } from './Hne'
 import { SK, Skalar } from './Skalar'
 import { STELL, TF, Thofi } from './Thofi'
+import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { SPURN } from '../spurn/alag'
 import '../stod.css'
 
 type Ham = 'skal' | 'hne' | 'thofi' | 'gigt'
@@ -23,7 +25,7 @@ const klukka = (t: number) => `${String(Math.floor((7 + t) % 24)).padStart(2, '0
 const GIGT: Record<Gerd, { n: string; slod: string }> = { slit: { n: 'Slitgigt', slod: 'slitgigt' }, ikt: { n: 'Iktsýki', slod: 'lidagigt' }, urat: { n: 'Þvagsýrugigt', slod: 'thvagsyrugigt' } }
 
 export default function Alag({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('skal')
+  const PS = useProfa<Ham>('skal', SPURN), { ham, setHam } = PS
   const [sk, setSk] = useState(0), [sv, setSv] = useState(0), [tog, setTog] = useState(0), [vo, setVo] = useState(false), [lb, setLb] = useState(true)
   const [be, setBe] = useState(20), [ytt, setYtt] = useState(0), [hl, setHl] = useState(0), [slit, setSlit] = useState<Record<Band, number>>({ fremra: 0, aftara: 0, innra: 0, ytra: 0 }), [thm, setThm] = useState(0), [thr, setThr] = useState(false), timar = useRef<ReturnType<typeof setTimeout>[]>([])
   const [th, setTh] = useState<Thofaham>('dagur'), [t, setT] = useState(0), [spila, setSpila] = useState(false), [st, setSt] = useState(1), [rifa, setRifa] = useState(0), [man, setMan] = useState(0)
@@ -32,7 +34,7 @@ export default function Alag({ heim }: { heim: () => void }) {
   const haetta = () => { timar.current.forEach(clearTimeout); timar.current = []; setThr(false) }
   const nyttHne = () => { haetta(); setBe(20); setYtt(0); setHl(0); setSlit({ fremra: 0, aftara: 0, innra: 0, ytra: 0 }); setThm(0) }
   const iLid = () => { SK.oxlUr = 0; SK.mjodmUr = 0; setTog(0) }
-  useEffect(() => { setSk(0); setSv(0); setVo(false); setLb(true); iLid(); nyttHne(); setTh('dagur'); setT(0); setSpila(false); setSt(1); setRifa(0); setMan(0); setGi('slit'); setGt(0); GI.kast = 0; return haetta }, [ham])
+  useEffect(() => { setSk(0); setSv(0); setVo(false); setLb(true); iLid(); nyttHne(); setTh('dagur'); setT(0); setSpila(false); setSt(1); setRifa(0); setMan(0); setGi('slit'); setGt(0); GI.kast = 0; return haetta }, [ham, PS.T])
   useEffect(() => { SK.ham = sk; SK.v = sv / 100; SK.tog = tog / 100; SK.vodvar = vo ? 1 : 0; SK.lidbond = lb ? 1 : 0 }, [sk, sv, tog, vo, lb])
   useEffect(() => { KN.beygja = be / 100; KN.ytt = ytt / 100; KN.hlid = hl / 100; KN.slit = slit; KN.thofi = thm }, [be, ytt, hl, slit, thm])
   useEffect(() => { TF.vokvi = vatn(t); TF.stell = st; TF.rifa = rifa / 100; TF.gromt = man / 12 }, [t, st, rifa, man])
@@ -42,6 +44,13 @@ export default function Alag({ heim }: { heim: () => void }) {
     nyttHne(); setThr(true); const b = (ms: number, f: () => void) => timar.current.push(setTimeout(f, ms))
     b(500, () => { setBe(28); setHl(100) }); b(1500, () => setSlit((s) => ({ ...s, innra: 1 }))); b(2300, () => setYtt(80)); b(3000, () => setSlit((s) => ({ ...s, fremra: 1 }))); b(3700, () => setThm(1)); b(5200, () => { setHl(35); setYtt(25); setThr(false) })
   }
+  // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
+  useSvarsena(PS, (h, x) => {
+    if (h === 'skal') { setSk(x === 'ur' ? 1 : 2); if (x === 'ur') setTog(85) }
+    if (h === 'hne') { if (x === 'thrennan') thrennan(); else if (x === 'laest') setBe(0); else { setSlit({ fremra: 0, aftara: 0, innra: 0, ytra: 0, [x]: 1 }); if (x === 'fremra') setYtt(80); else setHl(80) } }
+    if (h === 'thofi') { setTh(x as Thofaham); if (x === 'los') setRifa(90); else setSpila(true) }
+    if (h === 'gigt') { setGi(x as Gerd); setGt(x === 'urat' ? 45 : 80); GI.kast = x === 'urat' ? 1 : 0 }
+  })
 
   const ur = SK.oxlUr, mur = SK.mjodmUr
   const skal = <>
@@ -122,7 +131,7 @@ export default function Alag({ heim }: { heim: () => void }) {
   </>
   const LY: Record<Ham, string> = { skal: 'Axlarliður og mjaðmarliður hlið við hlið', hne: 'Hné með krossböndum, hliðarböndum og liðþófum', thofi: 'Lendhryggur skorinn langsum með hryggþófa milli L4 og L5', gigt: `Liður með merkjum um ${GIGT[gi].n.toLowerCase()}` }
   return (
-    <Leiksvid titill="Liðir undir álagi" heim={heim} ham={ham} hamir={[['skal', 'Öxl eða mjöðm'], ['hne', 'Hné'], ['thofi', 'Hryggþófi'], ['gigt', 'Þrjár gigtir']]} onHam={setHam} lykill={`${ham}${ham === 'skal' ? sk : ham === 'thofi' ? th : ham === 'gigt' ? gi : ''}`} blad={{ skal, hne, thofi, gigt }[ham]}>
+    <Leiksvid titill="Liðir undir álagi" heim={heim} ham={PS.flipi} hamir={[['skal', 'Öxl eða mjöðm'], ['hne', 'Hné'], ['thofi', 'Hryggþófi'], ['gigt', 'Þrjár gigtir'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : `${ham}${ham === 'skal' ? sk : ham === 'thofi' ? th : ham === 'gigt' ? gi : ''}`} blad={PS.blad ?? { skal, hne, thofi, gigt }[ham]}>
       <Strigi key={ham} horn={HORN[ham]} hlidrun={0.12} ljomi={0.3} lysing={LY[ham]}><Suspense fallback={null}>{{ skal: <Skalar />, hne: <Hne />, thofi: <Thofi ham={th} />, gigt: <Gigt /> }[ham]}</Suspense></Strigi>
     </Leiksvid>
   )

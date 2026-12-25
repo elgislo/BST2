@@ -11,9 +11,9 @@ import { Namsglosur } from './Namsglosur'
 import { PorSena } from './Por'
 import { Spjold } from './Spjold'
 import { POR_STOD } from './stodkerfi'
-import { geymaArangur, hormonaspurn, lesaArangur, LIFKAFLA, nafnKafla, PKAFLAR, POTTUR, type Arangur, type Pottspurn } from './pottur'
+import { geymaArangur, hormonaspurn, lesaArangur, erStod, LIFKAFLA, nafnKafla, PKAFLAR, POTTUR, type Arangur, type Pottspurn } from './pottur'
 
-const Beinin = lazy(() => import('./Beinin'))
+const Beinin = lazy(() => import('./Beinin')), Stodmynd = lazy(() => import('./Stodmynd'))
 type Ham = 'prof' | 'spjold' | 'glosur' | 'par' | 'tolur' | 'ord' | 'kort'
 const HAMIR: [Ham, string][] = [['prof', 'Stóra prófið'], ['spjold', 'Æfingaspjöld'], ['glosur', 'Námsglósur'], ['par', 'Samanburður'], ['tolur', 'Tölur'], ['kort', 'Hormónakort'], ['ord', 'Orðasafn']]
 const MJO = innerWidth < 760
@@ -64,19 +64,20 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
 
   let blad: ReactNode, svid: ReactNode, nidri: ReactNode = null, lyk: string = ham
   if (ham === 'prof') {
-    const lif = P && nuk ? (svarad ? LIFKAFLA[nuk] ?? null : null) : null; svid = <Kroppur valid={lif} nofn={false} />
+    const lif = P && nuk ? (svarad ? LIFKAFLA[nuk] ?? null : null) : null; svid = P && nuk && erStod(nuk) ? <Stodmynd kafli={nuk} synt={svarad} /> : <Kroppur valid={lif} nofn={false} />
     if (P) { lyk += 'p'; blad = <><p className="undirtitill">{nuk ? nafnKafla(nuk) : 'Stóra prófið'}</p><Prof spurningar={P} onStada={skra} /><div className="takkar"><button type="button" onClick={() => { setP(null); setNuk(null) }}>Hætta</button></div></> } else {
       const M = POTTUR.filter((s) => !valdir.length || valdir.includes(s.k)), vill = POTTUR.filter((s) => a[s.q] === 0), kann = POTTUR.filter((s) => a[s.q] === 1).length
       blad = <><h2>Stóra prófið</h2><p className="meginmal">{POTTUR.length} spurningar úr öllum köflum. Veldu kafla hér fyrir neðan eða taktu allt.</p>
         <div className="takkar">{[10, 20, 40].map((n) => <button key={n} type="button" aria-pressed={fj === n} onClick={() => setFj(n)}>{n}</button>)}<button type="button" className="adal" onClick={() => setP(stokka(M).slice(0, fj))}>Byrja</button></div>
-        <div className="kaflaval">{PKAFLAR.map((k) => { const S = POTTUR.filter((s) => s.k === k), n = S.filter((s) => a[s.q] === 1).length; return <button key={k} type="button" aria-pressed={valdir.includes(k)} onClick={() => setValdir(valdir.includes(k) ? valdir.filter((x) => x !== k) : [...valdir, k])}><span>{nafnKafla(k)}</span><i><u style={{ width: `${(n / S.length) * 100}%` }} /></i></button> })}</div>
+        {[false, true].map((stod) => { const K = PKAFLAR.filter((k) => erStod(k) === stod), oll = K.every((k) => valdir.includes(k)), hinir = valdir.filter((k) => !K.includes(k)); return <div key={+stod}><div className="hopurval"><h3 className="glosuhopur">{stod ? 'Stoðkerfi' : 'Líffæri'}</h3><button type="button" aria-pressed={oll} onClick={() => setValdir(oll ? hinir : [...hinir, ...K])}>Velja alla</button></div>
+        <div className="kaflaval">{K.map((k) => { const S = POTTUR.filter((s) => s.k === k), n = S.filter((s) => a[s.q] === 1).length; return <button key={k} type="button" aria-pressed={valdir.includes(k)} onClick={() => setValdir(valdir.includes(k) ? valdir.filter((x) => x !== k) : [...valdir, k])}><span>{nafnKafla(k)}</span><i><u style={{ width: `${(n / S.length) * 100}%` }} /></i></button> })}</div></div> })}
         <p className="smatt">Þú hefur svarað {kann} af {POTTUR.length} rétt. Stikan sýnir hvern kafla.</p>{vill.length > 0 && <div className="takkar"><button type="button" onClick={() => setP(stokka(vill).slice(0, 40))}>Æfa villurnar ({vill.length})</button></div>}</>
     }
   } else if (ham === 'spjold') {
     svid = <Kroppur valid={null} nofn={false} />
     blad = <Spjold />
   } else if (ham === 'glosur') {
-    lyk += `${gk ?? ''}${!!gp}`; svid = <Kroppur valid={gk ? LIFKAFLA[gk] ?? null : null} nofn={false} />
+    lyk += `${gk ?? ''}${!!gp}`; svid = gk && erStod(gk) ? <Stodmynd kafli={gk} synt /> : <Kroppur valid={gk ? LIFKAFLA[gk] ?? null : null} nofn={false} />
     blad = gp ? <><p className="undirtitill">{nafnKafla(gk!)}</p><Prof spurningar={gp} onStada={(i, sv, rett) => { if (sv) skraSvar(gp[i].q, rett) }} /><div className="takkar"><button type="button" onClick={() => setGp(null)}>Aftur í glósurnar</button></div></>
       : <Namsglosur k={gk} onK={setGk} onProf={(k) => setGp(stokka(POTTUR.filter((s) => s.k === k)).slice(0, 12))} />
   } else if (ham === 'par') {

@@ -14,3 +14,4 @@
 .leiksvid button.hulid:hover { background: #7a4450; }
 .porhopar { display: flex; gap: 8px; margin-bottom: 14px; } .porhopar button { padding: 6px 13px; font-size: 14px; } .leiksvid .porhopar button[aria-pressed='true'] { background: #ffeae4; color: #2a0d12; }
 .glosuhopur { margin: 14px 0 8px; font-size: 14px; color: #ffab8f; }
+.hopurval { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; } .hopurval button { padding: 4px 12px; min-height: 0; font-size: 13px; }

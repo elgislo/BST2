@@ -1,3 +1,5 @@
+import { SPJOLD_STOD } from './spjoldstod'
+
 export interface Spjald { efni: string; sp: string; svar: string; bls: string }
 const s = (efni: string, bls: string, sp: string, svar: string): Spjald => ({ efni, sp, svar, bls })
 /** Dæmi þar sem þarf að hugsa, samin fyrir þessa síðu. Staðreyndirnar að baki eru í kennslubókinni á blaðsíðunum sem eru nefndar. */
@@ -94,4 +96,5 @@ export const SPJOLD: Spjald[] = [
   s('Æxlun', '566', 'Hver er munurinn á því hvernig eineggja og tvíeggja tvíburar verða til?', 'Tvíeggja: tvö egg losna og sín sáðfruman frjóvgar hvort. Eineggja: eitt frjóvgað egg skiptist í tvo fósturvísa með sama erfðaefni.'),
   s('Æxlun', 'Al 180', 'Hvor kynfruman ræður því hvort okfruman verður XX eða XY?', 'Sáðfruman. Öll egg bera X-litning en sáðfrumur bera ýmist X- eða Y-litning.'),
   s('Æxlun', 'Gu 1006, 1007; Gr 27', 'Naflaslagæðar bera súrefnissnautt blóð. Af hverju heita þær þá slagæðar?', 'Heitið fer eftir blóðstefnunni frá hjarta, ekki súrefnisinnihaldi. Naflaslagæðar bera blóð frá hjarta fósturs út í fylgju.'),
+  ...SPJOLD_STOD,
 ]

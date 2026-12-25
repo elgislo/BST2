@@ -1,0 +1,18 @@
+import { sp } from './gerd'
+
+/** Spurningarnar eru samdar fyrir þessa síðu. Rétta svarið er fyrst og röðinni er ruglað í Prof. */
+export const SPURN = [
+  sp('Öll kalksöltin hverfa úr beini en kollagenið verður eftir. Hvernig verður beinið?', ['Mjúkt og sveigjanlegt', 'Stökkt eins og krít', 'Harðara en áður', 'Alveg óbreytt'], 'Kollagenið þolir tog en kalksöltin eru það sem gerir beinið stíft og ber þrýstinginn.', 'Gu 957, 958; Al 688', 'prof:kalk'),
+  sp('Kollagenið hverfur úr beini en kalksöltin verða eftir. Hvað gerist þegar beinið er beygt?', ['Það brotnar fyrirvaralaust', 'Það svignar og réttir svo úr sér', 'Það bognar og helst bogið', 'Það þolir meira en áður'], 'Ekkert heldur þá á móti toginu.', 'Gu 958; Ro 767', 'prof:koll'),
+  sp('Bein svignar undan of miklum þunga og brotnar. Hvar byrjar brotið?', ['Þeim megin sem beinið togast í sundur', 'Þeim megin sem beinið þjappast saman', 'Í miðju beinsins, þar sem holið er', 'Alls staðar á sama augnabliki'], 'Þegar bein bognar teygist önnur hliðin en hin þjappast.', 'Gu 958', 'prof:heilt'),
+  sp('Hvers vegna veikir holið í miðjunni ekki skaft langra beina?', ['Beygjan reynir nær ekkert á miðjuna', 'Mergurinn ber hluta af þunganum', 'Vöðvarnir halda beininu alltaf beinu', 'Holið fyllist af kalki undir álagi'], 'Togið og þrýstingurinn eru mest yst. Þar nýtist efnið og miðjan má vera hol.', 'Gr 13', 'ror'),
+  sp('Fótur er í gifsi í nokkrar vikur. Hvað verður um beinið?', ['Það tapar kalki', 'Það þykknar í hvíldinni', 'Það breytist ekkert', 'Það lengist hraðar'], 'Án álags er beini eytt hraðar en það er byggt. Allt að 30% af kalkinu geta tapast.', 'Gu 960', 'alag:8'),
+  sp('Kona byrjar að lyfta þungum lóðum. Hvernig svara beinin sem mest reynir á?', ['Þau þykkna þar sem álagið er', 'Þau lengjast í báða enda', 'Þau verða holari að innan', 'Þau missa kollagen og harðna'], 'Bein er byggt upp þar sem álagið er mest.', 'Gu 960', 'alag:95'),
+  sp('Hvaða hringur í beinþætti er yngstur?', ['Sá innsti, næst æðinni', 'Sá ysti, fjærst æðinni', 'Sá í miðjunni á milli', 'Þeir eru allir jafn gamlir'], 'Beinmyndunarfrumurnar fylla göngin lag fyrir lag, utan frá og inn.', 'Gu 959, 960', 'thattur:45'),
+  sp('Hvernig fær beinfruma næringu þótt hún sé lokuð inni í hörðu beini?', ['Um örmjó göng frá æðinni', 'Beint úr mergnum í gegnum kalkið', 'Úr liðvökvanum í næsta lið', 'Hún þarf enga næringu'], 'Frumurnar teygja anga eftir göngunum og láta næringuna ganga á milli sín.', '114; Gu 958, 959', 'thattur:85'),
+  sp('Nýr beinþáttur þarf göng í gamla beininu. Hvaða fruma grefur þau?', ['Beinbrjótur', 'Beinfruma', 'Beinmyndunarfruma', 'Brjóskfruma'], 'Beinbrjóturinn (osteoclast) leysir beinið upp. Beinmyndunarfrumurnar koma á eftir og fylla göngin.', 'Gu 959, 960', 'thattur:30'),
+  sp('Fáar taugar eru inni í beini. Hvaðan kemur þá sársaukinn þegar það brotnar?', ['Úr beinhimnunni', 'Úr gula mergnum', 'Úr kalksöltunum', 'Úr beinbrjótunum'], 'Beinhimnan utan um beinið er full af taugum.', 'Gr 13', 'thattur:10'),
+  sp('Hnéskelin er sesambein. Hvað þýðir það?', ['Hún varð til inni í sin', 'Hún er úr brjóski', 'Hún brotnaði af lærleggnum', 'Hún er full af rauðum merg'], 'Hún situr í sin fjórhöfðans og er stærst sinnar gerðar.', 'Gr 13, 586', 'logun:hneskel'),
+  sp('Hvaða bein er byggt eins og samloka, með frauðbein á milli tveggja platna úr þéttu beini?', ['Hvirfilbein', 'Lærleggur', 'Öln', 'Sköflungur'], 'Flöt bein vernda líffæri og gefa vöðvum stóra festu.', '112; Gr 13', 'logun:hvirfilbein'),
+  sp('Hvað fyllir holrúmin á milli bjálkanna í frauðbeini?', ['Mergur', 'Liðvökvi', 'Brjósk', 'Loft'], 'Frauðbein er létt og geymir merginn. Það er um 20% af beinagrindinni.', '114; Gr 13', 'logun:laerleggur'),
+]
