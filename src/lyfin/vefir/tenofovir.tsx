@@ -15,9 +15,9 @@ const TEN = '#35d07a', FTC = '#4aa8ff', RNA = '#e8485a', DNA = '#ff8a3c', FOS = 
 const D = LYFIN as unknown as { lyf: Sameind; ftc: Sameind; endi: P3; vasi: P3 }
 
 /* ---------- Fosfötin fest á lyfin ---------- */
-interface Hluti { kjarni: Sameind; bru: { p: THREE.Vector3; q: THREE.Quaternion; l: number }[]; fosfot: { m: Sameind; p: P3 }[]; basi: P3; endi: P3; laust: P3 }
+export interface Hluti { kjarni: Sameind; bru: { p: THREE.Vector3; q: THREE.Quaternion; l: number }[]; fosfot: { m: Sameind; p: P3 }[]; basi: P3; endi: P3; laust: P3 }
 /** Snýr sameindinni svo fosfötin vísi til vinstri og klippir þau af í þeirri röð sem þau bætast við. */
-function bua(m: Sameind, fos: number[][], basi: number[], laust: number, tengi: [number, number][]): Hluti {
+export function bua(m: Sameind, fos: number[][], basi: number[], laust: number, tengi: [number, number][]): Hluti {
   const v = m.a.map((a) => new THREE.Vector3(a[1], a[2], a[3])), mid = (i: number[]) => i.reduce((s, k) => s.add(v[k]), new THREE.Vector3()).divideScalar(i.length)
   const b = mid(basi), x = b.clone().sub(v[fos[fos.length - 1][0]]).normalize(), n = v[basi[1]].clone().sub(v[basi[0]]).cross(v[basi[3]].clone().sub(v[basi[0]])), z = n.addScaledVector(x, -n.dot(x)).normalize(), y = z.clone().cross(x), c = mid(m.a.map((_, i) => i)), K = 5.2
   const p = v.map((q) => { const d = q.clone().sub(c); return [d.dot(x) * K, d.dot(y) * K, d.dot(z) * K] as P3 })
@@ -83,11 +83,13 @@ export function Vixlriti({ lyf }: Senueigindi) {
 
 /* ---------- Strengurinn stöðvast ---------- */
 /** Stafirnir í nýja strengnum. A og C eru staðirnir sem lyfin herma eftir. */
-const NY = 'TGTACGCTAG', PAR: Record<string, string> = { A: 'U', T: 'A', G: 'C', C: 'G' }, SL: Record<string, string> = { A: '#4fae5c', T: '#c85a9a', U: '#c85a9a', C: '#3f82cc', G: '#c79a2e' }
-const BIL = 0.86, X0 = -3.9, SK = 1.05, EIN = 13.4, STOPP = [3, 6]
-export function Kedjan({ lyf }: Senueigindi) {
+const NY = 'TGTACGCTAG', NYR = 'GAUACGCUAG', PAR: Record<string, string> = { A: 'U', U: 'A', T: 'A', G: 'C', C: 'G' }, SL: Record<string, string> = { A: '#4fae5c', T: '#c85a9a', U: '#c85a9a', C: '#3f82cc', G: '#c79a2e' }
+const BIL = 0.86, X0 = -3.9, SK = 1.05, EIN = 13.4, STOPP = [3, 6], STOPPR = [2, 7]
+/** rna: ný keðja úr RNA með lyfi sem heldur festingunni en er með metýlhóp við hliðina á henni (sófosbúvír). */
+export function Kedjan({ lyf, rna }: Senueigindi & { rna?: { litur: string; nafn: string; af: string } }) {
+  const NY_ = rna ? NYR : NY, STO = rna ? STOPPR : STOPP, L1 = rna?.litur ?? TEN, L2 = rna?.litur ?? FTC
   const sima = useThree((q) => q.size.width < q.size.height), T = useTimi(lyf), ens = useRef<THREE.Group>(null), [lota, setLota] = useState(0), [stadid, setStadid] = useState(false), ev = useVef({ a: '#6a7fb8', b: '#2c3866', tid: 1.8, hryf: 0.05, gljai: 0.2 })
-  const n = NY.length, stopp = () => (lyf ? STOPP[Math.floor(T.current / EIN) % 2] : n), kom = (i: number) => mjuk(0.3 + i * SK, 1.15 + i * SK, T.current % EIN)
+  const n = NY_.length, stopp = () => (lyf ? STO[Math.floor(T.current / EIN) % 2] : n), kom = (i: number) => mjuk(0.3 + i * SK, 1.15 + i * SK, T.current % EIN)
   /** Hve langt eining i er komin að sínum stað. Einingin á eftir lyfinu kemur að aftur og aftur en festist ekki. */
   const nalg = (i: number) => { const s = stopp(); if (i <= s) return kom(i); if (i > s + 1) return 0; const q = (T.current % EIN) - (0.3 + i * SK); if (q < 0) return 0; const c = (q % 2.2) / 2.2; return 0.86 * mjuk(0, 0.4, c) * (1 - mjuk(0.5, 0.95, c)) }
   const lok = () => 1 - mjuk(EIN - 0.7, EIN - 0.05, T.current % EIN), er = (i: number) => lyf && i === stopp()
@@ -95,7 +97,7 @@ export function Kedjan({ lyf }: Senueigindi) {
   /** Færir hluta einingar um dx, dy í snúnu hnitakerfi hennar. */
   const hlid = (o: THREE.Object3D, dx: number, dy: number) => { const a = o.rotation.z, k = o.scale.x; o.position.x += k * (dx * Math.cos(a) - dy * Math.sin(a)); o.position.y += k * (dx * Math.sin(a) + dy * Math.cos(a)) }
   useFrame(() => { const a = Math.floor(T.current / EIN) % 2, s = stopp(), b = (T.current % EIN) > 1.15 + s * SK; if (a !== lota) setLota(a); if (b !== stadid) setStadid(b); if (ens.current) { const i = Math.min(s, n - 1, Math.max(0, ((T.current % EIN) - 0.5) / SK)); ens.current.position.x += (X0 + i * BIL - ens.current.position.x) * 0.08 } })
-  const si = STOPP[lota], L = NY.split('')
+  const si = STO[lota], L = NY_.split('')
   return <group position={sima ? [0.1, 1, 0] : [0.75, 0.25, 0]} scale={sima ? 0.47 : 0.92} rotation={[-0.12, -0.12, 0]}>
     <group ref={ens} position={[X0, 0, -1.35]}><mesh material={ev} position={[0.2, 1.35, 0]} raycast={() => null}><sphereGeometry args={[1.25, 56, 40]} /></mesh><mesh material={ev} position={[-0.25, -0.75, -0.1]} raycast={() => null}><sphereGeometry args={[1.45, 56, 40]} /></mesh></group>
     {/* RNA veirunnar, strengurinn sem er lesinn */}
@@ -104,12 +106,13 @@ export function Kedjan({ lyf }: Senueigindi) {
     {/* Einingarnar: stafur, sykra með fosfati og festingin fyrir þá næstu */}
     <Agnir n={n} litur="#fff" lita={(i, c) => { c.set(SL[L[i]]) }} f={(i, _t, o) => { if (!st(i, o)) return false; hlid(o, 0, 0.45) }}><capsuleGeometry args={[0.19, 0.57, 10, 24]} /></Agnir>
     <Agnir n={n} litur={DNA} ljos={0.05} f={(i, _t, o) => { if (er(i) || !st(i, o)) return false; hlid(o, 0, -0.25) }}><cylinderGeometry args={[0.27, 0.27, 0.3, 5]} /></Agnir>
-    <Agnir n={n} litur={lota ? FTC : TEN} ljos={0.2} lita={(_i, c) => { c.set(STOPP[Math.floor(T.current / EIN) % 2] === 6 ? FTC : TEN) }} f={(i, _t, o) => { if (!er(i) || !st(i, o)) return false; hlid(o, 0, -0.25) }}><sphereGeometry args={[0.3, 28, 20]} /></Agnir>
+    <Agnir n={n} litur={lota ? L2 : L1} ljos={0.2} lita={(_i, c) => { c.set(Math.floor(T.current / EIN) % 2 ? L2 : L1) }} f={(i, _t, o) => { if (!er(i) || !st(i, o)) return false; hlid(o, 0, -0.25) }}><sphereGeometry args={[0.3, 28, 20]} /></Agnir>
     <Agnir n={n} litur={FOS} ljos={0.05} f={(i, _t, o) => { if (!st(i, o)) return false; hlid(o, -0.42, -0.42) }}><sphereGeometry args={[0.15, 20, 14]} /></Agnir>
-    <Agnir n={n} litur="#f4f0e0" ljos={0.1} f={(i, _t, o) => { if (er(i) || !st(i, o)) return false; hlid(o, 0.27, -0.42) }}><sphereGeometry args={[0.1, 18, 12]} /></Agnir>
+    <Agnir n={n} litur="#f4f0e0" ljos={0.1} f={(i, _t, o) => { if ((er(i) && !rna) || !st(i, o)) return false; hlid(o, 0.27, -0.42) }}><sphereGeometry args={[0.1, 18, 12]} /></Agnir>
+    {rna && <Agnir n={n} litur="#c8f04a" ljos={0.25} f={(i, _t, o) => { if (!er(i) || !st(i, o)) return false; hlid(o, 0.34, -0.12) }}><sphereGeometry args={[0.2, 24, 16]} /></Agnir>}
     {L.map((x, i) => <Merki key={i} position={[X0 + i * BIL, 2.02, 0.1]} texti={PAR[x]} flokkur="daufur" />)}
     {!lyf && <Merki position={[X0 + 1.5 * BIL, -1.75, 0.2]} texti="Hver eining hefur festingu fyrir þá næstu" flokkur="daufur" />}
-    {lyf && stadid && <><Merki position={[X0 + si * BIL, -0.95, 0.3]} hlid={sima ? -22 : -60} texti={lota ? 'Emtrícítabín í stað C' : 'Tenófóvír í stað A'} flokkur="lina fremst" /><Merki position={[X0 + (si + 1.6) * BIL, -2.45, 0.4]} texti="Næsta festist ekki" flokkur="" /></>}
+    {lyf && stadid && <><Merki position={[X0 + si * BIL, -0.95, 0.3]} hlid={sima ? -22 : -60} texti={rna ? rna.nafn : lota ? 'Emtrícítabín í stað C' : 'Tenófóvír í stað A'} flokkur="lina fremst" /><Merki position={[X0 + (si + 1.6) * BIL, -2.45, 0.4]} texti={rna?.af ?? 'Næsta festist ekki'} flokkur="" /></>}
   </group>
 }
 

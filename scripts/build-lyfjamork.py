@@ -694,3 +694,30 @@ if vill('berklar'):
     yfirbord('rnap', med(pr, g(X(pr))), 26000, h=1.5, sig=2.4, sker=float(zz) + 2.5)
     ut['rif'] = sameind(med(rif, g(X(rif)))); ut['rna'] = (g(rna) * S).round(3).tolist(); ut['dna'] = [(g(d) * S).round(3).tolist() for d in dna]; ut['kassi'] = [(g(X(pr)).min(0) * S).round(2).tolist(), (g(X(pr)).max(0) * S).round(2).tolist()]; ut['skurdur'] = round(float((zz + 2.5) * S), 3); print(ut['kassi'], ut['skurdur'], 'RIF', (g(X(rif)).mean(0) * S).round(2), 'RNA3', ut['rna'][-1], ut['rna'][-4])
     json.dump(ut, open('src/data/mork/berklar.json', 'w'), separators=(',', ':')); vista(os.path.abspath('likon/mark-berklar.glb'))
+if vill('hcv'):
+    # RNA-pólýmerasi lifrarbólguveiru C (NS5B, 4WTG) með RNA og virka formi sófosbúvírs. Tvöfaldi RNA-gormurinn er lengdur út úr ensíminu með sama skrúfgangi og í byggingunni.
+    hreint(); ut = {}; S = 1 / 15
+    def sdf(f):
+        q = open('vinna/pdb2/' + f).read().split('\n'); na, nb = int(q[3][:3]), int(q[3][3:6]); at = [l.split() for l in q[4:4 + na]]; hv = [i for i, a in enumerate(at) if a[3] != 'H']; nr = {i: j for j, i in enumerate(hv)}
+        return {'a': [[at[i][3], *(round(float(c) / 13, 3) for c in at[i][:3])] for i in hv], 't': [(nr[a], nr[b]) for a, b in [(int(l[:3]) - 1, int(l[3:6]) - 1) for l in q[4 + na:4 + na + nb]] if a in nr and b in nr]}
+    for k in ('sofosbuvir', 'utp', 'softp'):
+        ut[k] = sdf(k + '.sdf'); print(k, [(i, a[0], [y if x == i else x for x, y in ut[k]['t'] if i in (x, y)]) for i, a in enumerate(ut[k]['a'])])
+    A = [a for a in cif('4WTG.cif') if a[1] != 'HOH']; pr = [a for a in A if a[5] and a[2] == 'A']; ly = [a for a in A if a[1] == '6GS']; mn = [a for a in A if a[1] == 'MN']; Y = X(pr)
+    def ferill(k): return {int(a[3]): np.array(a[6]) for a in A if a[5] and a[2] == k and a[0] == "C1'"}
+    print({k: sorted({int(a[3]) for a in A if a[5] and a[2] == k}) for k in 'PT'}); p, t = ferill('P'), ferill('T'); k = X(ly).mean(0); print('LYF-P', {i: round(float(np.linalg.norm(v - k)), 1) for i, v in p.items()}, 'LYF-T', {i: round(float(np.linalg.norm(v - k)), 1) for i, v in t.items()})
+    # Pör: innsti endi vísisins er næst lyfinu
+    # CAAAAUUU er sjálfsamsvarandi: kirni i í nýja strengnum parast við 9 - i í þeim sem er lesinn (vetnistengi mæld). A2 parast við lyfið.
+    par = [(p[i], t[9 - i]) for i in (6, 5, 4, 3, 2)]; print('PÖR', [round(float(np.linalg.norm(a - b)), 1) for a, b in par])
+    F = np.array([v for q in par[:-1] for v in q]); G = np.array([v for q in par[1:] for v in q]); R, T = kabsch(F, G); a1, b1 = par[-1]; l1, l2 = [q[0] for q in par], [q[1] for q in par]
+    for _ in range(18): a1, b1 = a1 @ R + T, b1 @ R + T; l1.append(a1); l2.append(b1)
+    print('BIL Í PRÓTEIN', [round(float(min(np.linalg.norm(Y - v, axis=1).min() for v in q)), 1) for q in zip(l1, l2)])
+    laus = [t[2]]; print('LAUS', len(laus), [round(float(np.linalg.norm(v - k)), 1) for v in laus])
+    e = laus[-1]; stefn = np.array([[math.sqrt(1 - y * y) * math.cos(i * 2.39996), y, math.sqrt(1 - y * y) * math.sin(i * 2.39996)] for i in range(700) for y in [1 - (2 * i + 1) / 700]]); fj = [min(np.linalg.norm(Y - (e + d * s), axis=1).min() for s in range(6, 44, 2)) for d in stefn]; od = np.argsort(fj)[::-1][:12]; print('LEIÐ INN', [(round(float(fj[i]), 1), stefn[i].round(2).tolist()) for i in od])
+    inn = stefn[od[0]]; H = np.concatenate([np.array(l1[:6]), np.array(l2[:6]), np.array(laus), X(ly)]); hm = H.mean(0); as_ = np.array(l1[12]) + l2[12] - l1[0] - l2[0]; as_ /= np.linalg.norm(as_); mm = Y.mean(0); best = None
+    for i in range(900):
+        y = 1 - (2 * i + 1) / 900; r = math.sqrt(1 - y * y); z = np.array([r * math.cos(i * 2.39996), y, r * math.sin(i * 2.39996)]); fr = ((Y - hm) @ z > 4).mean(); v = fr * 40 + abs(as_ @ z) * 14 + abs(inn @ z) * 6
+        if best is None or v < best[0]: best = (v, z, fr, as_ @ z, inn @ z)
+    print('SÝN', best); z = best[1]; x = as_ - (as_ @ z) * z; x /= np.linalg.norm(x); M = np.array([x, np.cross(z, x), z]).T; g = lambda V: (np.array(V) - mm) @ M; zz = g(H)[:, 2]; print('DÝPT', zz.min(), zz.max(), g(Y).min(0), g(Y).max(0))
+    sk = float(g(X(ly))[:, 2].max()) + 0.6; yfirbord('ns5b', med(pr, g(Y)), 16000, h=1.0, sig=1.9, sker=sk)
+    ut['ly'] = sameind(med(ly, g(X(ly)))); ut['mn'] = (g(X(mn)) * S).round(3).tolist(); ut['ny'] = (g(l1) * S).round(3).tolist(); ut['mot'] = (g(l2) * S).round(3).tolist(); ut['laus'] = (g(laus) * S).round(3).tolist(); ut['inn'] = (inn @ M).round(3).tolist(); print('LY', (g(k) * S).round(2), 'NY', ut['ny'][0], ut['ny'][-1], 'LAUS', ut['laus'], 'INN', ut['inn'], 'SKER', round(sk * S, 2))
+    json.dump(ut, open('src/data/mork/hcv.json', 'w'), separators=(',', ':')); vista(os.path.abspath('likon/mark-hcv.glb'))
