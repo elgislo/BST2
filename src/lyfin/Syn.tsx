@@ -104,7 +104,7 @@ function auka(st: Stada): Syn {
         <Stika t={a.heiti ?? st.kafli.heiti ?? st.kafli.n} texti={a.tala ?? tala(a, a.lyf!)} hluti={a.lyf! / kvardi} litur={l.litur!} valin={st.lyf} velja={a.ley === undefined ? undefined : () => st.setLyf(true)} />
       </div><Mal className="smatt">{a.hopur} {!a.tala && 'Námundað að heilu fólki.'} <H r={a.rh} /></Mal></> : <Mal className="smatt">{a.tala ?? 'Engin áreiðanleg tala fannst um hve margir fá þetta'}. {a.rh && <>{a.hopur} <H r={a.rh} /></>}</Mal>}
       <Mal>{texti(a.x ? { x: a.x, b: a.b, r: a.r } : K!)}</Mal>{a.yfir && <Mal><b>Gengur þetta yfir?</b> {a.yfir} <H r={a.ry} /></Mal>}
-      <div className="aukaflokkar">{[false, true].map((alv) => { const F = A.filter((y) => !!y.alv === alv); return F.length > 0 && <div key={String(alv)} className="aukaval"><h3>{alv ? 'Sjaldgæft en alvarlegt' : 'Algengara'}</h3><Valkostir v={F} nu={a.id} velja={st.setVal} /></div> })}</div>{st.lyfjaval}</>,
+      <div className="aukaflokkar">{[false, true].map((alv) => { const F = A.filter((y) => !!y.alv === alv); return F.length > 0 && <div key={String(alv)} className="aukaval"><h3>{alv ? 'Alvarlegt' : 'Algengara'}</h3><Valkostir v={F} nu={a.id} velja={st.setVal} /></div> })}</div>{st.lyfjaval}</>,
   }
 }
 

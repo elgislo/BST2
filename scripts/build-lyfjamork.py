@@ -832,3 +832,22 @@ if vill('alendronat'):
         M = Q @ snu3(best[1][:3]).T + best[1][3:]; lyf.append(M); print('LYF', round(best[0], 2), 'O-Ca', np.sort(np.linalg.norm(M[os_][:, None] - cn[None], axis=-1).min(1))[:4].round(2), 'N yfir P', round(float(M[n_, 1] - M[ip, 1].mean()), 1))
     s = 1 / 9; g = lambda V: (V * s).round(3).tolist(); d['steinn'] = {'ca': g(ca), 'p': g(p), 'o': g(o)}; d['a_steini'] = [{'c': g(M.mean(0)), 'm': k(E, M - M.mean(0), T, s)} for M in lyf]
     json.dump(d, open('src/data/mork/alendronat.json', 'w'), separators=(',', ':')); print('VASI', d['vasi'], d['kassi'], os.path.getsize('src/data/mork/alendronat.json'))
+if vill('rar'):
+    # Viðtakaparið RAR-beta og RXR-alfa á DNA með A-vítamínsýru (5UAN). DNA liggur lárétt og er framlengt með sama skrúfgangi í báðar áttir. RAR er skorið við lyfið. 13-cis formið er fengið með því að snúa um C13=C14 í sameindinni sjálfri.
+    A = [a for a in lesa('5UAN.cif') if a[1] != 'HOH']; pr = lambda k: [a for a in A if a[2] == k and (a[5] or a[1] == 'ZN')]; L = [a for a in A if a[1] == 'REA']; dna = [a for a in A if a[2] in 'EF' and a[1][0] == 'D']; print(len(pr('A')), len(pr('B')), len(L), len(dna), sorted({a[1] for a in dna}))
+    pca = lambda P: np.linalg.svd(P - P.mean(0), full_matrices=False)[2]; o = X(dna).mean(0); x = pca(X(dna))[0]; y = X(pr('A') + pr('B')).mean(0) - o; y = snid(y - x * (x @ y)); z = np.cross(x, y)
+    if (X(L).mean(0) - X(pr('A') + pr('B')).mean(0)) @ z < 0: x, z = -x, -z
+    M = np.stack([x, y, z], 1); g = lambda V: (np.array(V) - o) @ M; f = lambda N: med(N, g(X(N)))
+    nr = lambda k: sorted({int(a[3]) for a in dna if a[2] == k}); e, h = nr('E'), nr('F'); print('DNA', e, h)
+    bak = {(a[2], int(a[3]), a[0]): np.array(a[6]) for a in f(dna)}; n = 4; m = len(e) - n
+    par = [(('E', e[i], b), ('E', e[i + m], b)) for i in range(n) for b in ("C1'", "C3'", "C4'")] + [(('F', h[-1 - i], b), ('F', h[-1 - i - m], b)) for i in range(n) for b in ("C1'", "C3'", "C4'")]; par = [q for q in par if q[0] in bak and q[1] in bak]
+    R, t = kabsch(np.array([bak[a] for a, _ in par]), np.array([bak[b] for _, b in par])); print('SKRÚFA', len(par), np.sqrt((np.linalg.norm(np.array([bak[a] for a, _ in par]) @ R + t - np.array([bak[b] for _, b in par]), axis=1) ** 2).mean()).round(2), t.round(1))
+    D0 = f(dna); ut = {i: k for k, i in enumerate(e)}; uth = {i: len(h) - 1 - k for k, i in enumerate(h)}; bp = lambda a: ut[int(a[3])] if a[2] == 'E' else uth[int(a[3])]
+    fr = med([a for a in D0 if bp(a) >= n], X([a for a in D0 if bp(a) >= n]) @ R + t); af = [a for a in D0 if bp(a) < m]; af = med(af, (X(af) - t) @ R.T); D1 = D0 + fr + af; print('DNA X', X(D1).min(0).round(), X(D1).max(0).round())
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17; rx, ra = f(pr('A')), f(pr('B')); lz = float(X(f(L))[:, 2].max())
+    for q, B in (('rxr', rx), ('rar', ra), ('dna', D0), ('lyf', f(L))): P = X(B) * S; print(q, P.min(0).round(2), P.max(0).round(2), P.mean(0).round(2))
+    yfirbord('rxr', rx, 20000, h=1.0, sig=1.7); yfirbord('rar', ra, 24000, h=1.0, sig=1.7, sker=lz + 1.5); yfirbord('dna', D1, 26000, h=0.9, sig=1.2)
+    q = open('vinna/pdb2/REA.sdf').read().split('\n'); na, nb = int(q[3][:3]), int(q[3][3:6]); at = [l.split() for l in q[4:4 + na]]; hv = [i for i, a in enumerate(at) if a[3] != 'H']; E = [at[i][3] for i in hv]; Q = np.array([[float(c) for c in at[i][:3]] for i in hv]); T = [(int(l[:3]) - 1, int(l[3:6]) - 1) for l in q[4 + na:4 + na + nb]]; T = [t for t in T if max(t) < len(hv)]
+    # C13 er nr. 12 og C14 nr. 13 í skránni: atómin handan tengisins (C14, C15 og sýruhópurinn) snúast.
+    Q = Q - Q[12]; s = 0.11; json.dump({'lyf': sameind(f(L)), 'midja': (X(f(L)).mean(0) * S).round(3).tolist(), 'trans': {'a': [[e_, *(p * s).round(3).tolist()] for e_, p in zip(E, Q)], 't': T}}, open('src/data/mork/rar.json', 'w'), separators=(',', ':'))
+    print('C12', E[11], (Q[11]).round(2), 'C13', Q[12], 'C14', Q[13].round(2), 'HANDAN', [i for i in T if 13 in i or 12 in i or 14 in i]); vista(os.path.abspath('likon/mark-rar.glb'))
