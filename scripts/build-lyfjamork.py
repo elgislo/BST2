@@ -959,3 +959,8 @@ if vill('cyp2c19'):   # Lifrarensímið CYP2C19 úr mönnum (4GQS). Hemillinn ma
     gera('cyp2c19', [a for a in A if a[5] or a[1] == '0XV'], lambda a: a[1] == '0XV', himna=False, fram=0.4, fylgja={'heme': [a for a in A if a[1] == 'HEM']})
 if vill('ces1'):   # Esterasinn CES1 úr mannslifur (1MX1). Takrín markar vasann og sést ekki á síðunni.
     A = [a for a in lesa('1MX1.cif') if a[2] == 'A']; gera('ces1', [a for a in A if a[5] or a[1] == 'THA'], lambda a: a[1] == 'THA', himna=False, hyrn=14000, fram=0.4)
+if vill('solifenacin'):
+    # M3-múskarínviðtaki úr mönnum (5ZHP) með sértækum hemli (9EC). Engin opin bygging er til með sólífenacíni. Samrunaprótein er ekki í skránni.
+    A = [a for a in upp(lesa('opm_5zhp.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '9EC')]
+    print('KEDJUR', {a[2] for a in A}, len([a for a in A if a[1] == '9EC']))
+    gera('solifenacin', A, lambda a: a[1] == '9EC', hyrn=24000, fram=0.4, auka=0)

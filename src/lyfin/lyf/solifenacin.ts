@@ -1,0 +1,47 @@
+import { hjarta, munnur, SMA } from '../gogn'
+import type { Lyfjagogn } from '../gerd'
+
+const LYF = '#7ad8ff', ACH = '#ffd24a', THVAG = '#f0cc3a', BOD = '#ff7a9a', HORN = { fra: [0.9, 0.9, 14] as [number, number, number], a: [0.4, 0, 0] as [number, number, number] }
+
+export const solifenacin: Lyfjagogn = {
+  id: 'solifenacin', n: 'Sólífenacín', efni: 'Sólífenacín', flokkur: 'thvag', lina: 'Ofvirk þvagblaðra', litur: LYF,
+  ferd: [
+    munnur('Tafla sem er tekin einu sinni á dag', 'Lyfið helst lengi í líkamanum svo einn skammtur dugar sólarhringinn.', ['soliyfir']),
+    { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst í blóðið', x: 'Um 90% af skammtinum komast inn og matur breytir því ekki.', b: 'GG 1978', r: ['soliyfir'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
+    { id: 'lifur', n: 'Lifur', h: 'CYP3A4 brýtur það niður', x: 'Helmingur er enn eftir um 52 klukkustundum síðar. Lyf og efni sem hamla CYP3A4 hækka magnið í blóðinu. Aðeins 3 til 6% skila sér óbreytt í þvagi.', b: 'GG 232, 1577, 1978', r: ['soliyfir'], vegur: 'lifur', fra: 'virkt', til: 'virkt', lif: ['lifur'] },
+    hjarta(' Um 98% af því eru bundin próteinum í blóðinu.', ['soliyfir']),
+    { id: 'vefir', n: 'Þvagblaðra', h: 'Viðtakarnir eru í vöðvanum', x: 'Í blöðruveggnum eru bæði M2- og M3-viðtakar. M2 eru fleiri en það er M3 sem dregur vöðvann saman.', r: ['solim3', 'solivid'], vegur: 'vefir', merki: 'Þvagblaðra', fra: 'virkt', til: 'virkt', lif: ['thvagbladra'] },
+  ],
+  skref: [
+    { t: 'Ferðin', g: 'ferd' },
+    { t: 'Viðtakinn', g: 'mark', h: 'Sætið er upptekið', x: 'Lyfið situr í holunni á M3-viðtakanum án þess að kveikja á honum. Asetýlkólín kemst þá ekki að og ekkert boð fer inn í frumuna.', b: 'GG 225, 232', r: ['solibygg', 'solisaekni'], an: ['Asetýlkólín kveikir á viðtakanum', 'Taugin losar asetýlkólín á vöðvafrumuna. M3-viðtakinn setur af stað keðju sem hækkar kalsíum inni í frumunni og hún dregst saman.', 'GG 225; Gu 307', ['solivid']], lykill: [[ACH, 'Asetýlkólín'], ['#ffd84a', 'Boð inn í frumuna'], [LYF, 'Sólífenacín', { medLyfi: true }]], smatt: [['Raunveruleg bygging M3-viðtaka úr mönnum, skorin í tvennt. Í holunni situr skyldur sértækur hemill, því engin opin bygging er til með sólífenacíni sjálfu.', ['solibygg']], ['Í bindiprófum var sæknin í M3 um 2,5 sinnum meiri en í M1 og 13 sinnum meiri en í M2. Munurinn á milli vefja reyndist meiri en bindingin ein segir til um.', ['solisaekni']]] },
+    { t: 'Blaðran', g: 'vefur', sena: 'Bladran', hluti: 'Bradakost', ked: 'bladra', horn: HORN, h: 'Hún fyllist lengur í friði', x: 'Vöðvinn kippist síður við meðan blaðran fyllist. Þá rúmar hún meira áður en þörfin verður óviðráðanleg. Í rannsókn á 1.077 manns fækkaði bráðaköstum um 2,9 á sólarhring á minni skammti og 3,1 á þeim stærri, en um 1,4 á lyfleysu.', b: 'Gu 309; RD 184', r: ['solifasi', 'solijap'], an: ['Vöðvinn kippist við hálffullur', 'Teygja á veggnum vekur viðbragð. Samdráttarbylgja fer um vöðvann löngu áður en hún er full og þörfin kemur snöggt.', 'Gu 309, 310'], lykill: [['#b05050', 'Vöðvi í blöðruvegg'], [THVAG, 'Þvag'], [ACH, 'Asetýlkólín'], [BOD, 'Boð um bráða þörf'], [LYF, 'Sólífenacín', { medLyfi: true }]], smatt: 'Blaðran er skorin í tvennt. Tíminn er styttur: hringurinn sýnir eina fyllingu og eina tæmingu.' },
+    { t: 'Munnvatnið', g: 'vefur', sena: 'Munnvatnid', hluti: 'Munnurinn', horn: HORN, h: 'Sami viðtaki, annar staður', x: 'M3-viðtakar stýra líka munnvatnskirtlunum. Lyfið nær þó ekki jafn vel til þeirra: í svæfðum rottum hamlaði það samdrætti í blöðru við skammta sem höfðu engin áhrif á munnvatn fyrr en þeir voru 30 sinnum stærri.', b: 'GG 231', r: ['solisaekni', 'solimys'], an: ['Kirtlarnir seyta vatni og slími', 'Asetýlkólín frá tauginni opnar flæði vatns og salta út í kirtilberin og þaðan rennur munnvatnið eftir göngum út í munninn.', 'Gu 774, 775'], lykill: [['#f0c0a8', 'Kirtilfruma'], ['#e8b8d0', 'Gangur'], [ACH, 'Asetýlkólín'], ['#e2f2ff', 'Munnvatn'], [LYF, 'Sólífenacín', { medLyfi: true }]], smatt: [['Kirtilberin eru stækkuð. Þurr munnur er algengasta ástæða þess að fólk hættir á þessum lyfjum.', ['solicoch']]] },
+    { t: 'Áhrifin', g: 'ahrif' },
+  ],
+  kedjur: {
+    bladra: [['Blaðran fyllist.', 'Teygja á veggnum vekur viðbragð.', 'Asetýlkólín sest á M3-viðtaka.', 'Vöðvinn kippist við og þörfin kemur.'], ['Lyfið situr í M3-viðtökunum.', 'Boðið kemst ekki í gegn.', 'Bylgjurnar verða minni.', 'Blaðran fyllist lengur.']],
+  },
+  mark: { skra: 'solifenacin', teg: 'blokki', skali: 0.95, y: 0.25, himna: 1.5, litir: ['#6f9ad0', '#2c4a7c', '#c6daf4'], n: ['M3-viðtaki', [1.2, 0.1, 0.4], 60], inn: [ACH, 'Asetýlkólín'], ut: ['#ffd84a', 'Boð um samdrátt'], lyf: ['Sólífenacín', -120], uti: 'Utan frumu', inni: 'Inni í vöðvafrumu' },
+  ahrif: [
+    { id: 'bladra', n: 'Þvagblaðra', p: [0.1, -0.2, 0.55], hl: -90, lif: ['thvagbladra'], d: 8, m: 'Færri bráðaköst', an: { h: 'Þörfin kemur fyrirvaralaust', x: 'Vöðvinn dregst saman af sjálfu sér meðan blaðran fyllist. Sumir ná ekki á salerni í tæka tíð.', b: 'Gu 309, 310' }, med: { h: 'Köstum og ferðum fækkar', x: 'Í samantekt á 104 rannsóknum fækkaði bráðaköstum um 0,85 á sólarhring og salernisferðum um jafn margar, umfram lyfleysu. Þetta er raunverulegur en hóflegur munur.', r: ['solicoch', 'solinet'] } },
+    { id: 'munnvatn', n: 'Munnvatnskirtlar', p: [0.3, 6, 0.6], hl: 100, lif: ['munnvatn', 'tunga'], d: 6, m: 'Minna munnvatn', med: { h: 'Munnurinn þornar', x: 'Sami viðtaki stýrir seytinu. Þetta er algengasta aukaverkunin og algengasta ástæðan fyrir því að fólk hættir á lyfinu.', b: 'GG 231', r: ['solicoch'] } },
+    { id: 'augu', n: 'Augu', p: [0.33, 6.75, 0.65], hl: 90, sv: 'blettur', d: 6, m: 'Nærsýn getur dofnað', med: { h: 'Augað stillir sig verr á nálægð', x: 'Brárvöðvinn sem gerir augasteininn kúptari notar líka M3-viðtaka. Sjónin getur orðið óskýr við lestur.', b: 'GG 231; Gu 731' } },
+    { id: 'tharmar', n: 'Þarmar', p: [0.1, 1.2, 0.7], hl: 90, lif: ['asgorn', 'dausgorn', 'risristill'], d: 8, m: 'Hægari hreyfingar', med: { h: 'Hægðirnar verða lengur á leiðinni', x: 'Asetýlkólín knýr þarmana áfram um sömu gerð viðtaka. Hægðatregða er næstalgengasta kvörtunin.', b: 'GG 231', r: ['solihaegd'] } },
+    { id: 'heili', n: 'Heili', p: [0.05, 7.3, 0.6], hl: 90, lif: ['heili'], d: 10, m: 'Minni áhrif en af eldri lyfjum', med: { h: 'M1 í heila er að mestu í friði', x: 'Minni og athygli byggja á M1-viðtökum. Sólífenacín sest frekar á M3 og veldur því síður syfju og ruglingi en oxýbútýnín. Faraldsfræðilegar rannsóknir hafa tengt þessi lyf við heilabilun, en í einni þeirra tengdist mírabegrón því líka, og það lokar engum múskarínviðtaka. Orsakasamband er því ekki sýnt.', b: 'GG 231', r: ['soliheila', 'soliheila2'] } },
+    { id: 'hjartad', n: 'Hjarta', p: [-0.35, 4.3, 0.5], hl: -90, lif: ['hjarta'], d: 9, m: 'Lítil áhrif á takt', med: { h: 'M2 í hjartanu er lítið snert', x: 'Í tilraunum á dýrum hægði lyfið aðeins á hjartanu við stærsta skammtinn sem reyndur var.', r: ['solisaekni'] } },
+  ],
+  auka: [
+    { id: 'munn', n: 'Þurr munnur', p: [0.05, 6, 0.75], tala: 'Þrefalt til fjórfalt algengara', hopur: 'Samantekt á 66 rannsóknum á lyfjum við ofvirkri blöðru, 38.368 þátttakendur. Áhættuhlutfallið var 3,5.', rh: ['solicoch'], kort: 'munnvatn', h: 'Kirtlarnir fá veikara boð', x: 'Þetta gengur til baka þegar töku er hætt.', b: 'GG 231' },
+    { id: 'haegd', n: 'Hægðatregða', p: [0, 1, 0.9], tala: 'Þrefaldar líkur', hopur: 'Samantekt á slembiröðuðum rannsóknum með lyfleysuhóp.', rh: ['solihaegd'], kort: 'tharmar', h: 'Þarmarnir hægja á sér', x: 'Ristillinn tekur þá meira vatn úr hægðunum og þær harðna.', b: 'GG 231' },
+    { id: 'thoka', n: 'Þokusýn', p: [0.33, 6.75, 0.65], tala: 'Algengt', hopur: 'Talið upp meðal helstu aukaverkana þessara lyfja.', rh: ['solicoch'], kort: 'augu', h: 'Brárvöðvinn svarar verr', x: 'Hann stillir augasteininn á það sem er nálægt.', b: 'GG 231' },
+    { id: 'teppa', n: 'Þvagteppa', p: [0.1, -0.2, 0.8], alv: true, tala: 'Innan við 2 af 100', hopur: '17 rannsóknir. Á lyfleysu voru það innan við 0,5 af 100.', rh: ['solicoch'], h: 'Blaðran tæmist ekki', x: 'Vöðvinn sem á að þrýsta þvaginu út er sá sami og lyfið slakar á. Hættan er mest þegar eitthvað þrengir líka að útrásinni.', r: ['solicoch'] },
+    { id: 'rugl', n: 'Rugl hjá öldruðum', p: [0.1, 7.25, 0.7], alv: true, tala: 'Sjaldgæft', hopur: 'Lýst sem vandamáli hjá öldruðum á þessum lyfjaflokki.', rh: ['solicoch'], h: 'Múskarínviðtakar í heila', x: 'Syfja, svimi og rugl eru líklegri af lyfjum sem loka M1-viðtökum jafnt og M3.', b: 'GG 231' },
+  ],
+  spurn: [
+    { q: 'Hvaða viðtaka lokar sólífenacín helst?', o: ['M3-múskarínviðtaka', 'M1-múskarínviðtaka', 'β3-viðtaka', 'α1A-viðtaka'], x: 'Hann dregur saman vöðvann í blöðruveggnum.', b: 'GG 232', r: ['solim3'] },
+    { q: 'Hvers vegna þornar munnurinn?', o: ['Sami viðtaki stýrir munnvatnskirtlunum', 'Lyfið bindur vatn', 'Það þrengir æðar í munni', 'Það eykur þorsta' ], x: 'Lyfið nær þó verr til kirtlanna en til blöðrunnar.', b: 'GG 231', r: ['solisaekni'] },
+    { q: 'Hvað gerist í blöðrunni á lyfinu?', o: ['Hún fyllist lengur áður en þörfin kemur', 'Hún framleiðir minna þvag', 'Hún stækkar varanlega', 'Þvagrásin víkkar'], x: 'Ótímabæru samdráttarbylgjurnar verða minni.', b: 'Gu 309', r: ['solifasi'] },
+    { q: 'Hvaða ensím brýtur lyfið niður?', o: ['CYP3A4', 'CYP2D6', 'Mónóamínoxídasi', 'Asetýlkólínesterasi'], x: 'Lyf sem hamla því hækka magnið í blóðinu.', b: 'GG 232' },
+  ],
+}
