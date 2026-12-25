@@ -151,6 +151,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 676, 677', '**Bogagöngin** nema **breytingu á snúningi**. Vökvinn situr eftir og sveigir hlaupblöðkuna.'),
     p('Gu 674–676', '**Skjóða** og **posi** nema **halla** og **hröðun** með kalkkristöllum ofan á hárfrumum.'),
   ], ru: p('Gu 676, 677', 'Jafnvægisskynfærið nemur **breytingar**. Jafn hraði og jafn snúningur finnast ekki.') },
+  { k: 'nef', kj: 'Nefið hitar, rakar og síar loftið. Efst í því eru taugafrumur sem senda lykt beint í heilann.', p: [
+    p('Gu 474', '**Nefskeljarnar** þyrla loftinu. Það **hitnar**, **blotnar** og missir ryk. Næstum ekkert stærra en **6 µm** kemst framhjá.'),
+    p('Gu 473', '**Bikarfrumur** búa til slím og **bifhár** ýta því **aftur í kok** þar sem því er kyngt.'),
+    p('Gr 1078, 1079', '**Táragöng** opnast undir **neðstu** nefskelina. **Kinnhola** og **ennishola** opnast undir **miðju** skelina.'),
+    p('Gr 1082', '**Stíflað nef** er mest **æðar** í slímhúðinni sem hafa þanist út, ekki hor.', ['eccles20']),
+    p('Gu 648–650', '**Lyktarnemar** eru **taugafrumur**. Lykt virkjar viðtaka, **G-prótín** og **cAMP** og þá opnast göng.'),
+    p('Gu 650', 'Nemar af **sömu gerð** senda þræði á **sama stað** í **lyktarklumbunni**. Heilinn les **mynstrið**.'),
+    p('Gr 1084', '**Blóðnasir** koma oftast **fremst á miðsnesinu**. Klemmdu mjúka hlutann í **fimm mínútur**.', ['tunkel20']),
+  ], ru: p('Gu 651', 'Lyktin nær til heilabarkar **án þess að fara fyrst um stúkuna**. Önnur skynfæri koma þar við.') },
   { k: 'utkirtlar', kj: 'Útkirtlar losa efni um gang. Kirtilblaðra býr vökvann til og gangurinn breytir honum á leiðinni út.', p: [
     p('Gu 775', '**Vangakirtill** losar þunnt munnvatn með **amýlasa**. **Kjálkabarðs-** og **tungudalskirtill** losa líka **slím**.'),
     p('Gu 775, 776', 'Gangurinn tekur **natríum** og **klóríð** til baka. Við **hratt rennsli** verður meira salt eftir.'),
@@ -218,6 +227,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 771', '**Innri** hringvöðvinn er sléttur og ósjálfráður. Sá **ytri** er rákóttur og lýtur viljanum.'),
     p('Ja 520, 521', 'Bakteríur búa til **stuttar fitusýrur** úr trefjum. Sýklalyf geta gefið **C. difficile** pláss.'),
   ], ru: p('Gu 795, 796', 'Kólera **opnar klóríðgöng** í kirtlunum. Upptakan með glúkósa á totunum virkar áfram, þess vegna hjálpar **sykur með salti**.') },
+  { k: 'botnlangi', kj: 'Botnlanginn er mjó tota með miklum eitilvef. Stíflist opið hækkar þrýstingurinn og veggurinn bólgnar.', p: [
+    p('Gr 321', 'Festingin er neðst á **botnristlinum**, rétt undir opi **dausgarnarinnar**. **Vöðvaböndin þrjú** á ristlinum liggja að henni.'),
+    p('Gr 321', '**McBurney’s point** er þar sem **ysti þriðjungur** línunnar frá mjaðmarbeini að nafla endar.'),
+    p('', 'Oftast liggur hann **bak við botnristilinn** (32%) eða **niður í grindina** (28,5%).', ['kacprzyk19']),
+    p('Gr 321', 'Blóðið kemur úr **efri hengisslagæð** og æðarnar liggja í litlu **hengi**.'),
+    p('Ja 22, 497', '**Eitilvefurinn** er hluti af ónæmiskerfi þarmanna. **M-frumur** taka sýni af bakteríum.'),
+    p('Ro 600', '**Stífla**, svo **þrýstingur**, svo lokast **bláæðar** og loks fara **bakteríur** í vegginn.'),
+    p('Gr 50; Gu 590', 'Verkurinn byrjar **við naflann** (T10). Hann færist **neðst til hægri** þegar **lífhimnan** ertist.'),
+  ], ru: p('Gr 50; Gu 590', 'Óljósi verkurinn við naflann kemur frá **líffærinu sjálfu**. Sári verkurinn neðst til hægri kemur frá **lífhimnunni á kviðveggnum**.') },
   { k: 'lifur', kj: 'Allt blóð frá þörmunum fer fyrst í gegnum lifrina. Hún geymir, breytir, hreinsar og sendir svo áfram.', p: [
     p('Gu 838', 'Um 1350 ml af blóði fara í gegn á mínútu: 1050 ml úr **portæðinni** og 300 ml úr **lifrarslagæðinni**.'),
     p('Gu 839, 840', '**Kupffer-frumur** éta bakteríur úr þörmunum. **Lifrarfrumur** búa til um **90%** af próteinum blóðvökvans og breyta ammóníaki í **þvagefni**.'),

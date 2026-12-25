@@ -11,7 +11,7 @@ export const LITIR = { mauk: '#c9a45a', slim: '#a8e4ec', glu: '#ffcf4a', na: '#c
 export const TAUGAR = '#ffd84a'
 
 /** Einn hluti þarmsins, til dæmis ásgörnin. rakt segir hve mikið er búið að rekja upp. */
-function Hlutinn({ h, rakt, birta, valid, onVelja }: { h: Hluti; rakt: () => number; birta: number; valid: boolean; onVelja?: () => void }) {
+export function Hlutinn({ h, rakt, birta, valid, onVelja }: { h: Hluti; rakt: () => number; birta: number; valid: boolean; onVelja?: () => void }) {
   const n = (h.id === 'dausgorn' || h.id === 'endatharmur' ? h.til - 1 : h.til) - h.fra, p = useMemo(() => new Pipa(n, h.fra > 440 ? 36 : 16), [n, h.fra]), sidast = useRef(-1), [yfir, setYfir] = useState(false)
   const m = useMemo(() => { const m = vefjaefni({ a: h.a, b: h.b, tid: 5, hryf: 0.006, gljai: 0.7, gegn: 0.99 }); m.opacity = 0; m.vertexColors = true; return m }, [h])
   useEffect(() => { const w = p.m + 1, C = new Float32Array((n + 1) * w * 3); for (let k = 0; k <= n; k++) for (let j = 0; j < w; j++) { const r = rak(h.fra + k, p.horn(j)), i = (k * w + j) * 3; C[i] = 1 + r * 0.45; C[i + 1] = 1 + r * 0.95; C[i + 2] = 1 + r * 1.1 } p.geo.setAttribute('color', new THREE.BufferAttribute(C, 3)); sidast.current = -1; return () => { p.geo.dispose() } }, [p, n, h])

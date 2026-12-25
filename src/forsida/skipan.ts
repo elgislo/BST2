@@ -26,8 +26,8 @@ const LYSING: Lysing[] = [
     // Fyrsti hópurinn er alltaf opinn. Grunnurinn er síða númer eitt.
     ['Byrjaðu hér', ['grunnur', 'jafnvaegi', 'liffaerin']],
     ['Hjarta og blóð', ['hjarta', 'blodras', 'blodid'], { id: 'hjarta-og-blod', lif: ['hjarta', 'beinmergur'], aedar: true }],
-    ['Öndun', ['nefid', 'rodd', 'ondun'], { id: 'ondunarfaeri', lif: ['barkakyli', 'lungu', 'berkjur', 'thind'], rammi: [3.75, 4.9, 2.6] }],
-    ['Melting', ['munnur', 'melting', 'magi', 'tharmar', 'botnlanginn', 'bris'], { id: 'meltingarfaeri', lif: ['munnvatn', 'tunga', 'tennur', 'velinda', 'magi', 'lifur', 'gallbladra', 'bris', 'smatharmar', 'ristill'], rammi: [2.7, 7.6, 2.6] }],
+    ['Öndun', ['nef', 'rodd', 'ondun'], { id: 'ondunarfaeri', lif: ['nef', 'barkakyli', 'lungu', 'berkjur', 'thind'], rammi: [4.1, 5.8, 2.6] }],
+    ['Melting', ['munnur', 'melting', 'magi', 'tharmar', 'botnlangi', 'bris'], { id: 'meltingarfaeri', lif: ['munnvatn', 'tunga', 'tennur', 'velinda', 'magi', 'lifur', 'gallbladra', 'bris', 'smatharmar', 'ristill', 'botnlangi'], rammi: [2.7, 7.6, 2.6] }],
     ['Lifrin', ['lifur'], { id: 'lifrin', lif: ['lifur', 'gallbladra'], rammi: [2.55, 2.5, 2.3] }],
     ['Nýrun', ['nyrun'], { id: 'nyru-og-thvag', lif: ['nyru', 'thvagleidarar', 'thvagbladra'], rammi: [0.9, 3.6, 2] }],
     ['Kirtlar', ['innkirtlar', 'utkirtlar'], { id: 'kirtlarnir', lif: ['undirstuka', 'heiladingull', 'heilakongull', 'munnvatn', 'skjaldkirtill', 'hostarkirtill', 'nyrnahettur', 'bris'], rammi: [4.3, 6.2, 2] }],

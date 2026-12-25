@@ -7,8 +7,10 @@ export const SAEKJA: Record<string, Kafli> = {
   lifur: () => import('../lifur/Lifur'),
   magi: () => import('../magi/Maginn'),
   tharmar: () => import('../tharmar/Tharmarnir'),
+  botnlangi: () => import('../botnlangi/Botnlanginn'),
   auga: () => import('../auga/Augad'),
   eyra: () => import('../eyra/Eyrad'),
+  nef: () => import('../nef/Nefid'),
   utkirtlar: () => import('../utkirtlar/Utkirtlar'),
   innkirtlar: () => import('../innkirtlar/Innkirtlar'),
   munnur: () => import('../munnur/Munnur'),
@@ -58,10 +60,10 @@ export const SAEKJA: Record<string, Kafli> = {
   'stod-sjukdomar': () => import('../stodkerfi/bregst/Bregst'),
 }
 /** Líkönin sem fyrsti flipi hvers kafla notar. */
-const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar', 'eyru']
+const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar', 'eyru', 'nef']
 const LIKON: Record<string, string[]> = {
   grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun', 'geirar', 'lungnaaedar', 'lungnablodra', 'ondunarhimna', 'mark-hemo', 'liffaeri'], taugar: ['taug'], heili: ['heili'], heilinn: ['heili', 'stod-vodvar', 'stod-hond', 'stod-leggur', 'stod-heim'], heilkenni: ['heili'], raskanir: ['heili'],
-  maena: ['likami', 'hryggjarsula', 'heili', 'hofud'], melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], magi: ['atlas', 'likami', 'heili', 'ondun', 'stod-heim', 'mark-omeprazol'], tharmar: ['likami', 'tharmar'], auga: ['auga', 'heili', 'sjonbraut'], eyra: ['eyra', 'heili', 'hofud'], utkirtlar: ['utkirtlar', 'hofud', 'brjost', 'heili'], munnur: ['munnsnid', 'tennur', 'tonn'], rodd: ['barkakyli', 'raddop', 'munnsnid'], innkirtlar: ['kirtlar', 'atlas', 'loft', 'likami', 'nyrnahetta', 'liffaeri'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], ofnaemi: ['ofnaemi', 'sjuk', 'vefjakubbar'], fruman: ['fruma'], vefir: ['vefjakubbar'],
+  maena: ['likami', 'hryggjarsula', 'heili', 'hofud'], melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], magi: ['atlas', 'likami', 'heili', 'ondun', 'stod-heim', 'mark-omeprazol'], tharmar: ['likami', 'tharmar'], botnlangi: ['likami', 'tharmar', 'stod-heim', 'blodfrumur'], auga: ['auga', 'heili', 'sjonbraut'], eyra: ['eyra', 'heili', 'hofud'], nef: ['nefsnid', 'nefthver', 'nefskutar', 'hofud', 'heili'], utkirtlar: ['utkirtlar', 'hofud', 'brjost', 'heili'], munnur: ['munnsnid', 'tennur', 'tonn'], rodd: ['barkakyli', 'raddop', 'munnsnid'], innkirtlar: ['kirtlar', 'atlas', 'loft', 'likami', 'nyrnahetta', 'liffaeri'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], ofnaemi: ['ofnaemi', 'sjuk', 'vefjakubbar'], fruman: ['fruma'], vefir: ['vefjakubbar'],
   'stod-kraftur': ['stod-armur'],
   'stod-vodvar': ['stod-vodvar', 'stod-hond', 'stod-leggur', 'stod-heim'],
   'stod-sinar': ['stod-leggur', 'stod-vodvar', 'stod-hond', 'stod-heim'],
