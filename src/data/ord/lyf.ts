@@ -24,4 +24,5 @@ export default [
   w('Stjarnfruma', 'stjarnfrum:va', 'Stoðfruma í heila og mænu. Hún styður taugafrumurnar og heldur umhverfi þeirra stöðugu.', '228'),
   w('Nrf2', 'Nrf2', 'Prótein sem kveikir á genum sem verja frumuna fyrir hvarfgjörnum efnum. Yfirleitt er því eytt jafnóðum.', undefined, ['dmfcys']),
   w('KEAP1', 'KEAP1', 'Skynjari í frumum sem lætur eyða Nrf2. Þegar hvarfgjarnt efni sest á hann hættir hann því.', undefined, ['dmfcys', 'dmfbygg']),
+  w('Slímprótein', 'slímprótein:hk', 'Sykrað prótein í slími sem gerir það seigt. Sýklar festast síður á frumunum þegar slím hylur þá.', 'Ja 42', ['guayfir']),
 ]
