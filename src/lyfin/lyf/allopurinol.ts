@@ -3,7 +3,7 @@ import { MAGI } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const allopurinol: Lyfjagogn = {
-  id: 'allopurinol', n: 'Allópúrínól', efni: 'Oxýpúrínól', flokkur: 'gigt', lina: 'Þvagsýrugigt', litur: '#ffd24a', form: { forlyf: 'Allópúrínól', virkt: 'Oxýpúrínól', ovirkt: 'Niðurbrotsefni' },
+  id: 'allopurinol', n: 'Allópúrínól', efni: 'Allópúrínól', flokkur: 'gigt', lina: 'Þvagsýrugigt', litur: '#ffd24a', form: { forlyf: 'Allópúrínól', virkt: 'Oxýpúrínól', ovirkt: 'Niðurbrotsefni' },
   ferd: [
     munnur('Taflan er gleypt', 'Allópúrínól líkist púrínum, hringlaga efnum sem líkaminn notar í DNA og ATP.', ['alyf']),
     { id: 'tharmar', n: 'Þarmar', h: 'Mest af lyfinu kemst inn', x: 'Um 79% af lyfinu komast í blóðið. Portæðin ber það fyrst til lifrarinnar.', b: '396', r: ['alyf'], vegur: 'tharmar', fra: 'forlyf', til: 'forlyf', lif: SMA },

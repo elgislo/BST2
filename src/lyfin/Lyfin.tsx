@@ -50,7 +50,7 @@ export default function Lyfin({ heim }: { heim: () => void }) {
     <Leiksvid titill="Lyfin" heim={heim} ham={ham} hamir={hamir} onHam={(h) => { if (h === 'skapur') opnaSkap(); else opna(h) }} lykill={`${ham}${i}${lyf}${teg}${stod}${val}`} blad={blad} nidri={l && <Strengur s={l.skref} i={i} fara={fara} />}>
       <Strigi horn={S.horn} hlidrun={0.1} ljomi={0.35} lysing="Þrívíddarmynd af því hvernig lyfið verkar"><Suspense fallback={null}>{S.sena}</Suspense></Strigi>
       <p className="heimildarlina">Fræðsla, ekki læknisráð.</p>
-      {opinn && <Skapur nu={ham} velja={opna} loka={lokaSkap} />}
+      {opinn && <Skapur nu={urLyfi.current ? ham : ''} velja={opna} loka={lokaSkap} />}
     </Leiksvid>
   )
 }

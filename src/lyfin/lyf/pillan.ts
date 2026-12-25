@@ -3,7 +3,7 @@ import { HOFUD, MAGI, KVID, ENNI, LAERI } from '../aukaverkanir'
 import type { Lyfjagogn } from '../gerd'
 
 export const pillan: Lyfjagogn = {
-  id: 'pillan', n: 'Getnaðarvarnarpillan', efni: 'Levónorgestrel', flokkur: 'hormon', lina: 'Samsett pilla', litur: '#6fe0d0', form: { virkt: 'Hormónin', ovirkt: 'Niðurbrotsefni' },
+  id: 'pillan', n: 'Getnaðarvarnarpillan', efni: 'Levónorgestrel og etinýlestradíól', flokkur: 'hormon', lina: 'Samsett pilla', litur: '#6fe0d0', form: { virkt: 'Hormónin', ovirkt: 'Niðurbrotsefni' },
   ferd: [
     munnur('Tvö hormón í einni töflu', 'Annað er prógestín, hér levónorgestrel, og líkist prógesteróni. Hitt er estrógen, oftast etinýlestradíól.', ['prgpk']),
     { id: 'tharmar', n: 'Þarmar', h: 'Inn í blóðið', x: 'Hormónin eru fituleysanleg og smjúga gegnum þarmavegginn. Portæðin ber þau til lifrarinnar.', b: '64, 396', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -1,0 +1,66 @@
+/**
+ * Hillurnar í lyfjaskápnum: hverjum flokki er skipt eftir því við hverju lyfin eru.
+ * Lyf má standa á fleiri en einum stað. Nýtt lyf sem vantar hér kemur sjálfkrafa í „Annað“ í sínum flokki.
+ */
+import { FLOKKAR, type Flokkur, type Lyfjagogn } from './gerd'
+import { LYF, LYFIN } from './skra'
+
+const HILLUR: Record<Flokkur, [string, string[]][]> = {
+  heili: [
+    ['Þunglyndi', ['zoloft', 'escitalopram', 'fluoxetin', 'venlafaxin', 'mirtazapin', 'bupropion']],
+    ['Kvíði', ['zoloft', 'escitalopram', 'venlafaxin', 'diazepam']],
+    ['ADHD', ['concerta', 'elvanse']],
+    ['Geðhvörf', ['litium', 'lamotrigin']],
+    ['Flog', ['lamotrigin', 'diazepam']],
+    ['Svefn', ['zolpidem']],
+    ['Mígreni', ['sumatriptan']],
+    ['Parkinsonsveiki', ['levodopa']],
+    ['Alzheimer', ['donepezil']],
+    ['MS', ['fingolimod']],
+  ],
+  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'parkodin']], ['Særindi í hálsi', ['bensydamin']]],
+  gigt: [
+    ['Liðagigt: hefðbundin lyf', ['metotrexat', 'sulfasalasin', 'leflunomid', 'hydroxyklorokin']],
+    ['Liðagigt: mótefni', ['adalimumab', 'tosilizumab', 'rituximab']],
+    ['Liðagigt: JAK-hemill', ['tofasitinib']],
+    ['Þvagsýrugigt', ['allopurinol']],
+  ],
+  hjarta: [
+    ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol']],
+    ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'metoprolol', 'empagliflozin']],
+    ['Blóðtappar', ['magnyl', 'warfarin', 'apixaban']],
+    ['Kólesteról', ['atorvastatin']],
+  ],
+  melting: [
+    ['Magasýra og magasár', ['omeprazol', 'famotidin']],
+    ['Niðurgangur', ['loperamid', 'pepto']],
+    ['Ógleði', ['ondansetron']],
+    ['Bólga í þörmum', ['sulfasalasin', 'adalimumab', 'tofasitinib']],
+  ],
+  hormon: [
+    ['Sykursýki', ['insulin', 'metformin', 'semaglutid', 'empagliflozin']],
+    ['Skjaldkirtill', ['levotyroxin']],
+    ['Getnaðarvörn', ['pillan']],
+    ['Barksterar', ['prednisolon']],
+  ],
+  ondun: [['Astmi', ['salbutamol']], ['Ofnæmi', ['loratadin', 'adrenalin', 'prednisolon']], ['Kvef', ['xylometazolin', 'nyquil']]],
+  syking: [['Bakteríur', ['amoxicillin']], ['Veirur', ['oseltamivir', 'dolutegravir']]],
+  krabbi: [['Frumudrepandi lyf', ['krabbalyf']], ['Mótefni', ['rituximab']]],
+}
+
+export interface Hilla { n: string; lyf: Lyfjagogn[] }
+export interface Flokkahillur { id: Flokkur; n: string; hillur: Hilla[]; fjoldi: number }
+export const SKAPURINN: Flokkahillur[] = FLOKKAR.map(([id, n]) => {
+  const hillur = HILLUR[id].map(([h, ids]): Hilla => ({ n: h, lyf: ids.flatMap((x) => LYF[x] ?? []) }))
+  const annad = LYFIN.filter((l) => l.flokkur === id && !HILLUR[id].some(([, ids]) => ids.includes(l.id)))
+  if (annad.length) hillur.push({ n: 'Annað', lyf: annad })
+  return { id, n, hillur: hillur.filter((h) => h.lyf.length), fjoldi: new Set(hillur.flatMap((h) => h.lyf)).size }
+}).filter((f) => f.fjoldi)
+
+/** A og Á, I og Í og svo framvegis eru saman, því vafrar raða þeim ekki allir eins. */
+const stafur = (n: string) => n[0].toLocaleUpperCase('is').normalize('NFD').replace('\u0301', '').normalize('NFC')
+/** Öll lyfin í stafrófsröð, ein hilla á hvern staf. LYFIN er þegar raðað. */
+export const STAFROF: Hilla[] = [...new Set(LYFIN.map((l) => stafur(l.n)))].map((s) => ({ n: s, lyf: LYFIN.filter((l) => stafur(l.n) === s) }))
+
+/** Allt sem leitin finnur lyf eftir: nafn, efni, notkun og hilla. Heiti flokksins er ekki með, annars fyndist astmalyf undir „ofnæmi“. */
+export const LEITARORD: Record<string, string> = Object.fromEntries(LYFIN.map((l) => [l.id, [l.n, l.efni, l.lina, ...SKAPURINN.flatMap((f) => f.hillur.filter((h) => h.lyf.includes(l)).map((h) => h.n))].join(' ')]))
