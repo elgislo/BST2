@@ -63,6 +63,7 @@ export const STODKAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'stod-alag', nafn: 'Liðir undir álagi', x: 'Togaðu öxl úr lið, reyndu á krossböndin og horfðu á hryggþófa gefa sig', hluti: ['mjadmagrind', 'laerleggir'], leit: 'öxl mjöðm hné úr lið liðhlaup brjóskvör labrum krossband hliðarband liðþófi slit hryggþófi brjósklos hlaupkjarni trefjahringur taugarót slitgigt iktsýki liðagigt þvagsýrugigt pannus beinnabbi' },
   ] },
   { hopur: 'Vöðvar', k: [
+    { slod: 'stod-vodvar', nafn: 'Vöðvarnir', x: 'Stattu upp, ýttu hurð og sjáðu hvaða vöðvar toga', hluti: ['v_hofud', 'v_brjost', 'v_kvidur', 'v_bak', 'v_oxl', 'v_framhandleggur', 'v_rass', 'v_laeri', 'v_kalfi'], leit: 'vöðvar nöfn upptök festa hreyfingar hreyfifræði ganga göngulag standa upp axlarvöðvi deltoid sjalvöðvi trapezius sagvöðvi serratus brjóstvöðvi pectoralis bakvöðvi latissimus snúningshetta rotator cuff tvíhöfði biceps þríhöfði triceps rassvöðvi gluteus fjórhöfði quadriceps aftanlærisvöðvar hamstring kálfi gastrocnemius sólavöðvi soleus hásin kviðvöðvar rectus abdominis skávöðvi oblique þind öndun millirifjavöðvar grindarbotn taugar geislabeinstaug radialis miðtaug medianus ölnartaug ulnaris settaug ischiadicus dálkstaug peroneus lærtaug femoralis holhandartaug axillaris lömun klóhönd úlnliður lafir fóturinn lafir trendelenburg úlnliðsgöng carpal tunnel armflækja brachial plexus' },
     { slod: 'stod-samdrattur', nafn: 'Vöðvasamdráttur', x: 'Frá taugaboði að togi: sarkómerinn, mýósín, kalk og ATP', hluti: ['v_upphandleggur'], leit: 'sarkómer aktín mýósín taugavöðvamót asetýlkólín kippur stífkrampi líkstirðnun bótox kúrare' },
     { slod: 'stod-kraftur', nafn: 'Kraftur', x: 'Lyftu lóði, kveiktu á hreyfieiningum og hlustaðu á nemana', hluti: ['v_upphandleggur', 'v_framhandleggur'], leit: 'vogarstöng tvíhöfði þríhöfði hreyfieining harðsperrur vöðvaspóla golgi sléttur vöðvi hjartavöðvi teygjuviðbragð' },
     { slod: 'stod-orka', nafn: 'Orka og þjálfun', x: 'Hlauptu, þreyttu vöðvann og sjáðu hann stækka eða rýrna', hluti: ['v_laeri', 'v_kalfi'], leit: 'atp kreatínfosfat glýkógen mjólkursýra laktat hvatberi þreyta hægir hraðir þræðir gerð i gerð ii mýóglóbín rýrnun ofvöxtur gifs hlaup maraþon' },
@@ -74,8 +75,8 @@ export const STODKAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
 export const ALLIR_KAFLAR = [...KAFLAR, ...STODKAFLAR].flatMap((h) => h.k)
 /** Kafli hvers svæðis á stoðkerfislíkamanum. */
 export const SLOD_SVAEDIS: Record<string, string> = {
-  v_hofud: 'stod-samdrattur', v_brjost: 'stod-samdrattur', v_kvidur: 'stod-samdrattur', v_bak: 'stod-samdrattur', v_rass: 'stod-samdrattur', v_laeri: 'stod-orka', v_kalfi: 'stod-orka',
+  v_hofud: 'stod-vodvar', v_brjost: 'stod-vodvar', v_kvidur: 'stod-vodvar', v_bak: 'stod-vodvar', v_rass: 'stod-vodvar', v_laeri: 'stod-vodvar', v_kalfi: 'stod-vodvar',
   hofudkupa: 'stod-beinvoxtur', hryggur: 'stod-beinagrind', brjostkassi: 'stod-beinagrind', mjadmagrind: 'stod-beinagrind', axlargrind: 'stod-lidir', armleggir: 'stod-lidir', hendur: 'stod-lidir', laerleggir: 'stod-beinvefur', fotleggir: 'stod-beinvoxtur', faetur: 'stod-beinagrind',
-  v_oxl: 'stod-kraftur', v_upphandleggur: 'stod-kraftur', v_framhandleggur: 'stod-kraftur',
+  v_oxl: 'stod-vodvar', v_upphandleggur: 'stod-vodvar', v_framhandleggur: 'stod-vodvar',
 }
 export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'sogaedar', milta: 'sogaedar', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'aexlun', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'magi', smatharmar: 'tharmar', ristill: 'tharmar', lifur: 'lifur' }

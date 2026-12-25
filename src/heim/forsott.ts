@@ -43,6 +43,7 @@ export const SAEKJA: Record<string, Kafli> = {
   'stod-samdrattur': () => import('../stodkerfi/samdrattur/Samdrattur'),
   'stod-kraftur': () => import('../stodkerfi/kraftur/Kraftur'),
   'stod-orka': () => import('../stodkerfi/orka/Orka'),
+  'stod-vodvar': () => import('../stodkerfi/vodvar/Vodvar'),
   'stod-sjukdomar': () => import('../stodkerfi/bregst/Bregst'),
 }
 /** Líkönin sem fyrsti flipi hvers kafla notar. */
@@ -51,6 +52,7 @@ const LIKON: Record<string, string[]> = {
   grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'], heilkenni: ['heili'],
   melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], magi: ['atlas', 'likami', 'heili', 'ondun', 'stod-heim', 'mark-omeprazol'], tharmar: ['likami', 'tharmar'], auga: ['auga', 'heili', 'sjonbraut'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], ofnaemi: ['ofnaemi', 'sjuk', 'vefjakubbar'], fruman: ['fruma'], vefir: ['vefjakubbar'],
   'stod-kraftur': ['stod-armur'],
+  'stod-vodvar': ['stod-vodvar', 'stod-hond', 'stod-leggur', 'stod-heim'],
   'stod-beinvefur': ['stod-bein'],
   'stod-beinvoxtur': ['stod-bein'],
   'stod-beinagrind': ['stod-heim', 'stod-hryggur'],

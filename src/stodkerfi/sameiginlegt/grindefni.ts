@@ -10,9 +10,9 @@ export function grindefni({ litur = '#c4ad82', gegn = 1, haus = '', hnutar = '',
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u)
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 gO;${haus}`).replace('#include <begin_vertex>', `#include <begin_vertex>\ngO=position;${hnutar}`)
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 gO;uniform vec3 gL;uniform float gM;' + fhaus)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 gO;uniform vec3 gL;uniform float gM;float gh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float gs(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(gh(i),gh(i+vec3(1,0,0)),f.x),mix(gh(i+vec3(0,1,0)),gh(i+vec3(1,1,0)),f.x),f.y),mix(mix(gh(i+vec3(0,0,1)),gh(i+vec3(1,0,1)),f.x),mix(gh(i+vec3(0,1,1)),gh(i+vec3(1,1,1)),f.x),f.y),f.z);}' + fhaus)
       .replace('#include <color_fragment>', `#include <color_fragment>
-float gn=sin(gO.x*47.+sin(gO.y*31.)*1.7)*sin(gO.z*41.+gO.y*23.),gf=sin(gO.x*9.+sin(gO.z*7.))*sin(gO.y*8.+gO.z*5.);
+float gn=(gs(gO*vec3(26.,13.,26.))*1.3+gs(gO*57.)*.7)-1.,gf=sin(gO.x*9.+sin(gO.z*7.))*sin(gO.y*8.+gO.z*5.);
 diffuseColor.rgb*=.8*(1.+.035*gn+.08*gf);${litun}diffuseColor.rgb=mix(diffuseColor.rgb,gL*.55,gM*.7);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 {vec3 kx=dFdx(-vViewPosition),ky=dFdy(-vViewPosition),r1=cross(ky,normal),r2=cross(normal,kx);float kd=dot(kx,r1),hh=.0011*gn;vec3 gr=sign(kd)*(dFdx(hh)*r1+dFdy(hh)*r2);normal=normalize(abs(kd)*normal-gr);}`)
