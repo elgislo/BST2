@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
@@ -79,7 +79,7 @@ function Aed({ g, efni, s, fl }: { g: THREE.BufferGeometry; efni: THREE.ShaderMa
 }
 
 export interface KroppStada { birta: (n: string) => number; valid: string[]; puls?: string[]; aed: (n: string) => [number, number]; portaed?: boolean; vagga?: boolean; merki?: boolean; hud?: number }
-export default function Kroppur({ s, onVelja, onYfir }: { s: KroppStada; onVelja?: (n: string) => void; onYfir?: (n: string | null) => void }) {
+export default function Kroppur({ s, onVelja, onYfir, children }: { s: KroppStada; children?: ReactNode; onVelja?: (n: string) => void; onYfir?: (n: string | null) => void }) {
   const lik = geo('./models/likami.glb'), lif = geo('./models/liffaeri.glb'), aed = geo('./models/aedar.glb')
   const hopur = useRef<THREE.Group>(null)
   const efni = useMemo(() => Object.fromEntries(Object.entries(AEDAR).map(([n, [l, st]]) => [n, aedaefni(l, st)])), [])
@@ -101,6 +101,7 @@ export default function Kroppur({ s, onVelja, onYfir }: { s: KroppStada; onVelja
       {Object.keys(LITIR).filter((n) => oll[n]).map((n) => <Liffaeri key={n} n={n} g={oll[n]} birta={s.birta(n)} valid={s.valid.includes(n)} puls={s.puls?.includes(n)} merki={s.merki !== false} onVelja={onVelja} onYfir={onYfir} />)}
       {Object.keys(AEDAR).map((n) => { const [a, b] = s.aed(n); return <Aed key={n} g={aed[n]} efni={efni[n]} s={a} fl={b} /> })}
       {s.portaed && <Portaed />}
+      {children}
     </group>
   )
 }

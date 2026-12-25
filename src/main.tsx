@@ -6,7 +6,7 @@ import './style.css'
 import './leiksvid.css'
 import Heim from './heim/Heim'
 import { raesaApp } from './heim/Uppsetning'
-import { KAFLAR } from './heim/kaflar'
+import { ALLIR_KAFLAR } from './heim/kaflar'
 import { SAEKJA } from './heim/forsott'
 import { Heimildagluggi } from './components/Smatt'
 import { Villuvorn } from './svid/Hledsla'
@@ -45,17 +45,18 @@ function Sida() {
   const slod = UMBEINING[rawSlod] ?? rawSlod
   useEffect(() => { const f = () => setSlod(lesa()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   useEffect(() => {
-    const k = KAFLAR.flatMap((h) => h.k).find((x) => x.slod === slod)
-    document.title = k ? `${k.nafn} | Líkaminn` : slod === 'heimildir' ? 'Heimildir | Líkaminn' : 'Líkaminn'
+    const k = ALLIR_KAFLAR.find((x) => x.slod === slod)
+    document.title = k ? `${k.nafn} | Líkaminn` : slod === 'heimildir' ? 'Heimildir | Líkaminn' : slod === 'stodkerfi' ? 'Stoðkerfi | Líkaminn' : 'Líkaminn'
     document.body.style.cursor = ''
     if (slod === 'heimildir' && undir) requestAnimationFrame(() => { const e = document.getElementById(`heimild-${undir}`); e?.scrollIntoView({ block: 'center' }); e?.classList.add('bent') })
     else scrollTo(0, 0)
   }, [slod, undir])
-  const heim = useCallback(() => { location.hash = '/' }, [])
+  const stod = slod === 'stodkerfi' || slod.startsWith('stod-')
+  const heim = useCallback(() => { location.hash = stod ? '/stodkerfi' : '/' }, [stod])
   const S = SVID[slod]
   if (S) return <Villuvorn key={slod} heim={heim}><Suspense fallback={<div className="leiksvid"><p className="hledsla">Sæki kaflann</p></div>}><S heim={heim} /></Suspense></Villuvorn>
   if (FLIPAR[slod]) return <Lestur slod={slod} flipi={Number(undir) || 0} heim={heim} />
-  return <Heim fara={(s) => { location.hash = '/' + s }} />
+  return <Heim stod={stod} fara={(s) => { location.hash = '/' + s }} />
 }
 raesaApp()
 createRoot(document.getElementById('root')!).render(<StrictMode><Sida /><Heimildagluggi /><Glosur /></StrictMode>)

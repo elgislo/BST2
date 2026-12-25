@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent as RPointer } from 'react'
-import { KAFLAR } from '../heim/kaflar'
+import { ALLIR_KAFLAR } from '../heim/kaflar'
 import { aftengjaSkra, endurheimta, getaTengt, hlusta, leyfaSkra, naGogn, naStodu, setjaSkjalagerd, skrifa, tengjaSkra } from './geymsla'
 import Ritill from './Ritill'
 import { hreint } from './snid'
@@ -7,7 +7,7 @@ import { docx, html, texti, type Kafli } from './skjal'
 import { AUDKENNI, aftengja, hlustaGoogle, naGoogle, setjaKafla, tengja, undirbua } from './google'
 import './glosur.css'
 
-const ALM = 'almennt', RODIN: [string, string][] = [[ALM, 'Almennar glósur'], ...KAFLAR.flatMap((h) => h.k).map((k) => [k.slod, k.nafn] as [string, string])]
+const ALM = 'almennt', RODIN: [string, string][] = [[ALM, 'Almennar glósur'], ...ALLIR_KAFLAR.map((k) => [k.slod, k.nafn] as [string, string])]
 const nafn = (s: string) => RODIN.find((r) => r[0] === s)?.[1] ?? s
 const slodin = () => { const s = location.hash.replace(/^#\/?/, '').split('/')[0]; return RODIN.some((r) => r[0] === s) ? s : ALM }
 const kaflar = (s?: string): Kafli[] => { const g = naGogn().sidur; return (s ? [s] : [...RODIN.map((r) => r[0]), ...Object.keys(g).filter((k) => !RODIN.some((r) => r[0] === k))]).filter((k) => g[k]?.x.trim()).map((k) => ({ nafn: nafn(k), x: g[k].x })) }

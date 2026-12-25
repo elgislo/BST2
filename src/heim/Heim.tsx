@@ -1,12 +1,17 @@
-import { Suspense, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { Strigi, type Horn } from '../svid/Leiksvid'
 import Kroppur, { HEITI, type KroppStada } from './Kroppur'
 import { Uppsetning } from './Uppsetning'
-import { forsaekja } from './forsott'
-import { KAFLAR, SLOD_LIFFAERIS, type Kaflaheiti } from './kaflar'
+import { forsaekja, forsaekjaStod } from './forsott'
+import { KAFLAR, SLOD_LIFFAERIS, SLOD_SVAEDIS, STODKAFLAR, type Kaflaheiti } from './kaflar'
+import type { Lag } from './Stodgrind'
 import './heim.css'
 
+const Stodgrind = lazy(() => import('./Stodgrind'))
+const LOG: [Lag, string][] = [['bein', 'Beinagrind'], ['vodvar', 'Vöðvar'], ['baedi', 'Bæði']]
 const HEILL: Horn = { fra: [0, 0.6, 32.5], a: [0, -0.7, 0] }
+/** Á síma liggja titill og flipar yfir höfðinu nema líkaminn sé færður neðar. */
+const HEILL_SIMI: Horn = { fra: [0, 3.8, 33.5], a: [0, 2.5, 0] }
 const FOKUS: Record<string, Horn> = {
   hjarta: { fra: [1, 4.1, 3.4], a: [0.2, 3.8, 0.35] },
   bris: { fra: [0.6, 2.2, 3.6], a: [0.1, 1.95, 0.3] },
@@ -22,23 +27,29 @@ const FOKUS: Record<string, Horn> = {
   himna: { fra: [0.4, 2.6, 1.1], a: [0, 2.4, 0.4] },
   fruman: { fra: [0.4, 2.6, 1.1], a: [0, 2.4, 0.4] },
   frumuskipting: { fra: [0.4, 2.6, 1.1], a: [0, 2.4, 0.4] },
+  'stod-samdrattur': { fra: [2.6, 3.2, 3.2], a: [1.95, 2.9, -0.2] },
 }
 const einfalt = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/þ/g, 'th').replace(/ð/g, 'd').replace(/æ/g, 'ae')
 
-export default function Heim({ fara }: { fara: (s: string) => void }) {
+export default function Heim({ fara, stod }: { fara: (s: string) => void; stod: boolean }) {
   const [yfir, setYfir] = useState<Kaflaheiti | null>(null)
   const [kafa, setKafa] = useState<string | null>(null)
   const [ekki, setEkki] = useState<string | null>(null)
   const [synd, setSynd] = useState(false)
   const [leit, setLeit] = useState('')
-  const timi = useRef(0)
+  const [lag, setLag] = useState<Lag>('baedi')
+  const [grind, setGrind] = useState(stod)
+  if (stod && !grind) setGrind(true) // líkanið er sótt þegar flipinn er fyrst opnaður
+  useEffect(() => { setEkki(null); setYfir(null) }, [stod])
+  const timi = useRef(0), simi = matchMedia('(max-width: 760px)').matches
   const opna = (slod: string) => {
     if (kafa) return
     forsaekja(slod); setKafa(slod); setSynd(false)
     clearTimeout(timi.current)
     timi.current = window.setTimeout(() => fara(slod), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 180)
   }
-  const s: KroppStada = useMemo(() => {
+  const s = useMemo((): KroppStada => {
+    if (stod) return { birta: () => 0, valid: [], aed: () => [0, 0] as [number, number], vagga: !kafa, hud: 0.55 }
     const h = yfir?.hluti ?? [], aedar = h.includes('aedar')
     return {
       birta: (n) => (kafa && kafa !== n && kafa !== 'blodras' ? 0.2 : h.length && !h.includes(n) ? 0.12 : n === 'hjarta' ? 1 : 0.82),
@@ -46,20 +57,30 @@ export default function Heim({ fara }: { fara: (s: string) => void }) {
       aed: () => (aedar ? [1, 1] : h.length ? [0.12, 0.3] : [0.5, 0.8]),
       vagga: !kafa,
     }
-  }, [yfir, kafa])
+  }, [yfir, kafa, stod])
   const q = einfalt(leit.trim())
-  const hopar = useMemo(() => KAFLAR.map((h) => ({
-    hopur: h.hopur,
-    k: !q ? h.k : h.k.filter((k) => einfalt(`${h.hopur} ${k.nafn} ${k.x} ${k.leit ?? ''}`).includes(q)),
-  })).filter((h) => h.k.length > 0), [q])
+  // Leitin nær yfir báða flipana. Flipinn sem er opinn kemur fyrst.
+  const hopar = useMemo(() => {
+    const flipi = (s: boolean) => (s ? STODKAFLAR : KAFLAR).map((h) => ({ ...h, stod: s }))
+    if (!q) return flipi(stod)
+    return [...flipi(stod), ...flipi(!stod)].map((h) => ({ ...h, k: h.k.filter((k) => einfalt(`${h.hopur} ${k.nafn} ${k.x} ${k.leit ?? ''}`).includes(q)) })).filter((h) => h.k.length > 0)
+  }, [q, stod])
   return (
     <div className={`leiksvid heimili ${kafa ? 'kafar' : ''}`}>
       <div className="svidsmynd inn">
-        <Strigi horn={(kafa && FOKUS[kafa]) || HEILL} hlidrun={0.07} min={1} max={44} ljomi={0.4} lysing="Þrívíður líkami með líffærum og æðum. Smelltu á líffæri til að opna kafla.">
-          <Suspense fallback={null}><Kroppur s={s} onVelja={(n) => { if (SLOD_LIFFAERIS[n]) opna(SLOD_LIFFAERIS[n]); else setEkki(n) }} /></Suspense>
+        <Strigi horn={(kafa && FOKUS[kafa]) || (simi ? HEILL_SIMI : HEILL)} hlidrun={0.07} min={1} max={44} ljomi={0.4} lysing={stod ? 'Þrívíður líkami með beinagrind og vöðvum. Smelltu á svæði til að opna kafla.' : 'Þrívíður líkami með líffærum og æðum. Smelltu á líffæri til að opna kafla.'}>
+          <Suspense fallback={null}><Kroppur s={s} onVelja={stod ? undefined : (n) => { if (SLOD_LIFFAERIS[n]) opna(SLOD_LIFFAERIS[n]); else setEkki(HEITI[n]) }}>
+            {grind && <Suspense fallback={null}><Stodgrind synt={stod} lag={lag} valid={stod ? yfir?.hluti ?? [] : []} onVelja={(n, heiti) => { if (SLOD_SVAEDIS[n]) opna(SLOD_SVAEDIS[n]); else setEkki(heiti) }} /></Suspense>}
+          </Kroppur></Suspense>
         </Strigi>
       </div>
-      <header className="topp"><h1>Líkaminn</h1></header>
+      <header className="topp">
+        <h1>Líkaminn</h1>
+        <div className="kerfi" role="group" aria-label="Hluti líkamans">
+          <button type="button" aria-pressed={!stod} onClick={() => fara('')}>Líffæri</button>
+          <button type="button" aria-pressed={stod} onPointerEnter={forsaekjaStod} onClick={() => fara('stodkerfi')}>Stoðkerfi</button>
+        </div>
+      </header>
       {!synd && !kafa && <Uppsetning />}
       <button type="button" className="valmynd" aria-expanded={synd} onClick={() => setSynd(!synd)}>{synd ? 'Loka' : 'Kaflar'}</button>
       <nav className={`efnisyfirlit ${synd ? 'opid' : ''}`} aria-label="Kaflar">
@@ -67,7 +88,7 @@ export default function Heim({ fara }: { fara: (s: string) => void }) {
           <input type="search" value={leit} onChange={(e) => setLeit(e.target.value)} placeholder="Leita að kafla eða efni" aria-label="Leita að kafla eða efni" />
         </div>
         {hopar.map((h) => (
-          <section key={h.hopur}><h2>{h.hopur}</h2>
+          <section key={h.hopur}><h2>{h.hopur}{h.stod !== stod && <small>{h.stod ? 'Stoðkerfi' : 'Líffæri'}</small>}</h2>
             <ul>{h.k.map((k) => <li key={k.slod}><button type="button" onPointerDown={() => forsaekja(k.slod)} onPointerEnter={(e) => { forsaekja(k.slod); if (e.pointerType === 'mouse') setYfir(k) }} onPointerLeave={() => setYfir(null)} onFocus={() => { forsaekja(k.slod); setYfir(k) }} onBlur={() => setYfir(null)} onClick={() => opna(k.slod)}><b>{k.nafn}</b><span>{k.x}</span></button></li>)}</ul>
           </section>
         ))}
@@ -76,7 +97,8 @@ export default function Heim({ fara }: { fara: (s: string) => void }) {
           <button type="button" onClick={() => opna('heimildir')}>Heimildir og leyfi</button>
         </div>
       </nav>
-      <p className="visir" aria-live="polite">{ekki ? `${HEITI[ekki]}: kaflinn er ekki tilbúinn.` : 'Smelltu á líffæri eða veldu kafla. Dragðu til að snúa.'}</p>
+      {stod && !kafa && <div className="lagarofi" role="group" aria-label="Lag líkamans">{LOG.map(([id, t]) => <button key={id} type="button" aria-pressed={lag === id} onClick={() => setLag(id)}>{t}</button>)}</div>}
+      <p className="visir" aria-live="polite">{ekki ? `${ekki}: kaflinn er ekki tilbúinn.` : stod ? 'Smelltu á líkamann eða veldu kafla. Dragðu til að snúa.' : 'Smelltu á líffæri eða veldu kafla. Dragðu til að snúa.'}</p>
     </div>
   )
 }

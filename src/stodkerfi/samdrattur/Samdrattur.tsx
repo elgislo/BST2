@@ -106,7 +106,7 @@ export default function Samdrattur({ heim }: { heim: () => void }) {
       {ham === 'inn' ? <Strigi key="i" horn={INN_HORN[stig]} hlidrun={0.1} min={0.09} max={30} ljomi={0.3} lysing="Vöðvi sem opnast inn í knippi, þráð, vöðvatrefil og sarkómer"><InnISarkomer stig={stig} /></Strigi>
         : ham === 'bod' ? <Strigi key="b" horn={BODH} hlidrun={0.1} ljomi={0.35} lysing="Taugavöðvamót, T-pípla, frymisnet og vöðvatreflar í sneið"><Tenging bilun={bilun} /></Strigi>
           : ham === 'haus' ? <Strigi key="h" horn={HAUSH} hlidrun={0.12} ljomi={0.35} lysing="Mýósínhausar sem ganga eftir aktínþræði"><Haushringur /></Strigi>
-            : <Strigi key="s" horn={L2} hlidrun={0.12} ljomi={0.3} lysing="Sarkómer með aktíni, mýósíni og títíni">{ham === 'tidni' && <Kippir />}<Sarkomer /></Strigi>}
+            : <Strigi key="s" horn={matchMedia('(max-width: 760px)').matches ? { fra: [0, 0.5, 31], a: [0, -3.2, 0] } : L2} hlidrun={0.12} ljomi={0.3} lysing="Sarkómer með aktíni, mýósíni og títíni">{ham === 'tidni' && <Kippir />}<Sarkomer /></Strigi>}
     </Leiksvid>
   )
 }

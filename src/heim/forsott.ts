@@ -38,6 +38,8 @@ const LIKON: Record<string, string[]> = {
   melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], fruman: ['fruma'], vefir: ['vefjakubbar'],
 }
 const buid = new Set<string>()
+/** Líkaminn á Stoðkerfisflipanum. */
+export const forsaekjaStod = () => saekja('stod-heim')
 /** Byrjar að sækja kafla um leið og músin fer yfir hann eða fingur snertir hann. */
 export function forsaekja(slod: string) {
   if (buid.has(slod) || !SAEKJA[slod]) return

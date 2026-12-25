@@ -11,7 +11,7 @@ import { LIT, Sarkomer } from './Sarkomer'
 /** Vöðvinn er dreginn sundur eins og sjónauki. Hver hluti stendur út úr þeim næsta fyrir utan. Hlutföllin eru einfölduð svo allt sjáist. */
 const RK = 0.58, RF = 0.115, RT = 0.0215, X1 = 2.5, X2 = 3.45, X3 = 3.72, SK = 0.0118
 export const INN_HORN: Horn[] = [
-  { fra: [4.6, 3.4, 13.2], a: [-0.7, 0, 0] },
+  { fra: [3.4, 4, 17.5], a: [-2.9, 0, 0] },
   { fra: [5, 1.5, 4.9], a: [2.15, 0, 0] },
   { fra: [4.06, 0.3, 0.98], a: [3.36, 0, 0] },
   { fra: [3.86, 0.05, 0.26], a: [3.7, 0, 0] },
@@ -66,7 +66,7 @@ export function InnISarkomer({ stig }: { stig: number }) {
       <mesh geometry={f.treflar} material={m.trefill} raycast={() => null} /><mesh geometry={f.hvat} material={m.hvat} raycast={() => null} />
       <mesh geometry={f.trefill} material={m.trefill} position={[X2, 0, 0]} raycast={() => null} /><mesh geometry={f.net} material={m.net} raycast={() => null} /><mesh geometry={f.tp} material={m.tp} raycast={() => null} />
       <group position={[X3 + 0.025 + 0.0118 * 5.2, 0, 0]} scale={SK} visible={stig >= 2}>{stig >= 2 && <Sarkomer nofn={stig === 4} bond={stig === 4} />}</group>
-      {s(0) && <><Merki position={[-3.4, 2.5, 0.6]} texti="Vöðvi" /><Merki position={[-8.4, 0.2, 0]} texti="Sin" /><Merki position={[0.1, 2.05, 1.2]} hlid={60} flokkur="lina" texti="Knippi" /></>}
+      {s(0) && <><Merki position={[-3.4, 2.5, 0.6]} texti="Vöðvi" /><Merki position={[-7.4, 0.75, 0]} texti="Sin" /><Merki position={[0.1, 2.05, 1.2]} hlid={60} flokkur="lina" texti="Knippi" /></>}
       {s(1) && <><Merki position={[1.2, 0.58, 0.2]} texti="Vöðvaknippi" /><Merki position={[3.2, 0.1, 0.06]} texti="Vöðvaþráður, ein fruma" /><Merki position={[1.4, -0.45, 0.4]} texti="Bandvefshimna" flokkur="daufur" /></>}
       {s(2) && <><Merki position={[3.13, 0.11, 0.06]} texti="Vöðvaþráður" /><Merki position={[3.03, -0.06, 0.105]} texti="Kjarni" flokkur="daufur" /><Merki position={[3.62, 0.03, 0]} hlid={40} flokkur="lina" texti="Vöðvatrefill" /><Merki position={[3.49, -0.075, 0.07]} hlid={40} flokkur="lina" texti="Hvatberi" /></>}
       {s(3) && <><Merki position={[X2 + 0.12, 0.026, 0.01]} texti="Frymisnet" /><Merki position={[X2 + 0.015 + 3 * 0.052, -0.026, 0.01]} texti="T-pípla" /><Merki position={[3.71, 0.024, 0]} texti="Dökk og ljós bönd" flokkur="daufur" /></>}
