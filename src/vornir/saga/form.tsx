@@ -1,4 +1,4 @@
-import { useMemo, useRef, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { useFrame, type ThreeElements } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useLikanskra } from '../../svid/net'
@@ -8,7 +8,7 @@ import { LAG, numeraefni } from './penni'
 export const BLEK = '#1c1220'
 /** Ljósi liturinn á síðunni, notaður á örvar og jaðra. */
 export const LJOS = '#fdeee9'
-export const LIT = { raud: '#c1272d', gul: '#ffe51f', graen: '#54695a', treg: '#f0252b', bla: '#2fc3bd', lime: '#5fb52c', vaki: '#ff8a1f', veira: '#8d4bb8', gra: '#c3cdd0', bein: '#e6dfc6', mergur: '#8c2f49', kirtill: '#bfa0cf', bleik: '#dd6f93', eitur: '#3fae3a' }
+export const LIT = { raud: '#c1272d', gul: '#ffe51f', graen: '#54695a', treg: '#f0252b', bla: '#2fc3bd', lime: '#5fb52c', vaki: '#ff8a1f', veira: '#8d4bb8', gra: '#c3cdd0', bein: '#e6dfc6', mergur: '#8c2f49', kirtill: '#bfa0cf', bleik: '#dd6f93', eitur: '#3fae3a', at: '#4f86e8' }
 
 const stigi = (() => { const t = new THREE.DataTexture(new Uint8Array([120, 195, 255]), 3, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t })()
 const efni = new Map<string, THREE.MeshToonMaterial>()
@@ -40,7 +40,6 @@ export function Fig({ f, children, ...r }: { f: (g: THREE.Group, s: number) => v
 const ut = (s: THREE.Shape, d = 0.3, b = 0.05) => { const g = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: b > 0, bevelSize: b, bevelThickness: b, bevelSegments: 3, curveSegments: 14 }); g.translate(0, 0, -d / 2); return g }
 const marg = (p: number[][]) => new THREE.Shape(p.map(([x, y]) => new THREE.Vector2(x, y)))
 export const KULA = new THREE.SphereGeometry(1, 56, 36)
-export const HALF = new THREE.SphereGeometry(1, 56, 24, 0, Math.PI * 2, 0, Math.PI / 2)
 export const PILLA = new THREE.CapsuleGeometry(0.5, 1, 6, 16)
 export const STAUR = new THREE.CylinderGeometry(0.5, 0.5, 1, 18)
 export const KEILA = new THREE.ConeGeometry(0.5, 1, 18)
@@ -98,7 +97,7 @@ export const Lykill = (p: ThreeElements['group']) => <Hl g={LYKILL} c={LIT.vaki}
 export const Motefni = ({ c = LIT.raud, ...r }: { c?: string } & ThreeElements['group']) => <Hl g={MOTEFNI} c={c} {...r} />
 
 /** Ljósari litur í glampann á hverri frumu. */
-const LJOSARI: Record<string, string> = { [LIT.raud]: '#d65a55', [LIT.bla]: '#7fe3de', [LIT.lime]: '#93cf66', [LIT.gul]: '#fff89c', [LIT.treg]: '#ff7a74', [LIT.bleik]: '#f0a3b9', [LIT.gra]: '#e4eadb' }
+const LJOSARI: Record<string, string> = { [LIT.raud]: '#d65a55', [LIT.bla]: '#7fe3de', [LIT.lime]: '#93cf66', [LIT.gul]: '#fff89c', [LIT.treg]: '#ff7a74', [LIT.bleik]: '#f0a3b9', [LIT.gra]: '#e4eadb', [LIT.at]: '#a3c4ff' }
 const FOLK = 'saga-folk'
 /** Handteiknaða B-ið, lagt að kúlu með radíus 1. */
 export const Stafur = () => <Hl g={useNet(FOLK).stafur_b} c="#fff" />
@@ -189,11 +188,50 @@ export function Synifruma(p: ThreeElements['group']) {
 export function Likfruma({ c = LIT.bleik, svip, ...r }: { c?: string; svip: () => Svip } & ThreeElements['group']) {
   return <group {...r}><Hl g={KULA} c={c} gl={LJOSARI[c] ?? '#ffdccb'} /><Andlit svip={svip} /></group>
 }
-/** Átfruma sem opnar og lokar kjaftinum. */
-export function Atfruma({ snua = false, ...r }: { snua?: boolean } & ThreeElements['group']) {
-  const a = useRef<THREE.Group>(null), b = useRef<THREE.Group>(null), penni = useMemo(numeraefni, [])
-  useFrame(({ clock }) => { const o = 0.12 + 0.5 * Math.abs(Math.sin(clock.elapsedTime * 5)); if (a.current) a.current.rotation.z = o; if (b.current) b.current.rotation.z = Math.PI - o })
-  return <group {...r}><group rotation-y={snua ? Math.PI : 0}>{[a, b].map((x, i) => <group key={i} ref={x}><Hl g={HALF} c={LIT.gul} gl={LJOSARI[LIT.gul]} penni={penni} /><mesh material={toon('#7d1f33')} rotation-x={-Math.PI / 2} scale={0.97}><circleGeometry args={[1, 56]} /></mesh></group>)}</group></group>
+/** Búkur átfrumunnar: kúla sem er slétt að framan, þar sem andlitið er, en bylgjast á jaðrinum. */
+const ATBUKUR = (() => {
+  const g = new THREE.SphereGeometry(1, 72, 48), p = g.attributes.position, v = new THREE.Vector3()
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const w = 1 - THREE.MathUtils.smoothstep(v.z, 0.2, 0.7), h = Math.hypot(v.x, v.y); v.multiplyScalar(1 + 0.1 * w * Math.min(1, h * 1.6) * Math.sin(Math.atan2(v.y, v.x) * 7 + 0.6)); p.setXYZ(i, v.x, v.y, v.z) }
+  g.computeVertexNormals(); return g
+})()
+/** Reitur á kúlufleti sem er endurreiknaður í hverjum ramma. f gefur horn (til hliðar, upp) fyrir u og v frá 0 til 1. */
+function reitur(nu: number, nv: number) {
+  const g = new THREE.BufferGeometry(), l = (nu + 1) * (nv + 1), ix: number[] = []
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j; ix.push(a, a + nv + 1, a + nv + 2, a, a + nv + 2, a + 1) }
+  g.setIndex(ix); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(l * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(l * 3), 3)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1.2)
+  return { g, setja(r: number, f: (u: number, v: number) => [number, number], jafnt = false) {
+    const p = g.attributes.position, n = g.attributes.normal
+    for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const [a, b] = f(i / nu, j / nv), k = i * (nv + 1) + j, x = Math.sin(a) * Math.cos(b), y = Math.sin(b), z = Math.cos(a) * Math.cos(b); p.setXYZ(k, x * r, y * r, z * r); if (jafnt) n.setXYZ(k, -0.2, 0.6, 0.77); else n.setXYZ(k, x, y, z) }
+    p.needsUpdate = n.needsUpdate = true
+  } }
+}
+/** Tannbilin, breiðust fremst eins og framtennur í fólki. */
+const TENNUR = (() => { const b = [0.7, 0.85, 0.95, 1.25, 1.25, 0.95, 0.85, 0.7], h = b.reduce((x, y) => x + y); let s = 0; return [0, ...b.map((x) => (s += x / h))] })()
+const MUNNB = 0.66
+/** Átfruma með mannstennur. opna gefur 0 fyrir glott og 1 fyrir galopinn munn, annars tyggur hún. Með snua horfir hún til vinstri. */
+export function Atfruma({ snua = false, opna, ...r }: { snua?: boolean; opna?: () => number } & ThreeElements['group']) {
+  const m = useMemo(() => ({ munnur: reitur(48, 12), tunga: reitur(24, 6), gomar: [reitur(48, 2), reitur(48, 2)], tennur: [reitur(96, 3), reitur(96, 3)], bil: [1, -1].flatMap(() => TENNUR.slice(1, -1).map(() => reitur(1, 4))) }), [])
+  useEffect(() => () => { [m.munnur, m.tunga, ...m.gomar, ...m.tennur, ...m.bil].forEach((x) => x.g.dispose()) }, [m])
+  const augu = useRef<THREE.Group>(null), bukur = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime, o = opna ? opna() : Math.max(0, Math.sin(t * 5)) ** 0.8 * 0.55
+    // Munnurinn er bogi sem opnast niður. Tennurnar fylgja vörunum og geta því aldrei rekist saman.
+    const s = (u: number) => Math.max(0, 1 - (2 * u - 1) ** 2) ** 0.42, x = (u: number) => (2 * u - 1) * MUNNB, mid = (u: number) => -0.1 + 0.15 * (2 * u - 1) ** 2
+    const vor = [(u: number) => mid(u) + 0.175 * s(u), (u: number) => mid(u) - (0.175 + 0.42 * o) * s(u)]
+    m.munnur.setja(1.004, (u, v) => [x(u), vor[1](u) + (vor[0](u) - vor[1](u)) * v])
+    m.tunga.setja(1.01, (u, v) => { const q = 0.27 + 0.46 * u, h = Math.sin(u * Math.PI) ** 0.5 * 0.34 * o; return [x(q), vor[1](q) + 0.1 * o + h * v] })
+    vor.forEach((f, i) => {
+      const h = i ? 1 : -1, tonn = (u: number) => { let k = 0; while (k < 7 && TENNUR[k + 1] < u) k++; const q = (u - TENNUR[k]) / (TENNUR[k + 1] - TENNUR[k]); return s(u) * (0.171 - 0.03 * Math.abs(2 * q - 1) ** 4) }
+      m.gomar[i].setja(1.014, (u, v) => [x(u), f(u) + h * 0.05 * s(u) * (i ? v : 1 - v)], true)
+      m.tennur[i].setja(1.02, (u, w) => { const v = i ? w : 1 - w; const g = 0.03 * s(u) * (1 + 0.5 * Math.abs(Math.sin(u * 25))); return [x(u), f(u) + h * (g + (tonn(u) - g) * v)] }, true)
+      TENNUR.slice(1, -1).forEach((u, k) => m.bil[i * 7 + k].setja(1.026, (a, v) => [x(u) + (a - 0.5) * 0.017, f(u) + h * s(u) * (0.04 + 0.13 * v)]))
+    })
+    if (augu.current) { const b = (t * 0.31) % 1; augu.current.scale.y = b > 0.965 ? 0.12 : 1 }
+    if (bukur.current) bukur.current.scale.set(1 - o * 0.05, 1 + o * 0.07, 1)
+  })
+  return <group {...r}><group ref={bukur} rotation-y={snua ? -0.4 : 0}><Hl g={ATBUKUR} c={LIT.at} gl={LJOSARI[LIT.at]} />
+    <group ref={augu} position={[0, 0.43, 0]}>{[-1, 1].map((h) => <group key={h} position={[h * 0.25, 0, 0.84]} rotation={[-0.42, h * 0.27, 0]}><Hl g={KULA} c="#fff" scale={[0.17, 0.2, 0.06]} /><mesh geometry={KULA} material={blek} position={[-0.02, -0.03, 0.045]} scale={[0.075, 0.09, 0.03]} /></group>)}</group>
+    <Hl g={m.munnur.g} c="#4a1022" /><mesh geometry={m.tunga.g} material={toon('#d65a6e')} />{m.gomar.map((x, i) => <mesh key={i} geometry={x.g} material={toon('#ef9aa4')} />)}{m.tennur.map((x, i) => <mesh key={i} geometry={x.g} material={toon('#fffbee')} />)}{m.bil.map((x, i) => <mesh key={i} geometry={x.g} material={blek} />)}</group></group>
 }
 /** Frumur sem eru að verða til í mergnum: ungar T-frumur ljósar og B-frumur í sínum lit. */
 const SPROTAR: [number, number, string, number][] = [[-1.32, 0.85, '#efe6b4', 0.15], [-0.62, 0.62, LIT.raud, 0.17], [-0.05, 0.75, LIT.bla, 0.14], [0.98, 1.62, LIT.lime, 0.15], [1.5, 1.78, '#efe6b4', 0.15], [-0.3, -0.35, LIT.raud, 0.14], [-0.12, -1.15, '#efe6b4', 0.11], [0.42, 1.12, LIT.gul, 0.12]]
