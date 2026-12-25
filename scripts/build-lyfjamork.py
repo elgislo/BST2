@@ -162,6 +162,9 @@ if vill('sulfasalasin'):
     for n, B, o, R, v in [('ensim', pe, m, be, 16000), ('nfkb', [a for a in pn if a[2] != 'D'], mn, bn, 14000), ('ikb', [a for a in pn if a[2] == 'D'], mn, bn, 8000), ('adna', pg, md, bg, 14000), ('dna', dg, md, bg, 5000)]:
         B = med(B, (X(B) - o) @ R); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, v, h=1.2)
     vista(os.path.abspath('likon/mark-sulfasalasin.glb'))
+if vill('leflunomid'):
+    # Díhýdróórótat-dehýdrógenasi úr mönnum með teríflúnómíði, virka formi leflúnómíðs, í göngunum (1D3H). Lega við innri himnu hvatberans úr OPM. Órótat og FMN sitja innar og eru ekki teiknuð.
+    A = upp([a for a in lesa('opm_1d3h.pdb') if a[5] or a[1] == 'A26']); gera('leflunomid', A, lambda a: a[1] == 'A26', himna=False, skali=1.15, fram=0.6, auka=40)
 if vill('litium'):
     # Inósítólmónófosfatasi úr mönnum (4AS4), tvíliða, með magnesíumjónum og fosfati. Litíum er sett á magnesíumstað II þar sem kjarnsegulgreining sýndi að það binst (Asp90, Asp93 og Asp220).
     A = [a for a in lesa('4AS4.pdb') if a[5] or (a[1] == 'MG' and a[2] == 'A' and str(a[3]) == '502')]; A = [a if a[5] else ('LI', 'LI', a[2], a[3], 'LI') + tuple(a[5:]) for a in A]; gera('litium', A, lambda a: a[1] == 'LI', himna=False, skali=1.0, fram=0.8, auka=0)
