@@ -29,6 +29,6 @@ export function Xerfdir({ v, haed, merki }: { v: number; haed: number; merki: [[
     <group ref={pabbi}>{L(4, -2.05, <Litn g={X} c={XL} h={haed} gen="heilt" />)}{L(5, -1.45, fra)}{L(6, 1.45, <Litn g={X} c={XL} h={haed} gen="breytt" />)}{L(7, 2.05, fra)}</group>
     <Merki position={[-1.75, 2.35, 0]} texti="Móðir" flokkur="daufur" /><Merki position={[1.75, 2.35, 0]} texti="Faðir" flokkur="daufur" />
     <Merki key={`a${v}`} position={[-1.75, -2.2, 0]} texti={merki[v][0]} flokkur="daufur" /><Merki key={`b${v}`} position={[1.75, -2.2, 0]} texti={merki[v][1]} flokkur="daufur" />
-    <Merki key={v} position={[0, -2.75, 0]} texti={v ? 'Helmingslíkur hjá hverri dóttur' : 'Helmingslíkur hjá hverjum syni'} flokkur="fremst" />
+    <Merki key={v} position={[0, -3.1, 0]} texti={v ? 'Helmingslíkur hjá hverri dóttur' : 'Helmingslíkur hjá hverjum syni'} flokkur="fremst" />
   </Rammi>
 }

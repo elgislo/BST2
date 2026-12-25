@@ -63,7 +63,7 @@ export function Flogurnar({ v }: Senueigindi) {
 }
 
 /* ---------- Samskeyti T-frumu og sýktrar frumu ---------- */
-const FRUMA = (() => { const k = new THREE.IcosahedronGeometry(1, 14), p = k.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.multiplyScalar(1 + 0.03 * Math.sin(v.x * 5 + v.y * 3) * Math.sin(v.y * 4 + v.z * 6)); p.setXYZ(i, v.x, v.y, v.z) } k.computeVertexNormals(); return k })()
+export const FRUMA = (() => { const k = new THREE.IcosahedronGeometry(1, 14), p = k.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.multiplyScalar(1 + 0.03 * Math.sin(v.x * 5 + v.y * 3) * Math.sin(v.y * 4 + v.z * 6)); p.setXYZ(i, v.x, v.y, v.z) } k.computeVertexNormals(); return k })()
 export function Samskeytin({ v }: Senueigindi) {
   const k = useMjukt(v ? 0 : 1, 0.8), hop = useRef<THREE.Group>(null), mark = useRef<THREE.Group>(null)
   useFrame(({ clock }) => { const t = clock.elapsedTime, q = k.current; if (hop.current) { hop.current.position.x = -1.75 + 0.22 * q + 0.02 * Math.sin(t); hop.current.scale.set(1.5 - 0.12 * q, 1.5 + 0.08 * q, 1.4) } if (mark.current) mark.current.scale.setScalar(1 - 0.12 * q * (0.6 + 0.4 * Math.sin(t * 1.7))) })
@@ -87,7 +87,7 @@ export const Erfdir = ({ v }: Senueigindi) => <Xerfdir v={v} haed={0.28} merki={
 /* ---------- Ný blóðfrumuverksmiðja ---------- */
 const GJAFI = '#5aa8c8'
 /** v: 0 stuðningur, 1 stofnfrumur úr gjafa, 2 genameðferð. */
-export function Laekning({ v }: Senueigindi) {
+export function Laekning({ v, smatt = 0.65 }: Senueigindi & { smatt?: number }) {
   const g = useNet('blodfrumur'), t0 = useTimi(v), nytt = useMjukt(v ? 1 : 0, 0.5), gen = useMjukt(v === 2 ? 1 : 0, 0.8), gjof = useMjukt(v ? 0 : 1, 1), gra = useMemo(() => new THREE.Color(GRATT), []), a = useMemo(() => new THREE.Color(v === 1 ? GJAFI : '#d0a040'), [v])
   const hlut = v === 2 ? 0.75 : 0.97, ST: P3[] = useMemo(() => Array.from({ length: 7 }, (_, i): P3 => { const h = i * 2.4; return [-2.25 + 0.55 * Math.cos(h) * Math.sqrt(i / 7), 0.05 + 1.05 * Math.sin(h) * Math.sqrt(i / 7), 0.35 + 0.2 * Math.sin(i * 3)] }), [])
   const bein = useMemo(() => { const s = [[1.0, -2], [1.12, -1.2], [1.04, 0], [1.12, 1.2], [1.0, 2]].map(([x, y]) => new THREE.Vector3(x, y, 0)); return new THREE.LatheGeometry(new THREE.CatmullRomCurve3(s).getPoints(50).map((q) => new THREE.Vector2(q.x, q.y)), 60, 0.35, Math.PI * 2 - 2.2) }, [])
@@ -98,7 +98,7 @@ export function Laekning({ v }: Senueigindi) {
     <Agnir n={7} litur="#fff" ljos={0} lita={(i, c) => litun(i / 7.2, c)} f={(i, t, o) => { const p = ST[i], flug = v === 1 ? 1 - S(t0.current, 0.2 + i * 0.22, 1.7 + i * 0.22) : 0; o.position.set(p[0] - 1.2 * flug, p[1] + 2.6 * flug + 0.03 * Math.sin(t * 1.5 + i), p[2]); o.rotation.set(0.2 * t, i, 0); o.scale.setScalar(0.42) }}><primitive object={g.stofnfruma} attach="geometry" /></Agnir>
     {/* Ferjurnar sem bera genið inn */}
     <Agnir n={14} litur="#f0c850" ljos={0.3} f={(i, t, o) => { if (gen.current < 0.05) return false; const p = ST[i % 7], u = (slembi(i, 331) + t * 0.16) % 1, h = i * 2.1, r = 1.5 * (1 - u); o.position.set(p[0] + Math.cos(h) * r, p[1] + Math.sin(h) * r, p[2] + 0.35 + 0.3 * (1 - u)); o.rotation.set(t, i, 0); o.scale.setScalar(gen.current * Math.min(1, u * 6, (1 - u) * 6)) }}><icosahedronGeometry args={[0.085, 0]} /></Agnir>
-    {HLUT.map(([n, s], j) => <Agnir key={n} n={15} litur="#fff" ljos={0} lita={(i, c) => litun(slembi(i * 3 + j, 332), c)} f={(i, t, o) => { const u = (i / 15 + j * 0.031 + t * 0.045) % 1; o.position.set(-1.6 + 5 * u, (1.1 - j * 1.1) * S(u, 0, 0.35) + 0.16 * Math.sin(i * 2.7), 0.5 + 0.25 * Math.sin(i * 1.9)); o.rotation.set(t * 0.4 + i, i, 0); const f = n === 'flaga' ? 0.65 + 0.35 * nytt.current : 1; o.scale.setScalar(s * 1.25 * f * Math.min(1, u * 8, (1 - u) * 8)) }}><primitive object={g[n]} attach="geometry" /></Agnir>)}
+    {HLUT.map(([n, s], j) => <Agnir key={n} n={15} litur="#fff" ljos={0} lita={(i, c) => litun(slembi(i * 3 + j, 332), c)} f={(i, t, o) => { const u = (i / 15 + j * 0.031 + t * 0.045) % 1; o.position.set(-1.6 + 5 * u, (1.1 - j * 1.1) * S(u, 0, 0.35) + 0.16 * Math.sin(i * 2.7), 0.5 + 0.25 * Math.sin(i * 1.9)); o.rotation.set(t * 0.4 + i, i, 0); const f = n === 'flaga' ? smatt + (1 - smatt) * nytt.current : 1; o.scale.setScalar(s * 1.25 * f * Math.min(1, u * 8, (1 - u) * 8)) }}><primitive object={g[n]} attach="geometry" /></Agnir>)}
     {/* Mótefni og sýklalyf styðja varnirnar */}
     <Agnir n={26} litur="#8a7ae0" ljos={0.2} f={(i, t, o) => { if (gjof.current < 0.05) return false; const u = (slembi(i, 333) + t * 0.07) % 1; o.position.set(-0.4 + 3.7 * u, 1.7 - 3.3 * slembi(i, 334), 0.95); o.rotation.set(t * 0.3 + i, i, i); o.scale.setScalar(gjof.current * Math.min(1, u * 6, (1 - u) * 6)) }}><tetrahedronGeometry args={[0.1, 0]} /></Agnir>
     <Merki position={[-2.4, 2.35, 0]} texti="Beinmergur" flokkur="daufur" /><Merki position={[2.2, 2.15, 0]} texti="Blóðfrumur" flokkur="daufur" />

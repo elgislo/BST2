@@ -12,7 +12,7 @@ import { Rammi, S, UPP, slanga, type P3 } from '../Rammi'
 const MOT = '#8a7ae0', B2 = '#e0a050', HIMNA = '#6a90b0', RAUTT = '#b03440', FIBRIN = '#d8c090', FLAGA = '#d8c49a'
 
 /** Ypsilonlaga mótefni í einu neti. Armarnir snúa niður. */
-const YNET = (() => { const hl: THREE.BufferGeometry[] = []; const armur = (x: number, y: number, h: number, l: number, r: number) => { const g = new THREE.CapsuleGeometry(r, l, 8, 14); g.rotateZ(h); g.translate(x, y, 0); hl.push(g) }; armur(0, 0.3, 0, 0.42, 0.095); armur(-0.2, -0.17, -0.72, 0.36, 0.085); armur(0.2, -0.17, 0.72, 0.36, 0.085)
+export const YNET = (() => { const hl: THREE.BufferGeometry[] = []; const armur = (x: number, y: number, h: number, l: number, r: number) => { const g = new THREE.CapsuleGeometry(r, l, 8, 14); g.rotateZ(h); g.translate(x, y, 0); hl.push(g) }; armur(0, 0.3, 0, 0.42, 0.095); armur(-0.2, -0.17, -0.72, 0.36, 0.085); armur(0.2, -0.17, 0.72, 0.36, 0.085)
   const p: number[] = [], n: number[] = [], ix: number[] = []; for (const g of hl) { const o = p.length / 3; p.push(...(g.attributes.position.array as Float32Array)); n.push(...(g.attributes.normal.array as Float32Array)); ix.push(...Array.from(g.index!.array, (i) => i + o)) } const u = new THREE.BufferGeometry(); u.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); u.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); u.setIndex(ix); return u })()
 
 /* ---------- Mótefnin setjast á himnuna ---------- */
