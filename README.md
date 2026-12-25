@@ -2,7 +2,8 @@
 
 Gagnvirk heimildarsíða í líffærafræði á íslensku. Þrívíður líkami er efnisyfirlitið og hver kafli er sérsvið.
 
-- `src/heim` forsíðan, listi yfir kafla (`kaflar.ts`), æfingaspjöld og heimildalisti
+- `src/forsida` forsíðan. Fliparnir efst eru Grunnurinn, Fruman, Húðin, Heilinn, Líffæri og Stoðkerfi. `skipan.ts` segir í hvaða flipa og flokki hver kafli er
+- `src/heim` þrívíði líkaminn (`Kroppur.tsx`), listi yfir kafla (`kaflar.ts`) og heimildalisti
 - `src/svid` sameiginlegur rammi (`Leiksvid`, `Strigi`, `Merki`, `Nofn`, `Prof`, `Agnir`, `vefur`)
 - Hver kafli á sína möppu: senur í `*Senur.tsx`, spurningar í `spurn*.ts`, efni í `gogn.ts`
 - `src/upprifjun` safnar spurningum allra kafla í eitt próf

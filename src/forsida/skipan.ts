@@ -1,6 +1,6 @@
 import { KAFLAR, SLOD_LIFFAERIS, SLOD_SVAEDIS, STODKAFLAR, type Kaflaheiti } from '../heim/kaflar'
 
-/** Flokkarnir fjórir efst á forsíðunni. Nöfn og lýsingar kafla koma úr heim/kaflar.ts, hér er aðeins sagt hvar þeir eiga heima.
+/** Fliparnir sex efst á forsíðunni. Nöfn og lýsingar kafla koma úr heim/kaflar.ts, hér er aðeins sagt hvar þeir eiga heima.
  *
  * AÐ BÆTA VIÐ
  * - Nýr kafli: skrá hann í kaflar.ts og setja slóðina í réttan hóp hér. Ef það gleymist lendir hann hjá systkinum sínum úr sama hópi í kaflar.ts.
@@ -8,11 +8,13 @@ import { KAFLAR, SLOD_LIFFAERIS, SLOD_SVAEDIS, STODKAFLAR, type Kaflaheiti } fro
  * - Stoðkerfið raðast sjálft eftir STODKAFLAR.
  * - Nýtt líffæri í Kroppur.tsx: ein lína í SLOD_LIFFAERIS í kaflar.ts.
  * - Líffæri úr öðru líkani, eins og lungun: ein lína í AUKA hér fyrir neðan. */
-export type FlokkurId = 'frumur' | 'hudin' | 'taugakerfi' | 'liffaeri' | 'stodkerfi'
+export type FlokkurId = 'grunnurinn' | 'frumur' | 'hudin' | 'taugakerfi' | 'liffaeri' | 'stodkerfi'
 /** Lokaður flokkur í listanum. Þegar hann er opinn sýnir líkaminn aðeins líffæri hans og myndavélin fer þangað. */
 export interface Kerfi { id: string; /** Líffærin: nöfn úr Kroppur eða LIFFAERI, sjá Kerfamynd.tsx. */ lif: string[]; /** Karl eða kona, þegar líffærin eru ekki þau sömu. */ karl?: string[]; aedar?: boolean; /** Miðja, hæð og breidd þess sem á að sjást, í hnitum líkansins. Tómt sýnir allan líkamann. */ rammi?: [number, number, number] }
-interface Lysing { id: FlokkurId; nafn: string; heiti: string; x: string; hopar: [string, string[], Kerfi?][] }
+interface Lysing { id: FlokkurId; nafn: string; /** Styttra heiti á flipann í síma svo allir komist fyrir í einni línu. */ stutt?: string; heiti: string; x: string; hopar: [string, string[], Kerfi?][] }
 const LYSING: Lysing[] = [
+  // Grunnurinn er síða númer eitt, á undan frumunni.
+  { id: 'grunnurinn', nafn: 'Grunnurinn', stutt: 'Grunnur', heiti: 'Grunnurinn og jafnvægið', x: 'Byrjaðu hér: áttir, líkamshol, jafnvægi og nöfnin á líffærunum', hopar: [['Byrjaðu hér', ['grunnur', 'jafnvaegi', 'liffaerin']]] },
   { id: 'frumur', nafn: 'Fruman', heiti: 'Fruman og vefirnir', x: 'Smæsti hluti líkamans: frumur, himnur, skipting og vefir', hopar: [
     ['Inni í frumunni', ['fruman', 'himna']],
     ['Skipting og vefir', ['frumuskipting', 'vefir']],
@@ -23,8 +25,6 @@ const LYSING: Lysing[] = [
     ['Skynfæri', ['auga', 'eyra']],
   ] },
   { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [
-    // Fyrsti hópurinn er alltaf opinn. Grunnurinn er síða númer eitt.
-    ['Byrjaðu hér', ['grunnur', 'jafnvaegi', 'liffaerin']],
     ['Hjarta og blóð', ['hjarta', 'blodras', 'blodid'], { id: 'hjarta-og-blod', lif: ['hjarta', 'beinmergur'], aedar: true }],
     ['Öndun', ['nef', 'rodd', 'ondun'], { id: 'ondunarfaeri', lif: ['nef', 'barkakyli', 'lungu', 'berkjur', 'thind'], rammi: [4.1, 5.8, 2.6] }],
     ['Melting', ['munnur', 'melting', 'magi', 'tharmar', 'botnlangi', 'bris'], { id: 'meltingarfaeri', lif: ['munnvatn', 'tunga', 'tennur', 'velinda', 'magi', 'lifur', 'gallbladra', 'bris', 'smatharmar', 'ristill', 'botnlangi'], rammi: [2.7, 7.6, 2.6] }],
@@ -51,7 +51,7 @@ export const AUKA: Auka[] = [
 ]
 
 export interface Hopur { /** Aftasti hluti slóðarinnar, t.d. #/liffaeri/meltingarfaeri. Tómt ef hópurinn lokast ekki. */ id?: string; nafn: string; k: Kaflaheiti[]; kerfi?: Kerfi }
-export interface Flokkur { id: FlokkurId; nafn: string; heiti: string; x: string; hopar: Hopur[]; fjoldi: number }
+export interface Flokkur { id: FlokkurId; nafn: string; stutt?: string; heiti: string; x: string; hopar: Hopur[]; fjoldi: number }
 const ALLT = new Map(KAFLAR.flatMap((h) => h.k).map((k) => [k.slod, k])), SER = new Set([PROF, ...BANKI.flat().map(([s]) => s)])
 
 /** Raðar köflum í flokka. Enginn kafli getur týnst. */
@@ -63,12 +63,12 @@ function rada(): Flokkur[] {
     // Óraðaður kafli fer þangað sem flest systkini hans eru, annars aftast í Líffærin.
     const atkv = new Map<{ s: string[] }, number>()
     h.k.forEach((x) => { const t = hvar.get(x.slod); if (t) atkv.set(t, (atkv.get(t) ?? 0) + 1) })
-    const til = [...atkv].sort((a, b) => b[1] - a[1])[0]?.[0] ?? hopar[3].at(-1)!
+    const til = [...atkv].sort((a, b) => b[1] - a[1])[0]?.[0] ?? hopar[LYSING.findIndex((l) => l.id === 'liffaeri')].at(-1)!
     til.s.push(slod)
   }
   return LYSING.map((l, i) => {
     const u = l.id === 'stodkerfi' ? STODKAFLAR.map((h) => ({ id: einfalt(h.hopur), nafn: h.hopur, k: h.k })) : hopar[i].map((h) => ({ id: h.kerfi?.id, kerfi: h.kerfi, nafn: h.nafn, k: h.s.map((s) => ALLT.get(s)!) }))
-    return { id: l.id, nafn: l.nafn, heiti: l.heiti, x: l.x, hopar: u, fjoldi: u.reduce((n, h) => n + h.k.length, 0) }
+    return { id: l.id, nafn: l.nafn, stutt: l.stutt, heiti: l.heiti, x: l.x, hopar: u, fjoldi: u.reduce((n, h) => n + h.k.length, 0) }
   })
 }
 export const einfalt = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/þ/g, 'th').replace(/ð/g, 'd').replace(/æ/g, 'ae')
