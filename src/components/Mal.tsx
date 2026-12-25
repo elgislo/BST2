@@ -1,31 +1,33 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as Lykill } from 'react'
+import { Children, cloneElement, Fragment, isValidElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { H } from './Smatt'
 import { finnaOrd } from '../data/ordmyndir'
-import type { Skyring } from '../data/ordabok'
-import { loka as lokaKastljosi, ordabok } from '../svid/kastljos'
+import type { Ordfaersla } from '../data/ord/gerd'
+import { loka as lokaKastljosi } from '../svid/kastljos'
 
-/** Texti þar sem hægt er að smella á fræðiorð og fá stutta skýringu í búbblu. Ekki nota í prófspurningum, skýringin gæti gefið svarið.
+/** Málsgrein þar sem fræðiorð verða sjálfkrafa smellanleg og opna stutta skýringu í búbblu. Kemur í stað <p>.
+ *  Orðin eru skráð í src/data/ord/. Ekki nota í prófspurningum, skýringin gæti gefið svarið.
  *  Útlitið er allt í .ordhlekkur og .ordbubbla í leiksvid.css. */
-export function Skyrt({ t }: { t: string }) {
-  const bitar = useMemo(() => finnaOrd(t), [t]), id = useId()
-  const [opid, setOpid] = useState<{ e: HTMLElement; s: Skyring } | null>(null)
-  useEffect(() => setOpid(null), [t])
-  const smella = (e: HTMLElement, nafn: string) => {
-    if (opid?.e === e) return setOpid(null)
-    lokaKastljosi()
-    void ordabok().then(({ skyra }) => { const s = skyra(nafn); if (s && e.isConnected) setOpid({ e, s }) })
-  }
-  return <>
-    {bitar.map((b, i) => typeof b === 'string' ? b : (
-      <span key={i} role="button" tabIndex={0} className="ordhlekkur" aria-expanded={opid?.e.dataset.nafn === b.nafn} aria-describedby={opid?.e.dataset.nafn === b.nafn ? id : undefined} data-nafn={b.nafn}
-        onClick={(e) => smella(e.currentTarget, b.nafn)} onKeyDown={(e: Lykill<HTMLElement>) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); smella(e.currentTarget, b.nafn) } }}>{b.ord}</span>
-    ))}
-    {opid && createPortal(<Bubbla id={id} e={opid.e} s={opid.s} loka={() => setOpid(null)} />, opid.e.closest('.leiksvid') ?? document.body)}
-  </>
+export function Mal({ children, className = 'meginmal' }: { children?: ReactNode; className?: string }) {
+  const id = useId(), [opid, setOpid] = useState<{ e: HTMLElement; o: Ordfaersla } | null>(null), loka = useCallback(() => setOpid(null), [])
+  // Orðið hverfur ef textinn breytist á meðan búbblan er opin.
+  useEffect(() => { if (opid && (!opid.e.isConnected || opid.e.dataset.nafn !== opid.o.n)) setOpid(null) })
+  const smella = (e: HTMLElement, o: Ordfaersla) => { if (opid?.e === e) return setOpid(null); lokaKastljosi(); setOpid({ e, o }) }
+  const sed = new Set<string>()
+  const merkja = (n: ReactNode): ReactNode => Children.toArray(n).map((b, i) => {
+    if (typeof b === 'string') return <Fragment key={`t${i}`}>{finnaOrd(b, sed).map((x, j) => typeof x === 'string' ? x : <Ordhlekkur key={j} {...x} opid={opid?.o === x.o ? id : undefined} smella={smella} />)}</Fragment>
+    if (isValidElement<{ children?: ReactNode }>(b) && (b.type === Fragment || ['b', 'strong', 'em', 'i', 'span'].includes(b.type as string)) && b.props.children) return cloneElement(b, {}, merkja(b.props.children))
+    return b
+  })
+  return <p className={className}>{merkja(children)}{opid && createPortal(<Bubbla id={id} e={opid.e} s={opid.o} loka={loka} />, opid.e.closest('.leiksvid') ?? document.body)}</p>
 }
 
-function Bubbla({ id, e, s, loka }: { id: string; e: HTMLElement; s: Skyring; loka: () => void }) {
+function Ordhlekkur({ ord, o, opid, smella }: { ord: string; o: Ordfaersla; opid?: string; smella: (e: HTMLElement, o: Ordfaersla) => void }) {
+  return <span role="button" tabIndex={0} className="ordhlekkur" aria-expanded={!!opid} aria-describedby={opid} data-nafn={o.n} onClick={(e) => smella(e.currentTarget, o)}
+    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); smella(e.currentTarget, o) } }}>{ord}</span>
+}
+
+function Bubbla({ id, e, s, loka }: { id: string; e: HTMLElement; s: Ordfaersla; loka: () => void }) {
   const d = useRef<HTMLDivElement>(null)
   // Við hlið textaspjaldsins í tölvu og fyrir ofan það í síma, svo búbblan hylji ekki næstu orð. Annars við orðið sjálft.
   useLayoutEffect(() => {

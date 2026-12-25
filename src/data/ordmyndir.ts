@@ -1,81 +1,51 @@
-/** Orð sem lesandi gæti stoppað á í texta. Hvert nafn á skýringu í ordabok.ts, svo texti og mynd segi það sama.
- *  Beygingarmyndirnar eru skrifaðar út, því kóði sem giskar á beygingar gæti merkt rangt orð. Lengri orðasambönd standa á undan styttri. */
-const FRUMA = 'frum(?:a|u|ur|um|na|an|una|unni|unnar|urnar|unum|nanna)'
-const EFNI = 'efn(?:i|a|is|um|ið|inu|isins|in|unum|anna)'
-const SAMEIND = 'sameind(?:|ar|ir|a|um|in|ina|inni|arinnar|irnar|unum|anna)'
-const MYNDIR: [nafn: string, myndir: string][] = [
-  ['Meðfætt ónæmi', 'meðfædda ónæmiskerfi(?:ð|nu|sins)|meðfætt ónæmi'],
-  ['Sérhæft ónæmi', 'sérhæfða ónæmis(?:svarið|kerfið)|sérhæft ónæmi'],
-  ['Frumubundið ónæmi', 'frumubundið(?: ónæmi)?'],
-  ['Mótefnabundið ónæmi', 'mótefnabundið(?: ónæmi)?'],
-  ['Óvirkt ónæmi', 'óvirkt ónæmi'],
-  ['Stýrður frumudauði', 'stýrð(?:ur|an|um|s) frumudauð(?:i|a)'],
-  ['MHC II', `MHC II(?:-${SAMEIND})?`],
-  ['MHC I', `MHC I(?:-${SAMEIND})?`],
-  ['MHC', `MHC(?:-${SAMEIND})?`],
-  ['T-drápsfruma', `(?:CD8 )?T-dráps${FRUMA}|dráps-T-${FRUMA}`],
-  ['T-hjálparfruma', `(?:CD4 )?T-hjálpar${FRUMA}`],
-  ['Minnisfruma', `minnis-B- og T-${FRUMA}|(?:T-)?minnis${FRUMA}|minnis-T-${FRUMA}`],
-  ['NK-fruma', `NK-${FRUMA}`],
-  ['T-fruma', `T-${FRUMA}`],
-  ['B-fruma', `B-${FRUMA}`],
-  ['Plasmafruma', `plasma${FRUMA}`],
-  ['Sýnifruma', `sýni${FRUMA}`],
-  ['Angafruma', `anga${FRUMA}`],
-  ['Mastfruma', `mast${FRUMA}`],
-  ['Átfruma', `át${FRUMA}`],
-  ['Eitilfruma', `eitil${FRUMA}`],
-  ['Stóræta', 'stóræt(?:a|u|ur|um|na|an|una|unni|unnar|urnar|unum|nanna)'],
-  ['Daufkyrningur', 'daufkyrning(?:ur|i|s|ar|a|um|urinn|inn|num|sins|arnir|ana|unum|anna)'],
-  ['Einkirningur', 'einkirning(?:ur|i|s|ar|a|um|urinn|inn|num|sins|arnir|ana|unum|anna)'],
-  ['Basófíll', 'basófíl(?:l|i|s|ar|a|um|linn|inn|num|sins|arnir|ana|unum|anna)'],
-  ['Mótefnavakaviðtaki', 'mótefnavakaviðtak(?:i|a|ar|um|inn|ann|anum|ans|arnir|ana|anna)'],
-  ['FcRn-viðtaki', 'FcRn-viðtak(?:i|a)'],
-  ['Viðtaki', 'viðtak(?:i|a|ar|um|inn|ann|anum|ans|arnir|ana|anna)|viðtök(?:um|unum)'],
-  ['Mótefnavaki', 'mótefnavak(?:i|a|ar|inn|ann|anum|ans|arnir|ana|anna)|mótefnavök(?:um|unum)'],
-  ['IgG', `IgG(?:-mót${EFNI})?`],
-  ['IgA', `IgA(?:-mót${EFNI})?`],
-  ['Mótefni', `mót${EFNI}`],
-  ['Þáttakerfi', `þáttakerf(?:i|is|ið|inu|isins)|þáttaprótein(?:|s|i|a|um|ið|inu|sins|in|unum|anna)`],
-  ['Bólguboðefni', 'IL-1β|IL-6|TNF-α'],
-  ['Interleukin-2', 'IL-2'],
-  ['Interferón', 'gerð I-interferón|interferón(?:|s|i|a|um|ið|inu|sins|in|unum|anna)'],
-  ['Histamín', 'histamín(?:|s|i|ið|inu|sins)'],
-  ['Kemókín', 'kemókín(?:|s|i|a|um|ið|inu|sins|in|unum|anna)'],
-  ['Perforín', 'perforín(?:|s|i|ið|inu|sins)'],
-  ['Gransým', 'gransým(?:|s|i|a|um|ið|inu|sins|in|unum|anna)'],
-  ['Slímhimna', 'slímhimn(?:a|u|ur|um|an|una|unni|unnar|urnar|unum|anna)|slímhúð(?:|ar|ir|a|um|in|ina|inni|arinnar|irnar|unum|anna)'],
-  ['Bifhár', 'bifhár(?:|s|i|a|um|ið|inu|sins|in|unum|anna)'],
-  ['Þekja', 'þekj(?:a|u|ur|um|an|una|unni|unnar|urnar|unum)'],
-  ['Eitill', 'eiti(?:ll|l|ls|llinn|linn|lnum|lsins)|eitl(?:i|ar|a|um|arnir|ana|unum|anna)'],
-  ['Sogæð', 'sogæð(?:|ar|ir|a|um|in|ina|inni|arinnar|irnar|unum|anna)'],
-  ['Vessi', 'vess(?:i|a|inn|ann|anum|ans)'],
-  ['Klónn', 'klón(?:n|s|i|ar|a|um|ninn|inn|num|sins|arnir|ana|unum|anna)?'],
-  ['Undirstúka', 'undirstúk(?:a|u|an|una|unni|unnar)'],
-  // „fylgja“ vantar viljandi: það er oftast sögnin.
-  ['Fylgja', 'fylgj(?:u|an|una|unni|unnar)'],
-  ['Bindistaður', 'bindist(?:aður|að|aðar|aðir|aði|aða|öðum|aðurinn|aðinn|aðirnir|aðina)'],
-  ['Óreynd fruma', `óreynd(?:|ar|um|ra|ri|a) ${FRUMA}`],
-  ['Fimmstæða', 'fimmstæð(?:a|u|ur|um|an|una)'],
-  ['Seyti', 'seyti(?:|s|ð|nu|sins)'],
-]
-// Hvert orð er einn hópur, svo númer hópsins segir hvaða orð fannst.
-const LEIT = new RegExp(`(?:${MYNDIR.map((m) => `(${m[1]})`).join('|')})(?![\\p{L}\\d]|-\\p{L})`, 'giu')
+import { BEYGING, type Ordfaersla } from './ord/gerd'
 
-/** Klýfur texta í venjulegan texta og orð með skýringu. Hvert orð er aðeins merkt í fyrsta sinn. */
-export function finnaOrd(t: string): (string | { ord: string; nafn: string })[] {
-  const ut: ReturnType<typeof finnaOrd> = [], sed = new Set<string>()
+const SKRAR = import.meta.glob<{ default: Ordfaersla[] }>(['./ord/*.ts', '!./ord/gerd.ts'], { eager: true })
+export const TEXTAORD: Ordfaersla[] = Object.values(SKRAR).flatMap((s) => s.default)
+export const myndir = (m: string): string[] => m.split(',').flatMap((x) => {
+  const [stofn, fl] = x.trim().split(':')
+  if (!fl) return [stofn]
+  if (!BEYGING[fl]) throw new Error(`Óþekktur beygingarflokkur: ${x}`)
+  return BEYGING[fl].split(' ').map((e) => stofn + (e === '_' ? '' : e))
+})
+
+/** Fyrsta orð hverrar orðmyndar vísar á allar myndir sem byrja á því, þá lengstu fyrst. */
+const TRE = new Map<string, [mynd: string, o: Ordfaersla][]>()
+/** Orðmyndir sem tvær færslur eigna sér. Prófunin (scripts/ordaprof.mjs) kvartar yfir þeim. */
+export const TVITEKID: string[] = []
+const ORD = /[\p{L}\d]+/u, STAFUR = /[\p{L}\d]/u
+{
+  const sed = new Map<string, Ordfaersla>()
+  for (const o of TEXTAORD) for (const mynd of new Set(myndir(o.m).map((x) => x.toLowerCase()))) {
+    const f = sed.get(mynd)
+    if (f) { if (f !== o) TVITEKID.push(`${mynd}: ${f.n} / ${o.n}`); continue }
+    sed.set(mynd, o)
+    const l = ORD.exec(mynd)![0], r = TRE.get(l) ?? []
+    r.push([mynd, o]); TRE.set(l, r)
+  }
+  for (const r of TRE.values()) r.sort((a, b) => b[0].length - a[0].length)
+}
+
+export type Biti = string | { ord: string; o: Ordfaersla }
+/** Klýfur texta í venjulegan texta og orð með skýringu. Hvert orð er aðeins merkt í fyrsta sinn (sed geymir þau sem eru komin). */
+export function finnaOrd(t: string, sed = new Set<string>()): Biti[] {
+  const ut: Biti[] = [], lagt = t.toLowerCase(), leit = /[\p{L}\d]+/gu
   let sidast = 0
-  LEIT.lastIndex = 0
-  for (let m = LEIT.exec(t); m; m = LEIT.exec(t)) {
-    if (m.index && /[\p{L}\d-]/u.test(t[m.index - 1])) { LEIT.lastIndex = m.index + 1; continue }
-    const nafn = MYNDIR[m.slice(1).findIndex((x) => x !== undefined)][0]
-    if (sed.has(nafn)) continue
-    sed.add(nafn)
+  for (let m = leit.exec(lagt); m; m = leit.exec(lagt)) {
+    // Aftari hluti samsetts orðs með bandstriki er ekki sjálfstætt orð.
+    if (m.index && lagt[m.index - 1] === '-' && STAFUR.test(lagt[m.index - 2] ?? '')) continue
+    const f = TRE.get(m[0])?.find(([mynd]) => {
+      const e = m.index + mynd.length
+      return lagt.startsWith(mynd, m.index) && !STAFUR.test(lagt[e] ?? '') && !(lagt[e] === '-' && STAFUR.test(lagt[e + 1] ?? ''))
+    })
+    if (!f) continue
+    const e = m.index + f[0].length
+    leit.lastIndex = e
+    if (sed.has(f[1].n)) continue
+    sed.add(f[1].n)
     if (m.index > sidast) ut.push(t.slice(sidast, m.index))
-    ut.push({ ord: m[0], nafn }); sidast = m.index + m[0].length
+    ut.push({ ord: t.slice(m.index, e), o: f[1] }); sidast = e
   }
   if (sidast < t.length) ut.push(t.slice(sidast))
   return ut
 }
-export const NOFN_I_TEXTA = MYNDIR.map((m) => m[0])

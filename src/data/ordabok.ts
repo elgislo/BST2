@@ -2,63 +2,15 @@ import { LIFFAERI } from '../liffaerin/gogn'
 import { HLUTAR as FRUMAN } from '../fruman/gogn'
 import { NOFN as HJARTA } from '../hjarta/gogn'
 import { ORD } from '../upprifjun/gogn'
+import { TEXTAORD } from './ordmyndir'
 
-/** Stutt skýring á hverju nafni sem hægt er að smella á, í myndum og í texta (sjá ordmyndir.ts). b = bls. í bókinni, r = greinar. */
+/** Stutt skýring á hverju nafni sem hægt er að smella á, í myndum og í texta (orðin í texta eru í ord/). b = bls. í bókinni, r = greinar. */
 export interface Skyring { n: string; x: string; b?: string; r?: string[] }
 type Rod = [nofn: string, x: string, b?: string, r?: string[]]
 /** Fyrsta nafnið er fyrirsögnin. Hin eru önnur orð sem standa á merkjum. */
 const RADIR: Rod[] = [
   /* Varnir */
-  ['Daufkyrningur|Daufkyrningar', 'Hvítt blóðkorn sem kemur fyrst á sýkingarstað. Það smýgur út úr æðinni og étur bakteríur.', 'Gu 425, 430'],
-  ['Stóræta|Stórætur|Stóræta étur bakteríur|Stóræta étur gömul blóðkorn', 'Stór fruma í vefjum sem étur sýkla og dauðar frumur. Hún kallar líka á hjálp með boðefnum.', 'Ja 8, 10'],
-  ['Átfruma|Átfrumur', 'Fruma sem étur sýkla og frumuleifar. Dæmi eru daufkyrningar og stórætur.', 'Ja 7, 8'],
-  ['Mastfruma|Mastfrumur', 'Varnarfruma í vefjum, rétt utan við litlar æðar. Hún er full af histamíni sem hún losar við bólgu og ofnæmi.', 'Gu 431'],
-  ['Histamín|Blöðrur með histamíni', 'Boðefni sem víkkar æðar og gerir þær lekari. Þess vegna roðnar svæðið og bólgnar.', 'Gu 443; 79, 412'],
-  ['Þáttakerfi|Þáttaprótein', 'Varnarprótein í blóðinu sem vinna saman. Þau merkja bakteríur svo átfrumur éti þær og geta líka gert göt á þær.', 'Gu 439; Ja 49'],
   ['Interleukin-1|Interleukin-1 til undirstúku', 'Boðprótein frá stórætum. Það stillir hitastilli undirstúkunnar hærra og þá kemur hiti.', '413'],
-  ['Interleukin-2|IL-2', 'Boðefni frá T-hjálparfrumum. Það lætur T-frumur fjölga sér.', 'Gu 441'],
-  ['Interferón|Nágrannar verjast', 'Viðvörunarefni frá veirusýktri frumu. Nágrannafrumurnar búast þá til varnar svo veiran fjölgi sér síður.', 'Ja 121'],
-  ['NK-fruma', 'Fruma sem drepur veirusýktar frumur snemma í sýkingu, án þess að þurfa að læra á veiruna fyrst.', 'Ja 26, 124'],
-  ['T-drápsfruma|T-drápsfrumur|T-drápsfrumur fjölga sér', 'T-fruma sem drepur sýktar frumur. Hún er líka kölluð CD8 T-fruma.', 'Gu 441; Ja 29, 30'],
-  ['T-hjálparfruma|Hjálpar-T-fruma|T-hjálparfrumur', 'T-fruma sem setur aðrar varnarfrumur í gang með boðefnum. Hún er líka kölluð CD4 T-fruma.', 'Gu 441; Ja 30'],
-  ['T-fruma|T-frumur', 'Hvítt blóðkorn sem leitar að einum ákveðnum próteinbút. Sumar drepa sýktar frumur og aðrar hjálpa hinum varnarfrumunum.', 'Ja 12, 29, 30'],
-  ['B-fruma|B-frumur|B-frumur, hver með sinn viðtaka|Rétta B-fruman', 'Hvítt blóðkorn sem þekkir einn ákveðinn hluta af sýkli. Afkomendur hennar búa til mótefni gegn honum.', 'Gu 437; Ja 12, 15'],
-  ['Plasmafruma|Plasmafrumur|B-fruma verður plasmafruma|B-fruma verður að plasmafrumum', 'Fullþroskuð B-fruma sem framleiðir mótefni, um 2000 á sekúndu.', 'Gu 437'],
-  ['Minnisfruma|Minnisfrumur', 'B- eða T-fruma sem lifir áfram eftir sýkingu og man sýkilinn. Hún svarar mun hraðar næst.', 'Gu 437, 440; Ja 23'],
-  ['Sýnifruma', 'Fruma sem tekur upp sýkil og sýnir T-frumum bút úr honum. Oftast er það angafruma.', 'Ja 18'],
-  ['MHC-sameind|MHC|Mótefnavaki á MHC', 'Prótein á yfirborði frumu sem virkar eins og sýningarbakki. Það heldur á próteinbút svo T-frumur geti skoðað hann.', 'Gu 440; Ja 29'],
-  ['MHC I', 'Prótein á flestum frumum líkamans sem virkar eins og sýningarbakki. Sýkt fruma sýnir T-drápsfrumum veirubúta á því.', 'Ja 29, 30'],
-  ['MHC II', 'Prótein á sýnifrumum sem virkar eins og sýningarbakki. Þar skoða T-hjálparfrumur búta úr sýklum sem fruman hefur étið.', 'Ja 29, 30'],
-  ['Angafruma|Angafrumur', 'Varnarfruma í vefjum sem tekur upp sýkla. Hún fer með búta úr þeim í eitil og sýnir T-frumum.', 'Ja 18, 19'],
-  ['Mótefnavaki', 'Efni sem ónæmiskerfið þekkir og bregst við, oftast hluti af sýkli.', 'Gu 434; Ja 14'],
-  ['Mótefnavakaviðtaki', 'Skynjari á B- eða T-frumu sem þekkir einn ákveðinn mótefnavaka.', 'Ja 12'],
-  ['Mótefni', 'Varnarprótein sem festist við einn ákveðinn hluta af sýkli og hjálpar til við að eyða honum.', 'Gu 437; Ja 14, 27'],
-  ['IgG', 'Algengasti flokkur mótefna í blóði. Það berst líka yfir fylgjuna og ver nýburann.', 'Gu 438; Ja 426'],
-  ['IgA', 'Flokkur mótefna í slími, tárum og brjóstamjólk.', 'Ja 194, 426'],
-  ['FcRn-viðtaki', 'Prótein í fylgjunni sem flytur IgG-mótefni frá móður til fósturs.', 'Ja 426'],
-  ['Eitilfruma|Eitilfrumur', 'Flokkur hvítra blóðkorna. B-frumur, T-frumur og NK-frumur eru eitilfrumur.', 'Ja 12, 124'],
-  ['Einkirningur|Einkirningar', 'Hvítt blóðkorn sem fer úr blóðinu út í vef. Þar stækkar það og verður að stórætu.', 'Gu 425'],
-  ['Basófíll|Basófílar', 'Hvítt blóðkorn sem líkist mastfrumu en er í blóðinu. Það losar histamín.', 'Gu 431'],
-  ['Kemókín', 'Boðefni sem laðar varnarfrumur úr blóðinu að sýkingarstað.', 'Ja 10'],
-  ['Bólguboðefni', 'IL-1β, IL-6 og TNF-α eru boðefni sem varnarfrumur losa við sýkingu. Þau hækka meðal annars líkamshitann.', 'Ja 120'],
-  ['Perforín', 'Prótein sem T-drápsfruma notar til að gera göt á himnu sýktrar frumu.', 'Gu 441; Ja 390'],
-  ['Gransým', 'Ensím frá T-drápsfrumu. Þau fara inn um götin á sýktu frumunni og láta hana eyða sjálfri sér.', 'Ja 390'],
-  ['Stýrður frumudauði', 'Fruman eyðir sjálfri sér á skipulegan hátt. Átfrumur hreinsa svo leifarnar.', 'Ja 53'],
-  ['Klónn', 'Hópur frumna sem eru allar eins, því þær eru komnar af sömu frumunni.', 'Ja 15'],
-  ['Meðfætt ónæmi', 'Varnir sem þú fæðist með. Þær bregðast strax við en eru ekki sniðnar að einum ákveðnum sýkli.', 'Gu 433; Ja 5'],
-  ['Sérhæft ónæmi', 'Varnir sem læra á einn ákveðinn sýkil. Þær eru lengur í gang en muna sýkilinn næst.', 'Gu 433; Ja 5, 23'],
-  ['Frumubundið ónæmi', 'Vörn þar sem virkjaðar T-frumur ráðast á sýkilinn eða sýktu frumurnar.', 'Gu 433'],
-  ['Mótefnabundið ónæmi', 'Vörn með mótefnum. Þau koma frá B-frumum og berast um með blóðinu.', 'Gu 433'],
-  ['Óvirkt ónæmi', 'Ónæmi sem þú færð að láni með tilbúnum mótefnum. Það virkar strax en endist stutt.', 'Gu 442; Ja 782'],
-  ['Slímhimna|Slímhúð', 'Rök himna sem klæðir líkamann að innan, til dæmis öndunarveg og meltingarveg. Slímið á henni heldur sýklum frá.', 'Ja 42'],
-  ['Bifhár', 'Örfín hár á yfirborði frumna. Þau slá stöðugt og ýta slími og ryki burt.', 'Gu 24, 473'],
-  ['Eitill|Eitlar', 'Lítið líffæri á leið sogæðanna. Þar hittast varnarfrumur og svarið við sýkingu fer af stað.', 'Gr 30; Ja 19'],
-  ['Sogæð|Sogæðar', 'Æð sem flytur vökva úr vefjunum gegnum eitla og aftur í blóðið. Varnarfrumur ferðast líka eftir henni.', 'Ja 19'],
-  ['Undirstúka', 'Lítið svæði í heilanum sem stýrir meðal annars líkamshita og hormónum.', 'Gu 895; Ja 120'],
-  ['Óreynd fruma', 'B- eða T-fruma sem hefur aldrei hitt mótefnavakann sinn.', 'Ja 12'],
-  ['Fimmstæða', 'Fimm eins einingar sem eru fastar saman í eina heild.', 'Ja 424'],
-  ['Seyti', 'Vökvi sem kirtlar eða slímhimnur gefa frá sér, til dæmis slím og tár.', 'Ja 194'],
-  ['Bindistaður', 'Endinn á mótefninu. Hann passar aðeins við einn ákveðinn mótefnavaka.', '416'],
   ['Sýkt fruma', 'Veirur fjölga sér aðeins inni í frumum. Þar ná mótefni ekki til þeirra.', '411, 415'],
   ['Bakteríur|Bakteríur í sári', 'Örverur sem komast inn í vefinn þegar húðin rofnar. Átfrumur éta þær.', '411'],
   ['Hvítt blóðkorn|Hvít blóðkorn|Hvítkorn', 'Blóðkorn með kjarna sem berst gegn sýklum. Gerðirnar eru fimm.', '337, 339'],
@@ -289,6 +241,7 @@ const RADIR: Rod[] = [
 const lykill = (t: string) => t.toLowerCase().replace(/\s*\(.*?\)\s*/g, ' ').trim()
 const KORT = new Map<string, Skyring>()
 const setja = (nafn: string, s: Skyring) => { const l = lykill(nafn); if (!KORT.has(l)) KORT.set(l, s) }
+for (const o of TEXTAORD) for (const m of [o.n, ...(o.merki ?? [])]) setja(m, o)
 for (const [nofn, x, b, r] of RADIR) { const [n, ...onnur] = nofn.split('|'), s = { n, x, b, r }; for (const m of [n, ...onnur]) setja(m, s) }
 for (const h of FRUMAN) if (h.x) setja(h.n, { n: h.n, x: h.x, b: h.b })
 for (const h of Object.values(HJARTA)) if (h.x) setja(h.nafn, { n: h.nafn, x: h.x, b: h.b })
