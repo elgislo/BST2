@@ -21,7 +21,7 @@ const STIG = [
   { dr: 0.7, ry: 0.1, ae: 0.35, vo: 0.1, mo: 1, bo: 0.22, do: 0.18, merki: 'Lekinn minnkar' },
 ]
 const X0 = -3.5, X1 = 2.5, XM = -0.5, D = 2.5, BR = -1.2, RPE = 0.34
-/** Útfellingar undir litþekjunni: x, z, geisli, hæð. */
+/** Útfellingar undir litarþekjunni: x, z, geisli, hæð. */
 const DRUSEN = [[-0.55, -0.1, 0.62, 0.46], [0.72, -0.25, 0.46, 0.34], [-1.75, -0.2, 0.5, 0.34], [1.6, -0.6, 0.36, 0.24], [-2.7, -0.4, 0.34, 0.2], [0.1, -1.1, 0.5, 0.36], [-1.2, -1.3, 0.55, 0.4], [1.2, -1.6, 0.5, 0.34]]
 const NX = 15, NZ = 6, NR = NX * NZ, LX = 22, LZ = 6, NL = LX * LZ
 /** Það sem augað sér: hús, gangstétt og staur með beinum línum. */
@@ -52,7 +52,7 @@ export function Guliblettur({ s, stig }: Senueigindi) {
     const y = (x: number, h: number, w: number) => new THREE.CapsuleGeometry(0.03, 0.16, 6, 10).rotateZ(w).translate(x, h, 0)
     return { rpe: new THREE.SphereGeometry(1, 20, 14).scale(0.235, RPE / 2, 0.25), ytri: mergeGeometries([new THREE.CapsuleGeometry(0.062, 0.5, 6, 12).translate(0, 0.32, 0), new THREE.CapsuleGeometry(0.08, 0.22, 6, 12).translate(0, 0.78, 0)]), bolur: new THREE.SphereGeometry(0.115, 18, 14), taug: new THREE.SphereGeometry(0.1, 16, 12), drusa: new THREE.SphereGeometry(1, 40, 24, 0, 6.2832, 0, 1.5708), y: mergeGeometries([y(0, -0.08, 0), y(-0.06, 0.09, 0.6), y(0.06, 0.09, -0.6)]), hara: P([[X0 - 0.1, -1.5, 0.02], [-2.6, -1.42, 0.03], [-1.6, -1.56, 0.02], [-0.6, -1.45, 0.03], [0.5, -1.55, 0.02], [1.5, -1.43, 0.03], [X1 + 0.1, -1.52, 0.02]]), djup: P([[X0 - 0.1, -2.05, 0.05], [-1.9, -2.16, 0.06], [-0.3, -2.02, 0.06], [1.2, -2.15, 0.06], [X1 + 0.1, -2.05, 0.05]]) }
   }, []), gH = useMemo(() => new THREE.TubeGeometry(G.hara, 120, 0.085, 12), [G]), gD = useMemo(() => new THREE.TubeGeometry(G.djup, 120, 0.19, 14), [G]), v = useMemo(() => new THREE.Vector3(), [])
-  /** Hæð útfellinganna undir litþekjunni. */
+  /** Hæð útfellinganna undir litarþekjunni. */
   const drusa = (x: number, z: number) => { let h = 0; for (const q of DRUSEN) { const r = q[2] * (0.45 + 0.55 * DR.current), d = 1 - ((x - q[0]) ** 2 + (z - q[1]) ** 2) / (r * r); if (d > 0) h = Math.max(h, q[3] * DR.current * Math.sqrt(d)) } return h }
   /** Hve mikið er horfið úr miðjunni. */
   const tap = (x: number, z: number) => mjuk(1.55, 0.95, Math.hypot(x - XM, (z + 0.3) * 0.8) + 0.18 * Math.sin(x * 5 + z * 3)) * RY.current
@@ -86,7 +86,7 @@ export function Guliblettur({ s, stig }: Senueigindi) {
       <Agnir n={46} litur="#6ee08a" ljos={0.5} f={(i, t, o) => { const m = MO.current, k = Math.max(AE.current, m); if (slembi(i, 8) > k) return false; const u = (slembi(i, 9) + t * 0.09) % 1, x = XM + (slembi(i, 10) - 0.5) * 3, fast = slembi(i, 11) < m; o.position.set(x + 0.1 * Math.sin(t + i), lerp(-0.45, fast ? -0.75 : -1.75, u), 0.34); o.rotation.set(t + i, t, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 7)) }}><octahedronGeometry args={[0.07, 0]} /></Agnir>
       <Agnir n={40} litur="#8ac8ff" ljos={0.4} f={(i, t, o) => { if (slembi(i, 12) > MO.current) return false; const u = (slembi(i, 13) + t * 0.05) % 1, x = XM + (slembi(i, 14) - 0.5) * 3; o.position.set(x + 0.1 * Math.sin(t * 0.8 + i), lerp(2, -0.7, mjuk(0, 0.7, u)), 0.4); o.rotation.set(0, 0.5 * Math.sin(t + i), 0.5 * Math.sin(t * 0.7 + i * 2)); o.scale.setScalar(1.15 * Math.min(1, u * 8, (1 - u) * 7)) }}><primitive object={G.y} attach="geometry" /></Agnir>
       <Merki position={stig === 1 || stig === 2 ? [XM, BR + 0.35, 0.65] : [XM, a.vo > 0.5 ? 0.15 : -0.35, 0.5]} hlid={sima ? 0 : 90} texti={a.merki} flokkur={sima ? (stig || s ? 'fremst' : '') : stig || s ? 'lina fremst' : 'lina'} />
-      {!sima && <><Merki position={[X0 + 0.2, BR + 0.25, 0.3]} hlid={-46} texti="Litþekja" flokkur="lina daufur" /><Merki position={[X0 + 0.2, -1.95, 0.3]} hlid={-46} texti="Æðahimna" flokkur="lina daufur" /></>}
+      {!sima && <><Merki position={[X0 + 0.2, BR + 0.25, 0.3]} hlid={-46} texti="Litarþekja" flokkur="lina daufur" /><Merki position={[X0 + 0.2, -1.95, 0.3]} hlid={-46} texti="Æðahimna" flokkur="lina daufur" /></>}
       {a.ae > 0.5 && <Merki position={[0.7, -0.95, 0.5]} texti="Nýjar æðar" flokkur="" />}{a.mo > 0 && <Merki position={[1, 0.95, 0.5]} texti="Mótefni" flokkur="" />}
     </group>
     {/* Það sem augað sér */}
