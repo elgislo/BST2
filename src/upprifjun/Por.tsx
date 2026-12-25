@@ -104,7 +104,7 @@ export function PorSena({ id, a, b, svar, fjoldi, nr, leikur = false }: { id: Pa
   const P = id in PAR ? PAR[id as keyof typeof PAR] : null, R = useRef<(THREE.Mesh | null)[]>([]), ref = useRef(svar); ref.current = svar; const t0 = useRef(9), sidast = useRef(nr)
   useFrame((_, dt) => { t0.current += Math.min(dt, 0.05); if (sidast.current !== nr) { sidast.current = nr; t0.current = 0 } R.current.forEach((m, i) => { if (m) { const e = (m.material as THREE.MeshStandardMaterial); e.emissiveIntensity += ((ref.current === i ? 2 : 0.35) - e.emissiveIntensity) * Math.min(1, dt * 6) } }) })
   const s = MJO ? 0.62 : 1
-  return <group>{[0, 1].map((i) => { const F = P?.[i]; return <group key={id + i} position={[i ? X : -X, 0, 0]} scale={s}>{F ? <F /> : id === 'ofngerd' || id === 'ofnothol' ? <PorOfn id={id} hlid={i} /> : <PorStod id={id as ParIdStod} hlid={i} />}
+  return <group>{[0, 1].map((i) => { const F = P?.[i]; return <group key={id + i} position={[i ? X : -X, 0, 0]} scale={s}>{F ? <F /> : id === 'ofngerd' || id === 'ofnothol' ? <PorOfn id={id} hlid={i} leikur={leikur} /> : <PorStod id={id as ParIdStod} hlid={i} />}
     <mesh ref={(m) => { R.current[i] = m }} position={[0, -2.75, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[1.7, 0.035, 12, 96]} /><meshStandardMaterial color={HLID[i]} emissive={HLID[i]} emissiveIntensity={0.35} /></mesh>
     <Agnir key={fjoldi[i]} n={Math.max(1, fjoldi[i])} litur={HLID[i]} ljos={1.2} r={0.13} f={(k, t, o) => { if (!fjoldi[i]) return false; const q = (k / fjoldi[i]) * 6.283 + t * 0.35; o.position.set(Math.cos(q) * 1.7, -2.75, Math.sin(q) * 1.7) }} />
     <Merki position={[0, 2.85, 0]} texti={i ? b : a} flokkur={(i ? 'lina fremst' : 'lina fremst blar') + (leikur ? ' i-leik' : '')} /></group> })}
