@@ -8,7 +8,7 @@ Gagnvirk heimildarsíða í líffærafræði á íslensku. Þrívíður líkami 
 - `src/upprifjun` safnar spurningum allra kafla í eitt próf
 - `scripts` smíðar líkönin. `.py` skrárnar keyra í Blender: `blender -b -P scripts/build-fruma.py`
 
-Teiknað eftir lýsingu bókarinnar, ekki mælt: leiðslukerfi hjartans, hjartalínuritið, frumuhimnan, frumurnar, vefirnir, húðin, eitlarnir og mænan og himnur hennar, leiðir heilatauganna, húðgeirarnir og hermanirnar á blóðsykri, blóðþrýstingi, sýrustigi og þvagblöðru.
+Teiknað eftir lýsingu bókarinnar, ekki mælt: leiðslukerfi hjartans, hjartalínuritið, frumuhimnan, frumurnar, vefirnir, húðin, eitlarnir, mænan og himnur hennar, leiðir heilatauganna, húðgeirarnir og hermanirnar á blóðsykri, blóðþrýstingi, sýrustigi og þvagblöðru.
 
 Ef líkamshluti á sér ekkert íslenskt heiti sem fannst fær hann nýyrði hér og fræðiheitið stendur þá alltaf hjá. Þau í köflunum um eyrað og munninn eru merkt sem nýyrði og talin upp í `src/data/nyheiti.ts`.
 
