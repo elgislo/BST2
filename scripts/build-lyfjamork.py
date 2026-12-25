@@ -188,6 +188,16 @@ if vill('coxvasi'):
     for nafn, A, r in (('cox2', B, 509), ('cox1', O, 523)):
         yfirbord(nafn, naer(A), 16000, sker=0.6, h=0.6, sig=1.45); h = [a for a in A if a[3] == r and a[5] and a[0] not in ('N', 'C', 'O')]; ut[nafn] = sameind(h); print(nafn, h[0][1], [np.round(np.array(a[6]) * S, 2).tolist() for a in h])
     vista(os.path.abspath('likon/mark-coxvasi.glb')); json.dump(ut, open('src/data/mork/coxvasi.json', 'w'), separators=(',', ':')); print('BRENNISTEINN', [round(float(q) * S, 2) for q in [a for a in l if a[4] == 'S'][0][6]])
+if vill('keap'):
+    # BTB-hluti KEAP1 úr mönnum með dímetýlfúmarati fast á Cys151 (7X4W). Tvær keðjur saman, báðar Cys151 snúa að áhorfanda.
+    A = [a for a in lesa('7X4W.pdb') if a[2] in 'AD' and (a[5] or a[1] == '9HB')]; l = {c: [a for a in A if a[1] == '9HB' and a[2] == c] for c in 'AD'}; pr = {c: [a for a in A if a[1] in AA and a[2] == c] for c in 'AD'}
+    cy = {c: [a for a in pr[c] if a[3] == 151 and a[0] in ('CA', 'CB', 'SG') or a[3] == 151 and a[0] in ('N', 'C')] for c in 'AD'}; m = X(pr['A'] + pr['D']).mean(0)
+    x = X(pr['D']).mean(0) - X(pr['A']).mean(0); x /= np.linalg.norm(x); z = (X(l['A']).mean(0) + X(l['D']).mean(0)) / 2 - m; print('Cys151 frá miðju', z, 'x', z @ x); z -= x * (z @ x); z /= np.linalg.norm(z); y = np.cross(z, x)
+    c, s_ = math.cos(math.radians(35)), math.sin(math.radians(35)); z, y = z * c + y * s_, y * c - z * s_; R = np.stack([x, y, z], 1); n = lambda A: med(A, (X(A) - m) @ R)
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 12
+    for k, c in (('fyrri', 'A'), ('seinni', 'D')): yfirbord(k, [a for a in n(pr[c])], 16000, h=0.9)
+    q = X(n(pr['A'] + pr['D'])) * S; ut = {c: sameind(n(l[k])) for c, k in (('lyf1', 'A'), ('lyf2', 'D'))}; ut['s'] = [[round(float(v) * S, 3) for v in X(n([a for a in cy[k] if a[0] == 'SG']))[0]] for k in 'AD']; ut['kassi'] = [q.min(0).round(2).tolist(), q.max(0).round(2).tolist()]
+    vista(os.path.abspath('likon/mark-keap.glb')); json.dump(ut, open('src/data/mork/keap.json', 'w'), separators=(',', ':')); print({k: ut[k] for k in ('s', 'kassi')}, len(ut['lyf1']['a']), len(ut['lyf2']['a']))
 if vill('manngert'):
     # Heilt IgG1-mótefni úr mönnum (1HZH). Fastir hlutar, breytilegir hlutar og lykkjurnar sem snerta skotmarkið, hver í sínu neti. Fc-hlutinn vísar niður.
     A = [a for a in lesa('1HZH.pdb') if a[5] and a[1] in AA]; hl = {'fast': [], 'breyti': [], 'lykkjur': []}; kl = {}

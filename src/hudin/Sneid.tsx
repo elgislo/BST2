@@ -43,11 +43,11 @@ function Frumurnar({ birta, melanin, hetja, hradi, skadi }: { birta: () => numbe
     {hetja !== undefined && <Agnir n={1} litur="#ffd23a" ljos={0.9} f={(_i, t, o) => { const u = Math.max(0.05, h.current), ut = Math.max(0, u - 1) * 40; setja(o, HX, Math.min(1, u), 1.25); o.position.z = 0.08 + ut * 0.3; o.position.y += ut * (0.18 + 0.04 * Math.sin(t * 2)); o.rotation.z = ut * 0.5 * Math.sin(t); o.scale.z = 0.16; o.scale.y = Math.max(0.035, o.scale.y) }}><primitive object={g} attach="geometry" /></Agnir>}
   </>
 }
-export interface Syn { skadi?: Skadi; hiti?: -1 | 0 | 1; sol?: number; hetja?: number; hradi?: number; aexli?: 'grunn' | 'flogu' | 'sortu' | null; fruma?: string | null; gaesahud?: boolean }
+export interface Syn { skadi?: Skadi; hiti?: -1 | 0 | 1; sol?: number; hetja?: number; hradi?: number; aexli?: 'grunn' | 'flogu' | 'sortu' | null; fruma?: string | null; gaesahud?: boolean; /** Roði án svita. */ thurr?: boolean }
 const SVEIP = { bruni1: [1.7, 1.05, '#ff2a38', 0.55], bruni2: [1.75, 2.3, '#ff2a3a', 0.6], bruni3: [1.75, 5.9, '#2a1712', 0.94], sar1: [1.6, 2.6, '#c81e4a', 0.62], sar2: [1.9, 2.4, '#d01a3c', 0.62], sar3: [1.95, 3.7, '#a01432', 0.62], sar4: [2.1, 5.6, '#7a1424', 0.7] } as const
 /** Húðin í sneið. valid lýsir einn hluta upp. */
 export function Sneid({ valid = null, nofn = [], onVelja, syn = {}, sveima, merki }: { valid?: string | null; nofn?: string[]; onVelja?: (id: string) => void; syn?: Syn; sveima?: boolean; merki?: { p: P3; t: string; h?: number }[] }) {
-  const g = useNet('hud'), { skadi = 'enginn', hiti = 0, sol = 0, hetja, hradi = 0.12, aexli = null, fruma = null, gaesahud } = syn
+  const g = useNet('hud'), { skadi = 'enginn', hiti = 0, sol = 0, hetja, hradi = 0.12, aexli = null, fruma = null, gaesahud, thurr } = syn
   const yf = ['yfirhud'], naer = hetja !== undefined || !!fruma
   const e = useLitir({
     hornlag: { id: yf, a: '#f0d2a8', b: '#d09a70', tid: 3, hryf: 0.02, gljai: 0.25 }, kornalag: { id: yf, a: '#c884b0', b: '#8c4a80', tid: 6, hryf: 0.02 }, thyrnalag: { id: yf, a: '#ea9a98', b: '#c0606c', tid: 3, hryf: 0.02, blodrur: 0.5, btid: 9 }, grunnlag: { id: yf, a: '#d85070', b: '#902a50', tid: 6, hryf: 0.02, blodrur: 0.5, btid: 10 },
@@ -88,7 +88,7 @@ export function Sneid({ valid = null, nofn = [], onVelja, syn = {}, sveima, merk
         {[0.2 + 0.95 * 0.5 - 0.1, -2.1].map((x, i) => <mesh key={i} material={e.snerti} position={[x, J(x, 0) + 0.06, 0.1]} scale={[0.09, 0.06, 0.05]}><sphereGeometry args={[1, 20, 14]} /></mesh>)}
       </>}
       {aexli && <Aexlid g={g[`aexli_${aexli}`]} m={aexli === 'grunn' ? e.grunnA : aexli === 'flogu' ? e.floguA : e.sortuA} teg={aexli} />}
-      {hiti !== 0 && <Hiti hiti={hiti} roda={roda} />}{sol > 0 && <Geislar mel={mel} />}
+      {hiti !== 0 && <Hiti hiti={hiti} roda={roda} thurr={thurr} />}{sol > 0 && <Geislar mel={mel} />}
       {nofn.length > 2 ? <Nofn listi={nofn.map((id) => { const x = HLUTAR.find((y) => y.id === id)!; return { id, p: x.p, texti: x.n } })} onSmell={onVelja} bil={31} jadar={24} /> : nofn.map((id) => { const x = HLUTAR.find((y) => y.id === id)!; return <Merki key={id} position={x.p} hlid={50} texti={x.n} flokkur="lina fremst" /> })}
       {sveima && yfir && !nofn.length && <Merki key={yfir} position={HLUTAR.find((y) => y.id === yfir)!.p} hlid={50} texti={HLUTAR.find((y) => y.id === yfir)!.n} flokkur="lina fremst" />}
       {merki?.map((m) => <Merki key={m.t} position={m.p} hlid={m.h ?? 50} texti={m.t} flokkur="lina" />)}
@@ -97,9 +97,9 @@ export function Sneid({ valid = null, nofn = [], onVelja, syn = {}, sveima, merk
 }
 function Aukahar({ p, s, g, m, ris }: { p: P3; s: number; g: THREE.BufferGeometry; m: THREE.Material; ris: { current: number } }) { const r = useRef<THREE.Group>(null); useFrame(() => { if (r.current) r.current.rotation.z = ris.current * 0.42 }); return <group position={p} ref={r} scale={s}><mesh geometry={g} material={m} position={[1.22, -0.04, 0]} raycast={() => null} /></group> }
 /** Sviti og varmi í hita, varmi geymdur í kulda. */
-function Hiti({ hiti, roda }: { hiti: number; roda: { current: number } }) {
+function Hiti({ hiti, roda, thurr }: { hiti: number; roda: { current: number }; thurr?: boolean }) {
   return <>
-    {hiti > 0 && <Agnir n={60} litur="#8fdcff" ljos={0.45} f={(i, t, o) => { const u = (t * 0.16 + i / 60) % 1; if (roda.current < 0.3) return false; if (u < 0.42) { const k = u / 0.42, y = lerp(-3.1, 0.05, k); o.position.set(1.68 + 0.06 * Math.sin(y * 9), y, 0.2); o.scale.setScalar(0.7) } else { const k = (u - 0.42) / 0.58, a = i * 2.4; o.position.set(1.62 + Math.cos(a) * k * 2.4 - k * 1.2, 0.09 + k * k * 2.4, 0.05 + Math.sin(a) * k * 1.2 - k * 0.8); o.scale.setScalar((1.15 - k) * Math.min(1, k * 8 + 0.6)) } }}><sphereGeometry args={[0.07, 12, 9]} /></Agnir>}
+    {hiti > 0 && !thurr && <Agnir n={60} litur="#8fdcff" ljos={0.45} f={(i, t, o) => { const u = (t * 0.16 + i / 60) % 1; if (roda.current < 0.3) return false; if (u < 0.42) { const k = u / 0.42, y = lerp(-3.1, 0.05, k); o.position.set(1.68 + 0.06 * Math.sin(y * 9), y, 0.2); o.scale.setScalar(0.7) } else { const k = (u - 0.42) / 0.58, a = i * 2.4; o.position.set(1.62 + Math.cos(a) * k * 2.4 - k * 1.2, 0.09 + k * k * 2.4, 0.05 + Math.sin(a) * k * 1.2 - k * 0.8); o.scale.setScalar((1.15 - k) * Math.min(1, k * 8 + 0.6)) } }}><sphereGeometry args={[0.07, 12, 9]} /></Agnir>}
     <Agnir n={70} litur={hiti > 0 ? '#ff7a3a' : '#ff9a5a'} ljos={0.9} gegn={0.75} f={(i, t, o) => { const u = (slembi(i) + t * (hiti > 0 ? 0.2 : 0.1)) % 1, x = (slembi(i, 1) - 0.5) * 6.4; if (hiti < 0 && i > 18) return false; o.position.set(x, lerp(-1.5, hiti > 0 ? 2.2 : -0.5, u), 0.2 - slembi(i, 2) * 1.6 * u); o.scale.set(0.6, 1.6, 0.6).multiplyScalar(Math.min(1, u * 6, (1 - u) * 4)) }}><sphereGeometry args={[0.045, 10, 8]} /></Agnir>
     <Agnir n={90} litur="#ff2a34" f={(i, t, o) => { const v = 0.5 + 0.42 * roda.current, u = (slembi(i) + t * 0.12 * v) % 1; if (slembi(i, 3) > 0.35 + 0.65 * Math.max(0, roda.current) && hiti > 0) return false; if (hiti < 0 && i > 14) return false; o.position.set(-3.3 + 6.6 * u, -1.61 + 0.03 * Math.sin(u * 9), 0.17 + 0.02 * Math.sin(i)); o.scale.set(1, 0.6, 1) }}><sphereGeometry args={[0.045, 10, 8]} /></Agnir>
   </>
