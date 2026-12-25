@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import BERKJUR from '../data/berkjuleid.json'
@@ -76,16 +76,17 @@ export function Innondun({ virkt }: { virkt: boolean }) {
 }
 
 /* ---------- Inntaka: þarmatotur ---------- */
-const TOTX = [-2.6, -1.3, 0, 1.3, 2.6], TMAST: P3[] = [[-1.95, -1.62, 0.15], [1.95, -1.62, 0.15]]
+export const TOTX = [-2.6, -1.3, 0, 1.3, 2.6], TMAST: P3[] = [[-1.95, -1.62, 0.15], [1.95, -1.62, 0.15]]
 /** Þarmaveggurinn. bylgja() sýnir samdrátt vöðvans. */
 export function Tharmaveggur({ gerd, bylgja }: { gerd: 'heil' | 'seliak'; bylgja?: () => number }) {
   const g = useNet('ofnaemi'), th = useVef({ a: '#e59a8c', b: '#b45f62', tid: 4.5, hryf: 0.018, gljai: 0.7 }), le = useVef({ a: '#c97a80', b: '#8a4250', tid: 3, hryf: 0.03 }), vo = useVef({ a: '#a83f42', b: '#6a1f28', tid: 5, hryf: 0.03 }), r = useRef<THREE.Group>(null), vr = useRef<THREE.Mesh>(null)
   useFrame(({ clock }) => { const k = bylgja?.() ?? 0, s = Math.sin(clock.elapsedTime * 2.4); if (r.current) r.current.scale.set(1 - 0.05 * k * (0.5 + 0.5 * s), 1 + 0.03 * k * s, 1); if (vr.current) vr.current.position.y = 0.05 * k * s })
   return <group ref={r}><mesh geometry={g[`tota_thekja_${gerd}`]} material={th} raycast={() => null} /><mesh geometry={g[`tota_ledur_${gerd}`]} material={le} raycast={() => null} /><mesh ref={vr} geometry={g.tota_vodvi} material={vo} raycast={() => null} /></group>
 }
-export function Inntaka({ virkt }: { virkt: boolean }) {
-  const V = useMjukt(virkt ? 1 : 0, 0.55), hg = useMemo(() => [ror([[-3.25, -2.12, 0.02], [-1, -2.16, 0.04], [1, -2.12, 0.04], [3.25, -2.16, 0.02]], 0.07, 60, 12), ...TOTX.map((x, i) => ror([[x - 0.08, -2.12, 0.04], [x - 0.09, -1.4, 0.1], [x - 0.1, 0.4, 0.12], [x - 0.06 + 0.1 * Math.sin(3 + i), 1.9, 0.12], [x + 0.08, 2.15 + (i % 2) * 0.2, 0.12], [x + 0.12, 1.7, 0.12], [x + 0.1, 0.3, 0.12], [x + 0.12, -1.4, 0.1], [x + 0.12, -2.12, 0.04]], 0.045, 80, 10))], [])
-  return <Passa b={7.6} d={17}><group position={[0.4, -0.2, 0]} scale={1.12}><Tharmaveggur gerd="heil" bylgja={() => V.current} />
+/** Ofnæmi í þarmavegg: vakinn fer í gegn, mastfrumur losa histamín, vökvi streymir út og vöðvinn dregst saman. V fer frá 0 til 1. */
+export function Tharmaofnaemi({ V }: { V: RefObject<number> }) {
+  const hg = useMemo(() => [ror([[-3.25, -2.12, 0.02], [-1, -2.16, 0.04], [1, -2.12, 0.04], [3.25, -2.16, 0.02]], 0.07, 60, 12), ...TOTX.map((x, i) => ror([[x - 0.08, -2.12, 0.04], [x - 0.09, -1.4, 0.1], [x - 0.1, 0.4, 0.12], [x - 0.06 + 0.1 * Math.sin(3 + i), 1.9, 0.12], [x + 0.08, 2.15 + (i % 2) * 0.2, 0.12], [x + 0.12, 1.7, 0.12], [x + 0.1, 0.3, 0.12], [x + 0.12, -1.4, 0.1], [x + 0.12, -2.12, 0.04]], 0.045, 80, 10))], [])
+  return <group><Tharmaveggur gerd="heil" bylgja={() => V.current} />
     {hg.map((x, i) => <mesh key={i} geometry={x} raycast={() => null}><meshPhysicalMaterial color="#c8303c" roughness={0.4} clearcoat={0.6} /></mesh>)}
     {TMAST.map((p, i) => <Mast key={i} p={p} k={0.2} losun={() => V.current} korn={40} />)}
     {/* Vakinn þolir meltinguna, fer gegnum þekjuna og ýmist að mastfrumu eða í blóðið */}
@@ -93,6 +94,11 @@ export function Inntaka({ virkt }: { virkt: boolean }) {
     <Agnir n={110} litur={L.his} ljos={0.8} r={0.042} f={(i, t, q) => { if (slembi(i, 475) > V.current) return false; const u = (slembi(i, 476) + t * 0.14) % 1, m = TMAST[i % 2], a = slembi(i, 477) * 6.283, z = mjuk(0, 1, u); q.position.set(lerp(m[0] + Math.cos(a) * 0.55, m[0] + (slembi(i, 478) - 0.5) * 4, z), lerp(m[1] + Math.sin(a) * 0.55, i % 3 ? -0.4 + slembi(i, 479) : -2.5, z), 0.3); q.scale.setScalar(Math.min(1, u * 8, (1 - u) * 5)) }} />
     {/* Vökvi streymir út í þarminn */}
     <Agnir n={130} litur="#8fd0f0" ljos={0.4} r={0.055} f={(i, t, q) => { if (slembi(i, 480) > V.current) return false; const u = (slembi(i, 481) + t * 0.16) % 1, x = TOTX[i % 5] + 0.65; q.position.set(x + (slembi(i, 482) - 0.5) * 0.4 + 0.8 * (slembi(i, 483) - 0.5) * u, lerp(-0.7, 3.4, u), 0.2); q.scale.setScalar(Math.min(1, u * 7, (1 - u) * 5)) }} />
+  </group>
+}
+export function Inntaka({ virkt }: { virkt: boolean }) {
+  const V = useMjukt(virkt ? 1 : 0, 0.55)
+  return <Passa b={7.6} d={17}><group position={[0.4, -0.2, 0]} scale={1.12}><Tharmaofnaemi V={V} />
     <Merki position={[-2.6, 3, 0.1]} hlid={-50} texti="Þarmatota" flokkur="lina" /><Merki position={[TMAST[1][0] + 0.4, TMAST[1][1], 0.4]} hlid={60} texti="Mastfruma í slímhúðinni" flokkur="lina" />{virkt && <><Merki position={[0.65, 2.9, 0.4]} hlid={70} texti="Vökvi út í þarminn" flokkur="lina fremst" /><Merki position={[-1.2, -2.7, 0.2]} texti="Vöðvinn dregst saman" /></>}
   </group></Passa>
 }

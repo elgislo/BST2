@@ -66,6 +66,8 @@ def protein():
     for n, PP, at in (('birki', Pb, b), ('epli', Pe, e)):
         for o in yfirbord(n, PP, 1.75, 1.1, 14000, skil=[x[1] in epi for x in at]): faera(o, Rv, -c @ Rv, S2)
     same = sum(1 for i in epi if next(x[6] for x in b if x[1] == i) == next((x[6] for x in e if x[1] == i), '')); print('sömu amínósýrur í bindistað', same, 'af', len(epi))
+    # armur mótefnisins (Fab úr 1FSK) í sömu hnitum og birkivakinn, svo hann sitji á bindistaðnum eins og mælt var
+    for n, k in (('armur_thung', 'C'), ('armur_lett', 'B')): faera(yfirbord(n, hnit(taka(F, lambda x: x[0] == k)), 1.75, 1.1, 11000), Rv, -c @ Rv, S2)
     # soðið epli: sama keðja, en brotin upp í lausa lykkju
     q = np.array([ce[i] for i in sorted(ce)]) @ Re + te - c; g = np.array([noise.noise_vector(Vector((i * .21, 2.3, 7.7))) for i in range(len(q))]); g = np.cumsum(g - g.mean(0), 0); g -= g.mean(0); g *= 25 / np.sqrt((g ** 2).sum(1).mean()); p = [q[0] * .3 + g[0]]
     for i in range(1, len(q)): p.append(q[i] * .3 + g[i] * 1.15)

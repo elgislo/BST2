@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { hr } from '../svid/hradi'
 import type { Gerd } from './Gerdir'
 import { HNUTAR, klst, ordTimi, sid, snemm, stada, TI } from './timi'
+import { H as Tilvisun } from '../components/Smatt'
+import { KEDJA, SAMAN } from './gogn'
+import type { Sam } from './Samanburdur'
 
 const W = 1000, H = 92, Y = (v: number) => H - 6 - v * 70
 const ferill = (f: (h: number) => number) => 'M' + Array.from({ length: 141 }, (_, i) => { const s = i / 140; return `${(s * W).toFixed(1)} ${Y(f(klst(s))).toFixed(1)}` }).join('L')
@@ -40,4 +43,13 @@ export function Gerdatimi({ g, onVelja }: { g: Gerd; onVelja: (g: Gerd) => void 
     {(Object.keys(BIL) as Gerd[]).map((k) => <button key={k} type="button" aria-pressed={k === g} onClick={() => onVelja(k)} style={{ '--c': LIT[k] } as React.CSSProperties}><b>{k}</b><span>{BIL[k].map(([a, b, d], i) => <i key={i} className={d ? 'dauft' : ''} style={{ left: `${X(a)}%`, width: `${X(b) - X(a)}%` }} />)}{k === 'II' && <em>fer eftir mótefnunum</em>}</span></button>)}
     <div className="ofnkvardi" aria-hidden="true">{([[1, '1 mín.'], [10, '10 mín.'], [60, '1 klst.'], [480, '8 klst.'], [1440, '1 dagur'], [4320, '3 dagar'], [14400, '10 dagar']] as const).map(([m, n]) => <i key={n} style={{ left: `${X(m)}%` }}>{n}</i>)}</div>
   </div>
+}
+/** Samanburðartafla. Sést undir senunni á tölvu og í spjaldinu á síma. */
+export function Samtafla({ k }: { k: Sam }) {
+  const s = SAMAN[k]
+  return <div className="samtafla"><table><thead><tr><td /><th scope="col">{s.v}</th><th scope="col">{s.h}</th></tr></thead><tbody>{s.rod.map(([r, a, b]) => <tr key={r}><th scope="row">{r}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table><p><Tilvisun b={s.br} r={s.rr} /></p></div>
+}
+/** Keðjan frá vaka að einkennum. Hlekkirnir þar sem inngripið verkar eru litaðir. */
+export function Inngripskedja({ hvar, virkt }: { hvar: number[]; virkt: boolean }) {
+  return <ol className="ofnkedja" aria-label="Hvar inngripið verkar">{KEDJA.map((n, i) => <li key={n} className={hvar.includes(i) ? (virkt ? 'hitt' : 'mark') : ''}>{n}</li>)}</ol>
 }
