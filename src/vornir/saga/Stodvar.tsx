@@ -36,7 +36,7 @@ export function Mergur({ virk }: S) {
 }
 
 // 2. Hóstarkirtillinn
-const NEMAR = [['drap', 'T-drápsfruma', -2.5], ['hjalp', 'T-hjálparfruma', 0], ['baeli', 'T-bælifruma', 2.5]] as const
+const NEMAR = [['drap', 'T-drápsfruma', -2.5], ['hjalp', 'T-hjálparfruma', -0.3], ['baeli', 'T-bælifruma', 2.8]] as const
 export function Skolinn({ virk }: S) {
   return <><Fig f={(g, s) => { const h = 1 + 0.03 * Math.sin(s * 3); g.scale.set(h, 2 - h, h) }} position={[0, 1.4, 0]}><Hostarkirtill /></Fig>
     {[0, 1, 2].map((i) => <Fig key={i} f={(g) => { const u = mjuk(0.2 + i * 0.4, 1.4 + i * 0.4, T.k === 2 ? T.t : 0); g.visible = T.k === 2 && u < 1; g.position.set(L(2.6, 0, u), L(3.8, 1.6, u), 1); g.scale.setScalar(0.42 * (1 - u * 0.6)) }}><Tfruma g="ung" krona={false} /></Fig>)}
@@ -76,7 +76,7 @@ const BX = [-2.7, -0.9, 0.9, 2.7]
 export function Skipun({ virk, an }: S & { an: boolean }) {
   const aa = (k: number) => (T.an && T.k === k ? -1 : T.k === k ? T.a : 99)
   const bru = (i: number) => (g: THREE.Group) => { const a = aa(5), u = i ? mjuk(2.7, 3.7, a) : mjuk(1.1, 2.1, a), m = i === 0 ? 0 : i === 1 ? -1.8 : 1.8, l = i ? 0.9 : 1.8; g.visible = u > 0.02 && u < 0.93; g.position.set(m, -1.3, 0); g.scale.set(u * l * 2, 1.3 * (1 - u * u), 0.8 * (1 - u * u)) }
-  return <>{an ? <Fig f={(g, s) => { const u = (s * 0.5) % 1; g.position.set(L(4.5, 0.8, u), 2.2 - u * 0.5 + Math.sin(s * 6) * 0.12, 0); g.rotation.z = u * 7; g.scale.setScalar(T.k === 5 && T.a > 0.8 ? 0.2 * Math.sin(u * 3.14) + 0.001 : 0.001) }}><Hl g={KULA} c="#a58a5c" /></Fig> : <Birt k={5} fra={0.3} position={[2.2, 1.5, 0]} vagg={0.03}><Tfruma g="hjalp" hnifur={false} /><Fig f={(g, s) => { g.rotation.z = 0.95 + 0.14 * Math.sin(s * 5); g.position.y = -0.45 }} position={[-1.2, -0.45, 0.5]}><Hjalparhond scale={[-1.15, 1.15, 1.15]} /></Fig></Birt>}
+  return <>{an ? <Fig f={(g, s) => { const u = (s * 0.5) % 1; g.position.set(L(4.5, 0.8, u), 2.2 - u * 0.5 + Math.sin(s * 6) * 0.12, 0); g.rotation.z = u * 7; g.scale.setScalar(T.k === 5 && T.a > 0.8 ? 0.2 * Math.sin(u * 3.14) + 0.001 : 0.001) }}><Hl g={KULA} c="#a58a5c" /></Fig> : <Birt k={5} fra={0.3} position={[2.2, 1.5, 0]} vagg={0.03}><Tfruma g="hjalp" hnifur={false} /><Fig f={(g, s) => { const u = Math.max(0, Math.sin(s * 5)) * 0.12; g.rotation.z = 0.3; g.position.set(-0.85 - u * 0.95, -0.12 - u * 0.3, 0.15) }}><Hjalparhond scale={[-1.1, 1.1, 1.1]} /></Fig></Birt>}
     {BX.map((x, i) => <Fig key={i} f={(g, s) => { const a = aa(5), u = mjuk(1.1, 2.1, a), v = mjuk(2.7, 3.7, a), h = i < 2 ? -1 : 1; g.position.set(L(L(0, h * 1.8, u), x, v), -1.3 + Math.sin(s * 2.4 + i) * 0.03, i % 3 ? 0 : 0.02); g.scale.setScalar(L(0.95, 0.76, v)); g.visible = i === 0 || (i === 3 ? a > 1.1 : a > 2.7); g.rotation.z = a >= 0 && a < 1.1 ? Math.sin(a * 40) * 0.04 : 0 }}><Bfruma /></Fig>)}
     {[0, 1, 2].map((i) => <Fig key={i} f={bru(i)}><Hl g={KUBBUR} c={LIT.raud} /></Fig>)}
     <Fig f={(g) => { const u = mjuk(0.3, 1, aa(5)); g.visible = u < 1; g.position.set(0, 1.03 + u * 1.5, 0); g.scale.setScalar(0.62 * (1 - u) + 0.001) }}><Veira /></Fig>

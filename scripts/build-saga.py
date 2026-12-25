@@ -167,13 +167,16 @@ renna(p0, st, [(0.7, 0.098), (0.74, 0.1), (0.8, 0.088), (0.825, 0.06)], 'aska')
 b = p0 + st * 0.82; print('SAGA vindilendi', [round(x, 3) for x in (b.x, b.z, -b.y)])
 saman([kula((x, 0, z), (r, r * 0.8, r)) for x, z, r in ((-0.45, -0.1, 0.5), (0.35, -0.2, 0.55), (0.0, 0.38, 0.52), (0.62, 0.22, 0.34))], 'reykur', 0.06, 3, 1800)
 
-# Höndin: hnefi með vísifingur á lofti. Úlnliðurinn er í núlli.
-l = pylsa((-0.12, 0, 0), (0.16, 0, 0.02), 0.17, 0.24) + [kula((0.24, 0, 0.0), (0.23, 0.16, 0.22))]
-l += pylsa((0.17, -0.02, 0.18), (0.34, -0.03, 0.66), 0.115, 0.105)
-saman(l, 'hond', 0.018, 6, 9000)
-l = []
-for i, (x, z) in enumerate(((0.4, 0.16), (0.46, 0.0), (0.42, -0.14))): l += pylsa((x, 0.1, z + 0.01), (x - 0.02, -0.17, z), 0.11, 0.105) + pylsa((x - 0.02, -0.17, z), (x - 0.2, -0.16, z), 0.105, 0.095)
-saman(l, 'fingur', 0.018, 3, 7000)
-saman(pylsa((0.06, -0.16, -0.02), (0.3, -0.31, 0.1), 0.085, 0.08), 'thumall', 0.018, 4, 3000)
+# Bendandi hönd: handleggur, hnefi og vísifingur í einni línu eftir +X. Lófinn snýr fram, þumallinn upp. Öxlin er í núlli.
+def lidir(p, r):
+    """Fingur í gegnum liðina p, með radíus r í hverjum lið."""
+    return sum((pylsa(p[i], p[i + 1], r[i], r[i + 1]) for i in range(len(p) - 1)), [])
+l = lidir([(-0.1, 0.06, -0.02), (0.3, 0.03, 0), (0.5, 0.02, 0)], [0.15, 0.135, 0.16])
+l += lidir([(0.62, 0.02, 0.14), (0.86, 0.03, 0.14)], [0.17, 0.15]) + lidir([(0.6, 0.02, -0.14), (0.84, 0.04, -0.17)], [0.17, 0.13]) + [kula((0.72, 0.02, 0), (0.24, 0.16, 0.24))]
+l += lidir([(0.84, 0.0, 0.18), (1.14, -0.02, 0.235), (1.44, -0.02, 0.225)], [0.15, 0.155, 0.135])
+saman(l, 'hond', 0.018, 8, 9000)
+for i, (x, z, r) in enumerate(((1.06, 0.01, 0.105), (1.03, -0.155, 0.1), (0.97, -0.305, 0.09))):
+    saman(lidir([(0.84, 0.08, z * 0.95), (x, 0.03, z), (x, -0.13, z), (0.76, -0.19, z * 0.95)], [r, r, r, r * 0.92]), 'fingur%d' % (i + 1), 0.016, 4, 2600)
+saman(lidir([(0.55, -0.06, 0.1), (0.74, -0.24, 0.15), (0.98, -0.29, 0.07)], [0.12, 0.105, 0.095]), 'thumall', 0.016, 4, 3000)
 for o in bpy.data.objects: o.data.name = o.name
 flytja_allt('saga-hjalp')
