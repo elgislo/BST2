@@ -173,6 +173,18 @@ if vill('tosilizumab'):
     for n, B, oo, RR, h in [('gpa', v('A'), o, R, 11000), ('gpb', v('E'), o, R, 11000), ('ra', v('C'), o, R, 7000), ('rb', v('G'), o, R, 7000), ('il6a', v('D'), o, R, 5000), ('il6b', v('H'), o, R, 5000), ('fab', Fb, o, R, 9000), ('crp', U, mu, W.T, 12000)]:
         B = med(B, (X(B) - oo) @ RR); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, h, h=1.2)
     vista(os.path.abspath('likon/mark-tosilizumab.glb'))
+if vill('rituximab'):
+    # CD20-tvíliða í himnu (6VJA, lega úr OPM) með tveimur Fab-örmum rítúxímabs, og gatið sem magnaprótein C9 mynda (5FMW, aðeins alfa-kolefni). Gatið er í eigin hnitum með miðás lóðréttan og himnuendann niður.
+    A = upp(lesa('opm_6vja.pdb')); A = [a for a in A if a[5]]; m = X([a for a in A if a[2] in 'CD']).mean(0) * np.array([1, 0, 1]); f1 = X([a for a in A if a[2] in 'HL']).mean(0) - X([a for a in A if a[2] in 'IM']).mean(0); th = math.atan2(f1[2], f1[0]); A = snua(med(A, X(A) - m), th); print('FAB', X([a for a in A if a[2] in 'HL']).mean(0).round(1))
+    N = [a for a in lesa('5FMW.pdb') if a[0] == 'CA']; k = lambda c: np.array([a[6] for a in N if a[2] == c]); R, _ = kabsch(k('A'), k('B')); w, V = np.linalg.eig(R); ax = np.real(V[:, np.argmin(abs(w - 1))]); mn = X(N).mean(0); r = X(N) - mn; h = r @ ax; bil = np.linalg.norm(r - np.outer(h, ax), axis=1); ax = ax * (-1 if bil[h > np.percentile(h, 85)].mean() < bil[h < np.percentile(h, 15)].mean() else 1); print('C9', np.degrees(np.arccos((np.trace(R) - 1) / 2)).round(1), h.min().round(0), h.max().round(0), bil.max().round(0))
+    x = snid(np.cross(ax, [0.3, 0.5, 0.8])); B = np.stack([x, ax, np.cross(x, ax)], 1); P = [N[0]]
+    for a, b in zip(N, N[1:]):
+        if a[2] == b[2] and np.linalg.norm(np.subtract(a[6], b[6])) < 4.5: P.append(a[:6] + (tuple((np.array(a[6]) + b[6]) / 2),))
+        P.append(b)
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    for n, Q, h in [('cd20a', 'C', 7000), ('cd20b', 'D', 7000), ('fab1', 'HL', 9000), ('fab2', 'IM', 9000)]: Q = [a for a in A if a[2] in Q]; q = X(Q) * S; print('NET', n, q.min(0).round(2), q.max(0).round(2)); yfirbord(n, Q, h, h=1.2)
+    P = med(P, (X(P) - mn) @ B); q = X(P) * S; print('NET c9', q.min(0).round(2), q.max(0).round(2)); yfirbord('c9', P, 26000, h=2.2, sig=3.2, iso=0.6)
+    vista(os.path.abspath('likon/mark-rituximab.glb'))
 if vill('tofasitinib'):
     # Kínasahluti JAK1 úr mönnum með tófasítíníbi í ATP-vasanum (3EYG).
     A = [a for a in lesa('3EYG.pdb') if a[5] or a[1] in ('MI1', 'PTR')]; gera('tofasitinib', [a if a[1] == 'MI1' else a[:5] + (True,) + tuple(a[6:]) for a in map(tuple, A)], lambda a: a[1] == 'MI1', himna=False, skali=1.35, fram=0.5, auka=30)
