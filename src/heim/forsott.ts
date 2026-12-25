@@ -29,6 +29,7 @@ export const SAEKJA: Record<string, Kafli> = {
   jafnvaegi: () => import('../jafnvaegi/Jafnvaegi'),
   vefir: () => import('../vefir/Vefir'),
   hudin: () => import('../hudin/Hudin'),
+  'stod-samdrattur': () => import('../stodkerfi/samdrattur/Samdrattur'),
 }
 /** Líkönin sem fyrsti flipi hvers kafla notar. */
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']

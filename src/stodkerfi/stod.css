@@ -1,0 +1,3 @@
+/* Stoðkerfið */
+.linagraf { width: 100%; height: auto; overflow: visible; display: block; } .linagraf.draganlegt { cursor: ew-resize; touch-action: none; }
+.linagraf text { fill: #d9bcb6; font: 13px var(--titill); } .linagraf .as { fill: none; stroke: #8d6f6c; stroke-width: 1.5; } .linagraf .lina { fill: none; stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; } .linagraf circle { fill: #ffc45a; stroke: #1a0a10; stroke-width: 2; } .linagraf .svaedi { fill: rgba(255,196,90,.13); }
