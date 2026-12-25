@@ -241,7 +241,7 @@ export const HS = (x: number, y: number, z: number): P3 => [x * MS, (y - 7) * MS
 const DREKAR: P3[] = [HS(0.27, 6.87, -0.08), HS(-0.27, 6.87, -0.08)], STUKUR: P3[] = [HS(0.1, 7.04, -0.1), HS(-0.1, 7.04, -0.1)]
 /** Staðir í berkinum þar sem minningar festast. */
 const FAST = Array.from({ length: 80 }, (_, i): P3 => { const a = Math.acos(1 - 2 * (0.08 + 0.5 * slembi(i, 91))), b = slembi(i, 92) * 6.283; return HS(0.5 * Math.sin(a) * Math.cos(b), 7.02 + 0.44 * Math.cos(a), -0.1 + 0.66 * Math.sin(a) * Math.sin(b)) })
-function Minnid({ st }: { st: number }) {
+export function Minnid({ st, efni: vima = ETOH }: { st: number; efni?: string }) {
   const mjor = useMjor(), v = useVaegi(st), net = useNet('heili'), gler = useGler('#b9a4e8', 0.45)
   const efni = useMemo(() => KJARNAR.map(({ c }) => new THREE.MeshPhysicalMaterial({ color: c, emissive: c, emissiveIntensity: 0.3, roughness: 0.45, clearcoat: 0.4 })), []), litir = useMemo(() => KJARNAR.map(({ c }) => new THREE.Color(c)), [])
   useFrame(({ clock }) => {
@@ -267,7 +267,7 @@ function Minnid({ st }: { st: number }) {
         o.position.set(lerp(lerp(d[0], s[0], q), m[0], r), lerp(lerp(d[1], s[1], q), m[1], r), lerp(lerp(d[2], s[2], q), m[2], r)); o.scale.setScalar(1 - c * mjuk(0.6, 0.72, u))
       }} />
       <Agnir n={80} litur="#ffe07a" ljos={0.8} r={0.07} f={(i, t, o) => { const k = Math.max(0.3 * (i % 3 ? 0 : 1), v.a.current); if (k < 0.03) return false; o.position.set(...FAST[i]); o.scale.setScalar(k * (0.8 + 0.25 * Math.sin(t * 1.6 + i))) }} />
-      <Agnir n={60} litur={ETOH} ljos={0.6} r={0.07} f={(i, t, o) => { if (slembi(i, 80) > v.b.current) return false; const d = DREKAR[i % 2], a = slembi(i, 81) * 6.283 + t * 0.35, r = 0.4 + slembi(i, 82) * 0.8; o.position.set(d[0] + Math.cos(a) * r * 0.7, d[1] + 0.5 * Math.sin(a * 1.3 + i), d[2] + Math.sin(a) * r * 1.4) }} />
+      <Agnir n={60} litur={vima} ljos={0.6} r={0.07} f={(i, t, o) => { if (slembi(i, 80) > v.b.current) return false; const d = DREKAR[i % 2], a = slembi(i, 81) * 6.283 + t * 0.35, r = 0.4 + slembi(i, 82) * 0.8; o.position.set(d[0] + Math.cos(a) * r * 0.7, d[1] + 0.5 * Math.sin(a * 1.3 + i), d[2] + Math.sin(a) * r * 1.4) }} />
       {!(mjor && st === 2) && <Merki position={DREKAR[0]} hlid={mjor ? 30 : 130} texti={['Dreki', 'Drekinn vistar ekkert', 'Dreki'][st]} flokkur={st === 1 ? 'lina fremst' : 'lina'} />}
       <Merki position={mjor ? HS(0.1, 7.2, -0.1) : STUKUR[0]} hlid={mjor ? 10 : 50} texti={st === 2 ? 'Frumur deyja í stúku' : 'Stúka'} flokkur={st === 2 ? 'lina fremst' : 'lina daufur'} />
       {st === 2 && <Merki position={HS(0, mjor ? 6.75 : 6.9, 0.1)} hlid={mjor ? 10 : -120} texti="Og í undirstúku" flokkur="lina fremst" />}
