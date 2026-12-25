@@ -1,5 +1,6 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Ahrifasena, STYRKUR, Vidtaki } from './Ahrif'
 import Asasena, { ASAR, LIKAN, nullstilla, type As, type Inngrip } from './Asar'
@@ -110,15 +111,15 @@ export default function Hormonar({ heim }: { heim: () => void }) {
   )
   const kirtill = k && (
     <><button type="button" className="til-baka" onClick={() => velja(null, null)}>Allir kirtlar</button>
-      <h2>{k.n}</h2><p className="meginmal">{k.hvar} <H b={k.b} /></p>
+      <h2>{k.n}</h2><Mal>{k.hvar} <H b={k.b} /></Mal>
       <ul className="hormonaval" aria-label="Hormón">{k.h.map((x) => <li key={x.id}><button type="button" onClick={() => velja(k.id, x.id)}><i style={{ background: k.litur }} /><b>{x.n}</b><span>{x.gerir}</span></button></li>)}</ul></>
   )
   const ferdin = k && h && (
     <><button type="button" className="til-baka" onClick={() => velja(k.id, null)}>{k.n}</button>
       <h2>{h.n}</h2>{h.langt && <p className="undirtitill">{h.langt}</p>}
-      <p className="meginmal"><strong>Losnar þegar:</strong> {h.kveikja}</p>
+      <Mal><strong>Losnar þegar:</strong> {h.kveikja}</Mal>
       {!buin && <ol className="radir">{faslisti.map((t, i) => <li key={t} className={i === nuF ? 'nu' : i < nuF ? 'buid' : ''}>{t}</li>)}</ol>}
-      {buin && <><p className="meginmal">{h.gerir} <H b={h.b} /></p>
+      {buin && <><Mal>{h.gerir} <H b={h.b} /></Mal>
         <div className="takkar"><button type="button" className="adal" onClick={() => opnaAhrif(0)}>Prófa áhrifin</button>{h.vatn !== null && <button type="button" onClick={() => opnaAhrif(-1)}>Viðtakinn</button>}<button type="button" onClick={byrja}>Senda aftur</button></div></>}</>
   )
   const ahrifin = h && k && ahrif !== null && (
@@ -126,12 +127,12 @@ export default function Hormonar({ heim }: { heim: () => void }) {
       {a && lag ? <>
         <h2>{h.n}</h2>
         <Stika merki={a.stika ?? 'Styrkur hormónsins'} gildi={styrkur} onBreyta={setSt} />
-        <h3 className="lidan">{lag[0]}</h3><p className="meginmal">{lag[1]} <H b={a.b} /></p>
+        <h3 className="lidan">{lag[0]}</h3><Mal>{lag[1]} <H b={a.b} /></Mal>
         <div className="maelistikur">{a.m.map(([n, s]) => { const v = s === 1 ? 0.06 + styrkur * 0.9 : s === -1 ? 0.96 - styrkur * 0.9 : 0.51; return <div key={n}><span>{n}</span><i><u style={{ width: `${v * 100}%` }} /></i></div> })}</div>
-        <p className="smatt">Mælarnir sýna stefnu breytinga, ekki mæld gildi. Strikið er eðlilegt ástand.</p>
+        <Mal className="smatt">Mælarnir sýna stefnu breytinga, ekki mæld gildi. Strikið er eðlilegt ástand.</Mal>
         {h.naest && buin && <div className="takkar">{h.naest.map((x) => <button key={x} type="button" className="adal" onClick={() => velja(finna(x).k.id, x)}>Fylgja {finna(x).h.n}</button>)}</div>}
       </> : <>
-        <p className="talning">{vskref + 1} / 4</p><h2>{h.vatn ? 'Viðtaki í himnunni' : 'Viðtaki inni í frumunni'}</h2><p className="meginmal">{VT[vskref]} <H b="Gu 885–888" /></p>
+        <p className="talning">{vskref + 1} / 4</p><h2>{h.vatn ? 'Viðtaki í himnunni' : 'Viðtaki inni í frumunni'}</h2><Mal>{VT[vskref]} <H b="Gu 885–888" /></Mal>
         <div className="takkar"><button type="button" disabled={!vskref} onClick={() => setVskref(vskref - 1)}>Til baka</button><button type="button" className="adal" onClick={() => (vskref === 3 ? opnaAhrif(0) : setVskref(vskref + 1))}>{vskref === 3 ? 'Prófa áhrifin' : 'Áfram'}</button></div>
       </>}</>
   )
@@ -141,16 +142,16 @@ export default function Hormonar({ heim }: { heim: () => void }) {
       {INNGRIP[as].filter((x) => x[0] === inngrip).map(([id, , x, b]) => <p key={id} className="meginmal">{x} <H b={b} /></p>)}
       <Graf as={as} />
       <div className="takkar"><button type="button" onClick={() => { nullstilla(); setInngrip('edlilegt'); setAs(as === 'skjald' ? 'kortisol' : 'skjald') }}>{as === 'skjald' ? 'Skoða kortisól' : 'Skoða skjaldkirtil'}</button></div>
-      <p className="smatt">Einfaldað líkan sem sýnir hvert gildin stefna.</p></>
+      <Mal className="smatt">Einfaldað líkan sem sýnir hvert gildin stefna.</Mal></>
   )
   const st = STREITA[str]
   const streitan = (
-    <><p className="talning">{str + 1} / 3</p><h2>{st.t}</h2><p className="meginmal">{st.x} <H b={st.b} /></p>
+    <><p className="talning">{str + 1} / 3</p><h2>{st.t}</h2><Mal>{st.x} <H b={st.b} /></Mal>
       <div className="takkar"><button type="button" disabled={!str} onClick={() => { setStr(str - 1); byrja() }}>Til baka</button><button type="button" className="adal" onClick={() => { setStr((str + 1) % 3); byrja() }}>{str === 2 ? 'Byrja aftur' : 'Næsta stig'}</button></div></>
   )
   const profid = (
     <><p className="talning">{q.rett} af {q.alls} rétt</p><h2>{q.s.t === 'mark' ? `Hvert fer ${litid(q.s.h.n)}?` : `Hvað gerir ${litid(q.s.h.n)}?`}</h2>
-      {q.svar ? <><p className={`domur ${q.svar === q.s.rett ? 'rett' : 'rangt'}`}>{q.svar === q.s.rett ? 'Rétt' : `Rétt svar: ${q.s.rett}`}</p><p className="meginmal">{q.s.k}. {q.s.h.gerir} <H b={q.s.h.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setQ({ ...q, s: nySpurning(q.s.h.id), svar: null }); byrja() }}>Næsta</button></div></>
+      {q.svar ? <><p className={`domur ${q.svar === q.s.rett ? 'rett' : 'rangt'}`}>{q.svar === q.s.rett ? 'Rétt' : `Rétt svar: ${q.s.rett}`}</p><Mal>{q.s.k}. {q.s.h.gerir} <H b={q.s.h.b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setQ({ ...q, s: nySpurning(q.s.h.id), svar: null }); byrja() }}>Næsta</button></div></>
         : <div className="valkostir">{q.s.svor.map((x) => <button key={x} type="button" onClick={() => { setQ({ ...q, svar: x, alls: q.alls + 1, rett: q.rett + (x === q.s.rett ? 1 : 0) }); byrja() }}>{x}</button>)}</div>}</>
   )
   const blad = ham === 'as' ? asinn : ham === 'streita' ? streitan : ham === 'prof' ? profid : ahrif !== null ? ahrifin : h ? ferdin : k ? kirtill : yfirlit

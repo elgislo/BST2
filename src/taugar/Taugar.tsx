@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
@@ -51,16 +52,16 @@ export default function Taugar({ heim }: { heim: () => void }) {
   useEffect(() => { HI.t = HI_BIL[0] }, [ham])
   const A = ATVIK[TF.atvik]
   const bBlad = (
-    <><h2>{A.h}</h2><p className="meginmal lagmark">{A.t} <H b={A.b} /></p>
+    <><h2>{A.h}</h2><Mal className="meginmal lagmark">{A.t} <H b={A.b} /></Mal>
       <div className="styrkur"><label>Áreiti: {mv} mV<input type="range" min={3} max={30} value={mv} onChange={(x) => setMv(+x.target.value)} /></label></div>
       <div className="takkar"><button type="button" className="adal" onClick={() => orva(mv)}>Örva</button></div>
       <div className="valkostir i-rod">{([['heilt', 'Með mýelíni'], ['ekkert', 'Án mýelíns'], ['ms', 'MS']] as const).map(([n, t]) => <button key={n} type="button" aria-pressed={slidur === n} onClick={() => { setSlidur(n); nullTF() }}>{t}</button>)}</div>
       {slidur === 'ms' ? null : TF.ferd.heilt || TF.ferd.ekkert ? <div className="maelar">{([['heilt', 'Stökkleiðni, með mýelíni'], ['ekkert', 'Ber sími: boðið fer allan veginn']] as const).map(([n, t]) => <div key={n}><span>{t}</span><b>{TF.ferd[n] ? `${sek(TF.ferd[n])} s` : 'óreynt'}</b></div>)}</div> : null}
-      {TF.ferd.heilt > 0 && TF.ferd.ekkert > 0 && slidur !== 'ms' && <p className="meginmal">Tíminn er hægður á myndinni. Með mýelíni endurnýjast boðspennan aðeins við Raníver-hnútana, svo leiðnin verður margfalt hraðari og sparar orku. <H b="Gu 68; Me 63" /></p>}</>
+      {TF.ferd.heilt > 0 && TF.ferd.ekkert > 0 && slidur !== 'ms' && <Mal>Tíminn er hægður á myndinni. Með mýelíni endurnýjast boðspennan aðeins við Raníver-hnútana, svo leiðnin verður margfalt hraðari og sparar orku. <H b="Gu 68; Me 63" /></Mal>}</>
   )
   const fasi = hiFasi(HI.t, dey), F = FASAR[fasi], V = Math.round(hiV(HI.t, dey))
   const hBlad = (
-    <><p className="talning">Dragðu ritið. {V > 0 ? '+' : '−'}{Math.abs(V)} mV</p><h2 style={{ color: F.c === '#a98e8a' ? undefined : F.c }}>{F.h}</h2><p className="meginmal lagmark">{F.t} <H b={F.b} /></p>
+    <><p className="talning">Dragðu ritið. {V > 0 ? '+' : '−'}{Math.abs(V)} mV</p><h2 style={{ color: F.c === '#a98e8a' ? undefined : F.c }}>{F.h}</h2><Mal className="meginmal lagmark">{F.t} <H b={F.b} /></Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => setSpila(!spila)}>{spila ? 'Stöðva' : 'Spila'}</button><button type="button" aria-pressed={dey} onClick={() => { setDey(!dey); HI.t = HI_BIL[0]; setSpila(true) }}>Staðdeyfing</button></div>
       <ul className="lykill"><li><i style={{ background: LJ.na }} />Natríum, Na⁺</li><li><i style={{ background: LJ.k }} />Kalíum, K⁺</li></ul>
       </>
@@ -69,8 +70,8 @@ export default function Taugar({ heim }: { heim: () => void }) {
   const mBlad = (
     <><div className="valkostir i-rod">{EFNI.map((x, i) => <button key={x.n} type="button" aria-pressed={i === e} onClick={() => { setE(i); setHindrad(false) }}><i className="doppa" style={{ background: x.litur }} />{x.n}</button>)}</div>
       <div className="takkar"><button type="button" className="adal" onClick={() => setK(k + 1)}>Senda boð</button>{E.lyf && <button type="button" aria-pressed={hindrad} onClick={() => { setHindrad(!hindrad); setK(k + 1) }}>{E.lyf[0]}</button>}</div>
-      <p className="meginmal">{hindrad && E.lyf ? <>{E.lyf[1]} <H b={E.lyf[2]} /></> : <>{E.x} <H b={E.b} /></>}</p>
-      <div className="skrefid"><p className="talning">Skref {sk + 1} af 6</p><h2>{S[sk][0]}</h2><p className="meginmal">{S[sk][1]} <H b="Gu 548, 732; Me 56, 84" /></p></div>
+      <Mal>{hindrad && E.lyf ? <>{E.lyf[1]} <H b={E.lyf[2]} /></> : <>{E.x} <H b={E.b} /></>}</Mal>
+      <div className="skrefid"><p className="talning">Skref {sk + 1} af 6</p><h2>{S[sk][0]}</h2><Mal>{S[sk][1]} <H b="Gu 548, 732; Me 56, 84" /></Mal></div>
       </>
   )
   const blad = ham === 'bod' ? bBlad : ham === 'himna' ? hBlad : ham === 'mot' ? mBlad : <Prof spurningar={SPURN} />

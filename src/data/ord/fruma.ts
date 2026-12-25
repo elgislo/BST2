@@ -3,7 +3,7 @@ import { w } from './gerd'
 export default [
   w('Hvatberi', 'hvatber:ki, hvatberum, hvatberunum', 'Orkuver frumunnar. Þar verður mest af ATP til, orkunni sem fruman notar.', 'Al 17, 452'),
   w('ATP', 'ATP', 'Orkumynt frumunnar. Fruman klýfur ATP þegar hún þarf orku í eitthvert verk.', 'Al 57, 109'),
-  w('ADP', 'ADP', 'Það sem er eftir af ATP þegar orkan hefur verið notuð. Hvatberinn hleður það aftur.', 'Al 109, 458'),
+  w('ADP', 'ADP', 'Það sem er eftir af ATP þegar orkan hefur verið notuð. Blóðflögur nota það líka sem boð hver til annarrar.', 'Al 109; Gu 452'),
   w('Netkorn', 'netkorn:hk, ríbósóm:hk', 'Litlar vélar í frumunni sem setja saman prótein eftir uppskrift.', 'Al 244, 246'),
   w('Pýrúvat', 'pýrúvat:hk', 'Það sem verður til þegar glúkósi er klofinn í tvennt.', 'Al 422'),
   w('Asetýl-CoA', 'asetýl-CoA', 'Lítil sameind sem ber kolefni úr sykri og fitu inn í næsta skref orkuvinnslunnar.', 'Al 422'),

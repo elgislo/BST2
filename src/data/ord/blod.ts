@@ -1,0 +1,26 @@
+import { w } from './gerd'
+
+export default [
+  w('Blóðkornaskil', 'blóðkornaskil:hk', 'Hve stór hluti blóðsins er rauð blóðkorn. Eðlilegt er um 40 til 45%.', 'Gu 165, 287'),
+  w('Seigja', 'seigja, seigju, seigjan, seigjuna, seigjunni', 'Hve tregur vökvi er til að renna. Hunang hefur mikla seigju en vatn litla.', 'Gu 164, 165'),
+  w('Blóðvökvi', 'blóðvökv:ki', 'Gulleiti vökvinn sem blóðkornin fljóta í. Hann er mest vatn með próteinum og söltum.', 'Gu 286, 287'),
+  w('Albúmín', 'albúmín:hk', 'Algengasta próteinið í blóðvökvanum. Lifrin býr það til og það heldur vatni inni í æðunum.', 'Gu 184, 833'),
+  w('Glóbúlín', 'glóbúlín:hk', 'Hópur próteina í blóðinu. Sum þeirra eru mótefni og önnur flytja efni.', 'Gu 833'),
+  w('Osmótískur dráttarkraftur', 'osmótískum dráttarkrafti, osmótískur dráttarkraftur, osmótískan dráttarkraft', 'Próteinin í blóðinu draga vatn að sér svo það haldist inni í æðunum.', 'Gu 184'),
+  w('Fíbrínógen', 'fíbrínógen:hk', 'Uppleyst prótein í blóðinu. Þegar æð rofnar breytist það í þræðina í storkunni.', 'Gu 453, 454'),
+  w('Fíbrín', 'fíbrín:hk, fíbrínþræðir, fíbrínþræði, fíbrínþræðina, fíbrínþráðum, fíbrínnet:hk', 'Límkenndir þræðir sem mynda net og halda storkunni saman.', 'Gu 453, 454'),
+  w('Blóðflaga', 'blóðflaga, blóðflögu, blóðflögur, blóðflögum, blóðflögurnar, blóðflögunum, blóðflagna, blóðflagnanna', 'Örsmátt frumubrot í blóðinu. Þær loða saman og loka gati á æð.', 'Gu 424, 451'),
+  w('Risakjarnafruma', 'risakjarnafrum:va', 'Mjög stór fruma í beinmergnum. Blóðflögurnar brotna af henni.', 'Gu 424, 451'),
+  w('Kolsýruanhýdrasi', 'kolsýruanhýdr:asi', 'Ensím í rauðum blóðkornum. Það breytir koltvísýringi svo blóðið geti flutt meira af honum.', 'Gu 413, 502'),
+  w('Kornfruma', 'kornfrum:va, kyrning:ur', 'Hvítt blóðkorn með litlum kornum full af efnum gegn sýklum.', 'Gu 423, 424'),
+  w('Heparín', 'heparín:hk', 'Efni sem hindrar að blóð storkni.', 'Gu 457, 459'),
+  w('IgE', 'IgE, IgE-mótefn:efni', 'Mótefni sem situr á mastfrumum og kemur ofnæmisviðbrögðum af stað.', 'Gu 443; Ja 603'),
+  w('Von Willebrand-þáttur', 'von Willebrand-þátt, von Willebrand-þáttur, von Willebrand-þáttar', 'Prótein sem límir blóðflögur við skemmdan æðavegg.', 'Gu 452, 458'),
+  w('Þromboxan', 'þromboxan A₂, þromboxan:hk', 'Efni frá blóðflögum sem kallar á fleiri blóðflögur og þrengir æðina.', 'Gu 451, 452'),
+  w('Þrombín', 'þrombín:hk', 'Ensím sem breytir uppleystu próteini í blóðinu í storkuþræði.', 'Gu 453, 454'),
+  w('Próþrombín', 'próþrombín:hk, prótrombín:hk', 'Óvirkt form þrombíns, ensímsins sem lætur blóðið storkna. Lifrin býr það til.', 'Gu 453'),
+  w('Plasmín', 'plasmín:hk', 'Ensím sem leysir upp storku þegar sárið hefur gróið.', 'Gu 457'),
+  w('Storkuþáttur', 'storkuþáttur, storkuþátt, storkuþætti, storkuþættir, storkuþáttum, storkuþátta, storkuþáttanna, storkuþættina, storkuþættirnir', 'Prótein í blóðinu sem virkja hvert annað í röð þar til blóðið storknar.', 'Gu 453, 455'),
+  w('COX-1', 'COX-1', 'Ensím sem blóðflögur nota til að búa til efnið sem kallar á fleiri flögur.', 'RD 343'),
+  w('Rh-flokkur', 'Rh, Rh-neikvæður, Rh-jákvæður, D-vak:ki', 'Prótein á rauðum blóðkornum. Hafir þú D-próteinið ertu Rh-jákvæð manneskja, annars Rh-neikvæð.', 'Gu 447'),
+]
