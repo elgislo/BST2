@@ -33,7 +33,7 @@ export const toxicshock: Heilkenni = {
       stadir: [
         { id: 'heili', n: 'Hiti og rugl', p: [0.2, 7.1, 0.5], hl: 90, lif: ['heili'], d: 7, m: 'Hiti, 38,9°C eða meira', med: { h: 'Hiti og rugl', x: 'Hitinn hækkar snögglega. Sumir ruglast eða verða sljóir.', r: ['tss_yfirlit'] } },
         { id: 'hud', n: 'Húð', p: [-1.65, 3, 0.1], hl: -90, sv: 'blettur', d: 7, m: 'Rauð húð', med: { h: 'Húð', x: 'Útbrotin eru dreifð og geta náð um mestallan líkamann.', b: 'Ro 96', r: ['tss_yfirlit'] } },
-        { id: 'hendur', n: 'Lófar', p: [-2.75, 0.9, 0.2], hl: -90, sv: 'blettur', d: 7, m: 'Húðin flagnar síðar', med: { h: 'Lófar og iljar', x: 'Einni til tveimur vikum eftir að veikindin hefjast flagnar húðin, oftast í lófum og á iljum.', r: ['tss_yfirlit'] } },
+        { id: 'hendur', n: 'Lófar', p: [-2.88, -1.35, 0.45], hl: 90, sv: 'blettur', d: 10, m: 'Húðin flagnar síðar', med: { h: 'Lófar og iljar', x: 'Einni til tveimur vikum eftir að veikindin hefjast flagnar húðin, oftast í lófum og á iljum.', r: ['tss_yfirlit'] } },
         { id: 'kvidur', n: 'Kviður', p: [0.2, 1, 0.6], hl: 90, lif: ['asgorn'], d: 7, m: 'Uppköst og niðurgangur', med: { h: 'Kviður', x: 'Uppköst og niðurgangur koma oft strax í byrjun.', r: ['tss_yfirlit'] } },
         { id: 'nyru', n: 'Nýru', p: [-0.5, 1.95, 0.1], hl: -90, lif: ['nyru'], d: 7, m: 'Geta bilað', med: { h: 'Nýru og lifur', x: 'Lítið blóðflæði og bólga geta skaðað nýru og lifur.', r: ['tss_yfirlit'] } },
       ],

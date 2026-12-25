@@ -56,7 +56,7 @@ const BUNKI = Array.from({ length: 80 }, (_, i) => { const r = i % 8, a = r * (M
 export function Sulur({ s, merki }: { s: { n: string; h: number; c: string }[]; merki: string }) {
   const sima = useSima()
   return <group position={sima ? [0.1, 1, 0] : [1.05, 0, 0]} scale={sima ? 0.47 : 1}>
-    {s.map((q, i) => <Sula key={i} q={q} x={(i - (s.length - 1) / 2) * (sima ? 3.7 : 2.4)} />)}
+    {s.map((q, i) => <Sula key={i} q={q} x={(i - (s.length - 1) / 2) * (s.length > 3 ? (sima ? 2.4 : 1.75) : sima ? 3.7 : 2.4)} />)}
     <Merki key={merki} position={[0, -2.5, 0]} texti={merki} flokkur="fremst" />
   </group>
 }

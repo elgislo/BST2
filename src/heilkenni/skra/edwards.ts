@@ -29,7 +29,7 @@ export const edwards: Heilkenni = {
         { id: 'hjarta', n: 'Hjarta', p: [0.25, 3.8, 0.7], hl: 90, lif: ['hjarta'], d: 7, m: 'Hjartagalli', med: { h: 'Hjarta', x: 'Hjartagalli er algengur í báðum heilkennum. Næsta skref sýnir op á milli hólfa.', b: 'Ro 238', r: ['t18_yfirlit'] } },
         { id: 'ondun', n: 'Öndun', p: [-0.55, 4.1, 0.7], hl: -90, lif: ['lungu'], d: 7, m: 'Hlé á öndun', med: { h: 'Öndun', x: 'Heilinn getur gleymt að senda boð um að anda. Loftvegir geta líka verið þröngir. Þetta er algeng dánarorsök.', r: ['t18_yfirlit'] } },
         { id: 'nyru', n: 'Nýru', p: [0.5, 1.95, 0.1], hl: 90, lif: ['nyru'], d: 7, m: 'Önnur lögun', med: { h: 'Nýru', x: 'Nýrun geta myndast öðruvísi en venjulega í báðum heilkennum.', b: 'Ro 238' } },
-        { id: 'hendur', n: 'Hendur', p: [-2.75, 0.9, 0.2], hl: -90, sv: 'blettur', d: 7, m: 'Fingur', med: { h: 'Hendur', x: 'Í Edwards eru hendur oft krepptar og fingur liggja hver yfir öðrum. Í Patau eru fingur stundum fleiri en fimm.', b: 'Ro 238', r: ['t18_yfirlit'] } },
+        { id: 'hendur', n: 'Hendur', p: [-2.88, -1.35, 0.45], hl: 90, sv: 'blettur', d: 10, m: 'Fingur', med: { h: 'Hendur', x: 'Í Edwards eru hendur oft krepptar og fingur liggja hver yfir öðrum. Í Patau eru fingur stundum fleiri en fimm.', b: 'Ro 238', r: ['t18_yfirlit'] } },
       ],
     },
     {
