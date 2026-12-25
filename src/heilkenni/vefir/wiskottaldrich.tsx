@@ -87,7 +87,7 @@ export const Erfdir = ({ v }: Senueigindi) => <Xerfdir v={v} haed={0.28} merki={
 /* ---------- Ný blóðfrumuverksmiðja ---------- */
 const GJAFI = '#5aa8c8'
 /** v: 0 stuðningur, 1 stofnfrumur úr gjafa, 2 genameðferð. */
-export function Laekning({ v, smatt = 0.65 }: Senueigindi & { smatt?: number }) {
+export function Laekning({ v, smatt = 0.65, merki }: Senueigindi & { smatt?: number; merki?: string }) {
   const g = useNet('blodfrumur'), t0 = useTimi(v), nytt = useMjukt(v ? 1 : 0, 0.5), gen = useMjukt(v === 2 ? 1 : 0, 0.8), gjof = useMjukt(v ? 0 : 1, 1), gra = useMemo(() => new THREE.Color(GRATT), []), a = useMemo(() => new THREE.Color(v === 1 ? GJAFI : '#d0a040'), [v])
   const hlut = v === 2 ? 0.75 : 0.97, ST: P3[] = useMemo(() => Array.from({ length: 7 }, (_, i): P3 => { const h = i * 2.4; return [-2.25 + 0.55 * Math.cos(h) * Math.sqrt(i / 7), 0.05 + 1.05 * Math.sin(h) * Math.sqrt(i / 7), 0.35 + 0.2 * Math.sin(i * 3)] }), [])
   const bein = useMemo(() => { const s = [[1.0, -2], [1.12, -1.2], [1.04, 0], [1.12, 1.2], [1.0, 2]].map(([x, y]) => new THREE.Vector3(x, y, 0)); return new THREE.LatheGeometry(new THREE.CatmullRomCurve3(s).getPoints(50).map((q) => new THREE.Vector2(q.x, q.y)), 60, 0.35, Math.PI * 2 - 2.2) }, [])
@@ -102,7 +102,7 @@ export function Laekning({ v, smatt = 0.65 }: Senueigindi & { smatt?: number }) 
     {/* Mótefni og sýklalyf styðja varnirnar */}
     <Agnir n={26} litur="#8a7ae0" ljos={0.2} f={(i, t, o) => { if (gjof.current < 0.05) return false; const u = (slembi(i, 333) + t * 0.07) % 1; o.position.set(-0.4 + 3.7 * u, 1.7 - 3.3 * slembi(i, 334), 0.95); o.rotation.set(t * 0.3 + i, i, i); o.scale.setScalar(gjof.current * Math.min(1, u * 6, (1 - u) * 6)) }}><tetrahedronGeometry args={[0.1, 0]} /></Agnir>
     <Merki position={[-2.4, 2.35, 0]} texti="Beinmergur" flokkur="daufur" /><Merki position={[2.2, 2.15, 0]} texti="Blóðfrumur" flokkur="daufur" />
-    <Merki key={v} position={[0, -2.75, 0]} texti={['Mótefni og sýklalyf verja', 'Frumur úr gjafa taka við', 'Eigin frumur fá heilt gen'][v]} flokkur="fremst" />
+    <Merki key={v} position={[0, -2.75, 0]} texti={merki ?? ['Mótefni og sýklalyf verja', 'Frumur úr gjafa taka við', 'Eigin frumur fá heilt gen'][v]} flokkur="fremst" />
   </Rammi>
 }
 export const Arangur = ({ v }: Senueigindi) => <Sulur s={(v ? [2, 0.8, 0.02] : [2, 0.15, 0.05]).map((x, i) => ({ n: ['Fyrir: 2 á ári', v ? 'Fyrsta árið: 0,8' : 'Eftir hálft ár: 0,15', v ? 'Eftir 5 ár: 0,02' : 'Eftir 5 ár: 0,05'][i], h: x / 2.1, c: ['#c86a5a', '#c8a050', '#6aa890'][i] }))} merki={v ? 'Blæðingar á mann á ári' : 'Alvarlegar sýkingar á mann á ári'} />
