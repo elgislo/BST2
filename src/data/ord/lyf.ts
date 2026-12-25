@@ -156,6 +156,8 @@ export default [
   w('SHP2', 'SHP2', 'Ensím sem klippir fosfathópa af próteinum í frumunni. PD-1 sækir það til að slökkva á boðum T-frumu.', undefined, ['pemcd28']),
   w('T-frumuviðtaki', 'T-frumuviðtak:ki', 'Viðtaki sem T-fruma notar til að þekkja einn ákveðinn bút á MHC-sameind. Hver T-fruma er með sína gerð.', 'Ja 14', ['pemtcr']),
   w('Ípílímúmab', 'ípílímúmab:hk', 'Mótefni sem losar aðra bremsu á T-frumum, CTLA-4.', 'Ja 728'),
+  w('μ-viðtaki', 'μ-viðtak:ki', 'Viðtaki fyrir endorfín og ópíóíða. Hann dregur úr verkjum en hægir líka á öndun og þörmum.', 'RD 551; Go 538'),
+  w('Fráhvörf', 'fráhvörf, fráhvarfa, fráhvörfum, fráhvörfin, fráhvörfunum, fráhvarfanna', 'Einkenni sem koma þegar efni sem líkaminn hefur vanist hverfur. Af ópíóíðum fylgja sviti, verkir, ógleði og órói.', 'Go 540; GG 487'),
   w('Candida', 'Candida', 'Gersveppur sem lifir oft á slímhúðum án þess að valda einkennum. Hann getur fjölgað sér þegar varnir veikjast.', 'Ja 39; RD 443'),
   w('Fitusýra', 'fitusýr:va', 'Löng kolefniskeðja sem fita er gerð úr. Frumuhimnur eru líka smíðaðar úr fitusýrum.', 'Al 54'),
   w('M3', 'M3, M3-viðtaki, M3-viðtaka, M3-viðtakar, M3-viðtökum, M3-viðtakanum', 'Gerð af múskarínviðtaka á sléttum vöðvum og kirtlum. Asetýlkólín kveikir á honum og vöðvinn dregst saman.', 'RD 166; GG 1044'),

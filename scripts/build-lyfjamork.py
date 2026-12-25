@@ -926,3 +926,16 @@ if vill('pembrolizumab'):
     for n, Q, v in [('tcr', kj(T, 'AB'), 8000), ('cd3', kj(T, 'CDEZez'), 9000), ('mhc', kj(T, 'HL'), 7000), ('pep', kj(T, 'P'), 1500), ('pd1', f(p1), 3500), ('pdl1', f(L3), 5000), ('armar', [a for a in W if arm(a)], 12000), ('fc', [a for a in W if not arm(a)], 7000), ('mhcs', kj(T, 'HL'), 420)]:
         q = X(Q) * S; print('NET', n, q.min(0).round(2), q.max(0).round(2), 'midja', q.mean(0).round(2), 'endi', q[-8:].mean(0).round(2)); yfirbord(n, Q, v, h=1.2 if n != 'pep' else 0.7)
     print('MHC-rot', (X([a for a in T if a[2] == 'H'])[-8:].mean(0) * S).round(2), 'PDL1-rot', (X(f(L3))[-8:].mean(0) * S).round(2)); vista(os.path.abspath('likon/mark-pembrolizumab.glb'))
+if vill('naloxon'):
+    # μ-viðtaki með fentanýli og G-próteini (8EF5, lega úr OPM) og með naloxóni (9PXU). Innri helmingur 6. himnuhelixins er sérstakur hlutur svo hann geti lokast.
+    A = [a for a in upp(lesa('opm_8ef5.pdb')) if a[2] in 'RABC']; B = [a for a in lesa('9PXU.cif') if a[2] == 'R']; ca = lambda Q: {int(a[3]): np.array(a[6]) for a in Q if a[0] == 'CA' and a[5]}; R0 = [a for a in A if a[2] == 'R' and a[5]]
+    u, v = ca(B), ca(R0); n = ok = sorted(set(u) & set(v))
+    for _ in range(10): R, t = kabsch(np.array([u[k] for k in ok]), np.array([v[k] for k in ok])); e = {k: np.linalg.norm(u[k] @ R + t - v[k]) for k in n}; ok = [k for k in n if e[k] < 1.6]
+    B = med(B, X(B) @ R + t); fen = [a for a in A if a[1] == '7V7' and a[2] == 'R']; nal = [a for a in B if a[1] == 'A1APV']; print('LAGT', len(ok), len(n), len(fen), len(nal))
+    m, th = sidur(R0 + fen, fen); m = np.array([m[0], 0, m[2]]); th = max((math.radians(q) for q in range(0, 360, 10)), key=lambda q: X(snua([a for a in R0 if int(a[3]) == 272 and a[0] == 'CA'], q))[0] @ np.array([1, 0, 0.25])); f = lambda Q: snua(med(Q, X(Q) - m), th)
+    R0, B, fen, nal, G = f(R0), f(B), f(fen), f(nal), f([a for a in A if a[2] in 'ABC' and a[5]]); B = [a for a in B if a[5]]; h6 = lambda a: 266 <= int(a[3]) <= 293
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17; z = float(X(fen).mean(0)[2]) + 1.6
+    yfirbord('kropp', [a for a in R0 if not h6(a)], 18000, sker=z, h=0.9); yfirbord('tm6', [a for a in R0 if 263 <= int(a[3]) <= 296], 5000, h=0.9); yfirbord('galfa', [a for a in G if a[2] == 'A'], 9000, h=1.2); yfirbord('gbeta', [a for a in G if a[2] in 'BC'], 10000, h=1.2); yfirbord('smar', B, 1800, h=1.6, sig=2.4)
+    a6, b6 = ca(R0), ca(B); K = list(range(268, 293)); P, Q = (np.array([q[k] for k in K]) for q in (a6, b6)); R, t = kabsch(P, Q); print('TM6 rmsd', np.sqrt(((P @ R + t - Q) ** 2).sum(1).mean()).round(2), 'fall', np.linalg.norm(P - Q, axis=1).round(1))
+    q = X(R0) * S; ut = {'fen': sameind(fen), 'nal': sameind(nal), 'tm6': {'r': [round(float(c), 5) for c in R.reshape(-1)], 't': (t * S).round(4).tolist()}, 'vasi': (X(fen).mean(0) * S).round(3).tolist(), 'vasin': (X(nal).mean(0) * S).round(3).tolist(), 'kassi': [q.min(0).round(2).tolist(), q.max(0).round(2).tolist()], 'g': (X(G).mean(0) * S).round(2).tolist()}
+    json.dump(ut, open('src/data/mork/naloxon.json', 'w'), separators=(',', ':')); print({k: w for k, w in ut.items() if k not in ('fen', 'nal')}); vista(os.path.abspath('likon/mark-naloxon.glb'))
