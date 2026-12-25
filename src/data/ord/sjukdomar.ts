@@ -145,4 +145,10 @@ export default [
   w('HLA-B27', 'HLA-B27', 'Ein útgáfa af vefjaflokkasameind sem sýnir T-frumum búta úr próteinum. Hún eykur líkur á hryggikt en flestir með hana veikjast aldrei.', 'Ro 123', ['hrg_yfir']),
   w('Festa', 'festunum, festum, festur, festurnar', 'Staðurinn þar sem liðband eða sin gengur inn í bein.', undefined, ['hrg_festa']),
   w('Hodgkin-eitilkrabbamein', 'Hodgkin', 'Eitilkrabbamein með fáum risafrumum innan um margar heilar frumur. Það fer frá einum eitli í þann næsta.', 'Ro 440'),
+  w('VHL', 'VHL, VHL-próteinið, VHL-genið', 'Prótein sem merkir HIF til niðurbrots. Genið er bæligen og er óvirkt í flestum tærfrumukrabbameinum í nýra.', 'Ro 547', ['nyk_jama']),
+  w('HIF', 'HIF', 'Prótein sem safnast upp þegar frumu vantar súrefni. Það kveikir á genum sem láta nýjar æðar vaxa.', 'Ro 547', ['nyk_jama']),
+  w('ECRB', 'ECRB', 'Vöðvi aftan á framhandlegg sem réttir úlnliðinn. Hann nær frá ytri beinhnjót upparmsbeins að handarbaki.', 'Gr 785, 787'),
+  w('Ómun', 'ómun, ómunin, ómunar', 'Mynd sem er gerð með hljóðbylgjum. Þær endurkastast misjafnlega frá ólíkum vefjum.', 'Gr 7'),
+  w('TP53', 'TP53', 'Genið fyrir próteinið p53, sem stöðvar frumu með skemmt DNA. Það er stökkbreytt í mjög mörgum krabbameinum.', 'Ro 570'),
+  w('Nýrnabörkur', 'nýrnabörkur, nýrnabörk, nýrnaberki, nýrnabarkar, nýrnabörkurinn', 'Ysti hluti nýrans. Þar eru síurnar sem blóðið fer um.', '505'),
 ]
