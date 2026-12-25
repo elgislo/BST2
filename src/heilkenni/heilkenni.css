@@ -1,3 +1,5 @@
 .vissa { display: inline-flex; align-items: center; gap: 8px; margin: 0; justify-self: start; font: 600 14px/1.2 var(--titill); color: #ffd9a0; } .vissa.stadfest { color: #8fe6bb; } .vissa.ovist { color: #ffab8f; }
 .vissa span { display: inline-flex; gap: 4px; } .vissa i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; } .vissa i.fullt { background: currentColor; }
 .breytt { display: grid; gap: 10px; margin: 0; } .breytt dt { font: 600 14px/1.2 var(--titill); color: #d3aea8; } .breytt dd { margin: 0; } .breytt dd + dt { margin-top: 4px; }
+/* Heilkennin eru orðin fleiri en komast fyrir á skjánum: röðin skrunar til hliðar í stað þess að hnapparnir klemmist saman. */
+@media (min-width: 761px) { .botn .hamir:has(> :nth-child(12)) { justify-content: safe center; overflow-x: auto; scrollbar-width: none; margin-right: 96px; mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); padding-right: 40px; } .botn .hamir:has(> :nth-child(12)) button { flex: none; white-space: nowrap; } }
