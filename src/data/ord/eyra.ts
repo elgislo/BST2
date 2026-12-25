@@ -17,7 +17,7 @@ export default [
   w('Cupula', 'cupula', 'Hlaupkenndur flipi í víkkun á hverjum bogagöngum. Hárfrumurnar teygja hárin upp í hann.', 'Gu 676'),
   w('Biða í bogagöngum', 'biðunni, biðan, biðuna', 'Víkkunin á enda hverra bogaganga (ampulla). Þar sitja hárfrumurnar.', 'Gu 676'),
   w('Augntin', 'augntin, augntini, augntins, augntinið, augntininu', 'Augun reka hægt í aðra áttina og stökkva svo til baka, aftur og aftur. Það er eðlilegt eftir snúning.', undefined, ['huang24']),
-  w('Ólífukjarni', 'ólífukjarn:ki', 'Kjarni í heilastofninum sem ber saman boð úr báðum eyrum og finnur áttina.', 'Gu 641'),
+  w('Superior olive', 'superior olive', 'Kjarni í heilastofninum sem ber saman boð úr báðum eyrum og finnur áttina.', 'Gu 641'),
   w('Heyrnarbörkur', 'heyrnarbörkur, heyrnarbörk, heyrnarberki, heyrnarbarkar, heyrnarbörkurinn, heyrnarbörkinn, heyrnarberkinum, heyrnarbarkarins', 'Svæði efst á gagnaugablaðinu þar sem hljóð verður að meðvitaðri heyrn.', 'Gu 640'),
   w('Eyrnamergur', 'eyrnamergur, eyrnamerg, eyrnamergs, eyrnamergurinn, eyrnamerginn, eyrnamergnum, eyrnamergsins', 'Vaxkennt efni sem kirtlar yst í hlustinni búa til.', 'Gr 955'),
 ]

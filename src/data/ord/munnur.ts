@@ -8,7 +8,7 @@ export default [
   w('Hringbrjósk', 'hringbrjósk:hk', 'Neðsta brjósk barkakýlisins og það eina sem nær allan hringinn um öndunarveginn.', 'Gr 1053'),
   w('Könnubrjósk', 'könnubrjósk:hk, könnubrjóskunum', 'Tvö lítil brjósk aftan til í barkakýlinu. Þau snúast og opna eða loka raddböndunum.', 'Gr 1059'),
   w('Málbein', 'málbein:hk', 'U-laga bein undir tungunni. Barkakýlið hangir í því og það tengist engu öðru beini.', '132; Gr 1053'),
-  w('Skútafellingar', 'skútafelling, skútafellingu, skútafellingin, skútafellingar, skútafellingarnar, skútafellingum', 'Slímhúðarfellingar rétt fyrir ofan raddböndin. Þær lokast þegar þú rembist eða kyngir.', 'Gr 1060, 1065'),
+  w('Vestibular folds', 'vestibular fold, vestibular folds', 'Slímhúðarfellingar rétt fyrir ofan raddböndin. Þær lokast þegar þú rembist eða kyngir.', 'Gr 1060, 1065'),
   w('Kokeitla', 'kokeitla, kokeitlu, kokeitlan, kokeitluna, kokeitlunni, nefkirtlar', 'Eitilvefur efst í nefkokinu. Þegar hún stækkar er hún kölluð nefkirtlar.', 'Gr 1046, 1048'),
   w('Gómeitlur', 'gómeitla, gómeitlu, gómeitlur, gómeitlurnar, gómeitlum, gómeitlunum', 'Eitilvefur sitt hvorum megin í kokinu, milli gómboganna. Þær eru oft kallaðar hálskirtlar.', 'Gr 1048'),
   w('Raddbandataug', 'raddbandataug:kv', 'Grein úr flökkutaug (n. laryngeus recurrens) sem stýrir nær öllum vöðvum barkakýlisins. Sú vinstri fer undir ósæðarbogann áður en hún snýr upp.', 'Gr 221, 1062'),

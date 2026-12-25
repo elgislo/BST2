@@ -41,7 +41,7 @@ function Kylfan() {
   return <group position={[0, YK, 0]} rotation={[-Math.PI / 2, 0, 0]}><Hluti geo={g} gerd={HVITT} birta={0.42} /></group>
 }
 const TEXTI: Record<Braut, { h: string; x: ReactNode; s: ReactNode }> = {
-  snerting: { h: 'Snertingin fer yfir í mænukylfu', x: <>Boðin fara beint upp bakstrenginn sömu megin. Þau skipta um taugafrumu í mænukylfunni og fara þar yfir miðjuna. <H b="Gu 573, 574" /></>, s: <>Hér fara líka titringur og stöðuskyn. Símarnir eru gildir og boðin ferðast á 30 til 110 metrum á sekúndu. <H b="Gu 573" /></> },
+  snerting: { h: 'Snertingin fer yfir í mænukylfu', x: <>Boðin fara beint upp posterior column sömu megin. Þau skipta um taugafrumu í mænukylfunni og fara þar yfir miðjuna. <H b="Gu 573, 574" /></>, s: <>Hér fara líka titringur og stöðuskyn. Símarnir eru gildir og boðin ferðast á 30 til 110 metrum á sekúndu. <H b="Gu 573" /></> },
   sarsauki: { h: 'Sársaukinn fer strax yfir', x: <>Boðin skipta um taugafrumu í afturhorninu og fara svo yfir miðjuna í mænunni sjálfri. Þau fara upp hinum megin. <H b="Gu 573, 580" /></>, s: <>Hiti, kuldi, kláði og gróf snerting fara sömu leið. Boðin eru hægari, um 8 til 40 metrar á sekúndu. <H b="Gu 581" /></> },
   hreyfing: { h: 'Skipunin fer yfir neðst í mænukylfu', x: <>Hreyfibörkurinn sendir boðin niður. Flestir símarnir fara yfir miðjuna neðst í mænukylfunni. Vinstra heilahvelið stjórnar því hægri hendi. <H b="Gu 669" /></>, s: <>Meira en milljón símar eru í hvorri braut. Þeir gildustu bera boðin á um 70 metrum á sekúndu. <H b="Gu 669" /></> },
 }

@@ -12,7 +12,7 @@ import { Nofn } from '../svid/Nofn'
 import { BLODIN, GEIRAR, type Hlid } from './geirar'
 import { Aedar, Berkjuhelft, Berkjur, Blodin, Geirarnir, Hjarta, IFleidru } from './Likon'
 
-const SYNIR = [['blod', 'Blöðin'], ['geirar', 'Geirarnir'], ['rot', 'Lungaportið'], ['fleidra', 'Fleiðran']] as const
+const SYNIR = [['blod', 'Blöðin'], ['geirar', 'Geirarnir'], ['rot', 'Hilum'], ['fleidra', 'Fleiðran']] as const
 type Syn = (typeof SYNIR)[number][0]
 const HORN: Record<Syn, Horn> = { blod: { fra: [0.5, 4.15, 7.4], a: [0, 3.9, 0.1] }, geirar: { fra: [0.7, 4.15, 7.8], a: [0, 3.9, 0.1] }, rot: { fra: [0.2, 4, 5.4], a: [0, 3.9, 0] }, fleidra: { fra: [0.6, 3.9, 8.2], a: [0, 3.7, 0.1] } }
 
@@ -27,7 +27,7 @@ const ROTNOFN: Record<Hlid, { id: string; p: [number, number, number]; texti: st
   V: [{ id: 'berkja', p: [0.06, 4.36, -0.1], texti: 'Aðalberkja', hl: -110 }, { id: 'slag', p: [0.12, 4.34, 0.36], texti: 'Lungnaslagæð', hl: 110 }, { id: 'blaa', p: [0.22, 4.03, 0.03], texti: 'Lungnabláæðar', hl: 110 }],
 }
 const ROTX: Record<string, [string, ReactNode]> = {
-  berkja: ['Aðalberkjan', <>Hún liggur aftast í lungaportinu. Hægra megin er hún víðari og brattari en vinstra megin. <H b="Gr 169, 172, 173" /></>],
+  berkja: ['Aðalberkjan', <>Hún liggur aftast í hilum. Hægra megin er hún víðari og brattari en vinstra megin. <H b="Gr 169, 172, 173" /></>],
   slag: ['Lungnaslagæðin', <>Hún kemur með súrefnissnautt blóð frá hægra hvolfi hjartans. Þess vegna er hún blá hér. <H b="Gr 167, 169" /></>],
   blaa: ['Lungnabláæðarnar', <>Tvær úr hvoru lunga. Þær skila súrefnisríku blóði í vinstri gátt og liggja neðst í hliðinu. <H b="Gr 167, 169" /></>],
 }
@@ -40,8 +40,8 @@ export default function Lungun({ ramma }: { ramma: Rammi }) {
   const leikur = useNafnaleikur(BLODIN, { fjoldi: 5 }), B = BLODIN.find((x) => x.id === bl)!, G = GEIRAR.find((x) => x.id === g)!, tekinn = tek.includes(g)
   const T: Record<Syn, ReactNode> = {
     blod: leikur.virkt ? leikur.blad : <><h2>{B.n}</h2><Mal>{B.x} <H b={B.b} /></Mal><Sledi n="Draga blöðin í sundur" v={sundur} set={setSundur} /><div className="takkar"><button type="button" className="adal" onClick={() => leikur.byrja()}>Nafnaleikur</button></div>
-      <Mal className="smatt">Blöðin eru aðskilin nær alla leið inn að lungaporti og renna hvert við annað þegar þú andar. Vinstra lungað er minna því hjartað þarf pláss. <H b="Gr 167, 169" /></Mal></>,
-    geirar: <><p className="talning">Geiri {G.nr}, {BLODIN.find((x) => x.id === G.blad)!.n.toLowerCase()}</p><h2>{tekinn ? 'Geirinn er farinn, hinir virka áfram' : G.n}</h2><Mal>{tekinn ? <>Geiri er minnsti hluti lungans sem skurðlæknir getur fjarlægt án þess að skaða það sem er við hliðina. <H b="Gr 173" /></> : <>Hver geiri er eins og keila með toppinn inn að lungaportinu. Hann hefur sína eigin geiraberkju og sína eigin slagæðargrein. <H b="Gr 173" /></>}</Mal>
+      <Mal className="smatt">Blöðin eru aðskilin nær alla leið inn að hilum og renna hvert við annað þegar þú andar. Vinstra lungað er minna því hjartað þarf pláss. <H b="Gr 167, 169" /></Mal></>,
+    geirar: <><p className="talning">Geiri {G.nr}, {BLODIN.find((x) => x.id === G.blad)!.n.toLowerCase()}</p><h2>{tekinn ? 'Geirinn er farinn, hinir virka áfram' : G.n}</h2><Mal>{tekinn ? <>Geiri er minnsti hluti lungans sem skurðlæknir getur fjarlægt án þess að skaða það sem er við hliðina. <H b="Gr 173" /></> : <>Hver geiri er eins og keila með toppinn inn að hilum. Hann hefur sína eigin geiraberkju og sína eigin slagæðargrein. <H b="Gr 173" /></>}</Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => setTek(tekinn ? tek.filter((x) => x !== g) : [...tek, g])}>{tekinn ? 'Setja geirann aftur' : 'Taka geirann'}</button></div><Sledi n="Draga geirana í sundur" v={gs} set={setGs} />
       <Mal className="smatt">Geirarnir eru tíu í hvoru lunga, en vinstra megin renna sumir saman. Mörkin hér eru reiknuð út frá berkjunum í líkaninu. <H b="Gr 173" /></Mal></>,
     rot: <><Takkar merki="Hvort lungað" kostir={[['H', 'Hægra lunga'], ['V', 'Vinstra lunga']]} gildi={hlid} velja={setHlid} /><h2>{ROTX[r][0]}</h2><Mal>{ROTX[r][1]}</Mal><Takkar merki="Hluti" kostir={[['berkja', 'Berkja'], ['slag', 'Slagæð'], ['blaa', 'Bláæðar']]} gildi={r} velja={setR} />

@@ -26,5 +26,5 @@ export default [
   w('Trissa', 'trissa, trissu, trissan, trissuna, trissunni, trissunnar', 'Lykkja úr trefjabrjóski innan á augntóttinni. Sin efri skávöðvans rennur þar í gegn og skiptir um stefnu.', 'Gr 940', undefined, ['Trissan']),
   w('Tárakirtill', 'tárakirtill, tárakirtil, tárakirtli, tárakirtils, tárakirtillinn, tárakirtilinn, tárakirtlinum, tárakirtilsins', 'Kirtill ofan við augað, fjær nefinu. Hann býr til tárin.', 'Gr 932'),
   w('Ciliary ganglion', 'ciliary ganglion', 'Taugahnoð aftan við augað. Þar skipta seftaugar um frumu á leið til lithimnunnar og brárvöðvans.', 'Gr 943'),
-  w('Hnjáhóll', 'hnjáhóll, hnjáhól, hnjáhóli, hnjáhóls, hnjáhóllinn, hnjáhólinn, hnjáhólnum, hnjáhólsins', 'Kjarni aftast í stúkunni (corpus geniculatum laterale). Þar er skipt um frumu á leiðinni til sjónbarkarins.', 'Gu 623'),
+  w('Lateral geniculate body', 'lateral geniculate body', 'Kjarni aftast í stúkunni (corpus geniculatum laterale). Þar er skipt um frumu á leiðinni til sjónbarkarins.', 'Gu 623'),
 ]

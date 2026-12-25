@@ -3,7 +3,7 @@ import type { P3 } from '../sjukdomar/Senur'
 import midjur from './midjur.json'
 
 export type Hlid = 'H' | 'V'
-/** Lungnablöðin fimm. rot er miðja lungaportsins, þaðan sem blöðin færast út. */
+/** Lungnablöðin fimm. rot er miðjan á hilum, þaðan sem blöðin færast út. */
 export const ROT: Record<Hlid, P3> = { H: [-0.3, 3.95, -0.02], V: [0.36, 3.98, -0.05] }
 export interface BladU extends Hlutur { hlid: Hlid; litur: string; stad: P3; nafn: P3 }
 export const BLODIN: BladU[] = [
