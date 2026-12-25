@@ -200,4 +200,10 @@ export default [
   w('α4β2', 'α4β2', 'Gerð nikótínviðtaka í heila sem á stóran þátt í nikótínfíkn. Hún er úr fimm einingum af tveimur gerðum, α4 og β2, sem mynda göng í miðjunni.', 'GG 272', ['varbygg']),
   w('OCT2', 'OCT2', 'Flutningsprótein í nýrum. Það dælir jákvætt hlöðnum efnum úr blóðinu á leið þeirra út í þvag.', 'GG 1987', ['varoct']),
   w('5-HT3-viðtaki', '5-HT3-viðtak:ki, 5-HT3-viðtökum, 5-HT3-viðtökunum', 'Göng sem serótónín opnar. Þau eru á taugum frá meltingarvegi og í heilastofni og geta vakið ógleði.', 'RD 220, 401', ['varser']),
+  w('Búpívakaín', 'búpívakaín, búpívakaíni, búpívakaíns, búpívakaínið', 'Staðdeyfilyf sem er skylt lídókaíni en endist mun lengur. Það er oft notað í mænudeyfingu.', 'GG 573, 578'),
+  w('Prílókaín', 'prílókaín, prílókaíni, prílókaíns', 'Staðdeyfilyf sem er blandað við lídókaín í deyfikrem. Of mikið af því getur skemmt getu blóðrauðans til að bera súrefni.', 'GG 574, 575'),
+  w('C-þráður', 'C-þráður, C-þræðir, C-þræði, C-þráðum', 'Grannur taugaþráður án mýlis. Hann ber hægan, brennandi verk og hitaskyn á um 1 metra hraða á sekúndu.', 'GG 570; Gu 583, 584'),
+  w('Aδ-þráður', 'Aδ-þráður, Aδ-þræðir, Aδ-þræði, Aδ-þráðum', 'Grannur taugaþráður með þunnu mýli. Hann ber fyrsta, hvassa verkinn og kuldaskyn.', 'GG 570; Gu 583, 584'),
+  w('Mænudeyfing', 'mænudeyf:ing', 'Staðdeyfilyf er sett í vökvann í mænugöngunum, neðarlega í bakinu. Neðri hluti líkamans dofnar en manneskjan er vakandi.', 'GG 578'),
+  w('CYP1A2', 'CYP1A2', 'Ensím í lifur sem brýtur niður sum lyf, til dæmis teófýllín og lídókaín.', 'GG 1042', ['lidcyp']),
 ]

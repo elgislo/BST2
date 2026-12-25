@@ -969,3 +969,9 @@ if vill('vareniklin'):
     A = upp(lesa('opm_6ur8.pdb')); l = sorted({(a[2], a[3]) for a in A if a[1] == 'QMR'}); print('QMR', l); er = lambda a: a[1] == 'QMR' and (a[2], a[3]) == l[0]
     gera('vareniklin', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'mitt': [a for a in A if a[5] and a[0] == 'CA' and abs(a[6][2]) < 8]})
     v = np.array([v.co for v in D.objects['mitt'].data.vertices]); print('MITT', np.round(v.mean(0), 2).tolist()); D.objects.remove(D.objects['mitt'])
+if vill('lidokain'):
+    # Natríumgöng (NaV1.7) úr mönnum með búpívakaíni, 8I5B. Engin opin bygging er til með lídókaíni í göngunum. Aðeins alfa-einingin. Lögð ofan á 8THH svo legan í himnunni sé sú sama og hjá lamótrigíni.
+    O = [a for a in lesa('8THH.pdb') if a[2] == 'A' and a[5]]; O = upp(med(O, X(O) - np.array([0, 0, 132]))); A = leggja([a for a in lesa('8I5B.cif') if a[2] == 'A' and (a[5] or a[1] == 'OJ0')], O)
+    gera('lidokain', A, lambda a: a[1] == 'OJ0', hyrn=24000, fram=0.4, auka=0)
+    q = [a for a in lesa('3JQZ.cif') if a[1] == 'LQZ']; q = [a for a in q if a[2] == q[0][2] and a[3] == q[0][3]]; j = json.load(open('src/data/mork/lidokain.json')); j['lido'] = sameind(med(q, X(q) - X(q).mean(0))); print('LIDO', len(q))
+    json.dump(j, open('src/data/mork/lidokain.json', 'w'), separators=(',', ':'))   # lídókaínið sjálft, lögunin úr 3JQZ
