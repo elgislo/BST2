@@ -61,6 +61,9 @@ export const STODKAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'stod-kraftur', nafn: 'Kraftur', x: 'Lyftu lóði, kveiktu á hreyfieiningum og hlustaðu á nemana', hluti: ['v_upphandleggur', 'v_framhandleggur'], leit: 'vogarstöng tvíhöfði þríhöfði hreyfieining harðsperrur vöðvaspóla golgi sléttur vöðvi hjartavöðvi teygjuviðbragð' },
     { slod: 'stod-orka', nafn: 'Orka og þjálfun', x: 'Hlauptu, þreyttu vöðvann og sjáðu hann stækka eða rýrna', hluti: ['v_laeri', 'v_kalfi'], leit: 'atp kreatínfosfat glýkógen mjólkursýra laktat hvatberi þreyta hægir hraðir þræðir gerð i gerð ii mýóglóbín rýrnun ofvöxtur gifs hlaup maraþon' },
   ] },
+  { hopur: 'Sjúkdómar', k: [
+    { slod: 'stod-sjukdomar', nafn: 'Þegar stoðkerfið bregst', x: 'Prófaðu bein, liði og vöðva og finndu hvað bilaði í tólf málum', hluti: ['hryggur', 'hendur', 'v_kalfi'], leit: 'beinþynning osteoporosis samfallsbrot beinkröm beinmeyra osteomalacia d-vítamín osteogenesis imperfecta stökk bein kollagen slitgigt iktsýki þvagsýrugigt heberden vöðvaslensfár myasthenia gravis lambert-eaton duchenne becker dystrófín vöðvarýrnun kreatínkínasi greining þraut' },
+  ] },
 ]
 export const ALLIR_KAFLAR = [...KAFLAR, ...STODKAFLAR].flatMap((h) => h.k)
 /** Kafli hvers svæðis á stoðkerfislíkamanum. */

@@ -39,6 +39,7 @@ export const SAEKJA: Record<string, Kafli> = {
   'stod-samdrattur': () => import('../stodkerfi/samdrattur/Samdrattur'),
   'stod-kraftur': () => import('../stodkerfi/kraftur/Kraftur'),
   'stod-orka': () => import('../stodkerfi/orka/Orka'),
+  'stod-sjukdomar': () => import('../stodkerfi/bregst/Bregst'),
 }
 /** Líkönin sem fyrsti flipi hvers kafla notar. */
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
@@ -51,6 +52,7 @@ const LIKON: Record<string, string[]> = {
   'stod-beinagrind': ['stod-heim', 'stod-hryggur'],
   'stod-lidir': ['stod-kupa', 'stod-hryggur', 'stod-hond'],
   'stod-alag': ['stod-hond', 'stod-hryggur', 'stod-leggur', 'stod-oxl'],
+  'stod-sjukdomar': ['stod-hryggur', 'stod-kupa'],
 }
 const buid = new Set<string>()
 /** Líkaminn á Stoðkerfisflipanum. */

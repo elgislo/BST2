@@ -20,7 +20,7 @@ const haus = (d: number) => (d <= 0 ? 0 : d < 1 ? 1.15 * sqrt(max(0, 1 - (1 - d)
 const G3 = (d: number, m: number, v: number) => exp(-(((d - m) / v) ** 2))
 const tvihlida = (v: Parameters<typeof grindefni>[0]) => { const m = grindefni(v); m.side = THREE.DoubleSide; return m }
 /** Mjúkur bjarmi sem er sterkastur í miðju. */
-const bjarmi = (c: string) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(c) } }, vertexShader: 'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 c;varying vec3 n,v;void main(){float f=pow(max(0.,dot(normalize(n),normalize(v))),2.6);gl_FragColor=vec4(c*1.3,f*.95);\n#include <colorspace_fragment>\n}' })
+export const bjarmi = (c: string) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(c) } }, vertexShader: 'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 c;varying vec3 n,v;void main(){float f=pow(max(0.,dot(normalize(n),normalize(v))),2.6);gl_FragColor=vec4(c*1.3,f*.95);\n#include <colorspace_fragment>\n}' })
 const kulan = new THREE.SphereGeometry(1, 20, 14)
 /** Bjarmi yfir lið sem sjúkdómurinn leggst á. g segir hvenær hann byrjar og hve sterkur hann verður. */
 function Ljos({ p, r, g, efni: e, kast }: { p: P3; r: number; g: Partial<Record<Gerd, [number, number]>>; efni: THREE.Material; kast: () => number }) {
