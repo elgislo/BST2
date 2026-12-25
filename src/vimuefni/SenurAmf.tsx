@@ -18,7 +18,8 @@ const V3 = (p: P3) => new THREE.Vector3(...p)
 /* ---------- Hitinn: vöðvar framleiða varma sem kemst ekki út ---------- */
 const AEDAR = [-0.85, 0, 0.85].map((z, k) => new THREE.CatmullRomCurve3([[-3.7, 0.15, z], [-2.4, 0.55, z], [-1.2, 1.15 + 0.1 * k, z + 0.1], [0, 1.0, z], [1.2, 1.2, z - 0.1], [2.4, 0.6, z], [3.7, 0.2, z]].map((p) => V3(p as P3))))
 const lag = (y: number, h: number, alda: number) => { const g = new THREE.BoxGeometry(7.4, h, 3, 90, 6, 36), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, p.getY(i) + y + alda * (Math.sin(x * 2.3) * 0.5 + Math.sin(x * 1.1 + z * 2) * 0.5)) } g.computeVertexNormals(); return g }
-function Hiti({ st }: { st: number }) {
+/** `vid`: æðarnar haldast víðar, fyrir efni þar sem æðaherpingur er ekki staðfestur. */
+function Hiti({ st, vid }: { st: number; vid?: boolean }) {
   const mjor = useMjor(), v = useVaegi(st), W = () => [v.a.current, v.b.current, v.c.current], aedM = useRef<(THREE.Mesh | null)[]>([]), vodM = useRef<(THREE.MeshPhysicalMaterial | null)[]>([]), sk = useMemo(skifa, []), hudGler = useGler('#f0b49a', 0.6)
   const hud = useMemo(() => lag(1.95, 0.22, 0.07), []), fita = useMemo(() => lag(0.72, 2.1, 0.05), []), fitaE = useGler('#f3d28a', 0.35)
   const aedar = useMemo(() => AEDAR.map((c) => { const g = new THREE.TubeGeometry(c, 110, 0.25, 18); const m = new THREE.Vector3(); return breyting(g, [(p, i) => { c.getPointAt(Math.floor(i / 19) / 110, m); p.sub(m).multiplyScalar(0.3).add(m) }]) }), [])
@@ -26,20 +27,20 @@ function Hiti({ st }: { st: number }) {
   const thraedir = useMemo(() => Array.from({ length: 12 }, (_, k) => [0, 1].map((h) => { const g = new THREE.CylinderGeometry(0.29, 0.29, 3.7, 22, 44); g.rotateZ(Math.PI / 2); const p = g.attributes.position, brot = 0.5 * (slembi(k, 1) - 0.5), f = h ? 1 : -1; for (let i = 0; i < p.count; i++) { const x = p.getX(i) + f * 1.85, r = 1 + 0.045 * Math.sin(x * 16); p.setXYZ(i, x, p.getY(i) * r, p.getZ(i) * r) } g.computeVertexNormals(); return breyting(g, [(q) => { const d = Math.abs(q.x), t = Math.exp(-(d * d) / 0.5); q.x += f * (0.45 + 0.3 * slembi(k, 2)) * t + brot * t * f; q.y += 0.14 * t * Math.sin(q.z * 20 + k); q.z += 0.1 * t * Math.cos(q.y * 24) }]) })), [])
   const TH = (k: number): P3 => [0, -0.75 - 0.52 * Math.floor(k / 6) - 0.05 * (k % 2), -1.32 + 0.53 * (k % 6)]
   const tM = useRef<(THREE.Mesh | null)[]>([]), kaldur = useMemo(() => new THREE.Color('#a8433c'), []), heitur = useMemo(() => new THREE.Color('#ff6a2a'), []), grar = useMemo(() => new THREE.Color('#8a5a4a'), [])
-  useFrame((c) => { const w = W(), t = c.clock.elapsedTime; aedM.current.forEach((m) => form(m, 0, w[1] + 0.9 * w[2])); tM.current.forEach((m, i) => { if (!m) return; form(m, 0, w[2] * (0.75 + 0.25 * slembi(i >> 1, 3))); m.scale.y = m.scale.z = 1 + w[1] * 0.05 * Math.sin(t * 7 + (i >> 1)) }); vodM.current.forEach((m, i) => { if (m) { m.color.copy(kaldur).lerp(grar, w[2] * 0.6); m.emissive.copy(heitur); m.emissiveIntensity = 0.02 + 0.28 * w[1] * (0.7 + 0.3 * Math.sin(t * 7 + (i >> 1))) + 0.22 * w[2] } }) })
+  useFrame((c) => { const w = W(), t = c.clock.elapsedTime; aedM.current.forEach((m) => form(m, 0, vid ? 0 : w[1] + 0.9 * w[2])); tM.current.forEach((m, i) => { if (!m) return; form(m, 0, w[2] * (0.75 + 0.25 * slembi(i >> 1, 3))); m.scale.y = m.scale.z = 1 + w[1] * 0.05 * Math.sin(t * 7 + (i >> 1)) }); vodM.current.forEach((m, i) => { if (m) { m.color.copy(kaldur).lerp(grar, w[2] * 0.6); m.emissive.copy(heitur); m.emissiveIntensity = 0.02 + 0.28 * w[1] * (0.7 + 0.3 * Math.sin(t * 7 + (i >> 1))) + 0.22 * w[2] } }) })
   return (
     <group position={[mjor ? 0.1 : 0.85, mjor ? 0.1 : -0.35, 0]} rotation={[0.1, -0.32, 0]} scale={mjor ? 0.56 : 0.9}>
       <mesh geometry={fita} material={fitaE} renderOrder={5} raycast={() => null} /><mesh geometry={hud} material={hudGler} renderOrder={6} raycast={() => null} />
       {aedar.map((g, i) => <mesh key={i} geometry={g} ref={(m) => { aedM.current[i] = m }} raycast={() => null}><meshPhysicalMaterial color="#d8403a" roughness={0.45} clearcoat={0.4} envMapIntensity={0.35} transparent opacity={0.62} depthWrite={false} /></mesh>)}
       {thraedir.flatMap((h, k) => h.map((g, j) => <mesh key={`${k}-${j}`} geometry={g} position={TH(k)} ref={(m) => { tM.current[k * 2 + j] = m }} raycast={() => null}><meshPhysicalMaterial ref={(m) => { vodM.current[k * 2 + j] = m }} color="#a8433c" roughness={0.5} clearcoat={0.35} envMapIntensity={0.3} /></mesh>))}
-      <Agnir n={54} litur="#ff5a4e" ljos={0.15} f={(i, t, o) => { const w = W(); if (slembi(i, 4) > w[0] + 0.3 * w[1] + 0.3 * w[2]) return false; AEDAR[i % 3].getPointAt((slembi(i, 5) + t * 0.09) % 1, o.position); const m = w[0]; o.position.y += (slembi(i, 6) - 0.5) * 0.26 * m; o.rotation.set(t + i, i, 0); o.scale.setScalar(0.45 + 0.1 * m) }}><primitive object={sk} attach="geometry" /></Agnir>
+      <Agnir n={54} litur="#ff5a4e" ljos={0.15} f={(i, t, o) => { const w = W(); if (!vid && slembi(i, 4) > w[0] + 0.3 * w[1] + 0.3 * w[2]) return false; AEDAR[i % 3].getPointAt((slembi(i, 5) + t * 0.09) % 1, o.position); const m = vid ? 1 : w[0]; o.position.y += (slembi(i, 6) - 0.5) * 0.26 * m; o.rotation.set(t + i, i, 0); o.scale.setScalar(0.45 + 0.1 * m) }}><primitive object={sk} attach="geometry" /></Agnir>
       {/* Varmi. Venjulega sleppur hann út um húðina. Í vímu safnast hann fyrir. */}
       <Agnir n={150} litur="#ff9a3a" ljos={0.8} r={0.055} f={(i, t, o) => { const w = W(); if (slembi(i, 7) > 0.28 * w[0] + 0.75 * w[1] + w[2]) return false; const u = (slembi(i, 8) + t * 0.12) % 1, x = (slembi(i, 9) - 0.5) * 7, z = (slembi(i, 10) - 0.5) * 2.8, ut = lerp(-0.7, 3.6, u), inni = -0.9 + 2.55 * slembi(i, 11) + 0.18 * Math.sin(t * 2.2 + i); o.position.set(x + 0.12 * Math.sin(t * 1.7 + i), lerp(inni, ut, w[0]), z + 0.5); o.scale.setScalar(lerp(1, Math.min(1, u * 8, (1 - u) * 5), w[0])) }} />
       <Agnir n={26} litur="#9fdcff" ljos={0.25} f={(i, t, o) => { const w = W(); if (slembi(i, 12) > w[0] + 0.7 * w[1] + 0.12 * w[2]) return false; const u = (slembi(i, 13) + t * 0.12) % 1; o.position.set((slembi(i, 14) - 0.5) * 6.8, 2.1, (slembi(i, 15) - 0.3) * 2); o.scale.setScalar(0.14 * mjuk(0, 0.5, u) * (1 - mjuk(0.85, 1, u))) }}><sphereGeometry args={[1, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /></Agnir>
       {/* Myóglóbín lekur úr slitnum vöðva og upp í æðarnar. */}
       <Agnir n={90} litur="#8a3fd0" ljos={0.5} r={0.07} f={(i, t, o) => { if (slembi(i, 16) > v.c.current) return false; const u = (slembi(i, 17) + t * 0.1) % 1, x = (slembi(i, 18) - 0.5) * 1.6; if (u < 0.55) o.position.set(x, lerp(-0.6, 0.95, u / 0.55), 0.4 + (slembi(i, 19) - 0.5) * 2); else { AEDAR[i % 3].getPointAt(0.5 + (u - 0.55) * 1.08, m0); o.position.set(x * (1 - (u - 0.55) * 2.2) + (m0.x), m0.y, m0.z + 0.05) } o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 8)) }} />
-      <Merki position={[-2.2, 2.1, 1.3]} hlid={mjor ? 10 : -50} texti={['Varminn sleppur út', 'Varminn kemst ekki út', 'Líkaminn ofhitnar'][st]} flokkur={st ? 'lina fremst' : 'lina'} />
-      <Merki position={[2.2, 0.75, 1.2]} hlid={mjor ? 0 : 70} texti={['Víðar húðæðar', 'Æðarnar herpast', 'Æðarnar herpast'][st]} flokkur="lina" />
+      <Merki position={[-2.2, 2.1, 1.3]} hlid={mjor ? 10 : -50} texti={['Varminn sleppur út', vid ? 'Varminn hleðst upp' : 'Varminn kemst ekki út', 'Líkaminn ofhitnar'][st]} flokkur={st ? 'lina fremst' : 'lina'} />
+      <Merki position={[2.2, 0.75, 1.2]} hlid={mjor ? 0 : 70} texti={vid ? 'Húðæðar' : ['Víðar húðæðar', 'Æðarnar herpast', 'Æðarnar herpast'][st]} flokkur="lina" />
       <Merki position={[0.9, -1.1, 1.6]} hlid={mjor ? 20 : 120} texti={['Vöðvi í hvíld', 'Vöðvarnir vinna stöðugt', 'Vöðvaþræðir brotna niður'][st]} flokkur={st ? 'lina fremst' : 'lina'} />
     </group>
   )
@@ -124,6 +125,7 @@ function Tennur({ st }: { st: number }) {
 export const SENUR_AMF: Senulisti = {
   losun: { S: ({ st }) => <Losun st={st} m={DOPLOSUN} />, horn: { fra: [1, 0.9, 13.4], a: [0.7, 0.1, 0] } },
   hiti: { S: Hiti, horn: { fra: [1.2, 2.6, 13], a: [0.7, 0.1, 0] } },
+  hitiOf: { S: ({ st }) => <Hiti st={st} vid />, horn: { fra: [1.2, 2.6, 13], a: [0.7, 0.1, 0] } },
   hjartad: { S: Hjartad, horn: { fra: [0.9, 0.6, 13.2], a: [0.6, 0, 0] } },
   tennur: { S: Tennur, horn: { fra: [0.8, 0.2, 13], a: [0.6, 0, 0] } },
 }

@@ -14,10 +14,11 @@ import { SENUR_KAN } from './SenurKan'
 import { SENUR_KOK } from './SenurKok'
 import { SENUR_MD } from './SenurMd'
 import { SENUR_NIK } from './SenurNik'
+import { SENUR_OF } from './SenurOf'
 import { SENUR_OP } from './SenurOp'
 import { Skapur } from './Skapur'
 
-const SENUR = { ...SENUR_KOK, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF, ...SENUR_MD, ...SENUR_KAN }
+const SENUR = { ...SENUR_KOK, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF, ...SENUR_MD, ...SENUR_KAN, ...SENUR_OF }
 const HORN_MOT: Horn = { fra: [1.5, 2.4, 15], a: [0.2, 0.55, 0] }, HORN_FERJA: Horn = { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }, DOP = '#ff9ad0'
 const SPURN = EFNI.flatMap((e) => e.spurn)
 const LIKAMI = [['Líkaminn án efnisins', 'Smelltu á stað til að sjá hvernig hann vinnur þegar allt er eðlilegt.'], ['Efnið fer alls staðar', 'Merkin sýna hvað breytist. Smelltu á stað til að sjá af hverju.'], ['Skaðinn sem situr eftir', 'Þetta getur gerst eftir langvarandi neyslu. Smelltu á stað til að sjá af hverju.']]
@@ -67,14 +68,14 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
       horn = hornStodvar(y); sena = <Ferd key={L} lyf={L} stodvar={F} i={stod} onStod={setStod} />
       blad = <>
         <p className="stodvanumer">{y.n} · {stod + 1} af {F.length}</p><h2>{y.h}</h2><p className="meginmal">{y.x} <H b={y.b} r={y.r} /></p>
-        <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(L, f) }} />{f === 'virkt' ? e.virkt : 'Niðurbrotsefni'}</li>)}</ul>
+        <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(L, f) }} />{f === 'virkt' ? e.virkt : f === 'forlyf' ? 'Óvirkt forlyf' : 'Niðurbrotsefni'}</li>)}</ul>
         <div className="takkar afram">
           <button type="button" disabled={stod === 0} onClick={() => setStod(stod - 1)}>Til baka</button>
           {stod < F.length - 1 ? <button type="button" className="adal" onClick={() => setStod(stod + 1)}>Áfram: {F[stod + 1].n}</button> : <button type="button" className="adal" onClick={() => fara(i + 1)}>Næst: {T[i + 1]}</button>}
         </div>
         <div className="valkostir i-rod stodvar">{F.map((z, m) => <button key={z.id} type="button" aria-pressed={m === stod} onClick={() => setStod(m)}>{z.n}</button>)}</div>
       </>
-    } else if (s.g === 'mark') { horn = HORN_FERJA; sena = <Mark key={e.id} m={e.mark!} lyf={st > 0} /> }
+    } else if (s.g === 'mark') { horn = HORN_FERJA; sena = <Mark key={(v.mark ?? e.mark!).skra} m={v.mark ?? e.mark!} lyf={st > 0} /> }
     else if (s.g === 'mot') {
       sena = <Taugamot litur={DOP} ahrif={1} brottnam="upptaka" hindrad={st > 0} keyrsla={k} />
       blad = <>{blad}<div className="takkar"><button type="button" onClick={() => setK(k + 1)}>Senda boð aftur</button></div></>
@@ -108,7 +109,7 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
       {i < T.length - 1 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {T[i + 1]}</button> : <button type="button" className="adal" onClick={() => opna(PROF)}>Prófa mig</button>}
     </div></>
     // Valið birtist aðeins þar sem vörurnar eru raunverulega ólíkar.
-    const hop = hopar(e, s.t, st, v.ferd[stod]?.id), nafn = (h: number[]) => h.map((j, n) => (n ? e.vorur[j].n.toLowerCase() : e.vorur[j].n)).join(' og ')
+    const hop = hopar(e, s.t, st, v.ferd[stod]?.id), nafn = (h: number[]) => h.map((j, n) => { const m = e.vorur[j].n, skst = /^\p{Lu}{2}/u.test(m); return (n && !skst ? m.toLowerCase() : m) + (n < h.length - 2 ? ', ' : n === h.length - 2 ? ' og ' : '') }).join('')
     if (hop.length > 1) blad = <><Val n={hop.map((h) => ({ id: String(h[0]), n: nafn(h) }))} valid={String(hop.find((h) => h.includes(vara))![0])} velja={(id) => { const j = +id; setVara(j); setVal(null); setStod(Math.max(0, e.vorur[j].ferd.findIndex((y) => y.id === v.ferd[stod]?.id))) }} heiti="Vara" />{blad}</>
     else if (hop[0].length < e.vorur.length && s.g !== 'ferd') blad = <><p className="stodvanumer">{nafn(hop[0])}</p>{blad}</>
   }

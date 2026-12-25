@@ -7,10 +7,11 @@ import { kannabis } from './efni/kannabis'
 import { kokain } from './efni/kokain'
 import { mdma } from './efni/mdma'
 import { nikotin } from './efni/nikotin'
+import { ofskynjun } from './efni/ofskynjun'
 import { opioidar } from './efni/opioidar'
 
-export const EFNI: Efni[] = [nikotin, afengi, kokain, amfetamin, mdma, opioidar, kannabis]
-export const FLOKKAR: Record<Flokkur, string> = { orvandi: 'Örvandi', roandi: 'Róandi', opioidar: 'Ópíóíðar', kannabis: 'Kannabis' }
+export const EFNI: Efni[] = [nikotin, afengi, kokain, amfetamin, mdma, opioidar, kannabis, ofskynjun]
+export const FLOKKAR: Record<Flokkur, string> = { orvandi: 'Örvandi', roandi: 'Róandi', opioidar: 'Ópíóíðar', kannabis: 'Kannabis', skynjun: 'Breyta skynjun' }
 export const lykill = (e: Efni, v: number, hluti = '') => `vima-${e.id}-${e.vorur[v].id}${hluti}`
 /** Heiti allra skrefa efnisins í réttri röð, líka þeirra sem aðeins ein vara á. */
 export const SKREF: Record<string, string[]> = Object.fromEntries(EFNI.map((e) => {

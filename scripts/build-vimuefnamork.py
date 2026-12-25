@@ -46,3 +46,11 @@ if vill('kannabis'):
     print('9ERX', telja(A), '8GHV', telja(B)); er = lambda a: a[1] == 'A1H66'
     r = 'R'; V = [a for a in A if a[2] == r and a[5]]; W = leggja(V, [a for a in B if a[2] == 'D' and a[5]]); Q_, t = kabsch(X(V), X(W)); A = med(A, X(A) @ Q_ + t)
     gera('kannabis', [a for a in A if (a[2] == r and a[5]) or er(a)], er, hyrn=24000, fram=0.4, fylgja=gprot(A, 'A', 'BC'))
+if vill('lsd'):
+    # Serótónínviðtaki 5-HT2A úr mönnum með G-próteini, 6WHA. Lega í himnu úr OPM. LSD er mælt í sama viðtaka í 6WGT og er lagt á sinn stað með því að fella viðtakana saman.
+    B = upp(lesa('opm_6wha.pdb')); V = [a for a in B if a[2] == 'A' and a[5] and 70 <= int(a[3]) <= 410]; A = [a for a in lesa('6WGT.pdb') if a[2] == 'A' and ((a[5] and 70 <= int(a[3]) <= 410) or a[1] == '7LD')]
+    L = [a for a in leggja(A, V) if a[1] == '7LD']; print('7LD', len(L), 'næst próteini', min(np.linalg.norm(X(V) - x, axis=1).min() for x in X(L)))
+    gera('lsd', V + L, lambda a: a[1] == '7LD', hyrn=24000, fram=0.4, fylgja=gprot(B, 'B', 'CD'))
+if vill('salvia'):
+    # Kappa-ópíóíðviðtaki úr mönnum með efni sem er smíðað úr salvinoríni (momSalB) og G-próteini, 8DZP. Lega í himnu úr OPM.
+    A = upp(lesa('opm_8dzp.pdb')); print('U99', sum(a[1] == 'U99' for a in A)); gera('salvia', [a for a in A if a[2] == 'A' and (a[5] or a[1] == 'U99')], lambda a: a[1] == 'U99', hyrn=24000, fram=0.4, fylgja=gprot(A, 'B', 'CD'))
