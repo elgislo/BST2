@@ -767,3 +767,30 @@ if vill('alginat'):
     # Súrefnið í O1 er sameiginlegt með O4 á næstu einingu og er því sleppt nema á endanum
     hv = [j for j in range(13 * N) if not (j % 13 == O1 and j // 13 < N - 1)]; nr = {j: n for n, j in enumerate(hv)}; g = lambda Z, y0: {'a': [[E[j % 13][0], *((Z[j] - [0, y0, 0]) * k).round(3).tolist()] for j in hv], 't': [(nr[a], nr[b]) for a, b in tg]}
     json.dump({'a': g(A, -v[1] / 2), 'b': g(B, v[1] / 2), 'bil': round(v[1] * k, 3), 'ca': [[round(q * k, 3) for q in z] for z in ca]}, open('src/data/mork/alginat.json', 'w'), separators=(',', ':'))
+if vill('mpro'):
+    # Aðalpróteasi SARS-CoV-2, tvíliða með nirmatrelvíri (7SI9). Peptíðið sem ensímið klippir er úr 7N89, lagt ofan á eftir próteininu. Kvosin snýr að áhorfanda og peptíðið liggur lárétt.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    A = [a for a in cif('7SI9a.cif') if a[1] != 'HOH']; L = [a for a in A if a[1] == '4WI' and a[2] == 'A']; e1, e2 = [a for a in A if a[5] and a[2] == 'A'], [a for a in A if a[5] and a[2] == 'A-2']; print(len(e1), len(e2), len(L), sorted({a[2] for a in A}))
+    B = [a for a in cif('7N89a.cif') if a[1] != 'HOH']; ca = lambda M, k: {int(a[3]): np.array(a[6]) for a in M if a[0] == 'CA' and a[5] and a[2] == k}; ref = ca(e1, 'A'); best = None
+    for k in 'AB':
+        q = ca(B, k); r = sorted(set(q) & set(ref)); R, t = kabsch(np.array([q[i] for i in r]), np.array([ref[i] for i in r])); B2 = med(B, X(B) @ R + t)
+        for p in 'CD':
+            P = [a for a in B2 if a[2] == p and a[5]]; d = float(np.linalg.norm(X(P).mean(0) - X(L).mean(0))); e = float(np.sqrt((np.linalg.norm(np.array([q[i] for i in r]) @ R + t - np.array([ref[i] for i in r]), axis=1) ** 2).mean()))
+            if best is None or d < best[0]: best = (d, P, k, p, round(e, 2))
+    P = best[1]; print('PEPTÍÐ', best[0], best[2:], [(a[3], a[1]) for a in P if a[0] == 'CA'])
+    Y = X(e1 + e2); l = X(L).mean(0); pc = np.array([a[6] for a in P if a[0] == 'CA']); x0 = pc[-1] - pc[0]; x0 /= np.linalg.norm(x0); best = None
+    for i in range(1500):
+        y = 1 - (2 * i + 1) / 1500; r = math.sqrt(1 - y * y); z = np.array([r * math.cos(i * 2.39996), y, r * math.sin(i * 2.39996)]); H = X(L + P); v = 0
+        for h in H: d = Y - h; fr = d @ z; v += ((fr > 3) & (np.linalg.norm(d - fr[:, None] * z, axis=1) < 4)).sum()
+        v = v / len(H) + 6 * abs(x0 @ z)
+        if best is None or v < best[0]: best = (float(v), z)
+    z = best[1]; x = x0 - (x0 @ z) * z; x /= np.linalg.norm(x); M = np.array([x, np.cross(z, x), z]).T; g = lambda V: (np.array(V) - l) @ M; print('SÝN', best, 'HELFT 2', g(X(e2)).mean(0).round(), 'ALLT', g(Y).min(0).round(), g(Y).max(0).round())
+    f = lambda N: med(N, g(X(N))); yfirbord('mark', f(e1), 22000, h=1.0, sig=1.6); yfirbord('helft', f(e2), 14000, h=1.2, sig=2.0)
+    cys = [a for a in e1 if a[3] == 145 and a[0] == 'SG'][0]; his = [a for a in e1 if a[3] == 41 and a[0] == 'NE2'][0]; print('CYS-LYF', round(float(np.linalg.norm(X(L) - np.array(cys[6]), axis=1).min()), 2))
+    nr = sorted({int(a[3]) for a in P}); q = [a for a in P if a[1] == 'GLN']; k = int(q[0][3]); print('RÖÐ', nr, 'klippt á eftir', k)
+    pep = {'fyrir': sameind(f([a for a in P if int(a[3]) <= k])), 'eftir': sameind(f([a for a in P if int(a[3]) > k]))}
+    ut = {'lyf': sameind(f(L)), **pep, 'ca': (g(pc) * S).round(3).tolist(), 'cys': (g([cys[6]])[0] * S).round(3).tolist(), 'his': (g([his[6]])[0] * S).round(3).tolist()}; json.dump(ut, open('src/data/mork/mpro.json', 'w'), separators=(',', ':')); print('CA', ut['ca'], 'CYS', ut['cys'], 'HIS', ut['his']); vista(os.path.abspath('likon/mark-mpro.glb'))
+if vill('cyp3a4'):
+    # Lifrarensímið CYP3A4 með rítónavíri (3NXU). Tíasólhringur lyfsins situr á járninu í hem-hópnum.
+    A = [a for a in lesa('3NXU.cif') if a[1] not in ('HOH', 'DMS')]; pr = [a for a in A if a[5] and a[2] == 'A']; m = X(pr).mean(0); n = lambda c: min({a[2] for a in A if a[1] == c}, key=lambda k: np.linalg.norm(X([a for a in A if a[2] == k and a[1] == c]).mean(0) - m)); r, h = n('RIT'), n('HEM'); H = [a for a in A if a[2] == h and a[1] == 'HEM']; L = [a for a in A if a[2] == r and a[1] == 'RIT']; fe = [a for a in H if a[0] == 'FE'][0]; print('Fe-lyf', round(float(np.linalg.norm(X(L) - np.array(fe[6]), axis=1).min()), 2))
+    gera('cyp3a4', pr + L, lambda a: a[1] == 'RIT', himna=False, fram=0.6, fylgja={'heme': H})
