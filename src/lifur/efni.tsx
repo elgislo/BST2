@@ -3,6 +3,7 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useNet, type P3 } from '../sjukdomar/Senur'
 import { vefjaefni, type Vefjagerd } from '../svid/vefur'
+import { Undirsidur } from '../svid/Haus'
 
 /** Það sem allir flipar kaflans fá frá Lifur.tsx og setja beint á Leiksvid. */
 export interface Rammi { titill: string; heim: () => void; hamir: [string, string][]; ham: string; onHam: (h: string) => void }
@@ -50,7 +51,11 @@ export function ror(p: P3[], r: number, n = 60, hl = 10) {
   for (let i = 0; i < u.count; i++) u.setX(i, (u.getX(i) * l) / 10)
   return g
 }
-export const Takkar = <T extends string>({ kostir, gildi, velja, merki }: { kostir: [T, string][]; gildi: T | null; velja: (v: T) => void; merki: string }) => <div className="valkostir i-rod" role="group" aria-label={merki}>{kostir.map(([k, t]) => <button key={k} type="button" aria-pressed={k === gildi} onClick={() => velja(k)}>{t}</button>)}</div>
+/** Val í spjaldinu. Heiti það „Sýn“ eru þetta undirsíður og þá birtist það í röðinni neðst á skjánum. */
+export const Takkar = <T extends string>({ kostir, gildi, velja, merki }: { kostir: [T, string][]; gildi: T | null; velja: (v: T) => void; merki: string }) => {
+  const rod = <div className="valkostir i-rod" role="group" aria-label={merki}>{kostir.map(([k, t]) => <button key={k} type="button" aria-pressed={k === gildi} onClick={() => velja(k)}>{t}</button>)}</div>
+  return /^Sýn( |$)/.test(merki) ? <Undirsidur>{rod}</Undirsidur> : rod
+}
 export const Sledi = ({ n, v, set, min = 0, max = 1, step = 0.01, gildi }: { n: string; v: number; set: (v: number) => void; min?: number; max?: number; step?: number; gildi?: string }) => <div className="styrkur"><label><span>{n}{gildi ? `: ${gildi}` : ''}</span><input type="range" min={min} max={max} step={step} value={v} onChange={(e) => set(+e.target.value)} aria-valuetext={gildi} /></label></div>
 /** Undirsýn úr slóðinni: #/lifur/flipi/undirsyn */
 export const undirslod = <T extends string>(til: readonly T[], sjalf: T, n = 3): T => { const u = location.hash.split('/')[n] as T; return til.includes(u) ? u : sjalf }

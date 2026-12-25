@@ -68,7 +68,7 @@ export default function Andadu({ ramma }: { ramma: Rammi }) {
       <Maelar merki={[['Loft á mínútu', '#8fd4ff'], ['Þar af í blöðrur', '#7fe0b0']]} f={() => [[min / 12000, `${L1(min)} L`], [virk / 12000, `${L1(virk)} L`]]} />
       <Mal className="smatt">Prófaðu mynstrin þrjú. Þau hreyfa öll 6 lítra á mínútu en skila mjög mismiklu í blöðrurnar. <H b="Gu 471, 472" /></Mal></>,
   }
-  return <Leiksvid {...ramma} lykill={syn + (syn === 'rum' ? bil : '')} nidri={syn === 'thryst' ? <Thrystirit /> : <Ondunarrit bil={B?.bil} />} blad={<><Takkar merki="Hluti" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{T[syn]}</>}>
+  return <Leiksvid {...ramma} lykill={syn + (syn === 'rum' ? bil : '')} nidri={syn === 'thryst' ? <Thrystirit /> : <Ondunarrit bil={B?.bil} />} blad={<><Takkar merki="Sýn" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{T[syn]}</>}>
     <Strigi horn={BR} hlidrun={0.1} ljomi={0.3} lysing="Brjóstkassi sem andar"><Suspense fallback={null}><Brjost rif={0.34} lunga={syn === 'dautt' ? 0.45 : 0.9} gler={syn === 'dautt'} nofn={!MJO && syn === 'thryst'} /></Suspense></Strigi>
   </Leiksvid>
 }

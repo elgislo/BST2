@@ -6,18 +6,19 @@ import { Ljomi, SKERPA } from '../hjarta/Ljomi'
 import { Blad, useFellt, useSimavidmot } from './Blad'
 import { Kastljos } from './kastljos'
 import { Hradastilling, HR, Klukkan, rauntimi } from './hradi'
-import { autt, SimaBlad, Simastillingar, Synaval, useNytt, useSnerting } from './Simi'
+import { autt, SimaBlad, Simastillingar, useNytt, useSnerting } from './Simi'
 import { Hledsla } from './Hledsla'
+import { Haus, Undirrod } from './Haus'
 
 export type V3 = [number, number, number]
 export interface Horn { fra: V3; a: V3 }
 
-/** Rammi utan um kafla: titill, texti til vinstri, sýnir neðst. Enginn skrunvegur. */
+/** Rammi utan um kafla: titill og ☰ Efni efst, texti til vinstri og undirsíður neðst. Enginn skrunvegur. */
 export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, blad, lykill, stillingar, nidri, simablad, children }: {
   /** Eigið spjald kaflans í síma, í stað línunnar sem má draga upp. */ simablad?: ReactNode
   titill: string; heim: () => void; hamir: [T, string][]; ham: T; onHam: (h: T) => void; blad: ReactNode; lykill: string; stillingar?: ReactNode; nidri?: ReactNode; children: ReactNode
 }) {
-  const [inn, setInn] = useState(false), rot = useRef<HTMLDivElement>(null)
+  const [inn, setInn] = useState(false), [rod, setRod] = useState<HTMLElement | null>(null), rot = useRef<HTMLDivElement>(null)
   const ny = useNytt(), Spjald = ny ? SimaBlad : Blad
   useSimavidmot(rot, `${ham} ${lykill}`)
   useSnerting(rot, ny)
@@ -30,15 +31,12 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
   return (
     <div className={`leiksvid ${ny ? 's-ny' : ''}`} ref={rot}>
       <div className={`svidsmynd ${inn ? 'inn' : ''}`}>{children}</div>
-      <Hledsla /><Hradastilling stutt={ny} />{ny && <Simastillingar />}
-      <header className="topp"><button type="button" onClick={heim}><span aria-hidden="true">←</span> Líkaminn</button><h1 className={titill.length > 9 ? 'langt' : ''}>{titill}</h1></header>
-      {ny && simablad ? simablad : <Spjald lykill={lykill} prof={hamir.find(([h]) => h === ham)?.[1] === 'Prófa mig'}>{blad}</Spjald>}
+      <Hledsla />{ny ? <Simastillingar /> : <Hradastilling />}
+      <Haus titill={titill} heim={heim} hamir={hamir} ham={ham} onHam={onHam} />
+      {ny && simablad ? simablad : <Spjald lykill={lykill} prof={hamir.find(([h]) => h === ham)?.[1] === 'Prófa mig'}><Undirrod value={rod}>{blad}</Undirrod></Spjald>}
       <Kastljos lykill={`${ham} ${lykill}`} />
       {stillingar && <aside className="stillingar">{stillingar}</aside>}
-      <footer className="botn">
-        {nidri}
-        {hamir.length > 1 && ny ? <Synaval hamir={hamir} ham={ham} onHam={onHam} /> : hamir.length > 1 && <div className="hamir" role="group" aria-label="Sýn">{hamir.map(([h, t]) => <button key={h} type="button" aria-pressed={h === ham} onClick={() => onHam(h)}>{t}</button>)}</div>}
-      </footer>
+      <footer className="botn">{nidri}<div className="undirrod" ref={setRod} /></footer>
     </div>
   )
 }

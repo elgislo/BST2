@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent as RPointer, type ReactNode, type RefObject } from 'react'
 import { setjaFellt, useFellt } from './Blad'
-import { Hradaval } from './hradi'
+import { useLoka } from './Haus'
+import { Hradaval, HR, useHradi } from './hradi'
 import './simi-ny.css'
 
 /** Símaútlit kaflanna. Líkanið fær skjáinn, spjaldið er ein lína sem má draga upp
@@ -104,17 +105,6 @@ export function SimaBlad({ lykill, prof = false, children }: { lykill: string; /
   )
 }
 
-/** Lokar opnum lista þegar smellt er utan við hann eða ýtt á Escape, sem fer þá ekki út úr kaflanum. */
-function useLoka(opid: boolean, e: RefObject<HTMLElement | null>, loka: () => void) {
-  useEffect(() => {
-    if (!opid) return
-    const p = (x: PointerEvent) => { if (!e.current?.contains(x.target as Node)) loka() }
-    const k = (x: KeyboardEvent) => { if (x.key === 'Escape') { x.stopImmediatePropagation(); loka(); e.current?.querySelector('button')?.focus() } }
-    addEventListener('pointerdown', p, true); addEventListener('keydown', k, true)
-    return () => { removeEventListener('pointerdown', p, true); removeEventListener('keydown', k, true) }
-  }, [opid])
-}
-
 /** Takkar og spjald dofna á meðan líkaninu er snúið eða það stækkað. */
 export function useSnerting(rot: RefObject<HTMLDivElement | null>, virkt: boolean) {
   useEffect(() => {
@@ -129,25 +119,14 @@ export function useSnerting(rot: RefObject<HTMLDivElement | null>, virkt: boolea
   }, [virkt])
 }
 
-/** Sýnir kaflans þegar skref eða val tekur neðstu röðina: einn takki með nafni sýnarinnar sem opnar listann. */
-export function Synaval<T extends string>({ hamir, ham, onHam }: { hamir: [T, string][]; ham: T; onHam: (h: T) => void }) {
-  const [opid, setOpid] = useState(false), e = useRef<HTMLDivElement>(null)
-  useLoka(opid, e, () => setOpid(false))
-  return (
-    <div className={`s-synir ${opid ? 'opid' : ''}`} ref={e}>
-      <button type="button" className="s-synitakki" aria-expanded={opid} aria-label={`Skipta um sýn, núna ${hamir.find(([h]) => h === ham)?.[1] ?? ''}`} onClick={() => setOpid(!opid)}><span>{hamir.find(([h]) => h === ham)?.[1]}</span><i aria-hidden="true">▴</i></button>
-      <div className="hamir" role="group" aria-label="Sýn">{hamir.map(([h, t]) => <button key={h} type="button" aria-pressed={h === ham} onClick={() => { setOpid(false); onHam(h) }}>{t}</button>)}</div>
-    </div>
-  )
-}
-
 /** Allar stillingar kaflans undir einum takka. */
 export function Simastillingar({ children }: { children?: ReactNode }) {
   const [opid, setOpid] = useState(false), e = useRef<HTMLDivElement>(null)
+  useHradi()
   useLoka(opid, e, () => setOpid(false))
   return (
     <div className="s-still" ref={e}>
-      <button type="button" aria-label="Stillingar" aria-expanded={opid} onClick={() => setOpid(!opid)}>
+      <button type="button" className={HR.stopp ? 's-stopp' : ''} aria-label={HR.stopp ? 'Stillingar, hreyfingin er stöðvuð' : 'Stillingar'} aria-expanded={opid} onClick={() => setOpid(!opid)}>
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M3 6h7M15 6h2M3 14h2M10 14h7" /><circle cx="12.5" cy="6" r="2.3" /><circle cx="7.5" cy="14" r="2.3" /></svg>
       </button>
       {opid && <div className="s-spjald" role="group" aria-label="Stillingar"><Hradaval />{children}</div>}

@@ -76,8 +76,8 @@
 @media (max-width: 760px) { .blad { max-height: 56vh; overflow-y: auto; } .hormonaval { max-height: none; } .maelistikur { grid-template-columns: 1fr 1fr; } .flipar { flex-wrap: nowrap; overflow-x: auto; } .graf { height: 96px; } }
 @media (min-width: 761px) {
   .topp { top: 22px; gap: 10px; } .topp h1, .topp h1.langt { font-size: clamp(34px, min(4.6vw, 8vh), 64px); }
-  .blad { top: calc(74px + clamp(34px, min(4.6vw, 8vh), 64px)); bottom: 84px; transform: none; align-content: safe center; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #7a4450 transparent; pointer-events: none; width: min(360px, 31vw); padding: 4px 10px 4px 4px; margin-left: -4px; } .blad > * { pointer-events: auto; }
-  .leiksvid:has(.timalina) .blad { bottom: 150px; } .leiksvid:has(.rit) .blad { bottom: 176px; } .leiksvid:has(.rit.skrubb) .blad { bottom: 214px; }
+  .blad { top: calc(74px + clamp(34px, min(4.6vw, 8vh), 64px)); bottom: 32px; transform: none; align-content: safe center; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #7a4450 transparent; pointer-events: none; width: min(360px, 31vw); padding: 4px 10px 4px 4px; margin-left: -4px; } .blad > * { pointer-events: auto; }
+  .leiksvid:has(.timalina) .blad { bottom: 106px; } .leiksvid:has(.rit) .blad { bottom: 124px; } .leiksvid:has(.rit.skrubb) .blad { bottom: 162px; }
 }
 @media (min-width: 761px) { .svidsmynd::after { background: linear-gradient(90deg, rgba(8,3,6,.94) 0, rgba(8,3,6,.86) min(370px, 30vw), rgba(8,3,6,.4) min(450px, 36vw), transparent min(560px, 44vw)), linear-gradient(0deg, rgba(8,3,6,.8) 0, transparent 20%); } }
 .svidsmynd { isolation: isolate; }
@@ -87,7 +87,7 @@
 .nuna { display: grid; gap: 6px; } .nuna p { display: grid; gap: 1px; padding: 7px 0 7px 12px; border-left: 3px solid rgba(255,225,215,.16); opacity: .42; transition: opacity .12s; } .nuna b { font-size: 16px; } .nuna span { font: 15px/1.35 var(--texti); color: #f3dcd6; } .nuna .virkt { opacity: 1; border-color: var(--c); } .nuna .virkt b { color: var(--c); }
 .leidarkort { display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; } .leidarkort li { display: flex; align-items: center; --c: #4f8dff; } .leidarkort .rautt { --c: #ff5a55; } .leidarkort .skipti { --c: #b478e0; } .leidarkort li + li::before { content: ''; width: 18px; height: 3px; background: var(--c); }
 .leidarkort button { padding: 8px 13px; font-size: 14px; border-color: var(--c); border-width: 2px; background: rgba(16,7,12,.85); white-space: nowrap; } .leiksvid .leidarkort button[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: #140509; font-weight: 700; }
-@media (min-width: 761px) { .leiksvid:has(.leidarkort) .blad { bottom: 136px; } }
+@media (min-width: 761px) { .leiksvid:has(.leidarkort) .blad { bottom: 84px; } }
 @media (max-width: 760px) { .leidarkort { justify-content: start; overflow-x: auto; padding: 0 16px; scrollbar-width: none; } .leidarkort li { flex: none; } .nuna p:not(.virkt) { display: none; } }
 @media (max-width: 760px) { .leiksvid:has(.leidarkort) .blad { max-height: 44vh; } }
 .valkostir.i-rod { display: flex; flex-wrap: wrap; gap: 6px; } .valkostir.i-rod button { padding: 8px 13px; }
@@ -97,7 +97,7 @@
 .doppa { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; } .leiksvid .dauft { opacity: .45; }
 .heimildarlina { position: absolute; right: 32px; bottom: 30px; margin: 0; font-size: 13px; color: #a98e8a; } .heimildarlina a { color: #ffb7a6; } @media (max-width: 760px) { .heimildarlina { display: none; } }
 .ferilgraf { width: 100%; overflow: visible; } .ferilgraf text { fill: #d9bcb6; font: 13px var(--titill); } .ferilgraf .as { fill: none; stroke: #8d6f6c; stroke-width: 1.5; } .ferilgraf .brot { fill: none; stroke: #8d6f6c; stroke-dasharray: 4 5; } .ferilgraf .lina { fill: none; stroke: #ff9ac8; stroke-width: 3.5; } .ferilgraf circle { fill: #ffc45a; }
-.rit.ha { height: 118px; } @media (min-width: 761px) { .leiksvid:has(.rit.ha) .blad { bottom: 200px; } .heimildarlina { bottom: 78px !important; } } @media (max-width: 760px) { .rit.ha { height: 60px; } }
+.rit.ha { height: 118px; } @media (min-width: 761px) { .leiksvid:has(.rit.ha) .blad { bottom: 148px; } .heimildarlina { bottom: 78px !important; } } @media (max-width: 760px) { .rit.ha { height: 60px; } }
 .kynfrumur { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .kynfrumur button { padding: 3px; border-radius: 50%; line-height: 0; } .kynfrumur button[aria-pressed='true'] { background: #ffc45a; } .kynfrumur.sma { gap: 4px; margin-top: 16px; }
 .berasaman { border-collapse: collapse; font: 500 15px/1.35 var(--titill); margin: 6px 0 12px; } .berasaman th, .berasaman td { padding: 7px 14px 7px 0; text-align: left; border-bottom: 1px solid rgba(255,225,215,.16); } .berasaman tbody th { color: #d9bdb6; font-weight: 500; } .berasaman thead th { color: #ffc45a; }
 .timalina.meiosa button { font-size: 13px; padding-left: 0; padding-right: 0; overflow: hidden; } @media (max-width: 760px) { .timalina.meiosa button { font-size: 10px; } }
@@ -132,7 +132,7 @@
 .leiksvid .stillingar label input[type='checkbox'] { width: auto; margin: 0; }
 
 .dagarit { justify-self: end; width: min(1000px, 66vw); height: 176px; overflow: visible; cursor: ew-resize; touch-action: none; } .dagarit path { fill: none; stroke-width: 2.6; } .dagarit path[fill] { fill: #c8303c; } .dagarit text { font: 600 13px var(--titill); fill: #d9bcb6; } .dagarit .dagur { font-weight: 500; font-size: 12px; }
-@media (min-width: 761px) { .leiksvid:has(.dagarit) .blad { bottom: 90px; } } @media (max-width: 760px) { .dagarit { width: 100%; height: 88px; padding: 0 10px; box-sizing: border-box; } }
+@media (min-width: 761px) { .leiksvid:has(.dagarit) .blad { bottom: 40px; } } @media (max-width: 760px) { .dagarit { width: 100%; height: 88px; padding: 0 10px; box-sizing: border-box; } }
 label.styrkur input { width: 100%; }
 .maelar.thett { grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; gap: 14px; } .maelar.thett div { display: block; padding: 0; border: 0; } .maelar.thett span { display: block; font-size: 13px; color: #d9bcb6; } .maelar.thett b { font-size: 21px; color: #fff; }
 /* Upprifjun */
@@ -194,14 +194,14 @@ label.styrkur input { width: 100%; }
 .thrystirit .throun line { stroke: rgba(253,238,233,.14); vector-effect: non-scaling-stroke; } .thrystirit .throun path { fill: none; vector-effect: non-scaling-stroke; } .thrystirit .nu { stroke: #ff6b5f; stroke-width: 2.6; stroke-linejoin: round; } .thrystirit .edli { stroke: rgba(253,238,233,.55); stroke-width: 1.4; stroke-dasharray: 5 5; } .thrystirit .reitur { fill: rgba(255,225,215,.07); } .thrystirit .stadur { fill: #fdeee9; }
 .thrystirit .tala { position: absolute; transform: translateY(50%); padding-left: 4px; font-size: 12px; color: rgba(253,238,233,.8); font-variant-numeric: normal; pointer-events: none; text-shadow: 0 0 4px #100a18, 0 0 4px #100a18; } .thrystirit .tala.haegri { transform: translate(-100%, 0); padding: 0 4px 4px 0; }
 .thrystirit .as { display: grid; grid-template-columns: repeat(5, 1fr); } .thrystirit .as button { min-height: 0; height: 26px; padding: 4px 2px; border: 0; border-radius: 0 0 8px 8px; background: none; color: rgba(253,238,233,.72); font: 500 13px/1.3 var(--titill); } .thrystirit .as button[aria-pressed='true'] { background: rgba(255,225,215,.07); color: #fff; font-weight: 700; }
-@media (min-width: 761px) { .leiksvid:has(.thrystirit) .blad { bottom: 90px; } }
+@media (min-width: 761px) { .leiksvid:has(.thrystirit) .blad { bottom: 40px; } }
 @media (max-width: 760px) { .leiksvid:has(.thrystirit) .blad .aedaval { display: none; } .thrystirit { width: 100%; padding: 0 10px; box-sizing: border-box; } .thrystirit .maelir { display: none; } .thrystirit .throun > svg { height: 72px; } .thrystirit .skyr em, .thrystirit .tala { display: none; } .thrystirit .as button { font-size: 11px; height: 44px; padding: 2px 0; align-content: start; } }
 /* Merki sem bíður eftir smelli */
 .svidsmynd .merki.puls { background: #ffc45a; color: #3a1d00; animation: merkjapuls 1.85s ease-in-out infinite; } @keyframes merkjapuls { 50% { box-shadow: 0 0 0 7px rgba(255,196,90,.28); } } @media (prefers-reduced-motion: reduce) { .svidsmynd .merki.puls { animation: none; box-shadow: 0 0 0 4px rgba(255,196,90,.28); } }
 /* Frumulíffærin neðst í Frumunni, flokkuð eftir hlutverki */
 .hlutaval { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; max-width: min(1180px, calc(100vw - 64px)); pointer-events: auto; }
 .hlutaval span { display: block; margin: 0 0 5px 3px; font: 600 12.5px/1 var(--titill); color: #ffb9a2; } .hlutaval p { display: flex; gap: 5px; margin: 0; } .hlutaval button { min-height: 32px; padding: 4px 11px; font-size: 13.5px; white-space: nowrap; }
-@media (min-width: 761px) { .leiksvid:has(.hlutaval) .blad { bottom: 160px; } }
+@media (min-width: 761px) { .leiksvid:has(.hlutaval) .blad { bottom: 136px; } }
 @media (max-width: 760px) { .hlutaval { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; gap: 5px; padding: 0 16px; box-sizing: border-box; scrollbar-width: none; } .hlutaval span { display: none; } .hlutaval div { flex: none; } .hlutaval button { min-height: 44px; } }
 
 /* Uppsetning sem app */

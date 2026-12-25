@@ -1,17 +1,14 @@
 /* Símaútlit kaflanna, sjá Simi.tsx. Allt er undir .s-ny og hefur því engin áhrif í tölvu. */
-.leiksvid.s-ny .topp, .leiksvid.s-ny .hradi, .leiksvid.s-ny .s-still, .leiksvid.s-ny .botn, .leiksvid.s-ny .s-blad { transition: opacity .2s; }
-.leiksvid.s-ny[data-snert] :is(.topp, .hradi, .s-still, .botn, .s-blad) { opacity: 0; pointer-events: none; }
+.leiksvid.s-ny .topp, .leiksvid.s-ny .s-still, .leiksvid.s-ny .botn, .leiksvid.s-ny .s-blad { transition: opacity .2s; }
+.leiksvid.s-ny[data-snert] :is(.topp, .s-still, .botn, .s-blad) { opacity: 0; pointer-events: none; }
 .leiksvid.s-ny[data-snert] .svidsmynd::after { opacity: 0; }
 .leiksvid.s-ny .svidsmynd::after { background: linear-gradient(0deg, rgba(8,3,6,.8) 0, transparent 22%); transition: opacity .2s; }
 
-/* Ein lína efst */
-.leiksvid.s-ny:not(.heimili) .topp h1, .leiksvid.s-ny:not(.heimili) .topp h1.langt { max-width: calc(100vw - 186px); }
 /* Ábendingin er rétt ofan við línuna en ekki ofan á líkaninu. */
 .leiksvid.s-ny:has(.s-blad) .nafnabending { top: auto; bottom: calc(var(--botn, 56px) + 90px); } .leiksvid.s-ny:has(.s-blad:not(.s-lina)) .nafnabending { display: none; }
-.leiksvid.s-ny .hradi { right: 68px; }
 .s-still { position: absolute; right: 16px; top: 12px; z-index: 5; }
 .leiksvid.s-ny .s-still > button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
-.leiksvid.s-ny .s-still > button[aria-expanded='true'] { background: #fdeee9; color: #3a0f18; }
+.leiksvid.s-ny .s-still > button.s-stopp { background: #ffc45a; color: #3a1d00; } .leiksvid.s-ny .s-still > button[aria-expanded='true'] { background: #fdeee9; color: #3a0f18; }
 .s-spjald { position: absolute; right: 0; top: 52px; width: min(290px, calc(100vw - 32px)); box-sizing: border-box; display: grid; gap: 14px; padding: 16px; border-radius: 18px; border: 1px solid rgba(255,225,215,.22); background: rgba(36,17,26,.97); }
 .s-reitur { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; font: 600 15px/1.2 var(--titill); }
 .s-reitur > input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; accent-color: #e8463f; }
@@ -39,13 +36,3 @@
 .leiksvid.s-ny .s-leid .leidarkort { flex: 1; min-width: 0; padding-left: 0; }
 .leiksvid.s-ny .rit:not(.ha) { height: 58px; } .leiksvid.s-ny .rit:not(.ha, .skrubb) { height: 76px; }
 .leiksvid.s-ny .skyrkort { bottom: calc(var(--botn, 56px) + 8px); }
-
-/* Sýnirnar: röð neðst, en einn takki sem opnar lista ef skref eða annað val er þar fyrir. */
-.s-synitakki { display: none; } .s-synir { min-width: 0; }
-.leiksvid.s-ny .botn:has(> .leidarkort, > .skrefalisti, > .hlutaval) { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
-.botn:has(> .leidarkort, > .skrefalisti, > .hlutaval) .s-synir { grid-row: 1; grid-column: 1; padding-left: 10px; }
-.botn:has(> .leidarkort, > .skrefalisti, > .hlutaval) > :not(.s-synir) { grid-column: 2; }
-.botn:not(:has(.s-synir)) > :is(.leidarkort, .skrefalisti, .hlutaval) { grid-column: 1 / -1 !important; }
-.leiksvid.s-ny .botn:has(> .leidarkort, > .skrefalisti, > .hlutaval) .s-synitakki { display: flex; align-items: center; gap: 6px; max-width: 34vw; min-height: 40px; padding: 6px 12px; background: #fdeee9; color: #3a0f18; font-weight: 600; } .s-synitakki span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .s-synitakki i { font-style: normal; font-size: 11px; }
-.leiksvid.s-ny .botn:has(> .leidarkort, > .skrefalisti, > .hlutaval) .s-synir .hamir { display: none; }
-.leiksvid.s-ny .botn:has(> .leidarkort, > .skrefalisti, > .hlutaval) .s-synir.opid .hamir { display: flex; flex-wrap: wrap; position: absolute; left: 10px; right: 10px; bottom: calc(100% + 8px); z-index: 6; max-height: 50vh; overflow-y: auto; mask-image: none; padding: 14px; border-radius: 18px; border: 1px solid rgba(255,225,215,.22); background: rgba(36,17,26,.98); }

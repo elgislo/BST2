@@ -14,7 +14,7 @@
 .leiksvid .gerdatimi button { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; padding: 3px 10px 3px 0; border: 0; border-radius: 9px; background: rgba(16, 7, 12, .55); color: inherit; }
 .leiksvid .gerdatimi button[aria-pressed='true'] { background: rgba(255, 225, 215, .17); color: #fff; box-shadow: inset 3px 0 0 var(--c); }
 .gerdatimi b { text-align: center; } .gerdatimi span { position: relative; height: 16px; margin-left: 10px; } .gerdatimi span i { position: absolute; top: 2px; height: 12px; border-radius: 6px; background: var(--c); opacity: .75; } .gerdatimi span i.dauft { opacity: .35; } .gerdatimi [aria-pressed='true'] span i { opacity: 1; } .gerdatimi [aria-pressed='true'] span i.dauft { opacity: .5; } .gerdatimi em { font: 500 13px/16px var(--titill); color: #e9d0c9; position: absolute; left: 0; }
-@media (min-width: 761px) { .leiksvid:has(.ofntimi) .blad, .leiksvid:has(.gerdatimi) .blad { bottom: 90px; } }
+@media (min-width: 761px) { .leiksvid:has(.ofntimi) .blad, .leiksvid:has(.gerdatimi) .blad { bottom: 40px; } }
 @media (max-width: 760px) {
   .ofntimi, .gerdatimi { width: 100%; box-sizing: border-box; padding: 0 16px; } .ofntimi { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .ofntimi > button { display: none; } .ofnstika { height: 46px; } .ofnstika .n1 { top: 8px; } .ofnstika .n2 { top: 16px; left: 72%; } .ofnstika .n0 { top: 18px; } .ofnstika > span { font-size: 12px; } .ofntimi output { font-size: 14px; }
   .ofnkvardi i { font-size: 11px; } .ofntimi .ofnkvardi i:nth-child(4), .gerdatimi .ofnkvardi i:nth-child(2), .gerdatimi .ofnkvardi i:nth-child(4), .gerdatimi .ofnkvardi i:nth-child(6) { display: none; } .gerdatimi { gap: 1px; padding-top: 6px; padding-bottom: 24px; } .leiksvid .gerdatimi button { min-height: 0; height: 21px; padding: 0 10px 0 0; }
@@ -28,7 +28,7 @@
 .blad .samtafla { display: none; }
 .ofnkedja { display: flex; justify-content: center; justify-self: end; width: min(980px, 64vw); margin: 0; padding: 0; list-style: none; font: 600 14px/1.2 var(--titill); color: #d9bcb6; } .ofnkedja li { display: flex; align-items: center; padding: 8px 12px; border-radius: 99px; background: rgba(16, 7, 12, .85); box-shadow: inset 0 0 0 1.5px rgba(255, 225, 215, .22); white-space: nowrap; } .ofnkedja li + li { margin-left: 18px; position: relative; } .ofnkedja li + li::before { content: ''; position: absolute; right: 100%; width: 18px; height: 1.5px; background: rgba(255, 225, 215, .35); }
 .ofnkedja .mark { color: #fff; box-shadow: inset 0 0 0 2px #ff5fa8; } .ofnkedja .hitt { background: #ff5fa8; color: #2a0616; box-shadow: none; }
-@media (min-width: 761px) { .leiksvid:has(.ofnkedja) .blad { bottom: 136px; } }
+@media (min-width: 761px) { .leiksvid:has(.ofnkedja) .blad { bottom: 84px; } }
 @media (max-width: 760px) {
   .botn .samtafla { display: none; } .blad .samtafla { display: block; width: 100%; padding: 0; background: none; } .blad .samtafla table { font-size: 13px; } .samtafla thead td, .samtafla tbody th { width: 26%; } .samtafla td, .samtafla th { overflow-wrap: anywhere; hyphens: auto; } .samtafla th, .samtafla td { padding-right: 8px; }
   .leiksvid:has(.blad .samtafla) .blad { max-height: 46vh; }
