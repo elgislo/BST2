@@ -139,4 +139,10 @@ export default [
   w('Netjubólga', 'netjubólga, netjubólgu, netjubólgan, netjubólguna, netjubólgunni', 'Bráð bakteríusýking í húð. Hún þarf meðferð.', undefined, ['fot_netjubolga']),
   w('Coxsackie-veira', 'coxsackie-veira, coxsackie-veiru, coxsackie-veirur, coxsackie-veirum', 'Veira af gerð A eða B sem er þekkt fyrir að geta sýkt hjartavöðvann.', 'Ro 401'),
   w('Segulómun', 'segulómun, segulómunin, segulómunar', 'Myndataka með sterku segulsviði í stað röntgengeisla. Hún sýnir mjúka vefi vel.', 'Gr 8'),
+  w('KRAS', 'KRAS-genið, KRAS', 'Gen fyrir prótein sem flytur vaxtarboð inn í frumuna. Þegar það er stökkbreytt slokknar boðið ekki og fruman heldur áfram að skipta sér.', 'Ro 179'),
+  w('CD20', 'CD20', 'Prótein á yfirborði B-frumna. Það er notað til að þekkja þær í sýni og sem skotmark fyrir mótefni.', 'Ro 206–207'),
+  w('Reed-Sternberg-fruma', 'risafrum:va, reed-sternberg-frumur, reed-sternberg-fruma', 'Mjög stór fruma, oft með tvo spegilkjarna. Hún einkennir Hodgkin-eitilkrabbamein og er komin af B-frumu.', 'Ro 440–441'),
+  w('HLA-B27', 'HLA-B27', 'Ein útgáfa af vefjaflokkasameind sem sýnir T-frumum búta úr próteinum. Hún eykur líkur á hryggikt en flestir með hana veikjast aldrei.', 'Ro 123', ['hrg_yfir']),
+  w('Festa', 'festunum, festum, festur, festurnar', 'Staðurinn þar sem liðband eða sin gengur inn í bein.', undefined, ['hrg_festa']),
+  w('Hodgkin-eitilkrabbamein', 'Hodgkin', 'Eitilkrabbamein með fáum risafrumum innan um margar heilar frumur. Það fer frá einum eitli í þann næsta.', 'Ro 440'),
 ]
