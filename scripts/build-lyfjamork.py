@@ -590,3 +590,34 @@ if vill('vatpasi'):
     a3 = [a for a in A if a[2] in 'ABCDEF']; print('A3B3', X(a3).mean(0).round(1), 'kassi', X(A).min(0).round(), X(A).max(0).round())
     yfirbord('stator', st, 26000, h=1.6, sig=2.4, sker=1.0); yfirbord('snudur', rot, 16000, h=1.6, sig=2.4)
     vista(os.path.abspath('likon/mark-vatpasi.glb'))
+if vill('glucl'):
+    # Klóríðgöng úr þráðormi: opin með ívermektíni og glútamati (3RIF), lokuð (4TNV). Þrjár af fimm einingum, svo sjáist inn í gatið. Hver eining er tveir stífir hlutar sem hreyfast milli mynda. Lega í himnu: OPM.
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 20
+    A = [a for a in upp(pdb('opm_3rif.pdb')) if a[2] in 'ABCDE' and a[1] not in ('HOH', 'DUM')]; B = [a for a in upp(pdb('opm_4tnv.pdb')) if a[2] in 'ABCDE' and a[5]]
+    pa = lambda M: {(a[2], int(a[3])): a[6] for a in M if a[0] == 'CA' and a[5]}
+    p, q = pa(A), pa(B); best = None
+    for d in (1, -1):
+        for s in range(5):
+            kort = {c: 'ABCDE'[(s + d * i) % 5] for i, c in enumerate('ABCDE')}; k = [x for x in p if (kort[x[0]], x[1]) in q]; P = np.array([q[(kort[x[0]], x[1])] for x in k]); Q = np.array([p[x] for x in k]); R, t = kabsch(P, Q); e = float(np.sqrt(((P @ R + t - Q) ** 2).sum(1).mean()))
+            if best is None or e < best[0]: best = (e, kort, R, t)
+    e, kort, R, t = best; print('OPIÐ Á LOKAÐ rmsd', round(e, 2)); q = {k: v @ R + t for k, v in q.items()}
+    pr = [a for a in A if a[5] and not (a[1] == 'GLU' and False)]; prk = {(a[2], a[3]) for a in A if a[0] == 'CA' and a[5]}
+    ivm = [a for a in A if a[1] == 'IVM']; m = X([a for a in pr if a[0] == 'CA']).mean(0); m[1] = 0
+    midj = {c: X([a for a in pr if a[2] == c and a[0] == 'CA']).mean(0) - m for c in 'ABCDE'}; horn = {c: math.degrees(math.atan2(v[2], v[0])) % 360 for c, v in midj.items()}; print('HORN', {k: round(v) for k, v in horn.items()})
+    # Snúið þannig að tvær einingar séu fremst (z > 0) og teknar burt
+    rod = sorted('ABCDE', key=lambda c: horn[c]); g = math.radians(horn[rod[0]] - 54); f = lambda M: snua(med(M, X(M) - m), g); fv = lambda v: X(snua(med([ivm[0]], np.array([v - m])), g))[0]
+    pr, iv = f(pr), f(ivm); mz = {c: X([a for a in pr if a[2] == c]).mean(0) for c in 'ABCDE'}; aftur = sorted('ABCDE', key=lambda c: mz[c][2])[:3]; aftur.sort(key=lambda c: mz[c][0]); print('AFTARI', aftur, {c: mz[c].round(1).tolist() for c in 'ABCDE'})
+    ut = {'ein': []}
+    for i, c in enumerate(aftur):
+        for h, (r0, r1) in {'u': (-9, 210), 'n': (210, 999)}.items():
+            M = [a for a in pr if a[2] == c and r0 <= int(a[3]) <= r1]; yfirbord(f'{h}{i}', M, 6000, h=1.1, sig=2.2)
+            k = [x for x in p if x[0] == c and r0 <= x[1] <= r1 and (kort[c], x[1]) in q]; P = np.array([fv(p[x]) for x in k]); Q = np.array([fv(q[(kort[c], x[1])]) for x in k]); cc = P.mean(0); R, t = kabsch(P - cc, Q - cc); an = math.acos(max(-1, min(1, (np.trace(R) - 1) / 2))); ax = np.array([R[1][2] - R[2][1], R[2][0] - R[0][2], R[0][1] - R[1][0]]) / (2 * math.sin(an) or 1)
+            print(h, c, 'horn', round(math.degrees(an), 1), 't', t.round(1), 'rmsd', round(float(np.sqrt((((P - cc) @ R + t - (Q - cc)) ** 2).sum(1).mean())), 2)); ut['ein'].append({'n': f'{h}{i}', 'c': (cc * S).round(3).tolist(), 'as': ax.round(4).tolist(), 'horn': round(an, 4), 't': (t * S).round(4).tolist()})
+    hop = {}
+    for a in iv: hop.setdefault((a[2], a[3]), []).append(a)
+    glu = {}
+    for a in f([a for a in A if not a[5]]): 
+        if a[1] == 'GLU': glu.setdefault((a[2], a[3]), []).append(a)
+    print('IVM', {k: (len(v), X(v).mean(0).round(1).tolist()) for k, v in hop.items()}); print('GLU', {k: (len(v), X(v).mean(0).round(1).tolist()) for k, v in glu.items()})
+    json.dump({**ut, 'ivm': [sameind(v) for v in hop.values()], 'glu': [sameind(v) for v in glu.values()]}, open('src/data/mork/glucl.json', 'w'), separators=(',', ':'))
+    vista(os.path.abspath('likon/mark-glucl.glb'))
