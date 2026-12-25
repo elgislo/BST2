@@ -24,7 +24,7 @@ export default [
   w('Teikn Trendelenburgs', 'teikn Trendelenburgs, Trendelenburg', 'Grindin sígur þeim megin sem fóturinn er á lofti. Það bendir til að rassvöðvarnir hinum megin séu máttlausir.', 'TG 138'),
   w('Holhandartaug', 'holhandartaug, holhandartaugin, holhandartaugina, holhandartauginni, holhandartaugarinnar', 'Taug til axlarvöðvans. Hún vefst um hálsinn á upphandleggsbeininu (n. axillaris).', 'TG 123'),
   w('Geislabeinstaug', 'geislabeinstaug, geislabeinstaugin, geislabeinstaugina, geislabeinstauginni, geislabeinstaugarinnar', 'Taug til allra vöðva sem rétta olnboga, úlnlið og fingur (n. radialis).', 'TG 123–124'),
-  w('Miðtaug', 'miðtaug, miðtaugin, miðtaugina, miðtauginni, miðtaugarinnar', 'Taug sem kreppir fingurna og stýrir þumalbungunni. Hún fer í gegnum göngin í úlnliðnum (n. medianus).', 'TG 125–127'),
+  w('Miðtaug', 'miðtaug, miðtaugin, miðtaugina, miðtauginni, miðtaugarinnar', 'Taug sem kreppir fingurna og stýrir þumalbungunni. Hún fer í gegnum göngin í úlnliðnum (n. medianus).', 'TG 125–127', undefined, ['Miðtaugin']),
   w('Ölnartaug', 'ölnartaug, ölnartaugin, ölnartaugina, ölnartauginni, ölnartaugarinnar', 'Taug til litlu vöðvanna í hendinni. Hún liggur grunnt aftan við olnbogann (n. ulnaris).', 'TG 127–128'),
   w('Settaug', 'settaug, settaugin, settaugina, settauginni, settaugarinnar', 'Þykkasta taug líkamans. Hún fer aftan á lærinu og klofnar ofan við hnéð (n. ischiadicus).', 'TG 158'),
   w('Sköflungstaug', 'sköflungstaug, sköflungstaugin, sköflungstaugina, sköflungstauginni, sköflungstaugarinnar', 'Grein settaugar til kálfans og iljarinnar (n. tibialis).', 'TG 159'),
