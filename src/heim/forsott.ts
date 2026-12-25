@@ -6,6 +6,7 @@ export const SAEKJA: Record<string, Kafli> = {
   bris: () => import('../bris/Brisid'),
   lifur: () => import('../lifur/Lifur'),
   magi: () => import('../magi/Maginn'),
+  tharmar: () => import('../tharmar/Tharmarnir'),
   hjarta: () => import('../hjarta/Hjarta'),
   blodras: () => import('../blodras/Blodras'),
   himna: () => import('../fruman/Himna'),
@@ -47,7 +48,7 @@ export const SAEKJA: Record<string, Kafli> = {
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
 const LIKON: Record<string, string[]> = {
   grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'], heilkenni: ['heili'],
-  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], magi: ['atlas', 'likami', 'heili', 'ondun', 'stod-heim', 'mark-omeprazol'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], ofnaemi: ['ofnaemi', 'sjuk', 'vefjakubbar'], fruman: ['fruma'], vefir: ['vefjakubbar'],
+  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], magi: ['atlas', 'likami', 'heili', 'ondun', 'stod-heim', 'mark-omeprazol'], tharmar: ['likami', 'tharmar'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], ofnaemi: ['ofnaemi', 'sjuk', 'vefjakubbar'], fruman: ['fruma'], vefir: ['vefjakubbar'],
   'stod-kraftur': ['stod-armur'],
   'stod-beinvefur': ['stod-bein'],
   'stod-beinvoxtur': ['stod-bein'],

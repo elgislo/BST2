@@ -22,8 +22,9 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'jafnvaegi', nafn: 'Jafnvægið', x: 'Raskaðu blóðþrýstingi og sýrustigi og sjáðu líkamann svara', hluti: [] },
   ] },
   { hopur: 'Melting, nýru og æxlun', k: [
-    { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['smatharmar', 'ristill'] },
+    { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['magi', 'smatharmar', 'ristill'] },
     { slod: 'magi', nafn: 'Maginn', x: 'Flettu veggnum í lög, hnoðaðu matinn og stýrðu portverðinum', hluti: ['magi'], leit: 'magi magasýra saltsýra pepsín gastrín histamín slímhúð portvörður ropi uppköst ógleði b12 innri þáttur ecl' },
+    { slod: 'tharmar', nafn: 'Þarmarnir', x: 'Rektu garnirnar upp, eltu sykurinn inn í blóðið og hittu bakteríurnar', hluti: ['smatharmar', 'ristill'], leit: 'smáþarmar ristill skeifugörn ásgörn dausgörn botnlangi endaþarmur totur örtotur frásog hægðir hægðatregða niðurgangur kólera þarmaflóra bakteríur trefjar sglt hengi' },
     { slod: 'ensim', nafn: 'Ensím', x: 'Gefðu raunverulegum ensímum að borða', hluti: ['smatharmar'] },
     { slod: 'bris', nafn: 'Brisið og blóðsykurinn', x: 'Brissafi, gall, insúlín, glúkagon og sykursýki', hluti: ['bris'], leit: 'blóðsykur insúlín glúkagon briseyja beta-fruma' },
     { slod: 'lifur', nafn: 'Lifrin', x: 'Vertu lifrin, leystu gulumál og skerðu burt geira sem vaxa aftur', hluti: ['lifur'], leit: 'lifur gall gallblaðra gallsteinar gula bilirúbín afeitrun skorpulifur portæð glýkógen' },
@@ -74,4 +75,4 @@ export const SLOD_SVAEDIS: Record<string, string> = {
   hofudkupa: 'stod-beinvoxtur', hryggur: 'stod-beinagrind', brjostkassi: 'stod-beinagrind', mjadmagrind: 'stod-beinagrind', axlargrind: 'stod-lidir', armleggir: 'stod-lidir', hendur: 'stod-lidir', laerleggir: 'stod-beinvefur', fotleggir: 'stod-beinvoxtur', faetur: 'stod-beinagrind',
   v_oxl: 'stod-kraftur', v_upphandleggur: 'stod-kraftur', v_framhandleggur: 'stod-kraftur',
 }
-export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'sogaedar', milta: 'sogaedar', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'aexlun', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'magi', smatharmar: 'melting', ristill: 'melting', lifur: 'lifur' }
+export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'sogaedar', milta: 'sogaedar', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'aexlun', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'magi', smatharmar: 'tharmar', ristill: 'tharmar', lifur: 'lifur' }

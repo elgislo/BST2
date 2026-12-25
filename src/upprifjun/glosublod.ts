@@ -140,6 +140,16 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 767, 768', '**Sýra** og **fita** í skeifugörn hægja á tæmingunni, meðal annars með hormóninu **CCK**.'),
     p('RD 395–397', '**Slím** og **bíkarbónat** halda sýrustiginu við frumurnar nálægt 6 til 7. **Prostaglandín** styrkja þá vörn.'),
   ], ru: p('Gu 777, 778', '**Veggfrumur** (parietal) losa sýru. **Höfuðfrumur** (chief) losa pepsínógen. Nöfnunum er oft ruglað saman.') },
+  { k: 'tharmar', kj: 'Smáþarmarnir taka næringuna upp um risastórt yfirborð. Ristillinn sýgur upp vatn og hýsir bakteríurnar.', p: [
+    p('Gu 793, 794', '**Hringfellingar** (×3), **totur** (×10) og **örtotur** (×20) stækka yfirborðið allt að þúsundfalt.'),
+    p('Gu 794–796', '**Natríumdælan** heldur natríum lágu í frumunni. Þess vegna fer það inn og tekur **glúkósa** og amínósýrur með. **Frúktósi** fer sjálfur.'),
+    p('Gu 797, 798', 'Sykrur og amínósýrur fara í **portæðina**. Fita fer sem **kýlómíkrón** í **vessaæð** totunnar.'),
+    p('Al 706–708', '**Stofnfrumur** neðst í kirtlunum endurnýja þekjuna á **þremur til sex dögum**. **Paneth-frumur** verja botninn.'),
+    p('Gu 768', '**Hnoðun** blandar maukinu en **þarmabylgjur** ýta því áfram. Ferðin um smáþarmana tekur **3 til 5 tíma**.'),
+    p('Gu 770, 771', '**Stórar færslur** í ristlinum koma **1 til 3 sinnum á dag**, oftast eftir morgunmat.'),
+    p('Gu 771', '**Innri** hringvöðvinn er sléttur og ósjálfráður. Sá **ytri** er rákóttur og lýtur viljanum.'),
+    p('Ja 520, 521', 'Bakteríur búa til **stuttar fitusýrur** úr trefjum. Sýklalyf geta gefið **C. difficile** pláss.'),
+  ], ru: p('Gu 795, 796', 'Kólera **opnar klóríðgöng** í kirtlunum. Upptakan með glúkósa á totunum virkar áfram, þess vegna hjálpar **sykur með salti**.') },
   { k: 'lifur', kj: 'Allt blóð frá þörmunum fer fyrst í gegnum lifrina. Hún geymir, breytir, hreinsar og sendir svo áfram.', p: [
     p('Gu 838', 'Um 1350 ml af blóði fara í gegn á mínútu: 1050 ml úr **portæðinni** og 300 ml úr **lifrarslagæðinni**.'),
     p('Gu 839, 840', '**Kupffer-frumur** éta bakteríur úr þörmunum. **Lifrarfrumur** búa til um **90%** af próteinum blóðvökvans og breyta ammóníaki í **þvagefni**.'),
