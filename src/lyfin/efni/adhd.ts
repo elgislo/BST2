@@ -22,10 +22,10 @@ const hvot = (med: Texti): Braut => ({
   an: { h: 'Umbun gefur drifkraft', x: 'Önnur dópamínbraut úr miðheila fer í accumbens-kjarnann. Hún tengist hvöt: hvað dregur þig áfram og hvað þér finnst þess virði að gera.', r: ['engert'] },
 })
 const vaka = (med: Texti): Braut => ({
-  id: 'vaka', n: 'Vaka', litur: NORLIT, efni: 'Noradrenalín', upp: { p: LC, n: 'Locus coeruleus' }, hlutar: ['ennisblad', 'hvirfilblad', 'hreyfiborkur', 'skynborkur'], med,
+  id: 'vaka', n: 'Vaka', litur: NORLIT, efni: 'Noradrenalín', upp: { p: LC, n: 'Blákjarni' }, hlutar: ['ennisblad', 'hvirfilblad', 'hreyfiborkur', 'skynborkur'], med,
   leidir: [[LC, [0.08, 6.92, -0.1], [0.13, 7.0, 0.2], [0.18, 7.1, 0.6]], [LC, [0.09, 6.98, -0.12], [0.18, 7.3, 0.2], [0.24, 7.6, 0.25]], [LC, [0.09, 7, -0.2], [0.2, 7.35, -0.2], [0.26, 7.65, -0.25]], [LC, [0.09, 6.95, -0.3], [0.2, 7.2, -0.55], [0.24, 7.4, -0.75]], [LC, [0.12, 6.72, -0.35], [0.2, 6.68, -0.5]]],
   mark: [{ p: [0.2, 7.12, 0.6], r: [0.12, 0.2, 0.1] }, { p: [0.25, 7.6, 0.22], r: [0.12, 0.08, 0.16], n: 'Nær allur heilinn', hl: 40 }, { p: [0.26, 7.63, -0.25], r: [0.12, 0.08, 0.16] }, { p: [0.24, 7.36, -0.74], r: [0.12, 0.16, 0.1] }, { p: [0.2, 6.68, -0.52], r: [0.12, 0.1, 0.1] }],
-  an: { h: 'Kveikt á árvekninni', x: 'Lítill kjarni í heilastofni, locus coeruleus, sendir noradrenalín um nær allan heilann. Noradrenalín á þátt í að vekja þig. Í tilraunum á músum réð virkni kjarnans því hvort þær vöknuðu eða sofnuðu.', b: '234', r: ['carter'] },
+  an: { h: 'Kveikt á árvekninni', x: 'Lítill kjarni í heilastofni, blákjarni (locus coeruleus), sendir noradrenalín um nær allan heilann. Noradrenalín á þátt í að vekja þig. Í tilraunum á músum réð virkni kjarnans því hvort þær vöknuðu eða sofnuðu.', b: '234', r: ['carter'] },
 })
 export const adhd = (c: boolean) => [
   einb({ h: 'Skýrari boð í framheilanum', x: `${c ? 'Lyfið lokar ferjunum, svo dópamín og noradrenalín hækka' : 'Lyfið losar dópamín og noradrenalín, svo bæði hækka'} í framheilaberkinum. Hóflegt magn styrkir athyglina. Of mikið magn hefur öfug áhrif og truflar hana.`, r: ['arnsten', c ? 'hannestad' : 'childress'] }),

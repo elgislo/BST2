@@ -22,7 +22,7 @@ const SKREF: { t: string; h: string; x: string; b: string }[] = [
   { t: 'Próteinið', h: 'Fruman býr til þýróglóbúlín', x: 'Frymisnet og Golgi búa til stórt prótein og losa það í holið. Í því eru um 70 týrósín, amínósýran sem hormónin verða til úr.', b: 'Gu 908' },
   { t: 'Joðbinding', h: 'Joð sest á próteinið', x: 'Peroxíðasi við holið hleður joðið með hjálp vetnisperoxíðs. Þá binst það týrósíni. Eitt joð gerir MIT og tvö gera DIT.', b: 'Gu 908, 909' },
   { t: 'Pörun', h: 'Tvö týrósín verða að einu hormóni', x: 'DIT og DIT verða T4 með fjórum joðum. MIT og DIT verða T3 með þremur. Hormónin sitja áfram föst á próteininu.', b: 'Gu 909' },
-  { t: 'Upptaka', h: 'Fruman gleypir dropa af kolloidi', x: 'Totur teygja sig út í holið og loka utan um dropa. Leysikorn renna saman við þá og klippa hormónin laus.', b: 'Gu 909' },
+  { t: 'Upptaka', h: 'Fruman gleypir dropa af skjaldkvoðu', x: 'Totur teygja sig út í holið og loka utan um dropa. Leysikorn renna saman við þá og klippa hormónin laus.', b: 'Gu 909' },
   { t: 'Út í blóð', h: 'T4 og T3 fara út í blóðið', x: 'Um 93% af því sem losnar er T4 og 7% T3. Þrír fjórðu af joðuðu týrósínunum urðu aldrei hormón. Joðið af þeim er notað aftur.', b: 'Gu 909' },
 ]
 /** Tveir sexhringir hlið við hlið eins og í T3 og T4. */
@@ -92,7 +92,7 @@ function Senan({ s, lok }: { s: Skref; lok: Lokun }) {
     {lok === 'ptu' && <mesh position={[-0.02, 4.3, Z + 0.32]}><icosahedronGeometry args={[0.24, 1]} /><meshPhysicalMaterial color={LOK} emissive={LOK} emissiveIntensity={0.5} roughness={0.35} /></mesh>}
     {(!MJO || s === 0) && <Merki position={[-1.35, -3.6, 1]} hlid={-80} texti="Natríum-joð-ferja" flokkur="lina" />}{(!MJO || s === 1) && <Merki position={[-0.72, 4.05, 1]} hlid={-110} texti="Pendrín" flokkur="lina" />}
     {(!MJO || s === 3) && <Merki position={[0.18, 4.1, 1]} hlid={s >= 5 ? 175 : 130} texti="Peroxíðasi" flokkur="lina" />}{s >= 2 && !(MJO && s === 6) && <Merki position={[1.9, 6.7, 1]} hlid={90} texti="Þýróglóbúlín" flokkur="lina" />}
-    {!MJO && <><Merki position={[1.4, -3.6, 1]} hlid={110} texti="Saltdæla" flokkur="lina" /><Merki position={[0, 7.75, 0.4]} texti="Kolloid" flokkur="daufur" /><Merki position={[4.6, -5.4, 0]} texti="Háræð" flokkur="daufur" />{s >= 5 && <Merki position={[1.2, 1.9, 1]} hlid={120} texti="Leysikorn" flokkur="lina" />}</>}
+    {!MJO && <><Merki position={[1.4, -3.6, 1]} hlid={110} texti="Saltdæla" flokkur="lina" /><Merki position={[0, 7.75, 0.4]} texti="Skjaldkvoða" flokkur="daufur" /><Merki position={[4.6, -5.4, 0]} texti="Háræð" flokkur="daufur" />{s >= 5 && <Merki position={[1.2, 1.9, 1]} hlid={120} texti="Leysikorn" flokkur="lina" />}</>}
   </group>
 }
 /** Þegar joðið binst og hormónin parast færist myndavélin að holinu. */
@@ -106,6 +106,6 @@ export default function Hormonid({ ramma }: { ramma: Rammi }) {
     <Takkar merki="Hindrun" kostir={[['opid', 'Engin hindrun'], ['dæla', 'Loka ferjunni'], ['ptu', 'Loka peroxíðasanum']]} gildi={lok} velja={(x) => { setL(x); if (x === 'ptu' && s < 3) setS(3); if (x === 'dæla') setS(4) }} />
     {lok !== 'opid' && <Mal className="smatt">Þegar T3 og T4 vantar hækkar TSH og kirtillinn stækkar. <H b="Gu 915" /></Mal>}
     <ul className="lykill i-rod">{([['Joð', JOD], ['Natríum', NA], ['Kalíum', K], ['Þýróglóbúlín', TG]] as const).map(([n, c]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul></>}>
-    <Strigi horn={HORN(s)} hlidrun={0.12} min={4} max={60} ljomi={0.22} lysing="Fruma í skjaldkirtli, skorin eftir endilöngu, með kolloid ofan við og háræð neðan við"><Suspense fallback={null}><Senan s={s} lok={lok} /></Suspense></Strigi>
+    <Strigi horn={HORN(s)} hlidrun={0.12} min={4} max={60} ljomi={0.22} lysing="Fruma í skjaldkirtli, skorin eftir endilöngu, með skjaldkvoðu ofan við og háræð neðan við"><Suspense fallback={null}><Senan s={s} lok={lok} /></Suspense></Strigi>
   </Leiksvid>
 }

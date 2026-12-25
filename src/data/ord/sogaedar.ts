@@ -15,4 +15,5 @@ export default [
   w('Mjólkursogæð', 'mjólkursogæð:kv, miðsogæð:kv', 'Sogæð inni í þarmatotu. Hún tekur við fitunni úr fæðunni.', 'Gu 793'),
   w('Kjúlus', 'kjúlus, kjúlusinn', 'Vessi frá þörmunum eftir fituríka máltíð. Fitan gerir hann mjólkurlitan.', 'Gu 819'),
   w('Stigsmat', 'stigsmat:hk', 'Mat á því hve langt krabbamein hefur dreift sér.', 'Ro 208'),
+  w('Vessaþró', 'vessaþró, vessaþróin, vessaþróna, vessaþrónni, vessaþróar, vessaþróarinnar', 'Víkkun neðst á brjóstrásinni. Þar safnast vessi frá neðri hluta líkamans. Fræðiheitið er cisterna chyli.', 'Gu 186; Gr 227'),
 ]

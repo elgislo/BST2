@@ -21,7 +21,7 @@ export const POR: Par[] = [
     ['Skiptingar', 'Ein', 'Tvær'], ['Dótturfrumur', 'Tvær', 'Fjórar'], ['Litningar', '46, eins og í móðurfrumu', '23, helmingur'], ['Erfðaefnið', 'Eins í þeim öllum', 'Ólíkt á milli þeirra'], ['Tilgangur', 'Vöxtur og viðgerð', 'Myndun kynfrumna']] },
   { id: 'sykur', n: 'Sykursýki', a: 'Tegund 1', b: 'Tegund 2', ath: 'Í tegund 1 (5–10%) vantar insúlínið. Í tegund 2 (90–95%) hlusta vefirnir illa á það.', bls: 'Gu 951, 952', r: [
     ['Orsök', 'Beta-frumur eyðast og hætta að mynda insúlín', 'Vefir verða ónæmir fyrir insúlíni'], ['Byrjar', 'Oftast í bernsku eða unglingsárum', 'Oftast eftir þrítugt eða seinna'], ['Algengi', 'Um 5 til 10% tilfella', 'Um 90 til 95% tilfella'], ['Meðferð', 'Insúlín alla ævi', 'Mataræði, hreyfing og lyf']] },
-  { id: 'sviti', n: 'Svitakirtlar', a: 'Eccrine', b: 'Apocrine', ath: 'Annar kælir líkamann. Hinn vaknar við kynþroska.', bls: '99, 100', r: [
+  { id: 'sviti', n: 'Svitakirtlar', a: 'Kælikirtlar (eccrine)', b: 'Lyktarkirtlar (apocrine)', ath: 'Annar kælir líkamann. Hinn vaknar við kynþroska.', bls: '99, 100', r: [
     ['Hvar', 'Nær alls staðar, mest á enni, lófum og iljum', 'Handarkrikar og nári'], ['Opnast', 'Beint á yfirborð húðar', 'Í hársekk'], ['Byrjar', 'Skömmu eftir fæðingu', 'Við kynþroska'], ['Kæling', 'Kælir líkamann með uppgufun', 'Tekur ekki þátt í kælingu']] },
   { id: 'ofngerd', n: 'Ofnæmisgerðir', a: 'Gerð I', b: 'Gerð IV', ath: 'Mótefnin bíða tilbúin á mastfrumunum. T-frumurnar þurfa fyrst að berast á staðinn.', bls: 'Ja 613, 614, 630–633; Ro 110–113, 118, 119', r: [
     ['Hvað bregst', 'IgE á mastfrumum', 'T-frumur, engin mótefni'], ['Kemur fram', 'Á 5 til 30 mínútum', 'Á 1 til 3 dögum'], ['Helsta boðefnið', 'Histamín', 'Frumuboðefni sem kalla á stórætur'], ['Dæmi', 'Frjókornaofnæmi', 'Snertiofnæmi fyrir nikkeli']] },
@@ -116,6 +116,7 @@ export const ORD: Ord[] = [
   o('Gu 990', 'Egglos', 'ovulation', 'Þroskað eggbú rofnar við LH-topp og losar eggfrumuna.', 'aexlun', 'eggjastokkar'),
   o('Al 647', 'Einlitna', 'haploid', 'Með eitt sett af litningum, 23 hjá mönnum.', 'frumuskipting'),
   o('Al 180, 647', 'Tvílitna', 'diploid', 'Með tvö sett af litningum, 46 hjá mönnum.', 'frumuskipting'),
+  o('Gu 186; Gr 227', 'Vessaþró', 'cisterna chyli', 'Víkkun í kviðnum við neðsta enda brjóstrásarinnar. Þar safnast vessi frá fótleggjum, mjaðmagrind og þörmum.', 'sogaedar'),
   o('Gr 30; Ja 19', 'Eitill', 'lymph node', 'Hylkisklætt líffæri á sogæðaleið sem síar vessa og ræsir ónæmissvar.', 'sogaedar', 'milta'),
   o('Al 83, 92', 'Ensím', 'enzyme', 'Próteinhvati sem lækkar virkjunarorku og hraðar efnahvarfi án þess að eyðast.', 'ensim'),
   o('Al 387; Gu 18', 'Flæði', 'diffusion', 'Efni dreifist óvirkt frá meiri styrk til minni.', 'himna'),
