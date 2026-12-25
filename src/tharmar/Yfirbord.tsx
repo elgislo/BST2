@@ -93,7 +93,7 @@ function Frumur({ vox }: { vox: { current: number } }) {
   </group>
 }
 const T: Record<Stig, { h: string; x: string; b: string; tala: string }> = {
-  slett: { h: 'Ef þarmurinn væri slétt rör', x: 'Maukið myndi renna fram hjá og lítið sem ekkert komast í blóðið. Veggurinn er í lögum: slímhúð, slímubeður, tvö vöðvalög og hála utan um.', b: 'Gu 753, 793', tala: '×1' },
+  slett: { h: 'Ef þarmurinn væri slétt rör', x: 'Maukið myndi renna fram hjá og lítið sem ekkert komast í blóðið. Veggurinn er í lögum: slímhúð, slímhúðarbeður, tvö vöðvalög og hála utan um.', b: 'Gu 753, 793', tala: '×1' },
   fell: { h: 'Fellingar', x: 'Slímhúðin leggst í hringlaga fellingar sem standa allt að 8 millimetra inn í holið. Þær þrefalda yfirborðið og eru stærstar í skeifugörn og ásgörn.', b: 'Gu 793', tala: '×3' },
   totur: { h: 'Þarmatotur', x: 'Milljónir tota, um millimetri á hæð, þekja fellingarnar. Yfirborðið tífaldast við þær og verður loðið viðkomu eins og flauel.', b: 'Gu 793, 794', tala: '×30' },
   ortotur: { h: 'Örtotur á hverri frumu', x: 'Hver þekjufruma ber allt að þúsund örtotur sem snúa inn í holið. Þræðir inni í þeim halda þeim á stöðugri hreyfingu.', b: 'Gu 794', tala: 'allt að ×1000' },
@@ -104,7 +104,7 @@ const HORN: Record<Stig, Horn> = {
 function Sena({ stig }: { stig: Stig }) {
   const i = STIG.indexOf(stig), fell = useMjukt(i > 0 ? 1 : 0, 1.6), vox = useMjukt(i > 1 ? 1 : 0, 1.3), or = useMjukt(i > 2 ? 1 : 0, 1.1)
   return i < 3 ? <group rotation={[0.35, 0, 0]}><Veggur fell={fell} /><Totur fell={fell} vox={vox} />
-    {stig !== 'totur' && !MJO && <>{([['Slímhúð', R + 0.05, -4.2], ['Slímubeður', R + 0.21, -2.9], ['Hringvöðvi', R + 0.41, -1.6], ['Langvöðvi', R + 0.6, -0.3]] as [string, number, number][]).map(([t, y, x]) => <Merki key={t} position={[x, y, 0.02]} texti={t} flokkur="daufur" />)}</>}
+    {stig !== 'totur' && !MJO && <>{([['Slímhúð', R + 0.05, -4.2], ['Slímhúðarbeður', R + 0.21, -2.9], ['Hringvöðvi', R + 0.41, -1.6], ['Langvöðvi', R + 0.6, -0.3]] as [string, number, number][]).map(([t, y, x]) => <Merki key={t} position={[x, y, 0.02]} texti={t} flokkur="daufur" />)}</>}
     {stig === 'fell' && <Merki position={[FELL[6].x, -0.6, -1.4]} hlid={40} texti="Felling" flokkur="lina" />}{stig === 'totur' && <Merki position={[FELL[5].x, -0.25, -1.25]} hlid={40} texti="Þarmatotur" flokkur="lina" />}</group> : <Frumur vox={or} />
 }
 export default function Yfirbord({ ramma }: { ramma: Rammi }) {

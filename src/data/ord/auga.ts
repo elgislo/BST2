@@ -7,7 +7,7 @@ export default [
   w('Sjáaldur', 'sjáaldur, sjáaldri, sjáaldurs, sjáaldrið, sjáaldrinu, sjáaldursins, sjáöldur, sjáöldrin, sjáöldrum, sjáöldrunum', 'Opið í miðri lithimnunni. Það víkkar í myrkri og þrengist í birtu.', 'Gr 947; Gu 602'),
   w('Brárvöðvi', 'brárvöðvi, brárvöðva, brárvöðvinn, brárvöðvann, brárvöðvanum, brárvöðvans', 'Vöðvi í hring utan um augasteininn. Þegar hann dregst saman slaknar á beltisþráðunum.', 'Gu 601; Gr 950'),
   w('Beltisþræðir', 'beltisþræðir, beltisþræði, beltisþráðum, beltisþræðirnir, beltisþræðina, beltisþráðunum, beltisþráðanna', 'Fínir þræðir sem halda augasteininum á sínum stað og toga hann flatan þegar brárvöðvinn er slakur.', 'Gu 601'),
-  w('Ciliary processes', 'ciliary processes', 'Fellingar aftan við lithimnuna sem seyta augnvökvanum.', 'Gu 606', undefined, ['Ciliary processes']),
+  w('Brárklakkar', 'brárklakkar, brárklakka, brárklökkum, brárklakkarnir, brárklakkana, brárklökkunum, brárklakkanna', 'Fellingar aftan við lithimnuna sem seyta augnvökvanum.', 'Gu 606', undefined, ['Brárklakkar']),
   w('Augnvökvi', 'augnvökvi, augnvökva, augnvökvinn, augnvökvann, augnvökvanum, augnvökvans', 'Tær vökvi framan við augasteininn. Hann endurnýjast stöðugt og heldur uppi þrýstingi í auganu.', 'Gu 606, 607'),
   w('Miðgróf', 'miðgróf:kv', 'Lítil dæld í miðri sjónhimnunni þar sem sjónin er skörpust. Þar eru bara keilur.', 'Gu 609, 619'),
   w('Ródópsín', 'ródópsín:hk', 'Ljósnæma efnið í stöfunum. Það er gert úr próteininu opsíni og retínali sem kemur úr A-vítamíni.', 'Gu 611, 612'),

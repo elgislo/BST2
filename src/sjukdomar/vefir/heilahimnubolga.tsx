@@ -75,7 +75,7 @@ export function Himnur({ s, stig }: Senueigindi) {
       {/* Lyfin fara úr blóðinu út í vökvann */}
       <Agnir n={44} litur="#4ae08a" ljos={0.6} f={(i, t, o) => { if (slembi(i, 17) > AM.current) return false; const u = (slembi(i, 18) + t * 0.14) % 1, x = xa(0.04 + 0.92 * slembi(i, 19)); o.position.set(x + 0.1 * u, lerp(YA, irymi(x, slembi(i, 20)), mjuk(0.15, 0.8, u)), 0.28); o.rotation.set(t + i, i, 0); o.scale.setScalar(0.05 * Math.min(1, u * 7, (1 - u) * 7)) }}><octahedronGeometry args={[1, 0]} /></Agnir>
       <Agnir n={36} litur="#4a9aff" ljos={0.6} f={(i, t, o) => { if (slembi(i, 21) > DX.current) return false; const u = (slembi(i, 22) + t * 0.12) % 1, x = xa(0.04 + 0.92 * slembi(i, 23)); o.position.set(x, lerp(YA, irymi(x, slembi(i, 24) * 0.4), mjuk(0.15, 0.8, u)), 0.32); o.scale.setScalar(0.045 * Math.min(1, u * 7, (1 - u) * 7)) }}><icosahedronGeometry args={[1, 1]} /></Agnir>
-      {!sima && <>{([['Höfuðkúpa', 1.78], ['Hörð heilahimna', 1.29], ['Skúmhimna', 1.07]] as const).map(([n, y], i) => <Merki key={n} position={[i === 1 ? 0.3 : -1.7, y, 0.15]} texti={n} flokkur="daufur" />)}<Merki position={[1.75, -0.72, 0.2]} texti="Heilabörkur" flokkur="daufur" /></>}
+      {!sima && <>{([['Höfuðkúpa', 1.78], ['Hörð heilahimna', 1.29], ['Skúm', 1.07]] as const).map(([n, y], i) => <Merki key={n} position={[i === 1 ? 0.3 : -1.7, y, 0.15]} texti={n} flokkur="daufur" />)}<Merki position={[1.75, -0.72, 0.2]} texti="Heilabörkur" flokkur="daufur" /></>}
       <Merki position={[a.bb > 0.5 && a.bs === 0 ? -0.2 : -0.1, a.th > 0.9 ? -0.95 : a.bb > 0.5 && a.bs === 0 ? 0.08 : -0.12, 0.5]} texti={a.merki} flokkur={virk ? 'fremst' : ''} />
     </group>
     {/* Heilinn allur og sýni úr mænugöngum */}

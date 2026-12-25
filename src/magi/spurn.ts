@@ -2,7 +2,7 @@ import type { Spurn } from '../svid/Prof'
 
 /** Spurningar um magann, samdar fyrir þessa síðu. Rétta svarið er alltaf fyrst og svörunum er ruglað í Prof. */
 export const SPURN: Spurn[] = [
-  { q: 'Hvar í maganum er magabotninn (fundus)?', o: ['Efst, ofan við magaopið', 'Neðst, við portvörðinn', 'Við stærri magabugðuna miðja', 'Í miðjum magabolnum'], x: 'Nafnið villir um fyrir mörgum. Botninn er hvelfingin sem rís upp fyrir magaopið.', b: 'Gr 310' },
+  { q: 'Hvar í maganum er magabotninn (fundus)?', o: ['Efst, ofan við magaopið', 'Neðst, við portvörðinn', 'Við miðja greater curvature', 'Í miðjum magabolnum'], x: 'Nafnið villir um fyrir mörgum. Botninn er hvelfingin sem rís upp fyrir magaopið.', b: 'Gr 310' },
   { q: 'Hvaða vöðvalag er í maganum en ekki annars staðar í meltingarveginum?', o: ['Skávöðvalag', 'Hringvöðvalag', 'Langvöðvalag', 'Rákótt vöðvalag'], x: 'Í maganum eru þrjú lög af sléttum vöðvum. Skálagið er innst þeirra.', b: '465' },
   { q: 'Hvers vegna hækkar þrýstingurinn í maganum lítið þótt lítri af mat bætist við?', o: ['Boð um flökkutaug slaka á vöðvunum í veggnum', 'Portvörðurinn opnast strax upp á gátt', 'Maturinn frásogast jafnóðum', 'Magasafinn hættir að myndast'], x: 'Teygjan sendir boð til heilastofns og til baka. Veggurinn gefur þá eftir þar til 0,8 til 1,5 lítrar eru komnir.', b: 'Gu 766' },
   { q: 'Hvað verður um mest af matnum þegar vöðvabylgja lendir á nær lokuðum portverði?', o: ['Hann spýtist til baka upp í magann', 'Hann fer allur í skeifugörnina', 'Hann fer upp í vélindað', 'Hann stendur kyrr'], x: 'Þessi ferð fram og til baka blandar og mylur matinn. Aðeins nokkrir millilítrar fara í gegn með hverri bylgju.', b: 'Gu 766' },

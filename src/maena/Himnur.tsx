@@ -25,8 +25,8 @@ function holkur(rx: number, ry: number, y0: number, y1: number, th: number, op: 
 }
 const HIMNUR = [
   { id: 'hord', n: 'Heilahimna, ytri og hörð', heiti: 'Hörð himna', x: 'Ysta og sterkasta himnan. Á milli hennar og beinsins er fita með bláæðum og það bil heitir utanbast.', b: 'Gr 103, 104', litur: '#c9b48a' },
-  { id: 'skum', n: 'Skúmhimna', heiti: 'Skúmhimna', x: 'Þunn himna sem leggst upp að þeirri hörðu. Innan við hana er mænuvökvinn og örfínir þræðir ganga þvert yfir hann.', b: 'Gr 103', litur: '#8fd0e8' },
-  { id: 'reifa', n: 'Reifahimna', heiti: 'Reifahimna', x: 'Hún er föst við mænuna sjálfa og full af æðum. Á hliðunum myndar hún tennt band sem heldur mænunni í miðjunni.', b: 'Gr 104', litur: '#e88a8a' },
+  { id: 'skum', n: 'Skúm', heiti: 'Skúm', x: 'Þunn himna sem leggst upp að þeirri hörðu. Innan við hana er mænuvökvinn og örfínir þræðir ganga þvert yfir hann.', b: 'Gr 103', litur: '#8fd0e8' },
+  { id: 'reifa', n: 'Reifar', heiti: 'Reifar', x: 'Innsta himnan. Hún er föst við mænuna sjálfa og full af æðum. Á hliðunum myndar hún tennt band sem heldur mænunni í miðjunni.', b: 'Gr 104', litur: '#e88a8a' },
 ]
 function Himnuholkur({ v, setV }: { v: string; setV: (x: string) => void }) {
   const g = useMemo(() => {
@@ -53,7 +53,7 @@ const NY = 1.29, LOG: { t: number; n: string; x: ReactNode }[] = [
   { t: 0, n: 'Húðin', x: <>Nálinni er stungið í miðlínu, á milli tveggja hryggtinda í mjóbaki. <H b="Gr 104, 106" /></> },
   { t: 0.24, n: 'Liðbönd á milli tinda', x: <>Nálin fer um böndin sem tengja hryggtindana. Bogarnir skarast ekki í mjóbaki svo þar er bil. <H b="Gr 104" /></> },
   { t: 0.66, n: 'Utanbast', x: <>Rýmið utan við hörðu himnuna. Hér stöðvast nálin þegar deyft er í utanbast og lyfið dreifist að taugarótunum. <H b="Gr 104, 106" /></> },
-  { t: 0.8, n: 'Mænuvökvinn', x: <>Nálin er komin í gegnum hörðu himnuna og skúmhimnuna. Vökvinn drýpur út og ræturnar víkja flestar undan oddinum. <H b="Gr 104, 106" /></> },
+  { t: 0.8, n: 'Mænuvökvinn', x: <>Nálin er komin í gegnum hörðu himnuna og skúmið. Vökvinn drýpur út og ræturnar víkja flestar undan oddinum. <H b="Gr 104, 106" /></> },
 ]
 function Nalin({ d }: { d: number }) {
   const r = useRef<THREE.Group>(null), z = useRef(0), g = useMemo(() => { const a = new THREE.CylinderGeometry(0.0085, 0.0085, 1.06, 14), b = new THREE.ConeGeometry(0.0085, 0.05, 14), c = new THREE.CylinderGeometry(0.045, 0.03, 0.16, 20); a.rotateX(Math.PI / 2); a.translate(0, 0, -0.53); b.rotateX(Math.PI / 2); b.translate(0, 0, 0.025); c.rotateX(-Math.PI / 2); c.translate(0, 0, -1.12); return { a, b, c } }, [])

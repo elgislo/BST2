@@ -4,7 +4,7 @@ export default [
   w('Þarmabylgja', 'þarmabylgj:va', 'Samdráttur sem fer eins og bylgja eftir þarminum og ýtir innihaldinu á undan sér.', 'Gu 768'),
   w('Hringvöðvi', 'hringvöðvi, hringvöðva, hringvöðvinn, hringvöðvann, hringvöðvanum, hringvöðvans, hringvöðvar, hringvöðvarnir, hringvöðvum', 'Vöðvi sem liggur í hring. Hann þrengir eða lokar rörinu þegar hann dregst saman.', 'Gu 753, 771'),
   w('Langvöðvi', 'langvöðvi, langvöðva, langvöðvinn, langvöðvann, langvöðvanum', 'Vöðvalag sem liggur langsum í vegg þarmsins og styttir hann þegar það dregst saman.', 'Gu 753'),
-  w('Slímubeður', 'slímubeður, slímubeð, slímubeði, slímubeðs, slímubeðurinn, slímubeðinn', 'Bandvefslagið undir slímhúðinni. Þar liggja æðar og taugar.', 'Gu 753, 754'),
+  w('Slímhúðarbeður', 'slímhúðarbeður, slímhúðarbeð, slímhúðarbeði, slímhúðarbeðs, slímhúðarbeðurinn, slímhúðarbeðinn, slímhúðarbeðnum', 'Bandvefslagið undir slímhúðinni. Þar liggja æðar og taugar.', 'Gu 753, 754'),
   w('Natríumdæla', 'natríumdæl:va', 'Prótein sem dælir natríum út úr frumunni og kalíum inn. Það notar orku úr ATP.', 'Gu 794'),
   w('Glúkósaferja', 'natríum-glúkósaferja, glúkósaferj:va', 'Flutningsprótein sem hleypir natríum inn í þarmafrumuna ef glúkósi kemur með.', 'Gu 795, 796'),
   w('Frúktósi', 'frúktós:va', 'Ávaxtasykur. Hann fer inn í þarmafrumuna án hjálpar natríums.', 'Gu 796'),

@@ -93,7 +93,7 @@ export default [
   w('Úfur', 'úfinn, úfurinn, úfnum, úfsins', 'Mjúka totan sem hangir aftast í gómnum.', 'Gr 1106', undefined, ['Úfur']),
   w('Skarlatssótt', 'skarlatssótt, skarlatssóttar, skarlatssóttin, skarlatssóttina, skarlatssóttinni', 'Rauð og hrjúf útbrot sem fylgja sumum streptókokkasýkingum. Eiturefni frá bakteríunni valda þeim.', 'Ja 41', ['hals_bro']),
   w('Heila- og mænuvökvi', 'heila- og mænuvökvi, heila- og mænuvökva, heila- og mænuvökvinn, heila- og mænuvökvann, heila- og mænuvökvanum, mænuvökv:ki', 'Tær vökvi umhverfis heila og mænu. Hann dempar högg og ber næringu á milli.', '239, 245', undefined, ['Mænuvökvi', 'Tær mænuvökvi', 'Gruggugur mænuvökvi']),
-  w('Skúmhimna', 'skúmhimn:va', 'Miðhimnan af þremur utan um heila og mænu. Undir henni rennur heila- og mænuvökvi.', '239', undefined, ['Skúmhimna']),
+  w('Skúm', 'skúm, skúmið, skúmi, skúminu, skúms, skúmsins', 'Miðhimnan af þremur utan um heila og mænu. Undir henni rennur heila- og mænuvökvi.', '239', undefined, ['Skúm']),
   w('Mænustunga', 'mænustung:va', 'Nál er stungið á milli liðbola neðst í bakinu, neðan við mænuna, og svolítið af mænuvökva tekið.', '239'),
   w('Dexametasón', 'dexametasón:hk', 'Sterkur barksteri. Hann dregur úr bólgu með því að draga úr framleiðslu bólguboðefna.', 'RD 439', ['men_bro']),
   w('Bugðuristill', 'bugðuristill, bugðuristil, bugðuristli, bugðuristils, bugðuristillinn, bugðuristilinn, bugðuristlinum, bugðuristilsins', 'Síðasti hluti ristilsins á undan endaþarmi. Hann liggur í bugðu neðst til vinstri í kviðnum.', '477; Gr 327', undefined, ['Bugðuristill']),

@@ -1,6 +1,6 @@
 import type { Lykill, Sjukdomur } from '../gerd'
 
-const LYKILL: Lykill = [['#eaa296', 'Slímhúð'], ['#f0c8b0', 'Slímubeður'], ['#b04c46', 'Vöðvalag'], ['#c8506a', 'Sepi'], ['#9a4a9a', 'Krabbameinsfruma'], ['#d02a32', 'Blóð']]
+const LYKILL: Lykill = [['#eaa296', 'Slímhúð'], ['#f0c8b0', 'Slímhúðarbeður'], ['#b04c46', 'Vöðvalag'], ['#c8506a', 'Sepi'], ['#9a4a9a', 'Krabbameinsfruma'], ['#d02a32', 'Blóð']]
 const HORN: Sjukdomur['bilun']['horn'] = { fra: [1, 1, 14], a: [0.45, 0, 0] }
 export const ristilkrabbamein: Sjukdomur = {
   id: 'ristilkrabbamein', n: 'Ristilkrabbamein', flokkur: 'krabbi', lina: 'Sepi sem breytist í krabbamein', litur: '#d86a9a', leit: 'colon cancer colorectal separ ristilspeglun endaþarmur blóð í hægðum apc kras',

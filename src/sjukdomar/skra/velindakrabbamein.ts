@@ -9,7 +9,7 @@ export const velindakrabbamein: Sjukdomur = {
     stadir: [
       { id: 'mid', n: 'Miðhluti vélinda', p: [0.05, 4.5, 0.3], hl: 90, lif: ['velinda'], m: 'Flöguþekjukrabbamein', an: { h: 'Lagskipt flöguþekja', x: 'Hún þolir vel núning frá mat.', b: '462; Ro 560' }, med: { h: 'Algengasta gerðin í heiminum', x: 'Um helmingur vex í miðjum þriðjungi. Reykingar og áfengi auka hættuna og magna hvort annað.', b: 'Ro 562–563' } },
       { id: 'nedri', n: 'Neðsti hluti', p: [0.1, 3.3, 0.35], hl: -90, sv: 'blettur', d: 8, m: 'Kirtilkrabbamein', an: { h: 'Mætir maganum', x: 'Hringvöðvi á að halda magasýru niðri.', b: '462' }, med: { h: 'Vex oftast úr Barrett-þekju', x: 'Það er sjö sinnum algengara hjá körlum. Offita og reykingar auka hættuna.', b: 'Ro 562' } },
-      { id: 'eitlar', n: 'Eitlar', p: [0.05, 4.4, 0.4], hl: -90, sv: 'blettur', d: 9, m: 'Fyrsta dreifingin', med: { h: 'Þétt net sogæða', x: 'Það liggur í slímubeðnum og ber frumur upp og niður eftir vélindanu.', b: 'Ro 563' } },
+      { id: 'eitlar', n: 'Eitlar', p: [0.05, 4.4, 0.4], hl: -90, sv: 'blettur', d: 9, m: 'Fyrsta dreifingin', med: { h: 'Þétt net sogæða', x: 'Það liggur í slímhúðarbeðnum og ber frumur upp og niður eftir vélindanu.', b: 'Ro 563' } },
     ],
   },
   bilun: {
@@ -39,7 +39,7 @@ export const velindakrabbamein: Sjukdomur = {
     lidir: [
       { id: 'speglun', n: 'Speglun', heil: 'Ljós og slétt slímhúð.', x: 'Myndavél er þrædd niður vélindað. Æxli, sár og Barrett-tungur sjást beint.', b: 'Ro 561–562', s: 0.75 },
       { id: 'syni', n: 'Vefjasýni', heil: 'Lagskipt flöguþekja.', x: 'Smásjá sýnir hvort frumurnar mynda kirtla eða líkjast flöguþekju.', b: 'Ro 562–563', s: 0.5 },
-      { id: 'dypt', n: 'Dýpt í vegg', heil: 'Öll lög veggjarins eru skýr.', x: 'Sé kirtilkrabbameinið aðeins í slímhúð eða slímubeð lifa um 80% í fimm ár. Yfir allan hópinn er það innan við fjórðungur.', b: 'Ro 563', s: 1 },
+      { id: 'dypt', n: 'Dýpt í vegg', heil: 'Öll lög veggjarins eru skýr.', x: 'Sé kirtilkrabbameinið aðeins í slímhúð eða slímhúðarbeð lifa um 80% í fimm ár. Yfir allan hópinn er það innan við fjórðungur.', b: 'Ro 563', s: 1 },
     ],
   },
   kedja: ['Sýra eða eiturefni erta þekjuna', 'Þekjan breytir um gerð', 'Æxli vex og þrengir holið', 'Frumur berast í eitla og líffæri'],

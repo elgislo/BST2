@@ -5,7 +5,7 @@ export const HLUTAR: Hlutinn[] = [
   { id: 'skeljar', n: 'Nefskeljar', l: 'Conchae nasi', x: 'Þrjár bognar beinplötur með slímhúð. Þær stækka flötinn sem loftið strýkst við og skipta nefholinu í ganga.', b: 'Gr 1070, 1071', p: [76, -14], hl: -1 },
   { id: 'gombein', n: 'Harði gómur', l: 'Palatum durum', x: 'Beinplata sem skilur nefið frá munninum. Fremri þrír fjórðu eru úr kinnkjálkabeini en aftasti hlutinn úr gómbeini.', b: 'Gr 1105', p: [70, -29], hl: -1 },
   { id: 'varir', n: 'Varir', l: 'Labia oris', x: 'Hringvöðvi umlykur munnopið og lokar því. Varirnar eru rauðar af því að húðin þar er þunn og blóðið nálægt yfirborðinu.', b: 'Gr 1114', p: [108, -53], hl: -1 },
-  { id: 'tunga', n: 'Tunga', l: 'Lingua', x: 'Næstum eintómir vöðvar sem liggja í allar áttir. Tunguhreyfitaugin stýrir þeim öllum nema einum.', b: 'Gr 1096', p: [62, -56], hl: -1 },
+  { id: 'tunga', n: 'Tunga', l: 'Lingua', x: 'Næstum eintómir vöðvar sem liggja í allar áttir. Hypoglossal nerve stýrir þeim öllum nema einum.', b: 'Gr 1096', p: [62, -56], hl: -1 },
   { id: 'kjalki', n: 'Kjálki', l: 'Mandibula', x: 'Neðri tennurnar sitja í honum. Tungan er fest í hann að innanverðu og í málbeinið fyrir aftan.', b: 'Gr 1095, 1114', p: [84, -76], hl: -1 },
   { id: 'malbein', n: 'Málbein', l: 'Os hyoideum', x: 'Lítið bein sem heldur tungunni og barkakýlinu uppi. Rót tungunnar er fest í það.', b: 'Gr 1095, 1098', p: [42, -80], hl: -1 },
   { id: 'skjoldur', n: 'Skjaldbrjósk', l: 'Cartilago thyroidea', x: 'Stærsta brjósk barkakýlisins. Raddböndin festast innan á það, í horninu sem þú finnur framan á hálsinum.', b: 'Gr 1054, 1057', p: [38, -103], hl: -1 },

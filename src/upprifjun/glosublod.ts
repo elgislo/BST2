@@ -177,7 +177,7 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 474, 475', 'Strekkt og þunn bönd gefa **háan tón**. **Varir, tunga og mjúki gómur** móta hljóðið og holrúmin magna það.'),
     p('Gu 969–971', '**Glerungur** endurnýjast ekki. Sýklar mynda **sýru** úr sykri og **tíðnin** skiptir meira máli en magnið. Holan stækkar hratt í **tannbeini**.'),
     p('Gu 645–647', 'Fimm brögð: **sætt, salt, súrt, beiskt og umami**. Salt og súrt fara um **göng**. Sætt og beiskt nota **viðtaka og boðefni**.'),
-    p('Gu 647', 'Bragð frá fremri **2/3** tungunnar fer með **andlitstaug (VII)** og frá aftasta **1/3** með **tungukokstaug (IX)**.'),
+    p('Gu 647', 'Bragð frá fremri **2/3** tungunnar fer með **andlitstaug (VII)** og frá aftasta **1/3** með **tungu- og koktaug (IX)**.'),
   ], ru: p('Gr 221', '**Vinstri** raddbandataugin fer niður í **brjósthol** og undir ósæðarbogann. Hæsi getur því bent til sjúkdóms í **lunga**.') },
   { k: 'innkirtlar', kj: 'Skjaldkirtillinn á birgðir til margra vikna. Nýrnahettan er tveir kirtlar í einum, börkur sem býr til stera og mergur sem svarar taug.', p: [
     p('Gu 907–909', '**Joð** fer inn með **natríum**, festist á **týrósín** í **þýróglóbúlíni** og verður að T3 og T4. **Peroxíðasi** þarf að vera til staðar.'),

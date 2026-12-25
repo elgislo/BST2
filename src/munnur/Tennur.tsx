@@ -58,8 +58,8 @@ const HL: Hl[] = [
   { id: 'tannbein', n: 'Tannbein', l: 'Dentinum', x: 'Aðalefni tannarinnar. Það er þéttara en bein. Frumur í kvikunni næra það í gegnum örfín göng.', b: 'Gu 970', g: { a: '#ecd49a', b: '#c8a462', tid: 5, hryf: 0.004, gljai: 0.5 }, p: [-0.33, 0.12, 0], hl: -1 },
   { id: 'kvika', n: 'Tannkvika', l: 'Pulpa dentis', x: 'Mjúkur bandvefur í miðju tannarinnar með taugum, æðum og vessaæðum. Þær koma inn um lítið gat neðst á hverri rót.', b: 'Gu 970; 460', g: { a: '#d8505a', b: '#8a2430', tid: 6, hryf: 0.01, gljai: 0.7 }, p: [0, 0.08, 0], hl: 1 },
   { id: 'gomur', n: 'Tannhold', l: 'Gingiva', x: 'Slímhúð sem liggur þétt að tönninni og hylur beinið í kring.', b: 'Gr 1114', g: SLIM, p: [-0.72, 0, 0], hl: -1 },
-  { id: 'sement', n: 'Tannsement', l: 'Cementum', x: 'Þunnt beinkennt lag utan á rótinni. Það þykknar við álag og með aldri.', b: 'Gu 970', g: { a: '#c89a5a', b: '#96683a', tid: 6, hryf: 0.01, gljai: 0.3 }, p: [0.46, -0.5, 0], hl: 1 },
-  { id: 'slidur', n: 'Rótarhimna', l: 'Ligamentum periodontale', x: 'Kollagenþræðir sem ganga úr kjálkabeininu í tannsementið og halda tönninni fastri.', b: 'Gu 970; 460', g: { a: '#f0a0a0', b: '#b8545c', tid: 9, hryf: 0.02, gljai: 0.4 }, p: [-0.5, -0.7, 0], hl: -1 },
+  { id: 'sement', n: 'Steinungur', l: 'Cementum', x: 'Þunnt beinkennt lag utan á rótinni. Hann þykknar við álag og með aldri.', b: 'Gu 970', g: { a: '#c89a5a', b: '#96683a', tid: 6, hryf: 0.01, gljai: 0.3 }, p: [0.46, -0.5, 0], hl: 1 },
+  { id: 'slidur', n: 'Periodontal ligament', l: 'Ligamentum periodontale', x: 'Kollagenþræðir sem ganga úr kjálkabeininu í steinunginn og halda tönninni fastri.', b: 'Gu 970; 460', g: { a: '#f0a0a0', b: '#b8545c', tid: 9, hryf: 0.02, gljai: 0.4 }, p: [-0.5, -0.7, 0], hl: -1 },
   { id: 'bein', n: 'Kjálkabein', l: 'Processus alveolaris', x: 'Rótin situr í holu í beininu. Ef tönnin er tekin eyðist beinið í kringum hana smám saman.', b: 'Gr 1114', g: BEIN, p: [0.85, -1, 0], hl: 1 },
 ]
 const ST = 5.6, Y0 = 0.56, hnit = (x: number, y: number, z = 0.02): P3 => [x * ST, (y + Y0) * ST, z * ST]
