@@ -6,6 +6,9 @@ import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { GerdI, GerdII, GerdIII, GerdIV, type Gerd } from './Gerdir'
 import { GERDIR, LEIDIRNAR, MEDFERD, NAEMING, SAMAN, SKREF, TEGUNDIR } from './gogn'
 import { useKrossleikur } from './Krossleikur'
+import { useGreining, useLost } from './Leikir'
+import { Prof } from '../svid/Prof'
+import { SPURN } from './spurn'
 import { Medferdin, type Med } from './Medferd'
 import { Binding, FyrstaSnerting, Krossbinding, Vefur, type Leid } from './Naeming'
 import { Blodleid, HORNL, Hudin, Innondun, Inntaka, Likaminn, type Rid } from './Leidir'
@@ -14,7 +17,9 @@ import { Einkennatafla, TEG, Tegundin, Tvotafla, type Teg } from './Tegundir'
 import { Gerdatimi, Inngripskedja, Samtafla, Timastika } from './Timastikur'
 import './ofnaemi.css'
 
-type Ham = 'naeming' | 'leidir' | 'tegund' | 'gerdir' | 'saman' | 'medferd' | 'leikur'
+type Ham = 'naeming' | 'leidir' | 'tegund' | 'gerdir' | 'saman' | 'medferd' | 'leikur' | 'prof'
+type Leikur = 'kross' | 'greining' | 'lost'
+const LEIKIR: [Leikur, string][] = [['kross', 'Krossbinding'], ['greining', 'Greindu tilfellið'], ['lost', 'Ofnæmislost']]
 const VEF: Horn = { fra: [0.8, 0.5, 17], a: [0, 0, 0] }, SAM: Horn = { fra: [1.6, 2.4, 20], a: [0, 0.6, 0] }, KROSS: Horn = { fra: [1.4, 2.4, 25], a: [0, 0.4, 0] }, HUD: Horn = { fra: [0.4, 1.6, 16], a: [0, 0, 0] }, TEG1: Horn = { fra: [1.3, 3.8, 19], a: [0.2, 2.8, 0] }, TEG2: Horn = { fra: [0, 4, 21.5], a: [0, 2.95, 0] }, LEIK: Horn = { fra: [0, 0, 17], a: [0, 0, 0] }, MADUR: Horn = { fra: [1.6, 4.2, 17.5], a: [0, 3, 0] }
 const Strengur = ({ i, fara }: { i: number; fara: (i: number) => void }) => <ol className="leidarkort">{SKREF.map((n, k) => <li key={n} className={k > 2 ? 'rautt' : ''}><button type="button" aria-pressed={k === i} onClick={() => fara(k)}>{n}</button></li>)}</ol>
 const Litir = ({ l }: { l: [string, string][] }) => <ul className="lykill i-rod">{l.map(([c, n]) => <li key={n}><span className="doppa" style={{ background: c }} />{n}</li>)}</ul>
@@ -22,7 +27,9 @@ const Litir = ({ l }: { l: [string, string][] }) => <ul className="lykill i-rod"
 export default function Ofnaemi({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('naeming'), [i, setI] = useState(0), [leid, setLeid] = useState<Leid>('ige'), [r, setR] = useState<Rid | null>(null), [naer, setNaer] = useState(false), [virkt, setVirkt] = useState(false), [g, setG] = useState<Gerd>('I'), [um, setUm] = useState(0), [sam, setSam] = useState<Sam>('mjolk'), [kv, setKv] = useState(false), [lak, setLak] = useState(false), [med, setMed] = useState<Med>('afnaeming'), [lyf, setLyf] = useState(false)
   const [tg, setTg] = useState<Teg>('frjo'), [tg2, setTg2] = useState<Teg | null>(null)
-  const leikur = useKrossleikur()
+  const [lk, setLk] = useState<Leikur>('kross')
+  const kross = useKrossleikur(), greining = useGreining(), lost = useLost()
+  const leikur = lk === 'kross' ? kross : lk === 'greining' ? greining : lost
   // Fyrst er horft á leiðina inn í líkamann, svo á vefinn sjálfan.
   useEffect(() => { if (!r || naer) return; return bida(() => setNaer(true), 2600) }, [r, naer])
   useEffect(() => { if (!naer) return; return bida(() => setVirkt(true), 1400) }, [naer, r])
@@ -61,7 +68,10 @@ export default function Ofnaemi({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" className="adal" onClick={() => setKv(!kv)}>{kv ? s.e : s.a}</button>{sam === 'mjolk' && <button type="button" aria-pressed={lak} onClick={() => { setLak(!lak); setKv(true) }}>Með laktasa</button>}</div>{sam === 'birki' && <p className="smatt">Mæld lögun úr Protein Data Bank. Bakaða formið er teiknað. <H r={['pdbofn']} /></p>}{sam === 'sjalfs' && <p className="smatt"><a href="#/sjukdomar/ms">Sjá MS í Sjúkdómum</a></p>}<Samtafla k={sam} /></>
     nidri = <Samtafla k={sam} />
   } else if (ham === 'leikur') {
-    ({ blad, sena, nidri, lykill, lysing } = leikur); horn = LEIK
+    ({ blad, sena, nidri, lykill, lysing } = leikur); horn = lk === 'kross' ? LEIK : lk === 'greining' ? HUD : VEF; lykill = `${lk}${lykill}`
+    blad = <><div className="valkostir i-rod" role="group" aria-label="Leikur">{LEIKIR.map(([k, n]) => <button key={k} type="button" aria-pressed={k === lk} onClick={() => setLk(k)}>{n}</button>)}</div>{blad}</>
+  } else if (ham === 'prof') {
+    horn = VEF; lykill = 'prof'; lysing = 'Mastfruma með IgE'; sena = <Krossbinding leid="ige" />; blad = <Prof spurningar={SPURN} />
   } else if (ham === 'medferd') {
     const s = MEDFERD[med]; lykill = `${med}${lyf}`; horn = VEF; lysing = `${s.t}. ${lyf ? s.m : s.x}`; sena = <Medferdin val={med} med={lyf} />
     blad = <><div className="valkostir i-rod" role="group" aria-label="Meðferð">{(Object.keys(MEDFERD) as Med[]).map((k) => <button key={k} type="button" aria-pressed={k === med} onClick={() => { setMed(k); setLyf(false) }}>{MEDFERD[k].n}</button>)}</div>
@@ -78,8 +88,8 @@ export default function Ofnaemi({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" onClick={() => setUm(um + 1)}>Spila aftur</button></div></>
     nidri = <Gerdatimi g={g} onVelja={setG} />
   }
-  return <Leiksvid titill="Ofnæmi" heim={heim} ham={ham} hamir={[['naeming', 'Hvernig verður til'], ['leidir', 'Leiðirnar inn'], ['tegund', 'Algeng ofnæmi'], ['gerdir', 'Gerðirnar fjórar'], ['saman', 'Ofnæmi eða annað?'], ['medferd', 'Meðferð'], ['leikur', 'Leikur']]} onHam={(h) => { setHam(h); velja(null) }} lykill={lykill} blad={blad} nidri={nidri}>
-    <Strigi key={ham === 'leidir' ? `l${naer ? r : ''}` : `${ham}${ham === 'naeming' ? (i > 2 ? 'v' : i) : ham === 'tegund' ? !!tg2 : g === 'IV'}`} horn={horn} hlidrun={0.12} ljomi={0.3} min={3} max={60} lysing={lysing}><Suspense fallback={null}>{sena}</Suspense></Strigi>
+  return <Leiksvid titill="Ofnæmi" heim={heim} ham={ham} hamir={[['naeming', 'Hvernig verður til'], ['leidir', 'Leiðirnar inn'], ['tegund', 'Algeng ofnæmi'], ['gerdir', 'Gerðirnar fjórar'], ['saman', 'Ofnæmi eða annað?'], ['medferd', 'Meðferð'], ['leikur', 'Leikur'], ['prof', 'Prófa mig']]} onHam={(h) => { setHam(h); velja(null) }} lykill={lykill} blad={blad} nidri={nidri}>
+    <Strigi key={ham === 'leidir' ? `l${naer ? r : ''}` : ham === 'leikur' ? `k${lk}` : `${ham}${ham === 'naeming' ? (i > 2 ? 'v' : i) : ham === 'tegund' ? !!tg2 : g === 'IV'}`} horn={horn} hlidrun={0.12} ljomi={0.3} min={3} max={60} lysing={lysing}><Suspense fallback={null}>{sena}</Suspense></Strigi>
     {ham === 'naeming' && (i === 1 || i === 2) && <p className="heimildarlina">Mæld lögun IgE á viðtakanum, Protein Data Bank <H r={['pdbofn']} /></p>}
   </Leiksvid>
 }

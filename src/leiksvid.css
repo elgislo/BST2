@@ -184,6 +184,8 @@ label.styrkur input { width: 100%; }
   .nafnabending { right: 16px; top: 112px; font-size: 13px; padding: 6px 11px; } .leiksvid:has(.staekkun, .hliddalkur) .nafnabending { top: 112px; bottom: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .skyrkort, .nafnabending { animation: none; } }
+.maelarod li + li::before { display: none; } .maelarod li { padding: 0 14px; } .maeling { display: grid; gap: 5px; font: 500 13px/1.2 var(--titill); color: #fdeee9; text-align: center; } .maelir { width: 100%; min-width: 4.5em; height: 7px; border-radius: 4px; background: #2a2438; overflow: hidden; } .maelir span { display: block; height: 100%; border-radius: 4px; transition: width .6s; }
+@media (max-width: 760px) { .maelarod { justify-content: center; padding: 0 10px; } .maelarod li { padding: 0 7px; flex: 1 1 0; } .maeling { font-size: 12px; } }
 /* Þrýstimælir og ferill í Blóðrásinni */
 .thrystirit { justify-self: end; display: flex; align-items: flex-end; gap: 22px; width: min(860px, 64vw); font: 500 13px/1.3 var(--titill); color: #fdeee9; pointer-events: auto; }
 .thrystirit .maelir { flex: none; width: 150px; margin: 0; text-align: center; } .thrystirit .maelir svg { display: block; width: 100%; }
