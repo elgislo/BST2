@@ -13,7 +13,7 @@
     <main>
       <nav><a href="./">Líkaminn</a><a href="./skilmalar.html">Notkunarskilmálar</a></nav>
       <h1>Persónuverndarstefna</h1>
-      <p class="dags">Gildir frá 24. desember 2026</p>
+      <p class="dags">Gildir frá 25. desember 2026</p>
       <p>Líkaminn (BST2) er ókeypis, gagnvirk námssíða um líffærafræði. Síðan hefur engan eigin netþjón og engan gagnagrunn. Sá sem heldur henni úti fær hvorki glósurnar þínar, svörin þín né upplýsingar um Google-aðganginn þinn.</p>
       <p>Síðan birtir engar auglýsingar, mælir ekki notkun og setur engar vafrakökur.</p>
 
@@ -22,7 +22,7 @@
       <ul>
         <li>Glósurnar þínar og eldri útgáfur þeirra.</li>
         <li>Árangur í spurningum, upprifjun og leikjum.</li>
-        <li>Stillingar, til dæmis hraða hreyfimynda og stað glósuboxins.</li>
+        <li>Stillingar, til dæmis litaval, hraða hreyfimynda og stað glósuboxins.</li>
         <li>Skrár síðunnar sjálfrar, svo hún opnist hraðar og virki án nets.</li>
       </ul>
       <p>Þetta fer ekki úr tækinu nema þú sækir glósurnar sem skjal, afritir þær eða tengir Google Drive.</p>
@@ -33,22 +33,23 @@
         <li><code>drive.file</code>: að búa til og uppfæra skrár sem síðan býr sjálf til. Hún sér ekki önnur skjöl í Drive.</li>
         <li><code>drive.appdata</code>: að lesa og skrifa í falda möppu í Drive sem tilheyrir aðeins þessari síðu.</li>
       </ul>
-      <p>Síðan notar leyfin til að gera þetta tvennt:</p>
+      <p>Síðan notar leyfin til að gera þetta þrennt:</p>
       <ul>
         <li>Vista glósurnar í skránni <code>glosur.json</code> í földu möppunni, svo þær séu eins í öllum tækjunum þínum.</li>
         <li>Búa til Google-skjalið „Glósur, Líkaminn“ í Drive hjá þér og uppfæra það.</li>
+        <li>Vista litavalið þitt í skránni <code>stillingar.json</code> í földu möppunni, svo það fylgi þér á milli tækja. Þar er aðeins nafn þemans og hvenær þú valdir það.</li>
       </ul>
       <p>Gögnin fara beint á milli vafrans þíns og Google. Síðan biður hvorki um nafn þitt né netfang. Aðgangslykillinn frá Google geymist aðeins í vafraflipanum og rennur út eftir um það bil klukkustund. Slóðin á skjalið og tími síðustu samstillingar geymast í vafranum.</p>
 
       <h2>Hvernig gögn frá Google eru notuð</h2>
-      <p>Gögn úr Google Drive eru aðeins notuð til að samstilla glósurnar þínar. Þau eru ekki seld, ekki afhent öðrum, ekki notuð í auglýsingar og ekki notuð til að þjálfa gervigreind. Enginn annar les þau.</p>
+      <p>Gögn úr Google Drive eru aðeins notuð til að samstilla glósurnar þínar og litavalið. Þau eru ekki seld, ekki afhent öðrum, ekki notuð í auglýsingar og ekki notuð til að þjálfa gervigreind. Enginn annar les þau.</p>
       <p>Notkun síðunnar á upplýsingum frá forritaskilum Google fylgir <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, þar á meðal kröfunum um takmarkaða notkun (Limited Use).</p>
       <p lang="en">Líkaminn's use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
 
       <h2>Að aftengja og eyða</h2>
       <ul>
         <li>Ýttu á „Aftengja“ í glósuboxinu, eða fjarlægðu aðganginn á <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-        <li>Skjalið og falda skráin verða eftir í Drive þegar þú aftengir. Þú eyðir skjalinu eins og öðrum skjölum. Falda skráin er undir Stillingar → Stjórna forritum (Manage apps) í Google Drive.</li>
+        <li>Skjalið og földu skrárnar verða eftir í Drive þegar þú aftengir. Þú eyðir skjalinu eins og öðrum skjölum. Földu skrárnar eru undir Stillingar → Stjórna forritum (Manage apps) í Google Drive.</li>
         <li>Til að eyða öllu úr tækinu hreinsar þú vefgögn fyrir <code>elgislo.github.io</code> í stillingum vafrans. Þá hverfa líka glósur sem eru hvergi annars staðar.</li>
       </ul>
 
