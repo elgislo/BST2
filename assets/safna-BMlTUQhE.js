@@ -1,0 +1,1 @@
+import{a as e,t}from"./gogn-Dh9qNWQ2.js";function n(n){let r=Object.entries(n).map(([e,t])=>{let n=e.slice(7,-3),r=t[n];if(r?.id!==n)throw Error(`${e} á að flytja út ${n} með sama id`);return r}).sort((e,t)=>e.n.localeCompare(t.n,`is`));for(let n of r)t[n.id]=n.hvar.stadir,e[n.id]=n.litur;return r}export{n as t};
