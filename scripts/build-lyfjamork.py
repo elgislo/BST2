@@ -870,3 +870,16 @@ if vill('tamoxifen'):
     upp_ = X(fd(db))[:, 1].max() - X(TV)[:, 1].min() + 5; TV = med(TV, X(TV) + [0, upp_, 0]); S = 1 / 17; yfirbord('er', TV, 22000, h=1.0, sig=1.8); yfirbord('dbd', fd(db), 10000, h=0.9, sig=1.6); yfirbord('dna', D1, 24000, h=0.9, sig=1.2); S = 1 / 12; print('ER hæð', round(float(upp_ / 17), 2))
     import mathutils; kv = mathutils.Matrix(Rh.T.tolist()).to_quaternion(); ut = {'est': sameind(f(E)), 'oht': sameind(f(L)), 'h1': (c1 * S).round(3).tolist(), 'h2': (th * S).round(3).tolist(), 'q2': [round(v, 4) for v in (kv.x, kv.y, kv.z, kv.w)], 'festa': (g([p[531]])[0] * S).round(3).tolist(), 'byrjun': ((g([p[536]])[0] - c1) * S).round(3).tolist(), 'hjalp': (g(X(P)).mean(0) * S).round(3).tolist()}
     json.dump(ut, open('src/data/mork/tamoxifen.json', 'w'), separators=(',', ':')); print({k: v for k, v in ut.items() if k not in ('est', 'oht')}); vista(os.path.abspath('likon/mark-tamoxifen.glb'))
+if vill('finasterid'):
+    # 5-alfa-redúktasi 2 úr mönnum (7BW1, lega í himnu úr OPM). Í byggingunni er finasteríð tengt við NADP. Testósterón og DHT eru lögð ofan á sterahringi lyfsins, atóm fyrir atóm.
+    A = [a for a in upp(lesa('7bw1_opm.pdb')) if a[5] or a[1] == 'NDX']; N = [a for a in A if a[1] == 'NDX']; hn = {a[0]: np.array(a[6]) for a in N}; print('NDX', len(N), 'prótein', len(A) - len(N))
+    PAR = {'C1': 'C1', 'C2': 'C2', 'C3': 'C3', 'O3': 'O1', 'C4': 'N1', 'C5': 'C4', 'C6': 'C5', 'C7': 'C6', 'C8': 'C7', 'C9': 'C8', 'C10': 'C9', 'C11': 'C10', 'C12': 'C11', 'C13': 'C12', 'C14': 'C13', 'C15': 'C14', 'C16': 'C15', 'C17': 'C16', 'C18': 'C17', 'C19': 'C18'}
+    ut = []
+    for l in ('TES', 'DHT'):
+        q = [r.split() for r in open(f'vinna/pdb2/{l}.cif') if r.startswith(l + ' ') and len(r.split()) > 15]; q = [r for r in q if r[3] != 'H']; P = np.array([[float(v) for v in r[12:15]] for r in q]); nm = [r[1] for r in q]; i = [k for k, n in enumerate(nm) if n in PAR]; R, t = kabsch(P[i], np.array([hn[PAR[nm[k]]] for k in i])); P = P @ R + t
+        print(l, len(nm), 'RMSD', round(float(np.sqrt((np.linalg.norm(P[i] - np.array([hn[PAR[nm[k]]] for k in i]), axis=1) ** 2).mean())), 2)); ut += [(n, l, 'A', '900', r[3], False, tuple(p)) for n, r, p in zip(nm, q, P)]
+    B = [a for a in A if a[1] != 'NDX'] + N + ut; gera('finasterid', B, lambda a: a[1] in ('NDX', 'TES', 'DHT'), hyrn=22000, fram=1.0, skali=1.35)
+    d = json.load(open('src/data/mork/finasterid.json')); L = d.pop('lyf'); fin = 27; hop = {'fin': (0, fin), 'nadp': (fin, 75), 'tes': (75, 75 + len(ut) // 2), 'dht': (75 + len(ut) // 2, 75 + len(ut))}
+    for n, (a, b) in hop.items(): d[n] = {'a': L['a'][a:b], 't': [[i - a, j - a] for i, j in L['t'] if a <= i < b and a <= j < b]}; print(n, b - a, len(d[n]['t']), np.array([v[1:] for v in d[n]['a']], float).mean(0).round(2))
+    d['tengi'] = [L['a'][i][1:] for i, j in L['t'] if (i < fin) != (j < fin) and max(i, j) < 75]; d['himna'] = [round(13.3 * S, 2), round(-13.3 * S, 2)]; d['staedi'] = L['a'][[a[0] for a in N].index('C4N')][1:]
+    json.dump(d, open('src/data/mork/finasterid.json', 'w'), separators=(',', ':')); print(d['tengi'], d['himna'], d['kassi'], d['staedi'])

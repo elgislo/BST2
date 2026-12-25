@@ -12,6 +12,7 @@ import { Merki } from '../../svid/Merki'
 import { Lyfjasameind, type Sameind } from '../Senur'
 import type { Senueigindi } from '../sena'
 import { lerp, type P2, type P3, Skurdur } from './sameiginlegt/grunnur'
+import { renna } from './sameiginlegt/renna'
 import { Skel } from './sameiginlegt/taugaendi'
 
 const LYF = '#4fd8ff', FITA = '#ffd766', RAR = '#a98be0', RXR = '#5f9fd0', DNA = '#e0a070'
@@ -21,16 +22,6 @@ const D = GOGN as unknown as { lyf: Sameind; midja: P3; trans: Sameind }
 const HALS: P2 = [-0.55, 0.75], STEFNA: P2 = [0.72, -0.69], STORT = 1.9, LITID = 0.98, NF = 58, NB = 34, HX = -2.1
 const HRINGUR: P2[] = Array.from({ length: 25 }, (_, i) => { const w = -Math.PI / 2 + (i / 24) * Math.PI; return [Math.max(0, Math.cos(w)) * 2, Math.sin(w) * 2] })
 interface Fruma { x: number; y: number; r: number; a: number; d: number }
-/** Hálf renna sem er opin að framan. */
-const renna = (c: (u: number) => P2, r: (u: number) => number, th: number, n = 40) => {
-  const M = 18, P: number[] = [], ix: number[] = [], m = 2 * (M + 1)
-  for (let j = 0; j <= n; j++) {
-    const u = j / n, a = c(Math.max(0, u - 0.01)), b = c(Math.min(1, u + 0.01)), l = Math.hypot(b[0] - a[0], b[1] - a[1]), hx = (b[1] - a[1]) / l, hy = -(b[0] - a[0]) / l, [x, y] = c(u)
-    for (let k = 0; k < m; k++) { const uti = k <= M, w = ((uti ? k : 2 * M + 1 - k) / M) * Math.PI, R = r(u) + (uti ? th : 0); P.push(x + hx * Math.cos(w) * R, y + hy * Math.cos(w) * R, -Math.sin(w) * R) }
-    if (j < n) for (let k = 0; k < m; k++) { const q = j * m + k, s = j * m + ((k + 1) % m); ix.push(q, s, q + m, s, s + m, q + m) }
-  }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(ix); g.computeVertexNormals(); return g
-}
 const RAS = (u: number): P2 => [HALS[0] + (HX + 0.2 - HALS[0]) * u, HALS[1] + 0.25 * Math.sin(u * Math.PI) + 0.3 * u]
 export function Kirtillinn({ lyf }: Senueigindi) {
   const sima = useThree((q) => q.size.width < q.size.height), K = useMjukt(lyf ? LITID : STORT, 0.42), F = useMjukt(lyf ? 0.12 : 1, 0.5), hylki = useRef<THREE.Group>(null), net = useRef<THREE.InstancedMesh>(null), T = useTimi(lyf)
