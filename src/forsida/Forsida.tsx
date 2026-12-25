@@ -8,7 +8,7 @@ import { SLOD_SVAEDIS, type Kaflaheiti } from '../heim/kaflar'
 import type { Lag } from '../heim/Stodgrind'
 import { AllirKaflar, Leit, Litaval } from './Gluggar'
 import { Aukaliffaeri, bakgrunnurFyrir, Litvinnsla } from './Likami'
-import { Skuffa } from './Skuffa'
+import { Skuffa } from '../svid/Skuffa'
 import { AUKA, BANKINN, FLOKKAR, flokkurKafla, hlutar, kafliFyrir, PROF, type Flokkur, type FlokkurId } from './skipan'
 import type { Taugalag } from './Taugakerfi'
 import { useThema } from './themu'
@@ -162,7 +162,7 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
       </header>
 
       {f && !mjo && <main className="f-listi"><h2>{f.heiti}</h2><p>{f.x}</p>{listi}</main>}
-      {f && mjo && <Skuffa heiti={f.heiti} fjoldi={f.fjoldi} opin={skuffa} setOpin={setSkuffa}>{listi}</Skuffa>}
+      {f && mjo && <Skuffa heiti={f.heiti} takki={`${f.fjoldi} ${f.fjoldi % 10 === 1 && f.fjoldi % 100 !== 11 ? 'kafli' : 'kaflar'}`} opin={skuffa} setOpin={setSkuffa}>{listi}</Skuffa>}
       {rofi && <div className="f-rofi f-log" role="group" aria-label="Hvað sést á líkaninu">{rofi}</div>}
       {!f && <p className="f-visir">{FLOKKAR.find((x) => x.id === yfirFlokki)?.x ?? 'Veldu flokk eða smelltu á líkamann'}</p>}
       {(!mjo || !f) && <nav className="f-bryggja" aria-label="Allur líkaminn">{BANKINN.map((b, i) => <div key={i}>{b.map((k) => <button key={k.slod} type="button" onPointerEnter={() => forsaekja(k.slod)} onFocus={() => forsaekja(k.slod)} onClick={() => opna(k.slod)}>{k.nafn}</button>)}</div>)}</nav>}

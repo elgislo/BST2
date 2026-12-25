@@ -1,0 +1,9 @@
+/* Listi í síma sem er dreginn upp, sjá Skuffa.tsx. Litirnir eru --f-breytur þess sem notar hana. */
+.f-skuffa { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--f-lina); border-width: 1px 0 0; border-radius: 20px 20px 0 0; background: var(--f-flot); transition: opacity .18s; }
+.f-skuffa:not(.dregin) { transition: height .26s cubic-bezier(.2,.8,.2,1), opacity .18s; }
+.f-skuffa .f-grip { flex: none; position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 12px 20px 0; border: 0; border-radius: 0; background: none; text-align: left; touch-action: none; }
+.f-skuffa .f-grip::before { content: ''; position: absolute; left: 50%; top: 8px; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--f-lina); }
+.f-skuffa .f-grip b { font: 700 19px/1.2 var(--titill); letter-spacing: -.01em; } .f-skuffa .f-grip span { flex: none; color: var(--f-aks); font: 600 15px/1.2 var(--titill); } .f-grip i { font-style: normal; }
+.f-skuffa .f-grip:focus-visible { outline-offset: -4px; }
+.f-skuffuefni { flex: 1; min-height: 0; display: flex; padding: 0 8px; } .f-skuffuefni > * { width: 100%; overscroll-behavior: contain; }
+@media (prefers-reduced-motion: reduce) { .f-skuffa { transition: none !important; } }

@@ -9,6 +9,7 @@ import { Hradastilling, HR, Klukkan, rauntimi } from './hradi'
 import { autt, SimaBlad, Simastillingar, useNytt, useSnerting } from './Simi'
 import { Hledsla } from './Hledsla'
 import { Haus, Undirrod } from './Haus'
+import { Kaflaforsida, useKaflaforsida } from './Kaflaforsida'
 
 export type V3 = [number, number, number]
 export interface Horn { fra: V3; a: V3 }
@@ -19,8 +20,8 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
   titill: string; heim: () => void; hamir: [T, string][]; ham: T; onHam: (h: T) => void; blad: ReactNode; lykill: string; stillingar?: ReactNode; nidri?: ReactNode; children: ReactNode
 }) {
   const [inn, setInn] = useState(false), [rod, setRod] = useState<HTMLElement | null>(null), rot = useRef<HTMLDivElement>(null)
-  const ny = useNytt(), Spjald = ny ? SimaBlad : Blad
-  useSimavidmot(rot, `${ham} ${lykill}`)
+  const ny = useNytt(), Spjald = ny ? SimaBlad : Blad, F = useKaflaforsida(hamir, ham, onHam, lykill)
+  useSimavidmot(rot, `${ham} ${lykill} ${F.a}`)
   useSnerting(rot, ny)
   useEffect(() => {
     const id = setTimeout(() => setInn(true), 60)
@@ -29,14 +30,14 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
     return () => { clearTimeout(id); removeEventListener('keydown', f) }
   }, [heim])
   return (
-    <div className={`leiksvid ${ny ? 's-ny' : ''}`} ref={rot}>
+    <div className={`leiksvid ${ny ? 's-ny' : ''} ${F.a ? 'k-fram' : ''}`} ref={rot}>
       <div className={`svidsmynd ${inn ? 'inn' : ''}`}>{children}</div>
       <Hledsla />{ny ? <Simastillingar /> : <Hradastilling />}
-      <Haus titill={titill} heim={heim} hamir={hamir} ham={ham} onHam={onHam} />
-      {ny && simablad ? simablad : <Spjald lykill={lykill} prof={hamir.find(([h]) => h === ham)?.[1] === 'Prófa mig'}><Undirrod value={rod}>{blad}</Undirrod></Spjald>}
+      <Haus titill={titill} heim={heim} hamir={hamir} ham={ham} onHam={F.velja} fram={F.a} yfirlit={F.yfirlit} />
+      {F.a ? <Kaflaforsida hamir={hamir} velja={F.velja} ny={ny} /> : ny && simablad ? simablad : <Spjald lykill={lykill} prof={hamir.find(([h]) => h === ham)?.[1] === 'Prófa mig'}><Undirrod value={rod}>{blad}</Undirrod></Spjald>}
       <Kastljos lykill={`${ham} ${lykill}`} />
-      {stillingar && <aside className="stillingar">{stillingar}</aside>}
-      <footer className="botn">{nidri}<div className="undirrod" ref={setRod} /></footer>
+      {stillingar && !F.a && <aside className="stillingar">{stillingar}</aside>}
+      <footer className="botn">{!F.a && nidri}<div className="undirrod" ref={setRod} /></footer>
     </div>
   )
 }

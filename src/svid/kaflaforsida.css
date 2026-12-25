@@ -1,0 +1,14 @@
+/* Forsíða kafla, sjá Kaflaforsida.tsx */
+.leiksvid { --f-flot: rgb(28,11,18); --f-lina: rgba(255,225,215,.24); --f-aks: #ffb7a6; }
+.k-fram .nafnabending { display: none !important; }
+.k-sidur { counter-reset: s; margin: 0; padding: 0; list-style: none; }
+.k-sidur li { counter-increment: s; border-top: 1px solid rgba(255,225,215,.14); } .k-sidur li:first-child { border-top: 0; }
+.leiksvid .k-sidur button { display: grid; grid-template-columns: 26px 1fr; align-items: center; width: 100%; min-height: 40px; padding: 7px 10px; border: 0; border-radius: 9px; background: none; text-align: left; font: 600 17px/1.25 var(--titill); }
+.k-sidur button::before { content: counter(s); font: 500 14px/1 var(--titill); color: #c9a9a6; }
+.leiksvid .k-sidur button:is(:hover, :focus-visible) { background: rgba(98,38,48,.8); }
+.leiksvid .k-blad { align-content: start; gap: 0; padding-top: 14px; } .leiksvid .k-blad > p { font: 18px/1.5 var(--texti); color: #f3dcd6; text-wrap: pretty; } .leiksvid .k-blad h2 { margin: 22px 0 6px; font: 600 15px/1.2 var(--titill); letter-spacing: 0; color: #ffb7a6; } .k-blad .k-sidur { margin-left: -10px; }
+.leiksvid .f-grip .k-lysing { letter-spacing: 0; font: 400 15px/1.32 var(--titill); color: #f3dcd6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; text-wrap: balance; } .leiksvid .f-grip:active { transform: none; } .leiksvid .f-grip:hover { background: none; }
+.leiksvid .f-grip span { padding: 11px 15px; border-radius: 999px; background: #e8463f; color: #fff; } .leiksvid .f-skuffa.opin .f-grip span { background: rgba(255,225,215,.12); }
+.k-rulla { overflow-y: auto; scrollbar-width: none; } .k-rulla .k-sidur { padding-bottom: max(14px, env(safe-area-inset-bottom)); } .leiksvid .k-rulla .k-sidur button { min-height: 48px; padding: 9px 12px; }
+.leiksvid.s-ny[data-snert] .f-skuffa { opacity: 0; pointer-events: none; }
+@media (min-width: 761px) and (max-height: 760px) { .leiksvid .k-sidur button { min-height: 33px; padding: 4px 10px; font-size: 16px; } .leiksvid .k-blad h2 { margin: 14px 0 4px; } .leiksvid .k-blad > p { font-size: 17px; } }

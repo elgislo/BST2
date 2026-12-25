@@ -1,10 +1,12 @@
 import { useLayoutEffect, useRef, type PointerEvent as RPointer, type ReactNode } from 'react'
-import { LAUST } from '../svid/Simi'
+import { LAUST } from './Simi'
+import './skuffa.css'
 
-const LOKUD = 68, mest = () => Math.round(innerHeight * 0.56)
-/** Kaflalistinn í síma. Hann er ein lína sem má draga upp eða smella á og líkanið minnkar á meðan hann er opinn. */
-export function Skuffa({ heiti, fjoldi, opin, setOpin, children }: { heiti: string; fjoldi: number; opin: boolean; setOpin: (x: boolean) => void; children: ReactNode }) {
-  const e = useRef<HTMLElement>(null), d = useRef<{ id: number; y: number; h: number; y1: number; t1: number; v: number; af: boolean } | null>(null), dro = useRef(0)
+/** Listi í síma: kaflar flokksins á forsíðunni eða síður kaflans. Hann er ein lína sem má draga upp eða smella á og líkanið minnkar á meðan hann er opinn. */
+export function Skuffa({ heiti, haus, takki, lokud = 68, opin, setOpin, children }: { heiti: string; /** Það sem sést í línunni, annars heitið. */ haus?: ReactNode; takki: string; /** Hæð línunnar í punktum. */ lokud?: number; opin: boolean; setOpin: (x: boolean) => void; children: ReactNode }) {
+  const e = useRef<HTMLElement>(null), d = useRef<{ id: number; y: number; h: number; y1: number; t1: number; v: number; af: boolean } | null>(null), dro = useRef(0), LOKUD = lokud
+  // Stuttur listi opnast aðeins eins langt og hann nær.
+  const mest = () => Math.min(Math.round(innerHeight * 0.56), LOKUD + ((e.current?.querySelector('.f-skuffuefni > * > *') as HTMLElement | null)?.offsetHeight ?? 9999) + 14)
   useLayoutEffect(() => { LAUST.blad = opin ? mest() : LOKUD; e.current!.style.height = `${LAUST.blad}px` }, [opin])
   useLayoutEffect(() => { const f = () => { LAUST.blad = opin ? mest() : LOKUD; e.current!.style.height = `${LAUST.blad}px` }; addEventListener('resize', f); return () => removeEventListener('resize', f) }, [opin])
   const nidur = (x: RPointer) => { if (!d.current) d.current = { id: x.pointerId, y: x.clientY, h: e.current!.offsetHeight, y1: x.clientY, t1: x.timeStamp, v: 0, af: false } }
@@ -29,7 +31,7 @@ export function Skuffa({ heiti, fjoldi, opin, setOpin, children }: { heiti: stri
   }
   return (
     <section className={`f-skuffa ${opin ? 'opin' : ''}`} ref={e} aria-label={heiti}>
-      <button type="button" className="f-grip" aria-expanded={opin} onPointerDown={nidur} onPointerMove={faera} onPointerUp={sleppa} onPointerCancel={(x) => sleppa(x, true)} onClick={() => { if (performance.now() - dro.current > 120) setOpin(!opin) }}><b>{heiti}</b><span>{opin ? 'Loka' : `${fjoldi} ${fjoldi % 10 === 1 && fjoldi % 100 !== 11 ? 'kafli' : 'kaflar'}`} <i aria-hidden="true">{opin ? '▾' : '▴'}</i></span></button>
+      <button type="button" className="f-grip" style={{ height: LOKUD - 1 }} aria-expanded={opin} onPointerDown={nidur} onPointerMove={faera} onPointerUp={sleppa} onPointerCancel={(x) => sleppa(x, true)} onClick={() => { if (performance.now() - dro.current > 120) setOpin(!opin) }}>{haus ?? <b>{heiti}</b>}<span>{opin ? 'Loka' : takki} <i aria-hidden="true">{opin ? '▾' : '▴'}</i></span></button>
       <div className="f-skuffuefni" inert={!opin}>{children}</div>
     </section>
   )
