@@ -173,6 +173,23 @@ if vill('tosilizumab'):
     for n, B, oo, RR, h in [('gpa', v('A'), o, R, 11000), ('gpb', v('E'), o, R, 11000), ('ra', v('C'), o, R, 7000), ('rb', v('G'), o, R, 7000), ('il6a', v('D'), o, R, 5000), ('il6b', v('H'), o, R, 5000), ('fab', Fb, o, R, 9000), ('crp', U, mu, W.T, 12000)]:
         B = med(B, (X(B) - oo) @ RR); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, h, h=1.2)
     vista(os.path.abspath('likon/mark-tosilizumab.glb'))
+if vill('kolkisin'):
+    # Túbúlín (alfa 1B og beta 2B) með kolkisíni á mótum keðjanna (4O2B, keðjur A og B). Beta-einingin snýr upp, að plúsendanum. Kubbarnir pipa_a og pipa_b eru sama tvennd úr heilli örpíplu (6DPU), í hnitum þar sem x vísar út frá miðju píplunnar og y er lengdarásinn.
+    A = [a for a in lesa('4O2B.pdb') if (a[2] in 'AB' and a[5]) or (a[1] == 'LOC' and a[2] == 'B')]; m = {k: X([a for a in A if a[2] == k and a[5]]).mean(0) for k in 'AB'}; y = snid(m['B'] - m['A']); x = snid(np.cross(y, [0.3, 0.5, 0.8])); A = med(A, X(A) @ np.stack([x, y, np.cross(x, y)], 1))
+    gera('kolkisin', A, lambda a: a[1] == 'LOC', himna=False, skali=1.0, fram=0.6, auka=-40, hyrn=22000)
+    B = [a for a in lesa('6DPU.pdb') if a[5]]; c = {k: {a[3]: a[6] for a in B if a[2] == k and a[0] == 'CA'} for k in sorted({a[2] for a in B})}; mm = {k: np.mean(list(v.values()), 0) for k, v in c.items()}; print('KEDJUR', {k: v.round(0).tolist() for k, v in mm.items()})
+    def af(i, j): r = sorted(set(c[i]) & set(c[j])); return kabsch(np.array([c[i][q] for q in r]), np.array([c[j][q] for q in r]))
+    al, be = 'ACEJKL', 'BDFGHI'; hl = []
+    for i in al:
+        for j in al:
+            if i != j:
+                R, tt = af(i, j); g = np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1))); d = mm[j] - mm[i]
+                if abs(g) > 15 and np.linalg.norm(d) < 60: hl.append((i, j, R, tt, g))
+                elif g < 5 and np.linalg.norm(d) < 95: ends = (i, j, d)
+    i, j, d = ends; bn = min(be, key=lambda k: np.linalg.norm(mm[k] - mm[i])); ax = snid(d); ax = ax if (mm[bn] - mm[i]) @ ax > 0 else -ax; nb = [k for k in be if (mm[k] - mm[i]) @ ax > 0 and np.linalg.norm(mm[k] - mm[i]) < 60]; bn = min(nb, key=lambda k: np.linalg.norm((mm[k] - mm[i]) - ((mm[k] - mm[i]) @ ax) * ax))
+    _, _, R, tt, g = hl[0]; M = np.eye(3) - R; pp = np.linalg.lstsq(M.T, tt, rcond=None)[0]; print('PIPA', 'horn', round(float(g), 1), 'endurtekning', round(float(np.linalg.norm(d)), 1), 'par', i, bn, 'hlid', [((mm[q[1]] - mm[q[0]]) @ ax).round(1) for q in hl])
+    P = [a for a in B if a[2] in (i, bn)]; mi = X(P).mean(0); ut = mi - pp; ut -= (ut @ ax) * ax; print('RADIUS', round(float(np.linalg.norm(ut)), 1)); ut = snid(ut); print('SNUNINGUR', [(round(float((mm[q[1]] - mm[q[0]]) @ np.cross(ut, ax))), round(float((mm[q[1]] - mm[q[0]]) @ ax), 1)) for q in hl if q[0] == i]); F = np.stack([ut, ax, np.cross(ut, ax)], 1); P = med(P, (X(P) - mi) @ F); S = 1 / 17
+    yfirbord('pipa_a', [a for a in P if a[2] == i], 900, h=1.8, sig=2.6, iso=0.7); yfirbord('pipa_b', [a for a in P if a[2] == bn], 900, h=1.8, sig=2.6, iso=0.7); print('PIPUBOX', (X(P).min(0) * S).round(2), (X(P).max(0) * S).round(2)); vista(os.path.abspath('likon/mark-kolkisin.glb'))
 if vill('rituximab'):
     # CD20-tvíliða í himnu (6VJA, lega úr OPM) með tveimur Fab-örmum rítúxímabs, og gatið sem magnaprótein C9 mynda (5FMW, aðeins alfa-kolefni). Gatið er í eigin hnitum með miðás lóðréttan og himnuendann niður.
     A = upp(lesa('opm_6vja.pdb')); A = [a for a in A if a[5]]; m = X([a for a in A if a[2] in 'CD']).mean(0) * np.array([1, 0, 1]); f1 = X([a for a in A if a[2] in 'HL']).mean(0) - X([a for a in A if a[2] in 'IM']).mean(0); th = math.atan2(f1[2], f1[0]); A = snua(med(A, X(A) - m), th); print('FAB', X([a for a in A if a[2] in 'HL']).mean(0).round(1))

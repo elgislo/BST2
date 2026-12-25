@@ -1,4 +1,5 @@
 import { Fragment, Suspense, type ReactNode } from 'react'
+import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
 import type { Horn } from '../svid/Leiksvid'
 import type { Aukaverkun } from './aukaverkanir'
@@ -23,7 +24,8 @@ export interface Stada {
 }
 export interface Syn { blad: ReactNode; sena: ReactNode; horn: Horn }
 
-const Texti = ({ x, b, r }: { x: Butar; b?: string; r?: string[] }) => typeof x === 'string' ? <>{x} <H b={b} r={r} /></> : <>{x.map(([t, q]) => <Fragment key={t}>{t} <H r={q} /> </Fragment>)}</>
+/** Fall en ekki hluti, svo Mal sjái textann og geti gert fræðiorðin smellanleg. */
+const texti = ({ x, b, r }: { x: Butar; b?: string; r?: string[] }) => typeof x === 'string' ? <>{x} <H b={b} r={r} /></> : <>{x.map(([t, q]) => <Fragment key={t}>{t} <H r={q} /> </Fragment>)}</>
 const Kedja = ({ k }: { k: string[] }) => <ol className="kedja">{k.map((x) => <li key={x}>{x}</li>)}</ol>
 const Rofi = ({ st, heiti = ['Án lyfs', 'Með lyfi'] }: { st: Stada; heiti?: [string, string] }) => <div className="takkar" role="group" aria-label="Lyf">{heiti.map((n, i) => <button key={n} type="button" aria-pressed={st.lyf === !!i} onClick={() => st.setLyf(!!i)}>{n}</button>)}</div>
 const Valkostir = ({ v, nu, velja, flokkur = '' }: { v: { id: string; n: string }[]; nu?: string; velja: (id: string, i: number) => void; flokkur?: string }) => <div className={`valkostir i-rod ${flokkur}`}>{v.map((y, i) => <button key={y.id} type="button" aria-pressed={y.id === nu} onClick={() => velja(y.id, i)}>{y.n}</button>)}</div>
@@ -35,17 +37,17 @@ function Sledi({ eining, max = 6, gildi, setGildi }: { eining: 'klukka' | 'vika'
 /** Skref með texta og senu: próteinið, vefurinn, hitinn, verkurinn og tímasleðinn. */
 function vefur(st: Stada, s: Skref): Syn {
   const { l, kafli, lyf, k, gildi } = st, bil = s.timi?.bil.findLast((b) => gildi >= b.fra)
-  const [h, x, b, r] = !lyf && s.an ? s.an : bil?.x ? [s.h, bil.x, undefined, bil.r] : [s.h, s.x, s.b, s.r]
+  const [h, x, b, r] = !lyf && s.an ? s.an : bil?.x ? [s.h, bil.x, bil.b, bil.r] : [s.h, s.x, s.b, s.r]
   // Með keðju orsaka og afleiðinga kemur rofinn fyrst, svo keðjan og textinn sjáist breytast.
   const rofi = (s.an || s.ked) && <Rofi st={st} heiti={s.rofi} />, efst = !!s.ked || s.g === 'verkur', Hluti = s.hluti && sena(kafli.id, s.hluti)
   const blad = <>
     {h && <h2>{h}</h2>}{efst && rofi}{s.ked && <Kedja k={l.kedjur![s.ked][lyf ? 1 : 0]} />}
-    {x && <p className="meginmal"><Texti x={x} b={b} r={r} /></p>}{s.meira && <p className="meginmal"><Texti x={s.meira} /></p>}{!efst && rofi}
+    {x && <Mal>{texti({ x: x, b: b, r: r })}</Mal>}{s.meira && <Mal>{texti({ x: s.meira })}</Mal>}{!efst && rofi}
     {Hluti && <Suspense fallback={null}><Hluti gildi={gildi} lyf={lyf} k={k} id={l.id} /></Suspense>}
     {s.timi && <Sledi eining={s.timi.eining} max={s.timi.max} gildi={gildi} setGildi={st.setGildi} />}
     {s.endurtaka && <div className="takkar"><button type="button" onClick={st.senda}>Senda boð aftur</button></div>}
     {s.lykill && <ul className="lykill i-rod">{s.lykill.filter(([, , a]) => lyf || !a?.medLyfi).map(([c, n, a]) => <li key={n}><i style={{ background: c, ...(a?.tigull && { transform: 'rotate(45deg)', borderRadius: 2 }) }} />{n}</li>)}</ul>}
-    {s.smatt && <p className="smatt"><Texti x={s.smatt} /></p>}
+    {s.smatt && <Mal className="smatt">{texti({ x: s.smatt })}</Mal>}
     {!s.leikur && st.lyfjaval}
   </>
   if (s.g === 'mark') return { blad, horn: HORN_FERJA, sena: <Mark key={l.id} m={l.mark!} lyf={lyf} /> }
@@ -61,7 +63,7 @@ function ferd(st: Stada): Syn {
   const { l, i } = st, F = l.ferd!, n = Math.min(st.stod, F.length - 1), x = F[n], beint = x.vegur === 'heili' ? l.skref.findIndex((y) => y.t === 'Taugamótin') : -1
   const form = [...new Set([x.fra === 'tafla' ? x.til : x.fra, x.til])].filter((f) => f !== 'tafla')
   return { horn: hornStodvar(x), sena: <Ferd key={l.id} lyf={l.id} stodvar={F} i={n} onStod={st.setStod} />, blad: <>
-    <p className="stodvanumer">{x.n} · {n + 1} af {F.length}</p><h2>{x.h}</h2><p className="meginmal"><Texti x={x.x} b={x.b} r={x.r} /></p>
+    <p className="stodvanumer">{x.n} · {n + 1} af {F.length}</p><h2>{x.h}</h2><Mal>{texti({ x: x.x, b: x.b, r: x.r })}</Mal>
     {form.length > 0 && <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(l.id, f) }} />{l.form?.[f] ?? (f === 'virkt' ? VIRKTEFNI[l.id] : FORM[f])}</li>)}</ul>}
     <div className="takkar afram"><button type="button" disabled={n === 0} onClick={() => st.setStod(n - 1)}>Til baka</button>{n < F.length - 1 ? <button type="button" className="adal" onClick={() => st.setStod(n + 1)}>Áfram: {F[n + 1].n}</button> : <button type="button" className="adal" onClick={() => st.fara(i + 1)}>Næst: {l.skref[i + 1].t}</button>}{beint > 0 && <button type="button" onClick={() => st.fara(beint)}>Skoða taugamótin</button>}</div>
     <Valkostir flokkur="stodvar" v={F} nu={x.id} velja={(_, m) => st.setStod(m)} />{st.lyfjaval}</> }
@@ -71,16 +73,16 @@ function ferd(st: Stada): Syn {
 function heili(st: Stada): Syn {
   const { l, lyf } = st, B = l.brautir!, b = B.find((y) => y.id === st.val) ?? B[0], t = lyf ? b.med : b.an
   return { horn: HORN_BRAUT, sena: <Heilabrautir brautir={B} valin={b.id} lyf={lyf} onVelja={st.setVal} />, blad: <>
-    <h2>{t.h}</h2><Valkostir v={B} nu={b.id} velja={st.setVal} /><Rofi st={st} /><p className="meginmal"><Texti {...t} /></p>
-    <ul className="lykill i-rod"><li><i style={{ background: b.litur }} />{b.efni}</li><li><i style={{ background: '#fff6d8' }} />Taugaboð</li></ul><p className="smatt">Lega brautanna er einfölduð. Fjöldi punkta sýnir breytingu en ekki mælt magn.</p></> }
+    <h2>{t.h}</h2><Valkostir v={B} nu={b.id} velja={st.setVal} /><Rofi st={st} /><Mal>{texti(t)}</Mal>
+    <ul className="lykill i-rod"><li><i style={{ background: b.litur }} />{b.efni}</li><li><i style={{ background: '#fff6d8' }} />Taugaboð</li></ul><Mal className="smatt">Lega brautanna er einfölduð. Fjöldi punkta sýnir breytingu en ekki mælt magn.</Mal></> }
 }
 
 /** Áhrif á líffærin, eitt merki í einu. */
 function ahrif(st: Stada): Syn {
   const { l, lyf } = st, A = l.ahrif!, a = A.find((y) => y.id === st.val), t = a && (lyf ? a.med : a.an ?? { h: a.n, x: 'Hér er allt eins og það á að sér án lyfsins. Kveiktu á lyfinu til að sjá muninn.' })
   return { horn: hornAhrifa(l.id, a?.id ?? null), sena: <Ahrifakort key={l.id} lyf={l.id} medLyfi={lyf} valid={a?.id ?? null} onVelja={st.setVal} />, blad: <>
-    <h2>{t ? t.h : lyf ? l.stadbundid ?? 'Lyfið fer víða' : 'Líkaminn án lyfsins'}</h2><Rofi st={st} /><p className="meginmal">{t ? <Texti {...t} /> : lyf ? 'Merkin sýna hvað getur breyst. Smelltu á stað til að sjá af hverju.' : 'Smelltu á stað eða kveiktu á lyfinu.'}</p>
-    <Valkostir v={A} nu={a?.id} velja={(id) => st.setVal(id === a?.id ? null : id)} />{st.lyfjaval}<p className="smatt">Aukaverkanir koma ekki fram hjá öllum.</p></> }
+    <h2>{t ? t.h : lyf ? l.stadbundid ?? 'Lyfið fer víða' : 'Líkaminn án lyfsins'}</h2><Rofi st={st} /><Mal>{t ? texti(t) : lyf ? 'Merkin sýna hvað getur breyst. Smelltu á stað til að sjá af hverju.' : 'Smelltu á stað eða kveiktu á lyfinu.'}</Mal>
+    <Valkostir v={A} nu={a?.id} velja={(id) => st.setVal(id === a?.id ? null : id)} />{st.lyfjaval}<Mal className="smatt">Aukaverkanir koma ekki fram hjá öllum.</Mal></> }
 }
 
 const tala = (a: Aukaverkun, n: number) => `${n} af ${a.af === 1000 ? '1.000' : a.af ?? 100}`
@@ -100,8 +102,8 @@ function auka(st: Stada): Syn {
       {medTolu ? <><div className="aukastikur" role="group" aria-label="Hve margir">
         {a.ley !== undefined && <Stika t="Lyfleysa, gervilyf" texti={tala(a, a.ley)} hluti={a.ley / kvardi} litur={LYFLEYSA} valin={!st.lyf} velja={() => st.setLyf(false)} />}
         <Stika t={a.heiti ?? st.kafli.heiti ?? st.kafli.n} texti={a.tala ?? tala(a, a.lyf!)} hluti={a.lyf! / kvardi} litur={l.litur!} valin={st.lyf} velja={a.ley === undefined ? undefined : () => st.setLyf(true)} />
-      </div><p className="smatt">{a.hopur} {!a.tala && 'Námundað að heilu fólki.'} <H r={a.rh} /></p></> : <p className="smatt">{a.tala ?? 'Engin áreiðanleg tala fannst um hve margir fá þetta'}. {a.rh && <>{a.hopur} <H r={a.rh} /></>}</p>}
-      <p className="meginmal"><Texti {...(a.x ? { x: a.x, b: a.b, r: a.r } : K!)} /></p>{a.yfir && <p className="meginmal"><b>Gengur þetta yfir?</b> {a.yfir} <H r={a.ry} /></p>}
+      </div><Mal className="smatt">{a.hopur} {!a.tala && 'Námundað að heilu fólki.'} <H r={a.rh} /></Mal></> : <Mal className="smatt">{a.tala ?? 'Engin áreiðanleg tala fannst um hve margir fá þetta'}. {a.rh && <>{a.hopur} <H r={a.rh} /></>}</Mal>}
+      <Mal>{texti(a.x ? { x: a.x, b: a.b, r: a.r } : K!)}</Mal>{a.yfir && <Mal><b>Gengur þetta yfir?</b> {a.yfir} <H r={a.ry} /></Mal>}
       <div className="aukaflokkar">{[false, true].map((alv) => { const F = A.filter((y) => !!y.alv === alv); return F.length > 0 && <div key={String(alv)} className="aukaval"><h3>{alv ? 'Sjaldgæft en alvarlegt' : 'Algengara'}</h3><Valkostir v={F} nu={a.id} velja={st.setVal} /></div> })}</div>{st.lyfjaval}</>,
   }
 }
