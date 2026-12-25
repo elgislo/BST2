@@ -232,12 +232,12 @@ function Tain({ st }: { st: number }) {
 const ROD = new THREE.Color('#ff3b30')
 
 /* ---------- Minnið: drekinn, stúkan og undirstúkan ---------- */
-const BORKUR = ['ennisblad', 'hreyfiborkur', 'skynborkur', 'hvirfilblad', 'gagnaugablad', 'hnakkablad', 'litliheili', 'bru', 'maenukylfa'], MS = 4.3
+export const BORKUR = ['ennisblad', 'hreyfiborkur', 'skynborkur', 'hvirfilblad', 'gagnaugablad', 'hnakkablad', 'litliheili', 'bru', 'maenukylfa'], MS = 4.3
 type Kjarni = 'dreki' | 'stuka' | 'undirstuka'
 const KJARNAR: { n: Kjarni; c: string }[] = [{ n: 'dreki', c: '#3fd8c0' }, { n: 'stuka', c: '#ff944d' }, { n: 'undirstuka', c: '#ffcf5a' }]
 const DAUTT = new THREE.Color('#4a4450')
 /** Staður í heilanum, í hnitum líkansins með miðju heilans í núlli. */
-const HS = (x: number, y: number, z: number): P3 => [x * MS, (y - 7) * MS, (z + 0.08) * MS]
+export const HS = (x: number, y: number, z: number): P3 => [x * MS, (y - 7) * MS, (z + 0.08) * MS]
 const DREKAR: P3[] = [HS(0.27, 6.87, -0.08), HS(-0.27, 6.87, -0.08)], STUKUR: P3[] = [HS(0.1, 7.04, -0.1), HS(-0.1, 7.04, -0.1)]
 /** Staðir í berkinum þar sem minningar festast. */
 const FAST = Array.from({ length: 80 }, (_, i): P3 => { const a = Math.acos(1 - 2 * (0.08 + 0.5 * slembi(i, 91))), b = slembi(i, 92) * 6.283; return HS(0.5 * Math.sin(a) * Math.cos(b), 7.02 + 0.44 * Math.cos(a), -0.1 + 0.66 * Math.sin(a) * Math.sin(b)) })

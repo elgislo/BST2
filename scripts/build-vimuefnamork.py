@@ -54,3 +54,7 @@ if vill('lsd'):
 if vill('salvia'):
     # Kappa-ópíóíðviðtaki úr mönnum með efni sem er smíðað úr salvinoríni (momSalB) og G-próteini, 8DZP. Lega í himnu úr OPM.
     A = upp(lesa('opm_8dzp.pdb')); print('U99', sum(a[1] == 'U99' for a in A)); gera('salvia', [a for a in A if a[2] == 'A' and (a[5] or a[1] == 'U99')], lambda a: a[1] == 'U99', hyrn=24000, fram=0.4, fylgja=gprot(A, 'B', 'CD'))
+if vill('ketamin'):
+    # NMDA-viðtaki (GluN1-GluN2A) úr mönnum með S-ketamíni, 7EU7. Lega í himnu úr OPM. Ketamín situr inni í göngunum.
+    A = upp(lesa('opm_7eu7.pdb')); print('JC9', sum(a[1] == 'JC9' for a in A), X([a for a in A if a[1] == 'JC9']).mean(0), X(A).min(0), X(A).max(0))
+    gera('ketamin', [a for a in A if a[5] or a[1] == 'JC9'], lambda a: a[1] == 'JC9', hyrn=36000, fram=0.4, auka=0, skali=0.8)

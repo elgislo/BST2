@@ -1,7 +1,8 @@
 /** LSD, sveppir, NBOMe og salvía. Engir skammtar, engar notkunaraðferðir og engin leið til að greina sveppi. */
-import { hjarta, THVAG, type Ahrif, type Stod } from '../../lyfin/gogn'
+import { hjarta as hjartad, THVAG, type Ahrif, type Stod } from '../../lyfin/gogn'
 import { AN, LANGT, VIMA, type Efni, type Skref, type Vara } from '../gerd'
 
+const hjarta = (): Stod => ({ ...hjartad(), x: 'Efnið berst með blóðinu í öll líffæri.' })
 type P3 = [number, number, number]
 const HOFUD: P3 = [0.1, 7.5, 0.4], HJ: P3 = [0.25, 3.8, 0.6]
 
