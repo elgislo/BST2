@@ -1,0 +1,93 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Canvas, useThree } from '@react-three/fiber'
+import { CameraControls } from '@react-three/drei'
+import { H } from '../../components/Smatt'
+import { Mal } from '../../components/Mal'
+import { Leiksvid } from '../../svid/Leiksvid'
+import { useFellt } from '../../svid/Blad'
+import { Klukkan, rauntimi } from '../../svid/hradi'
+import { Aftur, dagur, Drap, Leit, Mergur, Minni, Nornaveidar, Orvar, Plasma, rit, Skipun, Skolinn, STADIR, T, Taktur, Verkin, type Verk } from './Stodvar'
+import './saga.css'
+
+/** t2, x2 og b2 taka við þegar búið er að ýta á hnappinn eða finna réttu frumuna. d er fjarlægð myndavélar. */
+interface Skref { t: string; x: string; b: string; hn?: string; t2?: string; x2?: string; b2?: string; d: number }
+const SKREF: Skref[] = [
+  { t: 'Sagan af kórónunni', x: 'Fylgdu B- og T-frumum úr beinmergnum og sjáðu hvernig þær finna einn ákveðinn sýkil, stúta honum og muna eftir honum.', b: 'Gu 434; Ja 23', d: 88 },
+  { t: 'Allt byrjar í beinmergnum', x: 'B- og T-frumur verða til í rauðum beinmerg. B-frumurnar þroskast þar áfram, en T-frumurnar fara ungar í hóstarkirtilinn.', b: 'Gu 434, 435', d: 15 },
+  { t: 'T-frumur fara í skóla', x: 'Hóstarkirtillinn fellir þær sem ráðast á eigin líkama. Hinar útskrifast sem drápsfrumur eða hjálparfrumur og nokkrar sem bælifrumur. Bælifrumur geta líka orðið til síðar, utan kirtilsins.', b: 'Gu 434, 435; Ja 319, 335, 379', d: 14.5 },
+  { t: 'Finndu réttu kórónuna', x: 'Kórónan er viðtaki B-frumunnar og hver fruma ber aðeins eina gerð. Appelsínugulu lyklarnir á sýklinum eru mótefnavakinn. Smelltu á B-frumuna sem passar.', b: 'Gu 435, 438; Ja 15', t2: 'Rétta fruman fundin', x2: 'B-fruman grípur sýkilinn sjálf, án þess að sýnifruma þurfi að sýna henni bút af honum. Hinar passa ekki og gera ekkert.', b2: 'Gu 440; Ja 18, 23', d: 14 },
+  { t: 'Nornaveiðar', x: 'Sýnifruma étur sýkilinn og flaggar bút af honum í eitlinum. T-frumur sjá ekki heilan sýkil, aðeins svona búta. Þær sem passa við bútinn klóna sig.', b: 'Gu 440; Ja 18, 23', d: 15 },
+  { t: 'B-fruman bíður eftir skipun', x: 'Rétta B-fruman er búin að grípa sýkilinn, en flestar B-frumur þurfa líka hjálp frá T-hjálparfrumu sem þekkir sama sýkil.', b: 'Ja 18, 20, 402', hn: 'Kalla á hjálparfrumuna', t2: 'B-fruman klónar sig', x2: 'Skipunin er komin. Ein fruma getur orðið að um 1000 afkomendum á fáum dögum og þeir þekkja allir sama sýkilinn.', b2: 'Ja 23, 400', d: 14.5 },
+  { t: 'Plasmafruman hnyklar vöðvana', x: 'Mörg afkvæmin verða plasmafrumur. Hver þeirra dælir út um 2000 mótefnum á sekúndu. Mótefnin eru sama kórónan, bara laus, og fara með sogæðum út í blóðið.', b: 'Gu 437; Ja 15, 23', d: 15.5 },
+  { t: 'Mótefnin á veiðum', x: '', b: '', d: 16.5 },
+  { t: 'Sýkta fruman', x: 'Mótefnin ná ekki til sýkils sem felur sig inni í frumu. Drápsfruman leitar að frumum sem sýna bút af honum og lætur hinar í friði.', b: 'Ja 27, 390; Gu 440', hn: 'Stinga', t2: 'Stýrður frumudauði', x2: 'Hnífurinn er perforín, sem gerir göt. Græna slímið er gransým, sem skipar frumunni að deyja. Hún springur ekki heldur skreppur saman og molnar, og átfruma étur molana.', b2: 'Ja 317, 390', d: 15 },
+  { t: 'Skrifað í bókina', x: 'Hluti af klónuðu B- og T-frumunum verður að minnisfrumum sem lifa áfram. Á meðan róa bælifrumur hinar niður, svo svarið skaði ekki líkamann sjálfan.', b: 'Gu 437, 440; Ja 13, 23, 379', d: 14.5 },
+  { t: 'Sami sýkill aftur', x: 'Í fyrra skiptið tekur um viku að fá mótefni. Í seinna skiptið eru miklu fleiri frumur með réttu kórónuna tilbúnar og svarið fer oft af stað á fáeinum klukkustundum.', b: 'Gu 437; Ja 23', d: 16 },
+]
+const VERK: Record<Verk, [string, string, string]> = {
+  klasa: ['Klasa', 'Hvert mótefni hefur tvær kórónur og getur haldið í tvo sýkla í einu. Þá festast þeir saman í klasa.', 'Gu 438; Ja 27'],
+  merkja: ['Merkja', 'Mótefnin þekja sýkilinn og snúa stilknum út. Átfruman grípur í stilkinn og á auðveldara með að éta.', 'Ja 27'],
+  hindra: ['Hindra', 'Þegar mótefni sitja á lyklunum kemst sýkillinn síður inn í frumur.', 'Ja 27'],
+  afeitra: ['Afeitra', 'Mótefni setjast á eiturefni frá bakteríum svo þau ná ekki að skaða frumur.', 'Gu 438; Ja 27'],
+}
+
+function Vel({ k }: { k: number }) {
+  const cc = useRef<CameraControls>(null), fyrst = useRef(true), { size } = useThree(), mjo = size.width < 760, fellt = useFellt()
+  useEffect(() => rauntimi(cc.current), [])
+  useEffect(() => {
+    const [x, y] = STADIR[k], hlutf = size.width / size.height, d0 = SKREF[k].d, d = mjo ? (k ? 10 / (0.573 * hlutf) : d0 * 1.15) : Math.max(d0, k ? 24 / hlutf : 0), h = !fyrst.current
+    void cc.current?.setFocalOffset(mjo ? 0 : -0.1 * d * Math.min(1, hlutf / 1.6), (mjo ? (fellt ? 0.02 : 0.11) : 0) * d, 0, h)
+    void cc.current?.setLookAt(x + (k ? 0.6 : 0), y + (k ? 0.5 : 0), d, x, y, 0, h)
+    fyrst.current = false
+  }, [k, mjo, fellt, size.width, size.height])
+  return <CameraControls ref={cc} makeDefault minDistance={5} maxDistance={120} smoothTime={0.55} draggingSmoothTime={0.12} minAzimuthAngle={-0.7} maxAzimuthAngle={0.7} minPolarAngle={1} maxPolarAngle={2.1} />
+}
+
+function Samanburdur() {
+  const c = useRef<HTMLCanvasElement>(null), p = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    let id = 0
+    const f = () => {
+      id = requestAnimationFrame(f)
+      const e = c.current, x = e?.getContext('2d'); if (!e || !x) return
+      const r = Math.min(2, devicePixelRatio), b = e.clientWidth, h = e.clientHeight, d = dagur()
+      if (e.width !== Math.round(b * r)) { e.width = Math.round(b * r); e.height = Math.round(h * r) }
+      x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, b, h); x.strokeStyle = '#24152b'; x.lineWidth = 2; x.beginPath(); x.moveTo(1, 0); x.lineTo(1, h - 2); x.lineTo(b, h - 2); x.stroke()
+      for (const s of [false, true]) { x.strokeStyle = s ? '#2f7a34' : '#b3202a'; x.lineWidth = 3.5; x.beginPath(); for (let q = 0; q <= d; q += 0.1) x.lineTo(2 + (q / 14) * (b - 4), h - 4 - rit(q, s)[2] * (h - 12)); x.stroke() }
+      if (p.current) p.current.textContent = `Dagur ${Math.floor(d)}`
+    }
+    f(); return () => cancelAnimationFrame(id)
+  }, [])
+  return <><p className="talning" ref={p} /><canvas ref={c} style={{ width: '100%', height: 96 }} role="img" aria-label="Magn mótefna: seinna svarið kemur fyrr og verður meira en það fyrra" /><Mal className="smatt">Mótefni í blóði: <b style={{ color: '#b3202a' }}>fyrsta skiptið</b> og <b style={{ color: '#2f7a34' }}>annað skiptið</b>. Einfölduð mynd, ekki mæld gildi.</Mal></>
+}
+
+export default function Saga({ heim }: { heim: () => void }) {
+  const [k, setK] = useState(0), [gert, setGert] = useState(false), [rangt, setRangt] = useState<number | null>(null), [v, setV] = useState<Verk>('klasa'), [umf, setUmf] = useState(0)
+  useLayoutEffect(() => { Object.assign(T, { k, t: 0, a: -1 }); setGert(false); setRangt(null); document.body.style.cursor = '' }, [k, umf])
+  const gera = () => { T.a = 0; setGert(true); setRangt(null) }
+  const velja = (i: number) => { if (k !== 3 || gert) return; if (i === 1) gera(); else setRangt(i) }
+  const s = SKREF[k], seinna = gert && !!s.t2, sidast = k === SKREF.length - 1, bidur = (!!s.hn || k === 3) && !gert
+  const stodvar = [
+    <Mergur virk={k === 1} />, <Skolinn virk={k === 2} />, <Leit virk={k === 3} rangt={rangt} onVelja={velja} />, <Nornaveidar virk={k === 4} />, <Skipun virk={k === 5} />,
+    <Plasma virk={k === 6} />, <Verkin virk={k === 7} v={v} />, <Drap virk={k === 8} />, <Minni virk={k === 9} />, <Aftur virk={k === 10} />,
+  ]
+  const blad = <>
+    <p className="talning">{k ? `${k} / ${SKREF.length - 1}` : 'Gróf útgáfa til yfirferðar'}</p>
+    <h2>{seinna ? s.t2 : s.t}</h2>
+    {k === 7 ? <><div className="valkostir i-rod" role="group" aria-label="Hvað gera mótefnin?">{(Object.keys(VERK) as Verk[]).map((x) => <button key={x} type="button" aria-pressed={x === v} onClick={() => { T.a = 0; setV(x) }}>{VERK[x][0]}</button>)}</div><Mal>{VERK[v][1]} <H b={VERK[v][2]} /></Mal></>
+      : <Mal>{seinna ? s.x2 : s.x} <H b={seinna ? s.b2! : s.b} /></Mal>}
+    {k === 10 && <Samanburdur />}
+    <div className="takkar">
+      {s.hn && !gert && <button type="button" className="adal" onClick={gera}>{s.hn}</button>}
+      <button type="button" className={bidur ? '' : 'adal'} onClick={() => setK(sidast ? 0 : k + 1)}>{k === 0 ? 'Byrja' : sidast ? 'Sjá alla myndina' : 'Áfram'}</button>
+      {k > 0 && <button type="button" onClick={() => setK(k - 1)}>Til baka</button>}
+      {k > 0 && <button type="button" onClick={() => setUmf(umf + 1)}>Spila aftur</button>}
+    </div></>
+  return <div className="saga"><Leiksvid titill="Kórónan" heim={heim} ham="saga" hamir={[['saga', '']]} onHam={() => {}} lykill={`${k}${seinna}${v}`} blad={blad}
+    nidri={<nav className="skrefalina" aria-label="Skref">{SKREF.map((x, i) => <button key={i} type="button" aria-pressed={i === k} aria-label={x.t} title={x.t} onClick={() => setK(i)}>{i || '⌂'}</button>)}</nav>}>
+    <Canvas flat dpr={[1, 2]} camera={{ fov: 32, near: 0.5, far: 200, position: [0, -9.2, 88] }} role="img" aria-label={`${s.t}. ${s.x}`}>
+      <Klukkan /><Taktur /><color attach="background" args={['#e8dce6']} /><ambientLight intensity={1.5} /><directionalLight position={[-5, 9, 10]} intensity={1.9} />
+      {stodvar.map((x, i) => <group key={i} position={[...STADIR[i + 1], 0]}>{x}</group>)}
+      <Orvar /><Vel k={k} />
+    </Canvas></Leiksvid></div>
+}

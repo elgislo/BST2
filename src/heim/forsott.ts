@@ -11,6 +11,7 @@ export const SAEKJA: Record<string, Kafli> = {
   kirtlar: () => import('../hormon/Hormonar'),
   ensim: () => import('../melting/Ensim'),
   varnir: () => import('../vornir/Varnir'),
+  onaemissaga: () => import('../vornir/saga/Saga'),
   frumuskipting: () => import('../fruman/Frumuskipting'),
   melting: () => import('../melting/Melting'),
   nyrun: () => import('../nyru/Nyrun'),

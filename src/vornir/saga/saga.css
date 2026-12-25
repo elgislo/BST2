@@ -1,0 +1,19 @@
+/* Ljós teiknimyndabakgrunnur: leturlitir og hnappar kaflans snúast við. */
+.saga .leiksvid { background: #e8dce6; color: #24152b; }
+.saga .svidsmynd::after { background: linear-gradient(90deg, rgba(232,220,230,.96) 0, rgba(232,220,230,.8) 24%, transparent 38%), linear-gradient(0deg, rgba(232,220,230,.9) 0, transparent 18%); }
+.saga .leiksvid button { background: #fbf6fa; border: 2px solid #24152b; color: #24152b; }
+.saga .leiksvid button:hover { background: #fff3a8; }
+.saga .leiksvid button[aria-pressed='true'] { background: #24152b; color: #fff; }
+.saga .leiksvid .adal, .saga .leiksvid .adal:hover { background: #b3202a; color: #fff; border-color: #24152b; }
+.saga .leiksvid :focus-visible { outline-color: #5b2a86; }
+.saga .blad .meginmal { color: #35223d; } .saga .blad .smatt { color: #5a4561; } .saga .blad .talning { color: #8a1822; }
+.saga .leiksvid .tilv a, .saga .leiksvid .tilv { color: #8a1822; }
+.saga .hradi button { border-width: 2px; } .saga .leiksvid .hradi .haegt { border-color: #24152b; color: #8a1822; }
+.saga .merki { background: #24152b; color: #fff; }
+.saga .svidsmynd .merki.tal { background: #fff; color: #24152b; border: 2.5px solid #24152b; border-radius: 18px 18px 18px 3px; font-weight: 800; font-size: 17px; padding: 8px 15px; z-index: 3; }
+.saga .svidsmynd .merki.veldu { background: #fff3a8; color: #24152b; border: 2px solid #24152b; }
+.saga .skrefalina { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+.saga .leiksvid .skrefalina button { width: 34px; height: 34px; padding: 0; font-weight: 700; }
+@media (max-width: 760px) { .saga .svidsmynd::after { background: none; } .saga .blad { background: rgba(251,246,250,.95) !important; } }
+.saga .nafnabending { display: none; }
+@media (max-width: 760px) { .saga .leiksvid .grip { border: 0; background: linear-gradient(#fbf6fa 55%, transparent); } .saga .grip::before { background: #24152b66; } .saga .skrefalina { display: none; } }
