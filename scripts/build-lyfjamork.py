@@ -124,6 +124,14 @@ if vill('bupropion'):
 if vill('mirtazapin'):
     # H1-viðtaki úr mönnum með doxepíni (3RZE). Engin bygging fannst með mirtazapíni en merkt doxepín var notað til að mæla bindingu þess á sama stað. T4-lýsósímbútnum (1000+) er sleppt.
     A = [a for a in upp(lesa('opm_3rze.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '5EH')]; gera('mirtazapin', A, lambda a: a[1] == '5EH', hyrn=24000, fram=0.4, auka=-75)
+if vill('spironolakton'):   # Hormónabindihluti aldósterónviðtakans (MR) úr mönnum með spírónólaktóni (3VHU, SNL)
+    A = [a for a in lesa('3VHU.cif') if a[5] or a[1] == 'SNL']; gera('spironolakton', A, lambda a: a[1] == 'SNL', himna=False, skali=1.5, fram=0.4)
+if vill('androgen'):   # Hormónabindihluti andrógenviðtakans úr mönnum með testósteróni (2AM9)
+    A = [a for a in lesa('2AM9.cif') if a[2] == 'A' and a[5] or a[1] == 'TES']; gera('androgen', A, lambda a: a[1] == 'TES', himna=False, skali=1.5, fram=0.4)
+if vill('enac'):   # Natríumgöngin ENaC úr mönnum (6WTH), hlutinn utan frumu. Endarnir sem snúa að himnunni vísa niður.
+    A = [a for a in lesa('6WTH.cif') if a[2] in 'ABC' and a[5]]; ca = {c: X([a for a in A if a[2] == c and a[0] == 'CA']) for c in 'ABC'}
+    u = np.mean([v.mean(0) for v in ca.values()], 0) - np.mean([(v[0] + v[-1]) / 2 for v in ca.values()], 0); u /= np.linalg.norm(u); x = np.cross(u, [0, 0, 1]); x /= np.linalg.norm(x); R = np.stack([x, u, np.cross(x, u)], 1)
+    q = X(A) @ R; A = med(A, q - q.mean(0)); hreint(); D, C = bpy.data, bpy.context; S = 1 / 34; yfirbord('mark', A, 14000, h=1.5); q = X(A) * S; print('MARK enac', q.min(0), q.max(0)); vista(os.path.abspath('likon/mark-enac.glb'))
 if vill('aripiprasol'):   # 7E2Z, 5-HT1A-viðtaki úr mönnum með aripíprasóli (9SC) og Gi-próteini
     A = upp(lesa('opm_7e2z.pdb')); gera('aripiprasol', [a for a in A if a[2] == 'R' and (a[5] or a[1] == '9SC')], lambda a: a[1] == '9SC', fylgja=gprot(A, 'A', 'BG'))
 if vill('quetiapin'):

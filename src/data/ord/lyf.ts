@@ -33,4 +33,10 @@ export default [
   w('Akatisía', 'akatisía, akatisíu, akatisíunni', 'Innri órói og þörf fyrir að hreyfa sig stöðugt. Hún getur fylgt geðrofslyfjum.', 'GG 438'),
   w('5-HT1A-viðtaki', '5-HT1A-viðtak:ki', 'Viðtaki fyrir serótónín í heila. Hann hemur taugafrumur og tengist skapi og hegðun.', 'RD 218, 219'),
   w('Tourette-heilkenni', 'Tourette-heilkenni:hk', 'Kippir og ósjálfráð hljóð sem byrja í æsku. Það tengist djúpkjörnum heilans og dópamíni.', 'GG 355, 436', ['aritour']),
+  w('Forlyf', 'forlyf:hk', 'Efni sem verkar lítið eða ekkert fyrr en líkaminn hefur breytt því í virkt lyf, oftast í lifrinni.', 'RD 131'),
+  w('Aldósterónviðtaki', 'aldósterónviðtak:ki', 'Viðtaki inni í frumum, meðal annars í nýrum og hjarta. Aldósterón sest í hann og þá kvikna gen.', 'GG 692, 693'),
+  w('Andrógenviðtaki', 'andrógenviðtak:ki', 'Viðtaki inni í frumum fyrir testósterón og önnur karlkynshormón. Hann kveikir á genum.', 'GG 1196'),
+  w('Prógesterónviðtaki', 'prógesterónviðtak:ki', 'Viðtaki inni í frumum fyrir prógesterón. Hann ræður miklu um slímhúðina í leginu.', 'GG 1182'),
+  w('Natríumgöng', 'natríumgöng, natríumgöngin, natríumgöngum, natríumgöngunum, natríumganga, natríumganganna', 'Prótein í frumuhimnu með gati sem hleypir natríumjónum í gegn.', 'GG 690', ['spienac']),
+  w('Kanrenón', 'kanrenón:hk', 'Virkt efni sem lifrin býr til úr spírónólaktóni. Það endist mun lengur en lyfið sjálft.', 'GG 693'),
 ]
