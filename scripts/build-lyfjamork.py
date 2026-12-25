@@ -188,6 +188,22 @@ if vill('coxvasi'):
     for nafn, A, r in (('cox2', B, 509), ('cox1', O, 523)):
         yfirbord(nafn, naer(A), 16000, sker=0.6, h=0.6, sig=1.45); h = [a for a in A if a[3] == r and a[5] and a[0] not in ('N', 'C', 'O')]; ut[nafn] = sameind(h); print(nafn, h[0][1], [np.round(np.array(a[6]) * S, 2).tolist() for a in h])
     vista(os.path.abspath('likon/mark-coxvasi.glb')); json.dump(ut, open('src/data/mork/coxvasi.json', 'w'), separators=(',', ':')); print('BRENNISTEINN', [round(float(q) * S, 2) for q in [a for a in l if a[4] == 'S'][0][6]])
+if vill('manngert'):
+    # Heilt IgG1-mótefni úr mönnum (1HZH). Fastir hlutar, breytilegir hlutar og lykkjurnar sem snerta skotmarkið, hver í sínu neti. Fc-hlutinn vísar niður.
+    A = [a for a in lesa('1HZH.pdb') if a[5] and a[1] in AA]; hl = {'fast': [], 'breyti': [], 'lykkjur': []}; kl = {}
+    for c in 'HKLM':
+        nr = []; [nr.append(a[3]) for a in A if a[2] == c and a[3] not in nr[-1:]]; r = ''.join(AA[next(a[1] for a in A if a[2] == c and a[3] == n)] for n in nr); th = c in 'HK'
+        if th: w = r.index('W', 30); c3 = r.index('YYCAR') + 5; l3 = r.index('WGKG'); L = [(25, w), (w + 14, w + 31), (c3, l3)]; e = r.index('VIVSS') + 5
+        else: w = r.index('W', 28); c3 = r.index('YYC') + 3; l3 = r.index('FGQG'); L = [(23, w), (w + 15, w + 22), (c3, l3)]; e = r.index('LERK') + 3
+        print(c, [r[a:b] for a, b in L], r[:e][-8:]); kl[c] = ({nr[i] for a, b in L for i in range(a, b)}, set(nr[:e]))
+    for a in A: hl['lykkjur' if a[3] in kl[a[2]][0] else 'breyti' if a[3] in kl[a[2]][1] else 'fast'].append(a)
+    f1 = X([a for a in A if (a[2] == 'L' or a[2] == 'H' and a[3] < 230)]).mean(0); f2 = X([a for a in A if (a[2] == 'M' or a[2] == 'K' and a[3] < 230)]).mean(0); fc = X([a for a in A if a[2] in 'HK' and a[3] > 250]).mean(0)
+    y = (f1 + f2) / 2 - fc; y /= np.linalg.norm(y); x = f2 - f1; x -= y * (x @ y); x /= np.linalg.norm(x); z = np.cross(x, y); R = np.stack([x, y, z], 1); m = X(A).mean(0)
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 24; n = lambda A: med(A, (X(A) - m) @ R)
+    for k, h in (('fast', 26000), ('breyti', 12000), ('lykkjur', 9000)): yfirbord(k, n(hl[k]), h, h=1.2)
+    q = X(n(A)) * S; oddur = [X(n([a for a in hl['lykkjur'] if a[2] in c])).mean(0) * S for c in ('HL', 'KM')]
+    ut = {'kassi': [q.min(0).round(2).tolist(), q.max(0).round(2).tolist()], 'oddar': [o.round(2).tolist() for o in oddur]}
+    vista(os.path.abspath('likon/mark-manngert.glb')); json.dump(ut, open('src/data/mork/manngert.json', 'w'), separators=(',', ':')); print(ut)
 if vill('tenofovir'):
     # Bakriti HIV-1 með DNA og virku tenófóvíri (1T05). DNA liggur lárétt í lófa ensímsins og horft er inn í lófann. FTC-TP kemur úr 6UJX, í sömu stöðu.
     A = lesa('1T05.pdb'); E = [a for a in lesa('6UJX.pdb')]; p66 = [a for a in A if a[2] == 'A' and a[5] and a[1] in AA]; q66 = [a for a in E if a[2] == 'A' and (a[5] or a[1] == '1RY')]
