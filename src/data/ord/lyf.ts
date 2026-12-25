@@ -66,4 +66,10 @@ export default [
   w('Lyme-sjúkdómur', 'Lyme-sjúkdómur, Lyme-sjúkdóm, Lyme-sjúkdómi, Lyme-sjúkdóms, Lyme-roðinn', 'Bakteríusýking sem berst með biti skógarmítils. Fyrst kemur oft roði sem stækkar í húðinni.', 'Ja 39', ['doxlyme']),
   w('Skógarmítill', 'skógarmítill, skógarmítil, skógarmítli, skógarmítils, skógarmítillinn, skógarmítlar, skógarmítla', 'Lítill áttfætlumaur sem sýgur blóð. Hann getur borið með sér bakteríuna sem veldur Lyme-sjúkdómi.', 'Ja 39'),
   w('Mýkóplasma', 'mýkóplasma, mýkóplasmanu', 'Mjög lítil baktería án frumuveggjar. Hún getur valdið lungnabólgu.', 'RD 649; GG 1524'),
+  w('Erýtrómýcín', 'erýtrómýcín:hk', 'Elsta lyfið í sama flokki og azítrómýcín. Það verkar styttra og veldur oftar óþægindum í maga.', 'GG 1529, 1533'),
+  w('Kíghósti', 'kíghósti, kíghósta, kíghóstinn, kíghóstann, kíghóstanum, kíghóstans, kíghóstabakterían', 'Mjög smitandi bakteríusýking í öndunarvegi með löngum hóstaköstum. Hún er hættulegust ungbörnum.', 'Ja 495', ['azikig']),
+  w('Bandvefsfruma', 'bandvefsfrum:va', 'Fruma í bandvef sem býr til kollagen og önnur efni sem halda vefnum saman.', '78'),
+  w('Metýlhópur', 'metýlhóp:ur', 'Eitt kolefni með þremur vetnum. Frumur festa hann á sameindir til að breyta því hvernig þær verka.', 'Al 66, 188'),
+  w('A2058', 'A2058', 'Ein af rúmlega 2.900 einingum í stóru rRNA-sameindinni í netkorni bakteríu. Hún er í vegg ganganna.', undefined, ['azierm']),
+  w('Vetnistengi', 'vetnisteng:efni', 'Veikt tengi milli sameinda þar sem vetni liggur á milli tveggja atóma. Mörg slík geta haldið fast saman.', '25'),
 ]

@@ -451,3 +451,21 @@ if vill('ribosom'):
     P = X(litil + stor); q = lambda p: [round(float(v) * S, 3) for v in p]
     json.dump({'dox': sameind(dox), 'azi': sameind(azi), 'gong': [q(p) for p in lp], 'ptc': q(p0), 'a76': q(a76), 'trA': q(X(trA).mean(0)), 'trP': q(X(trP).mean(0)), 'ap': [[round(float(v), 4) for v in Rap.T.reshape(-1)], q(tap)], 'mr': [q(X([a for a in mr if a[3] == i]).mean(0)) for i in sorted({a[3] for a in mr})], 'skurdur': round(SK * S, 3), 'kassi': [q(P.min(0)), q(P.max(0))]}, open('src/data/mork/ribosom.json', 'w'), separators=(',', ':'))
     vista(os.path.abspath('likon/mark-ribosom.glb'))
+
+if vill('azitsaeti'):
+    # Sæti azitrómýcíns í göngum ríbósómsins (8E42), vatnið sem heldur í lyfið (6XHX) og metýlhóparnir tveir á A2058 í ónæmri bakteríu (6XHV). Aðeins atóm, ekkert líkan.
+    S = 1 / 4; Z = lesa('8E42.cif'); V = lesa('6XHX.cif'); M = lesa('6XHV.cif'); kz = max({a[2] for a in Z if a[0] == "C1'"}, key=lambda k: sum(a[2] == k for a in Z)); azi = [a for a in Z if a[1] == 'ZIT']; azi = [a for a in azi if a[3] == azi[0][3] and a[2] == azi[0][2]]
+    NA = (2057, 2058, 2059, 2062, 2503, 2505, 2609, 2610, 2611); KJ = {"C1'", "C2'", "C3'", "C4'", "O4'", 'N9', 'N1', 'N3', 'C2', 'C4', 'C5', 'C6'}
+    def naer(B, k):
+        q = {(a[3], a[0]): a[6] for a in Z if a[2] == kz and a[3] in NA and a[0] in KJ}; p = {(a[3], a[0]): a[6] for a in B if a[2] == k and a[3] in NA and a[0] in KJ}; r = [i for i in p if i in q]; a, b = np.array([p[i] for i in r]), np.array([q[i] for i in r]); ok = np.ones(len(r), bool)
+        for _ in range(6): R, t = kabsch(a[ok], b[ok]); e = np.linalg.norm(a @ R + t - b, axis=1); ok = e < 1.5
+        print('YFIR', ok.sum(), 'af', len(r), round(float(np.sqrt((e[ok] ** 2).mean())), 2)); m = X([a for a in B if a[2] == k and a[3] in NA]).mean(0); H = [a for a in B if np.linalg.norm(np.array(a[6]) - m) < 30]; return med(H, X(H) @ R + t)
+    v6, m6 = naer(V, '1A'), naer(M, '1A'); f = lambda B, r, n: next(np.array(a[6]) for a in B if a[3] == r and a[0] == n and a[1] != 'HOH' and a[2] in (kz, '1A'))
+    n6 = f(Z, 2058, 'N6'); n3 = next(np.array(a[6]) for a in azi if a[0] == 'N3A'); vatn = sorted(((float(np.linalg.norm(np.array(a[6]) - n6)), a) for a in v6 if a[1] == 'HOH'), key=lambda x: x[0])[:4]
+    for d, a in vatn: print('VATN', round(d, 2), 'til N3A', round(float(np.linalg.norm(np.array(a[6]) - n3)), 2), 'til OP', [round(float(np.linalg.norm(np.array(a[6]) - f(Z, 2505, k))), 2) for k in ('OP1', 'OP2')])
+    vatn = min(vatn, key=lambda x: np.linalg.norm(np.array(x[1][6]) - n3) + x[0])[1]; me = [a for a in m6 if a[3] == 2058 and a[1] == 'MA6' and a[0] in ('C9', 'C10', 'N6')]; print('METÝL', [(a[0], [round(float(np.linalg.norm(np.array(a[6]) - q)), 2) for q in (n6, n3, np.array(vatn[6]))]) for a in me])
+    kj = [a for a in Z if a[2] == kz and a[3] in NA]; mid = X(azi).mean(0); a58 = X([a for a in kj if a[3] == 2058 and a[0] in KJ]).mean(0)
+    # Sýnin: x frá A2058 yfir að lyfinu, z þvert á planið með vatninu
+    x = snid(mid - a58); z = np.cross(x, np.array(vatn[6]) - a58); z = snid(z); y = np.cross(z, x); R = np.stack([x, y, z], 1); o = (mid + a58) / 2; g = lambda B: med(B, (X(B) - o) @ R)
+    ut = {'azi': sameind(g(azi)), 'vatn': [round(float(v) * S, 3) for v in X(g([vatn]))[0]], 'metyl': sameind(g([(a[0], a[1], a[2], a[3], a[0][0], *a[5:]) for a in me]))['a'], 'n': {str(r): sameind(g([a for a in kj if a[3] == r])) for r in NA}, 'nofn': {str(r): [a[0] for a in kj if a[3] == r] for r in (2058, 2505)}, 'azinofn': [a[0] for a in azi]}
+    json.dump(ut, open('src/data/mork/azitsaeti.json', 'w'), separators=(',', ':')); print('AZITSÆTI', {k: [round(float(c) * S, 1) for c in X(g([a for a in kj if a[3] == int(k)])).mean(0)] for k in ut['n']})

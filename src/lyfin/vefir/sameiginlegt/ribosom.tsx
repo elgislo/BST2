@@ -39,7 +39,7 @@ export function Ribosom({ lyf, stopp, children }: { lyf: boolean; stopp: 'a' | '
     if (p.current) { const b = mjuk(0.56, 0.95, x.u); p.current.position.set(6.5 * b, 0.6 * b, 3.4 * b); p.current.scale.setScalar(Math.max(0.001, 1 - mjuk(0.75, 1, b))) }
     if (mr.current) { const [q, r] = [R.mr[2], R.mr[5]], m = mjuk(0.56, 0.86, x.u) * (1 - mjuk(0.97, 1, x.u)); mr.current.position.set((q[0] - r[0]) * m, (q[1] - r[1]) * m, (q[2] - r[2]) * m) }
   })
-  const nt = 34, stifla = stopp === 'gong' ? 7 : 0
+  const nt = 34, stifla = stopp === 'gong' ? 3 : 0
   return <group>
     <mesh geometry={g.stor} material={e.st} raycast={() => null} /><Skurdur g={g.stor_flotur} litur="#b4c2ea" /><mesh geometry={g.litil} material={e.li} raycast={() => null} /><Skurdur g={g.litil_flotur} litur="#b797a9" />
     <group ref={a}><mesh geometry={g.trna_a} material={e.ta} raycast={() => null} /></group><group ref={p}><mesh geometry={g.trna_p} material={e.tp} raycast={() => null} /></group>
