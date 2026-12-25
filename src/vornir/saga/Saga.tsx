@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { CameraControls } from '@react-three/drei'
 import { H } from '../../components/Smatt'
@@ -102,7 +102,7 @@ export default function Saga({ heim }: { heim: () => void }) {
     nidri={leid && <nav className="skrefalina" aria-label="Skref"><button type="button" className="velja" onClick={() => fara(null)}>Velja leið</button>{rod.map((n, j) => <button key={n} type="button" aria-pressed={j === i} aria-label={SKREF[n].t} title={SKREF[n].t} onClick={() => setI(j)}>{j + 1}</button>)}</nav>}>
     <Canvas flat dpr={[1, 2]} camera={{ fov: 32, near: 0.5, far: 200, position: [0, -9.2, 88] }} role="img" aria-label={`${s.t}. ${s.x}`}>
       <Klukkan /><Taktur /><color attach="background" args={['#100a18']} /><ambientLight intensity={1.5} /><directionalLight position={[-5, 9, 10]} intensity={1.9} />
-      {stodvar.map((x, i) => <group key={i} position={[...STADIR[i + 1], 0]}>{x}</group>)}
+      <Suspense fallback={null}>{stodvar.map((x, i) => <group key={i} position={[...STADIR[i + 1], 0]}>{x}</group>)}</Suspense>
       <Orvar /><Vel k={k} />
     </Canvas></Leiksvid></div>
 }

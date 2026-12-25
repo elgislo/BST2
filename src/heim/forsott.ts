@@ -12,6 +12,7 @@ export const SAEKJA: Record<string, Kafli> = {
   ensim: () => import('../melting/Ensim'),
   varnir: () => import('../vornir/Varnir'),
   onaemissaga: () => import('../vornir/saga/Saga'),
+  sagapersonur: () => import('../vornir/saga/Personur'),
   frumuskipting: () => import('../fruman/Frumuskipting'),
   melting: () => import('../melting/Melting'),
   nyrun: () => import('../nyru/Nyrun'),
