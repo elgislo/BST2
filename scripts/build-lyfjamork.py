@@ -124,6 +124,8 @@ if vill('bupropion'):
 if vill('mirtazapin'):
     # H1-viðtaki úr mönnum með doxepíni (3RZE). Engin bygging fannst með mirtazapíni en merkt doxepín var notað til að mæla bindingu þess á sama stað. T4-lýsósímbútnum (1000+) er sleppt.
     A = [a for a in upp(lesa('opm_3rze.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '5EH')]; gera('mirtazapin', A, lambda a: a[1] == '5EH', hyrn=24000, fram=0.4, auka=-75)
+if vill('tiotropium'):   # M3-múskarínviðtaki úr rottu með tíótrópíum (4U15, 0HK), lagður í himnulegu OPM. Hjálparprótein (T4L) sleppt.
+    B = upp(lesa('opm_4u15.pdb')); nr = {a[3] for a in B if a[5]}; A = leggja([a for a in lesa('4U15.cif') if a[2] == 'A' and (a[5] and a[3] in nr or a[1] == '0HK')], B); gera('tiotropium', A, lambda a: a[1] == '0HK', hyrn=24000, fram=0.4, auka=0)
 if vill('budesonid'):   # Hormónabindihluti sykursteraviðtakans úr mönnum með búdesóníði (5NFP, 8W5)
     A = [a for a in lesa('5NFP.cif') if a[2] == 'A' and a[5] or a[1] == '8W5']; gera('budesonid', A, lambda a: a[1] == '8W5', himna=False, skali=1.5, fram=0.4)
 if vill('montelukast'):   # CysLT1-viðtaki úr mönnum með zafírlúkasti (6RZ5), skyldu lyfi. Engin opin bygging fannst með montelúkasti. Samrunapróteininu BRIL (224–329 í OPM-skránni) er sleppt.

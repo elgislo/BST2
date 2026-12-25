@@ -57,4 +57,7 @@ export default [
   w('Langvinn lungnateppa', 'langvinn lungnateppa, langvinna lungnateppu, langvinnri lungnateppu, langvinnrar lungnateppu', 'Sjúkdómur þar sem loftvegir þrengjast og lungnablöðrur skemmast. Reykingar eru helsta orsökin.', 'RD 379'),
   w('Candida', 'Candida', 'Gersveppur sem lifir oft á slímhúðum án þess að valda einkennum. Hann getur fjölgað sér þegar varnir veikjast.', 'Ja 39; RD 443'),
   w('Fitusýra', 'fitusýr:va', 'Löng kolefniskeðja sem fita er gerð úr. Frumuhimnur eru líka smíðaðar úr fitusýrum.', 'Al 54'),
+  w('M3', 'M3, M3-viðtaki, M3-viðtaka, M3-viðtakar, M3-viðtökum, M3-viðtakanum', 'Gerð af múskarínviðtaka á sléttum vöðvum og kirtlum. Asetýlkólín kveikir á honum og vöðvinn dregst saman.', 'RD 166; GG 1044'),
+  w('M2', 'M2, M2-viðtaki, M2-viðtaka', 'Gerð af múskarínviðtaka í hjarta og á taugarendum. Á taugarendum dregur hann úr losun asetýlkólíns.', 'GG 231; RD 377'),
+  w('Þvagteppa', 'þvagtepp:va', 'Þegar þvagblaðran tæmist ekki þótt hún sé full. Hún getur komið skyndilega og er þá sár.', undefined, ['tiothvag']),
 ]

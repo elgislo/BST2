@@ -47,7 +47,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Getnaðarvörn', ['pillan']],
     ['Barksterar', ['prednisolon']],
   ],
-  ondun: [['Astmi', ['salbutamol', 'budesonid', 'montelukast']], ['Ofnæmi', ['loratadin', 'adrenalin', 'prednisolon', 'montelukast']], ['Kvef', ['guaifenesin', 'xylometazolin', 'nyquil']]],
+  ondun: [['Astmi', ['salbutamol', 'budesonid', 'montelukast', 'tiotropium']], ['Langvinn lungnateppa', ['tiotropium', 'budesonid', 'salbutamol']], ['Ofnæmi', ['loratadin', 'adrenalin', 'prednisolon', 'montelukast']], ['Kvef', ['guaifenesin', 'xylometazolin', 'nyquil']]],
   syking: [['Bakteríur', ['amoxicillin']], ['Veirur', ['oseltamivir', 'dolutegravir', 'tenofovir']]],
   krabbi: [['Frumudrepandi lyf', ['krabbalyf']], ['Mótefni', ['rituximab']]],
 }
