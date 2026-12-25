@@ -8,7 +8,7 @@ import { Ljos, Penni } from './penni'
 import './saga.css'
 
 const ALLIR: Svip[] = ['glott', 'hissa', 'hraedd', 'reid', 'glad', 'slapp', 'daud'], umferd = () => ALLIR[Math.floor(performance.now() / 1600) % ALLIR.length]
-const DALLIR: Dsvip[] = ['venju', 'glott', 'leitar', 'hissa', 'kat', 'hlydin'], dumferd = () => DALLIR[Math.floor(performance.now() / 1600) % DALLIR.length]
+const DALLIR: Dsvip[] = ['venju', 'glott', 'leitar', 'oskur', 'sigur', 'fyla'], dumferd = () => DALLIR[Math.floor(performance.now() / 1600) % DALLIR.length]
 const PERSONUR: [string, string, ReactNode][] = [
   ['hjalp', 'T-hjálparfruma', <Hjalparfruma />], ['drap', 'T-drápsfruma', <Tfruma g="drap" svip={dumferd} position={[0, -0.2, 0]} scale={1.15} />], ['baeli', 'T-bælifruma', <Tfruma g="baeli" krona={false} scale={1.2} />],
   ['b', 'B-fruma', <Bfruma position={[0, -0.3, 0]} />], ['plasma', 'Plasmafruma', <Plasmafruma position={[0, -0.3, 0]} scale={0.92} beygja={(s) => 0.5 + 0.5 * Math.sin(s * 3.2)} />],

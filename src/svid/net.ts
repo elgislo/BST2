@@ -6,6 +6,15 @@ const buid = new WeakSet<THREE.Object3D>()
 function afthjappa(scene: THREE.Object3D) {
   if (buid.has(scene)) return
   buid.add(scene); scene.updateMatrixWorld(true)
+  // Tvö eins net deila gögnum í skránni en geta haft hvort sína stærð, svo hvort um sig þarf eigið eintak.
+  const sed = new Set<THREE.BufferGeometry>()
+  scene.traverse((o) => {
+    const m = o as THREE.Mesh
+    if (!m.isMesh) return
+    const e = m.geometry
+    if (sed.has(e)) { const n = new THREE.BufferGeometry(); n.name = e.name; n.setIndex(e.index); n.groups = e.groups; n.morphAttributes = e.morphAttributes; for (const k of Object.keys(e.attributes)) n.setAttribute(k, e.attributes[k]); m.geometry = n }
+    sed.add(e)
+  })
   scene.traverse((o) => {
     const m = o as THREE.Mesh
     if (!m.isMesh) return

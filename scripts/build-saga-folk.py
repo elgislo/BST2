@@ -104,18 +104,22 @@ def svipur(nafn, hvitt=(), svart=(), munnur=None, o=None, q=1.0, auka=()):
 l = [kula((0, 0.03, 0), (0.8, 0.55, 0.8)), kula((0, 0.25, 0), (0.74, 0.5, 0.74))]
 l += separ(14, 0.55, 1.07, 0.2, 0.15, 0.0, 0.0, 1) + separ(11, 0.45, 0.98, 0.2, 0.155, 0.12, 0.6, 1, 0.5) + separ(6, 0.4, 0.93, 0.2, 0.16, 0.12, 1.1, 1)
 drap = saman(l, 'drap', 0.02, 8, 15000)
-REITT = [(0.1, 0.07), (0.3, 0.19), (0.5, 0.31), (0.55, 0.2), (0.5, 0.05), (0.36, -0.03), (0.2, -0.02), (0.12, 0.02)]
-SJ = lambda y=0.085, r=0.048, dx=0.3: [(hringur(h * dx, y, r), 0) for h in (-1, 1)]
-BRUN = [([(h * 0.05, 0.035), (h * 0.3, 0.195), (h * 0.57, 0.35)], 0.055) for h in (-1, 1)]
+# Augun eru alltaf eins, stór og reið. Aðeins augasteinarnir og munnurinn breytast, svo hún verði aldrei sakleysisleg.
+REITT = [(0.09, 0.0), (0.27, 0.13), (0.46, 0.265), (0.63, 0.385), (0.655, 0.23), (0.58, 0.05), (0.43, -0.07), (0.27, -0.09), (0.14, -0.05)]
 AUGU = [ferill([(h * x, z) for x, z in REITT], 5) for h in (-1, 1)]
-GLOTT = [([(-0.4, -0.2), (-0.2, -0.34), (0.05, -0.37), (0.28, -0.28), (0.46, -0.08)], 0.042), ([(-0.45, -0.24), (-0.4, -0.19), (-0.33, -0.17)], 0.03)]
-svipur('drap_venju', AUGU, SJ() + BRUN, None, drap, 1, [strik(drap, p, b, 'm') for p, b in GLOTT + [([(0.38, -0.06), (0.47, -0.07), (0.53, -0.13)], 0.034)]])
-mm = lambda u: -0.27 - 0.13 * math.sin(math.pi * u) + 0.13 * u; mh = lambda u: 0.012 + 0.1 * math.sin(math.pi * u) ** 0.6 * (0.5 + 0.5 * u)
-svipur('drap_glott', AUGU, SJ() + BRUN, (-0.42, 0.48, mm, mh, lambda u: 9, None), drap, 1, [strik(drap, [(-0.42 + 0.9 * u, mm(u) - mh(u) * 0.9), (-0.42 + 0.9 * u, mm(u) + mh(u) * 0.9)], 0.016, 'b', 0.036, 6, False) for u in (0.2, 0.33, 0.46, 0.59, 0.72, 0.85)])
-svipur('drap_hlydin', [ferill([(h * x, z) for x, z in [(0.14, 0.12), (0.34, 0.13), (0.54, 0.09), (0.52, -0.02), (0.35, -0.08), (0.18, -0.03)]], 5) for h in (-1, 1)], [(hringur(h * 0.34 + 0.07, 0.07, 0.048), 0) for h in (-1, 1)] + [([(h * 0.1, 0.15), (h * 0.34, 0.145), (h * 0.58, 0.08)], 0.05) for h in (-1, 1)] + [([(-0.18, -0.29), (0, -0.27), (0.2, -0.31)], 0.042)], None, drap)
-svipur('drap_leitar', [ferill([(h * x, z) for x, z in [(0.12, 0.09), (0.34, 0.14), (0.54, 0.16), (0.53, 0.07), (0.36, 0.02), (0.17, 0.02)]], 5) for h in (-1, 1)], [(hringur(h * 0.34 + 0.1, 0.085, 0.042), 0) for h in (-1, 1)] + [([(h * 0.06, 0.08), (h * 0.33, 0.165), (h * 0.58, 0.2)], 0.06) for h in (-1, 1)] + [([(-0.2, -0.27), (0.02, -0.29), (0.24, -0.23)], 0.045)], None, drap)
-svipur('drap_hissa', [hringur(h * 0.29, 0.12, 0.17, 0.21) for h in (-1, 1)], SJ(0.12, 0.05, 0.28) + [([(h * 0.14, 0.42), (h * 0.3, 0.48), (h * 0.46, 0.41)], 0.045) for h in (-1, 1)], (-0.1, 0.1, lambda u: -0.32, lambda u: 0.01 + 0.12 * math.sin(math.pi * u) ** 0.5, None, None), drap)
-svipur('drap_kat', (), [([(h * 0.17, 0.04), (h * 0.32, 0.18), (h * 0.47, 0.04)], 0.058) for h in (-1, 1)], (-0.33, 0.33, lambda u: -0.2 - 0.14 * math.sin(math.pi * u), lambda u: 0.01 + 0.12 * math.sin(math.pi * u) ** 0.7, lambda u: 0.075, None), drap)
+SJ = lambda dx=0.0, dz=0.0: [(hringur(h * 0.36 + dx, 0.1 + dz, 0.054), 0) for h in (-1, 1)]
+BRUN = [([(h * 0.03, -0.045), (h * 0.33, 0.175), (h * 0.69, 0.435)], 0.075) for h in (-1, 1)]
+def drapsvipur(nafn, linur=(), munnur=None, sj=(0, 0), rim=()): svipur('drap_' + nafn, AUGU, SJ(*sj) + BRUN, munnur, drap, 1, [strik(drap, p, b, 'm') for p, b in linur] + [strik(drap, p, 0.018, 'b', 0.036, 6, False) for p in rim])
+drapsvipur('venju', [([(-0.4, -0.27), (-0.2, -0.4), (0.05, -0.43), (0.28, -0.34), (0.47, -0.17)], 0.046), ([(-0.45, -0.31), (-0.4, -0.26), (-0.33, -0.24)], 0.032), ([(0.39, -0.14), (0.48, -0.16), (0.54, -0.22)], 0.036)])
+mm = lambda u: -0.34 - 0.12 * math.sin(math.pi * u) + 0.11 * u; mh = lambda u: 0.012 + 0.1 * math.sin(math.pi * u) ** 0.6 * (0.5 + 0.5 * u)
+drapsvipur('glott', (), (-0.42, 0.48, mm, mh, lambda u: 9, None), rim=[[(-0.42 + 0.9 * u, mm(u) - mh(u) * 0.9), (-0.42 + 0.9 * u, mm(u) + mh(u) * 0.9)] for u in (0.2, 0.33, 0.46, 0.59, 0.72, 0.85)])
+drapsvipur('leitar', [([(-0.26, -0.36), (0.0, -0.39), (0.22, -0.35), (0.36, -0.27)], 0.048), ([(0.3, -0.24), (0.38, -0.26), (0.42, -0.32)], 0.032)], sj=(0.08, -0.055))
+# Heróp: gapandi kjaftur með vígtönnum
+drapsvipur('oskur', (), (-0.36, 0.36, lambda u: -0.35, lambda u: 0.015 + 0.16 * math.sin(math.pi * u) ** 0.42, lambda u: 0.03 + 0.085 * sag(u, 6), lambda u: 0.025 + 0.07 * sag(u + 0.08, 6)))
+# Sigurglott: breitt og oddhvasst
+drapsvipur('sigur', (), (-0.5, 0.5, lambda u: -0.19 - 0.2 * math.sin(math.pi * u), lambda u: 0.012 + 0.105 * math.sin(math.pi * u) ** 0.6, lambda u: 0.02 + 0.1 * sag(u, 8), lambda u: 0.02 + 0.08 * sag(u + 0.0625, 8)))
+# Fýla: hlýðir en er ekki sátt
+drapsvipur('fyla', [([(-0.3, -0.42), (-0.12, -0.33), (0.1, -0.33), (0.3, -0.43)], 0.05), ([(-0.35, -0.38), (-0.3, -0.43), (-0.23, -0.45)], 0.03)], sj=(0.08, -0.05))
 # Handleggurinn: öxlin í núlli, út til +x. Hnefinn heldur um skaftið í HNEFI.
 HNEFI = (0.8, -0.02, 0.36)
 saman(lidir([(-0.2, 0, 0.0), (0.18, 0, -0.17), (0.46, 0, -0.12), (0.62, 0.02, 0.12), (0.7, 0.02, 0.3)], [0.13, 0.13, 0.125, 0.125, 0.14]) + hnefi(HNEFI, 1.2, Euler((0, 0.12, 0)).to_matrix()), 'drap_armur', 0.012, 9, 16000)
@@ -157,16 +161,29 @@ saman(l, 'plasma_armur', 0.014, 10, 20000)
 
 # --- Svipbrigði á kúlu með radíus 1. Hver svipur er hvítt, svart og stundum munnur og tennur ---
 S = lambda u: math.sin(math.pi * u); par = lambda f: [f(h) for h in (-1, 1)]; sp = lambda h, st: ferill([(h * x, z) for x, z in st], 5)
-LETT = [(0.12, 0.13), (0.34, 0.17), (0.58, 0.2), (0.6, 0.06), (0.48, -0.08), (0.3, -0.1), (0.15, -0.02)]
-BRATT = [(0.1, 0.06), (0.34, 0.2), (0.58, 0.34), (0.62, 0.16), (0.52, -0.03), (0.34, -0.1), (0.17, -0.05)]
+# Augað er alltaf sama sporaskjan. Lokin (efra og neðra) skera af henni, svo augun opnast og lokast en stækka aldrei.
+def augad(h, efra=lambda x: 9, nedra=lambda x: -9):
+    p = [Vector((h * x, max(nedra(x), min(efra(x), z)))) for x, z in hringur(0.35, 0.11, 0.225, 0.23, 0, 144)][::h]; L = [0]
+    for a, b in zip(p, p[1:] + p[:1]): L.append(L[-1] + (b - a).length)
+    # Jafnt bil á milli punkta, annars verða flísar í hornunum
+    u = []; i = 0
+    for k in range(40):
+        t = L[-1] * k / 40
+        while L[i + 1] < t: i += 1
+        u.append(tuple(p[i].lerp(p[(i + 1) % len(p)], (t - L[i]) / max(1e-9, L[i + 1] - L[i]))))
+    return u
 # sigurviss: hálflokuð augu og skakkt glott með tönnum
-svipur('glott', par(lambda h: sp(h, LETT)), par(lambda h: (hringur(h * 0.36 + 0.05, 0.06, 0.065), 0)) + par(lambda h: ([(h * 0.08, 0.13), (h * 0.34, 0.185), (h * 0.64, 0.2)], 0.065)) + [([(0.2, 0.36), (0.42, 0.47), (0.64, 0.4)], 0.06)], (-0.3, 0.5, lambda u: -0.46 + 0.24 * u * u, lambda u: 0.015 + 0.13 * S(u) ** 0.6 * (0.45 + 0.55 * u), lambda u: 0.055 + 0.05 * sag(u, 6), None))
-svipur('reid', par(lambda h: sp(h, BRATT)), par(lambda h: (hringur(h * 0.33, 0.05, 0.062), 0)) + par(lambda h: ([(h * 0.04, 0.02), (h * 0.34, 0.21), (h * 0.66, 0.4)], 0.085)) + [([(-0.3, -0.52), (-0.12, -0.38), (0.12, -0.38), (0.3, -0.52)], 0.065)])
-svipur('hissa', par(lambda h: hringur(h * 0.32, 0.14, 0.21, 0.25)), par(lambda h: (hringur(h * 0.31, 0.14, 0.06), 0)) + par(lambda h: ([(h * 0.14, 0.52), (h * 0.33, 0.6), (h * 0.52, 0.51)], 0.055)), (-0.13, 0.13, lambda u: -0.42, lambda u: 0.01 + 0.15 * S(u) ** 0.5, None, None))
-svipur('hraedd', par(lambda h: hringur(h * 0.33, 0.14, 0.23, 0.28, -h * 0.12)), par(lambda h: (hringur(h * 0.29, 0.1, 0.04), 0)) + par(lambda h: ([(h * 0.12, 0.58), (h * 0.36, 0.52), (h * 0.62, 0.38)], 0.055)), (-0.38, 0.38, lambda u: -0.5 + 0.09 * S(u), lambda u: 0.02 + 0.13 * S(u) ** 0.45, lambda u: 0.03 + 0.085 * sag(u, 6), lambda u: 0.03 + 0.085 * sag(u + 0.08, 6)))
-svipur('glad', (), par(lambda h: ([(h * 0.18, 0.06), (h * 0.35, 0.22), (h * 0.52, 0.06)], 0.07)) + [([(-0.32, -0.2), (-0.17, -0.36), (0.0, -0.41), (0.17, -0.36), (0.32, -0.2)], 0.06)])
-svipur('slapp', par(lambda h: sp(h, [(0.14, 0.1), (0.36, 0.09), (0.58, 0.02), (0.54, -0.12), (0.36, -0.17), (0.18, -0.1)])), par(lambda h: (hringur(h * 0.36, -0.03, 0.055), 0)) + par(lambda h: ([(h * 0.1, 0.13), (h * 0.36, 0.11), (h * 0.62, 0.0)], 0.06)) + par(lambda h: ([(h * 0.24, -0.25), (h * 0.36, -0.27), (h * 0.48, -0.24)], 0.03)) + [([(-0.32, -0.46), (-0.18, -0.4), (-0.05, -0.47), (0.08, -0.4), (0.22, -0.47), (0.32, -0.42)], 0.05)])
-svipur('daud', (), par(lambda h: ([(h * 0.18, -0.03), (h * 0.34, 0.12), (h * 0.5, 0.27)], 0.075)) + par(lambda h: ([(h * 0.18, 0.27), (h * 0.34, 0.12), (h * 0.5, -0.03)], 0.075)) + [([(-0.28, -0.4), (0, -0.38), (0.28, -0.41)], 0.055)])
+lok = lambda f, b, a=0.09, e=0.62: par(lambda h: ([(h * x, f(x)) for x in (a, (a + e) / 2, e)], b)); sjald = lambda dx=0.0, z=0.07, r=0.06, x=0.33: par(lambda h: (hringur(h * x + dx, z, r), 0))
+f = lambda x: 0.15 + 0.1 * (x - 0.1)
+svipur('glott', par(lambda h: augad(h, f)), sjald(0.05) + lok(f, 0.065) + [([(0.2, 0.4), (0.42, 0.5), (0.64, 0.42)], 0.06)], (-0.3, 0.5, lambda u: -0.46 + 0.24 * u * u, lambda u: 0.015 + 0.13 * S(u) ** 0.6 * (0.45 + 0.55 * u), lambda u: 0.055 + 0.05 * sag(u, 6), None))
+f = lambda x: 0.03 + 0.62 * (x - 0.12)
+svipur('reid', par(lambda h: augad(h, f)), sjald(0, 0.04) + lok(f, 0.085, 0.04, 0.64) + [([(-0.3, -0.54), (-0.12, -0.4), (0.12, -0.4), (0.3, -0.54)], 0.065)])
+svipur('hissa', par(lambda h: augad(h)), sjald(0, 0.11) + par(lambda h: ([(h * 0.16, 0.47), (h * 0.35, 0.55), (h * 0.54, 0.46)], 0.055)), (-0.13, 0.13, lambda u: -0.42, lambda u: 0.01 + 0.15 * S(u) ** 0.5, None, None))
+svipur('hraedd', par(lambda h: augad(h)), sjald(0, 0.08, 0.048, 0.3) + par(lambda h: ([(h * 0.12, 0.54), (h * 0.36, 0.48), (h * 0.62, 0.34)], 0.055)), (-0.38, 0.38, lambda u: -0.5 + 0.09 * S(u), lambda u: 0.02 + 0.13 * S(u) ** 0.45, lambda u: 0.03 + 0.085 * sag(u, 6), lambda u: 0.03 + 0.085 * sag(u + 0.08, 6)))
+svipur('glad', (), par(lambda h: ([(h * 0.15, 0.04), (h * 0.35, 0.22), (h * 0.55, 0.04)], 0.07)) + [([(-0.32, -0.2), (-0.17, -0.36), (0.0, -0.41), (0.17, -0.36), (0.32, -0.2)], 0.06)])
+f = lambda x: 0.14 - 0.22 * (x - 0.12)
+svipur('slapp', par(lambda h: augad(h, f)), sjald(0, 0.0) + lok(f, 0.06, 0.1) + par(lambda h: ([(h * 0.24, -0.2), (h * 0.36, -0.22), (h * 0.48, -0.19)], 0.03)) + [([(-0.32, -0.46), (-0.18, -0.4), (-0.05, -0.47), (0.08, -0.4), (0.22, -0.47), (0.32, -0.42)], 0.05)])
+svipur('daud', (), par(lambda h: ([(h * 0.17, -0.05), (h * 0.35, 0.12), (h * 0.53, 0.29)], 0.075)) + par(lambda h: ([(h * 0.17, 0.29), (h * 0.35, 0.12), (h * 0.53, -0.05)], 0.075)) + [([(-0.28, -0.4), (0, -0.38), (0.28, -0.41)], 0.055)])
 flotur(K, ferill([(0.06, -0.39), (0.25, -0.4), (0.26, -0.56), (0.17, -0.63), (0.07, -0.56)], 5), 'daud_munnur', 0.02)
 bpy.data.objects.remove(K)
 
@@ -179,17 +196,34 @@ def sker(o, k, adferd): beita(o, 'BOOLEAN', operation=adferd, object=k, solver='
 heil = afrit(syni); gomur = afrit(syni); mh0 = Vector((0.72, 0, 0.12))
 for p in gomur.data.vertices: p.co = mh0 + (p.co - mh0) * 0.93
 sker(syni, fleygur(0), 'DIFFERENCE'); skarpt(syni, 0.6)
-sker(gomur, fleygur(0), 'INTERSECT'); sker(gomur, fleygur(0.035), 'DIFFERENCE'); gomur.name = 'syni_gomur'; skarpt(gomur, 0.6)
-# Tennur í boga eftir báðum skoltum
-def tennur(z0, halla, att, horn, lengd, r, inn=0.87):
-    l = []
-    for f in horn:
-        d = Vector((math.cos(f), math.sin(f), halla * math.cos(f))); c = Vector((0.78, 0, z0 + halla * (0.78 - 0.42))); ok, p, n, _ = heil.ray_cast(c, d.normalized())
-        q = c + (p - c) * inn; l.append(renna(q, Vector((0.12 * math.cos(f), 0.12 * math.sin(f), att)), [(-0.07, r * 0.7), (-0.02, r * 0.95), (0.03, r), (lengd * 0.5, r * 0.66), (lengd * 0.9, r * 0.2), (lengd, r * 0.05)], 't', 14))
-    return l
-H = [i * 0.36 for i in range(-5, 6)]
-sam(tennur(-0.02, 0.362, -1, H, 0.22, 0.08) + tennur(-0.22, -0.449, 1, [i * 0.5 for i in (-3.5, -2.5, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5)], 0.17, 0.066, 0.8), 'syni_tennur')
-saman([kula((0.7, 0, -0.33), (0.36, 0.22, 0.085), (0, 0.42, 0)), kula((0.86, 0, -0.38), (0.2, 0.19, 0.085), (0, 0.42, 0))], 'syni_tunga', 0.02, 4, 2000)
+sker(gomur, fleygur(0), 'INTERSECT'); sker(gomur, fleygur(0.035), 'DIFFERENCE'); 
+# Kokið lokar munnvikinu svo ekki sjáist í gegnum frumuna þar
+kok = afrit(heil)
+for p in kok.data.vertices: p.co.y *= 0.76
+sker(kok, plata([(0.24, -0.13), (0.42, -0.02), (0.72, 0.09), (0.72, -0.35), (0.42, -0.22)], 4, 'k', 0), 'INTERSECT'); skarpt(sam([gomur, kok], 'syni_gomur'), 0.6)
+# Tennurnar í hvorum skolti eru eitt sagtennt stykki sem fylgir vörinni. Ræturnar eru inni í skoltinum og lengdin fer eftir opinu, svo þær rekast aldrei í.
+def tanngard(z0, halla, att, fj, mest, hlutf, inn, nafn, hal=2.2, q=16, nz=6):
+    c = Vector((0.78, 0, z0 + halla * 0.36)); r = []
+    for i in range(241):
+        a = -hal + 2 * hal * i / 240; d = Vector((math.cos(a), math.sin(a), halla * math.cos(a))); ok, p, n, _ = heil.ray_cast(c, d.normalized()); k = Vector((c.x - p.x, -p.y, 0)); r.append(p + k.normalized() * inn)
+    L = [0]
+    for a, b in zip(r, r[1:]): L.append(L[-1] + (b - a).length)
+    def a_boga(t):
+        t *= L[-1]; i = max(1, next((i for i, x in enumerate(L) if x >= t), len(L) - 1)); return r[i - 1].lerp(r[i], (t - L[i - 1]) / max(1e-6, L[i] - L[i - 1]))
+    N = fj * q; v = []; f = []; W = nz + 1
+    for lag in (0, 1):
+        for i in range(N + 1):
+            p = a_boga(i / N); s = (i / q) % 1; op = 0.24 + 0.811 * max(0, p.x - 0.42); l = min(mest, op * hlutf) * (0.1 + 0.9 * (1 - abs(2 * s - 1)) ** 0.65); k = Vector((c.x - p.x, -p.y, 0)).normalized()
+            for j in range(W): t = j / nz; v.append(p + Vector((0, 0, att * (-0.07 + (l + 0.07) * t))) + k * (0.05 * lag * (1 - 0.75 * t) + 0.02 * t))
+    M = (N + 1) * W
+    for i in range(N):
+        for j in range(nz): a = i * W + j; f += [(a, a + 1, a + W + 1, a + W), (M + a, M + a + W, M + a + W + 1, M + a + 1)]
+        for a in (i * W, i * W + nz): f.append((a, a + W, M + a + W, M + a))
+    for i in (0, N): f += [(i * W + j, i * W + j + 1, M + i * W + j + 1, M + i * W + j) for j in range(nz)]
+    m = bpy.data.meshes.new(nafn); m.from_pydata([tuple(p) for p in v], [], f); o = bpy.data.objects.new(nafn, m); bpy.context.collection.objects.link(o)
+    virkja(o); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode='OBJECT'); return skarpt(o, 0.7)
+tanngard(0.0, 0.362, -1, 9, 0.3, 0.44, 0.05, 'syni_efri', 2.05); tanngard(-0.24, -0.449, 1, 5, 0.28, 0.38, 0.05, 'syni_nedri', 1.75)
+saman([kula((0.62, 0, -0.3), (0.34, 0.2, 0.085), (0, 0.42, 0)), kula((0.76, 0, -0.36), (0.19, 0.18, 0.085), (0, 0.42, 0))], 'syni_tunga', 0.02, 4, 2000)
 bpy.data.objects.remove(heil)
 AU = ferill([(0.36, 0.45), (0.6, 0.38), (0.85, 0.25), (0.86, 0.38), (0.76, 0.52), (0.6, 0.58), (0.44, 0.55)][::-1], 5)
 spegla(flotur(syni, AU, 'syni_auga', 0.02))
@@ -204,13 +238,17 @@ s = [flotur(hetja, hringur(h * 0.36 + 0.04, -0.13, 0.055), 's', 0.032, 0, 3) for
 s += [strik(hetja, [(-0.34, -0.72), (-0.15, -0.55), (0.08, -0.51), (0.3, -0.56), (0.46, -0.73)], 0.05, 's', 0.02), strik(hetja, [(-0.4, -0.67), (-0.33, -0.73), (-0.24, -0.74)], 0.034, 's', 0.02), strik(hetja, [(0.36, -0.74), (0.45, -0.74), (0.52, -0.68)], 0.034, 's', 0.02)]
 sam(s, 'hetja_strik')
 # Skugginn af hendinni á enninu
-flotur(hetja, ferill([(-0.6, 0.5), (-0.3, 0.56), (0.2, 0.5), (0.42, 0.42), (0.36, 0.24), (0.12, 0.1), (-0.2, 0.07), (-0.5, 0.12), (-0.66, 0.26)], 5), 'hetja_skuggi', 0.012, 0)
-# Hönd yfir augum: flöt hönd í framhaldi af handleggnum, fingurnir saman
-l = lidir([(-0.75, 0.0, -0.62), (-1.25, -0.1, -0.72), (-1.5, -0.28, -0.6)], [0.24, 0.27, 0.28]) + lidir([(-1.5, -0.28, -0.6), (-1.36, -0.46, -0.1), (-1.08, -0.6, 0.32), (-0.82, -0.68, 0.55)], [0.28, 0.27, 0.215, 0.175])
-l += lidir([(-0.82, -0.68, 0.55), (-0.62, -0.7, 0.63), (-0.42, -0.7, 0.64)], [0.175, 0.17, 0.15]) + [kula((-0.52, -0.69, 0.62), (0.3, 0.155, 0.22), (0, 0.1, 0))]
-for i, (dz, e, r) in enumerate(((0.165, 0.2, 0.074), (0.055, 0.31, 0.077), (-0.055, 0.27, 0.075), (-0.16, 0.1, 0.066))):
-    y = -0.66 - 0.035 * i; l += lidir([(-0.55, y, 0.62 + dz * 0.8), (-0.34, y, 0.635 + dz)], [r, r * 1.05]) + fing(i + 1, lidir([(-0.34, y, 0.635 + dz), (-0.05, y - 0.02, 0.63 + dz * 1.02), (e, y + 0.03, 0.555 + dz * 0.95)], [r * 1.05, r, r * 0.82]))
-l += lidir([(-0.8, -0.72, 0.46), (-0.62, -0.78, 0.42)], [0.13, 0.1]) + fing(5, lidir([(-0.62, -0.78, 0.42), (-0.42, -0.83, 0.385), (-0.24, -0.84, 0.375)], [0.1, 0.082, 0.07]))
+flotur(hetja, ferill([(-0.62, 0.34), (-0.25, 0.44), (0.25, 0.36), (0.5, 0.24), (0.44, 0.09), (0.18, 0.0), (-0.18, -0.02), (-0.5, 0.05), (-0.66, 0.17)], 5), 'hetja_skuggi', 0.012, 0)
+# Hönd yfir augum: lófinn vísar niður og handarbakið upp og fram. Vísifingur er næst enninu og litli fingur fremstur.
+l = lidir([(-0.75, 0.0, -0.62), (-1.25, -0.1, -0.7), (-1.5, -0.26, -0.58)], [0.24, 0.28, 0.3]) + lidir([(-1.5, -0.26, -0.58), (-1.4, -0.44, -0.16), (-1.18, -0.6, 0.18), (-0.98, -0.68, 0.36)], [0.3, 0.28, 0.225, 0.185])
+A = Vector((0.975, 0.03, -0.12)).normalized(); W = Vector((-0.12, -0.74, -0.6)); W = (W - A * W.dot(A)).normalized(); N = A.cross(W); N = N if N.z > 0 else -N
+UL = Vector((-0.98, -0.68, 0.36)); HN = Vector((-0.42, -0.74, 0.4)); l += lidir([UL, UL.lerp(HN, 0.5)], [0.185, 0.17])
+for i, (bak, L, r) in enumerate(((0.0, 0.74, 0.088), (0.05, 0.84, 0.092), (0.02, 0.76, 0.088), (-0.07, 0.56, 0.076))):
+    w = i - 1.5; k = HN + W * (w * 0.148) + A * bak + N * (0.035 - 0.016 * w * w); a = (A + W * w * 0.05).normalized()
+    l += lidir([UL + W * w * 0.05, UL.lerp(k, 0.6) - N * 0.01, k], [0.17, 0.125, r * 1.12])
+    p1 = k + (a - N * 0.05) * L * 0.42; p2 = p1 + (a - N * 0.28).normalized() * L * 0.33; p3 = p2 + (a - N * 0.55).normalized() * L * 0.25
+    l += fing(i + 1, lidir([k + a * 0.1, p1, p2, p3], [r * 1.04, r, r * 0.94, r * 0.76]))
+l += fing(5, lidir([UL + A * 0.16 - W * 0.14 - N * 0.08, HN - W * 0.2 - N * 0.13 - A * 0.05, HN - W * 0.14 - N * 0.16 + A * 0.2], [0.12, 0.095, 0.07]))
 saman(l, 'hetja_skima', 0.014, 13, 20000)
 # Byssuarmurinn. Byssan er mótuð í eigin hnitum: hlaupið eftir +x, upp er +z og skeftið í núlli, og hnefinn situr í sömu hnitum.
 g = Vector((0.72, 0.69, 0)).normalized(); BR = Matrix(((0, g.y, -g.x), (0, -g.x, -g.y), (-1, 0, 0))); BC = Vector((1.56, -0.1, -1.3)); BS = 1.4
