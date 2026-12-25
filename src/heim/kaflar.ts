@@ -46,7 +46,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   ] },
   { hopur: 'Raskanir og taugafjölbreytileiki', k: [
     { slod: 'raskanir', nafn: 'Raskanir', x: 'Þunglyndi, kvíði, geðklofi, svefnleysi og hvað gerist í heilanum', hluti: ['heili'], leit: 'geðheilsa geðröskun geðraskanir þunglyndi kvíði kvíðaröskun geðhvörf geðklofi geðrof árátta þráhyggja ocd áfallastreita áfallastreituröskun ptsd lystarstol anorexía átröskun svefnleysi' },
-    { slod: 'heilkenni', nafn: 'Heilkenni', x: 'Ólíkir heilar, nýjustu rannsóknir og hvað hefur breyst', hluti: ['heili'], leit: 'marfan fíbrillín fbn1 ósæð prader willi angelman ube3a ghrelín erfðamerking brotgjarn x fragile fmr1 22q11 digeorge úrfelling turner klinefelter xxy down litningar einhverfa einhverfuróf autism tourette túrett kippir kækir adhd athyglisbrestur ofvirkni taugafjölbreytileiki taugsegin neurodivergent neurodiversity taugaþroskaröskun' },
+    { slod: 'heilkenni', nafn: 'Heilkenni', x: 'Ólíkir heilar, nýjustu rannsóknir og hvað hefur breyst', hluti: ['heili'], leit: 'ehlers danlos eds heds kollagen liðugur ofurliðugleiki pots marfan fíbrillín fbn1 ósæð prader willi angelman ube3a ghrelín erfðamerking brotgjarn x fragile fmr1 22q11 digeorge úrfelling turner klinefelter xxy down litningar einhverfa einhverfuróf autism tourette túrett kippir kækir adhd athyglisbrestur ofvirkni taugafjölbreytileiki taugsegin neurodivergent neurodiversity taugaþroskaröskun' },
   ] },
   { hopur: 'Lyf og vímuefni', k: [
     { slod: 'lyf', nafn: 'Lyfin', x: 'Algeng lyf: ferð um líkamann, verkunarháttur, áhrif og aukaverkanir', hluti: ['heili', 'magi'], leit: 'concerta elvanse zoloft íbúfen parasetamól insúlín krabbameinslyf' },
