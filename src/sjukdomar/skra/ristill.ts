@@ -26,7 +26,7 @@ export const ristill: Sjukdomur = {
       { n: 'Útbrot', h: 'Blöðrur í einu belti', x: 'Þær koma á fáum dögum og fyllast af vökva með veirum í.', b: 'Gu 590; Ro 311', r: ['zos_del'] },
       { n: 'Eftir á', h: 'Húðin grær en taugin getur verið sködduð', x: 'Blöðrurnar hrúðra á 7–10 dögum. Hjá sumum heldur verkurinn áfram í mánuði eða ár.', b: 'Ro 828', r: ['zos_del', 'zos_utp'] },
     ],
-    smatt: 'Vökvinn í blöðrunum smitar. Sá sem hefur ekki fengið hlaupabólu fær þá hlaupabólu, ekki ristil.',
+    smatt: 'Vökvinn í blöðrunum smitar. Sá sem hefur ekki fengið hlaupabólu fær þá hlaupabólu, ekki ristil. Ef lyf gegn veirunni eru gefin innan 72 klst. frá útbrotum styttast verkir og gróandi.',
   },
   einkenni: [
     { id: 'verkur', n: 'Brennandi verkur', p: [0.95, 2.9, 0.8], x: 'Hann nær hálfan hring um líkamann og kemur oft á undan útbrotunum.', kedja: ['Verkjaboð berast til mænunnar.', 'Taugafrumurnar í hnoðinu eru sýktar.', 'Veiran er vöknuð.'], b: 'Gu 590', r: ['zos_del'] },
@@ -43,15 +43,14 @@ export const ristill: Sjukdomur = {
     ],
   },
   kedja: ['Veiran liggur í dvala í taugafrumum', 'T-frumuvörnin dvínar', 'Veiran fjölgar sér og fer út eftir tauginni', 'Blöðrur og verkur í einum húðgeira'],
-  lyf: [],
+  lyf: [{ id: 'aciclovir', skref: 'Kveikjan', hlekkur: 2 }],
   inngrip: [
-    { id: 'aciklovir', n: 'Aciklóvír', hlekkur: 2, an: 3, med: 5, h: 'Lyfið virkjast í sýktum frumum', x: 'Ensím úr veirunni sjálfri breytir lyfinu í virkt form. Það sest í nýja DNA-keðju veirunnar og stöðvar hana. Ef meðferð hefst innan 72 klst. frá útbrotum styttast verkir og gróandi.', b: 'RD 685; GG 1600', r: ['zos_del'] },
     { id: 'bolusetning', n: 'Bólusetning', hlekkur: 1, an: 1, med: 6, h: 'Fleiri T-frumur á verði', x: 'Bóluefnið inniheldur eitt prótein af yfirborði veirunnar og ónæmisglæði. Ónæmiskerfið rifjar upp hvernig á að halda veirunni niðri.', r: ['zos_del'] },
   ],
   spurn: [
     { q: 'Hvar liggur veiran á milli hlaupabólu og ristils?', o: ['Í taugafrumum í bakrótarhnoðum', 'Í rauðum blóðkornum', 'Í ysta lagi húðarinnar', 'Í lifrarfrumum'], x: 'Hún getur líka legið í hnoðum heilatauga.', b: 'Ro 828; 261', r: ['zos_del'] },
     { q: 'Af hverju eru útbrotin aðeins öðrum megin?', o: ['Ein mænutaug þjónar einum húðgeira', 'Blóðið rennur aðeins þangað', 'Húðin er þykkari hinum megin', 'Mótefni verja vinstri hliðina'], x: 'Veiran vaknar yfirleitt í einu hnoði og fylgir tauginni þaðan.', b: 'Gu 590', r: ['zos_del'] },
-    { q: 'Af hverju hefur aciklóvír lítil áhrif á heilbrigðar frumur?', o: ['Ensím úr veirunni þarf til að virkja það', 'Það kemst aldrei inn í þær', 'Það binst aðeins við blóðflögur', 'Lifrin eyðir því strax'], x: 'Auk þess hefur virka formið miklu meiri áhrif á DNA-pólýmerasa veirunnar en okkar.', b: 'RD 685' },
+    { q: 'Af hverju hefur aciclóvír lítil áhrif á heilbrigðar frumur?', o: ['Ensím úr veirunni þarf til að virkja það', 'Það kemst aldrei inn í þær', 'Það binst aðeins við blóðflögur', 'Lifrin eyðir því strax'], x: 'Auk þess hefur virka formið miklu meiri áhrif á DNA-pólýmerasa veirunnar en okkar.', b: 'RD 685' },
     { q: 'Hvað fær sá sem smitast af ristli og hefur aldrei fengið hlaupabólu?', o: ['Hlaupabólu', 'Ristil', 'Mislinga', 'Áblástur'], x: 'Ristill kemur aðeins þegar veira sem er þegar í taugunum vaknar.', r: ['zos_utp'] },
   ],
   visb: ['Næstum allir sem fá þetta fengu aðra sýkingu löngu áður.', 'Verkurinn kemur oft á undan útbrotunum.', 'Blöðrurnar fylgja einni taug.', 'Þær stoppa við miðlínu líkamans.'],

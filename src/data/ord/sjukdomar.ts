@@ -99,4 +99,13 @@ export default [
   w('Bugðuristill', 'bugðuristill, bugðuristil, bugðuristli, bugðuristils, bugðuristillinn, bugðuristilinn, bugðuristlinum, bugðuristilsins', 'Síðasti hluti ristilsins á undan endaþarmi. Hann liggur í bugðu neðst til vinstri í kviðnum.', '477; Gr 327', undefined, ['Bugðuristill']),
   w('Sarpur', 'sarpur, sarp, sarpi, sarps, sarpurinn, sarpinn, sarpinum, sarpsins, sarpar, sarpa, sörpum, sarparnir, sarpana, sörpunum, sarpanna', 'Lítill poki sem bungar út úr vegg ristilsins þar sem vöðvalagið er veikt.', 'Ro 586; 482', undefined, ['Sarpur']),
   w('Fistill', 'fistill, fistil, fistli, fistils, fistillinn, fistilinn', 'Óeðlileg göng á milli tveggja líffæra eða frá líffæri út í húð.', 'Gr 327'),
+  w('Míturlokuframfall', 'míturlokuframfall, míturlokuframfalli, míturlokuframfalls, míturlokuframfallið, míturlokuframfallinu', 'Lokublöð míturlokunnar bunga upp í gáttina þegar slegillinn slær. Lokan lekur ekki alltaf.', 'Ro 390', ['mitl_fre']),
+  w('Óhljóð', 'óhljóð, óhljóði, óhljóðs, óhljóðið, óhljóðinu', 'Suð eða blástur sem heyrist í hlustunarpípu þegar blóð þyrlast um þrönga eða leka loku.', 'Gu 267, 268', undefined, ['Blásandi óhljóð']),
+  w('Tannlína', 'tannlína, tannlínu, tannlínan, tannlínuna, tannlínunni, tannlínunnar', 'Línan í endaþarmsganginum þar sem slímhúð ristilsins endar og flöguþekja tekur við.', 'Gr 462, 501', undefined, ['Tannlína']),
+  w('Trefjar', 'trefjar, trefjum, trefja, trefjarnar', 'Sá hluti jurtafæðu sem við meltum ekki. Þær draga í sig vatn og gera hægðirnar mýkri.', '482'),
+  w('Skúti', 'skúti, skúta, skútinn, skútann, skútanum, skútans, skútar, skútum, skútarnir, skútana, skútunum, skútanna', 'Loftfyllt hola í andlitsbeini með slímhúð að innan. Allir skútar opnast út í nefholið.', '128; Gr 1075'),
+  w('Kinnhola', 'kinnhola, kinnholu, kinnholan, kinnholuna, kinnholunni, kinnholunnar, kinnholur, kinnholum, kinnholurnar', 'Stærsti skútinn. Hún er í kinnbeininu, milli augans og jaxlanna í efri gómi.', 'Gr 1074, 1076', undefined, ['Kinnhola']),
+  w('Epstein-Barr-veira', 'epstein-barr-veira, epstein-barr-veiran, epstein-barr-veiru, ebv', 'Herpesveira sem sýkir B-frumur og liggur svo í dvala í þeim. Næstum allir smitast einhvern tímann.', 'Ja 572; Ro 426', ['ebv_cti']),
+  w('CR2', 'cr2', 'Viðtaki á B-frumum sem festist við magnaprótein. Epstein-Barr-veiran notar hann til að komast inn.', 'Ja 572', undefined, ['Veiran festist við CR2']),
+  w('Nefsteri', 'nefsteri, nefstera, nefsterar, nefsterum', 'Barksteri sem er úðað í nefið. Hann dregur úr bólgu í slímhúðinni.', 'GG 1057', ['skut_leid']),
 ]
