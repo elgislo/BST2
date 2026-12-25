@@ -39,8 +39,8 @@ export interface Skref {
   /** Leikur sem hefur sína eigin takka. */
   leikur?: boolean
 }
-export type Flokkur = 'heili' | 'verkir' | 'hjarta' | 'melting' | 'hormon' | 'ondun' | 'syking' | 'krabbi' | 'gigt' | 'hud'
-export const FLOKKAR: [Flokkur, string][] = [['heili', 'Heili og taugar'], ['verkir', 'Verkir og hiti'], ['gigt', 'Gigt og liðir'], ['hjarta', 'Hjarta og æðar'], ['melting', 'Meltingarvegur'], ['hormon', 'Hormón og efnaskipti'], ['ondun', 'Öndun og ofnæmi'], ['hud', 'Húð'], ['syking', 'Sýkingar'], ['krabbi', 'Krabbamein']]
+export type Flokkur = 'heili' | 'verkir' | 'hjarta' | 'melting' | 'hormon' | 'ondun' | 'syking' | 'krabbi' | 'gigt' | 'hud' | 'thvag'
+export const FLOKKAR: [Flokkur, string][] = [['heili', 'Heili og taugar'], ['verkir', 'Verkir og hiti'], ['gigt', 'Gigt og liðir'], ['hjarta', 'Hjarta og æðar'], ['melting', 'Meltingarvegur'], ['hormon', 'Hormón og efnaskipti'], ['thvag', 'Þvagfæri'], ['ondun', 'Öndun og ofnæmi'], ['hud', 'Húð'], ['syking', 'Sýkingar'], ['krabbi', 'Krabbamein']]
 
 /** Það minnsta sem þarf til að sýna röð skrefa. */
 export interface Kafli { id: string; n: string; skref: Skref[] }

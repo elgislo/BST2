@@ -939,3 +939,9 @@ if vill('naloxon'):
     a6, b6 = ca(R0), ca(B); K = list(range(268, 293)); P, Q = (np.array([q[k] for k in K]) for q in (a6, b6)); R, t = kabsch(P, Q); print('TM6 rmsd', np.sqrt(((P @ R + t - Q) ** 2).sum(1).mean()).round(2), 'fall', np.linalg.norm(P - Q, axis=1).round(1))
     q = X(R0) * S; ut = {'fen': sameind(fen), 'nal': sameind(nal), 'tm6': {'r': [round(float(c), 5) for c in R.reshape(-1)], 't': (t * S).round(4).tolist()}, 'vasi': (X(fen).mean(0) * S).round(3).tolist(), 'vasin': (X(nal).mean(0) * S).round(3).tolist(), 'kassi': [q.min(0).round(2).tolist(), q.max(0).round(2).tolist()], 'g': (X(G).mean(0) * S).round(2).tolist()}
     json.dump(ut, open('src/data/mork/naloxon.json', 'w'), separators=(',', ':')); print({k: w for k, w in ut.items() if k not in ('fen', 'nal')}); vista(os.path.abspath('likon/mark-naloxon.glb'))
+
+if vill('tamsulosin'):
+    # α1A-viðtaki með tamsúlósíni (7YMJ) og með noradrenalíni (7YMH). Lega í himnu er tekin af náskyldum α1B-viðtaka í OPM (7B6W).
+    O = [a for a in upp(lesa('opm_7b6w.pdb')) if a[2] == 'A' and a[5]]; A = leggja([a for a in lesa('7YMJ.cif') if a[2] == 'A' and ((a[5] and a[3] < 400) or a[1] == 'JGX')], O); N = leggja([a for a in lesa('7YMH.cif') if a[2] == 'A' and ((a[5] and a[3] < 400) or a[1] == 'E5E')], A)
+    n = [a for a in N if a[1] == 'E5E']; l = [a for a in A if a[1] == 'JGX']; print('BIL', np.linalg.norm(X(n).mean(0) - X(l).mean(0)).round(1), 'næst', np.linalg.norm(X(n)[:, None] - X(l)[None], axis=2).min().round(1))
+    gera('tamsulosin', A, lambda a: a[1] == 'JGX')

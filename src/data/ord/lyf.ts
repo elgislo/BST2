@@ -158,6 +158,8 @@ export default [
   w('Ípílímúmab', 'ípílímúmab:hk', 'Mótefni sem losar aðra bremsu á T-frumum, CTLA-4.', 'Ja 728'),
   w('μ-viðtaki', 'μ-viðtak:ki', 'Viðtaki fyrir endorfín og ópíóíða. Hann dregur úr verkjum en hægir líka á öndun og þörmum.', 'RD 551; Go 538'),
   w('Fráhvörf', 'fráhvörf, fráhvarfa, fráhvörfum, fráhvörfin, fráhvörfunum, fráhvarfanna', 'Einkenni sem koma þegar efni sem líkaminn hefur vanist hverfur. Af ópíóíðum fylgja sviti, verkir, ógleði og órói.', 'Go 540; GG 487'),
+  w('α1A-viðtaki', 'α1A-viðtak:ki', 'Ein af þremur gerðum α1-viðtaka. Mikið er af honum í sléttum vöðva í blöðruhálskirtli, og hann er líka í slagæðum.', 'GG 209, 308', ['tamsproto']),
+  w('Alfablokkar', 'alfablokkar, alfablokka, alfablokkum, alfablokkarnir, alfablokki, alfablokkans', 'Lyf sem loka viðtökum fyrir noradrenalín. Þau slaka á sléttum vöðva í æðum eða kirtlum.', 'GG 304, 305'),
   w('Candida', 'Candida', 'Gersveppur sem lifir oft á slímhúðum án þess að valda einkennum. Hann getur fjölgað sér þegar varnir veikjast.', 'Ja 39; RD 443'),
   w('Fitusýra', 'fitusýr:va', 'Löng kolefniskeðja sem fita er gerð úr. Frumuhimnur eru líka smíðaðar úr fitusýrum.', 'Al 54'),
   w('M3', 'M3, M3-viðtaki, M3-viðtaka, M3-viðtakar, M3-viðtökum, M3-viðtakanum', 'Gerð af múskarínviðtaka á sléttum vöðvum og kirtlum. Asetýlkólín kveikir á honum og vöðvinn dregst saman.', 'RD 166; GG 1044'),
