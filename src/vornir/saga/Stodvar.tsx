@@ -23,10 +23,15 @@ function Birt({ k, fra, vagg = 0.05, st = 1, children, ...r }: { k: number; fra:
   return <group {...r}><Fig f={(g, s) => { const u = inn(tt(k), fra); g.scale.setScalar(u * st); g.visible = u > 0.01; g.rotation.z = Math.sin(s * 2 + fra * 3) * vagg; g.position.y = Math.sin(s * 2.3 + fra * 5) * vagg }}>{children}</Fig></group>
 }
 /** Í síma eru merkin stærri miðað við myndina og þurfa meira pláss. */
-const SMATT = () => innerWidth < 760
+export const SMATT = () => innerWidth <= 760
+/** Í bíóferðinni á síma er sviðunum raðað á hæðina. Yfirlitið og teikningin halda gömlu röðinni. */
+const M = () => T.film && T.k > 0 && SMATT()
+type P3 = [number, number, number]
+/** Hópur sem stendur á p, en á m í síma. */
+const Stad = ({ p, m, children }: { p: P3; m: P3; children: ReactNode }) => <Fig f={(g) => { g.position.set(...(M() ? m : p)) }}>{children}</Fig>
 /** Talblaðra (tal) eða merki (x) sem sést aðeins á réttum tíma í virkri stöð. */
-function Tal({ k, x, fra = 0, til = 1e9, a, p, fl = 'tal' }: { k: number; x: string; fra?: number; til?: number; a?: boolean; p: [number, number, number]; fl?: string }) {
-  return <Fig f={(g) => { const t = a ? T.a : T.t; g.visible = T.k === k && t >= fra && t < til && T.t >= 0 && !iAed() }}><Merki position={p} texti={x} flokkur={fl} /></Fig>
+function Tal({ k, x, fra = 0, til = 1e9, a, p, m = p, fl = 'tal' }: { /** Staður í síma. */ m?: P3; k: number; x: string; fra?: number; til?: number; a?: boolean; p: [number, number, number]; fl?: string }) {
+  return <Fig f={(g) => { const t = a ? T.a : T.t; g.visible = T.k === k && t >= fra && t < til && T.t >= 0 && !iAed(); if (M()) g.position.set(m[0] - p[0], m[1] - p[1], m[2] - p[2]); else g.position.set(0, 0, 0) }}><Merki position={p} texti={x} flokkur={fl} /></Fig>
 }
 type S = { virk: boolean }
 /** Velur svip eftir tíma: listi af [byrjar, svipur]. */
@@ -38,10 +43,10 @@ const BLIT: [string, Teg][] = [[LIT.raud, 'V'], [LIT.bla, 'O'], [LIT.lime, 'U']]
 export function Mergur({ virk }: S) {
   return <><Bein />
     {UR.map(([x, y, n, g], i) => <Fig key={i} f={(o, s) => {
-      const u = mjuk(0.5 + i * 0.45, 2 + i * 0.45, tt(1)), erT = g === 'T', X = erT ? -3.3 - n * 0.2 : 2.8 + n * 0.55, Y = erT ? -0.6 - n * 1.4 : 1.6 - n * 1.6
+      const u = mjuk(0.5 + i * 0.45, 2 + i * 0.45, tt(1)), erT = g === 'T', s1 = M(), X = s1 ? (erT ? -2 : 1.75) : erT ? -3.3 - n * 0.2 : 2.8 + n * 0.55, Y = s1 ? (erT ? -0.9 - n * 1.3 : 0.2 - n * 1.35) : erT ? -0.6 - n * 1.4 : 1.6 - n * 1.6
       o.position.set(L(x, X, u), L(y, Y, u) + Math.sin(u * 3.14) * 0.9 + Math.sin(s * 2 + i) * 0.05, L(0.8, 1.1 + Z(erT ? 1.6 - n * 1.2 : n * 0.9), u)); o.scale.setScalar(L(0.12, 0.52, u))
     }}>{g === 'T' ? <Tfruma g="ung" krona={false} /> : <Bfruma c={BLIT[n][0]} teg={BLIT[n][1]} />}</Fig>)}
-    {virk && <><Tal k={1} x="Rauður beinmergur" fl="x" p={[0.3, -2, 1]} /><Tal k={1} x="Ungar T-frumur" fl="x" fra={2.4} p={[-3.3, -2.9, 0]} /><Tal k={1} x="B-frumur" fl="x" fra={2.4} p={[3.6, 2.9, 0]} /></>}</>
+    {virk && <><Tal k={1} x="Rauður beinmergur" fl="x" p={[0.3, -2, 1]} m={[-1.7, 2.6, 0]} /><Tal k={1} x="Ungar T-frumur" fl="x" fra={2.4} p={[-3.3, -2.9, 0]} m={[-2, -3.2, 0]} /><Tal k={1} x="B-frumur" fl="x" fra={2.4} p={[3.6, 2.9, 0]} m={[2, -3.6, 0]} /></>}</>
 }
 
 // 2. Hóstarkirtillinn
@@ -49,10 +54,10 @@ const NEMAR = [['drap', 'T-drápsfruma', -2.5], ['hjalp', 'T-hjálparfruma', -0.
 export function Skolinn({ virk }: S) {
   return <><Fig f={(g, s) => { const h = 1 + 0.03 * Math.sin(s * 3); g.scale.set(h, 2 - h, h) }} position={[0, 1.4, 0]}><Hostarkirtill /></Fig>
     {[0, 1, 2].map((i) => <Fig key={i} f={(g) => { const u = mjuk(0.2 + i * 0.4, 1.4 + i * 0.4, T.k === 2 ? T.t : 0); g.visible = T.k === 2 && u < 1; g.position.set(L(2.6, 0, u), L(3.8, 1.6, u), 1); g.scale.setScalar(0.42 * (1 - u * 0.6)) }}><Tfruma g="ung" krona={false} /></Fig>)}
-    {NEMAR.map(([g, n, x], i) => <group key={g}><Birt k={2} fra={2.2 + i * 0.7} position={[x, -1.7, 0.6]} st={0.78}><Tfruma g={g} krona={false} svip={() => (tt(2) < 3.4 ? 'sigur' : 'venju')} /></Birt>{virk && <Tal k={2} x={n} fl="x" fra={2.5 + i * 0.7} p={[x, SMATT() && i === 1 ? -3.75 : -3.12, 0]} />}</group>)}
+    {NEMAR.map(([g, n, x], i) => <Stad key={g} p={[0, 0, 0]} m={[[0.1, 0.2, -0.4][i], 0, 0]}><Birt k={2} fra={2.2 + i * 0.7} position={[x, -1.7, 0.6]} st={0.78}><Tfruma g={g} krona={false} svip={() => (tt(2) < 3.4 ? 'sigur' : 'venju')} /></Birt>{virk && <Tal k={2} x={n} fl="x" fra={2.5 + i * 0.7} p={[x, SMATT() && i === 1 ? -3.75 : -3.12, 0]} />}</Stad>)}
     {virk && T.film && [0, 1, 2, 3, 4, 5].map((i) => <Fig key={`f${i}`} f={(g, s) => { const u = (tt(2) - 1.8 - i * 0.55) / 1.6; g.visible = u > 0 && u < 1; g.position.set(1.7 + (i % 3) * 0.5 + u * 0.5, 0.6 - u * u * 4, -1.1); g.rotation.z = s * (i % 2 ? 4 : -4); g.scale.setScalar(0.36 * (1 - mjuk(0.75, 1, u))) }}><Tfruma g="ung" krona={false} /></Fig>)}
     {virk && T.film && <Tal k={2} x="Féllu á prófinu" fl="x" fra={2.6} til={6.5} p={[2.6, 0.1, -1]} />}
-    {virk && <Tal k={2} x="Hóstarkirtill" fl="x" p={[-2.4, 1.9, 0]} />}</>
+    {virk && <Tal k={2} x="Hóstarkirtill" fl="x" p={[-2.4, 1.9, 0]} m={[-2.3, 2.7, 0]} />}</>
 }
 
 // 3. Finndu réttu kórónuna
@@ -65,33 +70,33 @@ export function Leit({ virk, onVelja, rangt }: S & { onVelja: (i: number) => voi
   return <><Fig f={(g, s) => { const u = mjuk(0, 0.8, aa(3)), i = mjuk(0, 1.2, tt(3)); g.position.set(0, L(L(5.5, 2.6, i), 1.0, u) + (1 - u) * Math.sin(s * 2) * 0.1, 0.1); g.rotation.z = (1 - u) * Math.sin(s * 1.4) * 0.08; g.scale.setScalar(0.72) }}><Veira svip={() => eftir(aa(3), [[-2, 'glott'], [0.35, 'hissa'], [1.5, 'hraedd']])} /></Fig>
     {LEIT.map(([c, teg, x], i) => <Fig key={teg} f={(g, s) => { const h = hrist.current, r = h.i === i && h.t < 0.6 ? Math.sin(h.t * 45) * 0.12 : 0, u = teg === 'V' ? 0 : mjuk(0.3, 1, aa(3)); g.position.set(x + r, -1.4 - u * 0.35, 0); g.scale.setScalar(0.88 - u * 0.2); g.rotation.z = teg === 'V' && aa(3) >= 0 ? 0 : Math.sin(s * 2 + i * 2) * 0.03 }}
       onClick={(e) => { e.stopPropagation(); onVelja(i) }} onPointerOver={() => { if (virk) document.body.style.cursor = 'pointer' }} onPointerOut={() => { document.body.style.cursor = '' }}><Bfruma c={c} teg={teg} /></Fig>)}
-    {virk && <>{rangt !== null && <Merki position={[LEIT[rangt][2], -2.75, 0]} texti="Passar ekki!" flokkur="tal" />}<Tal k={3} x="Smellpassar!" a fra={0.8} p={[2, 1, 0]} /></>}</>
+    {virk && <>{rangt !== null && <Merki position={[LEIT[rangt][2], -2.75, 0]} texti="Passar ekki!" flokkur="tal" />}<Tal k={3} x="Smellpassar!" a fra={0.8} p={[2, 1, 0]} m={[1.9, 2.3, 0]} /></>}</>
 }
 
 // 4. Sýnifruman og T-frumurnar
-const KLONT: [number, number][] = [[1.4, -1.35], [3.1, -0.85], [2.6, -2.75], [4.3, -2.3]]
+const KLONT: [number, number][] = [[1.4, -1.35], [3.1, -0.85], [2.6, -2.75], [4.3, -2.3]], KLONTM: [number, number][] = [[-1, -1.75], [1.5, -1.55], [-1.5, -3.45], [1, -3.3]]
 export function Eftirlystur({ virk }: S) {
-  return <><Fig f={(g, s) => { const t = tt(4), b = Math.sin(mjuk(1, 1.6, t) * 3.14); g.scale.set(1 + b * 0.18, 1 - b * 0.12, 1); g.rotation.z = Math.sin(s * 1.6) * 0.03 }} position={[-1.9, -0.3, 0]}><Synifruma />
-      <Fig f={(g) => { const u = inn(tt(4), 1.8); g.scale.set(1, u, 1); g.visible = u > 0.01 }} position={[-0.6, 1.15, 0]}><mesh geometry={KUBBUR} material={toon(LJOS)} position={[0, 0.25, 0]} scale={[0.07, 0.6, 0.07]} /><Lykill position={[0, 1.15, 0]} rotation-z={Math.PI} scale={0.95} /></Fig></Fig>
-    <Fig f={(g) => { const u = mjuk(0, 1.1, T.k === 4 ? T.t : 99); g.visible = u < 1; g.position.set(L(4, -0.9, u), L(1.6, -0.4, u), 0.6); g.scale.setScalar(0.5 * (1 - u * 0.7)) }}><Veira svip={() => eftir(tt(4), [[0, 'glott'], [0.45, 'hraedd']])} /></Fig>
-    <Fig f={(g, s) => { const u = mjuk(2.4, 3.3, tt(4)); g.position.set(L(6.5, 1.8, u), 1.4 + Math.abs(Math.sin(s * 3)) * 0.12 * u, 0.2); g.scale.setScalar(0.72); g.visible = u > 0 }}><Tfruma g="hjalp" /></Fig>
-    {KLONT.map(([x, y], i) => <Fig key={i} f={(g, s) => {
-      const t = tt(4), u = mjuk(2.7, 3.5, t), s0 = i > 1 ? 5.2 : 4.3, v = i ? mjuk(s0, s0 + 0.8, t) : 1, f = KLONT[i === 3 ? 1 : 0]
+  return <><Stad p={[0, 0, 0]} m={[0.7, 1.3, 0]}><Fig f={(g, s) => { const t = tt(4), b = Math.sin(mjuk(1, 1.6, t) * 3.14); g.scale.set(1 + b * 0.18, 1 - b * 0.12, 1); g.rotation.z = Math.sin(s * 1.6) * 0.03 }} position={[-1.9, -0.3, 0]}><Synifruma />
+      <Fig f={(g) => { const u = inn(tt(4), 1.8); g.scale.set(1, u, 1); g.visible = u > 0.01 }} position={[-0.6, 1.15, 0]}><mesh geometry={KUBBUR} material={toon(LJOS)} position={[0, 0.25, 0]} scale={[0.07, 0.6, 0.07]} /><Lykill position={[0, 1.15, 0]} rotation-z={Math.PI} scale={0.95} /></Fig></Fig></Stad>
+    <Fig f={(g) => { const u = mjuk(0, 1.1, T.k === 4 ? T.t : 99); g.visible = u < 1; g.position.set(M() ? L(3.2, -0.2, u) : L(4, -0.9, u), M() ? L(3.4, 0.9, u) : L(1.6, -0.4, u), 0.6); g.scale.setScalar(0.5 * (1 - u * 0.7)) }}><Veira svip={() => eftir(tt(4), [[0, 'glott'], [0.45, 'hraedd']])} /></Fig>
+    <Fig f={(g, s) => { const u = mjuk(2.4, 3.3, tt(4)); g.position.set(L(6.5, M() ? 2.3 : 1.8, u), (M() ? 1.2 : 1.4) + Math.abs(Math.sin(s * 3)) * 0.12 * u, 0.2); g.scale.setScalar(0.72); g.visible = u > 0 }}><Tfruma g="hjalp" /></Fig>
+    {KLONT.map((_, i) => <Fig key={i} f={(g, s) => {
+      const t = tt(4), u = mjuk(2.7, 3.5, t), s0 = i > 1 ? 5.2 : 4.3, v = i ? mjuk(s0, s0 + 0.8, t) : 1, r = M() ? KLONTM : KLONT, f = r[i === 3 ? 1 : 0], [x, y] = r[i]
       g.visible = i === 0 ? u > 0 : v > 0; g.position.set(i ? L(f[0], x, v) : L(6.5, x, u), (i ? L(f[1], y, v) : y) + Math.sin(s * 5 + i) * 0.05, 0.4 + i * 0.12 - 1.1 * (1 - v)); g.scale.setScalar(0.56 * (i ? L(0.6, 1, v) : 1))
     }}><Tfruma g="drap" svip={(): Dsvip => { const t = tt(4); return (t > 4.2 && t < 5) || (t > 5.2 && t < 5.9) ? 'oskur' : t > 5.9 && t < 7.5 ? 'glott' : t < 3.6 ? 'leitar' : 'venju' }} /></Fig>)}
-    {virk && <><Tal k={4} x="EFTIRLÝSTUR!" fra={2} til={T.film ? 4.7 : 7} p={[-3.1, 2.5, 0]} /><Tal k={4} x="Bútur af sýklinum" fl="x" fra={SMATT() ? 7 : 2} p={[-0.6, 3, 0]} /><Tal k={4} x="Sýnifruma" fl="x" til={T.film ? 4.4 : 1e9} p={[-1.9, -1.9, 0]} /><Tal k={4} x="Klónar sig" fl="x" fra={5} p={[2.9, -3.55, 0]} /></>}</>
+    {virk && <><Tal k={4} x="EFTIRLÝSTUR!" fra={2} til={T.film ? 4.7 : 7} p={[-3.1, 2.5, 0]} m={[-1.8, 4.15, 0]} /><Tal k={4} x="Bútur af sýklinum" fl="x" fra={SMATT() ? 7 : 2} p={[-0.6, 3, 0]} m={[-0.2, 4.35, 0]} /><Tal k={4} x="Sýnifruma" fl="x" til={T.film ? 4.4 : 1e9} p={[-1.9, -1.9, 0]} m={[-1.8, -0.35, 0]} /><Tal k={4} x="Klónar sig" fl="x" fra={5} p={[2.9, -3.55, 0]} m={[-0.2, -4.6, 0]} /></>}</>
 }
 
 // 5. Skipunin og klónun B-frumunnar
-const BX = [-2.7, -0.9, 0.9, 2.7]
+const BX = [-2.7, -0.9, 0.9, 2.7], BM = [-2.25, -0.75, 0.75, 2.25]
 export function Skipun({ virk, an }: S & { an: boolean }) {
   const aa = (k: number) => (T.an && T.k === k ? -1 : T.k === k ? T.a : 99)
-  const bru = (i: number) => (g: THREE.Group) => { const a = aa(5), u = i ? mjuk(2.7, 3.7, a) : mjuk(1.1, 2.1, a), m = i === 0 ? 0 : i === 1 ? -1.8 : 1.8, l = i ? 0.9 : 1.8; g.visible = u > 0.02 && u < 0.93; g.position.set(m, -1.5, 0); g.scale.set(u * l * 2, 1.3 * (1 - u * u), 0.8 * (1 - u * u)) }
-  return <>{an ? <Fig f={(g, s) => { const u = (s * 0.5) % 1; g.position.set(L(4.5, 0.8, u), 2.2 - u * 0.5 + Math.sin(s * 6) * 0.12, 0); g.rotation.z = u * 7; g.scale.setScalar(T.k === 5 && T.a > 0.8 ? 0.2 * Math.sin(u * 3.14) + 0.001 : 0.001) }}><Hl g={KULA} c="#a58a5c" /></Fig> : <Birt k={5} fra={0.3} position={[2.2, 1.5, 0]} vagg={0.03}><Tfruma g="hjalp" hnifur={false} /><Fig f={(g, s) => { const u = Math.max(0, Math.sin(s * 5)) * 0.12, v = inn(aa(5), 0.1); g.visible = v > 0.01; g.scale.setScalar(v); g.rotation.z = 0.4; g.position.set(-1.95 - u * 0.92, -0.3 - u * 0.39 + Math.sin(s * 1.7) * 0.03, 0.3) }}><Hjalparhond scale={[-1.1, 1.1, 1.1]} /></Fig></Birt>}
-    {BX.map((x, i) => <Fig key={i} f={(g, s) => { const a = aa(5), u = mjuk(1.1, 2.1, a), v = mjuk(2.7, 3.7, a), h = i < 2 ? -1 : 1; g.position.set(L(L(0, h * 1.8, u), x, v), -1.5 + Math.sin(s * 2.4 + i) * 0.03, i % 3 ? 0 : 0.02); g.scale.setScalar(L(0.95, 0.76, v)); g.visible = i === 0 || (i === 3 ? a > 1.1 : a > 2.7); g.rotation.z = a >= 0 && a < 1.1 ? Math.sin(a * 40) * 0.04 : 0 }}><Bfruma /></Fig>)}
+  const bru = (i: number) => (g: THREE.Group) => { const a = aa(5), u = i ? mjuk(2.7, 3.7, a) : mjuk(1.1, 2.1, a), b = M() ? 0.72 : 1, m = (i === 0 ? 0 : i === 1 ? -1.8 : 1.8) * b, l = (i ? 0.9 : 1.8) * b; g.visible = u > 0.02 && u < 0.93; g.position.set(m, -1.5, 0); g.scale.set(u * l * 2, 1.3 * (1 - u * u), 0.8 * (1 - u * u)) }
+  return <>{an ? <Fig f={(g, s) => { const u = (s * 0.5) % 1; g.position.set(L(4.5, 0.8, u), 2.2 - u * 0.5 + Math.sin(s * 6) * 0.12, 0); g.rotation.z = u * 7; g.scale.setScalar(T.k === 5 && T.a > 0.8 ? 0.2 * Math.sin(u * 3.14) + 0.001 : 0.001) }}><Hl g={KULA} c="#a58a5c" /></Fig> : <Stad p={[0, 0, 0]} m={[-0.4, 1.35, 0]}><Birt k={5} fra={0.3} position={[2.2, 1.5, 0]} vagg={0.03}><Tfruma g="hjalp" hnifur={false} /><Fig f={(g, s) => { const u = Math.max(0, Math.sin(s * 5)) * 0.12, v = inn(aa(5), 0.1); g.visible = v > 0.01; g.scale.setScalar(v); g.rotation.z = 0.4; g.position.set(-1.95 - u * 0.92, -0.3 - u * 0.39 + Math.sin(s * 1.7) * 0.03, 0.3) }}><Hjalparhond scale={[-1.1, 1.1, 1.1]} /></Fig></Birt></Stad>}
+    {BX.map((_, i) => <Fig key={i} f={(g, s) => { const b = M(), x = (b ? BM : BX)[i], a = aa(5), u = mjuk(1.1, 2.1, a), v = mjuk(2.7, 3.7, a), h = i < 2 ? -1 : 1; g.position.set(L(L(0, h * (b ? 1.3 : 1.8), u), x, v), -1.5 + Math.sin(s * 2.4 + i) * 0.03, i % 3 ? 0 : 0.02); g.scale.setScalar(L(0.95, b ? 0.68 : 0.76, v)); g.visible = i === 0 || (i === 3 ? a > 1.1 : a > 2.7); g.rotation.z = a >= 0 && a < 1.1 ? Math.sin(a * 40) * 0.04 : 0 }}><Bfruma /></Fig>)}
     {[0, 1, 2].map((i) => <Fig key={i} f={bru(i)}><Hl g={KUBBUR} c={LIT.raud} /></Fig>)}
     <Fig f={(g) => { const u = mjuk(0.3, 1, aa(5)); g.visible = u < 1; g.position.set(0, 0.83 + u * 1.5, 0); g.scale.setScalar(0.62 * (1 - u) + 0.001) }}><Veira svip={() => 'hraedd'} /></Fig>
-    {virk && <>{an ? <><Tal k={5} x="Halló?" a fra={0.2} til={2} p={[1.7, -0.6, 0]} /><Tal k={5} x="Er einhver þarna?" a fra={2} p={[2.1, -0.6, 0]} /></> : <><Tal k={5} x="Fjölgaðu þér, hermaður!" a fra={0.1} til={5} p={[-0.9, 2.5, 0]} /><Tal k={5} x="T-hjálparfruma" fl="x" p={[4.4, 1.2, 0]} /></>}<Tal k={5} x="B-fruma" fl="x" til={1e9} p={[0, -2.75, 0]} /></>}</>
+    {virk && <>{an ? <><Tal k={5} x="Halló?" a fra={0.2} til={2} p={[1.7, -0.6, 0]} /><Tal k={5} x="Er einhver þarna?" a fra={2} p={[2.1, -0.6, 0]} /></> : <><Tal k={5} x="Fjölgaðu þér, hermaður!" a fra={0.1} til={5} p={[-0.9, 2.5, 0]} m={[-1.3, 4.2, 0]} /><Tal k={5} x="T-hjálparfruma" fl="x" p={[4.4, 1.2, 0]} m={[2.3, 0.85, 0]} /></>}<Tal k={5} x="B-fruma" fl="x" til={1e9} p={[0, -2.75, 0]} /></>}</>
 }
 
 // 6. Plasmafruman, sogæðin og blóðið
@@ -130,7 +135,7 @@ export function Plasma({ virk }: S) {
       g.scale.setScalar(0.2); g.rotation.set(0, 0, s * (slembi(i, 3) - 0.5) * 2 + i)
     }}><Motefni /></Fig>)}
     {Array.from({ length: 18 }, (_, i) => <Fig key={i} f={(g, s) => { const m = iAed() ? 18 : 7, q = 0.52 + ((s * 0.07 + i / m) % 1) * 0.48, p = AED.getPoint(q); g.visible = i < m; g.scale.setScalar(iAed() ? sest(q) : 1); if (iAed()) g.position.set(p.x, p.y + Math.sin(i * 1.7) * 0.36, -1 + Math.cos(i * 1.7) * 0.36); else g.position.set(p.x, p.y + (slembi(i, 5) - 0.5) * 0.6, 0); g.rotation.set(0.5, s + i, 0) }}><Hl g={KULA} c="#c22f35" scale={[0.17, 0.17, 0.07]} /></Fig>)}
-    {virk && <><Tal k={6} x="Sogæð" fl="x" fra={1} p={[-3.6, -2.05, 0]} /><Tal k={6} x="Blóð" fl="x" fra={1} p={[3.6, -1.95, 0]} /><Tal k={6} x="Mótefni" fl="x" fra={3} p={[0, -1.65, 1]} /></>}</>
+    {virk && <><Tal k={6} x="Sogæð" fl="x" fra={1} p={[-3.6, -2.05, 0]} m={[-2.5, -3.95, 0]} /><Tal k={6} x="Blóð" fl="x" fra={1} p={[3.6, -1.95, 0]} m={[2.4, -3.9, 0]} /><Tal k={6} x="Mótefni" fl="x" fra={3} p={[0, -1.65, 1]} /></>}</>
 }
 
 // 7. Verk mótefnanna
@@ -154,8 +159,8 @@ function Eitur({ i }: { i: number }) {
     <Fig f={(g) => { const u = mjuk(0.5 + i * 0.3, 1.3 + i * 0.3, v7()); g.visible = u > 0.02; g.position.set(0, L(-3, -0.62, u), 0.3) }}><group scale={0.52}><Motefni /></group></Fig></Fig>
 }
 export function Verkin({ virk, v }: S & { v: Verk }) {
-  return <><group position={[-3.1, 0.1, 0]}><Fig f={(g, s) => { g.rotation.z = Math.sin(s * 1.7) * 0.03; const t = v7(), burt = T.film && T.k === 7 && (T.a >= 0 ? t < 4.2 : t > 2.4 && t < 4.8); g.visible = !burt; g.scale.setScalar(0.82 * inn(tt(7), 0.1) * (T.film && T.k === 7 && t > 4 ? inn(t, T.a >= 0 ? 4.2 : 4.8) : 1)) }}><Motefnahetja /></Fig></group><group position={[1.9, 0, 0]} key={v}><VerkSena v={v} /></group>
-    {virk && <Tal k={7} x="Hvar ertu, sýkill?" fra={0.6} til={T.film ? 2.3 : 4} p={[-3.1, 2.3, 0]} />}</>
+  return <><Stad p={[-3.1, 0.1, 0]} m={[0.2, 2.35, 0]}><Fig f={(g, s) => { g.rotation.z = Math.sin(s * 1.7) * 0.03; const t = v7(), burt = T.film && T.k === 7 && (T.a >= 0 ? t < 4.2 : t > 2.4 && t < 4.8); g.visible = !burt; g.scale.setScalar(0.82 * inn(tt(7), 0.1) * (T.film && T.k === 7 && t > 4 ? inn(t, T.a >= 0 ? 4.2 : 4.8) : 1)) }}><Motefnahetja /></Fig></Stad><Stad p={[1.9, 0, 0]} m={[v === 'merkja' ? -0.6 : 0, -1.4, 0]} key={v}><VerkSena v={v} /></Stad>
+    {virk && <Tal k={7} x="Hvar ertu, sýkill?" fra={0.6} til={T.film ? 2.3 : 4} p={[-3.1, 2.3, 0]} m={[0.2, 4.45, 0]} />}</>
 }
 
 // 8. Drápið
@@ -177,17 +182,17 @@ export function Drap({ virk }: S) {
     {Array.from({ length: 9 }, (_, i) => <Fig key={i} f={(g) => { const u = (a8() - 0.6 - i * 0.03) / 0.7; g.visible = u > 0 && u < 1; g.position.set(-0.3 + u * (0.4 - slembi(i) * 1.3), -0.5 + u * 1.6 * slembi(i, 1) - u * u * 2.2, 1.35); g.scale.setScalar(0.09 + 0.07 * slembi(i, 4)) }}><Hl g={KULA} c="#e8151c" /></Fig>)}
     {Array.from({ length: 6 }, (_, i) => <Fig key={i} f={(g) => { const u = mjuk(0.7 + i * 0.12, 1.5 + i * 0.12, a8()); g.visible = u > 0 && a8() < 3; const r = L(1.25, 0.8, mjuk(1.6, 3, a8())), x = (slembi(i, 7) - 0.5) * r, y = (slembi(i, 8) - 0.5) * r; g.position.set(L(0, 0.9 + x, u), L(-0.4, -0.5 + y, u), L(1.3, Math.sqrt(r * r - x * x - y * y), u)); g.scale.setScalar(0.1) }}><Hl g={KULA} c={LIT.eitur} /></Fig>)}
     <Fig f={(g) => { const a = a8(), nu = T.k === 8; g.visible = !nu || a > 3.4; g.position.set(nu ? atX(a) : 3.9, nu ? -0.5 : -1.6, 0.4) }}><Atfruma snua opna={() => { const a = a8(); return T.k === 8 && a > 3.6 && a < 6.6 ? 0.55 * Math.abs(Math.sin(a * 5)) : 0 }} /></Fig>
-    <group position={[3.6, 1.6, -0.6]}><Likfruma c="#f2b9a0" scale={0.8} svip={() => { const a = a8(); return T.k === 8 && a > 0.5 && a < 3.4 ? 'hissa' : 'glad' }} /></group>
-    {virk && <><Tal k={8} x="Sýkt fruma" fl="x" til={3} p={[0.9, -2.2, 0]} /><Tal k={8} x="Heilbrigð, enginn bútur" fl="x" p={[3.3, 2.85, 0]} /><Tal k={8} x="Hnífur: perforín" fl="x" a fra={0.7} til={2.9} p={[-1.6, -1.75, 0]} /><Tal k={8} x="Grænt: gransým" fl="x" a fra={1.2} til={2.9} p={[2.1, 1.05, 0]} /><Tal k={8} x="Viðtakinn passar" fl="x" a fra={0.35} til={2} p={[-1.7, 2.75, 0]} /><Tal k={8} x="Nammi" a fra={4.4} til={7} p={[0.9, 1.1, 0]} /></>}</>
+    <Stad p={[3.6, 1.6, -0.6]} m={[2.1, 3.1, -0.6]}><Likfruma c="#f2b9a0" scale={0.8} svip={() => { const a = a8(); return T.k === 8 && a > 0.5 && a < 3.4 ? 'hissa' : 'glad' }} /></Stad>
+    {virk && <><Tal k={8} x="Sýkt fruma" fl="x" til={3} p={[0.9, -2.2, 0]} /><Tal k={8} x="Heilbrigð, enginn bútur" fl="x" p={[3.3, 2.85, 0]} m={[1.3, 4.35, 0]} /><Tal k={8} x="Hnífur: perforín" fl="x" a fra={0.7} til={2.9} p={[-1.6, -1.75, 0]} /><Tal k={8} x="Grænt: gransým" fl="x" a fra={1.2} til={2.9} p={[2.1, 1.05, 0]} m={[1.8, 1.25, 0]} /><Tal k={8} x="Viðtakinn passar" fl="x" a fra={0.35} til={2} p={[-1.7, 2.75, 0]} /><Tal k={8} x="Nammi" a fra={4.4} til={7} p={[0.9, 1.1, 0]} /></>}</>
 }
 
 // 9. Minnið og bælifruman
 export function Minni({ virk }: S) {
-  return <><Minnisfruma position={[-1.2, 0.2, 0]} opin={() => mjuk(0.4, 1.2, tt(9)) - mjuk(4.4, 5.2, tt(9))} />
-    {[0, 1, 2, 3].map((i) => <Fig key={i} f={(g, s) => { const u = mjuk(1.2 + i * 0.6, 2.6 + i * 0.6, T.k === 9 ? T.t : 0); g.visible = T.k === 9 && u < 1; g.position.set(L(i % 2 ? 1.5 : -4.6, -1, u), L(-2.2, 0.2, u) + Math.sin(u * 3.14) * 1.3, L(1.6, 0.6, u)); g.scale.setScalar(0.45 * (1 - u * 0.6)); g.rotation.z = Math.sin(s * 9) * 0.1 }}>{i % 2 ? <Tfruma g="drap" hnifur={false} /> : <Bfruma />}</Fig>)}
-    <Birt k={9} fra={3.4} position={[2.5, 0.8, 0.4]} vagg={0.04} st={1.05}><Tfruma g="baeli" krona={false} /></Birt>
-    <Fig f={(g, s) => { const r = mjuk(5, 5.8, tt(9)); g.rotation.z = (1 - r) * Math.sin(s * 14) * 0.08; g.position.set(2.4, -1.9 - 0.15 * r, 0.6); g.scale.setScalar(0.6) }}><Tfruma g="drap" svip={() => (tt(9) > 5.4 ? 'fyla' : tt(9) > 3.6 ? 'glott' : 'venju')} /></Fig>
-    {virk && <><Tal k={9} x="chill bro" fra={4.4} p={[3.3, 2.35, 0]} /><Tal k={9} x="Ókei …" fra={5.8} p={SMATT() ? [2.6, -3.15, 0] : [3.7, -1.6, 0]} /></>}</>
+  return <><Stad p={[0, 0, 0]} m={[1.2, 1.6, 0]}><Minnisfruma position={[-1.2, 0.2, 0]} opin={() => mjuk(0.4, 1.2, tt(9)) - mjuk(4.4, 5.2, tt(9))} />
+    {[0, 1, 2, 3].map((i) => <Fig key={i} f={(g, s) => { const u = mjuk(1.2 + i * 0.6, 2.6 + i * 0.6, T.k === 9 ? T.t : 0); g.visible = T.k === 9 && u < 1; g.position.set(L(i % 2 ? 1.5 : -4.6, -1, u), L(-2.2, 0.2, u) + Math.sin(u * 3.14) * 1.3, L(1.6, 0.6, u)); g.scale.setScalar(0.45 * (1 - u * 0.6)); g.rotation.z = Math.sin(s * 9) * 0.1 }}>{i % 2 ? <Tfruma g="drap" hnifur={false} /> : <Bfruma />}</Fig>)}</Stad>
+    <Stad p={[0, 0, 0]} m={[-0.9, -3, 0]}><Birt k={9} fra={3.4} position={[2.5, 0.8, 0.4]} vagg={0.04} st={1.05}><Tfruma g="baeli" krona={false} /></Birt></Stad>
+    <Fig f={(g, s) => { const r = mjuk(5, 5.8, tt(9)); g.rotation.z = (1 - r) * Math.sin(s * 14) * 0.08; g.position.set(M() ? -1.5 : 2.4, (M() ? -2.6 : -1.9) - 0.15 * r, 0.6); g.scale.setScalar(0.6) }}><Tfruma g="drap" svip={() => (tt(9) > 5.4 ? 'fyla' : tt(9) > 3.6 ? 'glott' : 'venju')} /></Fig>
+    {virk && <><Tal k={9} x="chill bro" fra={4.4} p={[3.3, 2.35, 0]} m={[2.2, -0.45, 1]} /><Tal k={9} x="Ókei …" fra={5.8} p={SMATT() ? [2.6, -3.15, 0] : [3.7, -1.6, 0]} m={[-1.3, -4.05, 0]} /></>}</>
 }
 
 // 10. Fyrra og seinna svarið hlið við hlið
@@ -197,13 +202,13 @@ export const dagur = () => Math.min(14, Math.max(0, (T.k === 10 ? T.t : 99) - 0.
 const fj = (n: number, i: number, m: number) => Math.min(1, Math.max(0, n * m - i))
 function Braut({ y, s }: { y: number; s: boolean }) {
   const st = useMemo(() => Array.from({ length: 10 }, (_, i) => slembi(i, s ? 11 : 12)), [s])
-  return <group position={[0, y, 0]}><Fig f={(g) => { g.position.z = Z(0.75) }}><Hl g={KUBBUR} c={s ? '#3f6b4c' : '#7a3d4a'} position={[0, 0, -1.6]} scale={[9.6, 3.1, 0.2]} /></Fig>
-    {st.slice(0, 8).map((_, i) => <Fig key={`b${i}`} f={(g, t) => { const u = fj(rit(dagur(), s)[1], i, 8); g.visible = u > 0.02; g.scale.setScalar(0.33 * u); g.position.set(-4 + (i % 4) * 0.85, 0.5 - Math.floor(i / 4) * 1.15 + Math.sin(t * 2 + i) * 0.04, 0) }}><Bfruma /></Fig>)}
-    {st.map((q, i) => <Fig key={`v${i}`} f={(g, t) => { const u = fj(rit(dagur(), s)[0], i, 10); g.visible = u > 0.02; g.scale.setScalar(0.3 * u); g.position.set(1.0 + (i % 5) * 0.7 + (q - 0.5) * 0.2, 0.65 - Math.floor(i / 5) * 1.2 + Math.sin(t * 2.6 + i) * 0.08, 0) }}><Veira svip={() => { const d = dagur(); return s ? (d < 0.9 ? 'hissa' : 'hraedd') : d < 7.5 ? (i % 3 ? 'glott' : 'glad') : d < 8.8 ? 'hissa' : 'hraedd' }} /></Fig>)}
-    {Array.from({ length: 16 }, (_, i) => <Fig key={`m${i}`} f={(g, t) => { const u = fj(rit(dagur(), s)[2], i, 16), x = (t * 0.22 + slembi(i, 20)) % 1; g.visible = u > 0.02; g.scale.setScalar(0.2 * u); g.position.set(-1.2 + x * 5.6, (slembi(i, 21) - 0.5) * 2.3, 0.6 - Z(0.75)); g.rotation.z = -1.5 + Math.sin(t * 2 + i) * 0.3 }}><Motefni /></Fig>)}</group>
+  return <group position={[0, y, 0]}><Fig f={(g) => { g.position.z = Z(0.75); g.scale.x = M() ? 0.7 : 1 }}><Hl g={KUBBUR} c={s ? '#3f6b4c' : '#7a3d4a'} position={[0, 0, -1.6]} scale={[9.6, 3.1, 0.2]} /></Fig>
+    {st.slice(0, 8).map((_, i) => <Fig key={`b${i}`} f={(g, t) => { const u = fj(rit(dagur(), s)[1], i, 8); g.visible = u > 0.02; g.scale.setScalar(0.33 * u); g.position.set(M() ? -2.8 + (i % 4) * 0.72 : -4 + (i % 4) * 0.85, 0.5 - Math.floor(i / 4) * 1.15 + Math.sin(t * 2 + i) * 0.04, 0) }}><Bfruma /></Fig>)}
+    {st.map((q, i) => <Fig key={`v${i}`} f={(g, t) => { const u = fj(rit(dagur(), s)[0], i, 10); g.visible = u > 0.02; g.scale.setScalar(0.3 * u); g.position.set((M() ? 0.45 : 1) + (i % 5) * (M() ? 0.58 : 0.7) + (q - 0.5) * 0.2, 0.65 - Math.floor(i / 5) * 1.2 + Math.sin(t * 2.6 + i) * 0.08, 0) }}><Veira svip={() => { const d = dagur(); return s ? (d < 0.9 ? 'hissa' : 'hraedd') : d < 7.5 ? (i % 3 ? 'glott' : 'glad') : d < 8.8 ? 'hissa' : 'hraedd' }} /></Fig>)}
+    {Array.from({ length: 16 }, (_, i) => <Fig key={`m${i}`} f={(g, t) => { const u = fj(rit(dagur(), s)[2], i, 16), x = (t * 0.22 + slembi(i, 20)) % 1; g.visible = u > 0.02; g.scale.setScalar(0.2 * u); g.position.set(M() ? -0.2 + x * 3 : -1.2 + x * 5.6, (slembi(i, 21) - 0.5) * 2.3, 0.6 - Z(0.75)); g.rotation.z = -1.5 + Math.sin(t * 2 + i) * 0.3 }}><Motefni /></Fig>)}</group>
 }
 export function Aftur({ virk }: S) {
-  return <><Braut y={1.75} s={false} /><Braut y={-1.75} s />{virk && <><Tal k={10} x="Fyrsta skiptið" fl="x" p={[-3.6, 3.35, 0]} /><Tal k={10} x="Annað skiptið, minnið er til" fl="x" p={[-2.8, -0.1, 0]} /><Tal k={10} x="Þú aftur? BLESS." fra={1.6} til={6} p={[2.6, -0.5, 0]} /></>}</>
+  return <><Braut y={1.75} s={false} /><Braut y={-1.75} s />{virk && <><Tal k={10} x="Fyrsta skiptið" fl="x" p={[-3.6, 3.35, 0]} m={[-2.3, 3.4, 0]} /><Tal k={10} x="Annað skiptið, minnið er til" fl="x" p={[-2.8, -0.1, 0]} m={[-1.4, -0.05, 0]} /><Tal k={10} x="Þú aftur? BLESS." fra={1.6} til={6} p={[2.6, -0.5, 0]} m={[1.4, -3.5, 0]} /></>}</>
 }
 
 /** Hvar hver stöð er á stóru teikningunni. */

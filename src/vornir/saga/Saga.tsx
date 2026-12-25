@@ -1,11 +1,11 @@
-import { Suspense, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import type * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { CameraControls } from '@react-three/drei'
 import { H } from '../../components/Smatt'
 import { Mal } from '../../components/Mal'
 import { Leiksvid } from '../../svid/Leiksvid'
-import { useFellt } from '../../svid/Blad'
+import { autt, LAUST, useNytt } from '../../svid/Simi'
 import { Klukkan, rauntimi } from '../../svid/hradi'
 import { Aftur, dagur, Drap, Leit, Mergur, Minni, Eftirlystur, Orvar, Plasma, rit, Skipun, Skolinn, STADIR, T, Taktur, Verkin, type Verk } from './Stodvar'
 import { Ljos, Penni } from './penni'
@@ -48,14 +48,14 @@ const VERK: Record<Verk, [string, string, string]> = {
 }
 
 function Vel({ k }: { k: number }) {
-  const cc = useRef<CameraControls>(null), fyrst = useRef(true), { size } = useThree(), mjo = size.width < 760, fellt = useFellt()
+  const cc = useRef<CameraControls>(null), fyrst = useRef(true), { size } = useThree(), mjo = useNytt()
   useEffect(() => rauntimi(cc.current), [])
   useEffect(() => {
     const [x, y] = STADIR[k], hlutf = size.width / size.height, d0 = SKREF[k].d, d = mjo ? (k ? 10 / (0.573 * hlutf) : d0 * 1.15) : Math.max(d0, k ? 24 / hlutf : 0), h = !fyrst.current
-    void cc.current?.setFocalOffset(mjo ? 0 : -0.1 * d * Math.min(1, hlutf / 1.6), (mjo ? (fellt ? 0.02 : 0.11) : 0) * d, 0, h)
+    void cc.current?.setFocalOffset(mjo ? 0 : -0.1 * d * Math.min(1, hlutf / 1.6), (mjo ? 0.5 - autt(size.height).midja / size.height : 0) * 0.573 * d, 0, h)
     void cc.current?.setLookAt(x + (k ? 0.6 : 0), y + (k ? 0.5 : 0), d, x, y, 0, h)
     fyrst.current = false
-  }, [k, mjo, fellt, size.width, size.height])
+  }, [k, mjo, size.width, size.height])
   return <CameraControls ref={cc} makeDefault minDistance={5} maxDistance={120} smoothTime={0.55} draggingSmoothTime={0.12} minAzimuthAngle={-0.7} maxAzimuthAngle={0.7} minPolarAngle={1} maxPolarAngle={2.1} />
 }
 
@@ -77,6 +77,19 @@ function Samanburdur() {
   return <><p className="talning" ref={p} /><canvas ref={c} style={{ width: '100%', height: 96 }} role="img" aria-label="Magn mótefna: seinna svarið kemur fyrr og verður meira en það fyrra" /><Mal className="smatt">Mótefni í blóði: <b style={{ color: '#ff7a70' }}>fyrsta skiptið</b> og <b style={{ color: '#7fe0b0' }}>annað skiptið</b>. Einfölduð mynd, ekki mæld gildi.</Mal></>
 }
 
+/** Skiptir textanum í stutta búta eins og í bíómynd, alltaf á milli setninga. */
+const butar = (x: string) => x.split(/(?<=[.?!]) (?=\p{Lu})/u).reduce<string[]>((l, s) => { const n = l.length - 1; if (n >= 0 && l[n].length + s.length < 125) l[n] += ` ${s}`; else l.push(s); return l }, [])
+/** Textaspjaldið í síma. Allur textinn sést alltaf, einn bútur í einu, og hæðin helst á meðan flett er. */
+function Simatexti({ children }: { children: ReactNode }) {
+  const el = useRef<HTMLElement>(null)
+  useLayoutEffect(() => {
+    const e = el.current!, b = e.closest('.leiksvid')?.querySelector<HTMLElement>('.botn'), f = () => { LAUST.blad = e.offsetHeight; if (b) LAUST.nedst = b.offsetHeight }, o = new ResizeObserver(f)
+    f(); o.observe(e); if (b) o.observe(b)
+    return () => o.disconnect()
+  }, [])
+  return <section ref={el} className="blad s-blad s-saga" aria-live="polite">{children}</section>
+}
+
 /** Í bíóferðinni sést aðeins stöðin sem sagan er í, og sú síðasta á meðan flogið er burt. */
 function Stod({ n, k, children }: { n: number; k: number; children: ReactNode }) {
   const g = useRef<THREE.Group>(null), sidast = useRef([k, k])
@@ -94,6 +107,11 @@ export default function Saga({ heim, flipar }: { heim: () => void; flipar?: { ti
   const gera = () => { T.a = 0; T.n++; setGert(true); setRangt(null) }
   const velja = (i: number) => { if (k !== 3 || gert) return; if (i === 1) gera(); else setRangt(i) }
   const rod = leid ? LEIDIR[leid].s : [], s = an && k === 5 ? AN : SKREF[k], seinna = gert && !!s.t2, sidast = i === rod.length - 1, bidur = (!!s.hn || k === 3) && !gert
+  // Í síma er textanum flett bút fyrir bút með sama takka og fer í næsta skref.
+  const ny = useNytt(), [bls, setBls] = useState(0), VK = Object.keys(VERK) as Verk[], allt = (seinna ? s.x2 : s.x) ?? '', texti = k ? butar(allt) : [allt], sidur = k === 7 ? VK.length : texti.length + (k === 10 ? 1 : 0), b = k === 7 ? VK.indexOf(v) : Math.min(bls, sidur - 1)
+  useLayoutEffect(() => setBls(0), [k, leid, gert, umf])
+  const verk = (x: Verk) => { T.a = 0; T.n++; setV(x) }, sida = (n: number) => (k === 7 ? verk(VK[n]) : setBls(n)), naesta = () => (sidast ? fara(LEIDIR[leid!].naest) : setI(i + 1))
+  const enn = b < sidur - 1, gerir = !enn && !!s.hn && !gert, leitar = !enn && k === 3 && !gert
   const stodvar = [
     <Mergur virk={k === 1} />, <Skolinn virk={k === 2} />, <Leit virk={k === 3} rangt={rangt} onVelja={velja} />, <Eftirlystur virk={k === 4} />, <Skipun virk={k === 5} an={an && k === 5} />,
     <Plasma virk={k === 6} />, <Verkin virk={k === 7} v={v} />, <Drap virk={k === 8} />, <Minni virk={k === 9} />, <Aftur virk={k === 10} />,
@@ -111,8 +129,21 @@ export default function Saga({ heim, flipar }: { heim: () => void; flipar?: { ti
       <button type="button" onClick={() => (i ? setI(i - 1) : fara(null))}>{i ? 'Til baka' : 'Velja aðra leið'}</button>
       <button type="button" onClick={() => setUmf(umf + 1)}>Spila aftur</button>
     </div>}</>
-  return <div className="saga"><Leiksvid {...(flipar ?? { titill: 'Kórónan', ham: 'saga', hamir: [['saga', '']], onHam: () => {} })} heim={heim} lykill={`${leid}${k}${seinna}${v}`} blad={blad}
-    nidri={leid && <nav className="skrefalina" aria-label="Skref"><button type="button" className="velja" onClick={() => fara(null)}>Velja leið</button>{rod.map((n, j) => <button key={n} type="button" aria-pressed={j === i} aria-label={SKREF[n].t} title={SKREF[n].t} onClick={() => setI(j)}>{j + 1}</button>)}</nav>}>
+  const spila = <button type="button" className="s-aftur" aria-label="Spila aftur" title="Spila aftur" onClick={() => setUmf(umf + 1)}>↻</button>
+  const simablad = <Simatexti>
+    {leid && <div className="s-hlutar" role="img" aria-label={`Skref ${i + 1} af ${rod.length}`}>{rod.map((n, j) => <i key={n} className={j < i ? 'buid' : j === i ? 'nu' : ''} style={j === i ? { '--u': `${((b + 1) / sidur) * 100}%` } as CSSProperties : undefined} />)}</div>}
+    <div className="s-titill"><h2>{seinna ? s.t2 : s.t}</h2>{leid && spila}</div>
+    {k === 7 && <div className="valkostir i-rod" role="group" aria-label="Hvað gera mótefnin?">{VK.map((x) => <button key={x} type="button" aria-pressed={x === v} onClick={() => verk(x)}>{VERK[x][0]}</button>)}</div>}
+    <div className="s-textar" key={`${leid}${k}${seinna}`}>{(k === 7 ? VK.map((x) => VERK[x][1]) : texti).map((x, n, l) => <div key={n} className={n === b ? '' : 'falin'} aria-hidden={n !== b}><Mal>{x} {(k === 7 || n === l.length - 1) && leid && <H b={k === 7 ? VERK[VK[n]][2] : seinna ? s.b2! : s.b} />}</Mal></div>)}
+      {k === 10 && <div className={b === sidur - 1 ? '' : 'falin'} aria-hidden={b !== sidur - 1}><Samanburdur /></div>}</div>
+    {!leid && <><div className="takkar">{(['b', 't', 'allt'] as Leid[]).map((l) => <button key={l} type="button" className="adal" onClick={() => fara(l)}>{LEIDIR[l].n}</button>)}</div>
+      <div className="takkar s-hvad"><h3 className="lidan">Hvað ef …</h3>{(['aftur', 'an'] as Leid[]).map((l) => <button key={l} type="button" onClick={() => fara(l)}>{LEIDIR[l].n}</button>)}<button type="button" aria-pressed={!film} onClick={() => { T.film = !film; setFilm(!film) }}>{film ? 'Sjá sem teikningu' : 'Sjá í þrívídd'}</button></div></>}
+  </Simatexti>
+  const simarod = leid && <nav className="skrefalisti s-rod" aria-label="Fletta sögunni">
+    <button type="button" aria-label={b || i ? 'Til baka' : 'Velja aðra leið'} onClick={() => (b ? sida(b - 1) : i ? setI(i - 1) : fara(null))}>‹</button>
+    <button type="button" className={`s-afram ${leitar ? '' : 'adal'} ${gerir || (!enn && sidast) ? 'langt' : ''}`} onClick={() => (enn ? sida(b + 1) : gerir ? gera() : naesta())}>{gerir ? s.hn : leitar ? 'Sleppa' : !enn && sidast ? TILLAGA[LEIDIR[leid].naest] : 'Áfram'}</button></nav>
+  return <div className="saga"><Leiksvid simablad={simablad} {...(flipar ?? { titill: 'Kórónan', ham: 'saga', hamir: [['saga', '']], onHam: () => {} })} heim={heim} lykill={`${leid}${k}${seinna}${v}`} blad={blad}
+    nidri={ny ? simarod : leid && <nav className="skrefalina" aria-label="Skref"><button type="button" className="velja" onClick={() => fara(null)}>Velja leið</button>{rod.map((n, j) => <button key={n} type="button" aria-pressed={j === i} aria-label={SKREF[n].t} title={SKREF[n].t} onClick={() => setI(j)}>{j + 1}</button>)}</nav>}>
     <Canvas flat dpr={[1, 2]} camera={{ fov: 32, near: 0.1, far: 200, position: [0, -9.2, 88] }} role="img" aria-label={`${s.t}. ${s.x}`}>
       <Klukkan /><Taktur /><color attach="background" args={['#100a18']} /><Ljos /><Penni blek={BLEK} ljos={LJOS} />
       <Suspense fallback={null}>{stodvar.map((x, i) => <Stod key={i} n={i + 1} k={k}>{x}</Stod>)}</Suspense>

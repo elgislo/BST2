@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mjuk, slembi } from '../../svid/Leiksvid'
-import { useFellt } from '../../svid/Blad'
 import { Fig, Hl, KUBBUR, Letur, LJOS, toon } from './form'
-import { AED, aedU, iAed, STADIR, T } from './Stodvar'
+import { autt } from '../../svid/Simi'
+import { AED, aedU, iAed, SMATT, STADIR, T } from './Stodvar'
 
 /** Bíóferðin. Hvert skot er [byrjar, staður myndavélar, horft á, lengd]. Lengd 0 er klipping, annars rennur vélin þangað.
  *  Hnitin eru miðuð við stöðina og fjarlægðin við fov 32. Síðasta skotið sýnir alltaf alla stöðina. */
@@ -22,14 +22,28 @@ const SKOT: Record<number, { t: Skot[]; a?: Skot[]; an?: Skot[] }> = {
   9: { t: [[-2, [2.4, 2.2, 8], [-1.2, 0.2, 0]], [1.2, [-4.8, 0.4, 9.5], [-1, 0, 0], 2], [3.4, [4.8, -1.2, 10], [1.9, -0.5, 0.4], 0], [6.8, [3.4, 1, 15.5], [0.4, 0, 0], 2]] },
   10: { t: [[-2, [-5, -7, 11], [-1.2, -0.4, 0]], [0.8, [4, -6, 15.5], [0, -0.1, 0], 4], [6.5, [-2.5, -2, 17], [0, 0.1, 0], 4]] },
 }
-const FOV = 45, HL = Math.tan((16 * Math.PI) / 180) / Math.tan((FOV * Math.PI) / 360), L = (a: number, b: number, u: number) => a + (b - a) * u
+/** Skotin í síma: [byrjar, rammi sem á að sjást (x0, x1, y0, y1), snúningur, halli, lengd]. Vélin fer eins nálægt og ramminn leyfir í auða svæðinu, svo skotin passa á alla skjái. */
+type Skotm = [number, [number, number, number, number], number, number, number?]
+const SKOTM: Record<number, { t: Skotm[]; a?: Skotm[]; an?: Skotm[] }> = {
+  1: { t: [[-2, [-1.5, 1.9, -1, 2.4], 0.25, -0.15], [0.9, [-3.1, 3.5, -3.8, 2.9], -0.25, -0.08, 2.4], [4, [-3.1, 3.5, -3.8, 2.9], 0.2, 0.08, 6]] },
+  2: { t: [[-2, [-1.8, 4.3, -0.4, 4.6], 0.3, 0.12], [2.15, [-3.6, 0.8, -3.6, 0.4], -0.2, 0, 0], [3.3, [-3.7, 3.7, -4.2, 0.6], 0.12, -0.05, 1.6], [5.2, [-3.7, 3.7, -4.2, 3.6], -0.2, 0.06, 2]] },
+  3: { t: [[-2, [-2.2, 2.2, 0.2, 4.4], 0.3, 0], [1.6, [-3.6, 3.6, -3.1, 3.9], -0.25, -0.05, 1.6], [5, [-3.6, 3.6, -3.1, 3.9], 0.2, 0.05, 8]], a: [[0, [-1.8, 2.6, -2.5, 2.7], 0.35, 0.1, 0.7], [2.6, [-3.4, 3.4, -3.1, 3], -0.18, 0.03, 1.6]] },
+  4: { t: [[-2, [-3.2, 3.2, -1, 3.8], 0.25, 0], [1.5, [-3.2, 1.2, -0.7, 4.4], -0.3, -0.1, 0.6], [3, [-3.2, 3.9, -2.8, 4.4], 0.2, -0.05, 0], [4.2, [-3, 3.4, -4.7, 0.6], -0.1, -0.2, 1.2], [6.4, [-3.4, 3.9, -4.8, 4.5], 0.16, 0.06, 1.8]] },
+  5: { t: [[-2, [-1.8, 1.8, -2.7, 2.2], -0.4, -0.1], [1.4, [-2.2, 3.6, -3, 5], -0.15, 0.04, 2]], a: [[0, [-1.4, 3.7, 0.4, 5.2], -0.25, 0.08, 0], [1.6, [-2.9, 2.9, -2.9, 4.6], 0.2, -0.12, 0], [3.8, [-3.2, 3.7, -3, 5.1], -0.15, 0.03, 1.8]], an: [[0, [-1.9, 3.2, -2.9, 2.2], 0.2, -0.15, 0.8], [2, [-4, 4.6, -4.5, 3.6], -0.1, 0.06, 7]] },
+  6: { t: [[-2, [-2.4, 2.4, -1.4, 3.2], 0.4, -0.2], [0.6, [-2.9, 2.9, -1.4, 3.2], -0.3, -0.15, 2.4], [9, [-3.4, 3.4, -4.3, 3.2], 0.2, 0.04, 0], [10, [-3.4, 3.4, -4.3, 3.2], -0.18, 0.04, 9]] },
+  7: { t: [[-2, [-2.8, 2.8, 0.6, 5], 0.35, -0.1], [0.5, [-2.8, 2.8, 0.4, 4.7], -0.3, 0, 1.9], [2.4, [-2.9, 2.9, -4, 1.4], 0.25, 0.14, 0], [5, [-2.9, 3, -3.8, 4.1], 0.15, 0.04, 2]], a: [[0, [-3, 3, -4, 1.4], 0.25, 0.14, 0.7], [4.2, [-2.9, 3, -3.8, 4.1], 0.15, 0.04, 2]] },
+  8: { t: [[-2, [-4, 0.6, -1.4, 2.8], -0.4, 0.15], [1.4, [-4.3, 3, -2.5, 4.4], -0.15, 0.03, 2.2]], a: [[0, [-4, 2.4, -2.3, 3], -0.3, -0.15, 0.25], [0.75, [-2.4, 2.5, -2.1, 2.8], 0.4, -0.18, 0], [2.4, [-4.3, 2.4, -2.4, 3], -0.35, 0.05, 0], [3.7, [-1.4, 3, -2.2, 1.6], 0.3, -0.12, 1], [6.4, [-4.3, 3, -2.5, 4.4], 0.12, 0.04, 1.8]] },
+  9: { t: [[-2, [-2.3, 2.3, -0.6, 4.2], 0.3, 0.2], [1.2, [-2.7, 2.7, -0.8, 4.4], -0.3, 0.04, 2], [3.4, [-3, 3.2, -4.4, 0.4], 0.25, -0.08, 0], [6.8, [-3.3, 3.3, -4.4, 4.2], 0.15, 0.05, 2]] },
+  10: { t: [[-2, [-3.4, 1, -3.4, 3.6], -0.3, -0.3], [0.8, [-3.5, 3.5, -3.8, 3.8], 0.15, -0.2, 4], [6.5, [-3.5, 3.5, -3.8, 3.8], -0.1, -0.06, 4]] },
+}
+const FOV = 45, HALF = Math.tan((16 * Math.PI) / 180), HL = Math.tan((16 * Math.PI) / 180) / Math.tan((FOV * Math.PI) / 360), L = (a: number, b: number, u: number) => a + (b - a) * u
 const hreyf = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0)
 
 /** Myndavélin. Dregið er til að líta í kringum sig, skrunað til að færa sig nær. */
 export function Ferd() {
-  const { camera, size, gl, set } = useThree(), cam = camera as THREE.PerspectiveCamera, fellt = useFellt()
+  const { camera, size, gl, set } = useThree(), cam = camera as THREE.PerspectiveCamera
   const s = useRef({ n: -1, p0: new THREE.Vector3(), a0: new THREE.Vector3(), f0: 32, p: new THREE.Vector3(), a: new THREE.Vector3(), q: new THREE.Vector3(), r: new THREE.Vector3(), b: 0, lengd: 1, langt: false, az: 0, pol: 0, zoom: 1, y: 0.1, til: false }).current
-  const mjo = size.width < 760, fj = useMemo(() => ({ distance: 15 }), [])
+  const mjo = SMATT(), fj = useMemo(() => ({ distance: 15 }), [])
   useEffect(() => { set({ controls: fj as unknown as THREE.EventDispatcher }); return () => { set({ controls: null }); cam.clearViewOffset(); cam.fov = 32; cam.updateProjectionMatrix() } }, [set, fj, cam])
 
   useEffect(() => {
@@ -48,24 +62,36 @@ export function Ferd() {
     return () => { e.style.touchAction = snerting; e.removeEventListener('pointerdown', nidur); removeEventListener('pointermove', faera); removeEventListener('pointerup', upp); removeEventListener('pointercancel', upp); e.removeEventListener('wheel', hjol) }
   }, [gl, s])
   useFrame(({ clock }, dt) => {
-    const K = T.k, [sx, sy] = STADIR[K], hlutf = size.width / size.height, S = SKOT[K]
+    const K = T.k, [sx, sy] = STADIR[K], hlutf = size.width / size.height, S = SKOT[K], A = autt(size.height)
     if (s.n !== T.n) { s.n = T.n; s.az = s.pol = 0; s.zoom = 1; s.p0.copy(cam.position); s.a0.copy(s.til ? s.a : hreyf.set(cam.position.x, cam.position.y, 0)); s.f0 = cam.fov; s.b = 0; s.langt = s.p0.distanceTo(hreyf.set(sx, sy, 12)) > 11; s.lengd = !s.til ? 0.01 : s.langt ? 1.5 : 0.5 }
     s.b = Math.min(1, s.b + dt / s.lengd)
     const kast = (o: THREE.Vector3, h: THREE.Vector3, p: P, a: P) => {
       h.set(a[0], a[1], a[2]); o.set(p[0], p[1], p[2]).sub(h); const d = o.length(), vitt = mjuk(8, 14, d)
       o.multiplyScalar(HL * (mjo ? L(1.5, 1.16 / hlutf, vitt) : Math.max(1, 1.6 / hlutf)))
     }
+    /** Fjarlægð þar sem w × h einingar fylla auða hlutann af símaskjánum. */
+    const passa = (w: number, h: number, v: number) => (Math.max(w / (0.96 * size.width), h / (0.98 * A.h)) * size.height) / (2 * Math.tan((v * Math.PI) / 360))
+    const kastm = (o: THREE.Vector3, h: THREE.Vector3, [, [x0, x1, y0, y1], az, pol]: Skotm) => {
+      h.set((x0 + x1) / 2, (y0 + y1) / 2, 0.2); o.set(Math.sin(az) * Math.cos(pol), Math.sin(pol), Math.cos(az) * Math.cos(pol)).multiplyScalar(passa(x1 - x0, y1 - y0, FOV) + 0.4)
+    }
     let fov = FOV
     if (!S) { // Yfirlitið yfir alla teikninguna
-      const d = mjo ? 118 : 88, m = Math.sin(clock.elapsedTime * 0.25)
-      s.a.set(sx, sy, 0); s.p.set(m * 14, Math.cos(clock.elapsedTime * 0.2) * 5, d); fov = 32
+      const d = mjo ? passa(20, 14, 32) : 88, m = Math.sin(clock.elapsedTime * 0.25)
+      s.a.set(sx, sy, 0); s.p.set(m * (mjo ? 6 : 14), Math.cos(clock.elapsedTime * 0.2) * 5, d); fov = 32
+      if (mjo) { const h = Math.max(0, 22.5 - (A.h * d * HALF) / size.height); s.a.y = -8.7 + h * Math.cos(clock.elapsedTime * 0.14) } // Rennt niður eftir teikningunni
     } else if (K === 6 && iAed()) { // Inni í æðinni
       const u = aedU(); AED.getPoint(u, s.p); AED.getPoint(Math.min(1, u + 0.07), s.a); s.p.z = s.a.z = -1; s.p.y += 0.06; fov = 82; s.p.sub(s.a)
       s.a.x += sx; s.a.y += sy
     } else {
       const l = T.a >= 0 ? (T.an && S.an) || S.a || S.t : S.t, t = T.a >= 0 && l !== S.t ? T.a : T.t
+      if (mjo) {
+        const q = SKOTM[K], r = l === S.t ? q.t : (T.an && q.an) || q.a || q.t
+        kastm(s.p, s.a, r[0])
+        for (let i = 1; i < r.length && t >= r[i][0]; i++) { const e = r[i][4] ?? 1.5, u = e ? mjuk(r[i][0], r[i][0] + e, t) : 1; kastm(s.q, s.r, r[i]); s.p.lerp(s.q, u); s.a.lerp(s.r, u) }
+      } else {
       kast(s.p, s.a, l[0][1], l[0][2])
       for (let i = 1; i < l.length; i++) { const [t0, p, a, e = 1.5] = l[i]; if (t < t0) break; const u = e ? mjuk(t0, t0 + e, t) : 1; kast(s.q, s.r, p, a); s.p.lerp(s.q, u); s.a.lerp(s.r, u) }
+      }
       // Örlítill handskjálfti, og hnykkur þegar hnífurinn fer inn
       const c = clock.elapsedTime, h = K === 8 && T.a > 0.55 && T.a < 0.95 ? (0.95 - T.a) * 0.5 : 0
       s.p.x += Math.sin(c * 0.7) * 0.07 + Math.sin(c * 91) * h; s.p.y += Math.sin(c * 0.53 + 1) * 0.05 + Math.sin(c * 77) * h
@@ -79,7 +105,7 @@ export function Ferd() {
       s.p.lerpVectors(s.p0, s.p, u); s.p.z += bogi; s.a.lerpVectors(s.a0, s.a, u); fov = L(s.f0, fov, u)
     }
     s.til = true; cam.position.copy(s.p); cam.up.copy(Y); cam.lookAt(s.a); cam.fov = fov
-    s.y += ((mjo ? (fellt ? 0.03 : S ? 0.19 : 0.13) : 0) - s.y) * Math.min(1, dt * 5)
+    s.y += ((mjo ? 0.5 - A.midja / size.height : 0) - s.y) * Math.min(1, dt * 5)
     cam.setViewOffset(size.width, size.height, mjo ? 0 : -0.135 * size.width * Math.min(1, hlutf / 1.6), s.y * size.height, size.width, size.height)
     document.querySelector('.saga')?.classList.toggle('flug', !!S && T.t < 0)
   }, -1)
@@ -138,7 +164,7 @@ function Hillur() {
   return <><instancedMesh ref={m} args={[KUBBUR, undefined, N]} frustumCulled={false} raycast={() => null}><primitive object={toon('#fffffe')} attach="material" /></instancedMesh>{[0, 1, 2, 3, 4, 5].map((h) => <mesh key={h} geometry={KUBBUR} material={toon('#3d2c3c')} position={[0, -5.75 + h * 2.75, -8.3]} scale={[27, 0.2, 2.4]} />)}</>
 }
 /** Skólastofan í hóstarkirtlinum. */
-const Tafla = () => <group position={[4.7, 1.9, -2.6]} rotation-y={-0.3}><Hl g={KUBBUR} c="#8a6243" scale={[4.1, 2.5, 0.14]} /><Hl g={KUBBUR} c="#2c4f43" position={[0, 0, 0.06]} scale={[3.8, 2.2, 0.12]} /><Letur t={'Ekki ráðast á\neigin líkama!'} litur="#e8f0e4" st={1.8} position={[0, 0, 0.16]} /></group>
+const Tafla = () => <group position={SMATT() ? [2.7, 3.1, -2.6] : [4.7, 1.9, -2.6]} scale={SMATT() ? 0.72 : 1} rotation-y={-0.3}><Hl g={KUBBUR} c="#8a6243" scale={[4.1, 2.5, 0.14]} /><Hl g={KUBBUR} c="#2c4f43" position={[0, 0, 0.06]} scale={[3.8, 2.2, 0.12]} /><Letur t={'Ekki ráðast á\neigin líkama!'} litur="#e8f0e4" st={1.8} position={[0, 0, 0.16]} /></group>
 export function Umhverfi({ k }: { k: number }) {
   const s = SVID[k], e = useMemo(() => hvelefni(s.a, s.b), [s])
   useEffect(() => () => e.dispose(), [e])

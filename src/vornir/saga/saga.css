@@ -8,3 +8,23 @@
 /* Svartar rendur eins og í bíómynd á meðan flogið er á milli stöðva. Þær liggja undir hnöppunum. */
 .saga .svidsmynd::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(#000, #000) top / 100% 0 no-repeat, linear-gradient(#000, #000) bottom / 100% 0 no-repeat; transition: background-size .45s cubic-bezier(.3, 0, .2, 1); }
 .saga.flug .svidsmynd::before { background-size: 100% 8vh; }
+/* Síminn: textinn er eins og í bíómynd, bútur í einu og aldrei klipptur, og ein takkaröð neðst. */
+@media (max-width: 760px) {
+  .saga.flug .svidsmynd::before { background-size: 100% 0; }
+  .saga .leiksvid.s-ny .blad.s-saga { padding: 12px 16px; gap: 8px; }
+  .s-hlutar { display: flex; gap: 4px; } .s-hlutar i { flex: 1; height: 3px; border-radius: 3px; background: linear-gradient(#ffb3a0, #ffb3a0) 0 / 0 100% no-repeat rgba(255,225,215,.22); transition: background-size .3s; } .s-hlutar .buid { background-size: 100% 100%; } .s-hlutar .nu { background-size: var(--u) 100%; }
+  .s-titill { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; } .saga .leiksvid.s-ny .s-titill h2 { margin: 0; font-size: 20px; line-height: 1.15; }
+  .saga .leiksvid.s-ny .s-aftur { flex: none; width: 40px; min-height: 40px; padding: 0; font-size: 20px; line-height: 1; }
+  .s-textar { display: grid; } .s-textar > div { grid-area: 1 / 1; min-width: 0; display: grid; gap: 6px; align-content: start; } .s-textar > .falin { visibility: hidden; } .saga .s-textar .meginmal { margin: 0; font-size: 17px; line-height: 1.42; }
+  .s-textar canvas { height: 64px !important; }
+  .saga .leiksvid.s-ny .botn { grid-template-columns: auto minmax(0, 1fr); }
+  .saga .leiksvid.s-ny .s-rod { display: flex; gap: 8px; padding-right: 10px; overflow: visible; mask-image: none; }
+  .saga .leiksvid.s-ny .s-rod button { flex: none; width: 48px; min-height: 48px; padding: 0; border-radius: 99px; text-align: center; font-size: 24px; line-height: 1; }
+  .saga .leiksvid.s-ny .s-rod .s-afram { flex: 1; width: auto; padding: 4px 14px; font-size: 16px; font-weight: 700; line-height: 1.15; white-space: normal; } .saga .leiksvid.s-ny .s-rod .adal { background: #e8463f; border-color: #e8463f; color: #fff; }
+  .saga .svidsmynd .merki.tal { font-size: 15px; padding: 6px 11px; border-width: 2px; }
+}
+@media (max-width: 760px) {
+  .saga .leiksvid.s-ny .s-rod .langt { font-size: 14px; } .saga .leiksvid.s-ny .botn:has(> .s-rod) .s-synitakki { padding: 6px 10px; font-size: 14px; }
+  .saga .leiksvid.s-ny .s-saga .takkar { gap: 6px; } .saga .leiksvid.s-ny .s-saga .takkar .adal { flex: 1; min-height: 46px; padding: 6px 8px; white-space: nowrap; }
+  .saga .leiksvid.s-ny .s-hvad { align-items: center; } .s-hvad h3 { width: 100%; margin: 4px 0 0; } .saga .leiksvid.s-ny .s-hvad button { padding: 6px 12px; font-size: 14px; }
+}

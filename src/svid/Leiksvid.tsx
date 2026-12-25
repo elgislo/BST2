@@ -13,7 +13,8 @@ export type V3 = [number, number, number]
 export interface Horn { fra: V3; a: V3 }
 
 /** Rammi utan um kafla: titill, texti til vinstri, sýnir neðst. Enginn skrunvegur. */
-export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, blad, lykill, stillingar, nidri, children }: {
+export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, blad, lykill, stillingar, nidri, simablad, children }: {
+  /** Eigið spjald kaflans í síma, í stað línunnar sem má draga upp. */ simablad?: ReactNode
   titill: string; heim: () => void; hamir: [T, string][]; ham: T; onHam: (h: T) => void; blad: ReactNode; lykill: string; stillingar?: ReactNode; nidri?: ReactNode; children: ReactNode
 }) {
   const [inn, setInn] = useState(false), rot = useRef<HTMLDivElement>(null)
@@ -31,7 +32,7 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
       <div className={`svidsmynd ${inn ? 'inn' : ''}`}>{children}</div>
       <Hledsla /><Hradastilling stutt={ny} />{ny && <Simastillingar />}
       <header className="topp"><button type="button" onClick={heim}><span aria-hidden="true">←</span> Líkaminn</button><h1 className={titill.length > 9 ? 'langt' : ''}>{titill}</h1></header>
-      <Spjald lykill={lykill} prof={hamir.find(([h]) => h === ham)?.[1] === 'Prófa mig'}>{blad}</Spjald>
+      {ny && simablad ? simablad : <Spjald lykill={lykill} prof={hamir.find(([h]) => h === ham)?.[1] === 'Prófa mig'}>{blad}</Spjald>}
       <Kastljos lykill={`${ham} ${lykill}`} />
       {stillingar && <aside className="stillingar">{stillingar}</aside>}
       <footer className="botn">
