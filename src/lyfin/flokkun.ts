@@ -53,7 +53,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
   ondun: [['Astmi', ['salbutamol', 'budesonid', 'montelukast', 'tiotropium']], ['Langvinn lungnateppa', ['tiotropium', 'budesonid', 'salbutamol']], ['Ofnæmi', ['loratadin', 'cetirizin', 'adrenalin', 'prednisolon', 'montelukast']], ['Kvef', ['guaifenesin', 'xylometazolin', 'nyquil']]],
   syking: [['Bakteríur', ['amoxicillin', 'doxycyklin', 'azitromycin', 'ciprofloxacin', 'berklalyf']], ['Veirur', ['aciclovir', 'oseltamivir', 'dolutegravir', 'tenofovir', 'sofosbuvir', 'nirmatrelvir']], ['Sveppir og sníkjudýr', ['flukonazol', 'ivermektin', 'artemeter']]],
   hud: [['Þrymlabólur', ['isotretinoin', 'doxycyklin']], ['Skalli', ['finasterid']]],
-  krabbi: [['Hormónalyf', ['tamoxifen']], ['Markviss lyf', ['imatinib']], ['Frumudrepandi lyf', ['krabbalyf']], ['Mótefni', ['rituximab', 'trastuzumab']]],
+  krabbi: [['Hormónalyf', ['tamoxifen']], ['Markviss lyf', ['imatinib']], ['Frumudrepandi lyf', ['krabbalyf']], ['Mótefni', ['rituximab', 'trastuzumab', 'pembrolizumab']]],
 }
 
 export interface Hilla { n: string; lyf: Lyfjagogn[] }

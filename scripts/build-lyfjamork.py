@@ -913,3 +913,16 @@ if vill('trastuzumab'):
         P = X(Q) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2), 'endi', P[-8:].mean(0).round(2)); yfirbord(n, Q, v, h=1.2)
     print('CH1', [(X([a for a in f(kj(A, c))])[-8:].mean(0) * S).round(2) for c in 'CD'], 'hjarir', [(X(h(kj(U, c)))[:8].mean(0) * S).round(2) for c in 'AB'], 'HER3', (X(f(kj(A, 'A')))[-8:].mean(0) * S).round(2))
     vista(os.path.abspath('likon/mark-trastuzumab.glb'))
+if vill('pembrolizumab'):
+    # T-frumuviðtaki með CD3 og MHC-sameind með bút úr sortuæxli (7PHR, lega úr OPM). PD-1 og PD-L1 (4ZQK, allur utanfrumuhluti PD-L1 úr 3BIK): rót PD-1 í núllpunkti og PD-L1 upp. Allt mótefnið (5DK3) lagt á PD-1 eftir 5GGS.
+    A = [a for a in upp(lesa('opm_7phr.pdb')) if a[5]]; P = lambda f: [a for a in lesa(f) if a[5]]; kj = lambda B, c: [a for a in B if a[2] in c]; ca = lambda B: {int(a[3]): np.array(a[6]) for a in B if a[0] == 'CA'}
+    def ofan(B, p, q):
+        u, v = ca(p), ca(q); n = ok = sorted(set(u) & set(v))
+        for _ in range(6): R, t = kabsch(np.array([u[k] for k in ok]), np.array([v[k] for k in ok])); e = {k: np.linalg.norm(u[k] @ R + t - v[k]) for k in n}; ok = [k for k in n if e[k] < 3]
+        print('OFAN', len(ok), 'af', len(n), round(float(np.mean([e[k] for k in ok])), 2)); return med(B, X(B) @ R + t)
+    Z, G, M = P('4ZQK.cif'), P('5GGS.cif'), P('5DK3.cif'); L3 = kj(P('3BIK.cif'), 'A'); L3 = ofan(L3, L3, kj(Z, 'A')); p1 = kj(Z, 'B'); r = X(p1)[-8:].mean(0); u = snid(X(L3)[-8:].mean(0) - r); x = X(L3).mean(0) - X(p1).mean(0); x = -snid(x - u * (x @ u)); B3 = np.stack([x, u, np.cross(x, u)], 1); f = lambda Q: med(Q, (X(Q) - r) @ B3)
+    H = ofan(kj(G, 'ABZ'), kj(G, 'Z'), p1); lag = lambda B: [a for a in B if int(a[3]) < 118]; W = f(ofan(M, lag(kj(M, 'G')), lag(kj(H, 'A')))); arm = lambda a: a[2] in 'AF' or int(a[3]) < 221
+    m = X(kj(A, 'AB')).mean(0) * np.array([1, 0, 1]); T = med(A, X(A) - m); hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    for n, Q, v in [('tcr', kj(T, 'AB'), 8000), ('cd3', kj(T, 'CDEZez'), 9000), ('mhc', kj(T, 'HL'), 7000), ('pep', kj(T, 'P'), 1500), ('pd1', f(p1), 3500), ('pdl1', f(L3), 5000), ('armar', [a for a in W if arm(a)], 12000), ('fc', [a for a in W if not arm(a)], 7000), ('mhcs', kj(T, 'HL'), 420)]:
+        q = X(Q) * S; print('NET', n, q.min(0).round(2), q.max(0).round(2), 'midja', q.mean(0).round(2), 'endi', q[-8:].mean(0).round(2)); yfirbord(n, Q, v, h=1.2 if n != 'pep' else 0.7)
+    print('MHC-rot', (X([a for a in T if a[2] == 'H'])[-8:].mean(0) * S).round(2), 'PDL1-rot', (X(f(L3))[-8:].mean(0) * S).round(2)); vista(os.path.abspath('likon/mark-pembrolizumab.glb'))
