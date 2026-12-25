@@ -7,8 +7,8 @@ const HOFUD: P3 = [0.1, 7.5, 0.4], HJ: P3 = [0.25, 3.8, 0.6], LI: P3 = [-0.8, 2.
 const AN = 'Án áfengis', NU = 'Áfengi í blóði', LANGT = 'Eftir langa notkun'
 
 /* ---------- Sameiginlegt ---------- */
-const ferd = (magi: string, b?: string, r?: string[]): Stod[] => [
-  { id: 'magi', n: 'Magi', h: 'Upptakan byrjar strax', x: `${magi} Ensím í magaveggnum brýtur svolítið niður. Það er minna virkt í konum, svo meira áfengi kemst í blóð þeirra.`, b: b ?? '476', r: [...(r ?? []), 'bafme', 'bafgf'], vegur: 'magaaed', fra: 'virkt', til: 'virkt', lif: ['magi'] },
+const FERD: Stod[] = [
+  { id: 'magi', n: 'Magi', h: 'Upptakan byrjar strax', x: 'Hluti áfengisins fer í blóðið þegar í maganum. Ensím í magaveggnum brýtur svolítið niður. Það er minna virkt í konum, svo meira áfengi kemst í blóð þeirra.', b: '476', r: ['bafme', 'bafgf'], vegur: 'magaaed', fra: 'virkt', til: 'virkt', lif: ['magi'] },
   { id: 'tharmar', n: 'Smáþarmar', h: 'Hér fer mest í gegn', x: 'Smáþarmarnir eru miklu stærri flötur en maginn, svo áfengið kemst hratt í blóðið þegar það er komið þangað. Matur í maga, sérstaklega feitur, heldur því lengur í maganum og hægir á upptökunni.', b: '476', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: ['skeifugorn', 'asgorn', 'dausgorn'] },
   { ...hjarta(), h: 'Út um allan líkamann', x: 'Áfengið leysist bæði í vatni og fitu. Það berst með blóðinu í öll líffæri.', b: '245, 367' },
   { id: 'heili', n: 'Heili', h: 'Þröskuldurinn stoppar það ekki', x: 'Blóð-heila-þröskuldurinn hleypir fituleysanlegum efnum í gegn. Áfengi er eitt þeirra.', b: '245', vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
@@ -46,13 +46,14 @@ const ADH: Ahrif = { id: 'nyru', n: 'Nýru', p: [-0.75, 1.8, 0], hl: -90, lif: [
 const TAKTUR: Ahrif = { id: 'hjarta', n: 'Hjarta', p: HJ, hl: 90, lif: ['hjarta'], m: 'Taktur getur truflast', an: { h: 'Rólegur taktur', x: 'Hjartað slær á eigin takti.', b: '359, 360' }, med: { h: 'Hjartað getur farið úr takti', x: 'Áfengi getur valdið hjartsláttartruflunum. Gáttatif eftir mikla drykkju á skömmum tíma sést líka hjá fólki með heilbrigt hjarta.', b: '365', r: ['aftakt'] } }
 const HUD: Ahrif = { id: 'hud', n: 'Húð', p: [-0.7, 4.7, 0.6], hl: -90, sv: 'blettur', m: 'Hlý húð en líkaminn kólnar', an: { h: 'Húðin geymir hitann', x: 'Í kulda þrengjast æðar í húðinni og hitinn helst inni.', b: '494' }, med: { h: 'Hlýjan er blekking', x: 'Æðar í húðinni víkka og manneskjunni hlýnar. Um leið tapar líkaminn hita. Þess vegna getur fólk ofkælst úti, sérstaklega ef það sofnar.', b: '495', r: ['bafrd', 'bafgg'] } }
 const magi = (h: string, x: string, r?: string[], b?: string): Ahrif => ({ id: 'magi', n: 'Magi', p: MA, hl: 90, lif: ['magi'], m: h, an: { h: 'Slímið ver magann', x: 'Slímlag ver frumurnar fyrir sýrunni í maganum.', b: '467' }, med: { h, x, r, b } })
+const SYRA = magi('Meiri magasýra', 'Bjór og vín örva losun magasýru. Efni úr gerjuninni valda því, ekki etanólið. Áfengi slakar líka á hringvöðvanum við vélindað svo sýran kemst upp.', ['afsyra'], '462')
 const LANGTIMA: Ahrif[] = [
   { id: 'lifur', n: 'Lifur', p: LI, hl: -90, lif: ['lifur'], m: 'Fitulifur, bólga og ör', med: { h: 'Lifrin tekur mesta höggið', x: 'Áfengi getur valdið lifrarbólgu og skorpulifur. Skorpulifur er líka stór hluti af orsökum lifrarkrabbameins.', b: '63, 483' } },
   { id: 'heili', n: 'Heili', p: HOFUD, hl: 90, lif: ['heili'], m: 'Minna rúmmál', med: { h: 'Heilinn rýrnar', x: 'Í mælingum á tæplega 37.000 manns var heilinn minni eftir því sem fólk drakk meira. Munurinn sást þegar við einn til tvo áfengisskammta á dag. Slík rannsókn sýnir tengsl en sannar ekki orsök.', r: ['afheili'] } },
   { id: 'brjost', n: 'Brjóst', p: [0.75, 3.7, 1], hl: 90, sv: 'blettur', blettur: 0.25, m: 'Brjóstakrabbamein', med: { h: 'Líka hjá þeim sem drekka lítið', x: 'Áfengi er áhættuþáttur brjóstakrabbameins. Hluti krabbameina af völdum áfengis kemur fram við litla eða hóflega drykkju.', b: '560', r: ['afkrabb'] } },
   { id: 'velinda', n: 'Vélinda', p: [0.05, 4.7, 0.2], hl: -90, lif: ['velinda'], m: 'Krabbamein í vélinda', med: { h: 'Flest tilfellin eru hér', x: 'Af öllum krabbameinum sem rekja má til áfengis eru flest í vélinda, næst í lifur og svo í brjóstum.', r: ['afkrabb'] } },
   { id: 'bris', n: 'Bris', p: [0.35, 2.25, 0.4], hl: 90, lif: ['bris'], m: 'Brisbólga', med: { h: 'Brisið meltir sjálft sig', x: 'Áfengi er meðal helstu orsaka brisbólgu, bæði bráðrar og langvinnrar. Meltingarensím virkjast þá of snemma, inni í brisinu sjálfu. Mikil drykkja tengist líka krabbameini í brisi.', b: '467', r: ['afbris'] } },
-  { id: 'hjarta', n: 'Hjarta og æðar', p: [0.15, 4.4, 0.5], hl: 90, lif: ['hjarta'], m: 'Hærri blóðþrýstingur', med: { h: 'Verndin var líklega ekki til', x: 'Lengi var talið að hófleg drykkja verndaði hjartað. Fólk sem drekkur minna vegna arfgerðar er með lægri blóðþrýsting og fær sjaldnar kransæðasjúkdóm. Það bendir til að minna áfengi sé betra. Kennslubækur í lyfjafræði nefna þó enn verndina.', r: ['afhj', 'bafrd'] } },
+  { id: 'hjarta', n: 'Hjarta og æðar', p: [0.15, 4.4, 0.5], hl: 90, lif: ['hjarta'], m: 'Hærri blóðþrýstingur', med: { h: 'Verndin var líklega ekki til', x: 'Lengi var talið að hófleg drykkja verndaði hjartað. Fólk sem drekkur minna vegna arfgerðar er með lægri blóðþrýsting og fær sjaldnar kransæðasjúkdóm. Það bendir til að minna áfengi sé betra, líka þegar það er rauðvín. Kennslubækur í lyfjafræði nefna þó enn verndina.', r: ['afhj', 'bafrd'] } },
   { id: 'vodvi', n: 'Hjartavöðvi', p: [0.1, 3.4, 0.7], hl: -90, lif: ['hjarta'], m: 'Hjartað slappast', med: { h: 'Hjartavöðvinn veikist', x: 'Mikil drykkja í langan tíma getur veikt hjartavöðvann svo hann dæli verr. Það endar í hjartabilun ef haldið er áfram. Horfurnar batna mikið ef fólk hættir að drekka.', r: ['bafrd', 'bafgg'] } },
   { id: 'bein', n: 'Bein', p: [-0.9, -0.2, 0.1], hl: -90, lif: ['beinmergur'], m: 'Beinþynning', med: { h: 'Beinin missa styrk', x: 'Meira en tveir drykkir á dag eru meðal áhættuþátta beinþynningar.', b: '151' } },
   { id: 'fostur', n: 'Fóstur', p: [0.05, 0.85, 0.7], hl: 90, sv: 'blettur', blettur: 0.25, m: 'Varanlegur skaði á fóstri', med: { h: 'Fer beint yfir fylgjuna', x: 'Áfengi á meðgöngu getur valdið vansköpun, vaxtarskerðingu og skaða á heila. Engin örugg mörk eru þekkt.', b: '571, 583', r: ['affasd'] } },
@@ -73,31 +74,31 @@ const TOLUR: Vara['tolur'] = [
 /* ---------- Vörurnar ---------- */
 const bjor: Vara = {
   id: 'bjor', n: 'Bjór',
-  ferd: ferd('Hluti áfengisins fer í blóðið þegar í maganum. Bjór örvar líka losun magasýru, ólíkt sterku áfengi.', '476', ['afsyra']),
+  ferd: FERD,
   skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKI, HRADI, BODIN, MINNID, NIDURBROT,
     { t: 'Stóra táin', g: 'sena', sena: 'tain', lykill: [['#ffe9a8', 'Þvagsýra'], ['#cfd8ff', 'Hvít blóðkorn']], smatt: 'Allt áfengi eykur hættuna en bjór mest. Rannsóknirnar sýna tengsl. Stærð kristallanna er ýkt.', st: [
       { n: AN, h: 'Þvagsýran er uppleyst', x: 'Þvagsýra verður til þegar líkaminn brýtur niður kjarnsýrur. Hún er uppleyst í blóðinu og nýrun skila henni út.', b: '505' },
       { n: 'Eftir bjór', h: 'Púrín bætast við', x: 'Í bjór eru púrín sem breytast í þvagsýru. Í lítilli tilraun hækkaði þvagsýran meira eftir venjulegan maltdrykk en eftir sama drykk án púrína.', r: ['afpurin'] },
       { n: 'Þvagsýrugigt', h: 'Nálar í liðnum', x: 'Þvagsýran fellur út sem oddhvassir kristallar. Ónæmiskerfið ræðst á þá og liðurinn verður rauður, heitur og mjög sár. Af öllum drykkjum tengdist bjór þessu sterkast.', r: ['afgigt', 'afgigtb'] }] },
     LIFRIN, ...LOK],
-  ahrif: [HEILI, LITLI, magi('Meiri magasýra', 'Bjór og vín örva losun magasýru. Efni úr gerjuninni valda því, ekki etanólið. Áfengi slakar líka á hringvöðvanum við vélindað svo sýran kemst upp.', ['afsyra'], '462'), ADH, HUD, TAKTUR],
+  ahrif: [HEILI, LITLI, SYRA, ADH, HUD, TAKTUR],
   langt: LANGTIMA, brad: BRAD, tolur: TOLUR,
 }
 const raudvin: Vara = {
   id: 'raudvin', n: 'Rauðvín',
-  ferd: ferd('Hluti áfengisins fer í blóðið þegar í maganum. Vín örvar líka losun magasýru, eins og bjór.', '476', ['afsyra']),
+  ferd: FERD,
   skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKI, HRADI, BODIN, MINNID, NIDURBROT,
     { t: 'Höfuðverkurinn', g: 'sena', sena: 'nidurbrotVin', lykill: [['#c79bff', 'Etanól'], ['#ff5548', 'Asetaldehýð'], ['#7ee0a0', 'Asetat'], ['#8a3fd0', 'Kversetín']], smatt: 'Þetta er tilgáta frá 2023. Hún byggir á ensími í tilraunaglasi og hefur ekki verið prófuð á fólki.', st: [
       { n: 'Hvítvín', h: 'Asetaldehýðið hverfur jafnóðum', x: 'Í hvítvíni er lítið af kversetíni, efni úr hýði vínberjanna. Seinna ensímið nær þá að hreinsa asetaldehýðið burt.', r: ['afhofud'] },
       { n: 'Rauðvín: tilgátan', h: 'Kversetín hægir á ensíminu', x: 'Rauðvín er gerjað með hýðinu og í því er um tíu sinnum meira af kversetíni og skyldum efnum. Lifrin breytir kversetíni í efni sem hindraði ALDH2 í tilraunaglasi. Þá gæti asetaldehýð safnast upp og valdið höfuðverk og roða.', r: ['afhofud'] }] },
     LIFRIN, ...LOK],
-  ahrif: [HEILI, { id: 'hofud', n: 'Höfuðverkur', p: [-0.35, 7.1, 0.5], hl: -90, lif: ['heili'], sv: 'aedar', m: 'Höfuðverkur hjá sumum', med: { h: 'Rauðvín kveikir oftar höfuðverk', x: 'Hjá sumum kemur höfuðverkur af rauðvíni en ekki af hvítvíni eða freyðivíni. Í rannsóknum átti það við um innan við 30% þátttakenda. Ástæðan er ekki þekkt. Helst er bent á flavonóíð úr hýði vínberjanna, og kversetín er eitt þeirra.', r: ['afvin', 'afhofud'] } }, LITLI, magi('Meiri magasýra', 'Vín örvar losun magasýru, líka hjá heilbrigðum. Áfengi slakar á hringvöðvanum við vélindað svo sýran kemst upp.', ['afsyra'], '462'), ADH, HUD, TAKTUR],
-  langt: [...LANGTIMA.filter((a) => a.id !== 'hjarta'), { id: 'hjarta', n: 'Hjarta og æðar', p: [0.15, 4.4, 0.5], hl: 90, lif: ['hjarta'], m: 'Rauðvín ver ekki hjartað', med: { h: 'Sagan um holla rauðvínið', x: 'Efnin úr hýðinu breyta ekki því sem etanólið gerir. Fólk sem drekkur minna vegna arfgerðar er með lægri blóðþrýsting og fær sjaldnar kransæðasjúkdóm, líka þótt það drekki hóflega.', r: ['afhj'] } }],
+  ahrif: [HEILI, { id: 'hofud', n: 'Höfuðverkur', p: [-0.35, 7.1, 0.5], hl: -90, lif: ['heili'], sv: 'aedar', m: 'Höfuðverkur hjá sumum', med: { h: 'Rauðvín kveikir oftar höfuðverk', x: 'Hjá sumum kemur höfuðverkur af rauðvíni en ekki af hvítvíni eða freyðivíni. Í rannsóknum átti það við um innan við 30% þátttakenda. Ástæðan er ekki þekkt. Helst er bent á flavonóíð úr hýði vínberjanna, og kversetín er eitt þeirra.', r: ['afvin', 'afhofud'] } }, LITLI, SYRA, ADH, HUD, TAKTUR],
+  langt: LANGTIMA,
   brad: BRAD, tolur: TOLUR,
 }
 const sterkt: Vara = {
   id: 'sterkt', n: 'Sterkt',
-  ferd: ferd('Hluti áfengisins fer í blóðið þegar í maganum. Sterkt áfengi er þéttara og ertir slímhúðina meira.', '476', ['afrotta']),
+  ferd: FERD,
   skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKI, HRADI, BODIN, MINNID, NIDURBROT,
     { t: 'Maginn', g: 'sena', sena: 'maginn', lykill: [['#c79bff', 'Etanól'], ['#d8362f', 'Rauð blóðkorn']], smatt: 'Áhrif 40% áfengis á blóðflæði voru mæld í rottum. Sárið er teiknað eftir lýsingu og er stækkað.', st: [
       { n: AN, h: 'Slím ver veggina', x: 'Magasýran er mjög sterk. Slímlag og ört blóðflæði verja frumurnar fyrir henni.', b: '467, 482' },

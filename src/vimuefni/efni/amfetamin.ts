@@ -6,15 +6,15 @@ type P3 = [number, number, number]
 const HOFUD: P3 = [0.1, 7.5, 0.4], HJ: P3 = [0.25, 3.8, 0.6], MUNN: P3 = [0.05, 6.15, 1.2]
 
 /* ---------- Sameiginlegt ---------- */
-const ferd = (heili: string, lengd: string, r: string[]): Stod[] => [
+const FERD: Stod[] = [
   { ...hjarta(), x: 'Efnið er fituleysanlegt og berst með blóðinu í öll líffæri. Hjartað finnur fyrir því um leið og heilinn.', b: '367' },
-  { id: 'heili', n: 'Heili', h: 'Auðveldlega í heilann', x: heili, b: '245', r, vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
-  { id: 'lifur', n: 'Lifur', h: 'Hægt niðurbrot', x: lengd, b: '470', r: ['amklin', 'bamfko', 'bamfgf'], vegur: 'lifurslag', fra: 'virkt', til: 'ovirkt', hlut: 0.5, lif: ['lifur'] },
+  { id: 'heili', n: 'Heili', h: 'Auðveldlega í heilann', x: 'Fituleysanleg efni komast yfir blóð-heila-þröskuldinn og þessi eru meðal þeirra. Metamfetamín nær hámarki í heilanum á um níu mínútum og situr lengi eftir, ólíkt kókaíni.', b: '245', r: ['ampet'], vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
+  { id: 'lifur', n: 'Lifur', h: 'Hægt niðurbrot', x: 'Lifrin brýtur hluta efnisins niður en hitt fer óbreytt út með þvagi. Um 10 til 12 klukkutíma tekur að helminga magnið í líkamanum. Áhrifin vara því miklu lengur en af kókaíni.', b: '470', r: ['amklin', 'bamfko', 'bamfgf'], vegur: 'lifurslag', fra: 'virkt', til: 'ovirkt', hlut: 0.5, lif: ['lifur'] },
   { id: 'nyru', n: 'Út aftur', h: 'Út með þvagi', x: 'Nýrun skila efninu og niðurbrotsefnum þess smám saman út með þvagi.', b: '505', vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
 ]
-const ferjan = (smatt: string): Skref => ({ t: 'Ferjan', g: 'mark', lykill: [['#ff9ad0', 'Dópamín'], ['#ffd24a', 'Metamfetamín']], smatt, st: [
+const FERJAN: Skref = { t: 'Ferjan', g: 'mark', lykill: [['#ff9ad0', 'Dópamín'], ['#ffd24a', 'Metamfetamín']], smatt: 'Raunveruleg bygging dópamínferju úr ávaxtaflugu með metamfetamíni, skorin í tvennt. Amfetamín sest í sama vasa og ferjan í mönnum er náskyld. Ferð dópamínsins er einfölduð. Dexamfetamín er líka notað sem lyf við ADHD undir eftirliti læknis.', st: [
   { n: AN, h: 'Ferjan hreinsar upp', x: 'Þegar taugafruma hefur sent boð með dópamíni sýgur ferjan það aftur inn. Þannig tekur boðið enda.', b: '234', r: ['ambygg'] },
-  { n: VIMA, h: 'Þykist vera dópamín', x: 'Efnið líkist dópamíni og sest í sama vasa. Dópamín kemst þá ekki að. Kókaín stíflar ferjuna en amfetamín ferðast með henni inn í taugaendann.', r: ['ambygg', 'amferja'] }] })
+  { n: VIMA, h: 'Þykist vera dópamín', x: 'Efnið líkist dópamíni og sest í sama vasa. Dópamín kemst þá ekki að. Kókaín stíflar ferjuna en amfetamín ferðast með henni inn í taugaendann.', r: ['ambygg', 'amferja'] }] }
 const TAUGAENDI: Skref = { t: 'Fíknin', g: 'sena', sena: 'losun', lykill: [['#ff9ad0', 'Dópamín'], ['#b6ff4a', 'Amfetamín'], ['#5f8ee0', 'Dópamínferja']], smatt: 'Skýringarmynd. Fjöldi ferja og sameinda er einfaldaður. Hvort taugafrumurnar sjálfar deyja í fólki er ekki sannað.', st: [
   { n: AN, h: 'Eitt boð í einu', x: 'Dópamín er geymt í blöðrum. Þegar boð kemur losnar smágusa og ferjurnar sjúga hana aftur inn.', b: '234' },
   { n: VIMA, h: 'Dælan gengur öfugt', x: 'Efnið tæmir blöðrurnar inni í taugaendanum. Ferjurnar snúast við og dæla dópamíni út, líka þegar engin boð koma. Það er víman.', r: ['amferja', 'amvmat'] },
@@ -65,14 +65,14 @@ const TOLUR: Vara['tolur'] = [
 /* ---------- Vörurnar ---------- */
 const amf: Vara = {
   id: 'amfetamin', n: 'Amfetamín',
-  ferd: ferd('Fituleysanleg efni komast yfir blóð-heila-þröskuldinn. Amfetamín er eitt þeirra.', 'Lifrin brýtur hluta efnisins niður en hitt fer óbreytt út með þvagi. Um 12 klukkutíma tekur að helminga magnið, svo áhrifin vara lengi.', []),
-  skref: [{ t: 'Ferðin', g: 'ferd' }, ferjan('Dópamínferja úr ávaxtaflugu með metamfetamíni, skorin í tvennt. Amfetamín sest í sama vasa. Dexamfetamín er líka notað sem lyf við ADHD undir eftirliti læknis.'), TAUGAENDI, HITINN, HJARTAD, ...LOK],
+  ferd: FERD,
+  skref: [{ t: 'Ferðin', g: 'ferd' }, FERJAN, TAUGAENDI, HITINN, HJARTAD, ...LOK],
   ahrif: AHRIF, langt: LANGTIMA, brad: BRAD, tolur: TOLUR,
 }
 const met: Vara = {
   id: 'metamfetamin', n: 'Metamfetamín',
-  ferd: ferd('Metamfetamín nær hámarki í heilanum á um níu mínútum. Kókaín fer hratt út aftur en metamfetamín situr lengi eftir og dreifist um allan heilann.', 'Um 10 til 12 klukkutíma tekur að helminga magnið í líkamanum. Áhrifin vara því miklu lengur en af kókaíni.', ['ampet']),
-  skref: [{ t: 'Ferðin', g: 'ferd' }, ferjan('Raunveruleg bygging dópamínferju úr ávaxtaflugu með metamfetamíni, skorin í tvennt. Ferjan í mönnum er náskyld. Ferð dópamínsins er einfölduð.'), TAUGAENDI, HITINN, HJARTAD, TENNURNAR, ...LOK],
+  ferd: FERD,
+  skref: [{ t: 'Ferðin', g: 'ferd' }, FERJAN, TAUGAENDI, HITINN, HJARTAD, TENNURNAR, ...LOK],
   ahrif: AHRIF, langt: LANGTIMA, brad: BRAD, tolur: TOLUR,
 }
 

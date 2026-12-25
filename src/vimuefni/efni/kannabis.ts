@@ -62,7 +62,7 @@ const langt = (reykt: boolean): Ahrif[] => [
 const SPICE: Ahrif = { id: 'spice', n: 'Gerviefni', p: [0.12, 6.95, 0.1], hl: 90, lif: ['heili'], m: 'Krampar eða meðvitundarleysi', med: { h: 'Gervikannabis er annað efni', x: 'THC kveikir aðeins að hluta á CB1-viðtakanum en mörg gerviefni gera það miklu sterkar. Efni eins og spice geta valdið krömpum, hjartsláttartruflunum og dauða. Hringdu strax í 112.', r: ['kagervi', 'bkanme'] } }
 const GEDROF: Ahrif = { id: 'gedrof', n: 'Geðrof', p: HOFUD, hl: 90, lif: ['heili'], m: 'Ofskynjanir eða mikil hræðsla', med: { h: 'Fólk getur orðið sér hættulegt', x: 'Vertu hjá manneskjunni, talaðu rólega og hafðu hljótt í kring. Hringdu í 112 ef hún er í hættu eða hræðslan gengur ekki yfir.', r: ['kathc'] } }
 const BRJOST: Ahrif = { id: 'brjost', n: 'Brjóstverkur', p: HJ, hl: 90, lif: ['hjarta'], m: 'Verkur fyrir brjósti', med: { h: 'Getur verið hjartaáfall', x: 'Ekki gera ráð fyrir að þetta sé bara kvíði. Hringdu í 112.', b: '355', r: ['kahjarta'] } }
-const BARN: Ahrif = { id: 'barn', n: 'Barn borðar', p: [0.45, 2.6, 0.6], hl: 90, lif: ['magi'], m: 'Barn sem er sljótt eða vaknar illa', med: { h: 'Lítur út eins og sælgæti', x: 'Börn geta misst meðvitund, fengið krampa og andað of hægt. Í Kanada voru 581 barn lagt inn á nokkrum árum og meðalaldurinn var 3,6 ár. Hringdu strax í 112.', r: ['kaborn'] } }
+const BARN: Ahrif = { id: 'barn', n: 'Barn borðar', p: [0.45, 2.6, 0.6], hl: 90, lif: ['magi'], m: 'Barn sem er sljótt eða vaknar illa', med: { h: 'Lítur út eins og sælgæti', x: 'Börn sem borða kannabis geta misst meðvitund, fengið krampa og andað of hægt. Í Kanada voru 581 barn lagt inn á nokkrum árum og meðalaldurinn var 3,6 ár. Hringdu strax í 112.', r: ['kaborn'] } }
 const UPPKOST: Ahrif = { id: 'thurrkur', n: 'Uppköst', p: [0.1, 1.9, 0.6], hl: -90, lif: ['magi'], m: 'Uppköst sem hætta ekki', med: { h: 'Líkaminn þornar upp', x: 'Stöðug uppköst valda vökvatapi og það þarf að meðhöndla á spítala.', r: ['kauppkost'] } }
 const TOLUR: Vara['tolur'] = [
   { id: 'fikn', n: 'Fíkn', p: HOFUD, lyf: 9, hopur: 'Áætlun út frá könnun í Bandaríkjunum meðal fólks sem hafði notað kannabis.', rh: ['kokfikn'], h: 'Um einn af hverjum ellefu ánetjast', x: 'Aðrar rannsóknir fá 20 til 25 af 100. Af þeim sem nota kannabis daglega verður um helmingur háður. Styrkur kannabis í Bandaríkjunum þrefaldaðist um það bil frá 1996 til 2014, svo talan gæti verið hærri í dag.', r: ['bkanme', 'kasterkt'] },
@@ -70,8 +70,9 @@ const TOLUR: Vara['tolur'] = [
 ]
 const LOK: Skref[] = [{ t: 'Líkaminn', g: 'likami' }, { t: 'Í tölum', g: 'tolur' }, { t: 'Bráð hætta', g: 'brad' }]
 
-const reykt: Vara = { id: 'reykt', n: 'Reykt', ferd: REYKT, skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKI, BREMSAN, HRADINN, BIFHARIN, FITAN, ...LOK], ahrif: AHRIF, langt: langt(true), brad: [GEDROF, BRJOST, SPICE, UPPKOST], tolur: TOLUR }
-const bordad: Vara = { id: 'bordad', n: 'Borðað', ferd: BORDAD, skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKI, BREMSAN, HRADINN, FITAN, ...LOK], ahrif: AHRIF, langt: langt(false), brad: [BARN, GEDROF, BRJOST, UPPKOST], tolur: TOLUR }
+const BRAD = [BARN, GEDROF, BRJOST, SPICE, UPPKOST]
+const reykt: Vara = { id: 'reykt', n: 'Reykt', ferd: REYKT, skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKI, BREMSAN, HRADINN, BIFHARIN, FITAN, ...LOK], ahrif: AHRIF, langt: langt(true), brad: BRAD, tolur: TOLUR }
+const bordad: Vara = { id: 'bordad', n: 'Borðað', ferd: BORDAD, skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKI, BREMSAN, HRADINN, FITAN, ...LOK], ahrif: AHRIF, langt: langt(false), brad: BRAD, tolur: TOLUR }
 
 export const kannabis: Efni = {
   id: 'kannabis', n: 'Kannabis', virkt: 'THC', flokkur: 'kannabis', lina: 'Reykt og borðað', leit: 'gras hass maríjúana hampur edibles spice', litur: '#a6e05a', stadir: [AN, VIMA, LANGT], vorur: [reykt, bordad],

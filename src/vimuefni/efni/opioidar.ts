@@ -7,9 +7,9 @@ const HOFUD: P3 = [0.1, 7.5, 0.4], LUNGU: P3 = [-0.7, 4.1, 0.6], LI: P3 = [-0.8,
 
 /* ---------- Sameiginlegt ---------- */
 const NYRU: Stod = { id: 'nyru', n: 'Út aftur', h: 'Leifarnar fara út með þvagi', x: 'Lifrin gerir efnin vatnsleysanlegri svo að nýrun geti skilað þeim út.', b: '470, 505', vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG }
-const vidtaki = (x: string, r: string[]): Skref => ({ t: 'Viðtakinn', g: 'mark', lykill: [['#ffc23d', 'Fentanýl'], ['#ffe27a', 'cAMP']], smatt: 'Raunveruleg bygging μ-ópíóíðviðtakans úr mönnum með fentanýli og G-próteini, skorin í tvennt. Morfín, sem verður til úr heróíni, sest í sama vasa.', st: [
+const VIDTAKINN: Skref = { t: 'Viðtakinn', g: 'mark', lykill: [['#ffc23d', 'Fentanýl'], ['#ffe27a', 'cAMP']], smatt: 'Raunveruleg bygging μ-ópíóíðviðtakans úr mönnum með fentanýli og G-próteini, skorin í tvennt. Morfín, sem verður til úr heróíni, sest í sama vasa.', st: [
   { n: AN, h: 'Viðtaki fyrir endorfín', x: 'Líkaminn býr til eigin verkjastillandi efni, endorfín. Þau setjast á þennan viðtaka og draga úr sársauka.', b: '235', r: ['opmor'] },
-  { n: VIMA, h: 'Taugafruman þaggar niður í sér', x, r }] })
+  { n: VIMA, h: 'Taugafruman þaggar niður í sér', x: 'Morfín úr heróíni og fentanýl setjast í sama viðtaka og G-prótein losnar. Minna cAMP myndast og fruman sendir síður boð. Þetta gerist í verkjabrautum, umbunarkerfi og öndunarstöð á sama tíma. Fentanýl er 50 til 100 sinnum öflugra en morfín, svo miklu minna af því stöðvar öndun.', r: ['opbygg', 'opmor', 'opstyrk'] }] }
 const ONDUN: Skref = { t: 'Öndunin', g: 'sena', sena: 'ondun', lykill: [['#ffc23d', 'Ópíóíði'], ['#fff0a0', 'Taugaboð'], ['#b7c0d8', 'Koltvísýringur']], smatt: 'Öndunartíðnin í vímu og ofskömmtun er sýnd til skýringar. Hvaða frumur í heilastofni ráða mestu er enn rannsakað, aðallega í dýrum.', st: [
   { n: AN, h: 'Heilastofninn man eftir að anda', x: 'Öndunarstöðin sendir boð niður þindartaugina. Þindin dregst saman og lungun fyllast. Þegar koltvísýringur hækkar í blóðinu herðir stöðin á önduninni.', b: '438, 446, 447' },
   { n: VIMA, h: 'Andardrátturinn verður hægur og grunnur', x: 'Ópíóíðviðtakar eru í öndunarstöðinni sjálfri. Hún sendir færri boð og svarar koltvísýringi verr. Manneskjan finnur ekki fyrir því.', r: ['ondop', 'opondun', 'girk'] },
@@ -18,10 +18,10 @@ const FIKNIN: Skref = { t: 'Fíknin', g: 'sena', sena: 'hemill', lykill: [['#7ee
   { n: AN, h: 'Bremsan heldur jafnvægi', x: 'GABA-frumur hemja dópamínfrumurnar í umbunarkerfinu. Dópamín losnar í litlum skömmtum.', b: '234', r: ['opgaba'] },
   { n: VIMA, h: 'Bremsan er tekin af', x: 'Ópíóíðinn þaggar niður í GABA-frumunum. Þá hemur ekkert dópamínfrumurnar og dópamín flæðir. Það er víman.', r: ['opgaba'] },
   { n: 'Í fráhvörfum', h: 'Bremsan fer í botn', x: 'Heilinn hefur lagað sig að efninu. Þegar það hverfur losna óvenju mikil GABA-boð og dópamínfrumurnar þagna. Fólk notar þá oft til að losna við vanlíðan en ekki til að komast í vímu.', r: ['opgabaf', 'opeink'] }] }
-const moteitrid = (sidast: string, r: string[]): Skref => ({ t: 'Móteitrið', g: 'sena', sena: 'moteitur', lykill: [['#ffc23d', 'Ópíóíði'], ['#5fd0ff', 'Naloxón']], smatt: 'Naloxón vinnur aðeins á ópíóíðum. Það virkar ekki á áfengi, kókaín eða róandi lyf.', st: [
+const MOTEITRID: Skref = { t: 'Móteitrið', g: 'sena', sena: 'moteitur', lykill: [['#ffc23d', 'Ópíóíði'], ['#5fd0ff', 'Naloxón']], smatt: 'Naloxón vinnur aðeins á ópíóíðum. Það virkar ekki á áfengi, kókaín eða róandi lyf.', st: [
   { n: 'Ofskömmtun', h: 'Viðtakarnir eru fullir', x: 'Ópíóíðinn heldur viðtökunum virkum og öndunarstöðin þegir.', r: ['ondop'] },
   { n: 'Naloxón', h: 'Tekur sætið en kveikir ekki', x: 'Naloxón sest á sömu viðtaka og ýtir ópíóíðanum burt. Það kveikir ekki á þeim. Áhrifin byrja eftir um tvær mínútur og öndunin getur farið aftur af stað.', r: ['opnal'] },
-  { n: 'Síðar', h: 'Hættan getur komið aftur', x: sidast, r }] })
+  { n: 'Síðar', h: 'Hættan getur komið aftur', x: 'Naloxón endist í um 60 til 90 mínútur en ópíóíðinn stundum lengur. Fentanýl getur líka lekið aftur út úr fitu og vöðvum. Þá hægist öndunin á ný. Þess vegna þarf alltaf að hringja í 112.', r: ['opfent', 'opnal'] }] }
 const LOK: Skref[] = [{ t: 'Líkaminn', g: 'likami' }, { t: 'Í tölum', g: 'tolur' }, { t: 'Bráð hætta', g: 'brad' }]
 
 const AHRIF: Ahrif[] = [
@@ -51,20 +51,22 @@ const TOLUR: Vara['tolur'] = [
 ]
 
 /* ---------- Vörurnar ---------- */
+const HJARTALOKAN: Skref = { t: 'Hjartalokan', g: 'sena', sena: 'loka', lykill: [['#ffd23d', 'Bakteríur'], ['#d8b070', 'Hrúður'], ['#d8362f', 'Rauð blóðkorn']], smatt: 'Lokan er mótuð eftir lýsingum. Bakteríurnar eru stækkaðar mikið. Hvers vegna þessi loka sýkist oftast er ekki fullvitað.', st: [
+      { n: AN, h: 'Þrjár blöðkur sem lokast þétt', x: 'Þríblöðkulokan er á milli hægri gáttar og hægri slegils. Sinastrengir halda í blöðkurnar svo að blóðið renni ekki til baka.', b: '356' },
+      { n: 'Bakteríur í blóði', h: 'Fyrsta lokan á leiðinni', x: 'Þegar efni er sprautað geta bakteríur af húðinni komist í blóðið. Oftast er það Staphylococcus aureus. Bláæðablóðið kemur fyrst að þessari loku.', b: '367', r: ['oploka'] },
+      { n: 'Sýkt loka', h: 'Hrúður sem brotnar', x: 'Bakteríur, blóðflögur og fíbrín mynda hrúður á blöðkunum. Lokan skemmist og lekur. Brot úr hrúðrinu geta borist til lungnanna. Þetta er lífshættulegt og getur þurft aðgerð.', b: '366', r: ['oploka'] }] }
+const AFTUR: Ahrif = { id: 'aftur', n: 'Eftir naloxón', p: [0.05, 6.6, 0.3], hl: 90, sv: 'heilastofn', m: 'Öndunin getur stoppað aftur', med: { h: 'Móteitrið klárast', x: 'Naloxón endist í 60 til 90 mínútur en ópíóíðinn stundum lengur. Manneskjan þarf eftirlit á sjúkrahúsi þótt hún vakni.', r: ['opnal'] } }
 const heroin: Vara = {
   id: 'heroin', n: 'Heróín',
   ferd: [
     { ...hjarta(), h: 'Breytist strax í blóðinu', x: 'Ensím í rauðum blóðkornum klippa heróín fljótt í 6-mónóasetýlmorfín og síðan í morfín. Blóðið ber efnin um allan líkamann.', r: ['opblod'] },
     { id: 'heili', n: 'Heili', h: 'Klippta efnið veldur vímunni', x: 'Fituleysanleg efni komast yfir blóð-heila-þröskuldinn. Heróín er forlyf. Í músum var það 6-mónóasetýlmorfín sem réð mestu um fyrstu áhrifin.', b: '245', r: ['opmam'], vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
     { id: 'lifur', n: 'Lifur', h: 'Morfín gert óvirkt', x: 'Lifrin breytir morfíninu smám saman og býr það undir að fara út.', b: '470', vegur: 'lifurslag', fra: 'virkt', til: 'ovirkt', hlut: 0.85, lif: ['lifur'] }, NYRU],
-  skref: [{ t: 'Ferðin', g: 'ferd' }, vidtaki('Morfín úr heróíni sest í viðtakann og G-prótein losnar. Minna cAMP myndast og fruman sendir síður boð. Þetta gerist í verkjabrautum, umbunarkerfi og öndunarstöð á sama tíma.', ['opbygg', 'opmor']), ONDUN, FIKNIN,
-    { t: 'Hjartalokan', g: 'sena', sena: 'loka', lykill: [['#ffd23d', 'Bakteríur'], ['#d8b070', 'Hrúður'], ['#d8362f', 'Rauð blóðkorn']], smatt: 'Lokan er mótuð eftir lýsingum. Bakteríurnar eru stækkaðar mikið. Hvers vegna þessi loka sýkist oftast er ekki fullvitað.', st: [
-      { n: AN, h: 'Þrjár blöðkur sem lokast þétt', x: 'Þríblöðkulokan er á milli hægri gáttar og hægri slegils. Sinastrengir halda í blöðkurnar svo að blóðið renni ekki til baka.', b: '356' },
-      { n: 'Bakteríur í blóði', h: 'Fyrsta lokan á leiðinni', x: 'Þegar efni er sprautað geta bakteríur af húðinni komist í blóðið. Oftast er það Staphylococcus aureus. Bláæðablóðið kemur fyrst að þessari loku.', b: '367', r: ['oploka'] },
-      { n: 'Sýkt loka', h: 'Hrúður sem brotnar', x: 'Bakteríur, blóðflögur og fíbrín mynda hrúður á blöðkunum. Lokan skemmist og lekur. Brot úr hrúðrinu geta borist til lungnanna. Þetta er lífshættulegt og getur þurft aðgerð.', b: '366', r: ['oploka'] }] },
-    moteitrid('Naloxón endist í um 60 til 90 mínútur. Ópíóíðinn getur enst lengur. Þá sest hann aftur á viðtakana og öndunin hægist á ný. Þess vegna þarf alltaf að hringja í 112.', ['opnal']), ...LOK],
+  skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKINN, ONDUN, FIKNIN,
+    HJARTALOKAN,
+    MOTEITRID, ...LOK],
   ahrif: [...AHRIF, { id: 'kladi', n: 'Húð', p: [-0.95, 2.6, 0.35], hl: -90, sv: 'blettur', blettur: 0.25, m: 'Kláði', med: { h: 'Histamín losnar', x: 'Morfín, sem verður til úr heróíni, losar histamín úr mastfrumum. Það veldur kláða og getur lækkað blóðþrýsting. Fentanýl gerir þetta nær ekkert.', r: ['boprd', 'bopgf'] } }], langt: LANGTIMA,
-  brad: [KALLA, BLAMI, { id: 'aftur', n: 'Eftir naloxón', p: [0.05, 6.6, 0.3], hl: 90, sv: 'heilastofn', m: 'Öndunin getur stoppað aftur', med: { h: 'Móteitrið klárast', x: 'Naloxón endist í 60 til 90 mínútur en ópíóíðinn stundum lengur. Manneskjan þarf eftirlit á sjúkrahúsi þótt hún vakni.', r: ['opnal'] } }, HLE],
+  brad: [KALLA, BLAMI, AFTUR, HLE],
   tolur: TOLUR,
 }
 const fentanyl: Vara = {
@@ -73,14 +75,14 @@ const fentanyl: Vara = {
     { ...hjarta(), h: 'Út um allan líkamann', x: 'Fentanýl er mjög fituleysanlegt. Það fer hratt úr blóðinu inn í vefi sem fá mikið blóð.', b: '367', r: ['opfent'] },
     { id: 'heili', n: 'Heili', h: 'Mjög hratt yfir þröskuldinn', x: 'Fituleysanleg efni komast auðveldlega í heilann. Þess vegna getur öndunin stöðvast mjög fljótt.', b: '245', r: ['opfent'], vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
     { id: 'lifur', n: 'Lifur', h: 'Geymt í fitu, brotið niður í lifur', x: 'Hluti efnisins sest í fitu og vöðva og lekur þaðan aftur út í blóðið. Við endurtekna notkun safnast það upp og er lengur að hverfa.', r: ['opfent'], vegur: 'lifurslag', fra: 'virkt', til: 'ovirkt', hlut: 0.85, lif: ['lifur'] }, NYRU],
-  skref: [{ t: 'Ferðin', g: 'ferd' }, vidtaki('Fentanýl sest í viðtakann og G-prótein losnar. Minna cAMP myndast og fruman sendir síður boð. Fentanýl er 50 til 100 sinnum öflugra en morfín, svo örlítið magn nægir til að stöðva öndun.', ['opbygg', 'opmor', 'opstyrk']), ONDUN, FIKNIN,
+  skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKINN, ONDUN, FIKNIN, HJARTALOKAN,
     { t: 'Blandan', g: 'sena', sena: 'blanda', lykill: [['#ffc23d', 'Fentanýl']], smatt: 'Fjöldi korna er til skýringar og sýnir ekki mælt magn.', st: [
       { n: 'Lyf á spítala', h: 'Allar töflur eins', x: 'Fentanýl er líka lyf við miklum verkjum og í svæfingum. Lyfjaverksmiðja mælir magnið nákvæmlega og fylgst er með öndun sjúklingsins.', r: ['opfent'] },
       { n: 'Ólögleg tafla', h: 'Sést ekki utan frá', x: 'Falsaðar töflur eru látnar líkjast lyfjum úr apóteki. Útlitið segir ekkert til um hvort fentanýl er í þeim.', r: ['opblanda'] },
       { n: 'Innihaldið', h: 'Happdrætti í hverri töflu', x: 'Magnið er mjög misjafnt á milli taflna. Bandaríska fíkniefnalögreglan áætlaði að 70% falsaðra taflna sem hún lagði hald á 2023 innihéldu magn sem gæti verið banvænt.', r: ['opblanda', 'opfent'] }] },
-    moteitrid('Naloxón endist í um 60 til 90 mínútur. Fentanýl sem hefur sest í fitu og vöðva getur lekið aftur út í blóðið og öndunin hægst á ný. Þess vegna þarf alltaf að hringja í 112.', ['opnal', 'opfent']), ...LOK],
+    MOTEITRID, ...LOK],
   ahrif: AHRIF, langt: LANGTIMA,
-  brad: [KALLA, BLAMI, { id: 'stif', n: 'Stífur brjóstkassi', p: [0.65, 4.2, 0.9], hl: 90, lif: ['rif'], sv: 'blettur', blettur: 0.3, m: 'Vöðvarnir læsast', med: { h: 'Brjóstkassinn verður stífur', x: 'Fentanýl getur gert þind, brjóstvegg og öndunarveg stífan á örskömmum tíma. Þá verður líka erfitt að blása lofti í manneskjuna.', r: ['opstif', 'opfent'] } }, HLE],
+  brad: [KALLA, BLAMI, AFTUR, { id: 'stif', n: 'Stífur brjóstkassi', p: [0.65, 4.2, 0.9], hl: 90, lif: ['rif'], sv: 'blettur', blettur: 0.3, m: 'Vöðvarnir læsast', med: { h: 'Brjóstkassinn verður stífur', x: 'Fentanýl getur gert þind, brjóstvegg og öndunarveg stífan á örskömmum tíma. Þá verður líka erfitt að blása lofti í manneskjuna.', r: ['opstif', 'opfent'] } }, HLE],
   tolur: TOLUR,
 }
 

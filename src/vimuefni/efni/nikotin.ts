@@ -7,7 +7,7 @@ const HOFUD: P3 = [0.1, 7.5, 0.4], HJ: P3 = [0.25, 3.8, 0.6], LU: P3 = [-0.95, 3
 const AN = 'Án nikótíns', NU = 'Nikótín í blóði', LANGT = 'Eftir langa notkun'
 
 /* ---------- Sameiginlegt ---------- */
-const heili = (x: string, r: string[]): Stod => ({ id: 'heili', n: 'Heili', h: 'Í gegnum þröskuldinn', x, r, vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] })
+const HEILINN: Stod = { id: 'heili', n: 'Heili', h: 'Í gegnum þröskuldinn', x: 'Viðtakarnir í heilanum eru þeir sömu hvort sem nikótínið kemur úr reyk, gufu eða púða. Af reyk er það fyrsta komið þangað um sjö sekúndum eftir innöndun. Úr púða kemur það hægar.', r: ['bnikme', 'nikfikn', 'nikpudi1'], vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] }
 const ENDIR: Stod[] = [
   { id: 'lifur', n: 'Lifur', h: 'Lifrin brýtur nikótínið niður', x: 'Lifrarensímið CYP2A6 breytir mestu í kótínín. Magn nikótíns í blóði helmingast á um tveimur tímum. Þess vegna kallar líkaminn svo fljótt á meira.', r: ['nikkin'], vegur: 'lifurslag', fra: 'virkt', til: 'ovirkt', hlut: 0.8, lif: ['lifur'] },
   { id: 'nyru', n: 'Út aftur', h: 'Kótínín segir til', x: 'Kótínín endist miklu lengur en nikótínið, eða um 16 til 20 tíma. Það má mæla í blóði, þvagi og munnvatni og sjá hvort fólk notar nikótín.', r: ['nikkin', 'bnikgf'], vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
@@ -28,6 +28,11 @@ const HEILI: Ahrif = { id: 'heili', n: 'Heili', p: HOFUD, hl: 90, lif: ['heili']
 const ADH: Ahrif = { id: 'vatn', n: 'Nýru', p: [-0.75, 1.8, 0], hl: -90, lif: ['nyru'], m: 'Líkaminn heldur í vatn', an: { h: 'Vatnsbúskapurinn', x: 'Undirstúkan losar hormónið ADH þegar blóðið verður of salt. Nýrun halda þá í vatnið.', b: '312' }, med: { h: 'Meira ADH', x: 'Nikótín örvar losun ADH. Alkóhól gerir öfugt.', b: '312' } }
 const UNG: Ahrif = { id: 'ung', n: 'Heili unglinga', p: HOFUD, hl: 90, lif: ['heili'], m: 'Heilinn er enn að mótast', med: { h: 'Viðkvæmastur fram yfir tvítugt', x: 'Nikótínviðtakar stýra því hvernig heilinn þroskast á unglingsárum. Nikótín á þeim tíma getur breytt athygli, minni og umbunarkerfinu. Margt af þessu er enn aðeins sýnt í dýrum.', r: ['nikung'] } }
 const MEDGANGA: Ahrif = { id: 'fostur', n: 'Fóstur', p: [0.05, 0.85, 0.7], hl: 90, sv: 'blettur', blettur: 0.25, m: 'Fóstur getur vaxið hægar', med: { h: 'Nikótín fer til barnsins', x: 'Nikótín herpir æðar og það dregur líklega úr vexti fósturs. Í dýrum hefur nikótín á meðgöngu varanleg áhrif á vöxt og heila. Það á því líka við um vörur án reyks.', r: ['bnikrd', 'bnikme'] } }
+/** Eitrun af of miklu nikótíni er eins úr veipi og púða. */
+const OF_MIKID: Ahrif[] = [
+  { id: 'sjalf', n: 'Of mikið', p: [-0.3, 7.1, 0.3], hl: -90, lif: ['heili'], m: 'Ógleði, svimi, uppköst', med: { h: 'Líkaminn segir stopp', x: 'Ógleði, svimi, uppköst og mikið munnvatn eru fyrstu merkin. Svo getur allt snúist við: hjartað hægir á sér og öndunarvöðvarnir lamast. Krampar eða erfið öndun þola enga bið.', r: ['nikeitr', 'bnikgf'] } },
+  { id: 'krampi', n: 'Krampar', p: HOFUD, hl: 90, lif: ['heili'], m: 'Krampar eða meðvitundarleysi', med: { h: 'Alvarleg nikótíneitrun', x: 'Fyrst oförvar nikótínið viðtakana og þá koma uppköst og krampar. Síðan hætta viðtakarnir að svara og öndunarvöðvarnir geta lamast. Taktu púða út úr munninum og hringdu strax í 112.', r: ['nikeitr', 'bnikgf'] } },
+]
 const EITRUN = (x: string, r: string[]): Ahrif => ({ id: 'eitrun', n: 'Barn gleypir', p: [0.45, 2.6, 0.6], hl: 90, lif: ['magi'], m: 'Uppköst, krampar, öndun hægist', med: { h: 'Nikótín er eitur fyrir lítil börn', x, r } })
 
 /* ---------- Vörurnar ---------- */
@@ -37,7 +42,7 @@ const BIF0: Stada = { n: AN, h: 'Færiband upp úr lungunum', x: 'Slímið fanga
 
 const sigaretta: Vara = {
   id: 'sigaretta', n: 'Sígaretta',
-  ferd: [LOFT('Reykurinn fer ofan í lungu', 'Í reyknum eru yfir 4.000 efni. Um 70 þeirra geta valdið krabbameini. Nikótínið fer yfir í blóðið í lungnablöðrunum.', '445', ['nikkin']), { ...hjarta(), h: 'Beint í slagæðarnar', x: 'Blóð frá lungunum fer beint í vinstri hlið hjartans og þaðan út um allt. Nikótínið sleppur fram hjá lifrinni í fyrstu umferð.' }, heili('Fyrsta nikótínið er komið í heilann um sjö sekúndum eftir að reyknum er andað að sér. Þar bíða viðtakarnir.', ['bnikme', 'nikfikn']), ...ENDIR],
+  ferd: [LOFT('Reykurinn fer ofan í lungu', 'Í reyknum eru yfir 4.000 efni. Um 70 þeirra geta valdið krabbameini. Nikótínið fer yfir í blóðið í lungnablöðrunum.', '445', ['nikkin']), { ...hjarta(), h: 'Beint í slagæðarnar', x: 'Blóð frá lungunum fer beint í vinstri hlið hjartans og þaðan út um allt. Nikótínið sleppur fram hjá lifrinni í fyrstu umferð.' }, HEILINN, ...ENDIR],
   skref: [
     { t: 'Ferðin', g: 'ferd' }, VIDTAKI, HRADI('Rannsóknir gefa mismunandi tíma því fólk reykir og veipar misjafnlega.'), FIKNIN,
     bif('bifharSig', [BIF0, { n: 'Reykur', h: 'Hárin stöðvast', x: 'Nikótín lamar bifhárin og ertandi efni í reyknum hægja enn á þeim. Slímfrumurnar mynda meira slím.', b: '50, 445' }, { n: LANGT, h: 'Reykingahósti', x: 'Bifhárin eyðast. Slímið kemst ekki upp nema með hósta og bakteríur fá skjól. Þess vegna veikist reykingafólk oftar.', b: '445' }], 'Fjöldi hára á myndinni er til skýringar.'),
@@ -71,13 +76,13 @@ const sigaretta: Vara = {
 }
 const veip: Vara = {
   id: 'veip', n: 'Veip',
-  ferd: [LOFT('Gufan fer ofan í lungu', 'Vökvinn er hitaður en ekkert brennur. Þess vegna er ekkert tóbakstjara. Í gufunni eru samt nikótín, bragðefni og í sumum tilvikum málmar og önnur skaðleg efni.', undefined, ['nikeit', 'nikyf']), { ...hjarta(), h: 'Beint í slagæðarnar', x: 'Blóð frá lungunum fer beint í vinstri hlið hjartans og þaðan út um allt, alveg eins og eftir sígarettu.' }, heili('Nikótínið er það sama og í sígarettum og sest á sömu viðtaka í heilanum.', ['nikfikn']), ...ENDIR],
+  ferd: [LOFT('Gufan fer ofan í lungu', 'Vökvinn er hitaður en ekkert brennur. Þess vegna er ekkert tóbakstjara. Í gufunni eru samt nikótín, bragðefni og í sumum tilvikum málmar og önnur skaðleg efni.', undefined, ['nikeit', 'nikyf']), { ...hjarta(), h: 'Beint í slagæðarnar', x: 'Blóð frá lungunum fer beint í vinstri hlið hjartans og þaðan út um allt. Nikótínið sleppur fram hjá lifrinni í fyrstu umferð.' }, HEILINN, ...ENDIR],
   skref: [
     { t: 'Ferðin', g: 'ferd' }, VIDTAKI, HRADI('Tæki og vökvar eru mjög misjöfn.'), FIKNIN,
     bif('bifharVeip', [BIF0, { n: 'Gufa', h: 'Slímið þykknar', x: 'Gufa með nikótíni þurrkaði yfirborðið og þykkti slímið í frumum úr mönnum. Hjá kindum hægði á slímflæðinu. Ein lítil rannsókn á fólki sá þó hraðara flæði rétt á eftir.', r: ['nikslim', 'nikmcc'] }, { n: LANGT, h: 'Hreinsunin gengur hægar', x: 'Hjá þeim sem veipuðu tók slímið í nefinu 14 mínútur að berast sína leið en 11 hjá þeim sem hvorki reyktu né veipuðu. Það var svipað og hjá reykingafólki.', r: ['niknef'] }], 'Veip er nýlegt. Enginn veit enn hvað gerist eftir 30 eða 40 ár.'),
     { t: 'Líkaminn', g: 'likami' }, { t: 'Í tölum', g: 'tolur' }, { t: 'Bráð hætta', g: 'brad' },
   ],
-  ahrif: [HEILI, hjartad('Nikótín örvar sympatíska kerfið. Púls og blóðþrýstingur hækka lítillega. Áhættan er talin minni en af reykingum en langtímagögn vantar.', ['nikyf', 'nikhj'], '365'), ADH],
+  ahrif: [HEILI, hjartad('Nikótín örvar sympatíska kerfið, líka án reyks. Púls og blóðþrýstingur geta hækkað. Áhættan er talin minni en af reykingum en langtímagögn vantar.', ['nikyf', 'niksnus', 'nikhj'], '365'), ADH],
   langt: [
     MEDGANGA,
     { id: 'lungu', n: 'Lungu', p: LU, hl: -90, lif: ['lungu'], m: 'Meiri líkur á astma', med: { h: 'Lungun finna fyrir gufunni', x: 'Í samantekt níu rannsókna voru líkur á astma um 30% meiri hjá þeim sem veipa. Slíkar rannsóknir sýna tengsl en sanna ekki orsök, og margir höfðu líka reykt.', r: ['nikyf'] } },
@@ -88,7 +93,7 @@ const veip: Vara = {
   brad: [
     { id: 'andnaud', n: 'Andnauð', p: LU, hl: -90, lif: ['lungu'], m: 'Andnauð, hósti, hiti', med: { h: 'Bráður lungnaskaði', x: 'Árið 2019 veiktist fjöldi fólks alvarlega í lungum eftir veip. Í 48 af 51 sjúklingi fannst E-vítamínasetat í lungnavökva. Flestir höfðu notað vökva með THC.', r: ['nikevali'] } },
     EITRUN('Vökvinn er sterkur og lítið þarf til. Tveggja ára barn sem drakk hann fékk krampa og hætti að anda sjálft. Geymið vökva læstan og hringið strax í 112.', ['nikeitr', 'nikborn']),
-    { id: 'sjalf', n: 'Of mikið', p: HOFUD, hl: 90, lif: ['heili'], m: 'Ógleði, svimi, uppköst', med: { h: 'Líkaminn segir stopp', x: 'Ógleði, svimi, uppköst og mikið munnvatn eru fyrstu merkin. Svo getur allt snúist við: hjartað hægir á sér og öndunarvöðvarnir lamast. Krampar eða erfið öndun þola enga bið.', r: ['nikeitr', 'bnikgf'] } },
+    ...OF_MIKID,
   ],
   tolur: [
     { id: 'fikn', n: 'Merki um fíkn', p: HOFUD, lyf: 70, hopur: 'Fólk 13 til 24 ára í Bandaríkjunum sem hafði aðeins veipað síðustu 30 daga. Talan var yfir 70%.', rh: ['nikungf'], h: 'Yfir 70 af 100 höfðu merki um fíkn', x: 'Nóg var að svara einni spurningu játandi, til dæmis um sterka löngun. Þetta er því ekki sama mæling og greining á fíkn.', r: ['nikungf'], yfir: 'Já. Fráhvörf eftir tóbak ganga að mestu yfir á 2 til 4 vikum.', ry: ['nikfra'] },
@@ -96,16 +101,16 @@ const veip: Vara = {
 }
 const pudi: Vara = {
   id: 'pudi', n: 'Púði',
-  ferd: [{ ...hjarta(), h: 'Úr munninum í blóðið', x: 'Púðinn liggur undir vörinni. Nikótínið seytlar gegnum slímhúðina og fer með bláæðum til hjartans. Það sem er kyngt fer hina leiðina, um meltingarveg og lifur.' }, heili('Nikótínið kemur hægar en endar á sömu viðtökum og eftir sígarettu.', ['nikfikn', 'nikpudi1']), ...ENDIR],
+  ferd: [{ ...hjarta(), h: 'Úr munninum í blóðið', x: 'Púðinn liggur undir vörinni. Nikótínið seytlar gegnum slímhúðina og fer með bláæðum til hjartans. Það sem er kyngt fer hina leiðina, um meltingarveg og lifur.' }, HEILINN, ...ENDIR],
   skref: [
+    { t: 'Ferðin', g: 'ferd' }, VIDTAKI, HRADI('Mikið af gögnum um púða kemur úr rannsóknum sem tóbaksiðnaðurinn kostaði.'), FIKNIN,
     { t: 'Gómurinn', g: 'sena', sena: 'gomur', lykill: [['#ffd24a', 'Nikótín'], ['#cf2f35', 'Æðar']], smatt: 'Púðar með nikótíni en engu tóbaki. Rannsóknir á munnholi eru fáar og litlar: þrjár með alls 190 manns, allar með mikla hættu á skekkju.', st: [
       { n: AN, h: 'Slímhúðin er þunn', x: 'Undir vörinni er slímhúð sem ver tannholdið. Stutt er niður í æðarnar.', b: '459, 460' },
       { n: 'Púði undir vör', h: 'Nikótínið fer beint í gegn', x: 'Nikótín síast úr púðanum, gegnum slímhúðina og út í blóðið. Munnþurrkur og særindi eru algeng.', r: ['nikpudi2', 'nikgom'] },
       { n: LANGT, h: 'Slímhúðin breytist', x: 'Þar sem púðinn liggur verður slímhúðin hrukkótt og hvítleit. Breytingin virðist meiri eftir því sem púðarnir eru fleiri og notkunin lengri.', r: ['nikgom'] }] },
-    { t: 'Ferðin', g: 'ferd' }, VIDTAKI, HRADI('Mikið af gögnum um púða kemur úr rannsóknum sem tóbaksiðnaðurinn kostaði.'), FIKNIN,
     { t: 'Líkaminn', g: 'likami' }, { t: 'Bráð hætta', g: 'brad' },
   ],
-  ahrif: [HEILI, hjartad('Nikótín örvar sympatíska kerfið, líka án reyks. Púls og blóðþrýstingur geta hækkað á meðan púðinn er í.', ['niksnus', 'nikhj'], '365'), ADH],
+  ahrif: [HEILI, hjartad('Nikótín örvar sympatíska kerfið, líka án reyks. Púls og blóðþrýstingur geta hækkað. Áhættan er talin minni en af reykingum en langtímagögn vantar.', ['nikyf', 'niksnus', 'nikhj'], '365'), ADH],
   langt: [
     MEDGANGA,
     { id: 'munnur', n: 'Munnur', p: MUN, hl: 90, sv: 'blettur', blettur: 0.2, m: 'Hvítir blettir og særindi', med: { h: 'Skemmdin er undir vörinni', x: 'Hvítleitar breytingar, blöðrur á tannholdi og munnþurrkur hafa sést. Enginn veit enn hvað gerist eftir áratugi.', r: ['nikgom'] } },
@@ -114,7 +119,7 @@ const pudi: Vara = {
   ],
   brad: [
     EITRUN('Tilkynningum um börn sem gleyptu púða fjölgaði um 763% í Bandaríkjunum frá 2020 til 2023. Veikindin voru oftar alvarleg en af öðrum nikótínvörum. Hringdu strax í 112.', ['nikborn']),
-    { id: 'krampi', n: 'Krampar', p: HOFUD, hl: 90, lif: ['heili'], m: 'Krampar eða meðvitundarleysi', med: { h: 'Alvarleg nikótíneitrun', x: 'Fyrst oförvar nikótínið viðtakana og þá koma uppköst og krampar. Síðan hætta viðtakarnir að svara og öndunarvöðvarnir geta lamast. Taktu púðann út og hringdu strax í 112.', r: ['nikeitr', 'bnikgf'] } },
+    ...OF_MIKID,
   ],
   tolur: [],
 }
