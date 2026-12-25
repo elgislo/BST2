@@ -1,9 +1,10 @@
 /** Flipinn Svefninn. Lögin þrjú: Gera (senan og takkarnir), Skilja (textinn sem fylgir því sem sést) og Kafa (spurningarnar neðst).
- * Undirsíður: nott, ferlar og minni. Líkönin eru í svefn.ts. */
+ * Undirsíður: nott, ferlar, minni og vidtaki. Líkönin eru í svefn.ts, nema viðtakinn sem er mældur og kemur úr likon/mark-*.glb. */
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
 import { MJO, Takkar, undirslod, type Rammi } from '../lifur/efni'
+import { Mark, type MarkStill } from '../lyfin/Mark'
 import { Graf, type Kvardi } from '../ondun/Graf'
 import type { P3 } from '../sjukdomar/Senur'
 import { HR } from '../svid/hradi'
@@ -14,8 +15,8 @@ import { Kafa } from './Kafa'
 import { STOD, SV, Svefnheili } from './Svefnheili'
 import { ENDUR, MUNA, NOTT, NOTTIN, STIG, STIGIN, efri, hermaDaga, hlutfoll, morgunthorf, stigA, svefntimi, type Dagur, type Stig } from './svefn'
 
-type Syn = 'nott' | 'ferlar' | 'minni'
-const SYNIR: [Syn, string][] = [['nott', 'Nóttin'], ['ferlar', 'Tveir ferlar'], ['minni', 'Svefn og minni']]
+type Syn = 'nott' | 'ferlar' | 'minni' | 'vidtaki'
+const SYNIR: [Syn, string][] = [['nott', 'Nóttin'], ['ferlar', 'Tveir ferlar'], ['minni', 'Svefn og minni'], ['vidtaki', 'Viðtakinn']]
 
 /* ---------- Nóttin ---------- */
 /** Hvað er í gangi í heilanum á hverju stigi: vaka í berki, dýpt hægu bylgjunnar, snældur, draumsvefn og lömun. */
@@ -218,23 +219,61 @@ function useMinni(virk: boolean) {
   return { blad }
 }
 
+/* ---------- Viðtakinn ---------- */
+/** Sami A2A-viðtaki á báðum myndum, mældur annars vegar með adenósíni í sætinu og hins vegar með koffíni. */
+type Seti = 'adenosin' | 'koffin'
+const LITIR_A2A: [string, string, string] = ['#5b8ed6', '#1d3557', '#c7daf4'], NAFN_A2A: MarkStill['n'] = ['A2A-viðtaki', [1.2, 0.2, 0.4], 60]
+const MORK: Record<Seti, MarkStill> = {
+  adenosin: { skra: 'adenosin', teg: 'orvi', skali: 0.95, y: 0.6, himna: 1.5, litir: LITIR_A2A, n: NAFN_A2A, inn: ['#ffd84a', 'cAMP'], lyf: ['Adenósín', -120], uti: 'Utan frumu', inni: 'Inni í frumunni' },
+  koffin: { skra: 'koffin', teg: 'blokki', skali: 0.95, y: 0.6, himna: 1.5, litir: LITIR_A2A, n: NAFN_A2A, inn: ['#8fd0ff', 'Adenósín'], ut: ['#ffd84a', 'cAMP'], lyf: ['Koffín', -120], uti: 'Utan frumu', inni: 'Inni í frumunni' },
+}
+const SETAKAFA: [string, ReactNode][] = [
+  ['Hvernig er vitað hvar koffínið situr?', <>Viðtakinn var kristallaður með koffíni í sætinu og lögunin lesin af því hvernig röntgengeisli beygist um kristalinn. Fyrsta myndin kom 2011 og greindi 3,6 Å, sú sem hér er notuð er frá 2017 og greinir 2,1 Å. Yfirborðið hér er reiknað úr hnitum 2.280 atóma í viðtakanum og fjórtán í koffíninu. <H r={['dore11', 'cheng17']} /></>],
+  ['Af hverju kveikir koffínið ekki á viðtakanum?', <>Það dugar ekki að eitthvað fylli vasann. Örvinn þarf líka að hreyfa spírurnar lítillega, og sú hreyfing sést þegar mælingar á viðtakanum með örva í sætinu eru bornar saman við mælingar með hemli. Sömu einkenni ganga aftur í mörgum skyldum viðtökum. <H r={['lebon11']} /></>],
+  ['Eru fleiri en ein gerð af adenósínviðtaka?', <>Fjórar: A1, A2A, A2B og A3. Í heilanum skipta A1 og A2A mestu og þeir eru helstu mörk koffíns. A1 lækkar cAMP í frumunni en A2A hækkar það. <H b="Me 461" r={['fredholm11']} /></>],
+  ['Hvor viðtakinn ræður vökuáhrifunum?', <>Koffín hélt vöku fyrir venjulegum músum og músum sem vantaði A1-viðtakann, en ekki músum sem vantaði A2A. Síðar var viðtakinn þaggaður í skel accumbens-kjarnans einni saman í rottum og áhrifin hurfu líka, en ekki þegar hann var þaggaður í kjarnanum miðjum. <H b="Me 460" r={['huang05', 'lazarus11']} /></>],
+  ['Er þetta það eina sem koffín gerir?', <>Í þeim skömmtum sem fólk drekkur, já að ráði. Koffín hemur líka ensímið sem brýtur niður cAMP og losar kalsíum innan frumna, en það þarf margfalt hærri styrk, upp undir eiturmörk. <H b="Me 460" /></>],
+  ['Af hverju er viðtakinn skorinn í sundur?', <>Til að sjá inn í vasann. Framhlutinn er tekinn af í fletinum þar sem efnið situr, annars væri það falið inni í próteininu. Himnan er teiknuð inn á sinn stað eftir mælingu á því hvar hún liggur um viðtakann.</>],
+]
+function useVidtaki() {
+  const [s, setS] = useState<Seti>('adenosin')
+  const H2: Record<Seti, string> = { adenosin: 'Adenósín sest í sætið', koffin: 'Koffínið situr í sama sæti' }
+  const X: Record<Seti, ReactNode> = {
+    adenosin: <>Viðtakinn liggur þvert í gegnum himnuna í sjö spírum. Vasinn sem adenósínið sest í er inni í miðju búntinu, ofarlega, og opnast út úr frumunni: hvorugt efnið þarf því að komast inn fyrir til að verka. Þegar adenósínið sest færast spírurnar lítið eitt til, G-prótein sest á viðtakann að innanverðu og boðið heldur áfram. A2A-viðtakinn hækkar cAMP í frumunni. G-próteinið er úr annarri mælingu á sama viðtaka og lagt hér á sinn stað. <H r={['lebon11', 'garcianafria18', 'fredholm11']} /></>,
+    koffin: <>Koffín er xantín, þrímetýlað púrín sem líkist adenósíni nógu mikið til að komast í sama vasann. Það fyllir hann en kallar ekki fram hreyfinguna sem þarf, svo ekkert boð fer inn, og á meðan kemst adenósínið ekki að. Vasinn er sá sami og adenósínið sat í á hinni myndinni og næsta atóm viðtakans er um 3,5 Å frá koffíninu. <H b="Me 460" r={['cheng17', 'dore11']} /></>,
+  }
+  const blad = <>
+    <h2>{H2[s]}</h2><Mal>{X[s]}</Mal>
+    <Takkar merki="Í sætinu" kostir={[['adenosin', 'Adenósín'], ['koffin', 'Koffín']]} gildi={s} velja={setS} />
+    <p className="smatt">Lögun próteinsins og efnisins er reiknuð úr mældum atómhnitum. Agnirnar sem hreyfast og himnan eru teiknaðar til skýringar.</p>
+    <Kafa sp={SETAKAFA} />
+  </>
+  return { blad, s }
+}
+
 /* ---------- Flipinn ---------- */
 const K = 1.75, STAD: P3 = [0, -6.95 * K, 0.1 * K]
 const HORN_HEILI: Horn = MJO ? { fra: [7.4, 1.3, 2.8], a: [0, 0.35, 0] } : { fra: [6.7, 1.2, 2.5], a: [0, 0, 0] }
+const HORN_MARK: Horn = { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }
 const LYSING: Record<Syn, string> = {
   nott: 'Gegnsær heili þar sem hæg bylgja líður aftur eftir berkinum og vökubrautir lýsa',
   ferlar: 'Gegnsær heili sem skiptist á að vaka og sofa yfir þrjá sólarhringa',
   minni: 'Gegnsær heili þar sem boð fara úr drekanum upp í börkinn í hægum svefni',
+  vidtaki: 'Adenósínviðtaki skorinn í sundur við vasann þar sem adenósín eða koffín situr',
 }
 export default function Svefninn({ ramma }: { ramma: Rammi }) {
-  const [syn, setSyn] = useState<Syn>(() => undirslod(['nott', 'ferlar', 'minni'] as const, 'nott'))
-  const S = { nott: useNott(syn === 'nott'), ferlar: useFerlar(syn === 'ferlar'), minni: useMinni(syn === 'minni') }
+  const [syn, setSyn] = useState<Syn>(() => undirslod(['nott', 'ferlar', 'minni', 'vidtaki'] as const, 'nott'))
+  const S = { nott: useNott(syn === 'nott'), ferlar: useFerlar(syn === 'ferlar'), minni: useMinni(syn === 'minni'), vidtaki: useVidtaki() }
   const merki: ReactNode = syn === 'minni'
     ? <><Merki position={[STOD.dreki[0], STOD.dreki[1] - 0.06, STOD.dreki[2]]} hlid={MJO ? 20 : 170} texti="Dreki" flokkur="lina" /><Merki position={STOD.ennisblad} hlid={-90} texti="Börkur" flokkur="lina" /></>
     : <><Merki position={[STOD.stofn[0], STOD.stofn[1] - 0.04, STOD.stofn[2]]} hlid={MJO ? -20 : -90} texti="Vökukerfið" flokkur="lina" /><Merki position={STOD.stuka} hlid={MJO ? 20 : 150} texti="Stúka" flokkur="lina daufur" />{!MJO && <Merki position={STOD.kongull} hlid={110} texti="Heilaköngull" flokkur="lina daufur" />}<Merki position={[STOD.undirstuka[0], STOD.undirstuka[1], STOD.undirstuka[2] + 0.1]} hlid={MJO ? 20 : -150} texti="Undirstúka" flokkur="lina daufur" /><Merki position={[STOD.maena[0], STOD.maena[1] - 0.1, STOD.maena[2]]} hlid={MJO ? -20 : -90} texti="Niður í mænu" flokkur="lina daufur" /></>
   return <Leiksvid {...ramma} lykill={syn} blad={<><Takkar merki="Sýn" kostir={SYNIR} gildi={syn} velja={setSyn} />{S[syn].blad}</>}>
-    <Strigi horn={HORN_HEILI} hlidrun={0.12} min={2} max={24} ljomi={0.3} lysing={LYSING[syn]}><Suspense fallback={null}>
-      <group scale={K} position={STAD}><Svefnheili>{merki}</Svefnheili></group>
-    </Suspense></Strigi>
+    {syn === 'vidtaki'
+      ? <Strigi horn={HORN_MARK} hlidrun={0.1} ljomi={0.35} lysing={LYSING[syn]}><Suspense fallback={null}>
+        <Mark key={S.vidtaki.s} m={MORK[S.vidtaki.s]} lyf />
+      </Suspense></Strigi>
+      : <Strigi horn={HORN_HEILI} hlidrun={0.12} min={2} max={24} ljomi={0.3} lysing={LYSING[syn]}><Suspense fallback={null}>
+        <group scale={K} position={STAD}><Svefnheili>{merki}</Svefnheili></group>
+      </Suspense></Strigi>}
   </Leiksvid>
 }

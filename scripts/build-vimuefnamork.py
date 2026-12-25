@@ -67,3 +67,14 @@ if vill('ghb'):
 if vill('sterar'):
     # Hormónabindihluti andrógenviðtaka úr mönnum með testósteróni, 2AM9.
     A = [a for a in lesa('2AM9.pdb') if a[2] == 'A' and (a[5] or a[1] == 'TES')]; print('TES', sum(a[1] == 'TES' for a in A)); gera('sterar', A, lambda a: a[1] == 'TES', himna=False, skali=1.5, fram=0.4)
+if vill('koffin'):
+    # A2A-adenósínviðtaki úr mönnum með koffíni, 5MZP. Lega í himnu úr OPM, sem heldur aðeins viðtakanum eftir; bRIL-samruninn úr tilrauninni fylgir ekki með.
+    A = upp(lesa('opm_5mzp.pdb')); r = sorted({a[3] for a in A if a[2] == 'A' and a[5]}); print('CFF', sum(a[1] == 'CFF' for a in A), 'leifir', r[0], r[-1], len(r))
+    gera('koffin', [a for a in A if a[2] == 'A' and (a[5] or a[1] == 'CFF')], lambda a: a[1] == 'CFF', hyrn=24000, fram=0.4)
+if vill('adenosin'):
+    # Sami viðtaki með adenósíni sjálfu, 2YDO. Þar er enginn samruni, en engin lega í himnu heldur, svo byggingin er lögð á 5MZP.
+    # Gs-próteinið er úr 6GDG, mælingu á sama viðtaka með G-próteini. Viðtakinn þar er felldur að 2YDO og G-próteinið fylgir með. Nanólíkaminn úr tilrauninni (keðja E) fylgir ekki.
+    B = [a for a in upp(lesa('opm_5mzp.pdb')) if a[2] == 'A' and a[5]]
+    A = leggja([a for a in lesa('2YDO.cif') if (a[2] == 'A' and a[5]) or a[1] == 'ADN'], B); print('ADN', sum(a[1] == 'ADN' for a in A))
+    G = lesa('6GDG.cif'); V = [a for a in G if a[2] == 'A' and a[5]]; W = leggja(V, [a for a in A if a[5]]); Q_, t = kabsch(X(V), X(W)); G = med(G, X(G) @ Q_ + t)
+    gera('adenosin', A, lambda a: a[1] == 'ADN', hyrn=24000, fram=0.4, fylgja=gprot(G, 'D', 'BC'))
