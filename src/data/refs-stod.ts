@@ -25,4 +25,5 @@ export const REFS_STOD: Heimild[] = [
   g('wilke99', 'Wilke, H.-J., Neef, P., Caimi, M., o.fl. (1999). New in vivo measurements of pressures in the intervertebral disc in daily life. Spine, 24(8), 755–762.', '10.1097/00007632-199904150-00005'),
   g('neidlinger06', 'Neidlinger-Wilke, C., Wuertz, K., Urban, J. P. G., o.fl. (2006). Regulation of gene expression in intervertebral disc cells by low and high hydrostatic pressure. European Spine Journal, 15(S3), 372–378.', '10.1007/s00586-006-0112-1'),
   g('chiu15', 'Chiu, C.-C., Chuang, T.-Y., Chang, K.-H., o.fl. (2015). The probability of spontaneous regression of lumbar herniated disc: A systematic review. Clinical Rehabilitation, 29(2), 184–195.', '10.1177/0269215514540919'),
+  g('petrof93', 'Petrof, B. J., Shrager, J. B., Stedman, H. H., o.fl. (1993). Dystrophin protects the sarcolemma from stresses developed during muscle contraction. Proceedings of the National Academy of Sciences, 90(8), 3710–3714.', '10.1073/pnas.90.8.3710'),
 ]

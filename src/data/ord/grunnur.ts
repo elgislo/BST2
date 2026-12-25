@@ -1,0 +1,28 @@
+import { w } from './gerd'
+
+export default [
+  w('Millifrumuefni', 'millifrumuefn:efni', 'Efnið á milli frumnanna í vef, mest sterkir þræðir og vatnsríkt hlaup. Frumurnar búa það til sjálfar.', 'Al 685, 688'),
+  w('Utanfrumuvökvi', 'utanfrumuvökv:ki', 'Allur vökvi líkamans sem er utan við frumurnar, bæði í blóðinu og á milli frumnanna.', 'Gu 3'),
+  w('Samvægi', 'samvæg:efni', 'Líkaminn heldur hita, sýrustigi, blóðsykri og fleiru nær stöðugu þótt umhverfið breytist.', 'Gu 4'),
+  w('Jákvæð afturvirkni', 'jákvæð afturvirkni, jákvæðri afturvirkni, jákvæða afturvirkni, jákvæðrar afturvirkni', 'Svarið ýtir breytingunni áfram í sömu átt. Hún magnast þar til eitthvað stöðvar hana, eins og hríðirnar í fæðingu.', 'Gu 8'),
+  w('Neikvæð afturvirkni', 'neikvæð afturvirkni, neikvæðri afturvirkni, neikvæða afturvirkni, neikvæðrar afturvirkni, neikvæða afturvirknin', 'Svarið vinnur á móti breytingunni og færir gildið aftur á sinn stað, eins og hitastillir á ofni.', 'Gu 7, 8'),
+  w('Kollagen', 'kollagen:hk, kollagenþræðir, kollagenþræði, kollagenþráðum, kollagenþráða, kollagenknippi, kollagennet', 'Sterkasta byggingarprótein líkamans. Það myndar langa kaðla sem halda húð, sinum og beinum saman.', 'Al 140, 689'),
+  w('Elastín', 'elastín:hk, elastínþráðum, elastínþræðir, elastínþræði, teygjuþræðir, teygjuþræði, teygjuþráðum, teygjuþráða', 'Prótein sem teygist og skreppur aftur saman eins og gúmmí. Það er til dæmis í húð, æðum og lungum.', 'Al 140, 690'),
+  w('Estrógen', 'estrógen:hk', 'Kynhormón, mest úr eggjastokkunum. Það þykkir slímhúð legsins og verndar beinin.', 'Gu 991, 993, 994'),
+  w('Testósterón', 'testósterón:hk', 'Kynhormón, mest úr eistunum. Það knýr myndun sáðfrumna og stækkar vöðva.', 'Gu 975, 982'),
+  w('Eggbú', 'eggbú, eggbús, eggbúi, eggbúum, eggbúa, eggbúið, eggbúinu, eggbúsins, eggbúin, eggbúunum, eggbúanna', 'Lítil blaðra í eggjastokknum með einu óþroskuðu eggi og frumunum sem næra það.', 'Gu 987, 989', undefined, ['Eggbú í vexti', 'Fullþroska eggbú', 'Sprungið eggbú']),
+  w('Slagbilsþrýstingur', 'slagbilsþrýstingur, slagbilsþrýsting, slagbilsþrýstingi, slagbilsþrýstings, slagbilsþrýstingurinn, slagbilsþrýstinginn, slagbilsþrýstingnum', 'Efri talan í blóðþrýstingi, um 120. Hún er þrýstingurinn þegar hjartað dælir blóðinu út.', 'Gu 168'),
+  w('Útfall hjartans', 'útfall hjartans, útfalli hjartans, útfalls hjartans, útfall:hk', 'Blóðið sem hjartað dælir á einni mínútu, um 5 lítrar í hvíld.', 'Gu 229'),
+  w('Lífsrýmd', 'lífsrýmd:kv', 'Mesta loft sem þú getur andað frá þér eftir að hafa fyllt lungun alveg.', 'Gu 469'),
+  w('Fleiðra', 'fleiðr:va, fleiðruhol:hk, veggfleiðr:va', 'Þunn, tvöföld himna utan um lungun. Vökvi á milli laganna lætur þau renna mjúklega þegar þú andar.', 'Gr 128'),
+  w('Miðmæti', 'miðmæt:efni', 'Svæðið í miðju brjóstholinu, á milli lungnanna. Þar eru hjartað og stóru æðarnar.', 'Gr 124, 180'),
+  w('Háluhimna', 'háluhimn:va', 'Slétt og rök himna utan um líffæri. Hún er í tveimur lögum sem renna hvort við annað án núnings.', 'Gr 181, 182'),
+  w('Lífhimna', 'lífhimn:va', 'Himnan sem klæðir kviðarholið að innan og umlykur flest líffærin í því.', 'Gr 260'),
+  w('Þrýstinemi', 'þrýstinem:ki', 'Taugaendi í stórri slagæð sem finnur þegar blóðþrýstingurinn breytist og lætur heilann vita.', 'Gu 205, 206'),
+  w('Heilastofn', 'heilastofn, heilastofni, heilastofns, heilastofninn, heilastofninum, heilastofnsins', 'Stilkurinn milli heila og mænu. Hann stýrir öndun, hjartslætti og öðru sem þú þarft ekki að hugsa um.', 'Gu 673'),
+  w('Oxýtósín', 'oxýtósín:hk, oxýtósínlosun, oxýtósínlosunin', 'Hormón sem lætur legið dragast saman í fæðingu og hjálpar mjólkinni út við brjóstagjöf.', 'Gu 905, 1012'),
+  w('Hóstarkirtill', 'hóstarkirtill, hóstarkirtil, hóstarkirtils, hóstarkirtli, hóstarkirtillinn, hóstarkirtilinn, hóstarkirtlinum, hóstarkirtilsins', 'Kirtill aftan við bringubeinið. Þar þroskast T-frumur, ein tegund varnarfrumna.', 'Gu 434; Ja 317'),
+  w('Heilataug', 'heilataug:kv', 'Taug sem kemur beint frá heilanum en ekki mænunni. Pörin eru tólf.', 'Gr 894'),
+  w('Taugamót', 'taugamót, taugamótum, taugamóta, taugamótin, taugamótunum, taugamótanna, taugamótabil, taugamótabilið, taugamótabilinu', 'Staðurinn þar sem ein taugafruma sendir boð til þeirrar næstu. Örmjótt bil er á milli þeirra.', 'Gu 546, 547'),
+  w('Djúpfella', 'djúpfell:va', 'Sterkt lag af bandvef utan um vöðvana, undir húðinni og fitunni.', 'Gr 24'),
+]

@@ -1,0 +1,36 @@
+/* Tímastikur ofnæmiskaflans */
+.ofntimi, .gerdatimi { justify-self: end; width: min(980px, 64vw); pointer-events: auto; font: 500 14px/1.3 var(--titill); color: #f3dcd5; }
+.ofntimi, .gerdatimi { padding: 10px 18px 14px; border-radius: 16px; background: rgba(12, 5, 10, .82); box-sizing: border-box; }
+.ofntimi { display: grid; grid-template-columns: auto minmax(0, 1fr) 74px; align-items: center; gap: 16px; }
+.ofntimi output { font-size: 18px; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.ofnstika { position: relative; height: 72px; margin-bottom: 22px; }
+.ofnstika svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ofnstika path { stroke-width: 2; vector-effect: non-scaling-stroke; } .ofnstika .a { fill: rgba(255, 138, 92, .34); stroke: #ff9a6a; } .ofnstika .b { fill: rgba(255, 127, 140, .22); stroke: #ff7f8c; stroke-dasharray: 6 4; } .ofnstika .lina { fill: none; stroke: #fff3ec; }
+.ofnstika input { position: absolute; left: -8px; right: -8px; bottom: -9px; width: calc(100% + 16px); margin: 0; height: 22px; cursor: ew-resize; touch-action: none; }
+.ofnstika > span { position: absolute; pointer-events: none; font-weight: 600; white-space: nowrap; } .ofnstika .n1 { left: 17%; top: 30px; } .ofnstika .n2 { left: 77%; top: 44px; } .ofnstika .n0 { left: 40%; top: 48px; color: #e9d0c9; }
+.ofntimi .ofnkvardi, .gerdatimi .ofnkvardi { position: absolute; left: 0; right: 0; bottom: -30px; height: 18px; } .gerdatimi .ofnkvardi { left: 58px; right: 28px; bottom: 10px; }
+.ofnkvardi i { position: absolute; transform: translateX(-50%); font: 500 13px/1.3 var(--titill); color: #e9d0c9; white-space: nowrap; } .ofnkvardi i:first-child { transform: none; } .ofntimi .ofnkvardi i:last-child { transform: translateX(-100%); }
+.gerdatimi { position: relative; display: grid; gap: 2px; padding-bottom: 34px; }
+.leiksvid .gerdatimi button { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; padding: 3px 10px 3px 0; border: 0; border-radius: 9px; background: rgba(16, 7, 12, .55); color: inherit; }
+.leiksvid .gerdatimi button[aria-pressed='true'] { background: rgba(255, 225, 215, .17); color: #fff; box-shadow: inset 3px 0 0 var(--c); }
+.gerdatimi b { text-align: center; } .gerdatimi span { position: relative; height: 16px; margin-left: 10px; } .gerdatimi span i { position: absolute; top: 2px; height: 12px; border-radius: 6px; background: var(--c); opacity: .75; } .gerdatimi span i.dauft { opacity: .35; } .gerdatimi [aria-pressed='true'] span i { opacity: 1; } .gerdatimi [aria-pressed='true'] span i.dauft { opacity: .5; } .gerdatimi em { font: 500 13px/16px var(--titill); color: #e9d0c9; position: absolute; left: 0; }
+@media (min-width: 761px) { .leiksvid:has(.ofntimi) .blad, .leiksvid:has(.gerdatimi) .blad { bottom: 90px; } }
+@media (max-width: 760px) {
+  .ofntimi, .gerdatimi { width: 100%; box-sizing: border-box; padding: 0 16px; } .ofntimi { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; } .ofntimi > button { display: none; } .ofnstika { height: 46px; } .ofnstika .n1 { top: 8px; } .ofnstika .n2 { top: 16px; left: 72%; } .ofnstika .n0 { top: 18px; } .ofnstika > span { font-size: 12px; } .ofntimi output { font-size: 14px; }
+  .ofnkvardi i { font-size: 11px; } .ofntimi .ofnkvardi i:nth-child(4), .gerdatimi .ofnkvardi i:nth-child(2), .gerdatimi .ofnkvardi i:nth-child(4), .gerdatimi .ofnkvardi i:nth-child(6) { display: none; } .gerdatimi { gap: 1px; padding-top: 6px; padding-bottom: 24px; } .leiksvid .gerdatimi button { min-height: 0; height: 21px; padding: 0 10px 0 0; }
+  .leiksvid:has(.gerdatimi) .blad { max-height: 40vh; } .leiksvid:has(.ofntimi) .blad { max-height: 38vh; } .gerdatimi .ofnkvardi { left: 56px; right: 26px; bottom: 5px; }
+}
+
+/* Samanburður og meðferð */
+.samtafla { justify-self: end; width: min(980px, 64vw); box-sizing: border-box; padding: 8px 18px 6px; border-radius: 16px; background: rgba(12, 5, 10, .86); pointer-events: auto; color: #f3dcd5; }
+.samtafla table { font: 500 14.5px/1.35 var(--titill); table-layout: fixed; } .samtafla th, .samtafla td { padding: 4px 12px 4px 0; border: 0; text-align: left; vertical-align: top; color: inherit; background: none; } .samtafla tr + tr > * { border-top: 1px solid rgba(255, 225, 215, .12); }
+.samtafla thead th { color: #ffc45a; font-weight: 700; } .samtafla tbody th { color: #d9b9b2; font-weight: 500; } .samtafla thead td, .samtafla tbody th { width: 19%; } .samtafla p { margin: 0; max-width: none; font-size: 12px; text-align: right; }
+.blad .samtafla { display: none; }
+.ofnkedja { display: flex; justify-content: center; justify-self: end; width: min(980px, 64vw); margin: 0; padding: 0; list-style: none; font: 600 14px/1.2 var(--titill); color: #d9bcb6; } .ofnkedja li { display: flex; align-items: center; padding: 8px 12px; border-radius: 99px; background: rgba(16, 7, 12, .85); box-shadow: inset 0 0 0 1.5px rgba(255, 225, 215, .22); white-space: nowrap; } .ofnkedja li + li { margin-left: 18px; position: relative; } .ofnkedja li + li::before { content: ''; position: absolute; right: 100%; width: 18px; height: 1.5px; background: rgba(255, 225, 215, .35); }
+.ofnkedja .mark { color: #fff; box-shadow: inset 0 0 0 2px #ff5fa8; } .ofnkedja .hitt { background: #ff5fa8; color: #2a0616; box-shadow: none; }
+@media (min-width: 761px) { .leiksvid:has(.ofnkedja) .blad { bottom: 136px; } }
+@media (max-width: 760px) {
+  .botn .samtafla { display: none; } .blad .samtafla { display: block; width: 100%; padding: 0; background: none; } .blad .samtafla table { font-size: 13px; } .samtafla thead td, .samtafla tbody th { width: 26%; } .samtafla td, .samtafla th { overflow-wrap: anywhere; hyphens: auto; } .samtafla th, .samtafla td { padding-right: 8px; }
+  .leiksvid:has(.blad .samtafla) .blad { max-height: 46vh; }
+  .ofnkedja { width: 100%; box-sizing: border-box; justify-content: start; overflow-x: auto; padding: 0 16px; scrollbar-width: none; font-size: 13px; } .ofnkedja li { flex: none; padding: 7px 10px; } .ofnkedja li + li { margin-left: 12px; } .ofnkedja li + li::before { width: 12px; } .leiksvid:has(.ofnkedja) .blad { max-height: 44vh; }
+}

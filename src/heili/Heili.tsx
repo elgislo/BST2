@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
@@ -89,32 +90,32 @@ export default function Heili({ heim }: { heim: () => void }) {
   useEffect(() => { if (ham !== 'vidbragd') return; const id = setInterval(() => tik((n) => n + 1), 90); return () => clearInterval(id) }, [ham])
   const synTakkar = <div className="valkostir i-rod">{([['utan', 'Utan frá'], ['midja', 'Skorinn í miðju'], ['sundur', 'Sundurtekinn']] as const).map(([s, t]) => <button key={s} type="button" aria-pressed={syn === s} onClick={() => setSyn(s)}>{t}</button>)}</div>
   const D = val ? HLUTAR[val] : null
-  const hBlad = <>{D ? <><h2>{D.n}</h2><p className="meginmal lagmark">{D.t} <H b={D.b} r={D.r} /></p></> : <><h2>Smelltu á hluta heilans</h2><p className="meginmal lagmark">Vinstra hvelið er ráðandi fyrir tungumál og rökhugsun hjá um 95% fólks, en það hægra er sérhæfðara fyrir tónlist, rýmisskyn og raddblæ. <H b="Gu 701, 702" /></p></>}{synTakkar}
+  const hBlad = <>{D ? <><h2>{D.n}</h2><Mal className="meginmal lagmark">{D.t} <H b={D.b} r={D.r} /></Mal></> : <><h2>Smelltu á hluta heilans</h2><Mal className="meginmal lagmark">Vinstra hvelið er ráðandi fyrir tungumál og rökhugsun hjá um 95% fólks, en það hægra er sérhæfðara fyrir tónlist, rýmisskyn og raddblæ. <H b="Gu 701, 702" /></Mal></>}{synTakkar}
     <div className="valkostir i-rod">{Object.keys(HLUTAR).filter((k) => syn === 'utan' ? !HLUTAR[k].syn || HLUTAR[k].syn === 'utan' : syn === 'midja' ? HLUTAR[k].syn === 'midja' : HLUTAR[k].syn === 'sundur' || HLUTAR[k].syn === 'midja').map((k) => <button key={k} type="button" aria-pressed={val === k} onClick={() => setVal(val === k ? null : k)}>{HLUTAR[k].n}</button>)}</div></>
   // Leikurinn
   const L = rod[li], lVelja = (n: string) => { if (rett || !L) return; if (L.s.includes(n)) { setRett(true); setRangt(null) } else { setRangt(n); setVillur(villur + 1) } }
   const [visb, setVisb] = useState(false), kostir = useMemo(() => (L ? sam([L.s[0], ...sam([...new Set(LEIKUR.filter((x) => x.syn === L.syn).map((x) => x.s[0]))].filter((x) => !L.s.includes(x))).slice(0, 2)]) : []), [L])
   useEffect(() => { setVisb(false); if (ham === 'leikur' && L) setSyn(L.syn) }, [ham, li, rod])
-  const lBlad = !L ? <><h2>Þú fannst allt</h2><p className="meginmal">Villur á leiðinni: {villur}.</p><div className="takkar"><button type="button" className="adal" onClick={() => { setRod(sam(LEIKUR)); setLi(0); setVillur(0); setRett(false) }}>Aftur</button></div></> : (
+  const lBlad = !L ? <><h2>Þú fannst allt</h2><Mal>Villur á leiðinni: {villur}.</Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setRod(sam(LEIKUR)); setLi(0); setVillur(0); setRett(false) }}>Aftur</button></div></> : (
     <><p className="talning">{li + 1} / {rod.length}</p><h2>{L.q}</h2>{!rett && <p className="undirtitill">Hvaða hluti heilans sér um þetta? Smelltu á hann á myndinni.</p>}
-      <div className="lagmark">{rett ? <><p className="domur rett">{nofn[L.s[0]]}</p><p className="meginmal">{L.x} <H b={L.b} r={L.r} /></p></> : rangt ? <p className="domur rangt">Þetta er {nofn[rangt].toLowerCase()}. Reyndu aftur.</p> : null}{!rett && visb && <div className="valkostir i-rod">{kostir.map((k) => <button key={k} type="button" onClick={() => lVelja(k)}>{nofn[k]}</button>)}</div>}</div>
+      <div className="lagmark">{rett ? <><p className="domur rett">{nofn[L.s[0]]}</p><Mal>{L.x} <H b={L.b} r={L.r} /></Mal></> : rangt ? <p className="domur rangt">Þetta er {nofn[rangt].toLowerCase()}. Reyndu aftur.</p> : null}{!rett && visb && <div className="valkostir i-rod">{kostir.map((k) => <button key={k} type="button" onClick={() => lVelja(k)}>{nofn[k]}</button>)}</div>}</div>
       <div className="takkar">{!rett && !visb && <button type="button" className="adal" onClick={() => setVisb(true)}>Vísbending</button>}{rett ? <button type="button" className="adal" onClick={() => { setLi(li + 1); setRett(false); setRangt(null) }}>Næsta</button> : <button type="button" onClick={() => { setRett(true); setVillur(villur + 1); setRangt(null) }}>Sýna svarið</button>}</div></>
   )
   const T = TRE.find((x) => x.k === tre)!
-  const kBlad = <><h2>{T.n}</h2><p className="meginmal">{T.t} <H b={T.b} /></p><div className="taugatre">{TRE.map((x) => <button key={x.k} type="button" style={{ marginLeft: x.d * 22 }} aria-pressed={x.k === tre} onClick={() => setTre(x.k)}>{x.n}</button>)}</div></>
+  const kBlad = <><h2>{T.n}</h2><Mal>{T.t} <H b={T.b} /></Mal><div className="taugatre">{TRE.map((x) => <button key={x.k} type="button" style={{ marginLeft: x.d * 22 }} aria-pressed={x.k === tre} onClick={() => setTre(x.k)}>{x.n}</button>)}</div></>
   // Drif eða sef
   const org = ROD[ai], A = org ? AHRIF[org] : null, rettA = A ? (stada === 'drif' ? A.d : A.s) : '', ak = useMemo(() => (A ? sam([A.d, A.s]) : []), [ai])
   const byrja = (s: 'drif' | 'sef') => { setStada(s); setAi(0); setAsvar('') }
   const aBlad = (
     <><div className="valkostir i-rod"><button type="button" aria-pressed={stada === 'drif'} onClick={() => byrja('drif')}>Hundur eltir þig</button><button type="button" aria-pressed={stada === 'sef'} onClick={() => byrja('sef')}>Þú hvílist eftir mat</button></div>
       {A ? <><p className="talning">{stada === 'drif' ? 'Driftaugakerfið' : 'Seftaugakerfið'}, {ai + 1} / {ROD.length}</p><h2>{A.q}</h2><div className="valkostir">{ak.map((x) => <button key={x} type="button" className={asvar ? (x === rettA ? 'svar-rett' : x === asvar ? 'svar-rangt' : 'dauft') : ''} onClick={() => { if (!asvar) setAsvar(x) }}>{x}</button>)}</div>
-        {asvar && <><p className="meginmal">{stada === 'drif' ? A.dx : A.sx} <H b="Gu 734, 735; Me 69" /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setAi(ai + 1); setAsvar('') }}>Næsta</button></div></>}</>
-        : <><h2>{stada === 'drif' ? 'Tilbúin í átök' : 'Hvíld og melting'}</h2><p className="meginmal">{stada === 'drif' ? 'Driftaugakerfið virkjar orkuforða, hækkar hjartslátt og þrýsting og sendir blóð til vöðva — og adrenalín úr nýrnahettumerg lengir áhrifin um allan líkamann.' : 'Seftaugakerfið hægir á hjartanu, örvar meltingu og sparar orku. Hnoðin liggja við sjálf líffærin svo áhrifin verða staðbundnari.'} <H b="Gu 731, 734, 736; Me 68" /></p><div className="takkar"><button type="button" className="adal" onClick={() => byrja(stada === 'drif' ? 'sef' : 'drif')}>{stada === 'drif' ? 'Prófa hvíldina' : 'Prófa flóttann'}</button></div></>}
+        {asvar && <><Mal>{stada === 'drif' ? A.dx : A.sx} <H b="Gu 734, 735; Me 69" /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setAi(ai + 1); setAsvar('') }}>Næsta</button></div></>}</>
+        : <><h2>{stada === 'drif' ? 'Tilbúin í átök' : 'Hvíld og melting'}</h2><Mal>{stada === 'drif' ? 'Driftaugakerfið virkjar orkuforða, hækkar hjartslátt og þrýsting og sendir blóð til vöðva — og adrenalín úr nýrnahettumerg lengir áhrifin um allan líkamann.' : 'Seftaugakerfið hægir á hjartanu, örvar meltingu og sparar orku. Hnoðin liggja við sjálf líffærin svo áhrifin verða staðbundnari.'} <H b="Gu 731, 734, 736; Me 68" /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => byrja(stada === 'drif' ? 'sef' : 'drif')}>{stada === 'drif' ? 'Prófa hvíldina' : 'Prófa flóttann'}</button></div></>}
       <ul className="lykill"><li><i style={{ background: stada === 'drif' ? LIT_T.driftF : LIT_T.sefF }} />Fyrirhnoðafruma, {stada === 'drif' ? 'stutt' : 'löng'}</li><li><i style={{ background: stada === 'drif' ? LIT_T.driftE : LIT_T.sefE }} />Eftirhnoðafruma, {stada === 'drif' ? 'löng' : 'stutt'}</li></ul></>
   )
   const sk = rvSkref(RV.t), stopp = skadi === 'skyn' ? 2 : skadi === 'hreyfi' ? 4 : 9, lokid = RV.t > 7 && RV.t < 90, V = VSK[Math.min(sk, stopp)], S = SKADAR[skadi]
   const vBlad = (
-    <><h2>{lokid && spa !== null ? (spa === S.ja ? 'Rétt hjá þér' : 'Ekki rétt') : V[0]}</h2><p className="meginmal lagmark">{lokid && skadi !== 'enginn' ? <>{S.ja ? 'Viðbragðið virkar.' : 'Ekkert viðbragð.'} {S.x} <H b={S.b} /></> : <>{V[1]} <H b={V[2]} /></>}</p>
+    <><h2>{lokid && spa !== null ? (spa === S.ja ? 'Rétt hjá þér' : 'Ekki rétt') : V[0]}</h2><Mal className="meginmal lagmark">{lokid && skadi !== 'enginn' ? <>{S.ja ? 'Viðbragðið virkar.' : 'Ekkert viðbragð.'} {S.x} <H b={S.b} /></> : <>{V[1]} <H b={V[2]} /></>}</Mal>
       {skadi === 'enginn' || spa !== null ? <div className="takkar"><button type="button" className="adal" onClick={() => { RV.t = 0 }}>Slá á hnéð</button></div> : <><p className="talning">Virkar viðbragðið samt?</p><div className="takkar"><button type="button" onClick={() => { setSpa(true); RV.t = 0 }}>Já</button><button type="button" onClick={() => { setSpa(false); RV.t = 0 }}>Nei</button></div></>}
       <p className="talning">Hvað er skaddað?</p><div className="valkostir i-rod">{(Object.keys(SKADAR) as Skadi[]).map((k) => <button key={k} type="button" aria-pressed={skadi === k} onClick={() => { setSkadi(k); setSpa(null) }}>{SKADAR[k].n}</button>)}</div></>
   )

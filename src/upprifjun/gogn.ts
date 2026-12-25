@@ -1,5 +1,7 @@
+import type { ParIdOfn } from '../ofnaemi/PorOfn'
+import { ORD_STOD, POR_STOD, TOLUR_STOD, type ParIdStod } from './stodkerfi'
 /* ---------- Samanburður ---------- */
-export type ParId = 'stjorn' | 'kirtlar' | 'ans' | 'aedar' | 'ondun' | 'onaemi' | 'skipting' | 'sykur' | 'sviti'
+export type ParId = 'stjorn' | 'kirtlar' | 'ans' | 'aedar' | 'ondun' | 'onaemi' | 'skipting' | 'sykur' | 'sviti' | ParIdOfn | ParIdStod
 export interface Par { id: ParId; n: string; a: string; b: string; ath: string; bls: string; r: [string, string, string][] }
 /** Hver röð: heiti, vinstri dálkur, hægri dálkur. */
 export const POR: Par[] = [
@@ -21,6 +23,11 @@ export const POR: Par[] = [
     ['Orsök', 'Beta-frumur eyðast og hætta að mynda insúlín', 'Vefir verða ónæmir fyrir insúlíni'], ['Byrjar', 'Oftast í bernsku eða unglingsárum', 'Oftast eftir þrítugt eða seinna'], ['Algengi', 'Um 5 til 10% tilfella', 'Um 90 til 95% tilfella'], ['Meðferð', 'Insúlín alla ævi', 'Mataræði, hreyfing og lyf']] },
   { id: 'sviti', n: 'Svitakirtlar', a: 'Eccrine', b: 'Apocrine', ath: 'Annar kælir líkamann. Hinn vaknar við kynþroska.', bls: '99, 100', r: [
     ['Hvar', 'Nær alls staðar, mest á enni, lófum og iljum', 'Handarkrikar og nári'], ['Opnast', 'Beint á yfirborð húðar', 'Í hársekk'], ['Byrjar', 'Skömmu eftir fæðingu', 'Við kynþroska'], ['Kæling', 'Kælir líkamann með uppgufun', 'Tekur ekki þátt í kælingu']] },
+  { id: 'ofngerd', n: 'Ofnæmisgerðir', a: 'Gerð I', b: 'Gerð IV', ath: 'Mótefnin bíða tilbúin á mastfrumunum. T-frumurnar þurfa fyrst að berast á staðinn.', bls: 'Ja 613, 614, 630–633; Ro 110–113, 118, 119', r: [
+    ['Hvað bregst', 'IgE á mastfrumum', 'T-frumur, engin mótefni'], ['Kemur fram', 'Á 5 til 30 mínútum', 'Á 1 til 3 dögum'], ['Helsta boðefnið', 'Histamín', 'Frumuboðefni sem kalla á stórætur'], ['Dæmi', 'Frjókornaofnæmi', 'Snertiofnæmi fyrir nikkeli']] },
+  { id: 'ofnothol', n: 'Ofnæmi og óþol', a: 'Mjólkurofnæmi', b: 'Laktósaóþol', ath: 'Ofnæmi er svar við próteini. Óþol er skortur á ensími.', bls: 'Ja 602, 624; Ro 577, 579; Gu 790, 804', r: [
+    ['Kveikjan', 'Prótein í mjólkinni', 'Mjólkursykur'], ['Hvað bregst', 'IgE og mastfrumur', 'Ekkert ónæmissvar, laktasa vantar'], ['Einkenni', 'Uppköst, niðurgangur og ofsakláði', 'Uppþemba og niðurgangur'], ['Getur valdið', 'Ofnæmislosti', 'Óþægindum sem hætta án mjólkursykurs']] },
+  ...POR_STOD,
 ]
 
 /* ---------- Tölur ---------- */
@@ -49,6 +56,8 @@ export const TOLUR: Tala[] = [
   T('Melting', 'asgorn', 'Hve stór hluti vökvans sem berst í smáþarmana frásogast þar?', 85, 'Um 80 til 85%', '%', [5, 100], 'Um 7 til 8 lítrar af 8 til 9 lítrum frásogast í smáþörmum (auk nær allra næringarefna), en um 1,5 lítrar fara í ristil.', 'Gu 793, 794'),
   T('Melting', 'tennur', 'Hve margar tennur eru í fullorðinstannsetti að hámarki?', 32, '28 til 32 tennur', 'tennur', [8, 64], 'Barnatennurnar eru 20. Fullorðinstennurnar eru 28 til 32 eftir því hvort endajaxlarnir fjórir koma upp.', 'Gu 970'),
   T('Melting', 'magi', 'Hve mikið rúmar maginn í slökun?', 1.5, '0,8 til 1,5 lítrar', 'l', [0.2, 30], 'Veggur magans slakar á þegar matur berst inn svo hann rúmar 0,8 til 1,5 lítra án mikillar þrýstingshækkunar.', 'Gu 766'),
+  T('Melting', 'dausgorn', 'Hve marga daga lifir þekjufruma í smáþörmum um það bil?', 5, 'Um 5 dagar', 'dagar', [1, 100], 'Frumurnar ýtast upp totuna og losna af toppnum. Öll þekjan endurnýjast á þremur til sex dögum.', 'Gu 787; Al 706–708'),
+  T('Melting', 'dausgorn', 'Hve lengi er maukið á leið um smáþarmana?', 4, '3 til 5 klukkustundir', 'klst.', [0.2, 48], 'Bylgjurnar deyja út eftir fáeina sentimetra svo maukið færist að jafnaði um einn sentimetra á mínútu.', 'Gu 768'),
   T('Lifur', 'lifur', 'Hve þung er lifur í fullorðinni manneskju?', 1.5, 'Um 1,5 kg', 'kg', [0.2, 10], 'Hún er um 2% af líkamsþyngdinni. Feit lifur getur vegið 4 til 6 kg.', 'Gu 837; Ro 621'),
   T('Lifur', 'lifur', 'Hve mikið blóð fer um lifrina á mínútu í hvíld?', 1350, 'Um 1350 ml', 'ml', [100, 6000], 'Um 1050 ml koma úr portæðinni og 300 ml úr lifrarslagæðinni. Þetta eru 27% af útfalli hjartans.', 'Gu 838'),
   T('Lifur', 'lifur', 'Hve stóran hluta af lifrinni má fjarlægja án þess að hún hætti að geta vaxið aftur?', 70, 'Allt að 70%', '%', [5, 100], 'Það sem er eftir stækkar í fulla stærð, ef hvorki bólga né veirusýking er til staðar.', 'Gu 838'),
@@ -70,8 +79,9 @@ export const TOLUR: Tala[] = [
   T('Æxlun', 'leg', 'Hve löng er meðgangan frá frjóvgun?', 38, 'Um 38 vikur', 'vikur', [10, 80], 'Það eru 40 vikur frá fyrsta degi síðustu blæðinga.', '565'),
   T('Æxlun', 'leg', 'Hve marga daga er fósturvísirinn á leið í bólfestu?', 6, 'Um 6 daga', 'dagar', [1, 60], 'Kímblaðran festist þá í legslímunni.', '568'),
   T('Annað', 'heili', 'Hve margir litningar eru í líkamsfrumu?', 46, '46', 'litningar', [4, 200], 'Það eru 23 pör, annar helmingurinn frá hvoru foreldri.', 'Al 180'),
-  T('Annað', 'beinmergur', 'Hve mörg bein eru í fullorðnum?', 206, '206 bein', 'bein', [30, 1500], 'Þar af eru 80 í möndulgrindinni.', '123'),
+  T('Stoðkerfi', '', 'Hve mörg bein eru í fullorðnum?', 206, '206 bein', 'bein', [30, 1500], 'Þar af eru 80 í möndulgrindinni.', '123'),
   T('Annað', 'heiladingull', 'Hver er eðlilegur kjarnahiti líkamans?', 37, 'Um 37 °C', '°C', [30, 45], 'Undirstúkan heldur kjarnahitanum stöðugum nærri 37 °C (±0,6 °C) með æðavídd, svita og skjálfta.', 'Gu 867, 874'),
+  ...TOLUR_STOD,
 ]
 
 /* ---------- Orðasafn ---------- */
@@ -120,6 +130,7 @@ export const ORD: Ord[] = [
   o('Gu 881', 'Hormón', 'hormone', 'Boðefni úr innkirtli sem berst með blóði til markfrumna.', 'kirtlar', 'heiladingull'),
   o('Gr 212; Ja 317', 'Hóstarkirtill', 'thymus', 'Fyrsta stigs eitillíffæri aftan við bringubein þar sem T-frumur þroskast.', 'sogaedar', 'hostarkirtill'),
   o('Al 17, 452', 'Hvatberi', 'mitochondrion', 'Frumulíffæri með tvöfaldri himnu sem myndar mestallt ATP frumunnar.', 'fruman'),
+  o('Gu 777, 778', 'Höfuðfruma', 'chief cell', 'Fruma í magakirtli sem losar pepsínógen.', 'magi', 'magi'),
   o('Gu 984, 995', 'Inhibín', 'inhibin', 'Hormón úr kynkirtlum sem hemur FSH-losun úr heiladingli.', 'kirtlar', 'eistu'),
   o('Gu 939, 941', 'Insúlín', 'insulin', 'Hormón úr beta-frumum brissins sem lækkar blóðsykur.', 'bris', 'bris'),
   o('Gu 4', 'Samvægi', 'homeostasis', 'Líkaminn heldur innra umhverfi sínu (utanfrumuvökvanum) nær stöðugu.', 'grunnur'),
@@ -130,7 +141,7 @@ export const ORD: Ord[] = [
   o('Gr 354', 'Lifrarportæð', 'hepatic portal vein', 'Ber blóð frá meltingarvegi, milti og brisi til lifrar.', 'blodras', 'lifur'),
   o('Gu 469', 'Loftleif', 'residual volume', 'Loft sem þú getur ekki andað frá þér, sama hvað þú reynir (um 1200 ml).', 'ondun', 'lungu'),
   o('Gu 489', 'Lungnablaðra', 'alveolus', 'Örþunn loftblaðra þar sem loftskiptin verða.', 'ondun', 'lungu'),
-  o('Gu 777', 'Magasýra', 'hydrochloric acid', 'Saltsýra úr veggfrumum magans. Hún virkjar pepsínógen og drepur örverur.', 'melting', 'magi'),
+  o('Gu 777', 'Magasýra', 'hydrochloric acid', 'Saltsýra úr veggfrumum magans. Hún virkjar pepsínógen og drepur örverur.', 'magi', 'magi'),
   o('Ro 168', 'Meinvarp', 'metastasis', 'Illkynja æxli dreifist um æðar eða sogæðar og myndar nýjan vöxt í öðrum líffærum.', 'sjukdomar'),
   o('Al 650', 'Meiósa', 'meiosis', 'Tvöföld skipting sem myndar fjórar ólíkar einlitna kynfrumur.', 'frumuskipting'),
   o('Al 621, 622', 'Mítósa', 'mitosis', 'Kjarnaskipting sem gefur tvo erfðafræðilega eins kjarna.', 'frumuskipting'),
@@ -144,6 +155,7 @@ export const ORD: Ord[] = [
   o('Gu 305', 'Nýrungur', 'nephron', 'Starfseining nýrans.', 'nyrun', 'nyru'),
   o('Gu 1003; Gr 479', 'Okfruma', 'zygote', 'Frjóvguð eggfruma með 46 litninga.', 'aexlun', 'eggjaleidarar'),
   o('Gu 292; Al 388', 'Osmósa', 'osmosis', 'Vatn flæðir óvirkt um himnu í átt að hærri styrk uppleystra efna.', 'himna'),
+  o('Gu 767', 'Portvörður', 'pylorus', 'Þrengingin neðst í maganum þar sem hringvöðvi stýrir tæmingu í skeifugörn.', 'magi', 'magi'),
   o('Gu 115, 119', 'Sínushnútur', 'sinoatrial (SA) node', 'Náttúrulegur gangráður hjartans. Hann ræsir hvert hjartaslag.', 'hjarta', 'hjarta'),
   o('Gu 730; Me 68', 'Seftaugakerfi', 'parasympathetic division', 'Hluti dultaugakerfisins sem sér um hvíld og meltingu.', 'heili', 'maena'),
   o('Gu 310', 'Seyting', 'secretion', 'Fruma losar efni út úr sér, t.d. úr blóði yfir í nýrnapíplu.', 'nyrun', 'nyru'),
@@ -157,15 +169,19 @@ export const ORD: Ord[] = [
   o('Me 55, 57', 'Taugatróð', 'neuroglia', 'Stoð- og varnarfrumur taugavefjarins.', 'taugar', 'heili'),
   o('Gu 999', 'Tíðahvörf', 'menopause', 'Eggbúin þverra og blæðingar hætta fyrir fullt og allt.', 'aexlun', 'eggjastokkar'),
   o('Gu 895, 897', 'Undirstúka', 'hypothalamus', 'Tengir taugakerfið og innkirtlakerfið og stýrir heiladinglinum.', 'kirtlar', 'undirstuka'),
+  o('Gu 777', 'Veggfruma', 'parietal cell', 'Fruma í magakirtli sem losar saltsýru og innri þátt.', 'magi', 'magi'),
   o('Gu 106, 229', 'Útfall hjartans', 'cardiac output', 'Slagmagn sinnum hjartsláttartíðni, um 5 lítrar á mínútu í hvíld.', 'hjarta', 'hjarta'),
   o('Gu 764', 'Vélinda', 'esophagus', 'Vöðvarör frá koki til maga sem ýtir fæðu niður með þarmahreyfingum.', 'melting', 'velinda'),
   o('Gr 24', 'Yfirhúð', 'epidermis', 'Ysta, æðalausa lag húðarinnar úr marglaga flöguþekju.', 'hudin'),
   o('Al 695', 'Þekjuvefur', 'epithelial tissue', 'Frumulög á grunnhimnu sem þekja yfirborð og fóðra hol líffæri.', 'vefir'),
   o('Gu 764', 'Þarmahreyfingar', 'peristalsis', 'Vöðvasamdráttarbylgja sem ýtir fæðunni áfram eftir meltingarveginum.', 'melting', 'dausgorn'),
+  o('Gu 770, 771', 'Stór færsla', 'mass movement', 'Samdráttur í ristli sem ýtir innihaldinu áfram á löngum kafla í einu.', 'tharmar', 'thverristill'),
+  o('Gr 309', 'Hengi', 'mesentery', 'Tvöföld felling úr lífhimnu sem festir ásgörn og dausgörn við bakvegg kviðarins.', 'tharmar', 'asgorn'),
   o('Gu 793', 'Þarmatota', 'villi', 'Fingurlaga útskot í smáþörmum sem stækka frásogsyfirborðið.', 'melting', 'asgorn'),
   o('Gu 465', 'Þind', 'diaphragm', 'Aðalvöðvi innöndunar, sem skilur brjósthol og kviðarhol.', 'ondun', 'thind'),
   o('Gu 303, 835', 'Þvagefni', 'urea', 'Lifrin myndar það úr ammoníaki þegar amínósýrur brotna niður. Það losnar með þvagi.', 'nyrun', 'nyru'),
   o('Gu 305', 'Æðahnoðri', 'glomerulus', 'Háræðahnykill þar sem blóðið síast.', 'nyrun', 'nyru'),
   o('Gr 27, 885', 'Æðakölkun', 'atherosclerosis', 'Kólesteról og bólguskellur þrengja slagæðar og geta kalkað.', 'blodras', 'osaed'),
   o('Gu 164, 205', 'Æðaþrenging', 'vasoconstriction', 'Sléttur vöðvi þrengir æðina, viðnám eykst og blóðþrýstingur hækkar.', 'jafnvaegi', 'osaed'),
+  ...ORD_STOD,
 ]

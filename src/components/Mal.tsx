@@ -9,17 +9,16 @@ import { loka as lokaKastljosi } from '../svid/kastljos'
  *  Orðin eru skráð í src/data/ord/. Ekki nota í prófspurningum, skýringin gæti gefið svarið.
  *  Útlitið er allt í .ordhlekkur og .ordbubbla í leiksvid.css. */
 export function Mal({ children, className = 'meginmal' }: { children?: ReactNode; className?: string }) {
-  const id = useId(), [opid, setOpid] = useState<{ e: HTMLElement; o: Ordfaersla } | null>(null), loka = useCallback(() => setOpid(null), [])
-  // Orðið hverfur ef textinn breytist á meðan búbblan er opin.
-  useEffect(() => { if (opid && (!opid.e.isConnected || opid.e.dataset.nafn !== opid.o.n)) setOpid(null) })
-  const smella = (e: HTMLElement, o: Ordfaersla) => { if (opid?.e === e) return setOpid(null); lokaKastljosi(); setOpid({ e, o }) }
+  const id = useId(), [opid, setOpid] = useState<{ e: HTMLElement; o: Ordfaersla; texti: ReactNode } | null>(null), loka = useCallback(() => setOpid(null), [])
+  const smella = (e: HTMLElement, o: Ordfaersla) => { if (opid?.e === e) return setOpid(null); lokaKastljosi(); setOpid({ e, o, texti: children }) }
+  // Sums staðar skiptir textinn um sjálfkrafa. Hann bíður á meðan búbblan er opin svo hægt sé að lesa hana.
   const sed = new Set<string>()
   const merkja = (n: ReactNode): ReactNode => Children.toArray(n).map((b, i) => {
     if (typeof b === 'string') return <Fragment key={`t${i}`}>{finnaOrd(b, sed).map((x, j) => typeof x === 'string' ? x : <Ordhlekkur key={j} {...x} opid={opid?.o === x.o ? id : undefined} smella={smella} />)}</Fragment>
     if (isValidElement<{ children?: ReactNode }>(b) && (b.type === Fragment || ['b', 'strong', 'em', 'i', 'span'].includes(b.type as string)) && b.props.children) return cloneElement(b, {}, merkja(b.props.children))
     return b
   })
-  return <p className={className}>{merkja(children)}{opid && createPortal(<Bubbla id={id} e={opid.e} s={opid.o} loka={loka} />, opid.e.closest('.leiksvid') ?? document.body)}</p>
+  return <p className={className}>{merkja(opid ? opid.texti : children)}{opid && createPortal(<Bubbla id={id} e={opid.e} s={opid.o} loka={loka} />, opid.e.closest('.leiksvid') ?? document.body)}</p>
 }
 
 function Ordhlekkur({ ord, o, opid, smella }: { ord: string; o: Ordfaersla; opid?: string; smella: (e: HTMLElement, o: Ordfaersla) => void }) {
@@ -43,7 +42,8 @@ function Bubbla({ id, e, s, loka }: { id: string; e: HTMLElement; s: Ordfaersla;
   useEffect(() => {
     const opinnGluggi = () => !!document.querySelector('dialog[open]')
     // Escape lokar aðeins búbblunni og fer ekki út úr kaflanum.
-    const esc = (k: KeyboardEvent) => { if (k.key === 'Escape' && !opinnGluggi()) { k.stopImmediatePropagation(); e.focus({ preventScroll: true }); loka() } }
+    const esc = (k: KeyboardEvent) => { if (k.key === 'Escape' && !opinnGluggi()) { k.stopImmediatePropagation(); e.focus({ preventScroll: true }); loka() }
+      else if (!['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'Enter', ' '].includes(k.key) || !(k.target as Element).closest?.('.ordhlekkur, .ordbubbla, dialog') && [' ', 'Enter'].includes(k.key)) { if (!opinnGluggi()) loka() } }
     const nidur = (p: PointerEvent) => { const m = p.target as Element; if (!m.closest('.ordbubbla, dialog') && !e.contains(m)) loka() }
     const skrun = (x: Event) => { if (!d.current?.contains(x.target as Node)) loka() }
     addEventListener('keydown', esc, true); addEventListener('pointerdown', nidur, true); addEventListener('scroll', skrun, true); addEventListener('resize', loka)

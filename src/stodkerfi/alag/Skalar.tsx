@@ -34,7 +34,8 @@ function Geiri({ r, horn, lina }: { r: number; horn: () => number; lina: string 
   useFrame(() => { const a = geo.attributes.position, t = horn(); for (let k = 0; k <= N; k++) a.setXYZ(k + 1, Math.sin((t * k) / N) * r, -Math.cos((t * k) / N) * r, 0); a.needsUpdate = true })
   return <mesh geometry={geo} material={m} frustumCulled={false} raycast={() => null} renderOrder={5} />
 }
-export function Skalar() {
+/** adeins sýnir annan liðinn einan í miðju. */
+export function Skalar({ adeins }: { adeins?: 'oxl' | 'mjodm' }) {
   const { nodes: A } = useLikanskra('./models/stod-hond.glb') as unknown as { nodes: Record<string, THREE.Mesh> }, { nodes: H } = useLikanskra('./models/stod-hryggur.glb') as unknown as { nodes: Record<string, THREE.Mesh> }, { nodes: L } = useLikanskra('./models/stod-leggur.glb') as unknown as { nodes: Record<string, THREE.Mesh> }, { nodes: O } = useLikanskra('./models/stod-oxl.glb') as unknown as { nodes: Record<string, THREE.Mesh> }
   const G = useMemo(() => {
     const h = A.herdablad.geometry, u = A.upphandleggur.geometry, m = H.mjodmV.geometry, f = L.laerleggur.geometry, vod = sameina(['ofan', 'aftan', 'litli', 'framan'].map((n) => O[n].geometry))
@@ -65,6 +66,7 @@ export function Skalar() {
     c.sc += ((SK.ham === 0 ? (simi ? 0.58 : 0.8) : SK.ham === 1 ? (simi ? 1.1 : 1.5) : simi ? 1.4 : 2) - c.sc) * k * 0.7
     const S = c.sc, yo = SK.ham === 0 ? (simi ? -0.3 : 0.1) : simi ? -0.15 : 0.35, ym = SK.ham === 0 ? (simi ? 0.3 : 1.0) : SK.ham === 2 ? yo - 0.35 : yo
     for (const [G2, y, x] of [[yO.current!, yo, simi ? -0.65 : -1.05], [yM.current!, ym, simi ? 1.35 : 2.45]] as const) { G2.scale.setScalar(S); G2.position.x = x; G2.position.y += (y - G2.position.y) * k; G2.rotation.set(0.05, -0.3 * (1 - c.sn) - 1.15 * c.sn, 0) }
+    if (adeins) { yO.current!.visible = adeins === 'oxl'; yM.current!.visible = adeins === 'mjodm'; for (const [G2, y] of [[yO.current!, 0.75], [yM.current!, 1.3]] as const) { G2.scale.setScalar(0.82); G2.position.set(-0.35, y, 0) } }
     uh.current!.visible = fe.current!.visible = c.k > 0.5
     for (const [o, d, dd, n] of [[orO.current!, DIRO, dO, OX.c], [orM.current!, DIRM, dM, MJ.c]] as const) { o.visible = c.tog > 0.03 && SK.ham === 1; o.position.set(n[0], n[1], n[2]).add(dd).addScaledVector(d, 0.3); o.quaternion.setFromUnitVectors(Yy, d); o.scale.set(1, 0.25 + 0.7 * c.tog, 1) }
   })
@@ -76,11 +78,11 @@ export function Skalar() {
       <mesh ref={vb} geometry={G.vid} material={E.vid} raycast={() => null} />
       <group ref={herda}><mesh geometry={G.herda} material={E.bein} raycast={() => null} /><mesh geometry={G.lo.g} material={E.brun} raycast={() => null} /><mesh ref={vm} geometry={G.vod} material={E.vod} frustumCulled={false} raycast={() => null} renderOrder={3} />
         <group ref={uh}><mesh geometry={G.uh} material={E.kula} raycast={() => null} /></group></group>
-      <group ref={orO}>{Or()}</group><group ref={geiri} position={[ox, oy, oz + 0.02]}><Geiri r={1.5} horn={() => s.current.tO} lina="#ffb14a" /></group><Merki position={[ox, oy + 0.45, oz]} texti="Öxl" hlid={simi ? 0 : -60} /></group></group>
+      <group ref={orO}>{Or()}</group><group ref={geiri} position={[ox, oy, oz + 0.02]}><Geiri r={1.5} horn={() => s.current.tO} lina="#ffb14a" /></group>{!adeins && <Merki position={[ox, oy + 0.45, oz]} texti="Öxl" hlid={simi ? 0 : -60} />}</group></group>
     <group ref={yM}><group position={[-mx, -my, -mz]}>
       <mesh geometry={G.mj} material={E.bein} raycast={() => null} /><mesh geometry={G.lm.g} material={E.brun} raycast={() => null} /><group ref={fe}><mesh geometry={G.f} material={E.kula} raycast={() => null} /></group>
       <group visible={SK.lidbond > 0 && SK.ham !== 2}><Knippi {...G.il} mid={[0.02, 0, 0.09]} r={0.034} fB={fB} virkni={spenna} litur="#b8a584" virkur="#ff7a4a" bunga={0.25} sin={0} /><Knippi {...G.pu} mid={[0, 0, 0.09]} r={0.028} fB={fB} virkni={spenna} litur="#a8957a" virkur="#ff7a4a" bunga={0.25} sin={0} /><Knippi {...G.is} mid={[0, 0, -0.08]} r={0.032} fB={fB} virkni={spenna} litur="#a8957a" virkur="#ff7a4a" bunga={0.25} sin={0} /></group>
-      <group ref={orM}>{Or()}</group><group position={[mx, my, mz + 0.02]}><Geiri r={1.5} horn={() => s.current.tM} lina="#4fe0b0" /></group><Merki position={[mx + 0.1, my + 0.5, mz]} texti="Mjöðm" hlid={simi ? 0 : 80} /></group></group>
+      <group ref={orM}>{Or()}</group><group position={[mx, my, mz + 0.02]}><Geiri r={1.5} horn={() => s.current.tM} lina="#4fe0b0" /></group>{!adeins && <Merki position={[mx + 0.1, my + 0.5, mz]} texti="Mjöðm" hlid={simi ? 0 : 80} />}</group></group>
   </group>
 }
 const Yy = new THREE.Vector3(0, 1, 0)

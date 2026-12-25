@@ -11,6 +11,8 @@ import { SPURN as hudin } from '../hudin/gogn'
 import { SPURN as jafnvaegi } from '../jafnvaegi/gogn'
 import { SPURN as lifur } from '../lifur/spurn'
 import { SPURN as lyf } from '../lyfin/spurn'
+import { SPURN as magi } from '../magi/spurn'
+import { SPURN as tharmar } from '../tharmar/spurn'
 import { SPURN as melting } from '../melting/spurn'
 import { SPURN as ensim } from '../melting/spurnensim'
 import { SPURN as nyrun } from '../nyru/spurn'
@@ -22,7 +24,7 @@ import { SPURN as vefir } from '../vefir/gogn'
 import { SPURN as varnir } from '../vornir/spurn'
 import { HEILKENNI } from '../heilkenni/skra'
 import { HORMON } from '../hormon/gogn'
-import { KAFLAR } from '../heim/kaflar'
+import { ALLIR_KAFLAR } from '../heim/kaflar'
 
 const val = <T,>(a: T[], n: number, ut: T) => { const u: T[] = [], b = a.filter((x) => x !== ut); while (u.length < n && b.length) u.push(b.splice(Math.floor(Math.random() * b.length), 1)[0]); return u }
 /** Spurningar um hormónin eru búnar til úr gögnum kaflans. */
@@ -31,11 +33,11 @@ export const hormonaspurn = (): Spurn[] => { const K = [...new Set(HORMON.map((x
   { q: `Hvað gerir ${h.n}?`, o: [h.gerir, ...val(G, 3, h.gerir)], x: `${h.n} kemur úr: ${k.n.toLowerCase()}.`, b: h.b },
 ]) }
 export interface Pottspurn extends Spurn { k: string }
-const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, sogaedar, ondun, taugar, heili, melting, lifur, bris, nyrun, aexlun, kirtlar: hormonaspurn(), ensim, varnir, jafnvaegi, sjukdomar, heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir }
+const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, sogaedar, ondun, taugar, heili, melting, magi, tharmar, lifur, bris, nyrun, aexlun, kirtlar: hormonaspurn(), ensim, varnir, jafnvaegi, sjukdomar, heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir }
 export const POTTUR: Pottspurn[] = Object.entries(SAFN).flatMap(([k, s]) => s.map(({ q, o, x, b, r }) => ({ q, o, x, b, r, k })))
 export const PKAFLAR = Object.keys(SAFN)
-export const nafnKafla = (k: string) => KAFLAR.flatMap((h) => h.k).find((x) => x.slod === k)?.nafn ?? k
-export const LIFKAFLA: Record<string, string> = { hjarta: 'hjarta', blodras: 'osaed', blodid: 'beinmergur', sogaedar: 'milta', ondun: 'lungu', taugar: 'maena', heili: 'heili', melting: 'magi', lifur: 'lifur', bris: 'bris', nyrun: 'nyru', aexlun: 'leg', kirtlar: 'heiladingull', ensim: 'bris', varnir: 'hostarkirtill', jafnvaegi: 'hjarta', sjukdomar: 'berkjur', heilkenni: 'heili', lyf: 'heili' }
+export const nafnKafla = (k: string) => ALLIR_KAFLAR.find((x) => x.slod === k)?.nafn ?? k
+export const LIFKAFLA: Record<string, string> = { hjarta: 'hjarta', blodras: 'osaed', blodid: 'beinmergur', sogaedar: 'milta', ondun: 'lungu', taugar: 'maena', heili: 'heili', melting: 'magi', magi: 'magi', tharmar: 'dausgorn', lifur: 'lifur', bris: 'bris', nyrun: 'nyru', aexlun: 'leg', kirtlar: 'heiladingull', ensim: 'bris', varnir: 'hostarkirtill', jafnvaegi: 'hjarta', sjukdomar: 'berkjur', heilkenni: 'heili', lyf: 'heili' }
 
 /* ---------- Árangur, geymdur í vafranum ---------- */
 const LYKILL = 'liffaerin-prof'

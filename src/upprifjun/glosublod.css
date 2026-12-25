@@ -12,3 +12,5 @@
 .leiksvid button.hulid { display: inline; min-height: 0; padding: 1px 4px; border: 0; border-radius: 5px; background: #55303c; font: inherit; text-indent: 0; cursor: pointer; }
 .leiksvid button.hulid span { visibility: hidden; }
 .leiksvid button.hulid:hover { background: #7a4450; }
+.porhopar { display: flex; gap: 8px; margin-bottom: 14px; } .porhopar button { padding: 6px 13px; font-size: 14px; } .leiksvid .porhopar button[aria-pressed='true'] { background: #ffeae4; color: #2a0d12; }
+.glosuhopur { margin: 14px 0 8px; font-size: 14px; color: #ffab8f; }

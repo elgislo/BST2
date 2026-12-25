@@ -4,6 +4,7 @@ import { Hledsla } from '../svid/Hledsla'
 import { Hradastilling } from '../svid/hradi'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { astand, ekg, GATTASLAG, hlustendur, klukka, lengd, rummal, slokun, TAKKAR, type Fasi } from './hringur'
 import HjartaSena, { type SenuStada } from './HjartaSena'
 import { FASAR, FLAEDI, FRAMAN, LEID, NOFN, PROFHLUTAR, RAFBOD, YFIRLIT, type Ham } from './gogn'
@@ -79,12 +80,12 @@ function Hringurinn() {
   return (
     <>
       <h2 style={{ color: LITIR[s.fasi] }}>{f.t}</h2>
-      <p className="meginmal">{f.x} <H b={f.b} /></p>
+      <Mal>{f.x} <H b={f.b} /></Mal>
       <div className="maelar">
         <div className="blodmaelir"><span>Blóð í hvoru hvolfi</span><b>{Math.round(s.ml)} mL</b><i><u style={{ width: `${(s.ml / 130) * 100}%` }} /></i></div>
       </div>
       <div className="takkar"><button type="button" className="adal" onClick={() => { klukka.stopp = !klukka.stopp; setS({ ...s, stopp: klukka.stopp }) }}>{s.stopp ? 'Spila' : 'Stöðva'}</button></div>
-      <p className="smatt">Dragðu eftir línuritinu neðst til að fara fram og til baka í slaginu. Rúmmálið milli mældra gilda bókarinnar er teiknað.</p>
+      <Mal className="smatt">Dragðu eftir línuritinu neðst til að fara fram og til baka í slaginu. Rúmmálið milli mældra gilda bókarinnar er teiknað.</Mal>
     </>
   )
 }
@@ -168,24 +169,24 @@ export default function Hjarta({ heim }: { heim: () => void }) {
       <header className="topp"><button type="button" onClick={heim}><span aria-hidden="true">←</span> Líkaminn</button><h1>Hjartað</h1></header>
 
       <Blad lykill={`${ham}-${k}-${valid}-${flug}`}>
-        {ham === 'flaedi' && !nu && !v && <><h2>Fylgdu blóðinu</h2><p className="meginmal">{opid ? 'Hér sjást öll hólfin og lokurnar í einu.' : 'Smelltu á hjartað. Veggurinn opnast þar sem þú smellir.'} Blá blóðkorn eru súrefnissnauð og rauð súrefnisrík.</p><Nuna />
+        {ham === 'flaedi' && !nu && !v && <><h2>Fylgdu blóðinu</h2><Mal>{opid ? 'Hér sjást öll hólfin og lokurnar í einu.' : 'Smelltu á hjartað. Veggurinn opnast þar sem þú smellir.'} Blá blóðkorn eru súrefnissnauð og rauð súrefnisrík.</Mal><Nuna />
           <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja leiðina</button><button type="button" onClick={() => { flugstada.current = 0; setFlug(true) }}>Fljúga með blóðinu</button><button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button></div>
           </>}
-        {ham === 'rafbod' && !nu && <><h2>Rafboðið</h2><p className="meginmal">Hjartað ræsir sig sjálft. Sérhæfðar vöðvafrumur kveikja boð aftur og aftur og aðrar bera það hratt um hjartað. Röðin skiptir öllu: gáttirnar fyrst og hvolfin rétt á eftir. <H b="Gu 115" /></p>
+        {ham === 'rafbod' && !nu && <><h2>Rafboðið</h2><Mal>Hjartað ræsir sig sjálft. Sérhæfðar vöðvafrumur kveikja boð aftur og aftur og aðrar bera það hratt um hjartað. Röðin skiptir öllu: gáttirnar fyrst og hvolfin rétt á eftir. <H b="Gu 115" /></Mal>
           <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja boðið</button></div>
-          <p className="smatt">Sýnt á tíunda hluta hraðans. Leiðslukerfið er teiknað eftir lýsingu bókarinnar.</p></>}
-        {nu && skref && <><p className="talning">{k + 1} / {skref.length}</p><h2>{nu.t}</h2><p className="meginmal">{nu.x} <H b={nu.b} /></p>{ham === 'flaedi' && !flug && <Nuna />}
+          <Mal className="smatt">Sýnt á tíunda hluta hraðans. Leiðslukerfið er teiknað eftir lýsingu bókarinnar.</Mal></>}
+        {nu && skref && <><p className="talning">{k + 1} / {skref.length}</p><h2>{nu.t}</h2><Mal>{nu.x} <H b={nu.b} /></Mal>{ham === 'flaedi' && !flug && <Nuna />}
           <div className="takkar">{flug ? <button type="button" onClick={() => setFlug(false)}>Hætta flugi</button> : <><button type="button" onClick={() => setK(k - 1)}>{k === 0 ? 'Yfirlit' : 'Til baka'}</button><button type="button" className="adal" onClick={() => setK(k === skref.length - 1 ? -1 : k + 1)}>{k === skref.length - 1 ? 'Ljúka' : 'Áfram'}</button>{ham === 'flaedi' && <button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button>}</>}</div></>}
         {ham === 'hringur' && !v && <Hringurinn />}
-        {ham === 'hlutar' && !v && <><h2>Skoðaðu hjartað</h2><p className="meginmal">Snúðu því og smelltu á hvað sem er. Veggurinn opnast þar sem þú smellir.</p></>}
-        {v && ham !== 'prof' && <><h2>{v.nafn}</h2>{v.latina && <p className="latina">{v.latina}</p>}<p className="meginmal">{v.x} <H b={v.b} /></p>{ham !== 'hlutar' && <div className="takkar"><button type="button" onClick={() => setValid(null)}>Loka</button>{ham === 'flaedi' && <button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button>}</div>}</>}
+        {ham === 'hlutar' && !v && <><h2>Skoðaðu hjartað</h2><Mal>Snúðu því og smelltu á hvað sem er. Veggurinn opnast þar sem þú smellir.</Mal></>}
+        {v && ham !== 'prof' && <><h2>{v.nafn}</h2>{v.latina && <p className="latina">{v.latina}</p>}<Mal>{v.x} <H b={v.b} /></Mal>{ham !== 'hlutar' && <div className="takkar"><button type="button" onClick={() => setValid(null)}>Loka</button>{ham === 'flaedi' && <button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button>}</div>}</>}
         {ham === 'hlutar' && <div className="takkar"><button type="button" className="adal" onClick={() => { setOpid(!opidH); setGegn(false); setValid(null) }}>{opidH ? 'Loka hjartanu' : 'Skera í tvennt'}</button><button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button></div>}
         {ham === 'prof' && <div className="takkar"><button type="button" aria-pressed={gerd === 'finna'} onClick={() => setGerd('finna')}>Finndu hlutann</button><button type="button" aria-pressed={gerd === 'naest'} onClick={() => setGerd('naest')}>Hvert næst?</button></div>}
-        {ham === 'prof' && gerd === 'naest' && (leid.i < LEID.length - 1 ? <><p className="talning">{leid.i + 1} / {LEID.length - 1}, {leid.rett} rétt í fyrstu tilraun</p><h2>Blóðið er hér: {NOFN[LEID[leid.i]].nafn.toLowerCase()}</h2><p className="meginmal">Hvert fer það næst?</p>
+        {ham === 'prof' && gerd === 'naest' && (leid.i < LEID.length - 1 ? <><p className="talning">{leid.i + 1} / {LEID.length - 1}, {leid.rett} rétt í fyrstu tilraun</p><h2>Blóðið er hér: {NOFN[LEID[leid.i]].nafn.toLowerCase()}</h2><Mal>Hvert fer það næst?</Mal>
           <div className="valkostir">{kostir.map((x) => <button key={x} type="button" className={x === leid.rangt ? 'svar-rangt' : ''} onClick={() => svaraLeid(x)}>{NOFN[x].nafn}</button>)}</div>{leid.rangt && <p className="domur rangt">Ekki þangað. Reyndu aftur.</p>}</>
-          : <><h2>Hringnum er lokað</h2><p className="meginmal">{leid.rett} af {LEID.length - 1} rétt í fyrstu tilraun. Úr ósæðinni fer blóðið um líkamann og aftur í hægri gátt. <H b="Gu 101" /></p><div className="takkar"><button type="button" className="adal" onClick={() => setLeid({ i: 0, rett: 0, rangt: '' })}>Aftur</button></div></>)}
+          : <><h2>Hringnum er lokað</h2><Mal>{leid.rett} af {LEID.length - 1} rétt í fyrstu tilraun. Úr ósæðinni fer blóðið um líkamann og aftur í hægri gátt. <H b="Gu 101" /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => setLeid({ i: 0, rett: 0, rangt: '' })}>Aftur</button></div></>)}
         {ham === 'prof' && gerd === 'finna' && (prof.i < rod.length ? <><p className="talning">{prof.i + 1} / {rod.length}, {prof.rett} rétt</p><h2>Finndu: {NOFN[rod[prof.i]].nafn.toLowerCase()}</h2>
-          {prof.svar ? <><p className={`domur ${prof.svar.rett ? 'rett' : 'rangt'}`}>{prof.svar.rett ? 'Rétt.' : `Þetta var ${(NOFN[prof.svar.n]?.nafn ?? 'annar hluti').toLowerCase()}. Rétti hlutinn lýsist upp.`}</p><p className="meginmal">{NOFN[rod[prof.i]].x} <H b={NOFN[rod[prof.i]].b} /></p><div className="takkar"><button type="button" className="adal" onClick={naesta}>Næsta</button></div></> : <p className="meginmal">Smelltu á réttan stað á hjartanu.</p>}</>
+          {prof.svar ? <><p className={`domur ${prof.svar.rett ? 'rett' : 'rangt'}`}>{prof.svar.rett ? 'Rétt.' : `Þetta var ${(NOFN[prof.svar.n]?.nafn ?? 'annar hluti').toLowerCase()}. Rétti hlutinn lýsist upp.`}</p><Mal>{NOFN[rod[prof.i]].x} <H b={NOFN[rod[prof.i]].b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={naesta}>Næsta</button></div></> : <Mal>Smelltu á réttan stað á hjartanu.</Mal>}</>
           : <><h2>{prof.rett} af {rod.length} rétt</h2><div className="takkar"><button type="button" className="adal" onClick={() => skipta('prof')}>Aftur</button></div></>)}
       </Blad>
       <Kastljos lykill={`${ham}-${k}-${valid}-${flug}`} />

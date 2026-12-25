@@ -1,6 +1,7 @@
 import { bida } from '../svid/hradi'
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
@@ -67,18 +68,18 @@ export default function Melting({ heim }: { heim: () => void }) {
   const val = <div className="matarval">{(Object.keys(MATUR) as Matur[]).map((m) => <button key={m} type="button" onClick={() => byrja(m)}><span aria-hidden="true">{(m === 'samloka' ? ['kolvetni', 'protein', 'fita'] as const : [m]).map((e) => <i key={e} style={{ background: EFNI[e] }} />)}</span><b>{MATUR[m].n}</b>{MATUR[m].x}</button>)}</div>
   const hamur = <div className="takkar" role="group" aria-label="Aðferð"><button type="button" aria-pressed={!spyrja} onClick={() => setSpyrja(false)}>Horfa</button><button type="button" aria-pressed={spyrja} onClick={() => setSpyrja(true)}>Svara á leiðinni</button></div>
   const maltid = !M ? <><h2>Hvað viltu senda í gegn?</h2>{hamur}{val}</>
-    : lok ? <><h2>{matur === 'samloka' ? 'Öll leiðin búin' : 'Komið í blóðið'}</h2>{spyrja && <p className="meginmal">{villur ? `Röng svör á leiðinni: ${villur}.` : 'Allt rétt í fyrstu tilraun.'}</p>}<p className="meginmal">{matur === 'fita' ? 'Fitan fór um vessaæðar og framhjá lifrinni. Berðu það saman við brauðið.' : matur === 'samloka' ? 'Brauðið og kjúklingurinn fóru með portæð til lifrar en smjörið um vessaæðar.' : 'Þetta fór með portæð til lifrar. Fitan fer aðra leið.'} <H b="Gu 794, 796, 797; Gr 354" /></p>{hamur}{val}</>
+    : lok ? <><h2>{matur === 'samloka' ? 'Öll leiðin búin' : 'Komið í blóðið'}</h2>{spyrja && <Mal>{villur ? `Röng svör á leiðinni: ${villur}.` : 'Allt rétt í fyrstu tilraun.'}</Mal>}<Mal>{matur === 'fita' ? 'Fitan fór um vessaæðar og framhjá lifrinni. Berðu það saman við brauðið.' : matur === 'samloka' ? 'Brauðið og kjúklingurinn fóru með portæð til lifrar en smjörið um vessaæðar.' : 'Þetta fór með portæð til lifrar. Fitan fer aðra leið.'} <H b="Gu 794, 796, 797; Gr 354" /></Mal>{hamur}{val}</>
       : (
         <><p className="talning">{M.n}, {i + 1} / {M.s.length}</p>
-          {ferd ? <><h2>{s!.t}</h2><p className="meginmal">{s!.x} <H b={s!.b} /></p><div className="takkar">{spyrja ? <button type="button" className="adal" disabled={!komid} onClick={() => fara(i + 1)}>{komid ? 'Áfram' : 'Á leiðinni'}</button> : <><button type="button" className="adal" onClick={() => setBid(!bid)}>{bid ? 'Halda áfram' : 'Staldra við'}</button><button type="button" onClick={() => fara(i + 1)}>Næsta stöð</button></>}</div></>
-            : <><h2>{s!.q}</h2>{i === 0 && <p className="meginmal">{M.x}</p>}<div className="valkostir">{kostir.map(([, x, k]) => <button key={x} type="button" disabled={rangt.includes(k)} className={rangt.includes(k) ? 'svar-rangt' : ''} onClick={() => { if (k === 0) { setKomid(false); setFerd(true) } else { setRangt([...rangt, k]); setVillur(villur + 1) } }}>{x}</button>)}</div>{rangt.length > 0 && <p className="domur rangt">Ekki þetta. Reyndu aftur.</p>}</>}
+          {ferd ? <><h2>{s!.t}</h2><Mal>{s!.x} <H b={s!.b} /></Mal><div className="takkar">{spyrja ? <button type="button" className="adal" disabled={!komid} onClick={() => fara(i + 1)}>{komid ? 'Áfram' : 'Á leiðinni'}</button> : <><button type="button" className="adal" onClick={() => setBid(!bid)}>{bid ? 'Halda áfram' : 'Staldra við'}</button><button type="button" onClick={() => fara(i + 1)}>Næsta stöð</button></>}</div></>
+            : <><h2>{s!.q}</h2>{i === 0 && <Mal>{M.x}</Mal>}<div className="valkostir">{kostir.map(([, x, k]) => <button key={x} type="button" disabled={rangt.includes(k)} className={rangt.includes(k) ? 'svar-rangt' : ''} onClick={() => { if (k === 0) { setKomid(false); setFerd(true) } else { setRangt([...rangt, k]); setVillur(villur + 1) } }}>{x}</button>)}</div>{rangt.length > 0 && <p className="domur rangt">Ekki þetta. Reyndu aftur.</p>}</>}
           <div className="takkar"><button type="button" onClick={() => setMatur(null)}>Velja annan mat</button></div></>
       )
   const h = leit ? HVAR[leit.n] : null, l = FAERI.find((x) => x.id === valid)!
   const kort = leit ? (!h ? <><h2>{leit.rett} af {HVAR.length} rétt</h2><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ n: 0, rett: 0, svar: '' })}>Aftur</button><button type="button" onClick={() => setLeit(null)}>Skoða líffærin</button></div></> : (
     <><p className="talning">{leit.n + 1} / {HVAR.length}, smelltu á líffærið</p><h2>{h[0]}</h2>
-      {leit.svar && <><p className={`domur ${h[1].includes(leit.svar) ? 'rett' : 'rangt'}`}>{h[1].includes(leit.svar) ? `Rétt, ${nafn(leit.svar).toLowerCase()}` : `${nafn(leit.svar)} er ekki rétt. Rétt svar er ${nafn(h[1][0]).toLowerCase()}.`}</p><p className="meginmal">{h[2]} <H b={h[3]} /></p><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ ...leit, n: leit.n + 1, svar: '' })}>Næsta</button></div></>}</>
-  )) : <><h2>{l.n}</h2><p className="meginmal">{l.x} <H b={l.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ n: 0, rett: 0, svar: '' })}>Hvar gerist það?</button></div></>
+      {leit.svar && <><p className={`domur ${h[1].includes(leit.svar) ? 'rett' : 'rangt'}`}>{h[1].includes(leit.svar) ? `Rétt, ${nafn(leit.svar).toLowerCase()}` : `${nafn(leit.svar)} er ekki rétt. Rétt svar er ${nafn(h[1][0]).toLowerCase()}.`}</p><Mal>{h[2]} <H b={h[3]} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ ...leit, n: leit.n + 1, svar: '' })}>Næsta</button></div></>}</>
+  )) : <><h2>{l.n}</h2><Mal>{l.x} <H b={l.b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => setLeit({ n: 0, rett: 0, svar: '' })}>Hvar gerist það?</button></div></>
   const smella = (n: string) => { if (!leit) setValid(n); else if (h && !leit.svar) setLeit({ ...leit, svar: n, rett: leit.rett + (h[1].includes(n) ? 1 : 0) }) }
   const st = (s ?? M?.s.at(-1))?.s
   return (

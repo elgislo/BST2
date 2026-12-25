@@ -124,6 +124,26 @@ if vill('bupropion'):
 if vill('mirtazapin'):
     # H1-viðtaki úr mönnum með doxepíni (3RZE). Engin bygging fannst með mirtazapíni en merkt doxepín var notað til að mæla bindingu þess á sama stað. T4-lýsósímbútnum (1000+) er sleppt.
     A = [a for a in upp(lesa('opm_3rze.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '5EH')]; gera('mirtazapin', A, lambda a: a[1] == '5EH', hyrn=24000, fram=0.4, auka=-75)
+if vill('sildenafil'):   # Virki hluti PDE5 úr mönnum með síldenafíli (1TBF)
+    A = [a for a in lesa('1TBF.cif') if a[5] or a[1] == 'VIA']; gera('sildenafil', A, lambda a: a[1] == 'VIA', himna=False, skali=1.4, fram=0.4)
+for nafn, skra, lit in (('pde6', '8UGB.cif', 'A'), ('sgc', '8HBH.cif', 'B')):   # PDE6 úr stöfum nautgripa og NO-viðtakinn (guanýlatsýklasi) úr mönnum. Upphaf keðjunnar vísar upp, virki hlutinn niður.
+    if vill(nafn):
+        A = [a for a in lesa(skra) if a[5]]; k = [a for a in A if a[2] in 'AB' and a[0] == 'CA']; m = {c: sorted(a[3] for a in k if a[2] == c) for c in 'AB'}; h = lambda a: a[3] < m[a[2]][len(m[a[2]]) // 2]
+        u = X([a for a in k if h(a)]).mean(0) - X([a for a in k if not h(a)]).mean(0); u /= np.linalg.norm(u); q = X(k); q = q - q.mean(0); q -= np.outer(q @ u, u); x = np.linalg.svd(q, full_matrices=False)[2][0]; R = np.stack([x, u, np.cross(x, u)], 1)
+        q = X(A) @ R; A = med(A, q - q.mean(0)); hreint(); D, C = bpy.data, bpy.context; S = 1 / 34; yfirbord('mark', A, 14000, h=1.5); q = X(A) * S; print('MARK', nafn, q.min(0), q.max(0)); vista(os.path.abspath(f'likon/mark-{nafn}.glb'))
+if vill('spironolakton'):   # Hormónabindihluti aldósterónviðtakans (MR) úr mönnum með spírónólaktóni (3VHU, SNL)
+    A = [a for a in lesa('3VHU.cif') if a[5] or a[1] == 'SNL']; gera('spironolakton', A, lambda a: a[1] == 'SNL', himna=False, skali=1.5, fram=0.4)
+if vill('androgen'):   # Hormónabindihluti andrógenviðtakans úr mönnum með testósteróni (2AM9)
+    A = [a for a in lesa('2AM9.cif') if a[2] == 'A' and a[5] or a[1] == 'TES']; gera('androgen', A, lambda a: a[1] == 'TES', himna=False, skali=1.5, fram=0.4)
+if vill('enac'):   # Natríumgöngin ENaC úr mönnum (6WTH), hlutinn utan frumu. Endarnir sem snúa að himnunni vísa niður.
+    A = [a for a in lesa('6WTH.cif') if a[2] in 'ABC' and a[5]]; ca = {c: X([a for a in A if a[2] == c and a[0] == 'CA']) for c in 'ABC'}
+    u = np.mean([v.mean(0) for v in ca.values()], 0) - np.mean([(v[0] + v[-1]) / 2 for v in ca.values()], 0); u /= np.linalg.norm(u); x = np.cross(u, [0, 0, 1]); x /= np.linalg.norm(x); R = np.stack([x, u, np.cross(x, u)], 1)
+    q = X(A) @ R; A = med(A, q - q.mean(0)); hreint(); D, C = bpy.data, bpy.context; S = 1 / 34; yfirbord('mark', A, 14000, h=1.5); q = X(A) * S; print('MARK enac', q.min(0), q.max(0)); vista(os.path.abspath('likon/mark-enac.glb'))
+if vill('aripiprasol'):   # 7E2Z, 5-HT1A-viðtaki úr mönnum með aripíprasóli (9SC) og Gi-próteini
+    A = upp(lesa('opm_7e2z.pdb')); gera('aripiprasol', [a for a in A if a[2] == 'R' and (a[5] or a[1] == '9SC')], lambda a: a[1] == '9SC', fylgja=gprot(A, 'A', 'BG'))
+if vill('quetiapin'):
+    # D2-viðtaki úr mönnum með risperidóni (6CM4), skyldu lyfi. Engin opin bygging fannst með quetíapíni. T4-lýsósímbútnum (1000+) er sleppt.
+    A = [a for a in upp(lesa('opm_6cm4.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '8NU')]; gera('quetiapin', A, lambda a: a[1] == '8NU', hyrn=24000, fram=0.4, auka=0)
 if vill('metotrexat'):
     # Díhýdrófólatredúktasi úr mönnum (1U72) með metótrexati í virka setinu. Hjálparefnið NADPH í næsta vasa er sleppt svo lyfið sjáist.
     A = [a for a in lesa('1U72.pdb') if a[2] == 'A' and (a[5] or a[1] == 'MTX')]; gera('metotrexat', A, lambda a: a[1] == 'MTX', himna=False, skali=1.45, fram=0.5, auka=-20)
@@ -173,6 +193,83 @@ if vill('tosilizumab'):
     for n, B, oo, RR, h in [('gpa', v('A'), o, R, 11000), ('gpb', v('E'), o, R, 11000), ('ra', v('C'), o, R, 7000), ('rb', v('G'), o, R, 7000), ('il6a', v('D'), o, R, 5000), ('il6b', v('H'), o, R, 5000), ('fab', Fb, o, R, 9000), ('crp', U, mu, W.T, 12000)]:
         B = med(B, (X(B) - oo) @ RR); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, h, h=1.2)
     vista(os.path.abspath('likon/mark-tosilizumab.glb'))
+if vill('selekoxib'):
+    # COX-2 (mús) með selekoxíbi, heil eining í sömu stöðu og önnur ensím.
+    A = [a for a in lesa('3LN1.pdb') if a[2] == 'A']; er = lambda a: a[1] == 'CEL'
+    gera('selekoxib', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=24000, fram=0.4, auka=30, skali=1.2)
+if vill('coxvasi'):
+    # Nærmynd af vasanum í COX-2 (3LN1) og COX-1 (3N8Y, sauðfé) í sömu stöðu. Skurðurinn liggur í gegnum lyfið, hliðarvasann og sætið þar sem valín (COX-2) eða ísóleucín (COX-1) er.
+    B = [a for a in lesa('3LN1.pdb') if a[2] == 'A']; O = [a for a in lesa('3N8Y.pdb') if a[2] == 'B' and a[5]]; O = leggja(O, [a for a in B if a[5]])
+    l = [a for a in B if a[1] == 'CEL']; at = lambda A, r, n: np.array([a[6] for a in A if a[5] and a[3] == r and a[0] == n][0]); s = [np.array(a[6]) for a in l if a[4] == 'S'][0]; c = X(l).mean(0)
+    print([(r, [a[1] for a in B if a[3] == r and a[0] == 'CA']) for r in (106, 371, 499, 509, 516)], [(r, [a[1] for a in O if a[3] == r and a[0] == 'CA']) for r in (120, 385, 513, 523, 530)])
+    y = at(B, 371, 'CA') - at(B, 106, 'CA'); z = np.cross(s - c, y); z /= np.linalg.norm(z); y -= z * (y @ z); y /= np.linalg.norm(y); x = np.cross(y, z); R = np.stack([x, y, z], 1)
+    n = lambda A: med(A, (X(A) - c) @ R); B, O, l = n(B), n(O), n(l); hreint(); D, C = bpy.data, bpy.context; S = 1 / 4.6
+    naer = lambda A: [a for a in A if a[5] and math.hypot(a[6][0], a[6][1]) < 15 and abs(a[6][2]) < 9]; ut = {'lyf': sameind(l)}
+    for nafn, A, r in (('cox2', B, 509), ('cox1', O, 523)):
+        yfirbord(nafn, naer(A), 16000, sker=0.6, h=0.6, sig=1.45); h = [a for a in A if a[3] == r and a[5] and a[0] not in ('N', 'C', 'O')]; ut[nafn] = sameind(h); print(nafn, h[0][1], [np.round(np.array(a[6]) * S, 2).tolist() for a in h])
+    vista(os.path.abspath('likon/mark-coxvasi.glb')); json.dump(ut, open('src/data/mork/coxvasi.json', 'w'), separators=(',', ':')); print('BRENNISTEINN', [round(float(q) * S, 2) for q in [a for a in l if a[4] == 'S'][0][6]])
+if vill('interferon'):
+    # IFNAR1 og IFNAR2 úr mönnum utan á himnunni (3SE4, þar er interferón omega á milli) og interferón beta úr mönnum (1AU1) lagt á sama stað. 81 kolefni fellur saman með 1,3 Å fráviki.
+    A = [a for a in lesa('3SE4.pdb') if a[5]]; v = lambda c: [a for a in A if a[2] == c]; Rk = np.array([[-0.6073, 0.60338, 0.51683], [0.11151, 0.70884, -0.6965], [-0.78661, -0.36535, -0.49776]]); tk = np.array([65.267, -42.542, 6.027])
+    B = [a for a in lesa('1AU1.pdb') if a[5] and a[2] == 'A']; B = med(B, X(B) @ Rk + tk); endi = lambda c: X(v(c)[-12:]).mean(0); eA, eC = endi('A'), endi('C')
+    y = X(B).mean(0) - (eA + eC) / 2; y /= np.linalg.norm(y); x = eA - eC; x -= y * (x @ y); x /= np.linalg.norm(x); R = np.stack([x, y, np.cross(x, y)], 1); o = X(v('A') + v('C')).mean(0); S = 1 / 17
+    hreint(); D, C = bpy.data, bpy.context; print('ENDAR', ((eA - o) @ R * S).round(2), ((eC - o) @ R * S).round(2))
+    for n, Q, h in (('r1', v('A'), 11000), ('r2', v('C'), 9000), ('ifn', B, 9000)): Q = med(Q, (X(Q) - o) @ R); P = X(Q) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2), P.mean(0).round(2)); yfirbord(n, Q, h, h=1.0)
+    vista(os.path.abspath('likon/mark-interferon.glb'))
+if vill('keap'):
+    # BTB-hluti KEAP1 úr mönnum með dímetýlfúmarati fast á Cys151 (7X4W). Tvær keðjur saman, báðar Cys151 snúa að áhorfanda.
+    A = [a for a in lesa('7X4W.pdb') if a[2] in 'AD' and (a[5] or a[1] == '9HB')]; l = {c: [a for a in A if a[1] == '9HB' and a[2] == c] for c in 'AD'}; pr = {c: [a for a in A if a[1] in AA and a[2] == c] for c in 'AD'}
+    cy = {c: [a for a in pr[c] if a[3] == 151 and a[0] in ('CA', 'CB', 'SG') or a[3] == 151 and a[0] in ('N', 'C')] for c in 'AD'}; m = X(pr['A'] + pr['D']).mean(0)
+    x = X(pr['D']).mean(0) - X(pr['A']).mean(0); x /= np.linalg.norm(x); z = (X(l['A']).mean(0) + X(l['D']).mean(0)) / 2 - m; print('Cys151 frá miðju', z, 'x', z @ x); z -= x * (z @ x); z /= np.linalg.norm(z); y = np.cross(z, x)
+    c, s_ = math.cos(math.radians(35)), math.sin(math.radians(35)); z, y = z * c + y * s_, y * c - z * s_; R = np.stack([x, y, z], 1); n = lambda A: med(A, (X(A) - m) @ R)
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 12
+    for k, c in (('fyrri', 'A'), ('seinni', 'D')): yfirbord(k, [a for a in n(pr[c])], 16000, h=0.9)
+    q = X(n(pr['A'] + pr['D'])) * S; ut = {c: sameind(n(l[k])) for c, k in (('lyf1', 'A'), ('lyf2', 'D'))}; ut['s'] = [[round(float(v) * S, 3) for v in X(n([a for a in cy[k] if a[0] == 'SG']))[0]] for k in 'AD']; ut['kassi'] = [q.min(0).round(2).tolist(), q.max(0).round(2).tolist()]
+    vista(os.path.abspath('likon/mark-keap.glb')); json.dump(ut, open('src/data/mork/keap.json', 'w'), separators=(',', ':')); print({k: ut[k] for k in ('s', 'kassi')}, len(ut['lyf1']['a']), len(ut['lyf2']['a']))
+if vill('manngert'):
+    # Heilt IgG1-mótefni úr mönnum (1HZH). Fastir hlutar, breytilegir hlutar og lykkjurnar sem snerta skotmarkið, hver í sínu neti. Fc-hlutinn vísar niður.
+    A = [a for a in lesa('1HZH.pdb') if a[5] and a[1] in AA]; hl = {'fast': [], 'breyti': [], 'lykkjur': []}; kl = {}
+    for c in 'HKLM':
+        nr = []; [nr.append(a[3]) for a in A if a[2] == c and a[3] not in nr[-1:]]; r = ''.join(AA[next(a[1] for a in A if a[2] == c and a[3] == n)] for n in nr); th = c in 'HK'
+        if th: w = r.index('W', 30); c3 = r.index('YYCAR') + 5; l3 = r.index('WGKG'); L = [(25, w), (w + 14, w + 31), (c3, l3)]; e = r.index('VIVSS') + 5
+        else: w = r.index('W', 28); c3 = r.index('YYC') + 3; l3 = r.index('FGQG'); L = [(23, w), (w + 15, w + 22), (c3, l3)]; e = r.index('LERK') + 3
+        print(c, [r[a:b] for a, b in L], r[:e][-8:]); kl[c] = ({nr[i] for a, b in L for i in range(a, b)}, set(nr[:e]))
+    for a in A: hl['lykkjur' if a[3] in kl[a[2]][0] else 'breyti' if a[3] in kl[a[2]][1] else 'fast'].append(a)
+    f1 = X([a for a in A if (a[2] == 'L' or a[2] == 'H' and a[3] < 230)]).mean(0); f2 = X([a for a in A if (a[2] == 'M' or a[2] == 'K' and a[3] < 230)]).mean(0); fc = X([a for a in A if a[2] in 'HK' and a[3] > 250]).mean(0)
+    y = (f1 + f2) / 2 - fc; y /= np.linalg.norm(y); x = f2 - f1; x -= y * (x @ y); x /= np.linalg.norm(x); z = np.cross(x, y); R = np.stack([x, y, z], 1); m = X(A).mean(0)
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 24; n = lambda A: med(A, (X(A) - m) @ R)
+    for k, h in (('fast', 26000), ('breyti', 12000), ('lykkjur', 9000)): yfirbord(k, n(hl[k]), h, h=1.2)
+    q = X(n(A)) * S; oddur = [X(n([a for a in hl['lykkjur'] if a[2] in c])).mean(0) * S for c in ('HL', 'KM')]
+    ut = {'kassi': [q.min(0).round(2).tolist(), q.max(0).round(2).tolist()], 'oddar': [o.round(2).tolist() for o in oddur]}
+    vista(os.path.abspath('likon/mark-manngert.glb')); json.dump(ut, open('src/data/mork/manngert.json', 'w'), separators=(',', ':')); print(ut)
+if vill('tenofovir'):
+    # Bakriti HIV-1 með DNA og virku tenófóvíri (1T05). DNA liggur lárétt í lófa ensímsins og horft er inn í lófann. FTC-TP kemur úr 6UJX, í sömu stöðu.
+    A = lesa('1T05.pdb'); E = [a for a in lesa('6UJX.pdb')]; p66 = [a for a in A if a[2] == 'A' and a[5] and a[1] in AA]; q66 = [a for a in E if a[2] == 'A' and (a[5] or a[1] == '1RY')]
+    l = [a for a in A if a[1] == 'TNV']; f = [a for a in leggja(q66, p66) if a[1] == '1RY']; pr = [a for a in A if a[2] in 'AB' and a[5] and a[1] in AA]; T = [a for a in A if a[2] == 'T' and a[1] not in ('HOH', 'MG', 'GOL')]; P = [a for a in A if a[2] == 'P' and a[1] not in ('HOH', 'MG', 'GOL')]
+    print('T', sorted({(a[3], a[1]) for a in T}), 'P', sorted({(a[3], a[1]) for a in P})); d = X(T + P); c = X(l).mean(0); x = np.linalg.svd(d - d.mean(0))[2][0]; x = x if (c - d.mean(0)) @ x > 0 else -x
+    z = d.mean(0) - X(p66).mean(0); z -= x * (z @ x); z /= np.linalg.norm(z); y = np.cross(z, x); R = np.stack([x, y, z], 1); m = (d.mean(0) + c) / 2; n = lambda A: med(A, (X(A) - m) @ R)
+    pr, T, P, l, f = map(n, (pr, T, P, l, f)); hreint(); D, C = bpy.data, bpy.context; S = 1 / 15
+    yfirbord('mark', pr, 26000, h=1.3, sker=float(X(l)[:, 2].mean()) + 5); yfirbord('snid', T, 7000, h=0.8, sig=1.4); yfirbord('nyr', P, 7000, h=0.8, sig=1.4); q = X(pr) * S
+    o3 = lambda A: max(A, key=lambda a: a[3])[3]; e = [a for a in P if a[3] == o3(P)]
+    ut = {'lyf': sameind(l), 'ftc': sameind(f), 'endi': [round(float(v) * S, 3) for v in X(e).mean(0)], 'vasi': [round(float(v) * S, 3) for v in X(l).mean(0)], 'kassi': [q.min(0).round(2).tolist(), q.max(0).round(2).tolist()]}
+    vista(os.path.abspath('likon/mark-tenofovir.glb')); json.dump(ut, open('src/data/mork/tenofovir.json', 'w'), separators=(',', ':')); print({k: ut[k] for k in ('endi', 'vasi', 'kassi')}, [a[0] for a in l], [a[0] for a in f])
+if vill('kolkisin'):
+    # Túbúlín (alfa 1B og beta 2B) með kolkisíni á mótum keðjanna (4O2B, keðjur A og B). Beta-einingin snýr upp, að plúsendanum. Kubbarnir pipa_a og pipa_b eru sama tvennd úr heilli örpíplu (6DPU), í hnitum þar sem x vísar út frá miðju píplunnar og y er lengdarásinn.
+    A = [a for a in lesa('4O2B.pdb') if (a[2] in 'AB' and a[5]) or (a[1] == 'LOC' and a[2] == 'B')]; m = {k: X([a for a in A if a[2] == k and a[5]]).mean(0) for k in 'AB'}; y = snid(m['B'] - m['A']); x = snid(np.cross(y, [0.3, 0.5, 0.8])); A = med(A, X(A) @ np.stack([x, y, np.cross(x, y)], 1))
+    gera('kolkisin', A, lambda a: a[1] == 'LOC', himna=False, skali=1.0, fram=0.6, auka=-40, hyrn=22000)
+    B = [a for a in lesa('6DPU.pdb') if a[5]]; c = {k: {a[3]: a[6] for a in B if a[2] == k and a[0] == 'CA'} for k in sorted({a[2] for a in B})}; mm = {k: np.mean(list(v.values()), 0) for k, v in c.items()}; print('KEDJUR', {k: v.round(0).tolist() for k, v in mm.items()})
+    def af(i, j): r = sorted(set(c[i]) & set(c[j])); return kabsch(np.array([c[i][q] for q in r]), np.array([c[j][q] for q in r]))
+    al, be = 'ACEJKL', 'BDFGHI'; hl = []
+    for i in al:
+        for j in al:
+            if i != j:
+                R, tt = af(i, j); g = np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1))); d = mm[j] - mm[i]
+                if abs(g) > 15 and np.linalg.norm(d) < 60: hl.append((i, j, R, tt, g))
+                elif g < 5 and np.linalg.norm(d) < 95: ends = (i, j, d)
+    i, j, d = ends; bn = min(be, key=lambda k: np.linalg.norm(mm[k] - mm[i])); ax = snid(d); ax = ax if (mm[bn] - mm[i]) @ ax > 0 else -ax; nb = [k for k in be if (mm[k] - mm[i]) @ ax > 0 and np.linalg.norm(mm[k] - mm[i]) < 60]; bn = min(nb, key=lambda k: np.linalg.norm((mm[k] - mm[i]) - ((mm[k] - mm[i]) @ ax) * ax))
+    _, _, R, tt, g = hl[0]; M = np.eye(3) - R; pp = np.linalg.lstsq(M.T, tt, rcond=None)[0]; print('PIPA', 'horn', round(float(g), 1), 'endurtekning', round(float(np.linalg.norm(d)), 1), 'par', i, bn, 'hlid', [((mm[q[1]] - mm[q[0]]) @ ax).round(1) for q in hl])
+    P = [a for a in B if a[2] in (i, bn)]; mi = X(P).mean(0); ut = mi - pp; ut -= (ut @ ax) * ax; print('RADIUS', round(float(np.linalg.norm(ut)), 1)); ut = snid(ut); print('SNUNINGUR', [(round(float((mm[q[1]] - mm[q[0]]) @ np.cross(ut, ax))), round(float((mm[q[1]] - mm[q[0]]) @ ax), 1)) for q in hl if q[0] == i]); F = np.stack([ut, ax, np.cross(ut, ax)], 1); P = med(P, (X(P) - mi) @ F); S = 1 / 17
+    yfirbord('pipa_a', [a for a in P if a[2] == i], 900, h=1.8, sig=2.6, iso=0.7); yfirbord('pipa_b', [a for a in P if a[2] == bn], 900, h=1.8, sig=2.6, iso=0.7); print('PIPUBOX', (X(P).min(0) * S).round(2), (X(P).max(0) * S).round(2)); vista(os.path.abspath('likon/mark-kolkisin.glb'))
 if vill('rituximab'):
     # CD20-tvíliða í himnu (6VJA, lega úr OPM) með tveimur Fab-örmum rítúxímabs, og gatið sem magnaprótein C9 mynda (5FMW, aðeins alfa-kolefni). Gatið er í eigin hnitum með miðás lóðréttan og himnuendann niður.
     A = upp(lesa('opm_6vja.pdb')); A = [a for a in A if a[5]]; m = X([a for a in A if a[2] in 'CD']).mean(0) * np.array([1, 0, 1]); f1 = X([a for a in A if a[2] in 'HL']).mean(0) - X([a for a in A if a[2] in 'IM']).mean(0); th = math.atan2(f1[2], f1[0]); A = snua(med(A, X(A) - m), th); print('FAB', X([a for a in A if a[2] in 'HL']).mean(0).round(1))

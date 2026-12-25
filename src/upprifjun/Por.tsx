@@ -1,4 +1,4 @@
-import { useMemo, useRef, type ReactNode, type RefObject } from 'react'
+import { lazy, useMemo, useRef, type ReactNode, type RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { LIFFAERI } from '../liffaerin/gogn'
@@ -8,6 +8,10 @@ import { Agnir } from '../svid/Agnir'
 import { glerefni, mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import type { ParId } from './gogn'
+import type { ParIdStod } from './stodkerfi'
+import type { ParIdOfn } from '../ofnaemi/PorOfn'
+
+const PorStod = lazy(() => import('./PorStod')), PorOfn = lazy(() => import('../ofnaemi/PorOfn'))
 
 const MJO = innerWidth < 760, X = MJO ? 1.95 : 3, YY = new THREE.Vector3(0, 1, 0)
 export const HLID = ['#5ab8ff', '#ffb45a']
@@ -79,7 +83,7 @@ function Onaem() {
     <Agnir n={60} litur="#ffe06a" ljos={0.6} f={(i, t, o) => { const q = G[i], a = t * 0.12 + slembi(i); o.position.set(q.x * Math.cos(a) - q.z * Math.sin(a), q.y, q.x * Math.sin(a) + q.z * Math.cos(a)).multiplyScalar(1.85 + 0.45 * slembi(i, 2)); o.rotation.set(t + i, i, 0) }}><cylinderGeometry args={[0.08, 0.08, 0.04, 6]} /></Agnir><Merki position={[0, -2.35, 0.6]} texti="Glúkósi kemst illa inn" flokkur="daufur" /></group>
 }
 const nidur = (litur: string, h: number) => <Neistar n={26} litur={litur} h={h} f={(u, i, o) => { o.set((slembi(i, 1) - 0.5) * 0.5 * (1 + u), -0.9 - u * 1.5, 0.3) }} />
-const PAR: Record<ParId, [() => ReactNode, () => ReactNode]> = {
+const PAR: Record<Exclude<ParId, ParIdStod | ParIdOfn>, [() => ReactNode, () => ReactNode]> = {
   stjorn: [() => <><group position={[0, 0.5, 0]}><Lif id="heili" s={2.6} /></group>{nidur('#ffd84a', 1.3)}</>, () => <><group position={[-0.5, 0.2, 0]}><Lif id="heiladingull" s={2.3} /></group><Aed x={1.4} v={-0.1} /><Neistar n={16} litur="#d884ff" h={0.1} f={(u, i, o) => { const k = mjuk(0, 0.4, u); o.set(-0.4 + 1.8 * k + (slembi(i, 1) - 0.5) * 0.3, 0.2 - (u - 0.3) * 2.6 * mjuk(0.3, 0.5, u), 0.4) }} /></>],
   kirtlar: [() => <><Kirtill hvad="svitakirtill" a="#8cc8f0" b="#4a86c0" s={0.92} /><Neistar n={12} litur="#9fe0ff" h={0.3} f={(u, i, o) => { o.set(-0.15 + (slembi(i, 1) - 0.5) * 0.9 * u, 1.85 + u * 0.55, 0.15) }} /></>, () => <><group position={[-0.55, 0, 0]}><Lif id="skjaldkirtill" s={2.6} /></group><Aed x={1.4} v={0.12} /><Neistar n={18} litur="#d884ff" h={0.16} f={(u, i, o) => { o.set(-0.4 + 1.8 * mjuk(0, 0.5, u), (slembi(i, 1) - 0.5) + 1.5 * mjuk(0.4, 1, u), 0.45) }} /></>],
   ans: [() => <><Hradur /><Bogar litur="#ffd84a" h={0.7} /></>, () => <><Rolegur /><Bogar litur="#7fe0b0" h={0.22} /></>],
@@ -96,14 +100,14 @@ function Lokublad({ y, h }: { y: number; h: number }) {
   return <group position={[h * 0.86, y, 0]}><group ref={r}><mesh position={[0, 0.38, 0]} scale={[0.09, 0.5, 0.62]}><sphereGeometry args={[1, 24, 18]} /><meshPhysicalMaterial color="#c8b0e8" roughness={0.4} transparent opacity={0.8} side={THREE.DoubleSide} /></mesh></group></group>
 }
 /** Tvö svið hlið við hlið. svar lýsir upp rétta hlið og ljós flýgur þangað. */
-export function PorSena({ id, a, b, svar, fjoldi, nr }: { id: ParId; a: string; b: string; svar: 0 | 1 | null; fjoldi: [number, number]; nr: number }) {
-  const [A, B] = PAR[id], R = useRef<(THREE.Mesh | null)[]>([]), ref = useRef(svar); ref.current = svar; const t0 = useRef(9), sidast = useRef(nr)
+export function PorSena({ id, a, b, svar, fjoldi, nr, leikur = false }: { id: ParId; a: string; b: string; svar: 0 | 1 | null; fjoldi: [number, number]; nr: number; leikur?: boolean }) {
+  const P = id in PAR ? PAR[id as keyof typeof PAR] : null, R = useRef<(THREE.Mesh | null)[]>([]), ref = useRef(svar); ref.current = svar; const t0 = useRef(9), sidast = useRef(nr)
   useFrame((_, dt) => { t0.current += Math.min(dt, 0.05); if (sidast.current !== nr) { sidast.current = nr; t0.current = 0 } R.current.forEach((m, i) => { if (m) { const e = (m.material as THREE.MeshStandardMaterial); e.emissiveIntensity += ((ref.current === i ? 2 : 0.35) - e.emissiveIntensity) * Math.min(1, dt * 6) } }) })
   const s = MJO ? 0.62 : 1
-  return <group>{[A, B].map((F, i) => <group key={id + i} position={[i ? X : -X, 0, 0]} scale={s}><F />
+  return <group>{[0, 1].map((i) => { const F = P?.[i]; return <group key={id + i} position={[i ? X : -X, 0, 0]} scale={s}>{F ? <F /> : id === 'ofngerd' || id === 'ofnothol' ? <PorOfn id={id} hlid={i} leikur={leikur} /> : <PorStod id={id as ParIdStod} hlid={i} />}
     <mesh ref={(m) => { R.current[i] = m }} position={[0, -2.75, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[1.7, 0.035, 12, 96]} /><meshStandardMaterial color={HLID[i]} emissive={HLID[i]} emissiveIntensity={0.35} /></mesh>
     <Agnir key={fjoldi[i]} n={Math.max(1, fjoldi[i])} litur={HLID[i]} ljos={1.2} r={0.13} f={(k, t, o) => { if (!fjoldi[i]) return false; const q = (k / fjoldi[i]) * 6.283 + t * 0.35; o.position.set(Math.cos(q) * 1.7, -2.75, Math.sin(q) * 1.7) }} />
-    <Merki position={[0, 2.85, 0]} texti={i ? b : a} flokkur={i ? 'lina fremst' : 'lina fremst blar'} /></group>)}
+    <Merki position={[0, 2.85, 0]} texti={i ? b : a} flokkur={(i ? 'lina fremst' : 'lina fremst blar') + (leikur ? ' i-leik' : '')} /></group> })}
     <Agnir n={1} litur="#fff" ljos={2.4} r={0.16} f={(_i, _t, o) => { const u = t0.current / 0.8; if (u > 1 || svar === null) return false; const k = mjuk(0, 1, u); o.position.set((svar ? X : -X) * k, 3 * Math.sin(u * 3.14) * 0.5 - 2.75 * s * k, 2.2 * (1 - k) + 1.7 * s * k) }} />
   </group>
 }

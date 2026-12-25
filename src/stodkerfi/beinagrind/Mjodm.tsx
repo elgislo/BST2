@@ -13,32 +13,33 @@ import { Perlur } from '../sameiginlegt/Perlur'
 /** Mjaðmagrindin. kyn 0 karl – 1 kona. sitja, brot: rofar. faeding 0–1 er staða höfuðsins, -1 ef það er ekki sýnt. horn er skambogahornið í gráðum. */
 export const MJ = { kyn: 0, sitja: 0, brot: 0, faeding: -1, horn: 0, bil: 0 }
 // Formbreytingin er sama fallið í GLSL og JS svo mælingar og bein fylgist að.
-const FALL = 'uniform float uK;vec3 mFo(vec3 p){float s=sign(p.x),a=min(abs(p.x)/.45,1.),h=smoothstep(1.3,.85,p.z),n=smoothstep(1.12,.55,p.z)*smoothstep(-1.95,-2.3,p.y);p.x+=s*uK*(.065*a*h+.165*n*smoothstep(.02,.12,abs(p.x)));if(p.y>-1.2)p.y=-1.2+(p.y+1.2)*(1.-.07*uK);if(abs(p.x)<.7)p.z-=uK*.06*smoothstep(-1.5,-.8,p.y)*(1.-smoothstep(.45,.7,abs(p.x)));p.z-=uK*.05*smoothstep(-1.7,-2.2,p.y)*(1.-smoothstep(.2,.45,p.z));return p;}'
+export const FALL = 'uniform float uK;vec3 mFo(vec3 p){float s=sign(p.x),a=min(abs(p.x)/.45,1.),h=smoothstep(1.3,.85,p.z),n=smoothstep(1.12,.55,p.z)*smoothstep(-1.95,-2.3,p.y);p.x+=s*uK*(.065*a*h+.165*n*smoothstep(.02,.12,abs(p.x)));if(p.y>-1.2)p.y=-1.2+(p.y+1.2)*(1.-.07*uK);if(abs(p.x)<.7)p.z-=uK*.06*smoothstep(-1.5,-.8,p.y)*(1.-smoothstep(.45,.7,abs(p.x)));p.z-=uK*.05*smoothstep(-1.7,-2.2,p.y)*(1.-smoothstep(.2,.45,p.z));return p;}'
 const st = THREE.MathUtils.smoothstep
-function fo(p: THREE.Vector3, k: number) {
+export function fo(p: THREE.Vector3, k: number) {
   const s = Math.sign(p.x), a = Math.min(Math.abs(p.x) / 0.45, 1), h = 1 - st(p.z, 0.85, 1.3), n = (1 - st(p.z, 0.55, 1.12)) * (1 - st(p.y, -2.3, -1.95))
   p.x += s * k * (0.065 * a * h + 0.165 * n * st(Math.abs(p.x), 0.02, 0.12)); if (p.y > -1.2) p.y = -1.2 + (p.y + 1.2) * (1 - 0.07 * k)
   if (Math.abs(p.x) < 0.7) p.z -= k * 0.06 * st(p.y, -1.5, -0.8) * (1 - st(Math.abs(p.x), 0.45, 0.7)); p.z -= k * 0.05 * (1 - st(p.y, -2.2, -1.7)) * (1 - st(p.z, 0.2, 0.45)); return p
 }
 const LK: P3 = [0.87, -1.72, 0.78], SI: P3 = [0.5, -1.12, 0.36]
+/** Efra opið: geislar frá miðju í fleti sem fer um spjaldbrún og efri brún lífbeinssambryskju. */
+export function efraOp(H: Record<string, THREE.Mesh>) {
+  const A = V(0, -0.98, 0.72), B = V(0, -1.96, 1.24), c = A.clone().lerp(B, 0.5), u = A.clone().sub(B).normalize(), x = V(1, 0, 0), L = ['mjodmV', 'mjodmH', 'spjald'].map((n) => new THREE.Mesh(H[n].geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }))), ray = new THREE.Raycaster(), P: THREE.Vector3[] = []
+  // Barmurinn er þrengsti staðurinn í hverja átt, lítið eitt ofan eða neðan við flötinn.
+  const nm = u.clone().cross(x).normalize(), o = V(0, 0, 0)
+  for (let i = 0; i < 72; i++) {
+    const f = (i / 72) * Math.PI * 2, d = u.clone().multiplyScalar(Math.cos(f)).addScaledVector(x, Math.sin(f)); let b: THREE.Vector3 | null = null, br = 9
+    for (let h = -0.42; h <= 0.18; h += 0.05) { o.copy(c).addScaledVector(nm, nm.y > 0 ? h : -h); ray.set(o, d); const t = ray.intersectObjects(L)[0]; if (t && t.distance < br) { br = t.distance; b = t.point.clone().addScaledVector(d, -0.015) } }
+    P.push(b ?? c.clone().addScaledVector(d, 0.55))
+  }
+  for (let k = 0; k < 6; k++) { const Q = P.map((p) => p.clone()); P.forEach((p, i) => p.multiplyScalar(2).add(Q[(i + 71) % 72]).add(Q[(i + 1) % 72]).multiplyScalar(0.25)) }
+  return { P, c }
+}
 export function Mjodm() {
   const { nodes: H } = useLikanskra('./models/stod-hryggur.glb') as unknown as { nodes: Record<string, THREE.Mesh> }, { scene } = useLikanskra('./models/stod-heim.glb')
   const laeri = useMemo(() => { let g!: THREE.BufferGeometry; scene.traverse((x) => { if (x.name === 'laerleggir') g = (x as THREE.Mesh).geometry }); return [hlid(g, 1), hlid(g, -1)] }, [scene])
   const uK = useMemo(() => ({ value: 0 }), [])
   const E = useMemo(() => { const m = (litur: string) => grindefni({ litur, haus: FALL, hnutar: 'transformed=mFo(transformed);', u: { uK }, lykill: 'mjodm' }); return { mj: m('#c6a873'), sp: m('#b58a62'), li: grindefni({ litur: '#a08f78' }), th: efni('#4f86a0'), lae: grindefni({ litur: '#8f8474' }), hring: new THREE.MeshBasicMaterial({ color: new THREE.Color('#7fe0ff'), depthTest: false, transparent: true, opacity: 0.9 }), bogi: new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd15a').multiplyScalar(1.1), depthTest: false, transparent: true, opacity: 0.95 }), brot: new THREE.MeshBasicMaterial({ color: new THREE.Color('#ff4a2a').multiplyScalar(1.6), depthTest: false, transparent: true, opacity: 0 }) } }, [uK])
-  // Efra opið: geislar frá miðju í fleti sem fer um spjaldbrún og efri brún lífbeinssambryskju.
-  const hringur = useMemo(() => {
-    const A = V(0, -0.98, 0.72), B = V(0, -1.96, 1.24), c = A.clone().lerp(B, 0.5), u = A.clone().sub(B).normalize(), x = V(1, 0, 0), L = ['mjodmV', 'mjodmH', 'spjald'].map((n) => new THREE.Mesh(H[n].geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }))), ray = new THREE.Raycaster(), P: THREE.Vector3[] = []
-    // Barmurinn er þrengsti staðurinn í hverja átt, lítið eitt ofan eða neðan við flötinn.
-    const nm = u.clone().cross(x).normalize(), o = V(0, 0, 0)
-    for (let i = 0; i < 72; i++) {
-      const f = (i / 72) * Math.PI * 2, d = u.clone().multiplyScalar(Math.cos(f)).addScaledVector(x, Math.sin(f)); let b: THREE.Vector3 | null = null, br = 9
-      for (let h = -0.42; h <= 0.18; h += 0.05) { o.copy(c).addScaledVector(nm, nm.y > 0 ? h : -h); ray.set(o, d); const t = ray.intersectObjects(L)[0]; if (t && t.distance < br) { br = t.distance; b = t.point.clone().addScaledVector(d, -0.015) } }
-      P.push(b ?? c.clone().addScaledVector(d, 0.55))
-    }
-    for (let k = 0; k < 6; k++) { const Q = P.map((p) => p.clone()); P.forEach((p, i) => p.multiplyScalar(2).add(Q[(i + 71) % 72]).add(Q[(i + 1) % 72]).multiplyScalar(0.25)) }
-    return { P, c }
-  }, [H])
+  const hringur = useMemo(() => efraOp(H), [H])
   const S = useMemo(() => ({ h: new Slanga(75, 7), b: new Slanga(41, 7) }), []), gV = useRef<THREE.Group>(null), lG = useRef<(THREE.Group | null)[]>([]), bl = useRef<(THREE.Mesh | null)[]>([]), hof = useRef<THREE.Group>(null), hop = useRef<THREE.Group>(null), brj = useRef<THREE.Mesh>(null), v = useMemo(() => V(0, 0, 0), []), w = useMemo(() => V(0, 0, 0), [])
   const c = useRef({ k: 0, si: 0, br: 0, f: 0, fs: 0, t: 0 })
   const leidir = useMemo(() => [1, -1].map((s) => Array.from({ length: 7 }, () => V(0, 0, 0)).map((p) => { p.x = s; return p })), [])

@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
@@ -45,23 +46,23 @@ export default function Ondun({ heim }: { heim: () => void }) {
   const P = blodrustr(), inn = AND.fl > 60, ut = AND.fl < -60
   const aBlad = (
     <><p className="talning">Þrýstingur í lungnablöðrum: {Math.round(P)} mmHg</p><h2>{gat ? 'Loftbrjóst' : inn ? 'Innöndun' : ut ? 'Útöndun' : 'Hvíld'}</h2>
-      <p className="meginmal lagmark">{gat ? <>Loft komst inn í fleiðruholið og eyddi undirþrýstingnum sem hélt lunganu við brjóstvegginn. Teygjanleikinn dregur lungað þá saman þótt brjóstkassinn hreyfist. <H b="Gu 465, 466; Gr 167" /></> : inn ? <>Þindin dregst saman og sígur niður, og ytri millirifjavöðvar lyfta rifjunum. Þrýstingurinn í blöðrunum fellur örlítið undir loftþrýsting og dregur loft inn. <H b="Gu 465, 466" /></> : ut ? <>Þindin slakar á og teygjanleiki lungnanna og brjóstveggsins kreistir þau saman. Þrýstingurinn hækkar örlítið yfir loftþrýsting og ýtir loftinu út. <H b="Gu 465, 466, 468" /></> : <>Þrýstingurinn í lungnablöðrunum er jafn loftþrýstingi úti, svo ekkert loft er á ferð. <H b="Gu 466" /></>}</p>
+      <Mal className="meginmal lagmark">{gat ? <>Loft komst inn í fleiðruholið og eyddi undirþrýstingnum sem hélt lunganu við brjóstvegginn. Teygjanleikinn dregur lungað þá saman þótt brjóstkassinn hreyfist. <H b="Gu 465, 466; Gr 167" /></> : inn ? <>Þindin dregst saman og sígur niður, og ytri millirifjavöðvar lyfta rifjunum. Þrýstingurinn í blöðrunum fellur örlítið undir loftþrýsting og dregur loft inn. <H b="Gu 465, 466" /></> : ut ? <>Þindin slakar á og teygjanleiki lungnanna og brjóstveggsins kreistir þau saman. Þrýstingurinn hækkar örlítið yfir loftþrýsting og ýtir loftinu út. <H b="Gu 465, 466, 468" /></> : <>Þrýstingurinn í lungnablöðrunum er jafn loftþrýstingi úti, svo ekkert loft er á ferð. <H b="Gu 466" /></>}</Mal>
       <div className="hormonatakkar"><button type="button" style={{ '--c': '#5cb8ff' } as React.CSSProperties} {...halda(1)}><b>Anda inn</b><span>Haltu inni</span></button><button type="button" style={{ '--c': '#e2934a' } as React.CSSProperties} {...halda(-1)}><b>Anda út</b><span>Haltu inni</span></button></div>
       <ul className="radir"><li className={buid.inn ? 'buid' : ''}>{buid.inn ? 'Lungun full: 3000 ml af viðbótarlofti' : 'Fylltu lungun alveg'}</li><li className={buid.ut ? 'buid' : ''}>{buid.ut ? 'Varaloftið búið. 1200 ml sitja alltaf eftir, loftleifin' : 'Tæmdu þau eins og þú getur'}</li></ul>
 </>
   )
   const F = FERD[i], fRett = !!F && svar === F.o[0], fk = useMemo(() => (F ? [...F.o].map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]) : []), [i])
-  const fBlad = !F ? <><h2>Súrefnið er komið í blóðið</h2><p className="meginmal">Leiðin er: nef, kok, barkakýli, barki, berkjur, berklingar og lungnablöðrur.</p><div className="takkar"><button type="button" className="adal" onClick={() => { setI(0); setSvar(''); setRangt([]) }}>Aftur</button><button type="button" onClick={() => setHam('skipti')}>Skoða loftskiptin</button></div></> : (
+  const fBlad = !F ? <><h2>Súrefnið er komið í blóðið</h2><Mal>Leiðin er: nef, kok, barkakýli, barki, berkjur, berklingar og lungnablöðrur.</Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setI(0); setSvar(''); setRangt([]) }}>Aftur</button><button type="button" onClick={() => setHam('skipti')}>Skoða loftskiptin</button></div></> : (
     <><p className="talning">{F.t}, {i + 1} / {FERD.length}</p><h2>{F.q}</h2><div className="valkostir">{fk.map((x) => <button key={x} type="button" disabled={rangt.includes(x)} className={fRett && x === F.o[0] ? 'svar-rett' : rangt.includes(x) ? 'svar-rangt' : ''} onClick={() => { if (fRett) return; setSvar(x); if (x !== F.o[0]) setRangt([...rangt, x]) }}>{x}</button>)}</div>
-      {svar && !fRett && <p className="domur rangt">Ekki þetta. Reyndu aftur.</p>}{fRett && <><p className="meginmal">{F.x} <H b={F.b} /></p><div className="takkar"><button type="button" className="adal" onClick={() => { setI(i + 1); setSvar(''); setRangt([]) }}>Áfram</button></div></>}</>
+      {svar && !fRett && <p className="domur rangt">Ekki þetta. Reyndu aftur.</p>}{fRett && <><Mal>{F.x} <H b={F.b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setI(i + 1); setSvar(''); setRangt([]) }}>Áfram</button></div></>}</>
   )
   const lit = <ul className="lykill"><li><i style={{ background: '#ff7a6a' }} />Súrefni</li><li><i style={{ background: '#7fb4ff' }} />Koltvísýringur</li>{ast === 'vefur' && <li><i style={{ background: '#c9f06a' }} />Bíkarbónat</li>}</ul>
   const sBlad = (
     <><div className="valkostir i-rod"><button type="button" aria-pressed={ast !== 'vefur'} onClick={() => setAst('heil')}>Í lungum</button><button type="button" aria-pressed={ast === 'vefur'} onClick={() => setAst('vefur')}>Í vefjum</button></div>
-      {ast === 'vefur' ? <><h2>Innri öndun</h2><p className="meginmal">Í vefjaháræðunum kemur blóðið með um 95 mmHg hlutþrýsting súrefnis á móti 40 mmHg í millifrumuvökvanum, svo súrefnið flæðir inn í frumurnar. Koltvísýringur fer hina leiðina, úr 45 í 40 mmHg. <H b="Gu 496, 501" /></p>
-        <div className="styrkur"><label>Vinna vöðvans<input type="range" min={0} max={1} step={0.01} value={vinna} onChange={(e) => setVinna(+e.target.value)} /></label></div><p className="meginmal">{vinna > 0.6 ? 'Þegar vöðvinn vinnur hækka hiti, sýra og koltvísýringur. Það hliðrar súrefnisferli blóðrauðans til hægri (Bohr-áhrif) svo hann sleppir mun meira súrefni á réttum stað.' : 'Í hvíld losnar aðeins lítill hluti súrefnisins af blóðrauðanum og afgangurinn er varasjóður.'} <H b="Gu 499, 500" /></p>
+      {ast === 'vefur' ? <><h2>Innri öndun</h2><Mal>Í vefjaháræðunum kemur blóðið með um 95 mmHg hlutþrýsting súrefnis á móti 40 mmHg í millifrumuvökvanum, svo súrefnið flæðir inn í frumurnar. Koltvísýringur fer hina leiðina, úr 45 í 40 mmHg. <H b="Gu 496, 501" /></Mal>
+        <div className="styrkur"><label>Vinna vöðvans<input type="range" min={0} max={1} step={0.01} value={vinna} onChange={(e) => setVinna(+e.target.value)} /></label></div><Mal>{vinna > 0.6 ? 'Þegar vöðvinn vinnur hækka hiti, sýra og koltvísýringur. Það hliðrar súrefnisferli blóðrauðans til hægri (Bohr-áhrif) svo hann sleppir mun meira súrefni á réttum stað.' : 'Í hvíld losnar aðeins lítill hluti súrefnisins af blóðrauðanum og afgangurinn er varasjóður.'} <H b="Gu 499, 500" /></Mal>
         <div className="maelistikur">{([['Bíkarbónat', 70], ['Bundið próteinum', 23], ['Uppleyst', 7]] as const).map(([n, p]) => <div key={n}><span>{n}, {p}% af CO₂</span><i className="an-striks"><u style={{ width: `${p}%`, background: p === 70 ? '#c9f06a' : '#7fb4ff' }} /></i></div>)}</div></>
-        : <><h2>{SJUK[ast].n}</h2><p className="meginmal">{SJUK[ast].t} <H b={SJUK[ast].b} /></p><div className="valkostir i-rod">{(Object.keys(SJUK) as (keyof typeof SJUK)[]).map((n) => <button key={n} type="button" aria-pressed={ast === n} onClick={() => setAst(n)}>{SJUK[n].n}</button>)}</div></>}{lit}</>
+        : <><h2>{SJUK[ast].n}</h2><Mal>{SJUK[ast].t} <H b={SJUK[ast].b} /></Mal><div className="valkostir i-rod">{(Object.keys(SJUK) as (keyof typeof SJUK)[]).map((n) => <button key={n} type="button" aria-pressed={ast === n} onClick={() => setAst(n)}>{SJUK[n].n}</button>)}</div></>}{lit}</>
   )
   const S = STJ[st], sr = ss === S.o[0], sk = useMemo(() => [...S.o].map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]), [st])
   const velja = (k: number) => { setSt(k); setSs(''); nullstilla(); if (STJ[k].halda) AND.halda = true }
@@ -69,12 +70,12 @@ export default function Ondun({ heim }: { heim: () => void }) {
   const stBlad = (
     <><div className="valkostir i-rod">{STJ.map((x, k) => <button key={x.n} type="button" aria-pressed={k === st} onClick={() => velja(k)}>{x.n}</button>)}</div><h2>{S.q}</h2>
       {!ss && <div className="valkostir">{sk.map((x) => <button key={x} type="button" onClick={() => { setSs(x); AND.halda = false; AND.takt = S.takt; AND.dypt = S.dypt }}>{x}</button>)}</div>}
-      {ss && <><p className={`domur ${sr ? 'rett' : 'rangt'}`}>{sr ? 'Rétt' : 'Ekki rétt'}: {S.o[0][0].toLowerCase() + S.o[0].slice(1)}</p><p className="meginmal">{S.t} <H b={S.b} /></p></>}
+      {ss && <><p className={`domur ${sr ? 'rett' : 'rangt'}`}>{sr ? 'Rétt' : 'Ekki rétt'}: {S.o[0][0].toLowerCase() + S.o[0].slice(1)}</p><Mal>{S.t} <H b={S.b} /></Mal></>}
       <div className="maelistikur"><div><span>CO₂ í blóði</span><i><u style={{ width: `${(ss ? S.co2 : S.halda ? 0.75 : 0.5) * 100}%` }} /></i></div></div></>
   )
   const V = VEGIR.find((x) => x.id === (leikur.virkt ? leikur.nu : vg)) ?? VEGIR[0], vi = VEGIR.indexOf(V)
   const vBlad = leikur.virkt ? leikur.blad : (
-    <><h2>{V.n}</h2><p className="meginmal">{V.x} <H b={V.b} /></p>
+    <><h2>{V.n}</h2><Mal>{V.x} <H b={V.b} /></Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => { setAllir(false); leikur.byrja() }}>Nafnaleikur</button><button type="button" onClick={() => setVg(VEGIR[(vi + 1) % VEGIR.length].id)}>Dýpra</button></div>
       <ol className="skrefalisti">{VEGIR.map((x, k) => <li key={x.id}>{(k === 0 || x.hluti !== VEGIR[k - 1].hluti) && <div className="fyrirsogn">{x.hluti}{k ? ', loftskipti' : ', engin loftskipti'}</div>}<button type="button" aria-current={x.id === V.id} onClick={() => { setVg(x.id); setAllir(false) }}>{x.n}</button></li>)}</ol></>
   )

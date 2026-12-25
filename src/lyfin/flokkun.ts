@@ -7,29 +7,33 @@ import { LYF, LYFIN } from './skra'
 
 const HILLUR: Record<Flokkur, [string, string[]][]> = {
   heili: [
-    ['Þunglyndi', ['zoloft', 'escitalopram', 'fluoxetin', 'venlafaxin', 'mirtazapin', 'bupropion']],
+    ['Þunglyndi', ['zoloft', 'escitalopram', 'fluoxetin', 'venlafaxin', 'mirtazapin', 'bupropion', 'aripiprasol']],
     ['Kvíði', ['zoloft', 'escitalopram', 'venlafaxin', 'diazepam']],
     ['ADHD', ['concerta', 'elvanse']],
-    ['Geðhvörf', ['litium', 'lamotrigin']],
+    ['Geðklofi', ['quetiapin', 'aripiprasol']],
+    ['Geðhvörf', ['litium', 'lamotrigin', 'quetiapin', 'aripiprasol']],
     ['Flog', ['lamotrigin', 'diazepam']],
     ['Svefn', ['zolpidem']],
     ['Mígreni', ['sumatriptan']],
     ['Parkinsonsveiki', ['levodopa']],
     ['Alzheimer', ['donepezil']],
-    ['MS', ['fingolimod']],
+    ['MS', ['dimetylfumarat', 'fingolimod', 'interferonbeta', 'okrelizumab']],
   ],
   verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'parkodin']], ['Særindi í hálsi', ['bensydamin']]],
   gigt: [
     ['Liðagigt: hefðbundin lyf', ['metotrexat', 'sulfasalasin', 'leflunomid', 'hydroxyklorokin']],
     ['Liðagigt: mótefni', ['adalimumab', 'tosilizumab', 'rituximab']],
     ['Liðagigt: JAK-hemill', ['tofasitinib']],
-    ['Þvagsýrugigt', ['allopurinol']],
+    ['Verkir og bólga í liðum', ['selekoxib', 'ibufen']],
+    ['Þvagsýrugigt', ['allopurinol', 'kolkisin']],
   ],
   hjarta: [
-    ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol']],
-    ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'metoprolol', 'empagliflozin']],
+    ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol', 'spironolakton']],
+    ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'metoprolol', 'empagliflozin', 'spironolakton']],
     ['Blóðtappar', ['magnyl', 'warfarin', 'apixaban']],
     ['Kólesteról', ['atorvastatin']],
+    ['Lungnaháþrýstingur', ['sildenafil']],
+    ['Ristruflun', ['sildenafil']],
   ],
   melting: [
     ['Magasýra og magasár', ['omeprazol', 'famotidin']],
@@ -43,8 +47,8 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Getnaðarvörn', ['pillan']],
     ['Barksterar', ['prednisolon']],
   ],
-  ondun: [['Astmi', ['salbutamol']], ['Ofnæmi', ['loratadin', 'adrenalin', 'prednisolon']], ['Kvef', ['xylometazolin', 'nyquil']]],
-  syking: [['Bakteríur', ['amoxicillin']], ['Veirur', ['oseltamivir', 'dolutegravir']]],
+  ondun: [['Astmi', ['salbutamol']], ['Ofnæmi', ['loratadin', 'adrenalin', 'prednisolon']], ['Kvef', ['guaifenesin', 'xylometazolin', 'nyquil']]],
+  syking: [['Bakteríur', ['amoxicillin']], ['Veirur', ['oseltamivir', 'dolutegravir', 'tenofovir']]],
   krabbi: [['Frumudrepandi lyf', ['krabbalyf']], ['Mótefni', ['rituximab']]],
 }
 

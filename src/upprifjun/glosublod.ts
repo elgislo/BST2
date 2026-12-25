@@ -1,3 +1,4 @@
+import { GLOSUR_STOD } from './stodkerfi'
 /** Námsglósur, skrifaðar fyrir þessa síðu frá grunni. Lykilorð eru á milli **stjarna** og hægt er að fela þau. */
 export interface Punktur { x: string; b?: string; r?: string[] }
 /** kj: það eina sem þú mátt ekki gleyma. ru: það sem fólk ruglar oftast saman. */
@@ -112,6 +113,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Ja 423, 424, 426', '**IgM** kemur fyrst. **IgG** fer yfir fylgju. **IgA** er í brjóstamjólk og slímseyti. **IgE** tengist ofnæmi.'),
     p('Gu 437; Ja 23, 474, 732', '**Minnisfrumur** gera seinna svarið hraðara og öflugra. Bólusetning nýtir einmitt það.'),
   ], ru: p('Gu 442; Ja 426; 422', '**Virkt** ónæmi: þú myndar mótefnin og minnið sjálf. **Óvirkt**: þú færð tilbúin mótefni sem endast stutt.') },
+  { k: 'ofnaemi', kj: 'Ofnæmi er rétt svar við röngu efni: líkaminn ver sig gegn einhverju sem er skaðlaust.', p: [
+    p('Ja 603–605', 'Við **fyrstu snertingu** verða til **Th2-frumur** og B-frumur skipta yfir í **IgE**. Engin einkenni koma þá.'),
+    p('Ja 613; Gu 443', 'IgE situr á **FcεRI-viðtökum** mastfrumna. Vakinn þarf að **krossbinda** tvö IgE til að kveikja á frumunni.'),
+    p('Ro 112; Ja 614, 615', '**Snemmviðbragð** kemur á 5 til 30 mínútum: **histamín** og **leukótríen**.'),
+    p('Ro 112, 113; Ja 616–618', '**Síðviðbragð** kemur eftir 2 til 8 klukkustundir og er vegna **rauðkyrninga** og Th2-frumna.'),
+    p('Ja 602, 620, 621', '**Leiðin inn** ræður einkennunum: nef og berkjur, þarmar, húð eða allur líkaminn í gegnum **blóðið**.'),
+    p('Ro 110–119; Ja 628–633', '**Gerð I** er IgE, **gerð II** mótefni á frumu, **gerð III** mótefnafléttur og **gerð IV** T-frumur.'),
+    p('Ja 621; Gu 280', 'Í **ofnæmislosti** víkka æðar og **leka** um allan líkamann og **loftvegir** þrengjast.'),
+  ], ru: p('Ja 602, 624, 634, 635; Ro 577, 579', '**Ofnæmi** er IgE-svar við próteini. **Laktósaóþol** er skortur á **laktasa**. **Selíak** er **T-frumusvar** við glúteni.') },
   { k: 'ondun', kj: 'Loft fer þangað sem þrýstingurinn er lægri, og það sama gildir um súrefni og koltvísýring.', p: [
     p('Gu 465, 466', 'Innöndun: **þindin** dregst saman, brjóstholið **stækkar**, blöðruþrýstingurinn **fellur** og loft streymir inn.'),
     p('Gu 465, 468', 'Róleg útöndun er **óvirk**. Þindin slakar á og teygjanleiki lungnanna kreistir loftið út.'),
@@ -130,6 +140,25 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 795, 796', 'Sykrur og amínósýrur fara í **portæðarblóð**. Fita fer sem **kýlómíkrón** í **vessa**.'),
     p('Gu 798', 'Í ristli frásogast afgangsvatn og sölt en bakteríur mynda **K-vítamín**, **B12** og fleiri B-vítamín.'),
   ], ru: p('Gu 784, 791', '**Gall** er ekki ensím. Gallsöltin **sundra** fitu í dropa en **kljúfa** hana ekki efnafræðilega.') },
+  { k: 'magi', kj: 'Maginn geymir matinn, hnoðar hann í súrt mauk og skammtar það svo niður í skeifugörn.', p: [
+    p('Gu 766', 'Boð um **flökkutaug** slaka á veggnum svo maginn rúmar **0,8 til 1,5 lítra** án þess að þrýstingurinn hækki mikið.'),
+    p('Gu 766, 767', 'Bylgjur á **15 til 20 sekúndna** fresti ýta matnum að **portverðinum**. Mest spýtist til baka og blandast.'),
+    p('Gu 777, 778', '**Veggfrumur** losa sýru og **innri þátt**. **Höfuðfrumur** losa **pepsínógen** sem sýran breytir í **pepsín**.'),
+    p('Gu 778, 779; RD 395–397', '**Gastrín** úr G-frumum fær **ECL-frumur** til að losa **histamín** sem kveikir á veggfrumunum. **Asetýlkólín** örvar líka.'),
+    p('Gu 779', 'Seytið eftir máltíð skiptist í **höfuðfasa** (30%), **magafasa** (60%) og **þarmafasa** (10%).'),
+    p('Gu 767, 768', '**Sýra** og **fita** í skeifugörn hægja á tæmingunni, meðal annars með hormóninu **CCK**.'),
+    p('RD 395–397', '**Slím** og **bíkarbónat** halda sýrustiginu við frumurnar nálægt 6 til 7. **Prostaglandín** styrkja þá vörn.'),
+  ], ru: p('Gu 777, 778', '**Veggfrumur** (parietal) losa sýru. **Höfuðfrumur** (chief) losa pepsínógen. Nöfnunum er oft ruglað saman.') },
+  { k: 'tharmar', kj: 'Smáþarmarnir taka næringuna upp um risastórt yfirborð. Ristillinn sýgur upp vatn og hýsir bakteríurnar.', p: [
+    p('Gu 793, 794', '**Hringfellingar** (×3), **totur** (×10) og **örtotur** (×20) stækka yfirborðið allt að þúsundfalt.'),
+    p('Gu 794–796', '**Natríumdælan** heldur natríum lágu í frumunni. Þess vegna fer það inn og tekur **glúkósa** og amínósýrur með. **Frúktósi** fer sjálfur.'),
+    p('Gu 797, 798', 'Sykrur og amínósýrur fara í **portæðina**. Fita fer sem **kýlómíkrón** í **vessaæð** totunnar.'),
+    p('Al 706–708', '**Stofnfrumur** neðst í kirtlunum endurnýja þekjuna á **þremur til sex dögum**. **Paneth-frumur** verja botninn.'),
+    p('Gu 768', '**Hnoðun** blandar maukinu en **þarmabylgjur** ýta því áfram. Ferðin um smáþarmana tekur **3 til 5 tíma**.'),
+    p('Gu 770, 771', '**Stórar færslur** í ristlinum koma **1 til 3 sinnum á dag**, oftast eftir morgunmat.'),
+    p('Gu 771', '**Innri** hringvöðvinn er sléttur og ósjálfráður. Sá **ytri** er rákóttur og lýtur viljanum.'),
+    p('Ja 520, 521', 'Bakteríur búa til **stuttar fitusýrur** úr trefjum. Sýklalyf geta gefið **C. difficile** pláss.'),
+  ], ru: p('Gu 795, 796', 'Kólera **opnar klóríðgöng** í kirtlunum. Upptakan með glúkósa á totunum virkar áfram, þess vegna hjálpar **sykur með salti**.') },
   { k: 'lifur', kj: 'Allt blóð frá þörmunum fer fyrst í gegnum lifrina. Hún geymir, breytir, hreinsar og sendir svo áfram.', p: [
     p('Gu 838', 'Um 1350 ml af blóði fara í gegn á mínútu: 1050 ml úr **portæðinni** og 300 ml úr **lifrarslagæðinni**.'),
     p('Gu 839, 840', '**Kupffer-frumur** éta bakteríur úr þörmunum. **Lifrarfrumur** búa til um **90%** af próteinum blóðvökvans og breyta ammóníaki í **þvagefni**.'),
@@ -200,4 +229,5 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('63, 99', 'Mörg krabbameinslyf hitta frumur sem skipta sér **hratt**. Það skýrir hárlos og færri **hvít blóðkorn**.'),
     p('396', 'Það sem er tekið upp í þörmum fer fyrst um **lifrina**, og hún getur brotið hluta þess niður.', ['childress']),
   ], ru: p('', '**Lyfleysa** getur líka gefið einkenni. Aukaverkun lyfsins er það sem er **umfram** lyfleysuna.', ['kellstein']) },
+  ...GLOSUR_STOD,
 ]

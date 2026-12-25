@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { finna, KIRTLAR, MARK, type Mark } from '../hormon/gogn'
 import { LIFFAERI } from '../liffaerin/gogn'
@@ -10,8 +10,10 @@ import { Kort, THEMU, type Val } from './Kort'
 import { Namsglosur } from './Namsglosur'
 import { PorSena } from './Por'
 import { Spjold } from './Spjold'
+import { POR_STOD } from './stodkerfi'
 import { geymaArangur, hormonaspurn, lesaArangur, LIFKAFLA, nafnKafla, PKAFLAR, POTTUR, type Arangur, type Pottspurn } from './pottur'
 
+const Beinin = lazy(() => import('./Beinin'))
 type Ham = 'prof' | 'spjold' | 'glosur' | 'par' | 'tolur' | 'ord' | 'kort'
 const HAMIR: [Ham, string][] = [['prof', 'Stóra prófið'], ['spjold', 'Æfingaspjöld'], ['glosur', 'Námsglósur'], ['par', 'Samanburður'], ['tolur', 'Tölur'], ['kort', 'Hormónakort'], ['ord', 'Orðasafn']]
 const MJO = innerWidth < 760
@@ -78,17 +80,17 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
     blad = gp ? <><p className="undirtitill">{nafnKafla(gk!)}</p><Prof spurningar={gp} onStada={(i, sv, rett) => { if (sv) skraSvar(gp[i].q, rett) }} /><div className="takkar"><button type="button" onClick={() => setGp(null)}>Aftur í glósurnar</button></div></>
       : <Namsglosur k={gk} onK={setGk} onProf={(k) => setGp(stokka(POTTUR.filter((s) => s.k === k)).slice(0, 12))} />
   } else if (ham === 'par') {
-    const p = POR[pi]; nidri = strengur(POR.map((x) => x.n), pi, (n) => { setPi(n); setG(null) }); lyk += pi
+    const p = POR[pi]; const STOD = POR.length - POR_STOD.length, stod = pi >= STOD, fyrst = stod ? STOD : 0; nidri = strengur(POR.slice(fyrst, stod ? POR.length : STOD).map((x) => x.n), pi - fyrst, (n) => { setPi(n + fyrst); setG(null) }); lyk += pi
     const buid = G && G.n >= G.r.length, s = G && !buid ? G.r[G.n] : null
-    svid = <Strigi horn={PARH} hlidrun={MJO ? 0 : 0.11} min={5} max={30} ljomi={0.45} lysing={`${p.a} til vinstri og ${p.b.toLowerCase()} til hægri`}><Suspense fallback={null}><PorSena key={p.id} id={p.id} a={p.a} b={p.b} svar={s && G!.svar !== null ? s[2] : null} fjoldi={G?.f ?? [0, 0]} nr={G ? G.n * 2 + (G.svar === null ? 0 : 1) : 0} /></Suspense></Strigi>
+    svid = <Strigi horn={PARH} hlidrun={MJO ? 0 : 0.11} min={5} max={30} ljomi={0.45} lysing={`${p.a} til vinstri og ${p.b.toLowerCase()} til hægri`}><Suspense fallback={null}><PorSena key={p.id} id={p.id} a={p.a} b={p.b} svar={s && G!.svar !== null ? s[2] : null} fjoldi={G?.f ?? [0, 0]} leikur={!!G && !buid} nr={G ? G.n * 2 + (G.svar === null ? 0 : 1) : 0} /></Suspense></Strigi>
     if (G) {
       lyk += `g${G.n}`
       blad = s ? <><p className="talning">{G.n + 1} / {G.r.length}, {G.rett} rétt</p><p className="undirtitill">{s[0]}</p><h2>{s[1]}</h2><div className="valkostir">{[p.a, p.b].map((x, i) => <button key={x} type="button" className={G.svar === null ? '' : i === s[2] ? 'svar-rett' : i === G.svar ? 'svar-rangt' : 'dauft'} onClick={() => { if (G.svar !== null) return; const r = i === s[2], f: [number, number] = [...G.f]; if (r) f[i]++; setG({ ...G, svar: i as 0 | 1, rett: G.rett + (r ? 1 : 0), f }) }}>{x}</button>)}</div>{G.svar !== null && <p className={`domur ${G.svar === s[2] ? 'rett' : 'rangt'}`}>{G.svar === s[2] ? 'Rétt' : `Nei, þetta á við: ${s[2] ? p.b : p.a}`}</p>}<div className="takkar">{G.svar !== null && G.svar !== s[2] && <button type="button" className="adal" onClick={() => setG({ ...G, n: G.n + 1, svar: null })}>Næsta</button>}<button type="button" onClick={() => setG(null)}>Hætta</button></div></>
         : <><h2>{G.rett} af {G.r.length} rétt</h2><p className="meginmal">{G.rett === G.r.length ? 'Þú kannt muninn.' : p.ath}</p><div className="takkar">{pi < POR.length - 1 && <button type="button" className="adal" onClick={() => { setPi(pi + 1); setG(null) }}>Næsta par</button>}<button type="button" onClick={() => setG(null)}>Skoða töfluna</button></div></>
-    } else blad = <><h2>{p.a} og {p.b.toLowerCase()}</h2><p className="meginmal">{p.ath} <H b={p.bls} /></p><div className="takkar"><button type="button" className="adal" onClick={() => setG({ r: stokka(p.r.flatMap(([h, x, y]): [string, string, 0 | 1][] => [[h, x, 0], [h, y, 1]])), n: 0, svar: null, rett: 0, f: [0, 0] })}>Flokkaðu</button></div><table className="partafla"><thead><tr><th /><th>{p.a}</th><th>{p.b}</th></tr></thead><tbody>{p.r.map(([h, x, y]) => <tr key={h}><th>{h}</th><td>{x}</td><td>{y}</td></tr>)}</tbody></table></>
+    } else blad = <><div className="porhopar">{['Líffæri', 'Stoðkerfi'].map((x, i) => <button key={x} type="button" aria-pressed={stod === !!i} onClick={() => setPi(i ? STOD : 0)}>{x}</button>)}</div><h2>{p.a} og {/^(Golgi|Gerð)/.test(p.b) ? p.b : p.b.toLowerCase()}</h2><p className="meginmal">{p.ath} <H b={p.bls} /></p><div className="takkar"><button type="button" className="adal" onClick={() => setG({ r: stokka(p.r.flatMap(([h, x, y]): [string, string, 0 | 1][] => [[h, x, 0], [h, y, 1]])), n: 0, svar: null, rett: 0, f: [0, 0] })}>Flokkaðu</button></div><table className="partafla"><thead><tr><th /><th>{p.a}</th><th>{p.b}</th></tr></thead><tbody>{p.r.map(([h, x, y]) => <tr key={h}><th>{h}</th><td>{x}</td><td>{y}</td></tr>)}</tbody></table></>
   } else if (ham === 'tolur') {
     const E = [...new Set(TOLUR.map((t) => t.efni))], t = Tl && Tl.n < Tl.r.length ? Tl.r[Tl.n] : null, v = TOLUR.find((x) => x.id === ta)
-    svid = <Kroppur valid={t ? t.l : v?.l ?? null} nofn={!!t || !!v} />
+    svid = (t?.efni ?? v?.efni ?? (Tl ? '' : efni)) === 'Stoðkerfi' ? <Suspense fallback={null}><Beinin valid={(t ?? v)?.l ?? ''} /></Suspense> : <Kroppur valid={t ? t.l : v?.l ?? null} nofn={!!t || !!v} />
     if (Tl) {
       lyk += `t${Tl.n}${Tl.synt}`
       const st = t ? stigFyrir(t, Tl.u) : 0

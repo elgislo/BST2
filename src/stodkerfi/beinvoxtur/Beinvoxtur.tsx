@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from 'react'
 import { H } from '../../components/Smatt'
+import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
 import { Sagarit } from '../sameiginlegt/Sagarit'
 import { useTif } from '../sameiginlegt/tif'
@@ -44,76 +45,76 @@ export default function Beinvoxtur({ heim }: { heim: () => void }) {
   const vaxa = plata ? <>
     {vaxaVal}
     <h2>{lokud ? 'Platan er uppurin' : fgfr ? 'Frumurnar fá ekki að skipta sér' : kyn ? 'Kippur og svo lok' : 'Hér lengist beinið'}</h2>
-    <p className="meginmal lagmark">{lokud ? <>Brjóskið er búið og beinendinn gróinn við skaftið. Vaxtarhormón getur ekki lengt beinið lengur. <H b="Gu 899, 900" /></>
+    <Mal className="meginmal lagmark">{lokud ? <>Brjóskið er búið og beinendinn gróinn við skaftið. Vaxtarhormón getur ekki lengt beinið lengur. <H b="Gu 899, 900" /></>
       : fgfr ? <>Í brjóskkyrkingi (achondroplasia) er FGFR3-viðtakinn alltaf í gangi og heldur aftur af brjóskfrumunum. Löng bein verða stutt. <H b="Ro 767" /></>
         : kyn ? <>Kynhormón valda vaxtarkipp en láta plötuna líka lokast. Estrógen gerir það hraðar en testósterón og þess vegna hætta stelpur fyrr að vaxa. <H b="Gu 994, 1027" /></>
-          : <>Nýtt brjósk bætist við efst og ýtir beinendanum frá skaftinu. Neðst breytist brjóskið í bein. <H b="Gu 900" /></>}</p>
+          : <>Nýtt brjósk bætist við efst og ýtir beinendanum frá skaftinu. Neðst breytist brjóskið í bein. <H b="Gu 900" /></>}</Mal>
     <div className="styrkur"><label>Vaxtarhormón: {gh < 20 ? 'lítið' : gh < 70 ? 'eðlilegt' : 'mikið'}<input type="range" min={0} max={100} value={gh} onChange={(x) => setGh(+x.target.value)} /></label></div>
     <div className="takkar"><button type="button" aria-pressed={kyn} disabled={lokud} onClick={() => setKyn(!kyn)}>Kynþroski</button><button type="button" aria-pressed={fgfr} disabled={lokud} onClick={() => setFgfr(!fgfr)}>FGFR3-galli</button>{lokud ? <button type="button" className="adal" onClick={nyP}>Byrja aftur</button> : <button type="button" onClick={() => { PL.merki = [...PL.merki.slice(-3), PL.L] }}>Stinga pinna í beinið</button>}</div>
     <div className="maelar thett"><div><span>Hraði</span><b>{lokud ? 'stopp' : `${tala(PL.v)}-faldur`}</b></div><div><span>Hefur lengst um</span><b>{tala(PL.L * 1.2)} mm</b></div></div>
-    <p className="smatt">Pinni í beininu situr kyrr í því. Hann fjarlægist plötuna af því að nýtt bein bætist við fyrir ofan hann. Tölurnar eru til samanburðar, ekki mælingar.</p>
+    <Mal className="smatt">Pinni í beininu situr kyrr í því. Hann fjarlægist plötuna af því að nýtt bein bætist við fyrir ofan hann. Tölurnar eru til samanburðar, ekki mælingar.</Mal>
   </> : <>
     {vaxaVal}
     <h2>{a < 9 ? 'Fyrst er bara brjósk' : a < 27 ? 'Bein tekur við í miðjunni' : a < 40 ? 'Endarnir eru enn brjósk' : a < 82 ? 'Vex við plöturnar' : 'Fullvaxið'}</h2>
-    <p className="meginmal lagmark">{a < 9 ? <>Lærleggurinn byrjar sem lítið mót úr glærbrjóski. Frumurnar skipta sér og mótið stækkar með fóstrinu. <H b="118; Gr 13" /></>
+    <Mal className="meginmal lagmark">{a < 9 ? <>Lærleggurinn byrjar sem lítið mót úr glærbrjóski. Frumurnar skipta sér og mótið stækkar með fóstrinu. <H b="118; Gr 13" /></>
       : a < 27 ? <>Fyrsti beinkjarninn myndast í miðju skaftinu. Beinbrjótar éta svo innan úr honum og mergholið verður til. <H b="118; Gr 13" /></>
         : a < 40 ? <>Beinkjarnar kvikna líka í endunum. Eftir verður brjósk á tveimur stöðum: á liðfletinum og í vaxtarplötunni. <H b="118" /></>
           : a < 82 ? <>Skaftið er orðið bein og getur ekki teygst. Öll lenging verður í plötunum við endana. Beinið gildnar hins vegar utan frá, undir beinhimnunni. <H b="112; Gu 900" /></>
-            : <>Plöturnar hafa breyst í bein og eftir stendur vaxtarlína. Beinagrindin er fullþroska við 20–25 ára aldur. <H b="112; Gr 14" /></>}</p>
+            : <>Plöturnar hafa breyst í bein og eftir stendur vaxtarlína. Beinagrindin er fullþroska við 20–25 ára aldur. <H b="112; Gr 14" /></>}</Mal>
     <div className="styrkur"><label>{aldur(a)}<input type="range" min={0} max={100} value={a} onChange={(x) => setA(+x.target.value)} /></label></div>
     <ul className="lykill i-rod"><li><i style={{ background: '#7fb0c4' }} />Brjósk</li><li><i style={{ background: '#e6cf9f' }} />Bein</li><li><i style={{ background: '#8f1a22' }} />Rauður mergur</li>{a > 60 && <li><i style={{ background: '#e0b13a' }} />Gulur mergur</li>}</ul>
-    <p className="smatt">Yngri beinin eru stækkuð svo þau sjáist og lögunin er einfölduð. Aldur beinkjarnanna er áætlaður og læknar nota hann til að meta beinaldur barna. <H b="Gr 14" /></p>
+    <Mal className="smatt">Yngri beinin eru stækkuð svo þau sjáist og lögunin er einfölduð. Aldur beinkjarnanna er áætlaður og læknar nota hann til að meta beinaldur barna. <H b="Gr 14" /></Mal>
   </>
   const kupa = <>
     <h2>{mot ? 'Höfuðið lagar sig að' : ka < 28 ? 'Bein beint úr himnu' : ka < 34 ? 'Beinin ná ekki saman' : ka < 72 ? 'Bilin lokast' : ka < 92 ? 'Saumarnir halda' : 'Læstar plötur'}</h2>
-    <p className="meginmal lagmark">{mot ? <>Beinin renna saman og höfuðið lengist svo það komist um fæðingarveginn. Það er hægt af því að beinin eru ekki föst saman. <H b="Gr 842" /></>
+    <Mal className="meginmal lagmark">{mot ? <>Beinin renna saman og höfuðið lengist svo það komist um fæðingarveginn. Það er hægt af því að beinin eru ekki föst saman. <H b="Gr 842" /></>
       : ka < 28 ? <>Flötu beinin sleppa brjóskinu. Bein myndast beint í himnu og breiðist út frá kjarna í hverju beini. <H b="Gr 13" /></>
         : ka < 34 ? <>Þar sem hornin mætast eru himnuklædd bil sem heita höfuðmót. Læknir getur ómað heilann í gegnum þau. <H b="Gr 842, 871" /></>
           : ka < 72 ? <>Heilinn stækkar og beinin elta hann með því að bæta við sig á brúnunum. Flest höfuðmótin lokast á fyrsta árinu. <H b="Gr 842" /></>
             : ka < 92 ? <>Eftir verða saumar, þunnt lag af bandvef á milli tenntra brúna. Þeir hreyfast ekki en leyfa beinunum enn að stækka. <H b="Gr 842" /></>
-              : <>Saumarnir fara að gróa saman undir þrítugt og eru oftast orðnir að beini á fimmtugsaldri. <H b="Gr 842" /></>}</p>
+              : <>Saumarnir fara að gróa saman undir þrítugt og eru oftast orðnir að beini á fimmtugsaldri. <H b="Gr 842" /></>}</Mal>
     <div className="styrkur"><label>{kupuAldur(ka)}<input type="range" min={0} max={100} value={ka} onChange={(x) => { setKa(+x.target.value); setMot(false) }} /></label></div>
     <div className="takkar"><button type="button" aria-pressed={mot} disabled={ka < 26 || ka > 36} onClick={() => setMot(!mot)}>Þrýsta á eins og í fæðingu</button></div>
     <ul className="lykill i-rod"><li><i style={{ background: '#e2cc9f' }} />Bein</li><li><i style={{ background: '#a84c43' }} />Himna</li></ul>
-    <p className="smatt">Byggt á höfuðkúpu fullorðins sem er löguð til. Barnatennur eru ekki sýndar.</p>
+    <Mal className="smatt">Byggt á höfuðkúpu fullorðins sem er löguð til. Barnatennur eru ekki sýndar.</Mal>
   </>
   const mergur = <>
     <h2>{ar < 5 ? 'Allt er rautt' : ar < 20 ? 'Fitan tekur við' : ar < 60 ? 'Rautt í búk og mjöðmum' : 'Hægir á'}</h2>
-    <p className="meginmal lagmark">{ar < 5 ? <>Rauður mergur býr til blóðkorn. Fram að fimm ára aldri gera nær öll bein það. <H b="Gu 414" /></>
+    <Mal className="meginmal lagmark">{ar < 5 ? <>Rauður mergur býr til blóðkorn. Fram að fimm ára aldri gera nær öll bein það. <H b="Gu 414" /></>
       : ar < 20 ? <>Mergurinn í löngu beinunum fyllist smám saman af fitu og verður gulur. Hann hættir þá að mynda rauð blóðkorn. <H b="Gu 414; Gr 15" /></>
         : ar < 60 ? <>Blóðið verður nú til í hryggjarliðum, bringubeini, rifjum og mjaðmabeinum, og efst í stærstu útlimabeinunum. <H b="Gu 414; 112" /></>
-          : <>Rauði mergurinn verður afkastaminni með aldrinum, líka í búknum. <H b="Gu 414" /></>}</p>
+          : <>Rauði mergurinn verður afkastaminni með aldrinum, líka í búknum. <H b="Gu 414" /></>}</Mal>
     <div className="styrkur"><label>{ar < 1 ? 'Nýfætt barn' : `${ar} ára`}<input type="range" min={0} max={85} value={ar} onChange={(x) => setAr(+x.target.value)} /></label></div>
     <ul className="lykill i-rod"><li><i style={{ background: '#c5202c' }} />Rauður mergur</li><li><i style={{ background: '#e0b13a' }} />Gulur mergur</li></ul>
-    <p className="smatt">Mergsýni er oft tekið úr mjaðmakambinum. Hann liggur grunnt undir húðinni og þar er rauður mergur alla ævi. Börn eru sýnd með hlutföll fullorðinna. <H b="Gr 444" /></p>
+    <Mal className="smatt">Mergsýni er oft tekið úr mjaðmakambinum. Hann liggur grunnt undir húðinni og þar er rauður mergur alla ævi. Börn eru sýnd með hlutföll fullorðinna. <H b="Gr 444" /></Mal>
   </>
   const mm = BA.C * 2.4, krampi = mm < 1.55
   const banki = <>
     <h2>{krampi ? 'Taugarnar kveikja á sér sjálfar' : !st.kirtlar ? 'Enginn les af mælinum' : BA.massi < 60 ? 'Bankinn er að tæmast' : !st.est ? 'Bremsan er farin' : st.kalk < 40 ? 'Beinin borga' : 'Bein er kalkbanki'}</h2>
-    <p className="meginmal lagmark">{krampi ? <>Undir um 1,5 mmól/L fara taugar að senda boð án tilefnis og vöðvar krampa, oftast fyrst í höndunum. <H b="Gu 956" /></>
+    <Mal className="meginmal lagmark">{krampi ? <>Undir um 1,5 mmól/L fara taugar að senda boð án tilefnis og vöðvar krampa, oftast fyrst í höndunum. <H b="Gu 956" /></>
       : !st.kirtlar ? <>Kalkkirtlarnir skynja kalkið og svara með kalkkirtlahormóni (PTH). Án þess sækir enginn kalk í beinin og blóðkalkið fellur. <H b="Gu 963, 965" /></>
         : !st.est ? <>Estrógen ýtir undir OPG, sem grípur RANKL áður en það nær til forveranna. Án þess verða beinbrjótarnir fleiri en uppbyggingin ræður við. <H b="Gu 959; Ro 766, 769" /></>
           : st.kalk < 40 ? <>Blóðkalkið hreyfist varla því PTH sækir það sem vantar í beinin. Beinmassinn borgar fyrir það, hægt og hljótt. <H b="Gu 964, 965" /></>
-            : <>Beinbrjótar grafa í um þrjár vikur og beinmyndunarfrumur fylla upp næstu mánuði. Um 99% af kalki líkamans eru í beinunum. <H b="Gu 955, 959" /></>}</p>
+            : <>Beinbrjótar grafa í um þrjár vikur og beinmyndunarfrumur fylla upp næstu mánuði. Um 99% af kalki líkamans eru í beinunum. <H b="Gu 955, 959" /></>}</Mal>
     <div className="styrkur"><label>Kalk í mat: {st.kalk}%<input type="range" min={0} max={200} step={5} value={st.kalk} onChange={(x) => setSt({ ...st, kalk: +x.target.value })} /></label></div>
     <div className="takkar">{([['dvit', 'D-vítamín'], ['est', 'Estrógen'], ['kirtlar', 'Kalkkirtlar']] as const).map(([k, n]) => <button key={k} type="button" aria-pressed={st[k]} onClick={() => setSt({ ...st, [k]: !st[k] })}>{n}</button>)}<button type="button" onClick={nyB}>Núllstilla</button></div>
     <Stika n="Beinmassi" v={BA.massi / 108} l="#e2cc9f" /><Stika n="PTH í blóði" v={BA.P / 5} l="#c58fe0" /><Stika n="Niðurbrot" v={BA.OC / 4} l="#d8698f" /><Stika n="Uppbygging" v={BA.OB / 4} l="#f29a35" />
     <ul className="lykill i-rod"><li><i style={{ background: '#ffc93c' }} />RANKL</li><li><i style={{ background: '#4f8dff' }} />OPG</li><li><i style={{ background: '#e8fbff' }} />Kalk</li></ul>
-    <p className="smatt">Einfalt líkan á margföldum hraða. Kalsítónín lækkar kalk en hefur lítil áhrif hjá fullorðnum. <H b="Gu 966" /></p>
+    <Mal className="smatt">Einfalt líkan á margföldum hraða. Kalsítónín lækkar kalk en hefur lítil áhrif hjá fullorðnum. <H b="Gu 966" /></Mal>
   </>
   const d = dagar(t), S = styrkur(d, hreyf ? 1 : 0)
   const brot = <>
     <h2>{hreyf && d > 30 ? 'Brotið grær ekki' : stig ? (S < 0.3 ? 'Gefur sig undan' : 'Þolir að stigið sé í') : d < 5 ? 'Blóðkökkur' : d < 25 ? 'Mjúkur hnúður' : d < 95 ? 'Harður hnúður' : 'Slípað til'}</h2>
-    <p className="meginmal lagmark">{hreyf && d > 30 ? <>Endarnir nuddast og beinfrumurnar ná aldrei að brúa bilið. Eftir verður bandvefur og brjósk, og stundum falskur liður. <H b="Ro 773" /></>
-      : stig ? (S < 0.3 ? <>Mjúkur hnúður heldur endunum saman en er ókalkaður og ber ekki líkamann. <H b="Ro 772" /></> : <>Beinhnúðurinn brúar brotið. Hæfilegt álag örvar beinmyndunarfrumur og flýtir fyrir. <H b="Gu 960" /></>)
+    <Mal className="meginmal lagmark">{hreyf && d > 30 ? <>Endarnir nuddast og beinfrumurnar ná aldrei að brúa bilið. Eftir verður bandvefur og brjósk, og stundum falskur liður. <H b="Ro 773" /></>
+      : stig ? (S < 0.3 ? <>Hnúðurinn heldur endunum saman en er enn að mestu ókalkaður og ber ekki líkamann. <H b="Ro 772" /></> : <>Beinhnúðurinn brúar brotið. Hæfilegt álag örvar beinmyndunarfrumur og flýtir fyrir. <H b="Gu 960" /></>)
         : d < 5 ? <>Æðar rifna og blóðið storknar í bilinu. Kökkurinn er net sem frumur geta skriðið eftir og hann kallar á þær með boðefnum. <H b="Ro 772" /></>
           : d < 25 ? <>Æðar vaxa inn og stofnfrumur úr beinhimnunni mynda brjósk utan um brotið. Þetta er mest áberandi eftir tvær til þrjár vikur. <H b="Ro 772, 773" /></>
             : d < 95 ? <>Brjóskið breytist í bein á sama hátt og í vaxtarplötunni. Beinið er enn óreglulegt og hnúðurinn stendur út úr. <H b="Ro 773" /></>
-              : <>Beinbrjótar taka það sem ekkert reynir á og bein bætist við þar sem álagið er. Mergholið opnast aftur. <H b="Ro 773; Gu 960" /></>}</p>
+              : <>Beinbrjótar taka það sem ekkert reynir á og bein bætist við þar sem álagið er. Mergholið opnast aftur. <H b="Ro 773; Gu 960" /></>}</Mal>
     <div className="styrkur"><label>{timi(d)}<input type="range" min={0} max={100} step={0.5} value={t} onChange={(x) => { setSpilar(false); setT(+x.target.value) }} /></label></div>
     <div className="takkar"><button type="button" className="adal" onClick={() => { if (t >= 100) setT(0); setSpilar(!spilar) }}>{spilar ? 'Stöðva' : 'Láta gróa'}</button><button type="button" aria-pressed={stig} onClick={() => setStig(!stig)}>Stíga í fótinn</button><button type="button" aria-pressed={hreyf} onClick={() => setHreyf(!hreyf)}>Of mikil hreyfing</button></div>
     <Stika n="Styrkur" v={S} l={S < 0.3 ? '#ff7a4a' : '#8fd08a'} />
-    <p className="smatt">Tímarnir og styrkurinn eru einfölduð. Brot gróa mishratt og hægar í gömlu eða veiku beini. Hjá börnum brotnar skaftið oft bara öðrum megin, eins og grænn kvistur. <H b="Ro 773; Gr 16" /></p>
+    <Mal className="smatt">Tímarnir og styrkurinn eru einfölduð. Brot gróa mishratt og hægar í gömlu eða veiku beini. Hjá börnum brotnar skaftið oft bara öðrum megin, eins og grænn kvistur. <H b="Ro 773; Gr 16" /></Mal>
   </>
   return (
     <Leiksvid titill="Vöxtur og viðgerð" heim={heim} ham={ham} hamir={[['vaxa', 'Brjósk verður bein'], ['kupa', 'Höfuð nýbura'], ['mergur', 'Rauði mergurinn'], ['banki', 'Kalkbankinn'], ['brot', 'Beinbrot']]} onHam={setHam} lykill={`${ham}${plata ? 'p' : ''}`} blad={{ vaxa, kupa, mergur, banki, brot }[ham]}

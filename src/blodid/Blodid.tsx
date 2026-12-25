@@ -1,6 +1,7 @@
 import { hr } from '../svid/hradi'
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
@@ -60,20 +61,20 @@ export default function Blodid({ heim }: { heim: () => void }) {
   useEffect(() => { if (ham !== 'storkna') return; const id = setInterval(() => tik((n) => n + 1), 120); return () => clearInterval(id) }, [ham])
   useEffect(() => { ST.t = -1; ST.tap = 0; ST.leyst = 0; setSpa(0); setTr('engin') }, [ham])
   const Y = SYNI[syni], sBlad = (
-    <><h2>{lag ? LOG[lag].h : Y.n}</h2><p className="meginmal lagmark">{lag ? LOG[lag].t : Y.t} <H b={lag ? LOG[lag].b : Y.b} /></p>
+    <><h2>{lag ? LOG[lag].h : Y.n}</h2><Mal className="meginmal lagmark">{lag ? LOG[lag].t : Y.t} <H b={lag ? LOG[lag].b : Y.b} /></Mal>
       {lag && LOG[lag].m && <div className="maelistikur">{LOG[lag].m!.map(([n, p, c]) => <div key={n}><span>{n}, {String(p).replace('.', ',')}%</span><i className="an-striks"><u style={{ width: `${p}%`, background: c }} /></i></div>)}</div>}
       <div className="valkostir i-rod">{Object.entries(SYNI).map(([n, x]) => <button key={n} type="button" aria-pressed={n === syni} onClick={() => { setSyni(n); setLag(null); setK(k + 1) }}>{x.n}</button>)}</div>
       <div className="takkar"><button type="button" className="adal" onClick={() => { setLag(null); setK(k + 1) }}>Setja í skilvindu</button></div></>
   )
   const Q = leit?.[li], smell = (f: FrumuId) => { if (!leit) { setFr(fr === f ? null : f); return } if (!Q || lr) return; if (Q.s.includes(f)) { setLr(true); setRangt(null) } else setRangt(f) }
-  const fBlad = leit ? (Q ? <><p className="talning">{li + 1} / {leit.length}. Smelltu á rétta frumu</p><h2>{Q.q}</h2><div className="lagmark">{lr ? <><p className="domur rett">{FR[Q.s[0]].n}</p><p className="meginmal">{FT[Q.s[0]].t} <H b={FT[Q.s[0]].b} /></p></> : rangt ? <p className="domur rangt">Þetta er {FR[rangt].n}. Reyndu aftur.</p> : null}</div><div className="takkar">{lr ? <button type="button" className="adal" onClick={() => { setLi(li + 1); setLr(false) }}>Næsta</button> : <button type="button" onClick={() => setLr(true)}>Sýna svarið</button>}<button type="button" onClick={() => setLeit(null)}>Hætta</button></div></>
+  const fBlad = leit ? (Q ? <><p className="talning">{li + 1} / {leit.length}. Smelltu á rétta frumu</p><h2>{Q.q}</h2><div className="lagmark">{lr ? <><p className="domur rett">{FR[Q.s[0]].n}</p><Mal>{FT[Q.s[0]].t} <H b={FT[Q.s[0]].b} /></Mal></> : rangt ? <p className="domur rangt">Þetta er {FR[rangt].n}. Reyndu aftur.</p> : null}</div><div className="takkar">{lr ? <button type="button" className="adal" onClick={() => { setLi(li + 1); setLr(false) }}>Næsta</button> : <button type="button" onClick={() => setLr(true)}>Sýna svarið</button>}<button type="button" onClick={() => setLeit(null)}>Hætta</button></div></>
     : <><h2>Allar frumurnar fundnar</h2><div className="takkar"><button type="button" className="adal" onClick={() => setLeit(null)}>Skoða tréð</button></div></>)
-    : <><h2>{fr ? FR[fr].n : 'Allar frá einni stofnfrumu'}</h2><p className="meginmal lagmark">{fr ? <>{FT[fr].t} <H b={FT[fr].b} /></> : <>Smelltu á frumu til að sjá hvað hún gerir og hvaðan hún kemur. <H b="Gu 414; Ja 3" /></>}</p>{fr && FT[fr].f && <p className="undirtitill">{FT[fr].f}</p>}<div className="takkar"><button type="button" className="adal" onClick={() => { setLeit(sam(LEIT)); setLi(0); setLr(false); setRangt(null); setFr(null) }}>Finndu frumuna</button></div></>
+    : <><h2>{fr ? FR[fr].n : 'Allar frá einni stofnfrumu'}</h2><Mal className="meginmal lagmark">{fr ? <>{FT[fr].t} <H b={FT[fr].b} /></> : <>Smelltu á frumu til að sjá hvað hún gerir og hvaðan hún kemur. <H b="Gu 414; Ja 3" /></>}</Mal>{fr && FT[fr].f && <p className="undirtitill">{FT[fr].f}</p>}<div className="takkar"><button type="button" className="adal" onClick={() => { setLeit(sam(LEIT)); setLi(0); setLr(false); setRangt(null); setFr(null) }}>Finndu frumuna</button></div></>
   const s = stSkref(), buid = ST.t > 14, T = TRF[tr], X = STX[s]
   const hefja = () => { ST.t = 0; ST.tap = 0; ST.leyst = 0 }
   useEffect(() => { if (ham !== 'storkna') return; let id = 0; const f = () => { if (ST.leyst > 0 && ST.leyst < 1) ST.leyst = Math.min(1, ST.leyst + 0.006 * hr()); id = requestAnimationFrame(f) }; f(); return () => cancelAnimationFrame(id) }, [ham])
   const cBlad = (
-    <><h2>{buid && !ST.leyst ? (tr === 'engin' ? 'Blæðingin er stöðvuð' : spa === T.s ? 'Rétt spá' : `Það var skref ${T.s} sem brást`) : X[0]}</h2><p className="meginmal lagmark">{buid && !ST.leyst ? <>{T.x} <H b={T.b} /></> : <>{X[1]} <H b={X[2]} /></>}</p>
+    <><h2>{buid && !ST.leyst ? (tr === 'engin' ? 'Blæðingin er stöðvuð' : spa === T.s ? 'Rétt spá' : `Það var skref ${T.s} sem brást`) : X[0]}</h2><Mal className="meginmal lagmark">{buid && !ST.leyst ? <>{T.x} <H b={T.b} /></> : <>{X[1]} <H b={X[2]} /></>}</Mal>
       <div className="maelistikur"><div><span>Blóðtap</span><i className="an-striks"><u style={{ width: `${Math.min(100, ST.tap * 13)}%`, background: '#ff4a42', transition: 'none' }} /></i></div></div>
       {tr !== 'engin' && !spa ? <><p className="talning">Hvaða skref bregst?</p><div className="valkostir i-rod">{['Æðasamdráttur', 'Blóðflögutappi', 'Storknun'].map((x, i) => <button key={x} type="button" onClick={() => { setSpa(i + 1); hefja() }}>{x}</button>)}</div></>
         : <div className="takkar"><button type="button" className="adal" onClick={hefja}>{ST.t < 0 ? 'Skera í æðina' : 'Skera aftur'}</button>{buid && tr === 'engin' && !ST.leyst && <button type="button" onClick={() => { ST.leyst = 0.001 }}>Leysa tappann upp</button>}</div>}
@@ -82,7 +83,7 @@ export default function Blodid({ heim }: { heim: () => void }) {
   const TH = ALLIR[th], GJA = gj === null ? null : ALLIR[gj], D = GJA && domur(GJA, TH), alls = ALLIR.filter((g) => domur(g, TH).ok).length, fundnir = reynt.filter((i) => domur(ALLIR[i], TH).ok).length
   const oll = useMemo(() => ALLIR.map((_, i) => i), [])
   const bBlad = (
-    <><p className="talning">Sjúklingur í flokki {LETUR(TH)}. Fundnir gjafar: {fundnir} af {alls}</p><h2>{D ? (D.ok ? `${LETUR(GJA!)} má gefa` : `${LETUR(GJA!)} má ekki gefa`) : 'Hverjir mega gefa blóð?'}</h2><p className="meginmal lagmark">{D ? <>{D.x} <H b={D.b} /></> : <>Mótefni í blóðvökva sjúklingsins mega ekki passa við vakana á gjafakornunum. <H b="Gu 445, 446" /></>}</p>
+    <><p className="talning">Sjúklingur í flokki {LETUR(TH)}. Fundnir gjafar: {fundnir} af {alls}</p><h2>{D ? (D.ok ? `${LETUR(GJA!)} má gefa` : `${LETUR(GJA!)} má ekki gefa`) : 'Hverjir mega gefa blóð?'}</h2><Mal className="meginmal lagmark">{D ? <>{D.x} <H b={D.b} /></> : <>Mótefni í blóðvökva sjúklingsins mega ekki passa við vakana á gjafakornunum. <H b="Gu 445, 446" /></>}</Mal>
       <div className="flokkaval">{oll.map((i) => <button key={i} type="button" aria-pressed={gj === i} className={reynt.includes(i) ? (domur(ALLIR[i], TH).ok ? 'svar-rett' : 'svar-rangt') : ''} onClick={() => { setGj(i); setK(k + 1); if (!reynt.includes(i)) setReynt([...reynt, i]) }}>{LETUR(ALLIR[i])}</button>)}</div>
       <div className="takkar"><button type="button" className="adal" onClick={() => { let n = th; while (n === th) n = Math.floor(Math.random() * 8); setTh(n); setGj(null); setReynt([]) }}>Nýr sjúklingur</button></div>
       <ul className="lykill i-rod"><li><i style={{ background: '#ffc45a' }} />A-vaki</li><li><i style={{ background: '#7fd0ff' }} />B-vaki</li><li><i style={{ background: '#b8f07a' }} />Rh-vaki</li><li><i style={{ background: '#ff9a3a' }} />Anti-A</li><li><i style={{ background: '#4a9fff' }} />Anti-B</li></ul></>

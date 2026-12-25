@@ -108,7 +108,7 @@ export default function Varnir({ heim }: { heim: () => void }) {
     <><h2>Mótefni</h2><Mal>{hl === 'stofn' ? 'Fasti hlutinn í stofninum (Fc) ræður flokknum og hvaða verkefni mótefnið sinnir, til dæmis hvort átfruma tekur við því eða hvort það ræsir þáttakerfið.' : hl === 'bundid' ? 'Liðamótin leyfa örmunum að hreyfast, svo eitt mótefni getur bundist tveimur sýklum samtímis og kekkt þá saman.' : 'Dæmigert IgG-mótefni er úr fjórum keðjum: tveimur þungum og tveimur léttum. Breytilegir endar armanna mynda tvo eins bindistaði fyrir mótefnavaka.'} <H b={hl === 'bundid' ? 'Gu 438; Ja 141' : hl === 'stofn' ? 'Gu 438; Ja 27, 141' : 'Gu 437; Ja 141'} /></Mal>
       <div className="valkostir i-rod"><button type="button" aria-pressed={hl === 'endar'} onClick={() => setHl('endar')}>Bindistaðir</button><button type="button" aria-pressed={hl === 'bundid'} onClick={() => setHl('bundid')}>Tveir sýklar í einu</button></div>
       <h3 className="lidan">Flokkarnir fimm</h3><div className="valkostir i-rod">{FLOKKAR.map((x, i) => <button key={x[0]} type="button" aria-pressed={i === fl} onClick={() => setFl(i)}>{x[0]}</button>)}</div>
-      <Mal><strong>{f[0]}, {f[1]} mótefna í blóði.</strong> {f[2]} <H b="Gu 438; Ja 423, 424, 426" /></Mal></>
+      <Mal><strong>{f[0]}, {f[1]} mótefna í blóði.</strong> {f[2]} <H b="Gu 438; Ja 423, 424, 426" /></Mal>{f[0] === 'IgE' && <p className="smatt"><a href="#/ofnaemi">Sjá hvernig IgE veldur ofnæmi</a></p>}</>
   ) : <Prof spurningar={SPURN} />
   if (ham === 'saga') return <Suspense fallback={null}><Saga heim={heim} flipar={{ titill: 'Ónæmiskerfið', ham, hamir: HAMIR, onHam: (x) => { setHam(x as Ham); setK(0) } }} /></Suspense>
   return (

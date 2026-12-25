@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from 'react'
 import { H } from '../../components/Smatt'
+import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
 import { useTif } from '../sameiginlegt/tif'
 import { AS, As, type Svaedi } from './As'
@@ -57,79 +58,79 @@ export default function Beinagrind({ heim }: { heim: () => void }) {
   const u = val ? UM[val] : null
   const as = <>
     <h2>{u ? u[0] : sundur > 40 ? 'Fjórir liðir tengja útlimina við ásinn' : 'Ás og útlimir'}</h2>
-    <p className="meginmal lagmark">{u ? <>{u[2]} <H b={u[3]} /></>
+    <Mal className="meginmal lagmark">{u ? <>{u[2]} <H b={u[3]} /></>
       : sundur > 40 ? <>Handleggirnir tengjast ásnum bara við innri enda viðbeinanna. Fæturnir eru festir við spjaldbeinið með stórum og stífum liðum. <H b="Gr 446, 702" /></>
-        : <>Ásinn ber og ver: höfuðkúpa, hryggur, rif og bringubein. Útlimirnir og grindurnar sem festa þá sjá um hreyfingu. <H b="123; Gr 12" /></>}</p>
+        : <>Ásinn ber og ver: höfuðkúpa, hryggur, rif og bringubein. Útlimirnir og grindurnar sem festa þá sjá um hreyfingu. <H b="123; Gr 12" /></>}</Mal>
     <div className="styrkur"><label>Taka í sundur<input type="range" min={0} max={100} value={sundur} onChange={(x) => setSundur(+x.target.value)} /></label></div>
     <div className="skipting"><span style={{ flexGrow: 80, background: '#dfae5e' }}>80</span><span style={{ flexGrow: 126, background: '#93b0c8' }}>126</span></div>
     <ul className="lykill i-rod"><li><i style={{ background: '#dfae5e' }} />Ásgrind</li><li><i style={{ background: '#93b0c8' }} />Útlimagrind</li></ul>
-    {u ? <div className="maelar thett"><div><span>Fjöldi beina</span><b>{u[1]}</b></div><div><span>Af 206</span><b>{Math.round((u[1] / 206) * 100)}%</b></div></div> : <p className="smatt">Ýttu á hluta beinagrindarinnar. Meira en helmingur beinanna er í höndum og fótum. Tungubein og heyrnarbein teljast með ásnum en sjást ekki hér. <H b="123" /></p>}
+    {u ? <div className="maelar thett"><div><span>Fjöldi beina</span><b>{u[1]}</b></div><div><span>Af 206</span><b>{Math.round((u[1] / 206) * 100)}%</b></div></div> : <Mal className="smatt">Ýttu á hluta beinagrindarinnar. Meira en helmingur beinanna er í höndum og fótum. Tungubein og heyrnarbein teljast með ásnum en sjást ekki hér. <H b="123" /></Mal>}
   </>
   const fost = ald < 90, erf = SU.vinna
   const hryggur = <>
     <h2>{lag === 'skekkja' ? 'Hryggskekkja' : lag === 'kryppa' ? 'Herðakistill' : lag === 'fetta' ? 'Aukin mjóbaksfetta' : lag === 'beint' ? 'Beinn staur' : ald < 38 ? 'Ein sveigja' : ald < 74 ? 'Hálsinn sveigist fyrst' : ald < 92 ? 'Mjóbakið fylgir' : 'Fjórar sveigjur'}</h2>
-    <p className="meginmal lagmark">{lag === 'skekkja' ? <>Hryggurinn sveigist til hliðar og liðirnir snúast um leið. Rifin fylgja með og mynda hnúð á bakinu. Oftast finnst engin orsök. <H b="Gr 75" /></>
+    <Mal className="meginmal lagmark">{lag === 'skekkja' ? <>Hryggurinn sveigist til hliðar og liðirnir snúast um leið. Rifin fylgja með og mynda hnúð á bakinu. Oftast finnst engin orsök. <H b="Gr 75" /></>
       : lag === 'kryppa' ? <>Brjóstsveigjan eykst og höfuðið færist fram fyrir þyngdarlínuna. Beinþynning og slitnir þófar geta valdið þessu. <H b="152; Gr 76" /></>
         : lag === 'fetta' ? <>Þyngd framan á kviðnum, til dæmis á meðgöngu, togar mjóbakið fram. <H b="152; Gr 76" /></>
           : lag === 'beint' ? <>Án sveigja er ekkert sem gefur eftir. Láttu stökkva og fylgstu með höfðinu. <H b="132" /></>
             : ald < 38 ? <>Fóstrið er kengbogið og hryggurinn með því. Þessi upphaflega sveigja helst alla ævi í brjóst- og spjaldhrygg. <H b="Gr 54" /></>
               : ald < 74 ? <>Um þriggja mánaða aldur fer barnið að halda höfði og þá verður hálssveigjan til. <H b="132" /></>
                 : ald < 92 ? <>Lendasveigjan verður til þegar barnið fer að sitja, standa og ganga. Hún færir þungann aftur yfir fæturna. <H b="132; Gr 54" /></>
-                  : <>Sveigjurnar setja þungann í lóðlínu svo það kostar litla orku að standa. Þær gefa líka eftir eins og gormur. <H b="132; Gr 54" /></>}</p>
+                  : <>Sveigjurnar setja þungann í lóðlínu svo það kostar litla orku að standa. Þær gefa líka eftir eins og gormur. <H b="132; Gr 54" /></>}</Mal>
     <div className="styrkur"><label>{aldur(ald)}<input type="range" min={0} max={100} value={ald} onChange={(x) => { setAld(+x.target.value); setLag('') }} /></label></div>
     <div className="takkar"><button type="button" className="adal" disabled={fost} onClick={() => { SU.stokk++ }}>Stökkva</button>{([['beint', 'Engar sveigjur'], ['skekkja', 'Hryggskekkja'], ['kryppa', 'Herðakistill'], ['fetta', 'Fetta']] as const).map(([k, n]) => <button key={k} type="button" disabled={fost} aria-pressed={lag === k} onClick={() => setLag(lag === k ? '' : k)}>{n}</button>)}</div>
     {!fost && <><Stika n="Vöðvavinna við að standa" v={erf} l={erf > 0.4 ? '#ff7a4a' : '#8fd08a'} /><Stika n="Högg upp í höfuð" v={SU.topp} l={SU.topp > 0.6 ? '#ff7a4a' : '#8fd08a'} /></>}
-    <p className="smatt">{lag === 'skekkja' ? `Hornið er um ${SU.cobb}° hér. ` : ''}Þófarnir roðna eftir því sem meira hvílir á þeim, mest neðst. Hreyfingin er ýkt og börnin eru sýnd með liðum fullorðinna. <H b="Gr 54" /></p>
+    <Mal className="smatt">{lag === 'skekkja' ? `Hornið er um ${SU.cobb}° hér. ` : ''}Þófarnir roðna eftir því sem meira hvílir á þeim, mest neðst. Hreyfingin er ýkt og börnin eru sýnd með liðum fullorðinna. <H b="Gr 54" /></Mal>
   </>
   const rif = <>
     <h2>{hl === 'pumpa' ? 'Dæluskaft' : hl === 'fata' ? 'Fötuhald' : 'Rifin lyftast og rýmið stækkar'}</h2>
-    <p className="meginmal lagmark">{hl === 'pumpa' ? <>Efri rifin halla niður og fram. Þegar framendinn lyftist ýtist bringubeinið upp og fram. <H b="Gr 162" /></>
+    <Mal className="meginmal lagmark">{hl === 'pumpa' ? <>Efri rifin halla niður og fram. Þegar framendinn lyftist ýtist bringubeinið upp og fram. <H b="Gr 162" /></>
       : hl === 'fata' ? <>Miðja rifjanna hangir neðar en endarnir, eins og hald á fötu. Þegar haldið lyftist fer það út til hliðar. <H b="Gr 162" /></>
-        : <>Hvert rif snýst um liðina við hrygginn. Við fulla innöndun dýpkar brjóstkassinn um 20%. Í hvíld sér þindin um nær alla vinnuna. <H b="Gu 465; Gr 162" /></>}</p>
+        : <>Hvert rif snýst um liðina við hrygginn. Við fulla innöndun dýpkar brjóstkassinn um 20%. Í hvíld sér þindin um nær alla vinnuna. <H b="Gu 465; Gr 162" /></>}</Mal>
     <div className="valkostir i-rod">{([['allt', 'Bæði'], ['pumpa', 'Fram'], ['fata', 'Til hliðar']] as const).map(([k, n]) => <button key={k} type="button" aria-pressed={hl === k} onClick={() => setHl(k)}>{n}</button>)}</div>
     <div className="styrkur"><label>{inn < 0 ? 'Andar sjálf' : 'Þú stýrir'}<input type="range" min={0} max={100} value={inn < 0 ? Math.round(OND.b * 100) : inn} onChange={(x) => setInn(+x.target.value)} /></label></div>
     {inn >= 0 && <div className="takkar"><button type="button" onClick={() => setInn(-1)}>Láta anda sjálfa</button></div>}
     <Stika n="Dýpt" v={OND.dypt} l="#ffc45a" /><Stika n="Breidd" v={OND.breidd} l="#8fd0ff" />
     <ul className="lykill i-rod"><li><i style={{ background: '#d9ab58' }} />Heilrif 1–7</li><li><i style={{ background: '#cf7549' }} />Skammrif 8–10</li><li><i style={{ background: '#a55f80' }} />Lausarif 11–12</li><li><i style={{ background: '#7fb0c8' }} />Brjósk</li></ul>
-    <p className="smatt">Skammrifin festast við brjóskið fyrir ofan en lausarifin enda í vöðvum. Glæri skugginn sýnir útöndun. <H b="Gr 144" /></p>
+    <Mal className="smatt">Skammrifin festast við brjóskið fyrir ofan en lausarifin enda í vöðvum. Glæri skugginn sýnir útöndun. <H b="Gr 144" /></Mal>
   </>
   const sn = KJ.snert > 0.35
   const kjalki = <>
     <h2>{sn ? 'Hornið rekst í hálsinn' : kj.bita ? 'Bitið saman' : kj.tyggja ? 'Hliðarnar skiptast á' : kj.lom ? 'Bara löm' : op > 25 ? 'Löm og sleði í einu' : 'Liður sem fer úr skálinni'}</h2>
-    <p className="meginmal lagmark">{sn ? <>Ef liðhausinn sæti kyrr í skálinni færi kjálkahornið aftur í æðar og vefi hálsins. <H b="Gr 976" /></>
+    <Mal className="meginmal lagmark">{sn ? <>Ef liðhausinn sæti kyrr í skálinni færi kjálkahornið aftur í æðar og vefi hálsins. <H b="Gr 976" /></>
       : kj.bita ? <>Gagnaugavöðvinn, tyggivöðvinn og miðlægi vængvöðvinn loka munninum. <H b="Gr 976, 977" /></>
         : kj.tyggja ? <>Við tyggingu rennur kjálkinn fram öðrum megin og helst á sínum stað hinum megin. Svo skipta hliðarnar. <H b="Gr 976" /></>
           : kj.lom ? <>Hér er framskriðið tekið af. Opnaðu munninn og fylgstu með kjálkahorninu. <H b="Gr 976" /></>
             : op > 25 ? <>Neðri hluti liðarins er löm en í efri hlutanum rennur diskurinn fram með liðhausnum. Vængvöðvinn togar hann fram. <H b="Gr 976, 977" /></>
-              : <>Flest bein höfuðkúpunnar eru saumuð föst. Kjálkaliðurinn er sá stóri sem hreyfist og í honum er diskur sem skiptir honum í tvo. <H b="Gr 842, 976" /></>}</p>
+              : <>Flest bein höfuðkúpunnar eru saumuð föst. Kjálkaliðurinn er sá stóri sem hreyfist og í honum er diskur sem skiptir honum í tvo. <H b="Gr 842, 976" /></>}</Mal>
     <div className="styrkur"><label>Opna munninn<input type="range" min={0} max={100} value={op} disabled={kj.tyggja} onChange={(x) => { setOp(+x.target.value); setKj({ ...kj, bita: false }) }} /></label></div>
     <div className="takkar"><button type="button" aria-pressed={kj.lom} onClick={() => setKj({ ...kj, lom: !kj.lom, tyggja: false })}>Bara löm</button><button type="button" aria-pressed={kj.tyggja} onClick={() => setKj({ ...kj, tyggja: !kj.tyggja, bita: false, lom: false })}>Tyggja</button><button type="button" aria-pressed={kj.bita} onClick={() => { setOp(0); setKj({ ...kj, bita: !kj.bita, tyggja: false }) }}>Bíta fast</button><button type="button" aria-pressed={kj.glaer} onClick={() => setKj({ ...kj, glaer: !kj.glaer })}>Gegnsæ bein</button></div>
     <ul className="lykill i-rod"><li><i style={{ background: '#ff6a5a' }} />Loka</li><li><i style={{ background: '#ffb04a' }} />Opna</li><li><i style={{ background: '#7fd4ee' }} />Liðdiskur</li></ul>
-    <p className="smatt">Miðlægi vængvöðvinn er ekki sýndur og vöðvarnir eru einfaldaðir. Þyngdaraflið hjálpar líka til við að opna. <H b="Gr 976" /></p>
+    <Mal className="smatt">Miðlægi vængvöðvinn er ekki sýndur og vöðvarnir eru einfaldaðir. Þyngdaraflið hjálpar líka til við að opna. <H b="Gr 976" /></Mal>
   </>
   const mjodm = <>
     <h2>{fae >= 0 ? 'Leiðin út' : mj.brot ? 'Hringur brotnar á tveimur stöðum' : mj.sitja ? 'Setið á beinhnúðum' : kyn > 60 ? 'Víðari og grynnri' : 'Hringur sem ber þungann'}</h2>
-    <p className="meginmal lagmark">{fae >= 0 ? <>Höfuðið þarf inn um efra grindaropið, fram hjá setbeinsþyrnunum og undir skambogann. Kvengrindin er víðari á öllum þessum stöðum. <H b="Gr 426, 448" /></>
+    <Mal className="meginmal lagmark">{fae >= 0 ? <>Höfuðið þarf inn um efra grindaropið, fram hjá setbeinsþyrnunum og undir skambogann. Kvengrindin er víðari á öllum þessum stöðum. <H b="Gr 426, 448" /></>
       : mj.brot ? <>Það er erfitt að brjóta stífan hring á einum stað. Ef ein hlið gefur sig er nær alltaf önnur skemmd annars staðar í hringnum. <H b="Gr 446" /></>
         : mj.sitja ? <>Þegar setið er fer þunginn beint niður í setbeinshnjóskana og sneiðir hjá mjöðmunum. <H b="Gr 444, 553" /></>
           : kyn > 60 ? <>Hjá konum er opið hringlaga, setbeinsþyrnarnir skaga minna inn og skamboginn er 80–85°. <H b="Gr 448" /></>
-            : <>Þunginn fer úr hryggnum, um spjaldliðina og út í mjaðmarskálarnar. Hjá körlum er opið hjartalaga og skamboginn 50–60°. <H b="Gr 446, 448" /></>}</p>
+            : <>Þunginn fer úr hryggnum, um spjaldliðina og út í mjaðmarskálarnar. Hjá körlum er opið hjartalaga og skamboginn 50–60°. <H b="Gr 446, 448" /></>}</Mal>
     <div className="styrkur"><label>{kyn < 35 ? 'Karl' : kyn > 65 ? 'Kona' : 'Þar á milli'}<input type="range" min={0} max={100} value={kyn} onChange={(x) => setKyn(+x.target.value)} /></label></div>
     <div className="takkar"><button type="button" aria-pressed={mj.sitja} disabled={fae >= 0} onClick={() => setMj({ sitja: !mj.sitja, brot: false })}>Setjast</button><button type="button" aria-pressed={mj.brot} disabled={fae >= 0} onClick={() => setMj({ sitja: false, brot: !mj.brot })}>Brjóta hringinn</button><button type="button" aria-pressed={fae >= 0} onClick={() => { setMj({ sitja: false, brot: false }); if (fae < 0) setKyn(100); setFae(fae < 0 ? 0 : -1) }}>Barnshöfuð</button></div>
     {fae >= 0 ? <div className="styrkur"><label>Færa höfuðið niður<input type="range" min={0} max={100} value={fae} onChange={(x) => setFae(+x.target.value)} /></label></div> : <><div className="maelar thett"><div><span>Skambogi</span><b>{MJ.horn}°</b></div></div><ul className="lykill i-rod"><li><i style={{ background: '#ff9a3a' }} />Þungi líkamans</li><li><i style={{ background: '#7fe0ff' }} />Efra grindarop</li><li><i style={{ background: '#ffd15a' }} />Skambogi</li></ul></>}
-    <p className="smatt">Kvengrindin er löguð til út frá karlgrind og munur milli einstaklinga er mikill. Höfuðið er í réttri stærð en leið þess er einfölduð.</p>
+    <Mal className="smatt">Kvengrindin er löguð til út frá karlgrind og munur milli einstaklinga er mikill. Höfuðið er í réttri stærð en leið þess er einfölduð.</Mal>
   </>
   const kg = fo.hlaup ? 'Hlaupið' : alag < 12 ? 'Fóturinn á lofti' : alag < 45 ? 'Staðið í báða fætur' : alag < 75 ? 'Staðið í annan fótinn' : 'Lent eftir stökk'
   const fotur = <>
     <h2>{fo.flatur ? 'Plattfótur' : !fo.fell ? 'Strengurinn slitinn' : fo.hlaup ? 'Gormur í hverju skrefi' : alag > 60 ? 'Boginn sígur' : 'Bogi með streng'}</h2>
-    <p className="meginmal lagmark">{fo.flatur ? <>Þegar liðbönd og sinar slakna sígur boginn og öll ilin snertir gólfið. Fótsporið breikkar í miðjunni. <H b="148" /></>
+    <Mal className="meginmal lagmark">{fo.flatur ? <>Þegar liðbönd og sinar slakna sígur boginn og öll ilin snertir gólfið. Fótsporið breikkar í miðjunni. <H b="148" /></>
       : !fo.fell ? <>Iljarfellið tengir hæl og tær eins og strengur í boga. Án þess verða liðböndin og vöðvarnir ein um að halda honum uppi. <H b="Gr 648, 649" /></>
         : fo.hlaup ? <>Boginn sígur undan þunganum og réttir sig aftur þegar fóturinn losnar. Þannig dempar hann högg. <H b="148; Gr 648" /></>
-          : <>Frá völubeininu fer um helmingur þungans aftur í hælinn og hinn helmingurinn fram í ristina. Iljarfellið strekkist og heldur endunum saman. <H b="148; Gr 648" /></>}</p>
+          : <>Frá völubeininu fer um helmingur þungans aftur í hælinn og hinn helmingurinn fram í ristina. Iljarfellið strekkist og heldur endunum saman. <H b="148; Gr 648" /></>}</Mal>
     <div className="styrkur"><label>{kg}<input type="range" min={0} max={100} value={alag} disabled={fo.hlaup} onChange={(x) => setAlag(+x.target.value)} /></label></div>
     <div className="takkar"><button type="button" className="adal" aria-pressed={fo.hlaup} onClick={() => setFo({ ...fo, hlaup: !fo.hlaup })}>Hlaupa</button><button type="button" aria-pressed={fo.flatur} onClick={() => setFo({ ...fo, flatur: !fo.flatur })}>Slakur bogi</button><button type="button" aria-pressed={!fo.fell} onClick={() => setFo({ ...fo, fell: !fo.fell })}>Án iljarfells</button></div>
     <Stika n="Tog í iljarfelli" v={FO.tog} l={FO.tog > 0.7 ? '#ff7a4a' : '#ffc45a'} /><div className="maelar thett"><div><span>Boginn hefur sigið</span><b>{tala(FO.sig)} mm</b></div></div>
-    <p className="smatt">Hreyfingin á myndinni er ýkt og tölurnar eru til samanburðar. Boginn er hæstur innanvert á fætinum. Þverbogi liggur auk þess þvert yfir ristina. <H b="Gr 648" /></p>
+    <Mal className="smatt">Hreyfingin á myndinni er ýkt og tölurnar eru til samanburðar. Boginn er hæstur innanvert á fætinum. Þverbogi liggur auk þess þvert yfir ristina. <H b="Gr 648" /></Mal>
   </>
   const LY: Record<Ham, string> = { as: 'Beinagrind þar sem ásinn og útlimirnir eru í tveimur litum', hryggur: 'Hryggur með mjaðmagrind og höfuðkúpu séð frá hlið', rif: 'Brjóstkassi sem andar', kjalki: 'Höfuðkúpa með kjálka sem opnast og lokast', mjodm: 'Mjaðmagrind með leið þungans', fotur: 'Fótur með boga sem gefur eftir undir þunga' }
   return (

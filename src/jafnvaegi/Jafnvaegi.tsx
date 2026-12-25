@@ -1,6 +1,7 @@
 import { bida } from '../svid/hradi'
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { ATVIK, EF, HATH, SPURN, SYRA, type Atvik, type Syra } from './gogn'
@@ -41,21 +42,21 @@ export default function Jafnvaegi({ heim }: { heim: () => void }) {
     const A = ATVIK.find((x) => x.id === a)!, n = a === 'ekkert' ? -1 : bthSkref(), o = ofBth(), slokkt = (i: number) => (i < 2 || a === 'standa' ? !taug : !horm)
     lyk += a + flokkar; nidri = strengur(ATVIK.map((x) => x.n), ATVIK.indexOf(A), (i) => { setA(ATVIK[i].id); nullaBth(ATVIK[i].id); setFlokkar(false) })
     sena = <BthSena a={a} skref={n} taug={taug} horm={horm} nofn={sja} />
-    blad = <><h2>{A.n}</h2>{a === 'ekkert' && <p className="undirtitill">{A.h}</p>}{!flokkar && <p className="meginmal">{A.x} <H b={A.b} /></p>}
+    blad = <><h2>{A.n}</h2>{a === 'ekkert' && <p className="undirtitill">{A.h}</p>}{!flokkar && <Mal>{A.x} <H b={A.b} /></Mal>}
       <div className="maelar thett"><div><span>Þrýstingur</span><b>{o.slag}/{o.than}</b></div><div><span>Púls</span><b>{Math.round(BTH.hr)}</b></div><div><span>Blóð</span><b>{komma(5 * BTH.V)} L</b></div></div>
       <div className="takkar">{a === 'ekkert' ? <button type="button" aria-pressed={flokkar} onClick={() => setFlokkar(!flokkar)}>Háþrýstingur</button> : <><button type="button" aria-pressed={taug} onClick={() => setTaug(!taug)}>Taugaviðbragð</button>{a !== 'standa' && <button type="button" aria-pressed={horm} onClick={() => setHorm(!horm)}>Hormón</button>}<button type="button" className="adal" onClick={() => nullaBth(a)}>Aftur</button></>}{a === 'ekkert' && nafnTakki}</div>
       {!flokkar && <Ferill nafn="Slagbilsþrýstingur" saga={() => BTH.saga} as={[60, 145]} bil={[95, 120]} />}
-      {A.s.length > 0 ? <ol className="radir">{A.s.map((x, i) => <li key={x} style={slokkt(i) ? { opacity: 0.35, textDecoration: 'line-through' } : undefined} className={slokkt(i) ? '' : n === i ? 'nu' : n === -1 || i < n ? 'buid' : ''}>{x}</li>)}</ol> : flokkar && <><div className="maelar blodmaelir">{HATH.map(([x, y]) => <div key={x}><span>{x}</span><b>{y}</b></div>)}</div><p className="smatt">Langvinnur háþrýstingur veldur ofálagi á hjartað og skemmir æðar í heila og nýrum löngu áður en einkenni koma fram. <H b="Gu 218; 399" /></p></>}
-      {a === 'ekkert' && !flokkar && <p className="smatt">Veldu röskun hér fyrir neðan. Þetta er einfölduð hermun og tíminn er þjappaður.</p>}</>
+      {A.s.length > 0 ? <ol className="radir">{A.s.map((x, i) => <li key={x} style={slokkt(i) ? { opacity: 0.35, textDecoration: 'line-through' } : undefined} className={slokkt(i) ? '' : n === i ? 'nu' : n === -1 || i < n ? 'buid' : ''}>{x}</li>)}</ol> : flokkar && <><div className="maelar blodmaelir">{HATH.map(([x, y]) => <div key={x}><span>{x}</span><b>{y}</b></div>)}</div><Mal className="smatt">Langvinnur háþrýstingur veldur ofálagi á hjartað og skemmir æðar í heila og nýrum löngu áður en einkenni koma fram. <H b="Gu 218; 399" /></Mal></>}
+      {a === 'ekkert' && !flokkar && <Mal className="smatt">Veldu röskun hér fyrir neðan. Þetta er einfölduð hermun og tíminn er þjappaður.</Mal>}</>
   } else if (ham === 'syra') {
     const A = SYRA.find((x) => x.id === s)!, ph = SY.ph, st = ph < 7.35 ? 'Súrnun. Hún slævir taugakerfið.' : ph > 7.45 ? 'Lýting. Hún oförvar taugar og getur valdið krömpum.' : 'Sýrustigið er innan eðlilegra marka.'
     lyk += s; nidri = strengur(SYRA.map((x) => x.n), SYRA.indexOf(A), (i) => { setS(SYRA[i].id); nullaSyra(SYRA[i].id) }); sena = <SyruSena />
-    blad = <><h2>{A.n}</h2><p className="undirtitill">{A.h}</p><p className="meginmal">{A.x} <H b={A.b} /></p>
+    blad = <><h2>{A.n}</h2><p className="undirtitill">{A.h}</p><Mal>{A.x} <H b={A.b} /></Mal>
       <div className="maelar thett"><div><span>pH</span><b>{komma(ph, 2)}</b></div><div><span>Öndun</span><b>{Math.round(SY.vent * 100)}%</b></div><div><span>CO₂</span><b>{Math.round(SY.co2 * 2.5)}%</b></div><div><span>HCO₃⁻</span><b>{Math.round((SY.hco3 / 24) * 100)}%</b></div></div>
       <Ferill nafn="pH" saga={() => SY.saga} as={[7, 7.8]} bil={[7.35, 7.45]} />
       <p className={`domur ${ph >= 7.35 && ph <= 7.45 ? 'rett' : 'rangt'}`}>{s === 'halda' && SY.sprakk ? 'Öndunarstöðin tók völdin og þú andaðir.' : st}</p>
       <div className="takkar">{(s === 'hlaup' || s === 'uppkost' || s === 'keton') && <button type="button" aria-pressed={lungu} onClick={() => setLungu(!lungu)}>Lungun svara</button>}{(s === 'uppkost' || s === 'keton') && <button type="button" aria-pressed={nyru} onClick={() => setNyru(!nyru)}>Nýrun svara</button>}{s !== 'edl' && <button type="button" className="adal" onClick={() => nullaSyra(s)}>Aftur</button>}</div>
-      {s === 'edl' && <p className="smatt">Veldu röskun hér fyrir neðan. Þetta er einfölduð hermun og tíminn er þjappaður.</p>}</>
+      {s === 'edl' && <Mal className="smatt">Veldu röskun hér fyrir neðan. Þetta er einfölduð hermun og tíminn er þjappaður.</Mal>}</>
   } else if (ham === 'ef') {
     const E = EF[e], S = E.s[k]
     nidri = strengur(EF.map((x) => x.n), e, (i) => { setE(i); setK(0); setSpila(false); setR(null) })
@@ -63,13 +64,13 @@ export default function Jafnvaegi({ heim }: { heim: () => void }) {
       const buid = R.n >= E.s.length, sk = R.n ? E.s[R.n - 1] : null; lyk += `r${R.n}`
       sena = <KerfaSena lif={() => lif} lysa={sk?.lysa ?? []} straumar={sk?.str} nofn={sja} />
       blad = <><p className="talning">{R.n} / {E.s.length}</p><h2>{buid ? (R.villur ? 'Röðin er komin' : 'Allt rétt') : `${E.n}: hvað er næst?`}</h2>{R.n > 0 && <ol className="radir">{E.s.slice(0, R.n).map((x) => <li key={x.h} className="buid">{x.h}</li>)}</ol>}
-        {buid ? <p className="meginmal">{R.villur ? `Þú giskaðir ${R.villur === 1 ? 'einu sinni' : `${R.villur} sinnum`} rangt.` : 'Þú raðaðir skrefunum í rétta röð í fyrstu tilraun.'}</p> : <div className="valkostir">{R.r.filter((x) => x >= R.n).map((x) => <button key={x} type="button" className={R.rangt === x ? 'svar-rangt' : ''} onClick={() => setR(x === R.n ? { ...R, n: R.n + 1, rangt: null } : { ...R, villur: R.villur + (R.rangt === x ? 0 : 1), rangt: x })}>{E.s[x].h}</button>)}</div>}
+        {buid ? <Mal>{R.villur ? `Þú giskaðir ${R.villur === 1 ? 'einu sinni' : `${R.villur} sinnum`} rangt.` : 'Þú raðaðir skrefunum í rétta röð í fyrstu tilraun.'}</Mal> : <div className="valkostir">{R.r.filter((x) => x >= R.n).map((x) => <button key={x} type="button" className={R.rangt === x ? 'svar-rangt' : ''} onClick={() => setR(x === R.n ? { ...R, n: R.n + 1, rangt: null } : { ...R, villur: R.villur + (R.rangt === x ? 0 : 1), rangt: x })}>{E.s[x].h}</button>)}</div>}
         <div className="takkar">{buid && <button type="button" className="adal" onClick={() => setR({ r: stokka(E.s.length), n: 0, villur: 0, rangt: null })}>Aftur</button>}<button type="button" onClick={() => setR(null)}>Hætta</button></div></>
     } else {
       lyk += `${e}${k}`; sena = <KerfaSena lif={() => lif} lysa={S.lysa} straumar={S.str} nofn={sja} />
       const teg = [...new Set(S.str?.map((x) => x[2]))]
-      blad = <><p className="talning">{E.h}, skref {k + 1} af {E.s.length}</p><h2>{S.h}</h2><p className="meginmal">{S.x} <H b={S.b} /></p>
-        {teg.length > 0 && <p className="smatt">{teg.map((t) => <span key={t} style={{ marginRight: 14 }}><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 9, background: LITIR[t], marginRight: 6 }} />{TEG[t]}</span>)}</p>}
+      blad = <><p className="talning">{E.h}, skref {k + 1} af {E.s.length}</p><h2>{S.h}</h2><Mal>{S.x} <H b={S.b} /></Mal>
+        {teg.length > 0 && <Mal className="smatt">{teg.map((t) => <span key={t} style={{ marginRight: 14 }}><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 9, background: LITIR[t], marginRight: 6 }} />{TEG[t]}</span>)}</Mal>}
         <div className="takkar"><button type="button" disabled={k === 0} onClick={() => { setSpila(false); setK(k - 1) }}>Til baka</button><button type="button" className="adal" onClick={() => { setSpila(false); setK(k < E.s.length - 1 ? k + 1 : 0) }}>{k < E.s.length - 1 ? 'Næsta skref' : 'Frá byrjun'}</button></div>
         <div className="takkar"><button type="button" aria-pressed={spila} onClick={() => { if (!spila && k === E.s.length - 1) setK(0); setSpila(!spila) }}>{spila ? 'Stöðva' : 'Spila allt'}</button><button type="button" onClick={() => { setSpila(false); setR({ r: stokka(E.s.length), n: 0, villur: 0, rangt: null }) }}>Raðaðu skrefunum</button>{nafnTakki}</div></>
     }

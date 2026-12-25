@@ -37,14 +37,18 @@ else diffuseColor.rgb*=1.+.05*g;}`)
   })
   return <mesh geometry={g} material={m} frustumCulled={false} raycast={() => null} />
 }
+/** Beinbrjóturinn: kroppurinn, totur sem snúa að beininu og kjarnarnir. */
+export function brjotur() {
+  const h = 26, br: THREE.BufferGeometry[] = [kula([0, 0.3, 0], [0.62, 0.42, 0.5], 40, 28)]
+  for (let i = 0; i < 9; i++) { const w = (i / 9) * 6.28; br.push(kula([0.42 * Math.cos(w), 0.2 + 0.1 * slembi(i), 0.33 * Math.sin(w)], [0.26, 0.24 + 0.06 * slembi(i, 1), 0.24], 20, 14)) }
+  const tr: THREE.BufferGeometry[] = []; for (let i = 0; i < h * 3; i++) { const w = slembi(i) * 6.28, q = Math.sqrt(slembi(i, 1)) * 0.46, c = new THREE.CapsuleGeometry(0.026, 0.16, 5, 9); c.translate(q * Math.cos(w), 0.02, q * 0.8 * Math.sin(w)); tr.push(c) }
+  const kj = Array.from({ length: 10 }, (_, i) => { const w = i * 2.4, q = 0.32 * Math.sqrt(i / 10); return kula([q * Math.cos(w), 0.46 + 0.07 * slembi(i, 4), 0.24 + q * 0.6 * Math.sin(w)], [0.095, 0.075, 0.085], 14, 10) })
+  return { br: saman(br), tr: saman(tr), kj: saman(kj) }
+}
 export function Banki() {
   const F = useMemo(() => {
-    const h = 26, br: THREE.BufferGeometry[] = [kula([0, 0.3, 0], [0.62, 0.42, 0.5], 40, 28)]
-    for (let i = 0; i < 9; i++) { const w = (i / 9) * 6.28; br.push(kula([0.42 * Math.cos(w), 0.2 + 0.1 * slembi(i), 0.33 * Math.sin(w)], [0.26, 0.24 + 0.06 * slembi(i, 1), 0.24], 20, 14)) }
-    const tr: THREE.BufferGeometry[] = []; for (let i = 0; i < h * 3; i++) { const w = slembi(i) * 6.28, q = Math.sqrt(slembi(i, 1)) * 0.46, c = new THREE.CapsuleGeometry(0.026, 0.16, 5, 9); c.translate(q * Math.cos(w), 0.02, q * 0.8 * Math.sin(w)); tr.push(c) }
-    const kj = Array.from({ length: 10 }, (_, i) => { const w = i * 2.4, q = 0.32 * Math.sqrt(i / 10); return kula([q * Math.cos(w), 0.46 + 0.07 * slembi(i, 4), 0.24 + q * 0.6 * Math.sin(w)], [0.095, 0.075, 0.085], 14, 10) })
     const op = new THREE.TorusGeometry(0.1, 0.032, 10, 22, 4.2); op.rotateZ(-0.53)
-    return { br: saman(br), tr: saman(tr), kj: saman(kj), sameind: kula([0, 0, 0], 1, 14, 10), op, tening: new THREE.CapsuleGeometry(0.13, 0.12, 8, 16), aed: pipa([V(-6, YV, -0.2), V(-2, YV + 0.12, -0.3), V(2, YV - 0.05, -0.2), V(6, YV + 0.1, -0.3)], 0.46, 90, 26), rk: new THREE.SphereGeometry(1, 16, 10) }
+    return { ...brjotur(), sameind: kula([0, 0, 0], 1, 14, 10), op, tening: new THREE.CapsuleGeometry(0.13, 0.12, 8, 16), aed: pipa([V(-6, YV, -0.2), V(-2, YV + 0.12, -0.3), V(2, YV - 0.05, -0.2), V(6, YV + 0.1, -0.3)], 0.46, 90, 26), rk: new THREE.SphereGeometry(1, 16, 10) }
   }, [])
   const mB = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#b8557d', roughness: 0.4, clearcoat: 0.7, envMapIntensity: 0.35, transparent: true, opacity: 0.78, emissive: '#5a1838', emissiveIntensity: 0.3 }), []), mT = useMemo(() => efni('#d98aa9'), []), mK = useMemo(() => efni('#3d1a55'), []), mO = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#fff', roughness: 0.4, clearcoat: 0.6, envMapIntensity: 0.3 }), []), mR = useMemo(() => efni('#ffc93c', { emissiveIntensity: 0.45 }), []), mP = useMemo(() => efni('#4f8dff', { emissiveIntensity: 0.4 }), []), mC = useMemo(() => efni('#e8fbff', { emissiveIntensity: 0.75 }), []), mA = useMemo(() => glerefni('#ff5a5a', 0.95), []), mRk = useMemo(() => efni('#c5202c'), []), mFor = useMemo(() => efni('#a86ab8', { transparent: true, opacity: 0.9 }), [])
   const G = useRef<(THREE.Group | null)[]>([]), t = useRef(0), fa = useMemo(() => new THREE.Color('#e9c79a'), []), fb = useMemo(() => new THREE.Color('#f29a35'), [])

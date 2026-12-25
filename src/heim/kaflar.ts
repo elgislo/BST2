@@ -23,7 +23,9 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   ] },
   { hopur: 'Melting, nýru og æxlun', k: [
     { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['magi', 'smatharmar', 'ristill'] },
-    { slod: 'ensim', nafn: 'Ensím', x: 'Gefðu raunverulegum ensímum að borða', hluti: ['smatharmar', 'magi'] },
+    { slod: 'magi', nafn: 'Maginn', x: 'Flettu veggnum í lög, hnoðaðu matinn og stýrðu portverðinum', hluti: ['magi'], leit: 'magi magasýra saltsýra pepsín gastrín histamín slímhúð portvörður ropi uppköst ógleði b12 innri þáttur ecl' },
+    { slod: 'tharmar', nafn: 'Þarmarnir', x: 'Rektu garnirnar upp, eltu sykurinn inn í blóðið og hittu bakteríurnar', hluti: ['smatharmar', 'ristill'], leit: 'smáþarmar ristill skeifugörn ásgörn dausgörn botnlangi endaþarmur totur örtotur frásog hægðir hægðatregða niðurgangur kólera þarmaflóra bakteríur trefjar sglt hengi' },
+    { slod: 'ensim', nafn: 'Ensím', x: 'Gefðu raunverulegum ensímum að borða', hluti: ['smatharmar'] },
     { slod: 'bris', nafn: 'Brisið og blóðsykurinn', x: 'Brissafi, gall, insúlín, glúkagon og sykursýki', hluti: ['bris'], leit: 'blóðsykur insúlín glúkagon briseyja beta-fruma' },
     { slod: 'lifur', nafn: 'Lifrin', x: 'Vertu lifrin, leystu gulumál og skerðu burt geira sem vaxa aftur', hluti: ['lifur'], leit: 'lifur gall gallblaðra gallsteinar gula bilirúbín afeitrun skorpulifur portæð glýkógen' },
     { slod: 'nyrun', nafn: 'Nýrun', x: 'Síaðu blóðið, stilltu þrýstinginn og fylltu blöðruna', hluti: ['nyru', 'thvagbladra'] },
@@ -32,6 +34,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   { hopur: 'Varnir og sjúkdómar', k: [
     { slod: 'sogaedar', nafn: 'Sogæðar og eitlar', x: 'Fylgdu vessanum úr vefnum aftur í blóðið', hluti: ['hostarkirtill', 'milta'] },
     { slod: 'varnir', nafn: 'Ónæmiskerfið', x: 'B- og T-frumur, klónval, minni og mótefni', hluti: ['hostarkirtill', 'milta'], leit: 'b- og t-frumur mótefni bólusetning' },
+    { slod: 'ofnaemi', nafn: 'Ofnæmi', x: 'Frá fyrsta frjókorni að losti: IgE, leiðirnar inn og gerðirnar fjórar', hluti: ['berkjur', 'smatharmar', 'hostarkirtill'], leit: 'ige mastfruma histamín frjókorn birki rykmaur jarðhneta fæðuofnæmi ofnæmislost bráðaofnæmi ofsakláði exem nikkel snertiofnæmi gell coombs treg þol astmi' },
     { slod: 'sjukdomar', nafn: 'Sjúkdómar og raskanir', x: 'Hvað bilar, hvernig það versnar og hvaðan einkennin koma', hluti: ['berkjur', 'bris', 'hjarta'], leit: 'sykursýki háþrýstingur astmi hjartabilun liðagigt krabbamein alnæmi hiv lungnabólga covid ofnæmi' },
   ] },
   { hopur: 'Taugafjölbreytileiki', k: [
@@ -61,6 +64,9 @@ export const STODKAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'stod-kraftur', nafn: 'Kraftur', x: 'Lyftu lóði, kveiktu á hreyfieiningum og hlustaðu á nemana', hluti: ['v_upphandleggur', 'v_framhandleggur'], leit: 'vogarstöng tvíhöfði þríhöfði hreyfieining harðsperrur vöðvaspóla golgi sléttur vöðvi hjartavöðvi teygjuviðbragð' },
     { slod: 'stod-orka', nafn: 'Orka og þjálfun', x: 'Hlauptu, þreyttu vöðvann og sjáðu hann stækka eða rýrna', hluti: ['v_laeri', 'v_kalfi'], leit: 'atp kreatínfosfat glýkógen mjólkursýra laktat hvatberi þreyta hægir hraðir þræðir gerð i gerð ii mýóglóbín rýrnun ofvöxtur gifs hlaup maraþon' },
   ] },
+  { hopur: 'Sjúkdómar', k: [
+    { slod: 'stod-sjukdomar', nafn: 'Þegar stoðkerfið bregst', x: 'Prófaðu bein, liði og vöðva og finndu hvað bilaði í tólf málum', hluti: ['hryggur', 'hendur', 'v_kalfi'], leit: 'beinþynning osteoporosis samfallsbrot beinkröm beinmeyra osteomalacia d-vítamín osteogenesis imperfecta stökk bein kollagen slitgigt iktsýki þvagsýrugigt heberden vöðvaslensfár myasthenia gravis lambert-eaton duchenne becker dystrófín vöðvarýrnun kreatínkínasi greining þraut' },
+  ] },
 ]
 export const ALLIR_KAFLAR = [...KAFLAR, ...STODKAFLAR].flatMap((h) => h.k)
 /** Kafli hvers svæðis á stoðkerfislíkamanum. */
@@ -69,4 +75,4 @@ export const SLOD_SVAEDIS: Record<string, string> = {
   hofudkupa: 'stod-beinvoxtur', hryggur: 'stod-beinagrind', brjostkassi: 'stod-beinagrind', mjadmagrind: 'stod-beinagrind', axlargrind: 'stod-lidir', armleggir: 'stod-lidir', hendur: 'stod-lidir', laerleggir: 'stod-beinvefur', fotleggir: 'stod-beinvoxtur', faetur: 'stod-beinagrind',
   v_oxl: 'stod-kraftur', v_upphandleggur: 'stod-kraftur', v_framhandleggur: 'stod-kraftur',
 }
-export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'sogaedar', milta: 'sogaedar', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'aexlun', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'melting', smatharmar: 'melting', ristill: 'melting', lifur: 'lifur' }
+export const SLOD_LIFFAERIS: Record<string, string> = { hjarta: 'hjarta', bris: 'bris', hostarkirtill: 'sogaedar', milta: 'sogaedar', nyrnahettur: 'kirtlar', undirstuka: 'kirtlar', heiladingull: 'kirtlar', heilakongull: 'kirtlar', eistu: 'aexlun', nyru: 'nyrun', thvagbladra: 'nyrun', berkjur: 'ondun', heili: 'heili', magi: 'magi', smatharmar: 'tharmar', ristill: 'tharmar', lifur: 'lifur' }

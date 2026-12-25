@@ -215,3 +215,6 @@ const ATLAS = () => ({
   gallbladra: hopur('gallbladder'), osaed: hopur('aorta'), holaedar: hopur('superior vena cava', 'inferior vena cava'),
 })
 await smida(ATLAS, [0, 850, 90], 'atlas')
+/** Hengið sem heldur smáþörmunum og æðarnar í því. Þarmarnir sjálfir eru reiknaðir í build-tharmar.mjs. */
+const THARMAR = () => ({ hengi: hopur('mesentery of small intestine'), hengisslagaed: hopur('superior mesenteric artery'), nedrislagaed: hopur('inferior mesenteric artery'), hengisblaaed: hopur('superior mesenteric vein'), botnlangahengi: hopur('mesoappendix') })
+await smida(THARMAR, [0, 850, 90], 'tharmar')

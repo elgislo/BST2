@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { H } from '../../components/Smatt'
+import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
 import type { P3 } from '../sameiginlegt/form'
 import { useTif } from '../sameiginlegt/tif'
@@ -75,58 +76,58 @@ export default function Lidir({ heim }: { heim: () => void }) {
 
   const thrir = <>
     <h2>{Math.abs(kr) < 12 ? 'Sama tog, þrír ólíkir liðir' : 'Aðeins einn gefur eftir'}</h2>
-    <p className="meginmal lagmark">{Math.abs(kr) < 12 ? <>Liður er staður þar sem bein mætast. Það sem er á milli þeirra ræður því hve mikið þau geta hreyfst. <H b="157; Gr 18" /></>
-      : <>Bandvefur heldur saumnum föstum. Þófinn svignar aðeins. Í olnboganum er liðhol með vökva og hann hreyfist frjálst. <H b="157; Gr 18, 21" /></>}</p>
+    <Mal className="meginmal lagmark">{Math.abs(kr) < 12 ? <>Liður er staður þar sem bein mætast. Það sem er á milli þeirra ræður því hve mikið þau geta hreyfst. <H b="157; Gr 18" /></>
+      : <>Bandvefur heldur saumnum föstum. Þófinn svignar aðeins. Í olnboganum er liðhol með vökva og hann hreyfist frjálst. <H b="157; Gr 18, 21" /></>}</Mal>
     <div className="styrkur"><label>Toga og ýta<input type="range" min={-100} max={100} value={kr} onChange={(x) => setKr(+x.target.value)} /></label></div>
     <Stika n="Trefjaliður" v={0.02 * Math.min(1, Math.abs(kr) / 20)} l="#e0a37f" /><Stika n="Brjóskliður" v={0.13 * Math.abs(kr) / 100} l="#6fb0cc" /><Stika n="Liðvökvaliður" v={Math.abs(kr) / 100} l="#ffc45a" />
-    <p className="smatt">Meiri hreyfanleiki kostar stöðugleika. Lauslega felldir liðir fara frekar úr lið. Saumar höfuðkúpunnar gefa aðeins eftir hjá börnum en eru fastir hjá fullorðnum. <H b="157" /></p>
+    <Mal className="smatt">Meiri hreyfanleiki kostar stöðugleika. Lauslega felldir liðir fara frekar úr lið. Saumar höfuðkúpunnar gefa aðeins eftir hjá börnum en eru fastir hjá fullorðnum. <H b="157" /></Mal>
   </>
   const svelt = SV.djup < 0.25
   const svampur = <>
     <h2>{!gag ? 'Svampurinn rís ekki aftur' : svelt ? 'Frumurnar neðst svelta' : ganga ? 'Skrefin dæla næringu inn' : thungi > 40 ? 'Vatnið kreistist út' : 'Brjósk er blautur svampur'}</h2>
-    <p className="meginmal lagmark">{!gag ? <>Próteóglýkön eru hlaðin sameindatré sem draga vatn að sér. Án þeirra vantar þrýstinginn sem lyftir brjóskinu upp aftur. <H b="Al 693, 694" /></>
+    <Mal className="meginmal lagmark">{!gag ? <>Próteóglýkön eru hlaðin sameindatré sem draga vatn að sér. Án þeirra vantar þrýstinginn sem lyftir brjóskinu upp aftur. <H b="Al 693, 694" /></>
       : svelt ? <>Engar æðar eru í brjóskinu og næringin kemur úr liðvökvanum. Þegar liðurinn er kyrr nær hún illa niður. <H b="88, 160" /></>
         : ganga ? <>Í hverju skrefi þrýstist vökvi út og sogast svo inn aftur með næringu úr liðvökvanum. Vökvinn þynnist líka við hreyfingu. <H b="160" /></>
           : thungi > 40 ? <>Þunginn þrýstir vatni úr brjóskinu út í liðinn. Kollagenþræðirnir halda á móti og dreifa álaginu. <H b="Al 693, 694" /></>
-            : <>Vatnið er bundið á milli kollagenþráða og ber þungann. Brjósk í hné þolir hundruð kílóa á fersentimetra. <H b="Al 694" /></>}</p>
+            : <>Vatnið er bundið á milli kollagenþráða og ber þungann. Brjósk í hné þolir hundruð kílóa á fersentimetra. <H b="Al 694" /></>}</Mal>
     <div className="styrkur"><label>Þungi<input type="range" min={0} max={100} value={thungi} disabled={ganga} onChange={(x) => setThungi(+x.target.value)} /></label></div>
     <div className="takkar"><button type="button" className="adal" aria-pressed={ganga} onClick={() => setGanga(!ganga)}>{ganga ? 'Stansa' : 'Ganga'}</button><button type="button" aria-pressed={!gag} onClick={() => setGag(!gag)}>Án próteóglýkana</button></div>
     <Stika n="Næring dýpst" v={SV.djup} l={svelt ? '#ff7a4a' : '#ffc45a'} /><Stika n="Vatn í brjóskinu" v={SV.vatn} l="#4fb4ff" /><Stika n="Vökvinn rennur vel" v={SV.sleipt} l="#e0cf6a" />
     <ul className="lykill i-rod"><li><i style={{ background: '#4fb4ff' }} />Vatn</li><li><i style={{ background: '#ffc23a' }} />Næring</li><li><i style={{ background: '#e88a42' }} />Brjóskfruma</li></ul>
-    <p className="smatt">Tíminn er margfalt hraðari en í líkamanum og lögin eru þykkari en í raun. Liðhimnan býr til vökvann. <H b="Gr 18; 160" /></p>
+    <Mal className="smatt">Tíminn er margfalt hraðari en í líkamanum og lögin eru þykkari en í raun. Liðhimnan býr til vökvann. <H b="Gr 18; 160" /></Mal>
   </>
   const G = GERDIR[gerd], D = LIDIR[gerd]
   const sex = <>
     <div className="valkostir i-rod">{(Object.keys(GERDIR) as Gerd[]).map((k) => <button key={k} type="button" aria-pressed={gerd === k} onClick={() => setGerd(k)}>{GERDIR[k].n}</button>)}</div>
     <h2>{laest >= 0 ? 'Læst' : G.asar}</h2>
-    <p className="meginmal lagmark">{G.t} <H b={G.b} /></p>
+    <Mal className="meginmal lagmark">{G.t} <H b={G.b} /></Mal>
     {[0, 1, 2].map((i) => {
       const [a, b] = D.bil[i], las = !a && !b
       return <div className="styrkur" key={gerd + i}><label><span style={{ color: las ? undefined : ASLITIR[i], opacity: las ? 0.6 : 1 }}>{G.ny[i]}{las ? ' (læst)' : ''}</span><input type="range" min={!las && !a ? 0 : -100} max={!las && !b ? 0 : 100} value={v[i]} style={{ accentColor: las ? '#b9a5a5' : ASLITIR[i], opacity: las ? 0.45 : 1 }} onChange={(x) => { setV(v.map((y, j) => (j === i ? +x.target.value : y)) as P3); if (las) setLaest(i) }} /></label></div>
     })}
     {G.saman && <div className="takkar"><button type="button" onClick={() => setV(G.saman!.map((x) => x * 100) as P3)}>Á móti fingrunum</button><button type="button" onClick={() => setV([0, 0, 0])}>Til baka</button></div>}
-    <p className="smatt">Bláu fletirnir eru þar sem liðbrjósk mætist. Hnéð er blanda, hjöruliður sem snýst líka svolítið. <H b="Gr 20" /></p>
+    <Mal className="smatt">Bláu fletirnir eru þar sem liðbrjósk mætist. Hnéð er blanda, hjöruliður sem snýst líka svolítið. <H b="Gr 20" /></Mal>
   </>
   const hr = HREYF[h], syn = mark && nadi ? mark : null, nafn = Math.abs(hv) < 6 ? hr.n : hv > 0 ? hr.b : hr.a, einhlida = h === 0 && (l === 'olnbogi' || l === 'hne'), velta = h === 3
   const hreyf = <>
     <h2>{syn ? `${syn.v > 0 ? HREYF[syn.h].b : HREYF[syn.h].a}: ${LN[syn.l].toLowerCase()}` : mark ? 'Náðu skugganum' : nafn}</h2>
-    <p className="meginmal lagmark">{mark && !nadi ? <>Veldu hreyfingu og lið og dragðu þar til beinin falla ofan í bláa skuggann.</> : <>{HREYF[syn ? syn.h : h].t} <H b={HREYF[syn ? syn.h : h].h} /></>}</p>
+    <Mal className="meginmal lagmark">{mark && !nadi ? <>Veldu hreyfingu og lið og dragðu þar til beinin falla ofan í bláa skuggann.</> : <>{HREYF[syn ? syn.h : h].t} <H b={HREYF[syn ? syn.h : h].h} /></>}</Mal>
     <div className="valkostir i-rod">{HREYF.map((x, i) => <button key={i} type="button" aria-pressed={h === i} onClick={() => { setH(i); setHv(0); if (!x.lidir.includes(l)) setL(x.lidir[0]) }}>{x.n}</button>)}</div>
     {hr.lidir.length > 1 && <div className="valkostir i-rod">{hr.lidir.map((x) => <button key={x} type="button" aria-pressed={l === x} onClick={() => { setL(x); setHv(0) }}>{LN[x]}</button>)}</div>}
     <div className="styrkur"><label>{einhlida ? 'Rétt – beygt' : velta ? 'Lófi aftur – lófi fram' : `${hr.a} – ${hr.b.toLowerCase()}`}<input type="range" min={einhlida ? 0 : -100} max={velta ? 0 : 100} value={hv} onChange={(x) => setHv(+x.target.value)} /></label></div>
     <div className="takkar"><button type="button" className="adal" onClick={nyrSkuggi}>{mark ? (nadi ? 'Næsti skuggi' : 'Annan skugga') : 'Elta skuggann'}</button>{mark && <button type="button" onClick={() => { setMark(null); setNadi(false) }}>Hætta</button>}</div>
-    <p className="smatt">{mark ? `Skuggar sem þú hefur náð: ${stig}` : 'Glæra platan er flöturinn sem hreyfingin liggur í. Vinstri hliðin hreyfist.'}</p>
+    <Mal className="smatt">{mark ? `Skuggar sem þú hefur náð: ${stig}` : 'Glæra platan er flöturinn sem hreyfingin liggur í. Vinstri hliðin hreyfist.'}</Mal>
   </>
   const sina = <>
     <h2>{!bond ? 'Sinin strekkist eins og bogastrengur' : bolga ? 'Fingurinn smellur' : tog > 40 ? 'Sinin fylgir beinunum' : 'Sin í slíðri'}</h2>
-    <p className="meginmal lagmark">{!bond ? <>Án hringbandanna fer sinin stystu leið. Sama tog beygir fingurinn þá miklu minna. <H b="Gr 801" /></>
+    <Mal className="meginmal lagmark">{!bond ? <>Án hringbandanna fer sinin stystu leið. Sama tog beygir fingurinn þá miklu minna. <H b="Gr 801" /></>
       : bolga ? <>Þegar slíðrið bólgnar og þrengist festist sinin við bandið. Hún losnar svo með smelli. Þetta er kallað gikkfingur. <H b="Gr 802" /></>
-        : <>Vöðvarnir sem beygja fingurinn eru í framhandleggnum. Löng sin liggur um göng úr hringböndum og slíður með vökva minnkar núninginn. <H b="Gr 18, 801" /></>}</p>
+        : <>Vöðvarnir sem beygja fingurinn eru í framhandleggnum. Löng sin liggur um göng úr hringböndum og slíður með vökva minnkar núninginn. <H b="Gr 18, 801" /></>}</Mal>
     <div className="styrkur"><label>Toga í sinina<input type="range" min={0} max={100} value={tog} onChange={(x) => setTog(+x.target.value)} /></label></div>
     <div className="takkar"><button type="button" aria-pressed={!bond} onClick={() => { setBond(!bond); setBolga(false) }}>Klippa hringböndin</button><button type="button" aria-pressed={bolga} onClick={() => { setBolga(!bolga); setBond(true) }}>Bólga í slíðrinu</button></div>
     <Stika n="Fingur beygður" v={SI.beygt} l="#ffc45a" /><Stika n="Sinin skagar út" v={SI.skagar / 30} l="#ff7a4a" />
     <ul className="lykill i-rod"><li><i style={{ background: '#d8c69c' }} />Sin</li><li><i style={{ background: '#d98a6a' }} />Hringband</li><li><i style={{ background: '#4fa8e0' }} />Slíður með vökva</li></ul>
-    <p className="smatt">Slímbelgir gera svipað gagn annars staðar. Þeir eru litlir vökvapúðar milli sinar og beins eða húðar og beins. <H b="Gr 18; 161" /></p>
+    <Mal className="smatt">Slímbelgir gera svipað gagn annars staðar. Þeir eru litlir vökvapúðar milli sinar og beins eða húðar og beins. <H b="Gr 18; 161" /></Mal>
   </>
   const LY: Record<Ham, string> = { thrir: 'Höfuðkúpa, hryggjarliðir og olnbogi undir sama krafti', svampur: 'Þversnið af lið þar sem brjósk þjappast saman', sex: `${G.n} með hreyfiásum`, hreyf: 'Beinagrind sem hreyfir vinstri handlegg og fótlegg', sina: 'Fingur með beygisin í slíðri' }
   return (

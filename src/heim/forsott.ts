@@ -5,6 +5,8 @@ type Kafli = () => Promise<{ default: ComponentType<{ heim: () => void }> }>
 export const SAEKJA: Record<string, Kafli> = {
   bris: () => import('../bris/Brisid'),
   lifur: () => import('../lifur/Lifur'),
+  magi: () => import('../magi/Maginn'),
+  tharmar: () => import('../tharmar/Tharmarnir'),
   hjarta: () => import('../hjarta/Hjarta'),
   blodras: () => import('../blodras/Blodras'),
   himna: () => import('../fruman/Himna'),
@@ -21,6 +23,7 @@ export const SAEKJA: Record<string, Kafli> = {
   heili: () => import('../heili/Heili'),
   blodid: () => import('../blodid/Blodid'),
   liffaerin: () => import('../liffaerin/Liffaerin'),
+  ofnaemi: () => import('../ofnaemi/Ofnaemi'),
   sjukdomar: () => import('../sjukdomar/Sjukdomar'),
   heilkenni: () => import('../heilkenni/Heilkenni'),
   lyf: () => import('../lyfin/Lyfin'),
@@ -41,18 +44,20 @@ export const SAEKJA: Record<string, Kafli> = {
   'stod-samdrattur': () => import('../stodkerfi/samdrattur/Samdrattur'),
   'stod-kraftur': () => import('../stodkerfi/kraftur/Kraftur'),
   'stod-orka': () => import('../stodkerfi/orka/Orka'),
+  'stod-sjukdomar': () => import('../stodkerfi/bregst/Bregst'),
 }
 /** Líkönin sem fyrsti flipi hvers kafla notar. */
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']
 const LIKON: Record<string, string[]> = {
   grunnur: [...LIK, 'vefjakubbar', 'hud', 'blodfrumur', 'taug'], liffaerin: LIK, jafnvaegi: LIK, upprifjun: LIK, hjarta: ['hjarta'], blodras: ['likami', 'liffaeri', 'aedar'], blodid: ['blodfrumur'], hudin: ['hud'], sogaedar: ['sjuk', 'eitill'], ondun: ['loft', 'ondun'], taugar: ['taug'], heili: ['heili'], heilkenni: ['heili'],
-  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], fruman: ['fruma'], vefir: ['vefjakubbar'],
+  melting: ['likami', 'liffaeri', 'aedar', 'atlas'], aexlun: ['kven', 'aexlun'], bris: ['bris', 'liffaeri', 'likami'], lifur: ['lifur', 'lifrarfrumur'], magi: ['atlas', 'likami', 'heili', 'ondun', 'stod-heim', 'mark-omeprazol'], tharmar: ['likami', 'tharmar'], kirtlar: ['likami', 'liffaeri', 'aedar', 'kirtlar', 'kona', 'vefir'], ensim: ['protein'], varnir: ['protein'], sjukdomar: ['sjuk'], ofnaemi: ['ofnaemi', 'sjuk', 'vefjakubbar'], fruman: ['fruma'], vefir: ['vefjakubbar'],
   'stod-kraftur': ['stod-armur'],
   'stod-beinvefur': ['stod-bein'],
   'stod-beinvoxtur': ['stod-bein'],
   'stod-beinagrind': ['stod-heim', 'stod-hryggur'],
   'stod-lidir': ['stod-kupa', 'stod-hryggur', 'stod-hond'],
   'stod-alag': ['stod-hond', 'stod-hryggur', 'stod-leggur', 'stod-oxl'],
+  'stod-sjukdomar': ['stod-hryggur', 'stod-kupa'],
 }
 const buid = new Set<string>()
 /** Líkaminn á Stoðkerfisflipanum. */

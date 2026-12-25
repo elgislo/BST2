@@ -21,9 +21,9 @@ const STIG = [
   { w: 0.26, f: 0.9, k: 1, merki: 'Tapið hægir á sér' },
 ]
 /** Skurðefni úr Stoðkerfinu sem hættir neðan við gefna hæð svo leggurinn sjáist ekki undir beinfletinum. */
-function klippt(m: THREE.MeshPhysicalMaterial, y: number) {
+export function klippt(m: THREE.MeshPhysicalMaterial, y: number) {
   const f = m.onBeforeCompile
-  m.customProgramCacheKey = () => 'beinskurdur-klippt'
+  m.customProgramCacheKey = () => 'beinskurdur-klippt' + y
   m.onBeforeCompile = (s, r) => { f.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('nCap=false;', `if(nO.y<${y.toFixed(2)})discard;nCap=false;`) }
   return m
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { H } from '../components/Smatt'
+import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import { Prof, type Spurn } from '../svid/Prof'
@@ -126,31 +127,31 @@ export default function Frumuskipting({ heim }: { heim: () => void }) {
 
   const svarad = q.svar >= 0
   const blad = ham === 'mitosa' ? (
-    <><h2>{fm.t}</h2><p className="meginmal">{fm.x} <H b="Al 620–625" /></p>
-      <p className="smatt">Hér eru teiknaðir fjórir litningar svo hægt sé að fylgja þeim. Líkamsfrumur manna hafa 46. <H b="Al 180" /></p></>
+    <><h2>{fm.t}</h2><Mal>{fm.x} <H b="Al 620–625" /></Mal>
+      <Mal className="smatt">Hér eru teiknaðir fjórir litningar svo hægt sé að fylgja þeim. Líkamsfrumur manna hafa 46. <H b="Al 180" /></Mal></>
   ) : ham === 'meiosa' ? (
     <><div className="valkostir i-rod" role="group" aria-label="Kynfrumur"><button type="button" aria-pressed={!egg} onClick={() => { mei.egg = false; setEgg(false) }}>Sáðfrumur</button><button type="button" aria-pressed={egg} onClick={() => { mei.egg = true; setEgg(true) }}>Eggfruma</button></div>
-      <h2>{f.t}</h2><p className="meginmal">{f.x} <H b={f.b} /></p>{egg && EGG[i] && <p className="meginmal">{EGG[i]} <H b="Gu 989, 1003" /></p>}
-      <p className="smatt">Rautt og appelsínugult er frá móður, blátt og grænt frá föður. Fjórir litningar eru teiknaðir í stað 46.</p></>
+      <h2>{f.t}</h2><Mal>{f.x} <H b={f.b} /></Mal>{egg && EGG[i] && <Mal>{EGG[i]} <H b="Gu 989, 1003" /></Mal>}
+      <Mal className="smatt">Rautt og appelsínugult er frá móður, blátt og grænt frá föður. Fjórir litningar eru teiknaðir í stað 46.</Mal></>
   ) : ham === 'kyn' ? (
     p <= VIDMID + 0.005 ? (
       <><p className="talning">{fundnar.length} af 16 gerðum fundnar</p><h2>Raðaðu litningunum</h2>
-        <p className="meginmal">Smelltu á par til að snúa því. Tilviljun ræður hvor litningurinn snýr hvert í raun. <H r={['pajpach']} /></p>
+        <Mal>Smelltu á par til að snúa því. Tilviljun ræður hvor litningurinn snýr hvert í raun. <H r={['pajpach']} /></Mal>
         <div className="takkar"><button type="button" aria-pressed={val.vixl[0]} onClick={() => setja({ ...val, vixl: [!val.vixl[0], val.vixl[1]] })}>Víxla langa parinu</button><button type="button" aria-pressed={val.vixl[1]} onClick={() => setja({ ...val, vixl: [val.vixl[0], !val.vixl[1]] })}>Víxla stutta parinu</button></div>
         <div className="takkar"><button type="button" className="adal" onClick={() => spila(true)}>Skipta frumunni</button></div>
         {fundnar.length > 0 && <div className="kynfrumur sma">{fundnar.map((g) => <Kyn key={g} g={[...g].map(Number)} staerd={30} />)}</div>}</>
-    ) : !buid ? <><p className="talning">Fruman skiptist</p><h2>{f.t}</h2><p className="meginmal">{f.x} <H b={f.b} /></p></> : ok && valin ? (
-      <><h2>Okfruma, 2n</h2><div className="kynfrumur"><Kyn g={valin} hinn={ok} staerd={110} /></div><p className="meginmal">Kjarnarnir renna saman. Litningarnir eru aftur í pörum, einn frá hvoru foreldri. Hjá manni eru þeir 46. <H b="Al 180, 647" /></p><div className="takkar"><button type="button" className="adal" onClick={() => nyKyn()}>Ný skipting</button></div></>
+    ) : !buid ? <><p className="talning">Fruman skiptist</p><h2>{f.t}</h2><Mal>{f.x} <H b={f.b} /></Mal></> : ok && valin ? (
+      <><h2>Okfruma, 2n</h2><div className="kynfrumur"><Kyn g={valin} hinn={ok} staerd={110} /></div><Mal>Kjarnarnir renna saman. Litningarnir eru aftur í pörum, einn frá hvoru foreldri. Hjá manni eru þeir 46. <H b="Al 180, 647" /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => nyKyn()}>Ný skipting</button></div></>
     ) : (
       <><p className="talning">{fundnar.length} af 16 gerðum fundnar</p><h2>{val.vixl[0] || val.vixl[1] ? 'Fjórar kynfrumur' : 'Tvær gerðir, tvær af hvorri'}</h2>
         <div className="kynfrumur">{nu.map((g, j) => <button key={j} type="button" aria-label={`Kynfruma ${j + 1}`} aria-pressed={valin === g} onClick={() => setValin(g)}><Kyn g={g} staerd={52} /></button>)}</div>
-        <p className="meginmal">{val.vixl[0] || val.vixl[1] ? 'Víxlunin bjó til nýjar genasamsetningar sem hvorki móðirin né faðirinn hafði.' : 'Án víxlunar eru aðeins fjórar gerðir mögulegar með tveimur pörum. Prófaðu að víxla.'} <H b="Al 650, 652" /></p>
+        <Mal>{val.vixl[0] || val.vixl[1] ? 'Víxlunin bjó til nýjar genasamsetningar sem hvorki móðirin né faðirinn hafði.' : 'Án víxlunar eru aðeins fjórar gerðir mögulegar með tveimur pörum. Prófaðu að víxla.'} <H b="Al 650, 652" /></Mal>
         <div className="takkar"><button type="button" className="adal" onClick={() => nyKyn()}>Ný skipting</button><button type="button" disabled={!valin} onClick={() => setOk([0, 1].flatMap(() => { const a = +(Math.random() < 0.5); return [a, Math.random() < 0.5 ? a : 1 - a] }))}>{valin ? 'Frjóvga þessa' : 'Veldu eina til að frjóvga'}</button></div></>
     )
   ) : ham === 'saman' ? (
     <><h2>Hvað er ólíkt?</h2><table className="berasaman"><thead><tr><th /><th>Mítósa</th><th>Meiósa</th></tr></thead><tbody>
       {[['Hvar', 'líkamsfrumur', 'kynkirtlar'], ['Skiptingar', '1', '2'], ['Pörun og víxlun', 'nei', 'já'], ['Frumur', '2', '4'], ['Litningar', '46, 2n', '23, n'], ['Erfðaefni', 'eins', 'ólíkt']].map((r) => <tr key={r[0]}><th>{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}
-    </tbody></table><p className="smatt">Dragðu stikuna og berðu saman. <H b="Al 622, 650, 651" /></p></>
+    </tbody></table><Mal className="smatt">Dragðu stikuna og berðu saman. <H b="Al 622, 650, 651" /></Mal></>
   ) : (
     <>
       <div className="valkostir i-rod" role="group" aria-label="Prófgerð">
@@ -162,7 +163,7 @@ export default function Frumuskipting({ heim }: { heim: () => void }) {
       ) : (
         <><p className="talning">{q.rett} af {q.alls} rétt</p><h2>Hvaða fasi er þetta?</h2>
           <div className="valkostir">{MIT_FASAR.slice(0, 5).map((k, j) => <button key={k.t} type="button" disabled={svarad} className={svarad && j === im ? 'svar-rett' : q.svar === j ? 'svar-rangt' : ''} onClick={() => setQ({ rett: q.rett + (j === im ? 1 : 0), alls: q.alls + 1, svar: j })}>{k.t}</button>)}</div>
-          {svarad && <><p className="meginmal">{fm.x} <H b="Al 622, 623" /></p><div className="takkar"><button type="button" className="adal" onClick={() => { nyrMitFasi(); setPm(timi.p); setQ({ ...q, svar: -1 }) }}>Næsta</button></div></>}</>
+          {svarad && <><Mal>{fm.x} <H b="Al 622, 623" /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { nyrMitFasi(); setPm(timi.p); setQ({ ...q, svar: -1 }) }}>Næsta</button></div></>}</>
       )}
     </>
   )
