@@ -70,7 +70,7 @@ export function Leit({ virk, onVelja, rangt }: S & { onVelja: (i: number) => voi
 
 // 4. Sýnifruman og T-frumurnar
 const KLONT: [number, number][] = [[1.4, -1.35], [3.1, -0.85], [2.6, -2.75], [4.3, -2.3]]
-export function Nornaveidar({ virk }: S) {
+export function Eftirlystur({ virk }: S) {
   return <><Fig f={(g, s) => { const t = tt(4), b = Math.sin(mjuk(1, 1.6, t) * 3.14); g.scale.set(1 + b * 0.18, 1 - b * 0.12, 1); g.rotation.z = Math.sin(s * 1.6) * 0.03 }} position={[-1.9, -0.3, 0]}><Synifruma />
       <Fig f={(g) => { const u = inn(tt(4), 1.8); g.scale.set(1, u, 1); g.visible = u > 0.01 }} position={[-0.6, 1.15, 0]}><mesh geometry={KUBBUR} material={toon(LJOS)} position={[0, 0.25, 0]} scale={[0.07, 0.6, 0.07]} /><Lykill position={[0, 1.15, 0]} rotation-z={Math.PI} scale={0.95} /></Fig></Fig>
     <Fig f={(g) => { const u = mjuk(0, 1.1, T.k === 4 ? T.t : 99); g.visible = u < 1; g.position.set(L(4, -0.9, u), L(1.6, -0.4, u), 0.6); g.scale.setScalar(0.5 * (1 - u * 0.7)) }}><Veira svip={() => eftir(tt(4), [[0, 'glott'], [0.45, 'hraedd']])} /></Fig>
@@ -79,7 +79,7 @@ export function Nornaveidar({ virk }: S) {
       const t = tt(4), u = mjuk(2.7, 3.5, t), s0 = i > 1 ? 5.2 : 4.3, v = i ? mjuk(s0, s0 + 0.8, t) : 1, f = KLONT[i === 3 ? 1 : 0]
       g.visible = i === 0 ? u > 0 : v > 0; g.position.set(i ? L(f[0], x, v) : L(6.5, x, u), (i ? L(f[1], y, v) : y) + Math.sin(s * 5 + i) * 0.05, 0.4 + i * 0.12 - 1.1 * (1 - v)); g.scale.setScalar(0.56 * (i ? L(0.6, 1, v) : 1))
     }}><Tfruma g="drap" svip={(): Dsvip => { const t = tt(4); return (t > 4.2 && t < 5) || (t > 5.2 && t < 5.9) ? 'oskur' : t > 5.9 && t < 7.5 ? 'glott' : t < 3.6 ? 'leitar' : 'venju' }} /></Fig>)}
-    {virk && <><Tal k={4} x="WITCH HUNT!" fra={2} til={T.film ? 4.7 : 7} p={[-3.1, 2.5, 0]} /><Tal k={4} x="Bútur af sýklinum" fl="x" fra={SMATT() ? 7 : 2} p={[-0.6, 3, 0]} /><Tal k={4} x="Sýnifruma" fl="x" til={T.film ? 4.4 : 1e9} p={[-1.9, -1.9, 0]} /><Tal k={4} x="Klónar sig" fl="x" fra={5} p={[2.9, -3.55, 0]} /></>}</>
+    {virk && <><Tal k={4} x="EFTIRLÝSTUR!" fra={2} til={T.film ? 4.7 : 7} p={[-3.1, 2.5, 0]} /><Tal k={4} x="Bútur af sýklinum" fl="x" fra={SMATT() ? 7 : 2} p={[-0.6, 3, 0]} /><Tal k={4} x="Sýnifruma" fl="x" til={T.film ? 4.4 : 1e9} p={[-1.9, -1.9, 0]} /><Tal k={4} x="Klónar sig" fl="x" fra={5} p={[2.9, -3.55, 0]} /></>}</>
 }
 
 // 5. Skipunin og klónun B-frumunnar
@@ -123,7 +123,10 @@ export function Plasma({ virk }: S) {
       const u = (s * 0.11 + i / N) % 1, f = slembi(i) * 0.16 + 0.08, h = i % 2 ? 1 : -1
       g.visible = tt(6) > (T.film ? 0.8 + u * 3 : 1.8 + u * 6)
       if (iAed()) { const q = (s * 0.05 + i / N) % 1, p = AED.getPoint(q), a = i * 2.4; g.position.set(p.x, p.y + Math.sin(a) * 0.32, -1 + Math.cos(a) * 0.32); g.scale.setScalar(0.17 * sest(q)); g.rotation.set(0, -1.25, s * (slembi(i, 3) - 0.5) * 2 + i); return }
-      if (u < 0.25) { const v = u / 0.25, e = AED.getPoint(f); g.position.set(L(h, e.x, v), L(0, e.y, v * v), 0.7) } else { const p = AED.getPoint(L(f, 1, (u - 0.25) / 0.75)); g.position.set(p.x, p.y + (slembi(i, 2) - 0.5) * 0.55, 0.3) }
+      if (u < 0.25) { // Skýst út úr handarkrikanum og sveigir niður í sogæðina
+        const v = u / 0.25, e = AED.getPoint(f), w = 1 - v; g.position.set(w * w * h * 1.32 + 2 * v * w * h * 2.1 + v * v * e.x, w * w * 0.32 - 2 * v * w * 1.5 + v * v * e.y, L(0, 0.7, Math.min(1, v * 2)))
+        g.scale.setScalar(0.2 * mjuk(0, 0.12, v) + 0.0001); g.rotation.set(0, 0, s * (slembi(i, 3) - 0.5) * 2 + i); return
+      } else { const p = AED.getPoint(L(f, 1, (u - 0.25) / 0.75)); g.position.set(p.x, p.y + (slembi(i, 2) - 0.5) * 0.55, 0.3) }
       g.scale.setScalar(0.2); g.rotation.set(0, 0, s * (slembi(i, 3) - 0.5) * 2 + i)
     }}><Motefni /></Fig>)}
     {Array.from({ length: 18 }, (_, i) => <Fig key={i} f={(g, s) => { const m = iAed() ? 18 : 7, q = 0.52 + ((s * 0.07 + i / m) % 1) * 0.48, p = AED.getPoint(q); g.visible = i < m; g.scale.setScalar(iAed() ? sest(q) : 1); if (iAed()) g.position.set(p.x, p.y + Math.sin(i * 1.7) * 0.36, -1 + Math.cos(i * 1.7) * 0.36); else g.position.set(p.x, p.y + (slembi(i, 5) - 0.5) * 0.6, 0); g.rotation.set(0.5, s + i, 0) }}><Hl g={KULA} c="#c22f35" scale={[0.17, 0.17, 0.07]} /></Fig>)}

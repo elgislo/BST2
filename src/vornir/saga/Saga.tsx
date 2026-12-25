@@ -7,7 +7,7 @@ import { Mal } from '../../components/Mal'
 import { Leiksvid } from '../../svid/Leiksvid'
 import { useFellt } from '../../svid/Blad'
 import { Klukkan, rauntimi } from '../../svid/hradi'
-import { Aftur, dagur, Drap, Leit, Mergur, Minni, Nornaveidar, Orvar, Plasma, rit, Skipun, Skolinn, STADIR, T, Taktur, Verkin, type Verk } from './Stodvar'
+import { Aftur, dagur, Drap, Leit, Mergur, Minni, Eftirlystur, Orvar, Plasma, rit, Skipun, Skolinn, STADIR, T, Taktur, Verkin, type Verk } from './Stodvar'
 import { Ljos, Penni } from './penni'
 import { Ferd, Umhverfi } from './Ferd'
 import { BLEK, LJOS } from './form'
@@ -20,7 +20,7 @@ const SKREF: Skref[] = [
   { t: 'Allt byrjar í beinmergnum', x: 'B- og T-frumur verða til í rauðum beinmerg. B-frumurnar þroskast þar áfram, en T-frumurnar fara ungar í hóstarkirtilinn.', b: '414; Gu 434, 435', d: 15 },
   { t: 'T-frumur fara í skóla', x: 'Hóstarkirtillinn er strangur skóli. Aðeins um 2% útskrifast og hinar deyja, þar á meðal þær sem ráðast á eigin líkama. Úr skólanum koma drápsfrumur, hjálparfrumur og nokkrar bælifrumur. Bælifrumur geta líka orðið til síðar, utan kirtilsins.', b: '409, 414; Gu 434; Ja 319, 335, 379', d: 14.5 },
   { t: 'Finndu réttu kórónuna', x: 'Kórónan er viðtaki B-frumunnar og hver fruma ber aðeins eina gerð. Appelsínugulu lyklarnir á sýklinum eru mótefnavakinn. Smelltu á B-frumuna sem passar.', b: 'Gu 435, 438; Ja 15', t2: 'Rétta fruman fundin', x2: 'B-fruman grípur sýkilinn sjálf, án þess að sýnifruma þurfi að sýna henni bút af honum. Hinar passa ekki og gera ekkert.', b2: 'Gu 440; Ja 18, 23', d: 14 },
-  { t: 'Nornaveiðar', x: 'Sýnifruma étur sýkilinn og flaggar bút af honum í eitlinum. T-frumur sjá ekki heilan sýkil, aðeins svona búta. Þær sem eru með viðtaka sem passar við bútinn klóna sig. Kórónan er eins teiknuð á T- og B-frumum hér, en þær þekkja oft ólíka hluta af sama sýkli.', b: '417, 418; Gu 440; Ja 18, 23, 155', d: 15 },
+  { t: 'Sýkillinn eftirlýstur', x: 'Sýnifruma étur sýkilinn og flaggar bút af honum í eitlinum. T-frumur sjá ekki heilan sýkil, aðeins svona búta. Þær sem eru með viðtaka sem passar við bútinn klóna sig. Kórónan er eins teiknuð á T- og B-frumum hér, en þær þekkja oft ólíka hluta af sama sýkli.', b: '417, 418; Gu 440; Ja 18, 23, 155', d: 15 },
   { t: 'B-fruman bíður eftir skipun', x: 'Rétta B-fruman er búin að grípa sýkilinn, en flestar B-frumur þurfa líka hjálp frá T-hjálparfrumu sem þekkir sama sýkil.', b: '420; Ja 18, 20, 402', hn: 'Kalla á hjálparfrumuna', t2: 'B-fruman klónar sig', x2: 'Skipunin er komin. Ein fruma getur orðið að um 1000 afkomendum á fáum dögum og þeir þekkja allir sama sýkilinn.', b2: 'Ja 23, 400', d: 14.5 },
   { t: 'Plasmafruman hnyklar vöðvana', x: 'Mörg afkvæmin verða plasmafrumur. Hver þeirra dælir út um 2000 mótefnum á sekúndu. Mótefnin eru sama kórónan, bara laus, og fara með sogæðum út í blóðið.', b: '420; Gu 437; Ja 15, 23', d: 15.5 },
   { t: 'Mótefnin á veiðum', x: '', b: '', d: 16.5 },
@@ -95,7 +95,7 @@ export default function Saga({ heim, flipar }: { heim: () => void; flipar?: { ti
   const velja = (i: number) => { if (k !== 3 || gert) return; if (i === 1) gera(); else setRangt(i) }
   const rod = leid ? LEIDIR[leid].s : [], s = an && k === 5 ? AN : SKREF[k], seinna = gert && !!s.t2, sidast = i === rod.length - 1, bidur = (!!s.hn || k === 3) && !gert
   const stodvar = [
-    <Mergur virk={k === 1} />, <Skolinn virk={k === 2} />, <Leit virk={k === 3} rangt={rangt} onVelja={velja} />, <Nornaveidar virk={k === 4} />, <Skipun virk={k === 5} an={an && k === 5} />,
+    <Mergur virk={k === 1} />, <Skolinn virk={k === 2} />, <Leit virk={k === 3} rangt={rangt} onVelja={velja} />, <Eftirlystur virk={k === 4} />, <Skipun virk={k === 5} an={an && k === 5} />,
     <Plasma virk={k === 6} />, <Verkin virk={k === 7} v={v} />, <Drap virk={k === 8} />, <Minni virk={k === 9} />, <Aftur virk={k === 10} />,
   ]
   const blad = <>
