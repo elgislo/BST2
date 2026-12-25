@@ -19,6 +19,6 @@ export interface Vara {
   /** Viðtaki vörunnar ef hann er annar en viðtaki efnisins. */
   mark?: MarkStill
 }
-export type Flokkur = 'orvandi' | 'roandi' | 'opioidar' | 'kannabis' | 'skynjun'
+export type Flokkur = 'orvandi' | 'roandi' | 'opioidar' | 'kannabis' | 'skynjun' | 'frammistada'
 export interface Efni { id: string; n: string; virkt: string; flokkur: Flokkur; /** Stutt lýsing í skápnum. */ lina: string; /** Önnur heiti sem leitin finnur. */ leit?: string; litur: string; vorur: Vara[]; mark?: MarkStill; /** Heiti staðanna þriggja á Líkamanum ef þau eru önnur en venjulega. */ stadir?: [string, string, string]; brautir?: Braut[]; spurn: Spurn[] }
 export const AN = 'Án efnis', VIMA = 'Í vímu', LANGT = 'Eftir langa notkun'

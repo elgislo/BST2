@@ -64,3 +64,6 @@ if vill('ghb'):
     HR = ('CL', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10'); A = [a for a in upp(lesa('opm_7eb2.pdb')) if not (a[1] == '2C0' and a[0] in HR)]
     A = [(a[0], a[1], a[2], a[3], 'O', *a[5:]) if a[1] == '2C0' and a[0] == 'N' else a for a in A]; print('GHB, 7 atóm:', [a[4] for a in A if a[1] == '2C0'])
     gera('ghb', [a for a in A if a[2] in 'CD' and (a[5] or a[1] == '2C0')], lambda a: a[1] == '2C0', hyrn=30000, fram=0.4, skali=0.8, fylgja=gprot(A, 'A', 'BY'))
+if vill('sterar'):
+    # Hormónabindihluti andrógenviðtaka úr mönnum með testósteróni, 2AM9.
+    A = [a for a in lesa('2AM9.pdb') if a[2] == 'A' and (a[5] or a[1] == 'TES')]; print('TES', sum(a[1] == 'TES' for a in A)); gera('sterar', A, lambda a: a[1] == 'TES', himna=False, skali=1.5, fram=0.4)

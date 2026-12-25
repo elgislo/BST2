@@ -19,9 +19,10 @@ import { SENUR_NIK } from './SenurNik'
 import { SENUR_OF } from './SenurOf'
 import { SENUR_OP } from './SenurOp'
 import { SENUR_RO } from './SenurRo'
+import { SENUR_ST } from './SenurSt'
 import { Skapur } from './Skapur'
 
-const SENUR = { ...SENUR_KOK, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF, ...SENUR_MD, ...SENUR_KAN, ...SENUR_OF, ...SENUR_KET, ...SENUR_GHB, ...SENUR_RO }
+const SENUR = { ...SENUR_KOK, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF, ...SENUR_MD, ...SENUR_KAN, ...SENUR_OF, ...SENUR_KET, ...SENUR_GHB, ...SENUR_RO, ...SENUR_ST }
 const HORN_MOT: Horn = { fra: [1.5, 2.4, 15], a: [0.2, 0.55, 0] }, HORN_FERJA: Horn = { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }, DOP = '#ff9ad0'
 const SPURN = EFNI.flatMap((e) => e.spurn)
 const LIKAMI = [['Líkaminn án efnisins', 'Smelltu á stað til að sjá hvernig hann vinnur þegar allt er eðlilegt.'], ['Efnið fer alls staðar', 'Merkin sýna hvað breytist. Smelltu á stað til að sjá af hverju.'], ['Skaðinn sem situr eftir', 'Þetta getur gerst eftir langvarandi neyslu. Smelltu á stað til að sjá af hverju.']]
