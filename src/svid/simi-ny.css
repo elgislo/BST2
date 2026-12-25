@@ -36,3 +36,8 @@
 .leiksvid.s-ny .s-leid .leidarkort { flex: 1; min-width: 0; padding-left: 0; }
 .leiksvid.s-ny .rit:not(.ha) { height: 58px; } .leiksvid.s-ny .rit:not(.ha, .skrubb) { height: 76px; }
 .leiksvid.s-ny .skyrkort { bottom: calc(var(--botn, 56px) + 8px); }
+
+/* Opið spjald: minni texti svo meira sjáist í einu, engar raðir út af skjánum og merki neðst þegar meira er fyrir neðan. */
+.leiksvid.s-ny .s-blad .meginmal:not(.smatt) { font-size: 16px; line-height: 1.42; } .leiksvid.s-ny .s-blad .meginmal.smatt { font-size: 14px; line-height: 1.4; }
+.leiksvid.s-ny .s-blad :is(.flipar, .valkostir.i-rod) { flex-wrap: wrap; justify-content: start; overflow: visible; margin: 0; padding: 0; gap: 6px; mask-image: none; } .leiksvid.s-ny .s-blad .aukaflokkar .valkostir.i-rod { flex-wrap: nowrap; }
+.leiksvid.s-ny .s-blad:not(.s-lina)[data-meira]::after { content: ''; position: sticky; z-index: 3; bottom: -14px; height: 40px; margin: -60px -16px -14px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23ffb7a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") center bottom 7px / 14px 9px no-repeat, linear-gradient(transparent, rgb(28,11,18) 62%); }

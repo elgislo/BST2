@@ -2,6 +2,7 @@ import { Blad, useSimavidmot } from '../svid/Blad'
 import { Kastljos } from '../svid/kastljos'
 import { Hledsla } from '../svid/Hledsla'
 import { Haus } from '../svid/Haus'
+import { Radval } from '../svid/Radval'
 import { Kaflaforsida, useKaflaforsida } from '../svid/Kaflaforsida'
 import { Hradastilling } from '../svid/hradi'
 import { SimaBlad, Simastillingar, useNytt, useSnerting } from '../svid/Simi'
@@ -214,6 +215,7 @@ export default function Hjarta({ heim }: { heim: () => void }) {
         {(ham === 'rafbod' || ham === 'hringur') && <Rit skrubba={ham === 'hringur'} />}
         {ham === 'flaedi' && !ny && !F.a && leidarkort}
         {ny && ham === 'flaedi' && (k >= 0 || flug) && <div className="s-leid"><button type="button" aria-label="Hætta að rekja leiðina" onClick={() => { setFlug(false); setValid(null); setK(-1) }}><span aria-hidden="true">×</span></button>{leidarkort}</div>}
+        {ny && <Radval />}
       </footer>
     </div>
   )

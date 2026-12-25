@@ -1,0 +1,15 @@
+/* Röð sem kemst ekki fyrir í síma verður að stiku með lista, sjá Radval.tsx. Falda röðin heldur breiddinni svo hægt sé að mæla hana. */
+.leiksvid .r-falin { visibility: hidden !important; height: 0 !important; min-height: 0; margin: 0 0 -6px !important; padding-top: 0 !important; padding-bottom: 0 !important; overflow: hidden !important; pointer-events: none !important; }
+.leiksvid .r-falin * { visibility: hidden !important; pointer-events: none !important; }
+.r-hysill { min-width: 0; padding: 0 10px; } .s-leid .r-hysill { flex: 1; padding: 0 10px 0 0; } .s-leid .r-falin { flex: 0 0 0 !important; }
+.botn:has(.r-listi) { z-index: 20; }
+.r-stika { position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; gap: 6px; }
+.leiksvid .r-stika > button { min-height: 46px; padding: 0; } .leiksvid .r-stika > .r-or { font-size: 26px; line-height: 1; padding-bottom: 4px; } .leiksvid .r-stika > .r-or:disabled { opacity: .3; }
+.leiksvid .r-stika > .r-nu { display: flex; align-items: center; justify-content: center; gap: 9px; padding: 0 14px; } .leiksvid .r-stika > .r-nu[aria-expanded='true'] { background: #fdeee9; color: #3a0f18; }
+.r-nu b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 16px/1.2 var(--titill); } .r-nu span { flex: none; font: 500 14px/1 var(--titill); color: #ffb7a6; font-variant-numeric: tabular-nums; } .r-nu[aria-expanded='true'] span { color: #7a4450; } .r-nu svg { flex: none; }
+.r-listi { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); box-sizing: border-box; max-height: calc(100dvh - 150px); padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border: 1px solid rgba(255,225,215,.22); border-radius: 18px; background: rgb(36,17,26); }
+.leiksvid .r-listi button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 11px; background: none; text-align: left; font: 500 16px/1.25 var(--titill); } .r-listi button span { flex: none; width: 18px; font-size: 14px; color: #c9a9a6; }
+.leiksvid .r-listi button[aria-current] { background: #fdeee9; color: #3a0f18; font-weight: 600; } .r-listi button[aria-current] span { color: #7a4450; }
+.r-listi h3 { margin: 0 0 6px 4px; font: 600 14px/1.2 var(--titill); color: #ffb7a6; } .r-hopar { padding: 14px 12px; } .r-hopar section + section { margin-top: 12px; } .r-hopar section > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.leiksvid .r-hopar button { width: auto; min-height: 40px; padding: 7px 13px; border: 1px solid rgba(255,225,215,.24); border-radius: 999px; font-size: 15px; }
+@media (max-height: 700px) { .leiksvid .r-listi button { min-height: 39px; padding: 6px 12px; } .r-hopar { padding: 10px; } .r-hopar section + section { margin-top: 7px; } .r-listi h3 { margin-bottom: 3px; } .r-hopar section > div { gap: 4px; } .leiksvid .r-hopar button { min-height: 34px; padding: 4px 11px; font-size: 14px; } }

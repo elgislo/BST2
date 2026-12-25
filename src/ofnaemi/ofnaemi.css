@@ -32,7 +32,7 @@
 @media (max-width: 760px) {
   .botn .samtafla { display: none; } .blad .samtafla { display: block; width: 100%; padding: 0; background: none; } .blad .samtafla table { font-size: 13px; } .samtafla thead td, .samtafla tbody th { width: 26%; } .samtafla td, .samtafla th { overflow-wrap: anywhere; hyphens: auto; } .samtafla th, .samtafla td { padding-right: 8px; }
   .leiksvid:has(.blad .samtafla) .blad { max-height: 46vh; }
-  .ofnkedja { width: 100%; box-sizing: border-box; justify-content: start; overflow-x: auto; padding: 0 16px; scrollbar-width: none; font-size: 13px; } .ofnkedja li { flex: none; padding: 7px 10px; } .ofnkedja li + li { margin-left: 12px; } .ofnkedja li + li::before { width: 12px; } .leiksvid:has(.ofnkedja) .blad { max-height: 44vh; }
+  .ofnkedja { width: 100%; box-sizing: border-box; justify-content: center; flex-wrap: wrap; row-gap: 6px; padding: 0 12px; font-size: 13px; } .ofnkedja li { flex: none; padding: 7px 10px; } .ofnkedja li + li { margin-left: 12px; } .ofnkedja li + li::before { width: 12px; } .leiksvid:has(.ofnkedja) .blad { max-height: 44vh; }
 }
 
 /* Hvar einkennin koma í hverju ofnæmi */

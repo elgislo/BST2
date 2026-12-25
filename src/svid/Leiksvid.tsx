@@ -9,6 +9,7 @@ import { Hradastilling, HR, Klukkan, rauntimi } from './hradi'
 import { autt, SimaBlad, Simastillingar, useNytt, useSnerting } from './Simi'
 import { Hledsla } from './Hledsla'
 import { Haus, Undirrod } from './Haus'
+import { Radval } from './Radval'
 import { Kaflaforsida, useKaflaforsida } from './Kaflaforsida'
 
 export type V3 = [number, number, number]
@@ -37,7 +38,7 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
       {F.a ? <Kaflaforsida hamir={hamir} velja={F.velja} ny={ny} /> : ny && simablad ? simablad : <Spjald lykill={lykill} prof={hamir.find(([h]) => h === ham)?.[1] === 'Prófa mig'}><Undirrod value={rod}>{blad}</Undirrod></Spjald>}
       <Kastljos lykill={`${ham} ${lykill}`} />
       {stillingar && !F.a && <aside className="stillingar">{stillingar}</aside>}
-      <footer className="botn">{!F.a && nidri}<div className="undirrod" ref={setRod} /></footer>
+      <footer className="botn">{!F.a && nidri}<div className="undirrod" ref={setRod} />{ny && <Radval />}</footer>
     </div>
   )
 }
