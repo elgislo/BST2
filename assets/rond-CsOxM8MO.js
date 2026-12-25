@@ -1,0 +1,6 @@
+import{Wt as e,vt as t}from"./index-e0G4ywml.js";function n(n,r=`#7a1622`,i=`#d79a94`,a={}){let o=new e({color:`#fff`,roughness:.52,clearcoat:.35,clearcoatRoughness:.4,envMapIntensity:.28,...a}),s={rB:{value:n},rD:{value:new t(r)},rL:{value:new t(i)},rV:{value:0}};return o.userData.u=s,o.customProgramCacheKey=()=>`rond`,o.onBeforeCompile=e=>{Object.assign(e.uniforms,s),e.vertexShader=e.vertexShader.replace(`#include <common>`,`#include <common>
+varying vec3 vR;`).replace(`#include <begin_vertex>`,`#include <begin_vertex>
+vR=position;`),e.fragmentShader=e.fragmentShader.replace(`#include <common>`,`#include <common>
+varying vec3 vR;uniform float rB,rV;uniform vec3 rD,rL;`).replace(`#include <color_fragment>`,`#include <color_fragment>
+{float w=.012*sin(vR.y*23.+vR.z*17.),q=abs(fract((vR.x+w)/rB)-.5),e=fwidth(vR.x/rB)*1.2+.02;float a=smoothstep(.27+e,.27-e,q),z=smoothstep(.47-e,.47,q);vec3 c=mix(rL,rD,a);c=mix(c,rD*.55,z*.7);diffuseColor.rgb=mix(c,mix(rL,rD,.55),smoothstep(.12,.45,e));diffuseColor.rgb*=1.+.35*rV;}`).replace(`#include <emissivemap_fragment>`,`#include <emissivemap_fragment>
+totalEmissiveRadiance+=vec3(.9,.22,.1)*rV*.22;`)},o}export{n as t};
