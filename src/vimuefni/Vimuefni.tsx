@@ -10,6 +10,7 @@ import { AN, LANGT, VIMA, type Efni } from './gerd'
 import { EFNI, hopar, lykill, SKREF } from './skra'
 import { SENUR_AF } from './SenurAf'
 import { SENUR_AMF } from './SenurAmf'
+import { SENUR_GHB } from './SenurGhb'
 import { SENUR_KAN } from './SenurKan'
 import { SENUR_KET } from './SenurKet'
 import { SENUR_KOK } from './SenurKok'
@@ -19,7 +20,7 @@ import { SENUR_OF } from './SenurOf'
 import { SENUR_OP } from './SenurOp'
 import { Skapur } from './Skapur'
 
-const SENUR = { ...SENUR_KOK, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF, ...SENUR_MD, ...SENUR_KAN, ...SENUR_OF, ...SENUR_KET }
+const SENUR = { ...SENUR_KOK, ...SENUR_NIK, ...SENUR_AF, ...SENUR_OP, ...SENUR_AMF, ...SENUR_MD, ...SENUR_KAN, ...SENUR_OF, ...SENUR_KET, ...SENUR_GHB }
 const HORN_MOT: Horn = { fra: [1.5, 2.4, 15], a: [0.2, 0.55, 0] }, HORN_FERJA: Horn = { fra: [1.6, 0.4, 13], a: [0.6, -0.5, 0] }, DOP = '#ff9ad0'
 const SPURN = EFNI.flatMap((e) => e.spurn)
 const LIKAMI = [['Líkaminn án efnisins', 'Smelltu á stað til að sjá hvernig hann vinnur þegar allt er eðlilegt.'], ['Efnið fer alls staðar', 'Merkin sýna hvað breytist. Smelltu á stað til að sjá af hverju.'], ['Skaðinn sem situr eftir', 'Þetta getur gerst eftir langvarandi neyslu. Smelltu á stað til að sjá af hverju.']]

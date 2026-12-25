@@ -3,6 +3,7 @@ import { AHRIF, FERDIR, LYFLITUR, VIRKTEFNI } from '../lyfin/gogn'
 import type { Efni, Flokkur } from './gerd'
 import { afengi } from './efni/afengi'
 import { amfetamin } from './efni/amfetamin'
+import { ghb } from './efni/ghb'
 import { kannabis } from './efni/kannabis'
 import { ketamin } from './efni/ketamin'
 import { kokain } from './efni/kokain'
@@ -11,7 +12,7 @@ import { nikotin } from './efni/nikotin'
 import { ofskynjun } from './efni/ofskynjun'
 import { opioidar } from './efni/opioidar'
 
-export const EFNI: Efni[] = [nikotin, afengi, kokain, amfetamin, mdma, opioidar, kannabis, ofskynjun, ketamin]
+export const EFNI: Efni[] = [nikotin, afengi, ghb, kokain, amfetamin, mdma, opioidar, kannabis, ofskynjun, ketamin]
 export const FLOKKAR: Record<Flokkur, string> = { orvandi: 'Örvandi', roandi: 'Róandi', opioidar: 'Ópíóíðar', kannabis: 'Kannabis', skynjun: 'Breyta skynjun' }
 export const lykill = (e: Efni, v: number, hluti = '') => `vima-${e.id}-${e.vorur[v].id}${hluti}`
 /** Heiti allra skrefa efnisins í réttri röð, líka þeirra sem aðeins ein vara á. */

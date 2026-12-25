@@ -25,7 +25,7 @@ function stofn() {
   const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), b = Math.exp(-(((y - 0.42) / 0.2) ** 2)); p.setXYZ(i, x * (1 + 0.12 * b), y, z * (z > 0 ? 1 + 0.35 * b : 0.8)) }
   g.computeVertexNormals(); return g
 }
-function Ondun({ st }: { st: number }) {
+export function Ondun({ st, efni = OPI }: { st: number; efni?: string }) {
   const mjor = useMjor(), v = useVaegi(st), { scene } = useLikanskra('./models/ondun.glb'), fasi = useRef(0), S = useRef(0)
   const g = useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene])
   const heili = useMemo(stofn, []), taugar = useMemo(() => TAUG.map((c) => new THREE.TubeGeometry(c, 90, 0.026, 8)), [])
@@ -51,8 +51,8 @@ function Ondun({ st }: { st: number }) {
       {taugar.map((t, i) => <mesh key={i} geometry={t} raycast={() => null}><meshPhysicalMaterial color="#e8d08a" roughness={0.45} envMapIntensity={0.3} /></mesh>)}
       {/* Boð niður þindartaugarnar í upphafi hvers andardráttar. */}
       <Agnir n={16} litur="#fff0a0" ljos={1.1} r={0.06} f={(i, _t, o) => { const f = fasi.current % 1, u = (f - (i >> 1) * 0.022) / 0.2; if (u < 0 || u > 1 || slembi(i, 4) > dypt() * 1.1) return false; TAUG[i % 2].getPoint(u, o.position) }} />
-      {/* Ópíóíðinn á öndunarstöðinni. */}
-      <Agnir n={18} litur={OPI} ljos={0.5} r={0.045} f={(i, t, o) => { const w = W(), m = w[1] * 0.4 + w[2]; if (slembi(i, 5) > m) return false; const a = i * 2.4 + 0.2 * t, r = 0.17 + 0.05 * Math.sin(t + i); o.position.set(Math.cos(a) * r, 6.72 + Math.sin(a) * r, 0.02 + 0.08 * slembi(i, 6)) }} />
+      {/* Efnið á öndunarstöðinni. */}
+      <Agnir n={18} litur={efni} ljos={0.5} r={0.045} f={(i, t, o) => { const w = W(), m = w[1] * 0.4 + w[2]; if (slembi(i, 5) > m) return false; const a = i * 2.4 + 0.2 * t, r = 0.17 + 0.05 * Math.sin(t + i); o.position.set(Math.cos(a) * r, 6.72 + Math.sin(a) * r, 0.02 + 0.08 * slembi(i, 6)) }} />
       {/* Koltvísýringur safnast upp þegar ekki er andað frá sér. */}
       <Agnir n={90} litur={CO2} ljos={0.35} r={0.045} f={(i, t, o) => { const w = W(), m = 0.12 * w[0] + 0.45 * w[1] + w[2]; if (slembi(i, 7) > m) return false; const h = i % 2 ? 1 : -1; o.position.set(h * (0.3 + 0.75 * slembi(i, 8)), 3.1 + 1.6 * slembi(i, 9) + 0.05 * Math.sin(t + i), 0.95 + 0.25 * slembi(i, 10) + 0.04 * Math.cos(t * 1.3 + i)) }} />
       {/* Öndunarferillinn: síðustu andardrættir sem lína. */}

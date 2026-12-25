@@ -58,3 +58,9 @@ if vill('ketamin'):
     # NMDA-viðtaki (GluN1-GluN2A) úr mönnum með S-ketamíni, 7EU7. Lega í himnu úr OPM. Ketamín situr inni í göngunum.
     A = upp(lesa('opm_7eu7.pdb')); print('JC9', sum(a[1] == 'JC9' for a in A), X([a for a in A if a[1] == 'JC9']).mean(0), X(A).min(0), X(A).max(0))
     gera('ketamin', [a for a in A if a[5] or a[1] == 'JC9'], lambda a: a[1] == 'JC9', hyrn=36000, fram=0.4, auka=0, skali=0.8)
+if vill('ghb'):
+    # GABA-B-viðtaki úr mönnum með G-próteini, 7EB2. Lega í himnu úr OPM. Engin mæling er til af viðtakanum með GHB sjálfu.
+    # Baklófen situr í vasanum. Það er sama kolefniskeðja og GHB að viðbættum klórfenýlhring. Hringurinn er tekinn burt og amínhópnum skipt út fyrir hýdroxýl. Eftir stendur GHB á mælda staðnum.
+    HR = ('CL', 'C5', 'C6', 'C7', 'C8', 'C9', 'C10'); A = [a for a in upp(lesa('opm_7eb2.pdb')) if not (a[1] == '2C0' and a[0] in HR)]
+    A = [(a[0], a[1], a[2], a[3], 'O', *a[5:]) if a[1] == '2C0' and a[0] == 'N' else a for a in A]; print('GHB, 7 atóm:', [a[4] for a in A if a[1] == '2C0'])
+    gera('ghb', [a for a in A if a[2] in 'CD' and (a[5] or a[1] == '2C0')], lambda a: a[1] == '2C0', hyrn=30000, fram=0.4, skali=0.8, fylgja=gprot(A, 'A', 'BY'))
