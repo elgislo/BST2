@@ -1,6 +1,7 @@
 import { bida } from '../svid/hradi'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
+import { Skyrt } from '../components/Skyrt'
 import { Leiksvid, Strigi, type Horn, type V3 } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
@@ -16,7 +17,7 @@ const LEIDIR: Record<Leid, { n: string; s: Skref[] }> = {
     { id: 'rof', t: 'Húðin rofnar', x: 'Húð og slímhimnur eru fyrsta varnarlínan og halda sýklum utan við vefina. Þegar húðin rofnar komast bakteríur inn og ræsa meðfædda ónæmiskerfið strax.', b: 'Ja 5' },
     { id: 'bolga', t: 'Bólga', x: 'Stórætur og mastfrumur losa boðefni og histamín sem víkka æðar og gera þær lekari. Meira blóð og vökvi streyma í vefinn, svo svæðið roðnar, hitnar, bólgnar og verkjar.', b: 'Gu 443; Ja 10' },
     { id: 'dauf', t: 'Daufkyrningar koma fyrstir', x: 'Efnaáttaviti (kemókín) kallar daufkyrninga úr blóðinu. Þeir festast við æðavegginn, smjúga út í vefinn og gleypa bakteríurnar en deyja sjálfir skömmu síðar.', b: 'Gu 425, 430; Ja 10' },
-    { id: 'stor', t: 'Stórætur og þáttakerfi', x: 'Einkjörnungar fylgja fast á eftir og breytast í stórætur. Um leið merkja þáttaprótein (C3b) bakteríurnar fyrir átfrumur og mynda göng (C5b6789) sem rjúfa himnu þeirra.', b: 'Gu 425, 439; Ja 10' },
+    { id: 'stor', t: 'Stórætur og þáttakerfi', x: 'Einkirningar fylgja fast á eftir og breytast í stórætur. Um leið merkja þáttaprótein (C3b) bakteríurnar fyrir átfrumur og mynda göng (C5b6789) sem rjúfa himnu þeirra.', b: 'Gu 425, 439; Ja 10' },
     { id: 'hiti', t: 'Sótthiti', x: 'Boðefnin IL-1β, IL-6 og TNF-α frá stórætum stilla hitastilli undirstúkunnar hærra. Hærri líkamshiti hægir á fjölgun margra sýkla en eflir sérhæfða ónæmissvarið.', b: 'Ja 120' },
     { id: 'syna', t: 'Sýnifruma kemur í eitilinn', x: 'Angafruma gleypir bakteríu í sárinu, flyst um sogæð til næsta eitils og sýnir próteinbút af henni á MHC-sameind. T-frumur þekkja mótefnavaka aðeins þannig bundna.', b: 'Gu 440; Ja 14, 18' },
     { id: 'hjalp', t: 'T-hjálparfruma virkjast', x: 'Aðeins sú T-fruma sem ber réttan viðtaka binst. Hún fær samhliða örvunarboð frá sýnifrumunni, fjölgar sér og losar boðefni á borð við IL-2 sem vekja aðrar ónæmisfrumur.', b: 'Gu 440, 441; Ja 18, 372' },
@@ -73,7 +74,7 @@ function MinniBlad() {
   const g = (x: typeof sidast) => { setSidast(x); if (x === 'sykill') MI.p = Math.max(MI.p, 0.05); if (x === 'sprauta') MI.v = 1; if (x === 'motefni') MI.g += 0.7 }
   const ord = s.veik ? ['Veikindi', 'Sýklarnir fjölga sér hraðar en mótefnin myndast. Í fyrsta svari þurfa örfáar frumur 4 til 6 daga til að skipta sér og hefja vörnina.', 'Gu 437; Ja 19, 23'] : s.p > 0 ? (s.hratt ? ['Engin einkenni', 'Minnisfrumurnar vakna á fáeinum klukkustundum og skila miklu af sterkum IgG-mótefnum. Þetta er seinna svarið.', 'Gu 437; Ja 23, 474'] : ['Sýkillinn er kominn inn', 'Aðeins fáar óreyndar frumur bera rétta viðtakann. Þær þurfa fyrst að fjölga sér í klón.', 'Gu 435; Ja 23'])
     : s.v > 0 ? ['Bólusetning', 'Veiklaður eða óvirkur sýkill (eða hlutar hans) vekur bæði B- og T-minnisfrumur án þess að valda sjúkdómi.', 'Gu 442; Ja 732'] : sidast === 'motefni' && !s.man ? ['Lánuð mótefni', 'Tilbúin mótefni vernda strax en brotna niður og skilja ekkert minni eftir. Þetta er óvirkt ónæmi, rétt eins og IgG og IgA frá móður.', 'Ja 426; 422'] : s.man ? ['Ónæmi', 'Hleyptu sama sýklinum aftur inn og berðu fyrra og seinna svarið saman.', 'Gu 437; Ja 474'] : ['Hvernig man líkaminn?', 'Hleyptu sýkli inn. Endurtaktu svo og sjáðu muninn á fyrra og seinna svari. Prófaðu líka að bólusetja fyrst.', 'Gu 437; Ja 23']
-  return <><h2>{ord[0]}</h2><p className="meginmal">{ord[1]} <H b={ord[2]} /></p>
+  return <><h2>{ord[0]}</h2><p className="meginmal"><Skyrt t={ord[1]} /> <H b={ord[2]} /></p>
     <div className="takkar"><button type="button" className="adal" onClick={() => g('sykill')}>Hleypa sýkli inn</button><button type="button" onClick={() => g('sprauta')}>Bólusetja</button><button type="button" onClick={() => g('motefni')}>Gefa mótefni</button><button type="button" onClick={() => { nullaMinni(); setSidast('') }}>Byrja upp á nýtt</button></div>
     <p className="smatt">Einfaldað líkan. Lögun ferlanna fylgir mynd bókarinnar.</p></>
 }
@@ -95,17 +96,17 @@ export default function Varnir({ heim }: { heim: () => void }) {
   const f = FLOKKAR[fl]
   const blad = ham === 'syking' ? (
     <><div className="valkostir i-rod" role="group" aria-label="Leið sýkilsins">{(Object.keys(LEIDIR) as Leid[]).map((x) => <button key={x} type="button" aria-pressed={x === leid} onClick={() => { setLeid(x); setK(0) }}>{LEIDIR[x].n}</button>)}</div>
-      <p className="talning">{k + 1} / {L.s.length}, {node ? 'í eitli' : 'í vefnum'}</p><h2>{s.t}</h2><p className="meginmal">{s.x} <H b={s.b} /></p>
+      <p className="talning">{k + 1} / {L.s.length}, {node ? 'í eitli' : 'í vefnum'}</p><h2>{s.t}</h2><p className="meginmal"><Skyrt t={s.x} /> <H b={s.b} /></p>
       <div className="takkar"><button type="button" disabled={!k} onClick={() => setK(k - 1)}>Til baka</button><button type="button" className="adal" onClick={() => { if (k < L.s.length - 1) setK(k + 1); else { setLeid(leid === 'hud' ? 'aftur' : leid === 'aftur' ? 'veira' : 'hud'); setK(0) } }}>{k < L.s.length - 1 ? 'Áfram' : leid === 'hud' ? 'Sami sýkill aftur' : leid === 'aftur' ? 'Prófa veiru' : 'Byrja aftur'}</button></div></>
   ) : ham === 'klon' ? (
-    <><p className="talning">{kl.fundin} {kl.fundin === 1 ? 'sýkli' : 'sýklum'} eytt</p><h2>{KT[kl.stig][0]}</h2><p className="meginmal">{KT[kl.stig][1]} <H b={KT[kl.stig][2]} /></p>
+    <><p className="talning">{kl.fundin} {kl.fundin === 1 ? 'sýkli' : 'sýklum'} eytt</p><h2>{KT[kl.stig][0]}</h2><p className="meginmal"><Skyrt t={KT[kl.stig][1]} /> <H b={KT[kl.stig][2]} /></p>
       <div className="takkar">{kl.stig === 'bundin' && <button type="button" className="adal" onClick={() => setKl({ ...kl, stig: hiv ? 'bilud' : 'fjolgun', fundin: kl.fundin + (hiv ? 0 : 1) })}>Kalla á T-hjálparfrumu</button>}{(kl.stig === 'motefni' || kl.stig === 'bilud') && <button type="button" className="adal" onClick={nyrVaki}>Næsti sýkill</button>}
         <button type="button" aria-pressed={hiv} onClick={() => { setHiv(!hiv); if (kl.stig === 'bilud') setKl({ ...kl, stig: 'bundin' }) }}>Engar T-hjálparfrumur</button></div></>
   ) : ham === 'minni' ? <MinniBlad /> : ham === 'motefni' ? (
-    <><h2>Mótefni</h2><p className="meginmal">{hl === 'stofn' ? 'Fasti hlutinn í stofninum (Fc) ræður flokknum og hvaða verkefni mótefnið sinnir, til dæmis hvort átfruma tekur við því eða hvort það ræsir þáttakerfið.' : hl === 'bundid' ? 'Liðamótin leyfa örmunum að hreyfast, svo eitt mótefni getur bundist tveimur sýklum samtímis og kekkt þá saman.' : 'Dæmigert IgG-mótefni er úr fjórum keðjum: tveimur þungum og tveimur léttum. Breytilegir endar armanna mynda tvo eins bindistaði fyrir mótefnavaka.'} <H b={hl === 'bundid' ? 'Gu 438; Ja 141' : hl === 'stofn' ? 'Gu 438; Ja 27, 141' : 'Gu 437; Ja 141'} /></p>
+    <><h2>Mótefni</h2><p className="meginmal"><Skyrt t={hl === 'stofn' ? 'Fasti hlutinn í stofninum (Fc) ræður flokknum og hvaða verkefni mótefnið sinnir, til dæmis hvort átfruma tekur við því eða hvort það ræsir þáttakerfið.' : hl === 'bundid' ? 'Liðamótin leyfa örmunum að hreyfast, svo eitt mótefni getur bundist tveimur sýklum samtímis og kekkt þá saman.' : 'Dæmigert IgG-mótefni er úr fjórum keðjum: tveimur þungum og tveimur léttum. Breytilegir endar armanna mynda tvo eins bindistaði fyrir mótefnavaka.'} /> <H b={hl === 'bundid' ? 'Gu 438; Ja 141' : hl === 'stofn' ? 'Gu 438; Ja 27, 141' : 'Gu 437; Ja 141'} /></p>
       <div className="valkostir i-rod"><button type="button" aria-pressed={hl === 'endar'} onClick={() => setHl('endar')}>Bindistaðir</button><button type="button" aria-pressed={hl === 'bundid'} onClick={() => setHl('bundid')}>Tveir sýklar í einu</button></div>
       <h3 className="lidan">Flokkarnir fimm</h3><div className="valkostir i-rod">{FLOKKAR.map((x, i) => <button key={x[0]} type="button" aria-pressed={i === fl} onClick={() => setFl(i)}>{x[0]}</button>)}</div>
-      <p className="meginmal"><strong>{f[0]}, {f[1]} mótefna í blóði.</strong> {f[2]} <H b="Gu 438; Ja 423, 424, 426" /></p></>
+      <p className="meginmal"><strong>{f[0]}, {f[1]} mótefna í blóði.</strong> <Skyrt t={f[2]} /> <H b="Gu 438; Ja 423, 424, 426" /></p></>
   ) : <Prof spurningar={SPURN} />
   return (
     <Leiksvid titill="Ónæmiskerfið" heim={heim} ham={ham} hamir={[['syking', 'Sýking kemur'], ['klon', 'Finndu frumuna'], ['minni', 'Minnið'], ['motefni', 'Mótefnið'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setK(0) }} lykill={ham === 'minni' || ham === 'prof' ? ham : `${ham}${leid}${k}${kl.stig}${kl.rangt}${fl}${hl}`} blad={blad} nidri={ham === 'minni' && <Minnisrit />}>
