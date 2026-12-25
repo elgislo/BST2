@@ -978,3 +978,20 @@ if vill('lidokain'):
 if vill('nitroglyserin'):
     # Aldehýðdehýdrógenasi 2 úr mönnum með nítróglýseríni, 4FR8. Ein af fjórum einingum ensímsins. Þrjár amínósýrur í setinu eru stökkbreyttar svo ensímið haldi lyfinu.
     A = lesa('4FR8.cif'); l = [a for a in A if a[1] == 'TNG'][0]; print('TNG', l[2], l[3]); gera('nitroglyserin', [a for a in A if a[2] == l[2] and (a[5] or a[1] == 'TNG')], lambda a: a[1] == 'TNG', himna=False, skali=1.15, fram=0.4, auka=-40)
+if vill('hydroklortiazid'):
+    # NCC úr mönnum með hýdróklórtíazíði (9BWT). Aðeins himnuhlutinn úr einingunni sem heldur lyfinu. Lega í himnu eftir náskyldri ferju, 7SFL í OPM.
+    er = lambda a: a[1] == 'HCZ' and not a[0].startswith('H'); ca = lambda Q: np.array([a[6] for a in Q if a[0] == 'CA'])
+    A = [a for a in lesa('9BWT.cif') if a[2] == 'A' and ((a[5] and 132 <= int(a[3]) <= 610) or er(a))]; O = [a for a in upp(lesa('opm_7sfl.pdb')) if a[2] == 'A' and a[5] and 275 <= int(a[3]) <= 755]
+    # Raðirnar eru ólíkar að númerum: samröðun á amínósýrum fyrst (þrír-í-einn stafur, einföld Needleman-Wunsch).
+    sq = lambda Q: [(a[1], a[6]) for a in Q if a[0] == 'CA']; p, q = sq(A), sq(O); n, m = len(p), len(q); F = np.zeros((n + 1, m + 1)); F[:, 0] = -2 * np.arange(n + 1); F[0] = -2 * np.arange(m + 1)
+    for i in range(1, n + 1):
+        for j in range(1, m + 1): F[i, j] = max(F[i-1, j-1] + (4 if p[i-1][0] == q[j-1][0] else -1), F[i-1, j] - 2, F[i, j-1] - 2)
+    i, j, par = n, m, []
+    while i and j:
+        if F[i, j] == F[i-1, j-1] + (4 if p[i-1][0] == q[j-1][0] else -1): par.append((i-1, j-1)); i -= 1; j -= 1
+        elif F[i, j] == F[i-1, j] - 2: i -= 1
+        else: j -= 1
+    a, b = np.array([p[i][1] for i, _ in par]), np.array([q[j][1] for _, j in par]); ok = np.ones(len(a), bool)
+    for _ in range(12): R, t = kabsch(a[ok], b[ok]); e = np.linalg.norm(a @ R + t - b, axis=1); ok = e < max(3, np.percentile(e, 40))
+    print('YFIR', ok.sum(), 'af', len(a), 'eins', sum(p[i][0] == q[j][0] for i, j in par), round(float(np.sqrt((e[ok] ** 2).mean())), 2))
+    gera('hydroklortiazid', med(A, np.array([a[6] for a in A]) @ R + t), er, hyrn=24000, fram=0.4, auka=0, skali=1.35)

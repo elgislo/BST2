@@ -211,4 +211,6 @@ export default [
   w('Þol', 'þol, þoli, þols, þolið, þolinu', 'Líkaminn svarar sama skammti af lyfi minna með tímanum.', 'RD 286'),
   w('Methemóglóbín', 'methemóglóbín:hk', 'Blóðrauði þar sem járnið hefur oxast. Hann getur ekki borið súrefni.', 'RD 286'),
   w('CYP1A2', 'CYP1A2', 'Ensím í lifur sem brýtur niður sum lyf, til dæmis teófýllín og lídókaín.', 'GG 1042', ['lidcyp']),
+  w('Flóðmiga', 'flóðmiga, flóðmigu, flóðmigan, flóðmiguna, flóðmigunnar', 'Of mikið af þunnu þvagi af því að hormónið ADH vantar eða nýrun svara því ekki. Þetta er annað en sykursýki.', 'RD 387'),
+  w('Klórtalídón', 'klórtalídón, klórtalídóni, klórtalídóns', 'Þvagræsilyf sem verkar eins og hýdróklórtíazíð en endist mun lengur í líkamanum.', 'GG 688, 769'),
 ]
