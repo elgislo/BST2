@@ -4,7 +4,7 @@ import { klyfa, nr, REFS } from '../data/refs'
 import { hlusta, naGogn, skrifa } from '../glosur/geymsla'
 import { bitar } from '../glosur/snid'
 import { NAMSGLOSUR, type Glosublad, type Punktur } from './glosublod'
-import { nafnKafla } from './pottur'
+import { nafnKafla, PKAFLAR } from './pottur'
 import './glosublod.css'
 
 const fyrirsogn = (k: string) => `# Námsglósur: ${nafnKafla(k)}`
@@ -27,7 +27,7 @@ export function Namsglosur({ k, onK, onProf }: { k: string | null; onK: (k: stri
   useEffect(() => setOpin(new Set()), [k, fela])
   const i = NAMSGLOSUR.findIndex((g) => g.k === k), g = NAMSGLOSUR[i]
   if (!g) return <><h2>Námsglósur</h2><p className="meginmal">Það helsta úr hverjum kafla á einu blaði. Þú getur falið lykilorðin og rifjað þau upp.</p>
-    <div className="kaflaval glosuval">{NAMSGLOSUR.map((x) => <button key={x.k} type="button" onClick={() => onK(x.k)}>{nafnKafla(x.k)}</button>)}</div></>
+    {[false, true].map((stod) => <div key={+stod}><h3 className="glosuhopur">{stod ? 'Stoðkerfi' : 'Líffæri'}</h3><div className="kaflaval glosuval">{NAMSGLOSUR.filter((x) => x.k.startsWith('stod-') === stod).map((x) => <button key={x.k} type="button" onClick={() => onK(x.k)}>{nafnKafla(x.k)}</button>)}</div></div>)}</>
   const ord = [...g.p, g.ru].flatMap((p, n) => bitar(p.x).flatMap((b, j) => (b.b ? [`${n}.${j}`] : []))), eftir = ord.filter((l) => !opin.has(l)).length
   const mitt = gogn.sidur[g.k]?.x ?? '', komid = mitt.includes(fyrirsogn(g.k)), opna = (l: string) => setOpin((o) => new Set(o).add(l))
   const t = { fela, opin, opna }
@@ -35,6 +35,6 @@ export function Namsglosur({ k, onK, onProf }: { k: string | null; onK: (k: stri
     <div className="takkar"><button type="button" aria-pressed={fela} onClick={() => setFela(!fela)}>Fela lykilorð</button>{fela && eftir > 0 && <button type="button" onClick={() => setOpin(new Set(ord))}>Sýna öll {eftir}</button>}</div>
     <ul className="namspunktar">{g.p.map((p, n) => <li key={p.x}><Texti p={p} nr={n} {...t} /></li>)}</ul>
     <div className="ruglast"><h3>Ekki rugla saman</h3><p><Texti p={g.ru} nr={g.p.length} {...t} /></p></div>
-    <div className="takkar"><button type="button" className="adal" onClick={() => onProf(g.k)}>Prófa kaflann</button><button type="button" disabled={komid} onClick={() => skrifa(g.k, mitt.trim() ? `${mitt.trimEnd()}\n\n${iGlosu(g)}` : iGlosu(g))}>{komid ? 'Komið í glósurnar þínar' : 'Setja í glósurnar mínar'}</button></div>
+    <div className="takkar">{PKAFLAR.includes(g.k) ? <button type="button" className="adal" onClick={() => onProf(g.k)}>Prófa kaflann</button> : <button type="button" className="adal" onClick={() => { location.hash = `/${g.k}` }}>Opna kaflann</button>}<button type="button" disabled={komid} onClick={() => skrifa(g.k, mitt.trim() ? `${mitt.trimEnd()}\n\n${iGlosu(g)}` : iGlosu(g))}>{komid ? 'Komið í glósurnar þínar' : 'Setja í glósurnar mínar'}</button></div>
     <div className="takkar"><button type="button" onClick={() => onK(null)}>Allir kaflar</button>{i < NAMSGLOSUR.length - 1 && <button type="button" onClick={() => onK(NAMSGLOSUR[i + 1].k)}>Næst: {nafnKafla(NAMSGLOSUR[i + 1].k)}</button>}</div></>
 }

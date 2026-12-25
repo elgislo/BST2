@@ -106,7 +106,7 @@ export default function Beinvoxtur({ heim }: { heim: () => void }) {
   const brot = <>
     <h2>{hreyf && d > 30 ? 'Brotið grær ekki' : stig ? (S < 0.3 ? 'Gefur sig undan' : 'Þolir að stigið sé í') : d < 5 ? 'Blóðkökkur' : d < 25 ? 'Mjúkur hnúður' : d < 95 ? 'Harður hnúður' : 'Slípað til'}</h2>
     <Mal className="meginmal lagmark">{hreyf && d > 30 ? <>Endarnir nuddast og beinfrumurnar ná aldrei að brúa bilið. Eftir verður bandvefur og brjósk, og stundum falskur liður. <H b="Ro 773" /></>
-      : stig ? (S < 0.3 ? <>Mjúkur hnúður heldur endunum saman en er ókalkaður og ber ekki líkamann. <H b="Ro 772" /></> : <>Beinhnúðurinn brúar brotið. Hæfilegt álag örvar beinmyndunarfrumur og flýtir fyrir. <H b="Gu 960" /></>)
+      : stig ? (S < 0.3 ? <>Hnúðurinn heldur endunum saman en er enn að mestu ókalkaður og ber ekki líkamann. <H b="Ro 772" /></> : <>Beinhnúðurinn brúar brotið. Hæfilegt álag örvar beinmyndunarfrumur og flýtir fyrir. <H b="Gu 960" /></>)
         : d < 5 ? <>Æðar rifna og blóðið storknar í bilinu. Kökkurinn er net sem frumur geta skriðið eftir og hann kallar á þær með boðefnum. <H b="Ro 772" /></>
           : d < 25 ? <>Æðar vaxa inn og stofnfrumur úr beinhimnunni mynda brjósk utan um brotið. Þetta er mest áberandi eftir tvær til þrjár vikur. <H b="Ro 772, 773" /></>
             : d < 95 ? <>Brjóskið breytist í bein á sama hátt og í vaxtarplötunni. Beinið er enn óreglulegt og hnúðurinn stendur út úr. <H b="Ro 773" /></>

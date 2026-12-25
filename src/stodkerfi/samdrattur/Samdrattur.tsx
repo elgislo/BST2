@@ -20,7 +20,7 @@ const STIG: { n: string; t: string; b: string }[] = [
   { n: 'Trefill', t: 'Rendurnar verða til af því að þykkir og þunnir þræðir skarast. Frymisnetið vefst um hvern trefil og geymir Ca²⁺. T-píplurnar bera rafboðið inn að því.', b: 'Gu 71, 73, 87' },
   { n: 'Sarkómer', t: 'Bilið á milli tveggja Z-lína. Þegar vöðvinn styttist renna þræðirnir hvor inn á milli annars, en enginn þeirra styttist sjálfur.', b: 'Gu 71, 74' },
 ]
-const BILUN: [Bilun, string][] = [['heilt', 'Heilbrigt'], ['botox', 'Bótox'], ['kurare', 'Kúrare'], ['mg', 'Vöðvaslensfár'], ['mglyf', 'Vöðvaslen og neóstigmín']]
+const BILUN: [Bilun, string][] = [['heilt', 'Heilbrigt'], ['botox', 'Bótox'], ['kurare', 'Kúrare'], ['mg', 'Vöðvaslensfár'], ['mglyf', 'Vöðvaslensfár og neóstigmín']]
 const SKYR: Record<Bilun, { t: string; b: string }> = {
   heilt: { t: 'Hvert boð gefur um þrefalt sterkari endaplötuspennu en þarf. Þess vegna bregst heilbrigt taugavöðvamót nánast aldrei.', b: 'Gu 85' },
   botox: { t: 'Bótúlíneitur dregur úr losun asetýlkólíns. Endaplötuspennan nær ekki þröskuldi og þráðurinn hreyfist ekki.', b: 'Gu 85' },

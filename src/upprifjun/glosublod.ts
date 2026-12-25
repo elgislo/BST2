@@ -1,3 +1,4 @@
+import { GLOSUR_STOD } from './stodkerfi'
 /** Námsglósur, skrifaðar fyrir þessa síðu frá grunni. Lykilorð eru á milli **stjarna** og hægt er að fela þau. */
 export interface Punktur { x: string; b?: string; r?: string[] }
 /** kj: það eina sem þú mátt ekki gleyma. ru: það sem fólk ruglar oftast saman. */
@@ -200,4 +201,5 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('63, 99', 'Mörg krabbameinslyf hitta frumur sem skipta sér **hratt**. Það skýrir hárlos og færri **hvít blóðkorn**.'),
     p('396', 'Það sem er tekið upp í þörmum fer fyrst um **lifrina**, og hún getur brotið hluta þess niður.', ['childress']),
   ], ru: p('', '**Lyfleysa** getur líka gefið einkenni. Aukaverkun lyfsins er það sem er **umfram** lyfleysuna.', ['kellstein']) },
+  ...GLOSUR_STOD,
 ]

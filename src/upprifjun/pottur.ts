@@ -22,7 +22,7 @@ import { SPURN as vefir } from '../vefir/gogn'
 import { SPURN as varnir } from '../vornir/spurn'
 import { HEILKENNI } from '../heilkenni/skra'
 import { HORMON } from '../hormon/gogn'
-import { KAFLAR } from '../heim/kaflar'
+import { ALLIR_KAFLAR } from '../heim/kaflar'
 
 const val = <T,>(a: T[], n: number, ut: T) => { const u: T[] = [], b = a.filter((x) => x !== ut); while (u.length < n && b.length) u.push(b.splice(Math.floor(Math.random() * b.length), 1)[0]); return u }
 /** Spurningar um hormónin eru búnar til úr gögnum kaflans. */
@@ -34,7 +34,7 @@ export interface Pottspurn extends Spurn { k: string }
 const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, sogaedar, ondun, taugar, heili, melting, lifur, bris, nyrun, aexlun, kirtlar: hormonaspurn(), ensim, varnir, jafnvaegi, sjukdomar, heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir }
 export const POTTUR: Pottspurn[] = Object.entries(SAFN).flatMap(([k, s]) => s.map(({ q, o, x, b, r }) => ({ q, o, x, b, r, k })))
 export const PKAFLAR = Object.keys(SAFN)
-export const nafnKafla = (k: string) => KAFLAR.flatMap((h) => h.k).find((x) => x.slod === k)?.nafn ?? k
+export const nafnKafla = (k: string) => ALLIR_KAFLAR.find((x) => x.slod === k)?.nafn ?? k
 export const LIFKAFLA: Record<string, string> = { hjarta: 'hjarta', blodras: 'osaed', blodid: 'beinmergur', sogaedar: 'milta', ondun: 'lungu', taugar: 'maena', heili: 'heili', melting: 'magi', lifur: 'lifur', bris: 'bris', nyrun: 'nyru', aexlun: 'leg', kirtlar: 'heiladingull', ensim: 'bris', varnir: 'hostarkirtill', jafnvaegi: 'hjarta', sjukdomar: 'berkjur', heilkenni: 'heili', lyf: 'heili' }
 
 /* ---------- Árangur, geymdur í vafranum ---------- */

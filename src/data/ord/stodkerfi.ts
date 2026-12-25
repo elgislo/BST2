@@ -25,7 +25,7 @@ export default [
   w('Beinkröm', 'beinkröm, beinkramar', 'Beinin verða mjúk hjá börnum í vexti því D-vítamín eða kalk vantar til að herða þau.', 'Ro 299'),
   w('Beingrunnur', 'beingrunn:ur', 'Mjúkt lag sem er að mestu kollagen. Kalkið sest í það og þá harðnar beinið (osteoid).', 'Gu 958; Ro 299', undefined, ['Ókalkaður beingrunnur']),
   w('Beinþynning', 'beinþynning, beinþynningu, beinþynningar', 'Beinmassinn minnkar svo mikið að beinin brotna við lítið álag.', 'Ro 768'),
-  w('Beinhnúður', 'beinhnúð:ur, mjúkur hnúður', 'Vefur sem brúar beinbrot. Hann er fyrst mjúkur og ókalkaður en verður svo að beini.', 'Ro 772', undefined, ['Mjúkur hnúður úr brjóski']),
+  w('Beinhnúður', 'beinhnúð:ur, mjúkur hnúður', 'Vefur sem brúar beinbrot. Hann er fyrst mjúkur og ókalkaður en verður svo að beini.', 'Ro 772', undefined, ['Mjúkur hnúður úr brjóski', 'Harður hnúður']),
   w('Æðahimna augans', 'æðahimnunnar', 'Dökk og æðarík himna innan við hvítuna í auganu.', 'Ro 767'),
 
   /* Hryggur og grind */

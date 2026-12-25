@@ -1,3 +1,4 @@
+import { ORD_STOD } from './stodkerfi'
 /* ---------- Samanburður ---------- */
 export type ParId = 'stjorn' | 'kirtlar' | 'ans' | 'aedar' | 'ondun' | 'onaemi' | 'skipting' | 'sykur' | 'sviti'
 export interface Par { id: ParId; n: string; a: string; b: string; ath: string; bls: string; r: [string, string, string][] }
@@ -168,4 +169,5 @@ export const ORD: Ord[] = [
   o('Gu 305', 'Æðahnoðri', 'glomerulus', 'Háræðahnykill þar sem blóðið síast.', 'nyrun', 'nyru'),
   o('Gr 27, 885', 'Æðakölkun', 'atherosclerosis', 'Kólesteról og bólguskellur þrengja slagæðar og geta kalkað.', 'blodras', 'osaed'),
   o('Gu 164, 205', 'Æðaþrenging', 'vasoconstriction', 'Sléttur vöðvi þrengir æðina, viðnám eykst og blóðþrýstingur hækkar.', 'jafnvaegi', 'osaed'),
+  ...ORD_STOD,
 ]
