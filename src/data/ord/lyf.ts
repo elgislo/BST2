@@ -213,4 +213,11 @@ export default [
   w('CYP1A2', 'CYP1A2', 'Ensím í lifur sem brýtur niður sum lyf, til dæmis teófýllín og lídókaín.', 'GG 1042', ['lidcyp']),
   w('Flóðmiga', 'flóðmiga, flóðmigu, flóðmigan, flóðmiguna, flóðmigunnar', 'Of mikið af þunnu þvagi af því að hormónið ADH vantar eða nýrun svara því ekki. Þetta er annað en sykursýki.', 'RD 387'),
   w('Klórtalídón', 'klórtalídón, klórtalídóni, klórtalídóns', 'Þvagræsilyf sem verkar eins og hýdróklórtíazíð en endist mun lengur í líkamanum.', 'GG 688, 769'),
+  w('Andþrombín', 'andþrombín:hk, andtrombín:hk', 'Prótein úr lifrinni sem stöðvar storkuensím í blóðinu. Á ensku antithrombin.', 'Gu 457; GG 853, 854'),
+  w('Enoxaparín', 'enoxaparín:hk', 'Heparín með lágan mólþunga. Keðjurnar eru styttri og endast lengur í blóðinu.', 'GG 854, 857'),
+  w('Dalteparín', 'dalteparín:hk', 'Heparín með lágan mólþunga, náskylt enoxaparíni.', 'RD 324'),
+  w('Prótamín', 'prótamín:hk', 'Jákvætt hlaðið prótein sem binst heparíni og stöðvar verkun þess.', 'GG 858; RD 324'),
+  w('Heparansúlfat', 'heparansúlfat, heparansúlfati, heparansúlfats, heparansúlfatið', 'Sykurkeðja á yfirborði æðaþekju. Hún er skyld heparíni og hindrar að blóð storkni við vegginn.', 'GG 853'),
+  w('PF4', 'PF4', 'Jákvætt hlaðið prótein sem blóðflögur geyma í kornum og losa þegar þær virkjast. Á ensku platelet factor 4.', 'GG 859'),
+  w('Blóðflagnafæð', 'blóðflagnafæð', 'Of fáar blóðflögur í blóðinu. Algengasta merkið er mar og blæðingar, en ekki þegar heparín veldur henni.', 'Gu 458; GG 859'),
 ]

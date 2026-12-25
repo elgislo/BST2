@@ -995,3 +995,23 @@ if vill('hydroklortiazid'):
     for _ in range(12): R, t = kabsch(a[ok], b[ok]); e = np.linalg.norm(a @ R + t - b, axis=1); ok = e < max(3, np.percentile(e, 40))
     print('YFIR', ok.sum(), 'af', len(a), 'eins', sum(p[i][0] == q[j][0] for i, j in par), round(float(np.sqrt((e[ok] ** 2).mean())), 2))
     gera('hydroklortiazid', med(A, np.array([a[6] for a in A]) @ R + t), er, hyrn=24000, fram=0.4, auka=0, skali=1.35)
+if vill('heparin'):
+    # Antiþrombín og þrombín á sömu heparínkeðjunni (1TB6), allt úr mönnum nema keðjan sem er smíðuð eftirlíking. Þáttur Xa og fimm sykrur (2GD4) eru lagðar ofan á sama antiþrombín.
+    A = lesa('1TB6.cif'); B = lesa('2GD4.cif'); at = [a for a in A if a[2] == 'I' and a[5]]; tr = [a for a in A if a[2] in 'HL' and a[5]]; prot = {a[2]: 1 for a in B if a[5]}; print('KEDJUR', prot, {(a[1], a[2]) for a in A if not a[5]})
+    SYK = ('GU0', 'GU1', 'GU2', 'GU3', 'GU4', 'GU5', 'GU6', 'GU8', 'GU9'); hep = [a for a in A if a[1] in SYK]; fim = ('BDP', 'IDS', 'SGN', 'SUS', 'ZDO'); PRO = [a for a in B if a[2] in 'HLI' and a[5]]
+    # 2GD4 hefur tvö eintök: velja þátt Xa og sykrur sem snerta antiþrombínið í keðju I.
+    I = [a for a in B if a[2] == 'I' and a[5]]; Xi = X(I)[::6]; naer = lambda k: np.linalg.norm(X([a for a in B if a[2] == k and a[5]])[:, None] - Xi[None], axis=2).min(); print('NAER', {k: round(float(naer(k)), 1) for k in 'ABHL'})
+    fr = {}
+    for a in B:
+        if a[1] in fim: fr.setdefault(a[2], []).append(a)
+    print('SYKRUR', {k: (len(v), round(float(np.linalg.norm(X(v)[:, None] - Xi[None], axis=2).min()), 1)) for k, v in fr.items()}); ks = min(fr, key=lambda k: np.linalg.norm(X(fr[k])[:, None] - Xi[None], axis=2).min()); hk = min('BH', key=naer); lk = min('AL', key=naer); print('VALID', ks, hk, lk)
+    G = [a for a in B if (a[5] and a[2] in ('I', hk, lk))] + fr[ks]
+    ca = lambda Q, k: {int(a[3]): np.array(a[6]) for a in Q if a[0] == 'CA' and a[2] == k and a[5]}; u, v = ca(G, 'I'), ca(A, 'I'); n = ok = sorted(set(u) & set(v))
+    for _ in range(8): R, t = kabsch(np.array([u[k] for k in ok]), np.array([v[k] for k in ok])); e = {k: np.linalg.norm(u[k] @ R + t - v[k]) for k in n}; ok = [k for k in n if e[k] < 3]
+    print('YFIR', len(ok), 'af', len(n)); G = med(G, X(G) @ R + t); xa = [a for a in G if a[5] and a[2] in (hk, lk)]; fimm = [a for a in G if not a[5]]
+    r = sorted({a[3] for a in hep}); mid = {k: X([a for a in hep if a[3] == k]).mean(0) for k in r}; x = snid(mid[r[-1]] - mid[r[0]]); ph = X(at).mean(0) * 0.5 + X(tr).mean(0) * 0.5; mh = X(hep).mean(0); y = ph - mh; y = snid(y - x * (x @ y)); z = np.cross(x, y); M = np.stack([x, y, z], 1); o = ph * 0.6 + mh * 0.4; f = lambda Q: med(Q, (X(Q) - o) @ M)
+    if X(f(at)).mean(0)[0] > 0: x, z = -x, -z; M = np.stack([x, y, z], 1)
+    at, tr, xa, hep, fimm = map(f, (at, tr, xa, hep, fimm)); hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    yfirbord('at', at, 16000, h=1.1); yfirbord('trombin', tr, 11000, h=1.1); yfirbord('xa', xa, 11000, h=1.1); v3 = lambda q: (np.asarray(q) * S).round(3).tolist()
+    ser = lambda Q, ks: v3(X([a for a in Q if a[2] in ks and a[3] == 195 and a[0] == 'CB'])[0]); json.dump({'hep': sameind(hep), 'fimm': sameind(fimm), 'midjur': [v3(X([a for a in hep if a[3] == k]).mean(0)) for k in r], 'at': v3(X(at).mean(0)), 'tr': v3(X(tr).mean(0)), 'xa': v3(X(xa).mean(0)), 'str': ser(tr, 'H'), 'sxa': ser(xa, hk)}, open('src/data/mork/heparin.json', 'w'), separators=(',', ':'))
+    j = json.load(open('src/data/mork/heparin.json')); print({k: w for k, w in j.items() if k not in ('hep', 'fimm')}); print('KASSI', *[(X(q) * S).min(0).round(1).tolist() + (X(q) * S).max(0).round(1).tolist() for q in (at, tr, xa, hep, fimm)]); vista(os.path.abspath('likon/mark-heparin.glb'))
