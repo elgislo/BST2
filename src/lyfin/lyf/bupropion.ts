@@ -20,7 +20,7 @@ const VAKA: Braut = {
 }
 
 export const bupropion: Lyfjagogn = {
-  id: 'bupropion', n: 'Búprópíón', efni: 'Búprópíón', flokkur: 'heili', lina: 'Þunglyndi og reykingar', litur: LYF,
+  id: 'bupropion', n: 'Búprópíón', efni: 'Búprópíón', serheiti: ['Wellbutrin', 'Zyban'], flokkur: 'heili', lina: 'Þunglyndi og reykingar', litur: LYF,
   ferd: [
     munnur('Forðatafla', 'Taflan losar lyfið hægt. Það skiptir máli, því of mikið í einu getur valdið flogi.', ['rdbup', 'bupflog']),
     { id: 'tharmar', n: 'Þarmar', h: 'Jöfn áhrif allan daginn', x: 'Í mælingu á fólki sem tók forðatöflur voru jafn margar ferjur lokaðar í heilanum 3 og 24 tímum eftir töku.', r: ['bupdat'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
@@ -35,6 +35,7 @@ export const bupropion: Lyfjagogn = {
     { t: 'Ferjan', g: 'mark', h: 'Föst opin inn á við', x: 'Mörg lyf festa ferjuna opna út. Búprópíón fer í vasann í miðjunni og festir hana opna inn í taugaendann.', r: ['bupbygg', 'wang13'], an: ['Ferjan sækir noradrenalín', 'Hún opnast út, tekur eina sameind, lokast og opnast svo inn.', undefined, ['bupbygg']], smatt: [['Raunveruleg bygging ferjunnar úr mönnum með búprópíóni, skorin í tvennt.', ['bupbygg']]] },
     { t: 'Heilinn', g: 'heili' },
     { t: 'Nikótínið', g: 'vefur', sena: 'Nikotin', hluti: 'Reyklaus', horn: { fra: [1.4, 1.4, 15], a: [0.45, -0.1, 0] }, h: 'Göngin stíflast', x: 'Lyfið stíflar nikótínviðtaka í tilraunum. Nikótínið sest á þá en göngin leiða ekki, sama hve mikið er af því.', r: ['bupnik'], an: ['Nikótín opnar göngin', 'Nikótín sest á viðtakann í stað asetýlkólíns. Jónir streyma inn og dópamíntaugin sendir boð.', undefined, ['nikbygg', 'bupnik']], lykill: [['#ffd24a', 'Nikótín'], ['#7ee0a0', 'Jónir'], [LYF, 'Lyfið', { medLyfi: true }]], smatt: [['Viðtakinn er raunveruleg bygging. Stíflan var mæld í dýrum og frumum. Súlurnar eru úr rannsókn frá 1999.', ['bupnik', 'bupreyk']]] },
+    { t: 'Wellbutrin', g: 'vefur', sena: 'Toflur', hluti: 'Toflurnar', horn: { fra: [1.2, 1.2, 14.5], a: [0.45, -0.1, 0] }, rofi: ['Venjuleg tafla', 'Forðatafla'], h: 'Taflan skammtar lyfið', x: 'Wellbutrin er búprópíón við þunglyndi. Forðataflan losar það smám saman. Þá dugar að taka hana einu sinni eða tvisvar á dag eftir gerð.', b: 'GG 407', r: ['welform', 'wel15'], an: ['Fyrsta taflan losaði allt strax', 'Hana þurfti að taka þrisvar á dag. Í rannsóknum tengdist hún fleiri flogum en lyfleysa.', undefined, ['wel15', 'bupflog']], lykill: [[LYF, 'Búprópíón']], smatt: [['Zyban er sama efni í forðatöflu, ætlað fólki sem vill hætta að reykja. ', ['bupcoch']], ['Þrjár samheitatöflur gáfu jafn mikið lyf í blóðið og sú upprunalega hjá 70 manns með þunglyndi. ', ['welsam']], ['Hraðinn á myndinni er einfaldaður.', []]] },
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   brautir: [UMBUN, VAKA],
@@ -57,6 +58,7 @@ export const bupropion: Lyfjagogn = {
     { q: 'Hvaða boðefni eykur búprópíón?', o: ['Dópamín og noradrenalín', 'Serótónín og GABA', 'Asetýlkólín og histamín', 'Insúlín og glúkagon'], x: 'Serótónínferjan er látin vera.', r: ['rdbup'] },
     { q: 'Hvernig festir lyfið noradrenalínferjuna?', o: ['Opna inn í taugaendann', 'Opna út í bilið', 'Það klippir hana í sundur', 'Það dregur hana inn í kjarnann'], x: 'Mörg önnur lyf festa svona ferjur opnar út.', r: ['bupbygg'] },
     { q: 'Hvað gerir lyfið við nikótínviðtaka?', o: ['Stíflar göngin', 'Opnar þau eins og nikótín', 'Fjölgar þeim', 'Ekkert'], x: 'Nikótínið sest á viðtakann en göngin leiða ekki.', r: ['bupnik'] },
+    { q: 'Hvað er líkt með Wellbutrin og Zyban?', o: ['Sama virka efnið', 'Bæði eru nikótínlyf', 'Bæði eru svefnlyf', 'Ekkert'], x: 'Bæði innihalda búprópíón. Annað er við þunglyndi en hitt fyrir fólk sem vill hætta að reykja.', b: 'GG 407' },
     { q: 'Af hverju á fólk með sögu um flog ekki að taka lyfið?', o: ['Það lækkar flogaþröskuldinn', 'Það stíflar æðar', 'Það lækkar blóðsykur', 'Það eyðir vítamínum'], x: 'Hættan eykst með skammtinum.', r: ['rdbup'] },
   ],
 }

@@ -9,6 +9,14 @@ const VAL: [string, string, number][] = [['oll', 'Allir flokkar', LYFIN.length],
 /** Flokkurinn sem var síðast opinn, svo skápurinn opnist á sama stað þegar næsta lyf er valið. */
 let sidast = 'oll'
 
+/** Fæstar stafabreytingar milli orða, svo „wellbrútín“ finni Wellbutrin. */
+const munur = (a: string, b: string) => { let r = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(r[j] + 1, n[j - 1] + 1, r[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); r = n } return r[b.length] }
+const leita = (k: string) => {
+  const beint = LYFIN.filter((x) => einfalt(LEITARORD[x.id]).includes(k)); if (beint.length || k.length < 5) return beint
+  const nofn = LYFIN.map((x) => [x, Math.min(...[x.n, x.efni, ...(x.serheiti ?? [])].flatMap((n) => einfalt(n).split(/[^a-z0-9þæöðø]+/)).filter((n) => n.length > 3).map((n) => munur(k, n)))] as const), m = Math.min(...nofn.map((n) => n[1]))
+  return m <= (k.length < 8 ? 1 : 2) ? nofn.filter((n) => n[1] === m).map((n) => n[0]) : []
+}
+
 /** Lyfjaskápurinn: flokkarnir til hliðar, lyfin á hillum eftir notkun, og leit í öllu. */
 export function Skapur({ nu, velja, loka }: { nu: string; velja: (id: string) => void; loka: () => void }) {
   const [q, setQ] = useState(''), [val, setVal] = useState(sidast), r = useRef<HTMLDivElement>(null), h = useRef<HTMLDivElement>(null), l = useRef(loka); l.current = loka
@@ -19,11 +27,12 @@ export function Skapur({ nu, velja, loka }: { nu: string; velja: (id: string) =>
   }, [])
   useEffect(() => { h.current?.scrollTo({ top: 0 }) }, [val, q])
   useEffect(() => { r.current?.querySelector('.flokkaval [aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' }) }, [val])
-  const k = einfalt(q.trim()), S = k ? LYFIN.filter((x) => einfalt(LEITARORD[x.id]).includes(k)) : [], flokkur = SKAPURINN.find((f) => f.id === val)
+  const k = einfalt(q.trim()), S = k ? leita(k) : [], flokkur = SKAPURINN.find((f) => f.id === val)
   const veljaFlokk = (id: string) => { sidast = id; setVal(id); setQ('') }
 
+  const undir = (x: Lyfjagogn) => [...(x.efni !== x.n ? [x.efni] : []), ...(x.serheiti ?? [])].join(', ')
   /** stutt: aðeins nafn og efni, því fyrirsögnin segir við hverju lyfið er. */
-  const listi = (L: Lyfjagogn[], stutt: boolean) => <ul>{L.map((x) => <li key={x.id}><button type="button" className={stutt ? 'stutt' : undefined} aria-pressed={x.id === nu} onPointerEnter={() => forhlada(x.id)} onClick={() => velja(x.id)}><i style={{ background: x.litur }} /><b>{x.n}</b>{stutt ? x.efni !== x.n && <span>{x.efni}</span> : <span>{x.lina}{x.efni !== x.n && ` · ${x.efni}`}</span>}</button></li>)}</ul>
+  const listi = (L: Lyfjagogn[], stutt: boolean) => <ul>{L.map((x) => <li key={x.n}><button type="button" className={stutt ? 'stutt' : undefined} aria-pressed={x.id === nu} onPointerEnter={() => forhlada(x.id)} onClick={() => velja(x.id)}><i style={{ background: x.litur }} /><b>{x.n}</b>{stutt ? undir(x) && <span>{undir(x)}</span> : <span>{x.lina}{undir(x) && ` · ${undir(x)}`}</span>}</button></li>)}</ul>
   const hillur = (H: Hilla[], stutt: boolean) => H.map((x) => <section key={x.n}><h4>{x.n}</h4>{listi(x.lyf, stutt)}</section>)
 
   return <div className="skapur lyfjaskapur" ref={r} tabIndex={-1} role="dialog" aria-label="Öll lyf">

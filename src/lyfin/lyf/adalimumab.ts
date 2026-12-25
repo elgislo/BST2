@@ -4,7 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 const LYF = '#6fc4ff', TNF = '#ff5f7e'
 
 export const adalimumab: Lyfjagogn = {
-  id: 'adalimumab', n: 'Adalímúmab', efni: 'Adalímúmab', flokkur: 'gigt', lina: 'Liðagigt, sóri og Crohns', litur: LYF,
+  id: 'adalimumab', n: 'Adalímúmab', efni: 'Adalímúmab', serheiti: ['Yuflyma', 'Humira'], flokkur: 'gigt', lina: 'Liðagigt, sóri og Crohns', litur: LYF,
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Sprautað undir húðina', x: 'Lyfið er mótefni, stórt prótein. Maginn myndi melta það. Þess vegna er það gefið með sprautu, oftast á tveggja vikna fresti.', b: 'RD 73, 74', r: ['adaarm'], vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Mótefnið síast hægt úr fitunni. Mest er af því í blóði eftir 5 til 6 daga og um 64% skammtsins skila sér.', ['rangdale']),
@@ -22,6 +22,7 @@ export const adalimumab: Lyfjagogn = {
       { fra: 10, x: 'Nú er magnið orðið nokkuð stöðugt.', r: ['rangdale'], lysa: [{ id: 'hjarta', texti: 'Jafnvægi', hlid: 90 }] },
       { fra: 24, x: 'Einkenni höfðu minnkað um minnst 20% hjá 67 af 100 á lyfinu en 15 af 100 á lyfleysu. Allir tóku líka metótrexat.', r: ['adaarm'], lysa: [{ id: 'hjarta', texti: 'Minni bólga', hlid: 90 }] },
     ] }, smatt: 'Kúrfan er reiknuð með 14 daga helmingunartíma.' },
+    { t: 'Yuflyma', g: 'vefur', sena: 'Sprautan', hluti: 'Jafngilt', horn: { fra: [1.2, 1.2, 14], a: [0.45, 0, 0] }, rofi: ['Eldri Humira', 'Yuflyma'], h: 'Sama mótefni, minni vökvi', x: 'Yuflyma er líftæknilyfshliðstæða við Humira. Virka efnið er það sama, adalímúmab. Eftir 24 vikur höfðu einkenni minnkað hjá 83 af 100 á báðum lyfjum.', r: ['yufjafn', 'yufhlid'], an: ['Humira kom fyrst', 'Eldri blandan er helmingi þynnri og í henni er sítrat. Nú er líka til þéttari Humira án sítrats, eins og Yuflyma.', undefined, ['yufjafn']], lykill: [[LYF, 'Adalímúmab'], ['#ffb03a', 'Sítrat']], smatt: [['Súlurnar: einkenni minnkuðu um minnst 20%. ', ['yufskipti']], ['Þéttari Humira án sítrats olli minni sársauka við stunguna en sú eldri. Nálin var líka grennri. ', ['yufverkur']], ['Lifandi frumur búa mótefni til, svo hliðstæðan er mjög lík en ekki nákvæm eftirmynd.', ['yufhlid']]] },
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
@@ -43,6 +44,7 @@ export const adalimumab: Lyfjagogn = {
     { q: 'Af hverju er lyfið gefið með sprautu?', o: ['Það er prótein sem meltist í maga', 'Það er of súrt', 'Það virkar aðeins í húð', 'Það er olía'], x: 'Mótefni eru stór prótein. Meltingin klippir þau niður.', b: 'RD 73, 74' },
     { q: 'Af hverju er leitað að földum berklum fyrir meðferð?', o: ['TNF hjálpar til við að halda þeim í skefjum', 'Lyfið inniheldur bakteríur', 'Berklar eyða lyfinu', 'Berklar valda liðagigt'], x: 'Þegar TNF er fjarlægt getur gömul sýking blossað upp.', b: 'Ja 118, 712' },
     { q: 'Hvað er langt í að helmingur lyfsins sé farinn?', o: ['10 til 20 dagar', '10 til 20 mínútur', '2 til 4 tímar', '1 ár'], x: 'Mótefni endast lengi í blóði og því nægir sprauta á tveggja vikna fresti.', b: 'RD 74' },
+    { q: 'Hvað er Yuflyma?', o: ['Líftæknilyfshliðstæða við Humira', 'Verkjalyf í töflu', 'Bóluefni við berklum', 'Barksteri'], x: 'Virka efnið í báðum er adalímúmab og áhrifin mældust jöfn.', r: ['yufjafn'] },
     { q: 'Af hverju getur lyfið hætt að virka?', o: ['Líkaminn myndar mótefni gegn því', 'Viðtakarnir hverfa', 'Maginn brýtur það niður', 'Nýrun læra að sía það'], x: 'Það sást hjá 17 af 100 á 28 vikum.', r: ['adamot'] },
   ],
 }

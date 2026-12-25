@@ -63,7 +63,7 @@ function ferd(st: Stada): Syn {
   const { l, i } = st, F = l.ferd!, n = Math.min(st.stod, F.length - 1), x = F[n], beint = x.vegur === 'heili' ? l.skref.findIndex((y) => y.t === 'Taugamótin') : -1
   const form = [...new Set([x.fra === 'tafla' ? x.til : x.fra, x.til])].filter((f) => f !== 'tafla')
   return { horn: hornStodvar(x), sena: <Ferd key={l.id} lyf={l.id} stodvar={F} i={n} onStod={st.setStod} />, blad: <>
-    <p className="stodvanumer">{x.n} · {n + 1} af {F.length}</p><h2>{x.h}</h2><Mal>{texti({ x: x.x, b: x.b, r: x.r })}</Mal>
+    <p className="stodvanumer">{x.n} · {n + 1} af {F.length}</p><h2>{x.h}</h2><Mal>{texti({ x: x.x, b: x.b, r: x.r })}</Mal>{n === 0 && l.serheiti && <p className="smatt">Sérheiti: {l.serheiti.join(', ')}</p>}
     {form.length > 0 && <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(l.id, f) }} />{l.form?.[f] ?? (f === 'virkt' ? VIRKTEFNI[l.id] : FORM[f])}</li>)}</ul>}
     <div className="takkar afram"><button type="button" disabled={n === 0} onClick={() => st.setStod(n - 1)}>Til baka</button>{n < F.length - 1 ? <button type="button" className="adal" onClick={() => st.setStod(n + 1)}>Áfram: {F[n + 1].n}</button> : <button type="button" className="adal" onClick={() => st.fara(i + 1)}>Næst: {l.skref[i + 1].t}</button>}{beint > 0 && <button type="button" onClick={() => st.fara(beint)}>Skoða taugamótin</button>}</div>
     <Valkostir flokkur="stodvar" v={F} nu={x.id} velja={(_, m) => st.setStod(m)} />{st.lyfjaval}</> }

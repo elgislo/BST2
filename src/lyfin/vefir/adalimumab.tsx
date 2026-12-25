@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useProtein } from '../../melting/EnsimSenur'
-import { useMjukt, useNet, useVef } from '../../sjukdomar/Senur'
+import { useMjukt, useNet, useTimi, useVef } from '../../sjukdomar/Senur'
 import { Agnir } from '../../svid/Agnir'
 import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
@@ -83,5 +83,48 @@ export function Blodmagn({ gildi: v }: Hlutaeigindi) {
     {Array.from({ length: 13 }, (_, i) => <path key={i} d={`M${X(i * 2)} 111l-3.5 -6h7z`} fill={LYF} opacity={i * 2 <= v ? 1 : 0.35} />)}
     <path d={Array.from({ length: 261 }, (_, i) => `${i ? 'L' : 'M'}${X(i / 10)},${Y(MAGN(i / 10))}`).join('')} fill="none" stroke={LYF} strokeWidth="2.6" />
     <circle cx={X(v)} cy={Y(MAGN(v))} r="6" fill={LYF} stroke="#120a14" strokeWidth="2" /><text x="12" y="124">Byrjun</text><text x="328" y="124" textAnchor="end">26 vikur</text>
+  </svg>
+}
+
+/* ---------- Yuflyma og eldri blandan af Humira: jafn mikið lyf í helmingi minni vökva ---------- */
+const HS = 10, SITRAT = '#ffb03a', NM = 34, NEDST = 1.15, FITAN: [number, number, number, number][] = [[-4.6, -1.7, -1.1, 0.95], [-3, -2.3, -1.4, 0.95], [-2.6, -1.35, -2, 0.8], [2.9, -1.6, -1.5, 0.95], [4.5, -2.1, -1.2, 0.95], [1.3, -2.8, -2, 0.95], [-1.2, -3, -1.9, 0.95], [5.9, -1.4, -1.6, 0.8], [-6, -2.4, -1.5, 0.85]]
+export function Sprautan({ lyf }: Senueigindi) {
+  const sima = useThree((q) => q.size.width < q.size.height), T = useTimi(lyf ? 1 : 0), mot = useProtein('motefni'), H = lyf ? 1.35 : 2.7, lengd = lyf ? 2.2 : 4.2, bulla = useRef<THREE.Group>(null), vokvi = useRef<THREE.Mesh>(null), pollur = useRef<THREE.Mesh>(null)
+  const gler = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#cfe0ff', transparent: true, opacity: 0.09, roughness: 0.08, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), []), vatn = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#a8d4f4', transparent: true, opacity: 0.13, roughness: 0.5, depthWrite: false }), [])
+  const hud = useVef({ a: '#d99a86', b: '#94544a', tid: 2, hryf: 0.05, gljai: 0.4 }), fita = useVef({ a: '#c99a3e', b: '#8a5e1e', tid: 1.2, hryf: 0.02, gljai: 0.6 })
+  /** Hve mikið er búið að sprauta inn, 0 til 1. */
+  const q = () => Math.min(1, Math.max(0, ((T.current % HS) - 1.4) / lengd)), enda = () => 1 - mjuk(HS - 0.7, HS - 0.1, T.current % HS)
+  useFrame(() => { const u = q(), h = Math.max(0.02, H * (1 - u)); bulla.current?.position.set(0, NEDST + h, 0); if (vokvi.current) { vokvi.current.scale.y = h; vokvi.current.position.y = NEDST + h / 2 } { const s = Math.max(0.01, (lyf ? 1.05 : 1.35) * Math.cbrt(u) * enda()); pollur.current?.scale.set(s * 1.25, s * 0.85, s * 0.7) } })
+  /** Agnirnar bíða í sprautunni, fara niður nálina og dreifast um pollinn. */
+  const stadur = (i: number, k: number, t: number, o: THREE.Object3D, rr: number) => {
+    const r = slembi(i, k), u = q(), a = slembi(i, k + 1) * 6.283, d = Math.sqrt(slembi(i, k + 2)) * rr, s = (u - r) * lengd, nid = mjuk(0, 0.35, s)
+    if (u <= r) o.position.set(Math.cos(a) * d, NEDST + 0.12 + Math.max(0, r - u) * (H - 0.15), Math.sin(a) * d)
+    else if (nid < 1) o.position.set(0, lerp(NEDST, -1.5, nid), 0.12)
+    else { const R = (lyf ? 1.0 : 1.3) * Math.cbrt(slembi(i, k + 3)) * mjuk(0.35, 1.3, s), b = Math.acos(2 * slembi(i, k + 4) - 1); o.position.set(Math.cos(a) * Math.sin(b) * R * 1.25, -1.75 + Math.cos(b) * R * 0.72, 0.45 + Math.sin(a) * Math.sin(b) * R * 0.5) }
+    o.position.y += 0.03 * Math.sin(t * 1.3 + i); return u > r && nid < 1
+  }
+  return <group position={sima ? [0, 1.1, 0] : [0.9, -0.25, 0]} scale={sima ? 0.5 : 0.86}>
+    <mesh position={[0, 0.06, -0.9]} material={hud} raycast={() => null}><boxGeometry args={[14.4, 0.42, 2.2, 60, 4, 12]} /></mesh>
+    {FITAN.map(([x, y, z, r], i) => <mesh key={i} position={[x, y, z]} material={fita} raycast={() => null}><sphereGeometry args={[r, 36, 26]} /></mesh>)}
+    <mesh position={[0, NEDST + 1.55, 0]} material={gler} raycast={() => null} renderOrder={4}><cylinderGeometry args={[0.72, 0.72, 3.2, 56, 1, true]} /></mesh>
+    <mesh position={[0, NEDST - 0.14, 0]} material={gler} raycast={() => null} renderOrder={4}><cylinderGeometry args={[0.72, 0.1, 0.24, 56, 1, true]} /></mesh>
+    <mesh position={[0, -0.25, 0]} raycast={() => null}><cylinderGeometry args={[0.045, 0.045, 2.4, 20]} /><meshStandardMaterial color="#aab2be" metalness={0.85} roughness={0.28} /></mesh>
+    <mesh ref={vokvi} material={vatn} raycast={() => null} renderOrder={2}><cylinderGeometry args={[0.7, 0.7, 1, 48]} /></mesh>
+    <group ref={bulla}><mesh position={[0, 0.11, 0]} raycast={() => null}><cylinderGeometry args={[0.69, 0.69, 0.22, 48]} /><meshPhysicalMaterial color="#3a3244" roughness={0.5} /></mesh><mesh position={[0, 1.35, 0]} raycast={() => null}><cylinderGeometry args={[0.13, 0.13, 2.3, 24]} /><meshPhysicalMaterial color="#5b5268" roughness={0.5} /></mesh></group>
+    <mesh ref={pollur} position={[0, -1.75, 0.3]} material={vatn} raycast={() => null} renderOrder={2}><sphereGeometry args={[1.15, 40, 28]} /></mesh>
+    <Agnir n={NM} litur={LYF} ljos={0.3} f={(i, t, o) => { const nal = stadur(i, 1852, t, o, 0.42); o.rotation.set(0.4 * Math.sin(t * 0.5 + i), 0.5 * Math.cos(t * 0.4 + i), i * 2.4); o.scale.setScalar((nal ? 0.012 : 0.024) * enda()) }}><primitive object={mot} attach="geometry" /></Agnir>
+    {!lyf && <Agnir n={70} litur={SITRAT} ljos={0.4} r={0.05} f={(i, t, o) => { stadur(i, 1857, t, o, 0.6); o.scale.setScalar(enda()) }} />}
+    <Merki position={[1.05, NEDST + (lyf ? 1.35 : 2.5), 0.3]} hlid={sima ? 14 : 24} texti={lyf ? '0,4 ml' : '0,8 ml'} flokkur="lina fremst" />
+    <Merki position={[-3.4, 0.75, 0.3]} texti="Húð" flokkur="daufur" /><Merki position={[-3.4, -1.7, 0.6]} texti="Fita" flokkur="daufur" />
+    <Merki position={[0.9, -1.8, 0.8]} hlid={sima ? 18 : 40} texti={lyf ? '40 mg af adalímúmabi' : '40 mg af adalímúmabi og sítrat'} flokkur="lina" />
+  </group>
+}
+
+/** Hve mörgum batnaði eftir ár: Yuflyma allan tímann, Humira allan tímann eða skipt á miðri leið. */
+export function Jafngilt() {
+  const L: [string, number, string][] = [['Yuflyma allt árið', 80.5, LYF], ['Humira allt árið', 77.8, '#b9a2e8'], ['Skipt yfir í Yuflyma', 82.2, '#7fd8c0']]
+  return <svg viewBox="0 0 340 122" className="ferilgraf" role="img" aria-label="Einkenni höfðu minnkað um minnst 20% eftir ár hjá 81 af 100 á Yuflyma, 78 á Humira og 82 sem skiptu yfir.">
+    {L.map(([n, v, c], i) => <g key={n}><text x="128" y={26 + i * 32} textAnchor="end">{n}</text><rect x="136" y={12 + i * 32} width={v * 2.1} height="20" rx="5" style={{ fill: c }} /><text x={144 + v * 2.1} y={26 + i * 32} style={{ fill: c }}>{Math.round(v)}</text></g>)}
+    <text x="136" y="117">Betri eftir ár, af hverjum 100</text>
   </svg>
 }

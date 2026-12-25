@@ -48,6 +48,8 @@ export interface Lyfjagogn extends Kafli {
   efni: string; flokkur: Flokkur; lina: string; litur: string
   ferd: Stod[]; ahrif: Ahrif[]; auka: Aukaverkun[]; spurn: Spurn[]
   brautir?: Braut[]; mark?: MarkStill; kedjur?: Record<string, [string[], string[]]>
+  /** Sérheiti sem fólk þekkir lyfið undir. Þau finnast í leitinni, í stafrófinu og hafa eigin slóð. */
+  serheiti?: string[]
   /** Virka efnið ef það er annað en efnið í töflunni. */
   virkt?: string
   /** Nafn á súlunni í Aukaverkunum ef það er annað en nafn lyfsins. */

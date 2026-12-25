@@ -28,7 +28,7 @@ export default [
   w('α1-viðtaki', 'α1-viðtak:ki', 'Viðtaki fyrir noradrenalín á sléttum vöðvum. Þegar kveikt er á honum dragast æðar saman.', 'RD 186'),
   w('Múskarínviðtaki', 'múskarínviðtak:ki', 'Viðtaki fyrir asetýlkólín. Hann kveikir á munnvatni og þörmum og hægir á hjartanu.', 'RD 599'),
   w('Oflæti', 'oflæti:hk', 'Tímabil með mikilli orku, hröðum hugsunum og litlum svefni. Það er hluti af geðhvörfum.', 'RD 620'),
-  w('Forðatafla', 'forðatafla, forðatöflu, forðatöflur, forðatöflum, forðataflan', 'Tafla sem losar lyfið hægt svo það endist lengur í blóðinu.', undefined, ['quexr']),
+  w('Forðatafla', 'forðatafla, forðatöflu, forðatöflur, forðatöflum, forðataflan, forðatöfluna, forðatöflunni, forðatöflurnar', 'Tafla sem losar lyfið hægt svo það endist lengur í blóðinu.', 'GG 21', ['quexr']),
   w('Hlutaörvi', 'hlutaörvi, hlutaörva, hlutaörvinn, hlutaörvar, hlutaörvum', 'Efni sem sest á viðtaka og gefur aðeins hluta af fullu boði. Það tekur um leið sætið af boðefni líkamans.', 'GG 430; RD 600'),
   w('Akatisía', 'akatisía, akatisíu, akatisíunni', 'Innri órói og þörf fyrir að hreyfa sig stöðugt. Hún getur fylgt geðrofslyfjum.', 'GG 438'),
   w('5-HT1A-viðtaki', '5-HT1A-viðtak:ki', 'Viðtaki fyrir serótónín í heila. Hann hemur taugafrumur og tengist skapi og hegðun.', 'RD 218, 219'),
@@ -205,5 +205,7 @@ export default [
   w('C-þráður', 'C-þráður, C-þræðir, C-þræði, C-þráðum', 'Grannur taugaþráður án mýlis. Hann ber hægan, brennandi verk og hitaskyn á um 1 metra hraða á sekúndu.', 'GG 570; Gu 583, 584'),
   w('Aδ-þráður', 'Aδ-þráður, Aδ-þræðir, Aδ-þræði, Aδ-þráðum', 'Grannur taugaþráður með þunnu mýli. Hann ber fyrsta, hvassa verkinn og kuldaskyn.', 'GG 570; Gu 583, 584'),
   w('Mænudeyfing', 'mænudeyf:ing', 'Staðdeyfilyf er sett í vökvann í mænugöngunum, neðarlega í bakinu. Neðri hluti líkamans dofnar en manneskjan er vakandi.', 'GG 578'),
+  w('Líftæknilyfshliðstæða', 'líftæknilyfshliðstæða, líftæknilyfshliðstæðu, líftæknilyfshliðstæður, líftæknilyfshliðstæðum, líftæknilyfshliðstæðan', 'Lyf úr lifandi frumum sem er mjög líkt eldra líftæknilyfi. Sýna þarf fram á að það verki jafn vel áður en það er leyft. Á ensku biosimilar.', undefined, ['yufhlid']),
+  w('Sítrat', 'sítrat, sítrats, sítrati', 'Salt af sítrónusýru. Það var notað til að halda sýrustigi lyfjablöndunnar stöðugu en getur sviðið undan því.', undefined, ['yufjafn']),
   w('CYP1A2', 'CYP1A2', 'Ensím í lifur sem brýtur niður sum lyf, til dæmis teófýllín og lídókaín.', 'GG 1042', ['lidcyp']),
 ]

@@ -69,8 +69,9 @@ export const SKAPURINN: Flokkahillur[] = FLOKKAR.map(([id, n]) => {
 
 /** A og Á, I og Í og svo framvegis eru saman, því vafrar raða þeim ekki allir eins. */
 const stafur = (n: string) => n[0].toLocaleUpperCase('is').normalize('NFD').replace('\u0301', '').normalize('NFC')
-/** Öll lyfin í stafrófsröð, ein hilla á hvern staf. LYFIN er þegar raðað. */
-export const STAFROF: Hilla[] = [...new Set(LYFIN.map((l) => stafur(l.n)))].map((s) => ({ n: s, lyf: LYFIN.filter((l) => stafur(l.n) === s) }))
+/** Öll lyfin í stafrófsröð, ein hilla á hvern staf. Sérheiti eru með og vísa á sama lyf. */
+const MEDHEITUM: Lyfjagogn[] = [...LYFIN, ...LYFIN.flatMap((l) => (l.serheiti ?? []).map((n) => ({ ...l, n, efni: l.n, serheiti: undefined })))].sort((a, b) => a.n.localeCompare(b.n, 'is'))
+export const STAFROF: Hilla[] = [...new Set(MEDHEITUM.map((l) => stafur(l.n)))].map((s) => ({ n: s, lyf: MEDHEITUM.filter((l) => stafur(l.n) === s) }))
 
 /** Allt sem leitin finnur lyf eftir: nafn, efni, notkun og hilla. Heiti flokksins er ekki með, annars fyndist astmalyf undir „ofnæmi“. */
-export const LEITARORD: Record<string, string> = Object.fromEntries(LYFIN.map((l) => [l.id, [l.n, l.efni, l.lina, ...SKAPURINN.flatMap((f) => f.hillur.filter((h) => h.lyf.includes(l)).map((h) => h.n))].join(' ')]))
+export const LEITARORD: Record<string, string> = Object.fromEntries(LYFIN.map((l) => [l.id, [l.n, l.efni, ...(l.serheiti ?? []), l.lina, ...SKAPURINN.flatMap((f) => f.hillur.filter((h) => h.lyf.includes(l)).map((h) => h.n))].join(' ')]))
