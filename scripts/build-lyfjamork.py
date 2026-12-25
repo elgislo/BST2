@@ -794,3 +794,41 @@ if vill('cyp3a4'):
     # Lifrarensímið CYP3A4 með rítónavíri (3NXU). Tíasólhringur lyfsins situr á járninu í hem-hópnum.
     A = [a for a in lesa('3NXU.cif') if a[1] not in ('HOH', 'DMS')]; pr = [a for a in A if a[5] and a[2] == 'A']; m = X(pr).mean(0); n = lambda c: min({a[2] for a in A if a[1] == c}, key=lambda k: np.linalg.norm(X([a for a in A if a[2] == k and a[1] == c]).mean(0) - m)); r, h = n('RIT'), n('HEM'); H = [a for a in A if a[2] == h and a[1] == 'HEM']; L = [a for a in A if a[2] == r and a[1] == 'RIT']; fe = [a for a in H if a[0] == 'FE'][0]; print('Fe-lyf', round(float(np.linalg.norm(X(L) - np.array(fe[6]), axis=1).min()), 2))
     gera('cyp3a4', pr + L, lambda a: a[1] == 'RIT', himna=False, fram=0.6, fylgja={'heme': H})
+if vill('alendronat'):
+    # Farnesýldífosfatsynþasi úr mönnum með alendrónati (2F92). FPP lagt í sama sæti eftir fosfórunum tveimur.
+    A = [a for a in lesa('2F92.cif') if a[5] or a[1] == 'AHD']; gera('alendronat', A, lambda a: a[1] == 'AHD', himna=False, hyrn=20000, fram=0.8, skali=1.15)
+    d = json.load(open('src/data/mork/alendronat.json')); P = np.array([a[1:4] for a in d['lyf']['a']]) * 17 / 1.15; el = [a[0] for a in d['lyf']['a']]; print(el)
+    def sdf(f):
+        q = open('vinna/pdb2/' + f).read().split('\n'); na, nb = int(q[3][:3]), int(q[3][3:6]); at = [l.split() for l in q[4:4 + na]]; hv = [i for i, a in enumerate(at) if a[3] != 'H']; nr = {i: j for j, i in enumerate(hv)}
+        return [at[i][3] for i in hv], np.array([[float(c) for c in at[i][:3]] for i in hv]), [(nr[a], nr[b]) for a, b in [(int(l[:3]) - 1, int(l[3:6]) - 1) for l in q[4 + na:4 + na + nb]] if a in nr and b in nr]
+    k = lambda E, Q, T, s: {'a': [[e, *(np.array(p) * s).round(3).tolist()] for e, p in zip(E, Q)], 't': T}
+    for f in ('GPP', 'IPE', 'FPP'):
+        E, Q, T = sdf(f + '.sdf'); d[f.lower()] = k(E, Q - Q.mean(0), T, 1.15 / 17); print(f, len(E), np.ptp(Q, 0).round(1))
+    # Steinefni beina: hýdroxýapatít (COD 9001233), flöturinn (010) vísar upp. Alendrónat leitar að kalsíum á yfirborðinu.
+    t = open('vinna/pdb2/hap.cif').read().split('_atom_site_U_iso_or_equiv')[1].split('loop_')[0].split('\n'); at = [l.split() for l in t if len(l.split()) >= 4 and l[0].isalpha()]; f0 = lambda s: float(s.split('(')[0]); print([a[:4] for a in at])
+    sym = [lambda x, y, z: (x, y, z), lambda x, y, z: (-y, x - y, z), lambda x, y, z: (y - x, -x, z), lambda x, y, z: (-x, -y, z + .5), lambda x, y, z: (y, y - x, z + .5), lambda x, y, z: (x - y, x, z + .5)]; sym += [lambda x, y, z, g=g: tuple(-q for q in g(x, y, z)) for g in list(sym)]
+    ein = []
+    for a in at:
+        e = 'Ca' if a[0].startswith('Ca') else a[0][0]
+        for g in sym:
+            p = tuple(round(q % 1, 4) % 1 for q in g(*(f0(v) for v in a[1:4])))
+            if not any(e == b[0] and all(min(abs(u - v), 1 - abs(u - v)) < 0.02 for u, v in zip(p, b[1])) for b in ein): ein.append((e, p))
+    ein = [b for b in ein if b[0] in ('Ca', 'P', 'O')]; print('EINING', {e: sum(b[0] == e for b in ein) for e in ('Ca', 'P', 'O')}); a_, c_ = 9.4166, 6.8745; W, DZ, H = 31, 13, 9.5
+    pt = {e: np.array([[a_ * (p[0] + i) - a_ / 2 * (p[1] + j), a_ * math.sqrt(3) / 2 * (p[1] + j), c_ * (p[2] + k)] for q, p in ein if q == e for i in range(-9, 9) for j in range(-4, 4) for k in range(-4, 5)]) for e in ('Ca', 'P', 'O')}
+    inni = lambda Q: Q[(abs(Q[:, 0]) < W) & (abs(Q[:, 2]) < DZ) & (Q[:, 1] < 0.6) & (Q[:, 1] > -H)]; ca, p = inni(pt['Ca']), inni(pt['P']); o = pt['O']; o = o[np.array([np.linalg.norm(p - q, axis=1).min() < 1.7 for q in o])]; print('STEINN', len(ca), len(p), len(o), 'hæst', ca[:, 1].max().round(1), o[:, 1].max().round(1))
+    E, Q, T = sdf('AHD.sdf'); ip = [i for i, e in enumerate(E) if e == 'P']; n_ = E.index('N'); r = np.random.default_rng(3); os_ = [i for i, e in enumerate(E) if e == 'O']; Q = Q - Q.mean(0); S0 = np.concatenate([ca, p, o]); r0 = np.array([2.35] * len(ca) + [3.3] * len(p) + [2.75] * len(o)); lyf = []
+    def snu3(v): a, b, c = v; R = lambda i, w: np.roll(np.roll(np.array([[1, 0, 0], [0, math.cos(w), -math.sin(w)], [0, math.sin(w), math.cos(w)]]), i, 0), i, 1); return R(0, a) @ R(1, b) @ R(2, c)
+    for x, z in ((-23, 2), (-14.5, -5), (-7, 5), (1, -2), (9, 6), (16, -4), (24, 3)):
+        nær = S0[np.linalg.norm(S0 - [x, 0, z], axis=1) < 16]; rn = r0[np.linalg.norm(S0 - [x, 0, z], axis=1) < 16]; cn = ca[np.linalg.norm(ca - [x, 0, z], axis=1) < 16]; best = None; ut = np.concatenate([Q0 for Q0 in lyf]) if lyf else np.array([[99., 99, 99]])
+        def orka(v):
+            M = Q @ snu3(v[:3]).T + v[3:]; D_ = np.linalg.norm(M[:, None] - nær[None], axis=-1); c = np.sort(np.linalg.norm(M[os_][:, None] - cn[None], axis=-1).min(1))[:4]; return ((c - 2.4) ** 2).sum() * 2 + (np.clip(rn - D_, 0, None) ** 2).sum() * 2 - 0.12 * (M[n_, 1] - M[ip, 1].mean()) + (np.clip(4 - np.linalg.norm(M[:, None] - ut[None], axis=-1), 0, None) ** 2).sum()
+        for _ in range(26):
+            v = np.array([*(r.random(3) * 6.28), x + r.normal() * 2, 4 + r.random() * 2, z + r.normal() * 2]); e = orka(v); s = 0.5
+            for _ in range(500):
+                w = v + r.normal(size=6) * s * [1, 1, 1, 2, 2, 2]; y = orka(w)
+                if y < e: v, e = w, y
+                else: s = max(s * 0.985, 1e-3)
+            if best is None or e < best[0]: best = (e, v)
+        M = Q @ snu3(best[1][:3]).T + best[1][3:]; lyf.append(M); print('LYF', round(best[0], 2), 'O-Ca', np.sort(np.linalg.norm(M[os_][:, None] - cn[None], axis=-1).min(1))[:4].round(2), 'N yfir P', round(float(M[n_, 1] - M[ip, 1].mean()), 1))
+    s = 1 / 9; g = lambda V: (V * s).round(3).tolist(); d['steinn'] = {'ca': g(ca), 'p': g(p), 'o': g(o)}; d['a_steini'] = [{'c': g(M.mean(0)), 'm': k(E, M - M.mean(0), T, s)} for M in lyf]
+    json.dump(d, open('src/data/mork/alendronat.json', 'w'), separators=(',', ':')); print('VASI', d['vasi'], d['kassi'], os.path.getsize('src/data/mork/alendronat.json'))
