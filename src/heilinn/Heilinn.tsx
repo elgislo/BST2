@@ -1,12 +1,13 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import type { Rammi } from '../lifur/efni'
 import Hreyfingin from './Hreyfingin'
+import Minnid from './Minnid'
 import '../lifur/lifur.css'
 import '../ondun/ondun.css'
 import './heilinn.css'
 
 /** Nýr flipi: ein skrá hér, sjá skipulagið í athugasemd efst í hverjum flipa. */
-const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['hreyfing', 'Hreyfingin', Hreyfingin]]
+const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['hreyfing', 'Hreyfingin', Hreyfingin], ['minni', 'Minnið', Minnid]]
 const HAMIR = FLIPAR.map(([h, t]) => [h, t] as [string, string])
 const lesa = () => { const u = location.hash.split('/')[2]; return HAMIR.some(([h]) => h === u) ? u : FLIPAR[0][0] }
 

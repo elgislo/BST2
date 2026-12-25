@@ -4,10 +4,10 @@ import type { Lyfjagogn } from '../gerd'
 
 const NIGRA: [number, number, number] = [0.08, 6.85, -0.04]
 const HREYFING: Braut = {
-  id: 'hreyfing', n: 'Hreyfing', litur: '#ff9ad0', efni: 'Dópamín', upp: { p: NIGRA, n: 'Svartfylling í miðheila' }, hlutar: ['djupkjarnar', 'hreyfiborkur'],
+  id: 'hreyfing', n: 'Hreyfing', litur: '#ff9ad0', efni: 'Dópamín', upp: { p: NIGRA, n: 'Sortukjarni í miðheila' }, hlutar: ['djupkjarnar', 'hreyfiborkur'],
   leidir: [[NIGRA, [0.1, 6.92, 0.05], [0.15, 6.99, 0.14], [0.2, 7.04, 0.2]], [NIGRA, [0.12, 6.92, 0], [0.2, 6.98, 0.04], [0.25, 7.03, 0.06]], [[-0.08, 6.85, -0.04], [-0.1, 6.92, 0.05], [-0.15, 6.99, 0.14], [-0.2, 7.04, 0.2]], [[-0.08, 6.85, -0.04], [-0.12, 6.92, 0], [-0.2, 6.98, 0.04], [-0.25, 7.03, 0.06]]],
   mark: [{ p: [0.21, 7.04, 0.13], r: [0.09, 0.09, 0.15], n: 'Djúpkjarnar', hl: 40 }, { p: [-0.21, 7.04, 0.13], r: [0.09, 0.09, 0.15] }],
-  an: { h: 'Dópamínið er að klárast', x: 'Taugafrumur í svartfyllingu senda dópamín til djúpkjarna, sem hjálpa til við að hefja og stöðva hreyfingar. Í Parkinsonsveiki deyja þessar frumur. Þá verða hreyfingar hægar og vöðvar stífir.', b: '249, 253', r: ['levyfir'] },
+  an: { h: 'Dópamínið er að klárast', x: 'Taugafrumur í sortukjarna senda dópamín til djúpkjarna, sem hjálpa til við að hefja og stöðva hreyfingar. Í Parkinsonsveiki deyja þessar frumur. Þá verða hreyfingar hægar og vöðvar stífir.', b: '249, 253', r: ['levyfir'] },
   med: { h: 'Dópamínið eykst á ný', x: 'Myndgreining sýndi meira dópamín í djúpkjörnum eftir einn skammt. Því meira sem það jókst, því minni urðu stirðleiki og hægar hreyfingar. Skjálftinn fylgdi ekki með.', r: ['levpet'] },
 }
 
@@ -47,7 +47,7 @@ export const levodopa: Lyfjagogn = {
   spurn: [
     { q: 'Af hverju er dópamín ekki gefið beint?', o: ['Það kemst ekki úr blóði inn í heila', 'Það er of dýrt', 'Það eyðist í ljósi', 'Það virkar of lengi'], x: 'Levódópa kemst inn og breytist þar í dópamín.', r: ['levyfir'] },
     { q: 'Hvað gerir karbídópa?', o: ['Stöðvar ensímið utan heilans', 'Býr til dópamín', 'Drepur veirur', 'Opnar kalsíumgöng'], x: 'Þannig nær meira af levódópa inn í heilann.', r: ['levcarb', 'levyfir'] },
-    { q: 'Hvar eru frumurnar sem deyja í Parkinsonsveiki?', o: ['Í svartfyllingu í miðheila', 'Í litla heila', 'Í mænunni', 'Í heiladingli'], x: 'Þær senda dópamín til djúpkjarna.', b: '249', r: ['levyfir'] },
+    { q: 'Hvar eru frumurnar sem deyja í Parkinsonsveiki?', o: ['Í sortukjarna í miðheila', 'Í litla heila', 'Í mænunni', 'Í heiladingli'], x: 'Þær senda dópamín til djúpkjarna.', b: '249', r: ['levyfir'] },
     { q: 'Af hverju sveiflast áhrifin meira eftir mörg ár?', o: ['Færri taugaendar geyma dópamín', 'Lifrin stækkar', 'Lyfið safnast upp í fitu', 'Maginn hættir að taka við töflum'], x: 'Magnið í heilanum fylgir þá magninu í blóðinu.', r: ['levyfir'] },
   ],
 }

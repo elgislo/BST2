@@ -21,7 +21,7 @@ const FRAMHEILI: Braut = {
   med: { h: 'Lyfið heldur lágmarksboði', x: 'Kenningin er að lyfið örvi viðtakana nóg til að þessi einkenni versni ekki.', b: 'RD 600; Me 661' },
 }
 const HREYFING: Braut = {
-  id: 'hreyfing', n: 'Hreyfing', litur: '#ffb0e0', efni: 'Dópamín', upp: { p: NIGRA, n: 'Svartfylling' }, hlutar: ['djupkjarnar', 'hreyfiborkur'],
+  id: 'hreyfing', n: 'Hreyfing', litur: '#ffb0e0', efni: 'Dópamín', upp: { p: NIGRA, n: 'Sortukjarni' }, hlutar: ['djupkjarnar', 'hreyfiborkur'],
   leidir: [[NIGRA, [0.1, 6.92, 0.05], [0.15, 6.99, 0.14], [0.2, 7.04, 0.2]], [NIGRA, [0.12, 6.92, 0], [0.2, 6.98, 0.04], [0.25, 7.03, 0.06]], [[-0.08, 6.85, -0.04], [-0.1, 6.92, 0.05], [-0.15, 6.99, 0.14], [-0.2, 7.04, 0.2]]],
   mark: [{ p: [0.21, 7.04, 0.13], r: [0.09, 0.09, 0.15], n: 'Djúpkjarnar', hl: 40 }, { p: [-0.21, 7.04, 0.13], r: [0.09, 0.09, 0.15] }],
   an: { h: 'Dópamín smyr hreyfingar', x: 'Þessi braut hjálpar til við að hefja hreyfingar og stöðva þær.', b: '249, 253' },

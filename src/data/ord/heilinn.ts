@@ -10,4 +10,7 @@ export default [
   w('Subthalamic nucleus', 'subthalamic nucleus', 'Lítill kjarni undir stúkunni sem tilheyrir djúpkjörnunum. Hann örvar hemlandi hluta þeirra.', 'Gu 691; GG 612'),
   w('Intention tremor', 'intention tremor', 'Skjálfti sem kemur í hreyfingu og versnar þegar höndin nálgast markið. Hann fylgir skaða í litla heila.', 'Gu 688, 689'),
   w('D1-viðtaki', 'D1-viðtaki, D1-viðtaka, D1-viðtakar, D1-viðtakinn, D1-viðtökum, D1-viðtakana', 'Viðtaki fyrir dópamín sem örvar frumuna. Í djúpkjörnunum er hann á beinu leiðinni sem hleypir hreyfingu af stað.', 'GG 613'),
+  w('Long-term potentiation', 'long-term potentiation', 'Taugamót styrkjast eftir þétta hrinu boða og haldast sterkari í klukkustundir eða lengur.', 'Me 243, 244', ['bliss73']),
+  w('Long-term depression', 'long-term depression', 'Taugamót veikjast eftir hæga og langa runu boða. AMPA-viðtakar eru þá dregnir úr himnunni.', 'Me 245', ['dudek92']),
+  w('CaMKII', 'CaMKII', 'Ensím sem kalsíum kveikir á í taugafrumum. Það helst virkt eftir að kalsíumið er farið og fjölgar AMPA-viðtökum.', 'Me 245'),
 ]

@@ -14,7 +14,7 @@ const GEDROF: Braut = {
   med: { h: 'Boðin dofna', x: 'Lyfið situr á hluta D2-viðtakanna. Það dregur úr röddum og ranghugmyndum.', b: 'RD 593; GG 431' },
 }
 const HREYFING: Braut = {
-  id: 'hreyfing', n: 'Hreyfing', litur: '#ffb0e0', efni: 'Dópamín', upp: { p: NIGRA, n: 'Svartfylling' }, hlutar: ['djupkjarnar', 'hreyfiborkur'],
+  id: 'hreyfing', n: 'Hreyfing', litur: '#ffb0e0', efni: 'Dópamín', upp: { p: NIGRA, n: 'Sortukjarni' }, hlutar: ['djupkjarnar', 'hreyfiborkur'],
   leidir: [[NIGRA, [0.1, 6.92, 0.05], [0.15, 6.99, 0.14], [0.2, 7.04, 0.2]], [NIGRA, [0.12, 6.92, 0], [0.2, 6.98, 0.04], [0.25, 7.03, 0.06]], [[-0.08, 6.85, -0.04], [-0.1, 6.92, 0.05], [-0.15, 6.99, 0.14], [-0.2, 7.04, 0.2]]],
   mark: [{ p: [0.21, 7.04, 0.13], r: [0.09, 0.09, 0.15], n: 'Djúpkjarnar', hl: 40 }, { p: [-0.21, 7.04, 0.13], r: [0.09, 0.09, 0.15] }],
   an: { h: 'Dópamín smyr hreyfingar', x: 'Þessi braut hjálpar til við að hefja hreyfingar og stöðva þær.', b: '249, 253' },

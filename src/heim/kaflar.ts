@@ -18,7 +18,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   ] },
   { hopur: 'Stjórnkerfi líkamans', k: [
     { slod: 'taugar', nafn: 'Taugafruman', x: 'Sendu boð, opnaðu göngin og fylgdu boðefninu', hluti: ['heili'] },
-    { slod: 'heilinn', nafn: 'Heilinn', x: 'Teygðu þig í glas, slökktu á litla heila og sjáðu hvað breytist', hluti: ['heili'], leit: 'heilinn litli heili djúpkjarnar hreyfibörkur hreyfing samhæfing skjálfti dópamín parkinson ataxía purkinje putamen læra hreyfingu' },
+    { slod: 'heilinn', nafn: 'Heilinn', x: 'Teygðu þig í glas, vektu minningu og styrktu taugamót', hluti: ['heili'], leit: 'heilinn litli heili djúpkjarnar hreyfibörkur hreyfing samhæfing skjálfti dópamín parkinson ataxía purkinje putamen læra hreyfingu minni minnið minning gleyma gleymska læra nám dreki hippocampus skammtímaminni langtímaminni vinnsluminni ltp long-term potentiation nmda ampa griplunabbi ebbinghaus' },
     { slod: 'heili', nafn: 'Taugakerfið', x: 'Taktu heilann í sundur, flýðu hund og sláðu á hné', hluti: ['heili'] },
     { slod: 'maena', nafn: 'Mænan og taugarnar', x: 'Skerðu mænuna, stígðu á nagla og prófaðu heilataugarnar tólf', hluti: ['heili'], leit: 'mæna mænutaugar heilataugar húðgeirar húðgeiri dermatome vöðvageiri mænustunga utanbast deyfing mænuvökvi mænuskaði lömun þverlömun ferlömun brown sequard mænusjokk mænuviðbragð viðbrögð brjósklos þjótak þjótaug settaug ristill andlitslömun bell þrenndartaug flökkutaug andlitstaug heyrnartaug oculomotor trochlear abducens hypoglossal hryggur hryggjarliðir mænutagl cauda equina' },
     { slod: 'kirtlar', nafn: 'Hormónin', x: 'Veldu kirtil og fylgdu hormóninu á markstað', hluti: ['heiladingull', 'undirstuka', 'hostarkirtill', 'milta'] },

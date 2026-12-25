@@ -5,3 +5,14 @@
 .heilakafa .meginmal { margin: 8px 4px 6px; font-size: 15px; line-height: 1.5; }
 .heilakafa .meginmal p { margin: 0 0 8px; }
 .leiksvid .meginmal a[href^='#/']:not(.tilv a) { color: #ffc45a; text-underline-offset: 3px; }
+.gleymskugraf { position: relative; }
+.gleymskugraf > svg { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; fill: #fff; stroke: #1a0b10; stroke-width: 1.5; }
+.talnabord { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 4; display: grid; justify-items: center; gap: 18px; pointer-events: none; }
+.talnabord output { display: flex; gap: 7px; font: 700 34px/1 var(--titill); color: #fff3ea; }
+.talnabord output.ein { font-size: clamp(110px, 17vw, 210px); letter-spacing: .06em; text-shadow: 0 4px 40px rgba(16, 7, 12, .9); }
+.talnabord output i { display: grid; place-items: center; width: 40px; height: 52px; border: 2px solid rgba(255, 225, 215, .3); border-radius: 11px; background: rgba(16, 7, 12, .88); font-style: normal; }
+.talnabord output i.naest { border-color: #ffc45a; }
+.talnabord div { display: grid; grid-template-columns: repeat(3, 68px); gap: 8px; padding: 12px; border-radius: 20px; background: rgba(16, 7, 12, .82); pointer-events: auto; }
+.leiksvid .talnabord button { height: 54px; border: 0; border-radius: 13px; background: rgba(255, 225, 215, .13); font: 600 22px var(--titill); touch-action: manipulation; }
+.leiksvid .talnabord button:hover { background: rgba(255, 225, 215, .24); }
+@media (max-width: 760px) { .talnabord { top: 44%; } .talnabord output { gap: 4px; font-size: 24px; } .talnabord output i { width: 26px; height: 38px; border-radius: 8px; } }
