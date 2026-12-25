@@ -1015,3 +1015,6 @@ if vill('heparin'):
     yfirbord('at', at, 16000, h=1.1); yfirbord('trombin', tr, 11000, h=1.1); yfirbord('xa', xa, 11000, h=1.1); v3 = lambda q: (np.asarray(q) * S).round(3).tolist()
     ser = lambda Q, ks: v3(X([a for a in Q if a[2] in ks and a[3] == 195 and a[0] == 'CB'])[0]); json.dump({'hep': sameind(hep), 'fimm': sameind(fimm), 'midjur': [v3(X([a for a in hep if a[3] == k]).mean(0)) for k in r], 'at': v3(X(at).mean(0)), 'tr': v3(X(tr).mean(0)), 'xa': v3(X(xa).mean(0)), 'str': ser(tr, 'H'), 'sxa': ser(xa, hk)}, open('src/data/mork/heparin.json', 'w'), separators=(',', ':'))
     j = json.load(open('src/data/mork/heparin.json')); print({k: w for k, w in j.items() if k not in ('hep', 'fimm')}); print('KASSI', *[(X(q) * S).min(0).round(1).tolist() + (X(q) * S).max(0).round(1).tolist() for q in (at, tr, xa, hep, fimm)]); vista(os.path.abspath('likon/mark-heparin.glb'))
+if vill('verapamil'):
+    # Kalsíumgöng CaV1.1 úr kanínu með verapamíli í miðju opinu, 6JPA. Aðeins alfa-einingin. Lega í himnu eftir 7JPX í OPM.
+    B = [a for a in upp(lesa('opm_7jpx.pdb')) if a[2] == 'A']; A = [a for a in lesa('6JPA.cif') if a[2] == 'A' and (a[5] or a[1] == '4YH')]; gera('verapamil', leggja(A, B), lambda a: a[1] == '4YH', hyrn=24000, fram=0.4, auka=70)

@@ -220,4 +220,7 @@ export default [
   w('Heparansúlfat', 'heparansúlfat, heparansúlfati, heparansúlfats, heparansúlfatið', 'Sykurkeðja á yfirborði æðaþekju. Hún er skyld heparíni og hindrar að blóð storkni við vegginn.', 'GG 853'),
   w('PF4', 'PF4', 'Jákvætt hlaðið prótein sem blóðflögur geyma í kornum og losa þegar þær virkjast. Á ensku platelet factor 4.', 'GG 859'),
   w('Blóðflagnafæð', 'blóðflagnafæð', 'Of fáar blóðflögur í blóðinu. Algengasta merkið er mar og blæðingar, en ekki þegar heparín veldur henni.', 'Gu 458; GG 859'),
+  w('Ofansleglahraðtaktur', 'ofansleglahraðtaktur, ofansleglahraðtakt, ofansleglahraðtakti, ofansleglahraðtakts, ofansleglahraðtakturinn', 'Kast þar sem hjartað slær mjög hratt af því að rafboðið kemur ofan frá gáttunum, oft í hring um AV-hnútinn.', 'GG 830; Gu 149'),
+  w('Norverapamíl', 'norverapamíl:hk', 'Efni sem lifrin býr til úr verapamíli. Það verkar eins en mun veikar.', 'GG 759'),
+  w('Klasahöfuðverkur', 'klasahöfuðverk:ur', 'Mjög sárir verkir öðrum megin í höfði sem koma í köstum, dag eftir dag um tíma.', 'RD 223'),
 ]
