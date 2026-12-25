@@ -135,6 +135,8 @@ export default [
   w('DHT', 'DHT', 'Díhýdrótestósterón. Verður til úr testósteróni og grípur fastar í andrógenviðtaka.', 'GG 1196'),
   w('5-alfa-redúktasi', '5-alfa-redúkt:asi', 'Ensím sem breytir testósteróni í DHT. Það er í blöðruhálskirtli, hársekkjum og fleiri vefjum.', 'GG 1196, 1829'),
   w('Hárhringur', 'hárhringur, hárhring, hárhringir, hárhringi, hárhringjum, hárhringnum, hárhringurinn', 'Hár vex um tíma, hættir svo að vaxa og dettur. Þá byrjar nýtt hár að vaxa í sama hársekk.', 'GG 1829', ['finsekk']),
+  w('Neyðargetnaðarvörn', 'neyðargetnaðarvörn, neyðargetnaðarvarnar, neyðargetnaðarvarnir', 'Vörn sem er notuð eftir kynlíf, ekki fyrir. Lyfin fresta egglosi, og því skiptir máli hvenær þau eru tekin.', '556; GG 1837', ['levblast']),
+  w('Þungunarpróf', 'þungunarpróf, þungunarprófi, þungunarprófið', 'Próf sem finnur hormónið hCG í þvagi. Fóstrið sendir það frá sér frá því um viku eftir frjóvgun.', '553, 568'),
   w('Candida', 'Candida', 'Gersveppur sem lifir oft á slímhúðum án þess að valda einkennum. Hann getur fjölgað sér þegar varnir veikjast.', 'Ja 39; RD 443'),
   w('Fitusýra', 'fitusýr:va', 'Löng kolefniskeðja sem fita er gerð úr. Frumuhimnur eru líka smíðaðar úr fitusýrum.', 'Al 54'),
   w('M3', 'M3, M3-viðtaki, M3-viðtaka, M3-viðtakar, M3-viðtökum, M3-viðtakanum', 'Gerð af múskarínviðtaka á sléttum vöðvum og kirtlum. Asetýlkólín kveikir á honum og vöðvinn dregst saman.', 'RD 166; GG 1044'),
