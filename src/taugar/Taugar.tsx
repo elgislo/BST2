@@ -80,7 +80,7 @@ export default function Taugar({ heim }: { heim: () => void }) {
       nidri={ham === 'bod' ? <Spennurit key="a" saga={() => TF.saga} V={() => TF.V} /> : ham === 'himna' ? <Timarit deyfing={dey} onDrag={() => { if (spila) setSpila(false) }} /> : ham === 'mot' ? <Spennurit key="b" saga={() => TM.saga} V={() => TM.V} nafn="Himnuspenna eftirmótafrumu" /> : undefined}>
       {ham === 'himna' ? <Strigi key="h" horn={HM} hlidrun={0.12} ljomi={0.35} lysing="Sneið úr himnu símans með natríum- og kalíumgöngum"><Himnubutur keyrsla={spila} deyfing={dey} /></Strigi>
         : ham === 'mot' ? <Strigi key="m" horn={MO} hlidrun={0.12} ljomi={0.35} lysing="Taugamót í nærmynd"><Taugamot litur={E.litur} ahrif={E.ahrif} brottnam={E.br} hindrad={hindrad} keyrsla={k * 100 + e} /></Strigi>
-          : <Strigi key="t" horn={BO} hlidrun={0.11} ljomi={0.45} max={60} lysing="Taugafruma með griplum, síma og mýelínslíðri"><Suspense fallback={null}><Taugafruma slidur={slidur} nofn={ham === 'bod'} /></Suspense></Strigi>}
+          : <Strigi key="t" simavidd={1.3} horn={BO} hlidrun={0.11} ljomi={0.45} max={60} lysing="Taugafruma með griplum, síma og mýelínslíðri"><Suspense fallback={null}><Taugafruma slidur={slidur} nofn={ham === 'bod'} /></Suspense></Strigi>}
     </Leiksvid>
   )
 }

@@ -66,7 +66,7 @@ function Sykurrit() {
       x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, b, h)
       const y = (v: number) => h - 4 - (v / 2.3) * (h - 8), W = b - 96
       x.fillStyle = 'rgba(90,210,150,.2)'; x.fillRect(0, y(EFRI), W, y(NEDRI) - y(EFRI))
-      x.font = '14px "Schibsted Grotesk Variable", sans-serif'; x.fillStyle = '#8fe0b6'; x.fillText('eðlilegt', 6, y(1) + 5)
+      x.font = '14px "Schibsted Grotesk Variable", sans-serif'; x.fillStyle = '#8fe0b6'; if (S.saga.length > 80) x.fillText('eðlilegt', 6, y(1) + 5)
       const s = S.saga, nofn: [string, string][] = [['Blóðsykur', LIT.g], ['Insúlín', LIT.i], ['Glúkagon', LIT.k]]
       const endar = [0, 1, 2].map((k) => ({ k, y: y((s.at(-1)?.[k] ?? 0) * (k ? 1.6 : 1)) })).sort((p, q) => p.y - q.y)
       endar.forEach((p, i) => { if (i) p.y = Math.max(p.y, endar[i - 1].y + 15) })

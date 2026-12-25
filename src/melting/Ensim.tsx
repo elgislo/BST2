@@ -66,7 +66,7 @@ export default function Ensim({ heim }: { heim: () => void }) {
     <Leiksvid titill="Ensím" heim={heim} ham={ham} hamir={[['las', 'Lás og lykill'], ['hradi', 'Hraðinn'], ['virkjun', 'Kveikt á trypsíni'], ['prof', 'Prófa mig']]} onHam={val} lykill={`${ham}${v}`} blad={blad}>
       {ham === 'hradi' ? <Strigi key="h" horn={VITT} hlidrun={0.13} ljomi={0.25} min={5} lysing="Mörg ensím í lausn með hvarfefni"><Suspense fallback={null}><Hradasena /></Suspense></Strigi>
         : ham === 'virkjun' ? <Strigi key="v" horn={HORN} hlidrun={0.13} ljomi={0.3} min={4} lysing="Trypsínógen verður að trypsíni"><Suspense fallback={null}><Virkjun skref={v} /></Suspense></Strigi>
-          : <Strigi key="l" horn={HORN} hlidrun={0.13} ljomi={0.3} min={4} lysing="Ensím í þrívídd og hvarfefni á leið í hvarfstöðina"><Suspense fallback={null}>{ham === 'prof' ? <Lassena key={sp.e} ensim={sp.e} efni={sp.f} passar={PASSAR[sp.e] === sp.f} umferd={u} onKlofid={onKl} /> : <Lassena key={e} ensim={e} efni={f} passar={pass} umferd={u} onKlofid={onKl} />}</Suspense></Strigi>}
+          : <Strigi key="l" simavidd={1.3} horn={HORN} hlidrun={0.13} ljomi={0.3} min={4} lysing="Ensím í þrívídd og hvarfefni á leið í hvarfstöðina"><Suspense fallback={null}>{ham === 'prof' ? <Lassena key={sp.e} ensim={sp.e} efni={sp.f} passar={PASSAR[sp.e] === sp.f} umferd={u} onKlofid={onKl} /> : <Lassena key={e} ensim={e} efni={f} passar={pass} umferd={u} onKlofid={onKl} />}</Suspense></Strigi>}
       <p className="heimildarlina">Mæld lögun úr Protein Data Bank <H r={['pdb']} /></p>
     </Leiksvid>
   )
