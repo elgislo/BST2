@@ -39,4 +39,12 @@ export default [
   w('Prógesterónviðtaki', 'prógesterónviðtak:ki', 'Viðtaki inni í frumum fyrir prógesterón. Hann ræður miklu um slímhúðina í leginu.', 'GG 1182'),
   w('Natríumgöng', 'natríumgöng, natríumgöngin, natríumgöngum, natríumgöngunum, natríumganga, natríumganganna', 'Prótein í frumuhimnu með gati sem hleypir natríumjónum í gegn.', 'GG 690', ['spienac']),
   w('Kanrenón', 'kanrenón:hk', 'Virkt efni sem lifrin býr til úr spírónólaktóni. Það endist mun lengur en lyfið sjálft.', 'GG 693'),
+  w('PDE5', 'PDE5', 'Ensím í sléttum vöðvum sem brýtur niður boðsameindina cGMP. Það heitir fullu nafni fosfódíesterasi 5.', 'GG 1059; RD 467'),
+  w('PDE6', 'PDE6', 'Ensím í ljósnemum augans. Það brýtur niður cGMP þegar ljós lendir á þeim.', 'Gu 613', ['silpde6']),
+  w('NO', 'NO, NO-boð, NO-boðið, NO-boði', 'Nituroxíð, gas sem æðaþel og sumar taugar losa. Það fer inn í slétta vöðva og lætur þá slaka á.', 'Gu 195'),
+  w('Nítröt', 'nítrat, nítrati, nítratið, nítratinu, nítröt, nítrötum, nítrata, nítrats', 'Hjartalyf eins og nítróglýserín. Þau gefa frá sér NO, víkka æðar og létta á hjartanu.', 'GG 752; RD 263'),
+  w('Hjartaöng', 'hjartaöng, hjartaangar', 'Verkur fyrir brjósti þegar hjartavöðvinn fær ekki nóg súrefni, oftast við áreynslu.', 'Gu 252'),
+  w('Ristruflun', 'ristruflun, ristruflunar, ristruflanir, ristruflana', 'Þegar limur nær ekki eða heldur ekki nægri stinningu til samfara.', 'Gu 986'),
+  w('Raynauds-fyrirbæri', 'Raynauds-fyrirbæri:hk', 'Litlar æðar í fingrum og tám herpast í kulda. Húðin hvítnar, blánar og roðnar svo aftur.', 'RD 307'),
+  w('Lungnaháþrýstingur', 'lungnaháþrýsting:ur', 'Hár þrýstingur í slagæðum lungna. Hann reynir á hægri hluta hjartans.', 'GG 1059; RD 307, 308'),
 ]

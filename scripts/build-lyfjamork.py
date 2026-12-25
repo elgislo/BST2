@@ -124,6 +124,13 @@ if vill('bupropion'):
 if vill('mirtazapin'):
     # H1-viðtaki úr mönnum með doxepíni (3RZE). Engin bygging fannst með mirtazapíni en merkt doxepín var notað til að mæla bindingu þess á sama stað. T4-lýsósímbútnum (1000+) er sleppt.
     A = [a for a in upp(lesa('opm_3rze.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '5EH')]; gera('mirtazapin', A, lambda a: a[1] == '5EH', hyrn=24000, fram=0.4, auka=-75)
+if vill('sildenafil'):   # Virki hluti PDE5 úr mönnum með síldenafíli (1TBF)
+    A = [a for a in lesa('1TBF.cif') if a[5] or a[1] == 'VIA']; gera('sildenafil', A, lambda a: a[1] == 'VIA', himna=False, skali=1.4, fram=0.4)
+for nafn, skra, lit in (('pde6', '8UGB.cif', 'A'), ('sgc', '8HBH.cif', 'B')):   # PDE6 úr stöfum nautgripa og NO-viðtakinn (guanýlatsýklasi) úr mönnum. Upphaf keðjunnar vísar upp, virki hlutinn niður.
+    if vill(nafn):
+        A = [a for a in lesa(skra) if a[5]]; k = [a for a in A if a[2] in 'AB' and a[0] == 'CA']; m = {c: sorted(a[3] for a in k if a[2] == c) for c in 'AB'}; h = lambda a: a[3] < m[a[2]][len(m[a[2]]) // 2]
+        u = X([a for a in k if h(a)]).mean(0) - X([a for a in k if not h(a)]).mean(0); u /= np.linalg.norm(u); q = X(k); q = q - q.mean(0); q -= np.outer(q @ u, u); x = np.linalg.svd(q, full_matrices=False)[2][0]; R = np.stack([x, u, np.cross(x, u)], 1)
+        q = X(A) @ R; A = med(A, q - q.mean(0)); hreint(); D, C = bpy.data, bpy.context; S = 1 / 34; yfirbord('mark', A, 14000, h=1.5); q = X(A) * S; print('MARK', nafn, q.min(0), q.max(0)); vista(os.path.abspath(f'likon/mark-{nafn}.glb'))
 if vill('spironolakton'):   # Hormónabindihluti aldósterónviðtakans (MR) úr mönnum með spírónólaktóni (3VHU, SNL)
     A = [a for a in lesa('3VHU.cif') if a[5] or a[1] == 'SNL']; gera('spironolakton', A, lambda a: a[1] == 'SNL', himna=False, skali=1.5, fram=0.4)
 if vill('androgen'):   # Hormónabindihluti andrógenviðtakans úr mönnum með testósteróni (2AM9)
