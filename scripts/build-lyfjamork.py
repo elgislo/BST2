@@ -737,3 +737,33 @@ if vill('gabapentin'):
     B = [a for a in upp(pdb('opm_6irt.pdb')) if a[5]]; T = [a for a in B if a[2] == 'B']; m = X([a for a in T if a[0] == 'CA']).mean(0); m[1] = 0; h = X([a for a in B if a[2] == 'A' and abs(a[6][1]) < 12]).mean(0) - m; h[1] = 0; g = next(g for g in np.linspace(0, 6.28, 360) if (lambda v: v[2] < 0 and abs(v[0]) < 1.5)(X(snua(med([B[0]], np.array([h])), g))[0])); f = lambda M: snua(med(M, X(M) - m), g); print('LAT1', len(T), h.round(), X(f(B)).mean(0).round(), np.ptp(X(f(B)), 0).round())
     yfirbord('lat', f(T), 12000, h=1.0, sig=1.7, sker=0.0); yfirbord('hc', f([a for a in B if a[2] == 'A']), 6000, h=1.3, sig=2.2)
     vista(os.path.abspath('likon/mark-gabapentin.glb'))
+if vill('alginat'):
+    # Pólýgúlúrónat reiknað úr einni sykrueiningu (LGU í PDB): tvíföld skrúfa með 8,7 Å endurtekningu (Sikorski 2007). Tvær gagnstæðar keðjur halda svo utan um kalsíum í holunum á milli sín.
+    q = open('vinna/pdb2/LGU.sdf').read().split('\n'); E = [(l.split()[3], np.array([float(c) for c in l.split()[:3]])) for l in q[4:17]]; P = np.array([x for _, x in E]); C1, O2, O3, C4, O4, O5, O6B, O6A, O1 = 0, 2, 4, 5, 6, 8, 10, 11, 12; print('O1-O4', round(float(np.linalg.norm(P[O1] - P[O4])), 2)); P = P - P.mean(0)
+    TENGI = [(0, 1), (0, 8), (0, 12), (1, 2), (1, 3), (3, 4), (3, 5), (5, 6), (5, 7), (7, 8), (7, 9), (9, 10), (9, 11)]; r = np.random.default_rng(7)
+    def skr(v): u = np.array([math.sin(v[0]) * math.cos(v[1]), math.sin(v[0]) * math.sin(v[1]), math.cos(v[0])]); p = np.array(v[2:5]); return u, p, lambda x: 2 * ((x - p) @ u)[..., None] * u - (x - p) + p + 4.35 * u
+    def tap(v):
+        u, p, T = skr(v); Q = T(P); a, b = P[C1] - P[O1], Q[C4] - P[O1]; h = a @ b / np.linalg.norm(a) / np.linalg.norm(b); K = [i for i in range(13) if i not in (O1, C1)]; J = [i for i in range(13) if i not in (O4, C4)]; d = np.linalg.norm(P[K][:, None] - Q[J][None], axis=-1); return 20 * ((Q[O4] - P[O1]) ** 2).sum() + 6 * (h - math.cos(math.radians(117))) ** 2 + (np.clip(2.9 - d, 0, None) ** 2).sum()
+    def leita(f, lag, hag, n, s0): # slembin leit og svo fínstilling
+        lag, hag = np.array(lag, float), np.array(hag, float); b = None
+        for _ in range(n):
+            v = lag + r.random(len(lag)) * (hag - lag); e = f(v); s = s0
+            for k in range(700):
+                w = v + r.normal(size=len(v)) * s * (hag - lag); y = f(w)
+                if y < e: v, e = w, y
+                else: s = max(s * 0.985, 1e-5)
+            if b is None or e < b[0]: b = (e, v)
+        return b
+    e, v = leita(tap, [0, 0, -4, -4, -4], [math.pi, 2 * math.pi, 4, 4, 4], 60, 0.12); u, p, T = skr(v); print('KEÐJA', round(e, 3), 'O4-O1', round(float(np.linalg.norm(T(P)[O4] - P[O1])), 2))
+    # Keðjan lögð eftir x-ás um núll
+    x = u; y = np.cross(x, [0, 0, 1.]); y /= np.linalg.norm(y); M = np.array([x, y, np.cross(x, y)]).T; A0 = (P - p) @ M; N = 8; K1 = np.concatenate([A0 * (np.array([1, 1, 1]) if i % 2 == 0 else np.array([1, -1, -1])) + [4.35 * i, 0, 0] for i in range(N)])
+    print('ATHUGA', round(float(np.linalg.norm(K1[13 + O4] - K1[O1])), 2), round(float(np.linalg.norm(K1[O4] - K1[13 + O1])), 2)); K1[:, 0] -= K1[:, 0].mean(); SUR = [13 * i + j for i in range(N) for j in (O2, O3, O5, O6A, O6B, O4)]
+    def par(v): # v: snúningur um keðjuna, bil milli ása, hliðrun eftir ásnum, kalsíum út frá miðju
+        c, s = math.cos(v[0]), math.sin(v[0]); A = K1 @ np.array([[1, 0, 0], [0, c, -s], [0, s, c]]).T; A = A + [v[2], -v[1] / 2, 0]; B = A * [-1, -1, 1]; return A, B, np.array([[0, 0, v[3]]])
+    def tap2(v):
+        A, B, c = par(v); d = np.sort(np.linalg.norm(A[SUR] - c, axis=1)); m = np.linalg.norm(A[:, None] - B[None], axis=-1); h = [i for i in range(len(A)) if i not in SUR]; return ((d[:4] - 2.5) ** 2).sum() + 3 * (np.clip(2.35 - d, 0, None) ** 2).sum() + 0.6 * (np.clip(2.9 - m, 0, None) ** 2).sum() + (np.clip(3.0 - np.linalg.norm(A[h] - c, axis=1), 0, None) ** 2).sum()
+    e, v = leita(tap2, [0, 4.5, -4.35, -3], [2 * math.pi, 9.5, 4.35, 3], 80, 0.1); A, B, c = par(v); print('EGGJABAKKI', round(e, 3), 'bil', round(v[1], 2), 'O-Ca', np.sort(np.linalg.norm(A[SUR] - c, axis=1))[:6].round(2), 'næst milli keðja', round(float(np.linalg.norm(A[:, None] - B[None], axis=-1).min()), 2))
+    ca = [[8.7 * k, 0, float(c[0][2])] for k in range(-1, 2)]; k = 1 / 6; tg = [(13 * i + a, 13 * i + b) for i in range(N) for a, b in TENGI if not (b == O1 and i < N - 1)] + [(13 * i, 13 * (i + 1) + O4) for i in range(N - 1)]
+    # Súrefnið í O1 er sameiginlegt með O4 á næstu einingu og er því sleppt nema á endanum
+    hv = [j for j in range(13 * N) if not (j % 13 == O1 and j // 13 < N - 1)]; nr = {j: n for n, j in enumerate(hv)}; g = lambda Z, y0: {'a': [[E[j % 13][0], *((Z[j] - [0, y0, 0]) * k).round(3).tolist()] for j in hv], 't': [(nr[a], nr[b]) for a, b in tg]}
+    json.dump({'a': g(A, -v[1] / 2), 'b': g(B, v[1] / 2), 'bil': round(v[1] * k, 3), 'ca': [[round(q * k, 3) for q in z] for z in ca]}, open('src/data/mork/alginat.json', 'w'), separators=(',', ':'))

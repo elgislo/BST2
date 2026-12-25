@@ -64,20 +64,22 @@ export function Dvali({ lyf }: Senueigindi) {
 type Q = [number, number]
 const UTAN: Q[] = [[-0.42, 4], [-0.42, 2.9], [-0.36, 2.25], [-0.42, 1.8], [-0.75, 0.9], [-1.05, -0.1], [-1.5, -0.85], [-2.3, -1.05], [-3.1, -0.85], [-3.6, -1.05]], INNAN: Q[] = [[-3.5, -1.85], [-3, -1.75], [-2.2, -2.1], [-1.1, -2.3], [0.2, -2.05], [1.3, -1.2], [1.95, 0], [2.1, 1.2], [1.75, 2.15], [1.15, 2.5], [0.65, 2.42], [0.42, 2.5], [0.36, 2.8], [0.36, 3.2], [0.36, 4]], YTRI: Q[] = [[-3.5, -2.15], [-3, -2.05], [-2.2, -2.4], [-1.1, -2.6], [0.3, -2.35], [1.5, -1.42], [2.24, -0.1], [2.4, 1.2], [2, 2.36], [1.2, 2.82], [0.8, 2.86], [0.64, 3.05], [0.62, 3.4], [0.62, 4]]
 const ferill = (p: Q[], n: number) => new THREE.CatmullRomCurve3(p.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal').getSpacedPoints(n).map((v) => new THREE.Vector2(v.x, v.y))
+/** Veggir, vökvi og skaddaða slímhúðin í skornum maga. Gaviscon notar sömu lögun. */
+export function magalogun() {
+  const u = ferill(UTAN, 90), i = ferill(INNAN, 160), th = 0.26, haegt = (c: THREE.Vector2[]) => c.map((p, k) => { const a = c[Math.max(0, k - 1)], b = c[Math.min(c.length - 1, k + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1; return new THREE.Vector2(p.x + ((b.y - a.y) / l) * th, p.y - ((b.x - a.x) / l) * th) })
+  // Báðar línurnar eru raktar þannig að holið er vinstra megin við stefnuna. Hliðrun til hægri fer því út í vegginn.
+  const st = (c: THREE.Vector2[], y = haegt(c)) => new THREE.ExtrudeGeometry(new THREE.Shape([...c, ...y.reverse()]), { depth: 1.5, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 4 })
+  const hol = [...u, ...i], bak = new THREE.ShapeGeometry(new THREE.Shape(hol)), Y = 0.35
+  const botn = hol.filter((p) => p.y < 1.9 && p.x > -2.6).map((p) => new THREE.Vector2(p.x * 0.985, Math.min(p.y, Y + 0.05)))
+  const vokvi = new THREE.ExtrudeGeometry(new THREE.Shape(botn), { depth: 1.15, bevelEnabled: false })
+  const svidi = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.4, 2.6, 0], [0.36, 2.9, 0], [0.36, 3.9, 0]].map((q) => new THREE.Vector3(...q as P3))), 40, 0.1, 14), svidi2 = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.37, 2.35, 0], [-0.42, 2.9, 0], [-0.42, 3.9, 0]].map((q) => new THREE.Vector3(...q as P3))), 40, 0.1, 14)
+  return { a: st(u), b: st(i, ferill(YTRI, 160)), bak, vokvi, svidi, svidi2, y0: vokvi.attributes.position.array.slice() as Float32Array, Y }
+}
 export function Bakflaedi({ lyf }: Senueigindi) {
   const sima = useThree((q) => q.size.width < q.size.height), L = useMjukt(lyf ? 1 : 0, 0.7), T = useTimi(0), LOTA = 4.2
   const vegg = useVef({ a: '#d08078', b: '#7c343a', tid: 2, hryf: 0.05, gljai: 0.5 }), slim = useVef({ a: '#8f464c', b: '#54222c', tid: 1.6, hryf: 0.09, gljai: 0.35 }), hring = useVef({ a: '#a85048', b: '#5c2028', tid: 3, hryf: 0.05, gljai: 0.4 })
   const syra = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#8f9a1c', roughness: 0.15, clearcoat: 1, transparent: true, opacity: 0.88 }), []), sar = useMemo(() => new THREE.MeshStandardMaterial({ color: '#c0281c', emissive: '#ff3a1e', emissiveIntensity: 0.5, transparent: true, opacity: 0, depthWrite: false }), []), litir = useMemo(() => [new THREE.Color('#8f9a1c'), new THREE.Color('#5a6a6e')], [])
-  const g = useMemo(() => {
-    const u = ferill(UTAN, 90), i = ferill(INNAN, 160), th = 0.26, haegt = (c: THREE.Vector2[]) => c.map((p, k) => { const a = c[Math.max(0, k - 1)], b = c[Math.min(c.length - 1, k + 1)], l = Math.hypot(b.x - a.x, b.y - a.y) || 1; return new THREE.Vector2(p.x + ((b.y - a.y) / l) * th, p.y - ((b.x - a.x) / l) * th) })
-    // Báðar línurnar eru raktar þannig að holið er vinstra megin við stefnuna. Hliðrun til hægri fer því út í vegginn.
-    const st = (c: THREE.Vector2[], y = haegt(c)) => new THREE.ExtrudeGeometry(new THREE.Shape([...c, ...y.reverse()]), { depth: 1.5, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 4 })
-    const hol = [...u, ...i], bak = new THREE.ShapeGeometry(new THREE.Shape(hol)), Y = 0.35
-    const botn = hol.filter((p) => p.y < 1.9 && p.x > -2.6).map((p) => new THREE.Vector2(p.x * 0.985, Math.min(p.y, Y + 0.05)))
-    const vokvi = new THREE.ExtrudeGeometry(new THREE.Shape(botn), { depth: 1.15, bevelEnabled: false })
-    const svidi = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0.4, 2.6, 0], [0.36, 2.9, 0], [0.36, 3.9, 0]].map((q) => new THREE.Vector3(...q as P3))), 40, 0.1, 14), svidi2 = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.37, 2.35, 0], [-0.42, 2.9, 0], [-0.42, 3.9, 0]].map((q) => new THREE.Vector3(...q as P3))), 40, 0.1, 14)
-    return { a: st(u), b: st(i, ferill(YTRI, 160)), bak, vokvi, svidi, svidi2, y0: vokvi.attributes.position.array.slice() as Float32Array, Y }
-  }, [])
+  const g = useMemo(magalogun, [])
   const v = useRef<THREE.Mesh>(null), s1 = useRef<THREE.Mesh>(null), s2 = useRef<THREE.Mesh>(null)
   const upp = (t: number) => mjuk(0.3, 1.1, t) * (1 - mjuk(1.7, 3, t))
   useFrame(() => {
