@@ -186,7 +186,6 @@ export default [
   w('L4 og L5', 'L4, L5', 'Tveir neðstu liðirnir í mjóbakinu. L stendur fyrir lend og liðirnir eru taldir að ofan.', '135'),
   w('Brjóskfruma', 'brjóskfrum:va', 'Fruma sem býr til brjósk og heldur því við.', '84'),
   w('FGFR3', 'FGFR3, FGFR3-viðtakinn, FGFR3-viðtaki, FGFR3-viðtaka, FGFR3-viðtakann, FGFR3-viðtakanum', 'Viðtaki á brjóskfrumum sem hægir á lengdarvexti beina.', 'Ro 767'),
-  w('Vaxtarhormón', 'vaxtarhormón:hk', 'Hormón úr heiladinglinum. Það lætur vefi stækka og bein lengjast hjá börnum.', 'Gu 881, 883'),
   w('IL-1', 'IL-1', 'Boðefni sem ónæmisfrumur losa. Það kveikir og magnar bólgu.', 'RD 94'),
   w('Iktsýki', 'iktsýki', 'Sjálfsofnæmissjúkdómur þar sem ónæmiskerfið ræðst á liðina. Þeir bólgna og skemmast með tímanum.', 'Ro 784, 785'),
   w('Slitgigt', 'slitgigt, slitgigtar, slitgigtin, slitgigtina, slitgigtinni, slitgigtarinnar', 'Sjúkdómur þar sem brjóskið í liðnum eyðist smám saman og beinið undir breytist.', 'Ro 782'),
