@@ -4,63 +4,51 @@
 .forsida button { border: 0; background: none; color: inherit; font: 500 15px/1.25 var(--titill); cursor: pointer; }
 .forsida :focus-visible { outline: 2px solid var(--f-aks); outline-offset: 2px; }
 .forsida h2, .forsida h3, .forsida p, .forsida ul { margin: 0; padding: 0; } .forsida ul { list-style: none; }
-.forsida .merki { background: var(--f-hnappur); color: var(--f-hnappurT); } .forsida .merki.fast { margin-top: -36px; } .an-merkja .merki { opacity: 0; }
+.forsida .merki { background: var(--f-hnappur); color: var(--f-hnappurT); } .forsida .merki.fast:not(.lina) { margin-top: -36px; }
+.forsida .merki.lina::before { color: var(--f-daufur); } .forsida .merki.f-visar { padding: 9px 16px; font-size: 16px; } .forsida .merki.smellur:hover, .forsida .merki.fremst { background: var(--f-aks); color: var(--f-bg); }
 
 
 .forsida .f-villa { position: absolute; left: 50%; top: 45%; translate: -50% 0; width: max-content; max-width: 240px; text-align: center; color: var(--f-daufur); }
-/* Línur frá kortum að líffærum */
-.f-linur { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.f-linur g { visibility: hidden; }
-.f-linur polyline { fill: none; stroke: var(--f-daufur); stroke-width: 1.2; stroke-linejoin: round; opacity: .55; transition: opacity .2s; }
-.f-linur circle { fill: var(--f-blek); stroke: var(--f-bg); stroke-width: 1.5; }
-.f-linur .virk polyline { stroke: var(--f-aks); stroke-width: 2; opacity: 1; }
-.f-linur .virk circle { fill: var(--f-aks); }
-
 /* Efsta röðin */
 .f-topp { position: absolute; z-index: 5; left: 28px; right: 28px; top: 18px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; pointer-events: none; }
 .f-topp > * > * { pointer-events: auto; }
-.f-topp h1 { margin: 0; font: 800 34px/1 var(--titill); letter-spacing: -.03em; }
-.f-rofar, .f-takkar { display: flex; gap: 8px; align-items: center; }
+.f-topp h1 { margin: 0; } .forsida .f-topp h1 button { padding: 4px 0; font: 800 34px/1 var(--titill); letter-spacing: -.03em; }
+.f-takkar { display: flex; gap: 8px; align-items: center; }
 .f-takkar { justify-content: end; }
 .f-rofi { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--f-flot); border: 1px solid var(--f-lina); }
 .f-rofi button { padding: 9px 18px; border-radius: 999px; color: var(--f-daufur); }
 .f-rofi button:hover { color: var(--f-blek); }
-.f-rofi.litill button { padding: 9px 13px; }
-.f-rofi button[aria-pressed='true'] { background: var(--f-hnappur); color: var(--f-hnappurT); font-weight: 600; }
+.f-rofi button:is([aria-pressed='true'], [aria-current]) { background: var(--f-hnappur); color: var(--f-hnappurT); font-weight: 600; }
 .forsida .f-takki { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 15px; border: 1px solid var(--f-lina); border-radius: 999px; background: var(--f-flot); white-space: nowrap; }
 .forsida .f-takki:hover { background: var(--f-flot2); }
 .f-takki kbd { padding: 3px 6px; border-radius: 5px; background: var(--f-flot2); color: var(--f-daufur); font: 600 12px/1 var(--titill); }
 .f-takki i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--f-lina); }
 
-/* Kortin beggja vegna við líkamann. Þau dreifa sér sjálf eftir fjölda og skreppa saman ef þau verða mörg. */
-.f-dalkar { position: absolute; z-index: 2; top: var(--topp); bottom: var(--nidur); left: 50%; width: min(100vw - 56px, max(960px, 128vh)); translate: -50% 0; display: flex; justify-content: space-between; pointer-events: none; }
-.f-dalkur { width: clamp(236px, 25%, 330px); display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px; min-height: 0; }
-.f-kort { flex: 0 1 auto; min-height: 42px; border: 1px solid var(--f-lina); border-radius: 14px; background: color-mix(in srgb, var(--f-flot) 90%, transparent); pointer-events: auto; overflow: hidden; transition: border-color .2s, background .2s; }
-.f-kort > button { display: grid; gap: 5px; width: 100%; padding: 13px 16px 14px; text-align: left; }
-.f-kort.f-bent { border-color: var(--f-aks); background: var(--f-flot2); }
-.f-kort > button:focus-visible { outline-offset: -3px; }
-.f-kort > button b { font: 700 17px/1.2 var(--titill); letter-spacing: -.01em; }
-.f-kort > button span { color: var(--f-daufur); font-size: 14px; line-height: 1.4; }
-.opinn .f-kort > button { padding: 11px 16px; }
-.opinn .f-kort > button span { display: none; }
-.f-kort.opid { min-height: 170px; display: flex; border-color: var(--f-aks); background: var(--f-flot); }
-
-/* Forskoðunin: kortið opnast á sínum stað, eða sem skúffa á síma */
-.f-spjald { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
-.f-spjald header, .f-innihald > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 8px 18px; }
-.f-spjald h2 { font: 700 18px/1.2 var(--titill); letter-spacing: -.01em; }
-.f-spjald header p { margin-top: 3px; font-size: 14px; color: var(--f-aks); }
+/* Kaflalisti flokksins: vinstra megin á tölvu, skúffa í síma */
+.f-listi { position: absolute; z-index: 2; left: 28px; top: var(--topp); max-height: calc(100% - var(--topp) - 24px); width: var(--listi); box-sizing: border-box; padding: 20px 10px 0; display: flex; flex-direction: column; border: 1px solid var(--f-lina); border-radius: 18px; background: color-mix(in srgb, var(--f-flot) 92%, transparent); }
+.f-listi h2 { padding: 0 12px; font: 750 26px/1.15 var(--titill); letter-spacing: -.02em; }
+.f-listi > p { padding: 5px 12px 12px; font-size: 15px; line-height: 1.4; color: var(--f-daufur); }
+.f-hopar { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--f-lina) transparent; }
+.f-hopar section { break-inside: avoid; padding-bottom: 12px; }
+.tvofaldur .f-hopar > div { columns: 2; column-gap: 8px; }
+.f-hopar h3, .f-allir h3 { padding: 6px 12px 4px; font: 600 14px/1.3 var(--titill); color: var(--f-aks); }
+.f-hopar li button, .f-allir li button { display: grid; gap: 2px; width: 100%; padding: 7px 12px 8px; border-radius: 10px; text-align: left; }
+.f-hopar li button:is(:hover, :focus-visible, .f-bent, .fyrst), .f-allir li button:hover { background: var(--f-flot2); }
+.f-hopar li button:focus-visible, .f-allir li button:focus-visible { outline-offset: -2px; }
+.f-hopar li .fyrst b { color: var(--f-aks); }
+.f-hopar li b, .f-allir li b { font: 600 16px/1.25 var(--titill); }
+.f-hopar li span, .f-allir li span { font-size: 14px; line-height: 1.35; color: var(--f-daufur); }
+.f-innihald > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 8px 18px; }
 .forsida .f-loka { flex: none; width: 36px; height: 36px; border-radius: 50%; font-size: 22px; line-height: 1; }
 .forsida .f-loka:hover { background: var(--f-flot2); }
-.f-spjald ul, .f-leit ul { overflow-y: auto; padding: 0 8px 10px; scrollbar-width: thin; scrollbar-color: var(--f-lina) transparent; }
-.f-spjald li button, .f-allir li button { display: grid; gap: 2px; width: 100%; padding: 8px 10px; border-radius: 9px; text-align: left; }
-.f-spjald li button:hover, .f-spjald li button:focus-visible, .f-allir li button:hover, .f-spjald li .fyrst { background: var(--f-flot2); }
-.f-spjald li button:focus-visible, .f-allir li button:focus-visible { outline-offset: -2px; }
-.f-spjald li .fyrst b { color: var(--f-aks); }
-.f-spjald li b, .f-allir li b { font: 600 16px/1.25 var(--titill); }
-.f-spjald li span, .f-allir li span { font-size: 14px; line-height: 1.35; color: var(--f-daufur); }
+.f-leit ul { overflow-y: auto; padding: 0 8px 10px; scrollbar-width: thin; scrollbar-color: var(--f-lina) transparent; }
 
-.f-bryggja { position: absolute; z-index: 4; left: 50%; bottom: 20px; translate: -50% 0; display: flex; gap: 2px; padding: 5px; border-radius: 16px; background: var(--f-flot); border: 1px solid var(--f-lina); }
+/* Lagarofinn og bánkinn eru undir miðju líkaninu */
+.f-log, .f-bryggja, .f-visir { position: absolute; z-index: 4; left: calc(50% + (var(--listi) + 28px) / 2); translate: -50% 0; white-space: nowrap; }
+.forsida:not(.i-flokki) :is(.f-bryggja, .f-visir) { left: 50%; }
+.f-log { top: var(--topp); left: calc(var(--listi) + 56px); translate: none; } .f-visir { bottom: 84px; font-size: 15px; color: var(--f-daufur); pointer-events: none; }
+.f-bryggja { bottom: 20px; display: flex; gap: 10px; }
+.f-bryggja div { display: flex; gap: 2px; padding: 5px; border-radius: 16px; background: var(--f-flot); border: 1px solid var(--f-lina); }
 .f-bryggja button { padding: 11px 15px; border-radius: 11px; font-weight: 600; white-space: nowrap; }
 .f-bryggja button:hover { background: var(--f-flot2); color: var(--f-aks); }
 
@@ -73,7 +61,6 @@
 .f-allir .f-innihald { display: block; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--f-lina) transparent; }
 .f-allir .f-innihald > header { position: sticky; top: 0; z-index: 1; background: var(--f-flot); }
 .f-allir section { padding: 8px 8px 12px; }
-.f-allir h3 { padding: 0 10px 4px; font: 600 14px/1.3 var(--titill); color: var(--f-aks); }
 .f-allir .appid { position: static; justify-items: start; padding: 8px 10px; }
 .f-allir .appid > button, .f-allir .appspjald button { padding: 10px 16px; border: 1px solid var(--f-lina); border-radius: 999px; }
 .f-allir .appspjald { background: var(--f-flot2); border-color: var(--f-lina); }
@@ -103,36 +90,47 @@
 .f-litaspjald p { grid-column: 1 / -1; font-size: 14px; line-height: 1.4; color: var(--f-daufur); }
 
 /* Þegar farið er inn í kafla */
-.f-dalkar, .f-topp, .f-bryggja, .f-linur, .f-flisar, .f-skuffa { transition: opacity .18s; }
-.kafar :is(.f-dalkar, .f-topp, .f-bryggja, .f-linur, .f-flisar, .f-skuffa) { opacity: 0; pointer-events: none; }
+.f-listi, .f-topp, .f-bryggja, .f-log, .f-visir, .f-skuffa { transition: opacity .18s; }
+.kafar :is(.f-listi, .f-topp, .f-bryggja, .f-log, .f-visir, .f-skuffa) { opacity: 0; pointer-events: none; }
 
 /* Glósuhnappurinn er utan forsíðunnar en fær litina hennar og situr í horninu við hliðina á bryggjunni. */
 .forsida ~ .glosutakki { right: 28px; top: auto; bottom: 25px; background: var(--f-hnappur); color: var(--f-hnappurT); border-color: var(--f-lina); }
 .forsida ~ .glosutakki:hover { background: var(--f-aks); color: var(--f-bg); }
 
+@media (max-width: 1599px) { .tvofaldur .f-bryggja { left: calc(50% + (var(--listi) + 28px) / 2 - 56px); gap: 6px; } .forsida.tvofaldur .f-bryggja button { padding: 11px 8px; font-size: 14px; } }
+@media (max-width: 1439px) { .i-flokki .f-bryggja { gap: 6px; } .i-flokki .f-bryggja button { padding: 11px 10px; font-size: 14px; } }
 @media (max-width: 1239px) {
   .f-takki kbd { display: none; }
-  .f-bryggja { left: 28px; translate: none; } .f-bryggja button { padding: 11px; font-size: 14px; }
+  /* Glósuhnappurinn á hornið, svo bánkinn þjappast saman þegar listinn tekur sitt pláss. */
+  .forsida.i-flokki .f-bryggja { left: calc(var(--listi) + 42px); translate: none; gap: 4px; } .forsida.i-flokki .f-bryggja button { padding: 11px 6px; }
+  .f-log { flex-direction: column; left: calc(var(--listi) + 42px); border-radius: 24px; }
 }
-@media (max-width: 1099px) { .f-takkar > .f-takki:not(:last-child) span, .f-litir > button span { display: none; } .f-rofi.litill button { padding: 9px 10px; } }
-@media (max-height: 720px) {
-  .forsida { --topp: 70px; --nidur: 78px; } .f-topp { top: 12px; } .f-bryggja { bottom: 12px; } .forsida ~ .glosutakki { bottom: 17px; }
-  .f-kort > button { padding: 9px 14px; gap: 2px; } .opinn .f-kort > button { padding: 9px 14px; }
-}
+@media (max-width: 1099px) { .forsida.i-flokki .f-bryggja { flex-direction: column; align-items: start; bottom: 74px; } .f-log { flex-direction: row; top: auto; bottom: 17px; border-radius: 999px; } .f-takkar .f-takki:not(:nth-child(2)) span { display: none; } .f-rofi button { padding: 9px 13px; } }
+@media (max-height: 720px) { .forsida { --topp: 70px; } .f-topp { top: 12px; } .f-bryggja { bottom: 12px; } .f-visir { bottom: 70px; } .forsida ~ .glosutakki { bottom: 17px; } }
 @media (max-width: 899px) {
-  .f-topp { left: 14px; right: 14px; top: 12px; grid-template-columns: auto 1fr; gap: 10px; }
-  .f-topp h1 { font-size: 27px; } .f-takkar { gap: 6px; } .forsida .f-takki { height: 42px; padding: 0 13px; }
-  .f-rofar { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: center; }
-  .f-flisar, .f-bryggja { left: 0; right: 0; translate: none; display: flex; overflow-x: auto; scrollbar-width: none; }
-  .f-flisar { position: absolute; z-index: 3; bottom: 72px; gap: 8px; padding: 4px 14px; }
-  .f-flisar button { flex: none; padding: 12px 15px; border: 1px solid var(--f-lina); border-radius: 999px; background: var(--f-flot); font-weight: 600; }
-  .f-flisar button[aria-pressed='true'] { background: var(--f-hnappur); color: var(--f-hnappurT); }
-  .f-bryggja { bottom: 0; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; }
-  .f-bryggja button { flex: none; padding: 14px 12px; font-size: 15px; }
-  .f-skuffa { position: absolute; z-index: 6; left: 10px; right: 10px; bottom: 10px; max-height: 54%; display: flex; border: 1px solid var(--f-aks); border-radius: 18px; background: var(--f-flot); }
-  .f-litaspjald { right: -116px; } .f-leit { top: 14px; }
+  .f-topp { left: 14px; right: 14px; top: 12px; grid-template-columns: auto 1fr; gap: 8px 10px; }
+  .forsida .f-topp h1 button { font-size: 27px; } .f-takkar { gap: 6px; } .forsida .f-takki { height: 42px; padding: 0 13px; }
+  .f-flokkar { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4, 1fr); } .f-flokkar button { min-height: 40px; padding: 6px 2px; font-weight: 600; }
+  .f-log, .f-bryggja, .f-visir, .forsida:not(.i-flokki) :is(.f-bryggja, .f-visir) { left: 50%; }
+  .f-bryggja { left: 0 !important; right: 0; bottom: 0; translate: none; flex-direction: column; gap: 0; padding: 4px 8px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--f-lina); background: var(--f-flot); }
+  .f-bryggja div { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 0; border: 0; border-radius: 0; background: none; } .f-bryggja div + div { border-top: 1px solid var(--f-lina); }
+  .f-bryggja button { min-height: 46px; padding: 8px 2px; font-size: 15px; }
+  .f-visir { bottom: 112px; }
+  .f-log { top: auto; bottom: 78px; translate: -50% 0; flex-direction: row; border-radius: 999px; } .f-log button { min-height: 38px; padding: 6px 16px; }
+  .forsida:has(.f-skuffa.opin) .f-log { opacity: 0; pointer-events: none; }
+  .f-skuffa { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--f-lina); border-width: 1px 0 0; border-radius: 20px 20px 0 0; background: var(--f-flot); }
+  .f-skuffa:not(.dregin) { transition: height .26s cubic-bezier(.2,.8,.2,1), opacity .18s; }
+  .forsida .f-grip { flex: none; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 67px; padding: 12px 20px 0; touch-action: none; }
+  .f-grip::before { content: ''; position: absolute; left: 50%; top: 8px; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: var(--f-lina); }
+  .f-grip b { font: 700 19px/1.2 var(--titill); letter-spacing: -.01em; } .f-grip span { flex: none; color: var(--f-aks); font-weight: 600; }
+  .forsida .f-grip:focus-visible { outline-offset: -4px; }
+  .f-skuffuefni > .f-hopar { width: 100%; } .f-skuffuefni { flex: 1; min-height: 0; display: flex; padding: 0 8px; } .f-hopar { overscroll-behavior: contain; }
+  .forsida .merki.f-visar { padding: 7px 12px; font-size: 14.5px; }
+  .f-litaspjald { right: -56px; } .f-leit { top: 14px; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .f-spjald { animation: f-upp .22s ease-out; }
-  @keyframes f-upp { from { opacity: 0; translate: 0 8px; } }
+/* Sími á hlið: allt í einni röð uppi og einni niðri */
+@media (max-width: 899px) and (max-height: 480px) {
+  .forsida .merki.lina { padding: 3px 9px; font-size: 13px; } .f-log { left: 14px; translate: none; } .f-topp { grid-template-columns: auto 1fr auto; } .f-flokkar { grid-column: auto; grid-row: auto; } .f-visir { display: none; }
+  .f-bryggja { flex-direction: row; } .f-bryggja div { flex: 3; } .f-bryggja div + div { flex: 4; border-top: 0; border-left: 1px solid var(--f-lina); }
 }
+@media (prefers-reduced-motion: reduce) { .f-skuffa { transition: none !important; } }

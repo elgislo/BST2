@@ -30,7 +30,7 @@ function efni(n: string, u: Skurdur) {
   return m
 }
 
-function Hluti({ n, g, valid, daufur, u, virkt, onVelja }: { n: string; g: THREE.BufferGeometry; valid: boolean; daufur: boolean; u: Skurdur; virkt: boolean; onVelja: (n: string, heiti: string) => void }) {
+function Hluti({ n, g, valid, daufur, u, virkt, onVelja, onYfir }: { onYfir?: (n: string | null) => void; n: string; g: THREE.BufferGeometry; valid: boolean; daufur: boolean; u: Skurdur; virkt: boolean; onVelja: (n: string, heiti: string) => void }) {
   const ref = useRef<THREE.Mesh>(null), [yfir, setYfir] = useState(false)
   const m = useMemo(() => efni(n, u), [n, u]), litur = useMemo(() => m.color.clone(), [m])
   const mid = useMemo(() => { g.computeBoundingBox(); const b = g.boundingBox!, c = b.getCenter(new THREE.Vector3()); return new THREE.Vector3(b.max.x * 0.62, c.y, b.max.z) }, [g])
@@ -43,11 +43,11 @@ function Hluti({ n, g, valid, daufur, u, virkt, onVelja }: { n: string; g: THREE
   })
   // Það sem skurðurinn felur á ekki að grípa músina.
   const synilegt = (e: ThreeEvent<PointerEvent | MouseEvent>) => !vodvi(n) || ref.current!.worldToLocal(e.point.clone()).x > u.skil.value
-  const af = () => { setYfir(false); document.body.style.cursor = '' }
+  const af = () => { setYfir(false); onYfir?.(null); document.body.style.cursor = '' }
   return (
     <mesh ref={ref} geometry={g} material={m} key={virkt ? 's' : 'o'} {...(virkt ? {} : { raycast: () => null })}
       onClick={(e) => { if (e.delta < 6 && synilegt(e)) { e.stopPropagation(); onVelja(n, SVAEDI[n]) } }}
-      onPointerMove={(e) => { if (synilegt(e)) { e.stopPropagation(); if (!yfir) { setYfir(true); document.body.style.cursor = 'pointer' } } else if (yfir) af() }}
+      onPointerMove={(e) => { if (synilegt(e)) { e.stopPropagation(); if (!yfir) { setYfir(true); onYfir?.(n); document.body.style.cursor = 'pointer' } } else if (yfir) af() }}
       onPointerOut={af}>
       {virkt && (yfir || valid) && <Merki position={mid} texti={SVAEDI[n]} />}
     </mesh>
@@ -55,7 +55,7 @@ function Hluti({ n, g, valid, daufur, u, virkt, onVelja }: { n: string; g: THREE
 }
 
 /** Beinagrind og vöðvar á forsíðunni. Skurður rennur þvert yfir líkamann þegar skipt er um lag. */
-export default function Stodgrind({ synt, lag, valid, nofn = true, onVelja }: { nofn?: boolean; synt: boolean; lag: Lag; valid: string[]; onVelja: (n: string, heiti: string) => void }) {
+export default function Stodgrind({ synt, lag, valid, nofn = true, adeins, onVelja, onYfir }: { /** Sýnir aðeins þessa hluta. */ adeins?: string[]; onYfir?: (n: string | null) => void; nofn?: boolean; synt: boolean; lag: Lag; valid: string[]; onVelja: (n: string, heiti: string) => void }) {
   const { scene } = useLikanskra('./models/stod-heim.glb'), hopur = useRef<THREE.Group>(null)
   const g = useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene])
   const u = useMemo<Skurdur>(() => ({ skil: { value: 4.2 }, haed: { value: NIDRI } }), [])
@@ -67,5 +67,5 @@ export default function Stodgrind({ synt, lag, valid, nofn = true, onVelja }: { 
     if (!synt || u.haed.value > 2 || rolegt) u.skil.value += rolegt ? d : Math.sign(d) * Math.min(Math.abs(d), t * (1.5 + Math.abs(d) * 2.2))
     if (hopur.current) hopur.current.visible = u.haed.value > NIDRI + 0.1
   })
-  return <group ref={hopur}>{NOFN.filter((n) => g[n]).map((n) => <Hluti key={n} n={n} g={g[n]} valid={valid.includes(n)} daufur={valid.length > 0 && !valid.includes(n)} u={u} virkt={synt && nofn} onVelja={onVelja} />)}</group>
+  return <group ref={hopur}>{NOFN.filter((n) => g[n] && (!adeins || adeins.includes(n))).map((n) => <Hluti key={n} n={n} g={g[n]} valid={valid.includes(n)} daufur={valid.length > 0 && !valid.includes(n)} u={u} virkt={synt && nofn} onVelja={onVelja} onYfir={onYfir} />)}</group>
 }

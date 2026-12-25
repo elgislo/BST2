@@ -55,7 +55,9 @@ function lesaStriga(c: HTMLCanvasElement, hlutfall: number) {
   blad2d.drawImage(c, 0, 0, W, H)
   const p = blad2d.getImageData(0, 0, W, H).data, X = new Array<number>(W).fill(0), Y = new Array<number>(H).fill(0)
   let magn = 0
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (Math.max(p[i], p[i + 1], p[i + 2]) > 32) { X[x]++; Y[y]++; magn++ } }
+  // Á ljósum grunni, eins og á forsíðunni, er líkanið það sem víkur frá litnum í horninu.
+  const ljost = Math.max(p[0], p[1], p[2]) > 120, er = (i: number) => (ljost ? Math.abs(p[i] - p[0]) + Math.abs(p[i + 1] - p[1]) + Math.abs(p[i + 2] - p[2]) > 36 : Math.max(p[i], p[i + 1], p[i + 2]) > 32)
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (er(i)) { X[x]++; Y[y]++; magn++ } }
   if (magn < 40) return null
   const endar = (a: number[]) => { const m = magn * 0.004; let s = 0, u = 0, v = a.length - 1; while ((s += a[u]) < m) u++; s = 0; while ((s += a[v]) < m) v--; return [u / a.length, (v + 1) / a.length] }
   const [x0, x1] = endar(X), [y0, y1] = endar(Y)
@@ -143,7 +145,7 @@ function Vel({ horn, hlidrun, min, max, simavidd }: { horn: Horn; hlidrun: numbe
 export function Strigi({ horn, bakgrunnur = '#100a18', ljomi = 0.35, hlidrun = 0.09, min = 2, max = 40, simavidd = 1, lysing, children }: { /** Breidd myndar í síma sem kemst ekki öll fyrir. Hærra tala sýnir meira. */ simavidd?: number; horn: Horn; bakgrunnur?: string; ljomi?: number; hlidrun?: number; min?: number; max?: number; lysing: string; children: ReactNode }) {
   const [upphaf] = useState(horn)
   return (
-    <Canvas dpr={SKERPA} camera={{ fov: 32, near: 0.05, far: 120, position: upphaf.fra }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }} scene={{ environmentIntensity: 0.55 }} role="img" aria-label={lysing}>
+    <Canvas dpr={SKERPA} camera={{ fov: 32, near: 0.05, far: 200, position: upphaf.fra }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }} scene={{ environmentIntensity: 0.55 }} role="img" aria-label={lysing}>
       <Klukkan />
       <color attach="background" args={[bakgrunnur]} />
       <directionalLight position={[4, 8, 9]} intensity={1.35} color="#fff1e6" />

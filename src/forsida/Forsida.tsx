@@ -1,46 +1,70 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Strigi, type Horn } from '../svid/Leiksvid'
+import { LAUST } from '../svid/Simi'
+import { Merki } from '../svid/Merki'
 import Kroppur, { HEITI, type KroppStada } from '../heim/Kroppur'
 import { forsaekja, forsaekjaStod } from '../heim/forsott'
-import type { Kaflaheiti } from '../heim/kaflar'
+import { SLOD_SVAEDIS, type Kaflaheiti } from '../heim/kaflar'
 import type { Lag } from '../heim/Stodgrind'
 import { AllirKaflar, Leit, Litaval } from './Gluggar'
-import { Aukaliffaeri, bakgrunnurFyrir, haed, Linur, Litvinnsla, Skra, type Lina } from './Likami'
-import { AUKA, hlutar, kafliFyrir, LIFFAERAKORT, NIDRI, STODKERFISKORT, type Hlid, type Kort } from './skipan'
+import { Aukaliffaeri, bakgrunnurFyrir, Litvinnsla } from './Likami'
+import { Skuffa } from './Skuffa'
+import { AUKA, BANKINN, FLOKKAR, flokkurKafla, hlutar, kafliFyrir, PROF, type Flokkur, type FlokkurId } from './skipan'
+import type { Taugalag } from './Taugakerfi'
 import { useThema } from './themu'
 import './forsida.css'
 
-const Stodgrind = lazy(() => import('../heim/Stodgrind'))
-const LOG: [Lag, string][] = [['bein', 'Beinagrind'], ['vodvar', 'Vöðvar'], ['baedi', 'Bæði']]
-const HEILL: Horn = { fra: [0, 0.4, 39], a: [0, -0.85, 0] }
+const Stodgrind = lazy(() => import('../heim/Stodgrind')), Fruma = lazy(() => import('./Fruma')), Taugakerfi = lazy(() => import('./Taugakerfi'))
+const LOG: [Lag, string][] = [['bein', 'Beinagrind'], ['vodvar', 'Vöðvar'], ['baedi', 'Bæði']], TAUGALOG: [Taugalag, string][] = [['heili', 'Heilinn'], ['taugar', 'Taugar og skyn']]
+const HORN: Record<'likami' | 'fruma' | 'heili' | 'taugar', Horn> = { likami: { fra: [0, 0.4, 42], a: [0, -0.8, 0] }, fruma: { fra: [1.5, 1.4, 25], a: [0, -0.1, 0] }, heili: { fra: [5, 1.1, 2.3], a: [0, -0.1, 0] }, taugar: { fra: [0, 0.4, 42], a: [0, -0.8, 0] } }
 const MJO = matchMedia('(max-width: 899px)'), ROLEGT = matchMedia('(prefers-reduced-motion: reduce)')
-/** Á síma er líkaminn á milli flipanna og kortaraðarinnar. Þegar skúffan er opin færist valið líffæri upp fyrir hana.
- * Strigi fjarlægir myndavélina sjálfur og lyftir miðjunni á skjám undir 760 px, svo þar þarf aðrar tölur. */
-function simahorn(y: number | null): Horn {
-  const mjor = innerWidth < 760, a = y === null ? (mjor ? 3.4 : -1.2) : mjor ? y - 0.7 : y - 4
-  return { fra: [0, a + 0.8, y === null ? (mjor ? 31 : 44) : mjor ? 22 : 33], a: [0, a, 0] }
-}
 const useMjo = () => useSyncExternalStore((f) => { MJO.addEventListener('change', f); return () => MJO.removeEventListener('change', f) }, () => MJO.matches)
+const useStaerd = () => useSyncExternalStore((f) => { addEventListener('resize', f); return () => removeEventListener('resize', f) }, () => `${innerWidth}x${innerHeight}`).split('x').map(Number)
 const mac = /mac|iphone|ipad/i.test(navigator.platform)
+/** Bein útlimanna sjást á forsíðunni utan við líffærin og vísa á stoðkerfið. */
+const UTLIMIR = ['armleggir', 'hendur', 'laerleggir', 'fotleggir', 'faetur']
 /** Hlutar sem líkanið á til. Annað sem kaflar nefna er hunsað svo ekkert dofni að óþörfu. */
-const TIL = new Set([...Object.keys(HEITI), ...AUKA.map((a) => a.n), 'aedar', ...STODKERFISKORT.flatMap((k) => k.liffaeri)])
-const kortFyrir = (kort: Kort[], n: string | null) => (n ? kort.find((k) => k.k.some((x) => x.slod === kafliFyrir(n))) : undefined)
-/** Ef líkanið hleðst ekki eiga kortin, leitin og bryggjan samt að virka. */
+const TIL = new Set([...Object.keys(HEITI), ...AUKA.map((a) => a.n), 'aedar', ...Object.keys(SLOD_SVAEDIS)])
+/** Merkin við líkamann á forsíðunni. Þau eru sömu leiðir og fliparnir efst. */
+const VISAR: { id: FlokkurId; p: [number, number, number]; h: number }[] = [{ id: 'taugakerfi', p: [0.5, 7.1, 0.3], h: 90 }, { id: 'liffaeri', p: [-0.85, 2.6, 0.5], h: -120 }, { id: 'frumur', p: [2.15, 1.7, 0.1], h: 70 }, { id: 'stodkerfi', p: [-0.75, -4.6, 0.1], h: -110 }]
+/** Á breiðari skjá en síma er fjarlægðin reiknuð hér, svo allur líkaminn sjáist milli efstu raðarinnar og þess sem er neðst. Í síma mælir Vel þetta sjálf. */
+const HAED = { likami: 17.65, taugar: 17.65, fruma: 11.5, heili: 0 }, BREIDD = { likami: 0, taugar: 0, fruma: 14, heili: 3.3 }, SJON = 2 * Math.tan((16 * Math.PI) / 180)
+function hornFyrir(l: keyof typeof HORN, w: number, h: number, listi: number, topp: number, nedst: number): Horn {
+  const { fra, a } = HORN[l], d0 = Math.hypot(...fra.map((x, i) => x - a[i])), fruma = l === 'fruma'
+  const d = Math.min(118, Math.max(fruma || l === 'heili' ? d0 : 0, (HAED[l] * h) / (Math.max(110, h - topp - nedst) * SJON), (BREIDD[l] * h) / (SJON * (w - listi)))), k = d / d0, y = l === 'heili' ? 0 : ((topp - nedst) / 2 / h) * d * SJON
+  return { fra: [a[0] + (fra[0] - a[0]) * k, a[1] + (fra[1] - a[1]) * k + y, a[2] + (fra[2] - a[2]) * k], a: [a[0], a[1] + y, a[2]] }
+}
+const saekjaFlokk = (id: FlokkurId) => { if (id === 'stodkerfi') void forsaekjaStod(); else if (id === 'frumur') forsaekja('fruman'); else if (id === 'taugakerfi') forsaekja('heili') }
+
+/** Ef líkanið hleðst ekki eiga listinn, leitin og bánkinn samt að virka. */
 class Myndavorn extends Component<{ children: ReactNode }, { villa: boolean }> {
   state = { villa: false }
   static getDerivedStateFromError() { return { villa: true } }
   render() { return this.state.villa ? <p className="f-villa" role="status">Myndin náðist ekki. Kaflarnir virka samt.</p> : this.props.children }
 }
-/** Hvað er valið: kort, og kannski líffæri sem smellt var á. */
-interface Val { kort: string; liffaeri?: string }
 
-export default function Forsida({ fara, stod }: { fara: (s: string) => void; stod: boolean }) {
-  const thema = useThema(), mjo = useMjo(), kort = stod ? STODKERFISKORT : LIFFAERAKORT
-  const [val, setVal] = useState<Val | null>(null), [yfirKort, setYfirKort] = useState<string | null>(null), [yfirKafla, setYfirKafla] = useState<Kaflaheiti | null>(null), [yfirLif, setYfirLif] = useState<string | null>(null)
-  const [lag, setLag] = useState<Lag>('baedi'), [grind, setGrind] = useState(stod), [kafa, setKafa] = useState(false), [gluggi, setGluggi] = useState<'leit' | 'kaflar' | null>(null)
-  if (stod && !grind) setGrind(true) // líkanið er sótt þegar flipinn er fyrst opnaður
-  const rot = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null), timi = useRef(0)
-  useEffect(() => { setVal(null); setYfirKort(null); setYfirKafla(null); setYfirLif(null) }, [stod])
+/** Kaflar flokksins í einum lista. Kafli undir mús lýsist upp á líkaninu og öfugt. */
+function Listi({ f, valinn, bent, benda, opna }: { f: Flokkur; valinn?: string; bent?: string; benda: (k: Kaflaheiti | null) => void; opna: (s: string) => void }) {
+  const e = useRef<HTMLDivElement>(null)
+  useEffect(() => { const b = e.current, k = valinn && b?.querySelector(`[data-kafli="${valinn}"]`); if (!b || !k) return; const r = b.getBoundingClientRect(), s = k.getBoundingClientRect(); if (s.top < r.top || s.bottom > Math.min(r.bottom, innerHeight)) b.scrollTop += s.top - r.top - 40 }, [valinn])
+  return (
+    <div className="f-hopar" ref={e}><div>{f.hopar.map((h) => (
+      <section key={h.nafn}><h3>{h.nafn}</h3><ul>{h.k.map((k) => (
+        <li key={k.slod}><button type="button" data-kafli={k.slod} className={`${k.slod === valinn ? 'fyrst' : ''} ${k.slod === bent ? 'f-bent' : ''}`}
+          onPointerEnter={(x) => { forsaekja(k.slod); if (x.pointerType === 'mouse') benda(k) }} onPointerLeave={() => benda(null)}
+          onFocus={(x) => { if (x.currentTarget.matches(':focus-visible')) { forsaekja(k.slod); benda(k) } }} onBlur={() => benda(null)} onClick={() => opna(k.slod)}><b>{k.nafn}</b><span>{k.x}</span></button></li>
+      ))}</ul></section>
+    ))}</div></div>
+  )
+}
+
+/** flokkur er tómur á forsíðunni sjálfri. valinn er kaflinn sem smellt var á á líkamanum. */
+export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) => void; flokkur?: FlokkurId; valinn?: string }) {
+  const thema = useThema(), mjo = useMjo(), [w, h] = useStaerd(), f = FLOKKAR.find((x) => x.id === flokkur), stod = flokkur === 'stodkerfi'
+  const [yfirFlokki, setYfirFlokki] = useState<FlokkurId | null>(null), [yfirKafla, setYfirKafla] = useState<Kaflaheiti | null>(null), [yfirLif, setYfirLif] = useState<string | null>(null)
+  const [lag, setLag] = useState<Lag>('baedi'), [taugalag, setTaugalag] = useState<Taugalag>('heili'), [kafa, setKafa] = useState(false), [gluggi, setGluggi] = useState<'leit' | 'kaflar' | null>(null), [skuffa, setSkuffa] = useState(false)
+  const timi = useRef(0), rot = useRef<HTMLDivElement>(null)
+  useEffect(() => { setYfirFlokki(null); setYfirKafla(null); setYfirLif(null); setSkuffa(!!valinn) }, [flokkur, valinn])
   useEffect(() => () => { clearTimeout(timi.current); document.body.style.cursor = '' }, [])
   // Litirnir eru settir á rótina svo glósuhnappurinn, sem er utan forsíðunnar, fái þá líka.
   useLayoutEffect(() => {
@@ -49,115 +73,101 @@ export default function Forsida({ fara, stod }: { fara: (s: string) => void; sto
     if (m) m.content = thema.v.bg
     return () => { for (const k of Object.keys(thema.v)) e.style.removeProperty(`--f-${k}`); if (m && adur) m.content = adur }
   }, [thema])
+  // Í síma passar myndavélin líkanið í plássið á milli takkanna, sjá Vel í svid/Leiksvid.tsx.
+  useLayoutEffect(() => { const adur = { ...LAUST }; return () => { Object.assign(LAUST, adur, { topp: 64 }) } }, [])
+  useLayoutEffect(() => {
+    if (!mjo) return
+    const q = (s: string) => rot.current!.querySelector<HTMLElement>(s), log = q('.f-log'), visir = q('.f-visir')
+    LAUST.topp = q('.f-topp')!.getBoundingClientRect().bottom + 6
+    LAUST.nedst = (log ? log.offsetHeight + 10 : 0) + (f ? 0 : q('.f-bryggja')!.offsetHeight + (visir?.offsetHeight ? 38 : 0))
+    if (!f) LAUST.blad = 0
+  }, [mjo, flokkur, w, h])
 
+  const likan = flokkur === 'frumur' ? 'fruma' : flokkur === 'taugakerfi' ? taugalag : 'likami'
   const bakgrunnur = useMemo(() => bakgrunnurFyrir(thema.v.bg, thema.ljost, stod), [thema, stod])
   const opna = (slod: string) => {
     if (kafa) return
     forsaekja(slod); setGluggi(null); setKafa(true)
     timi.current = window.setTimeout(() => fara(slod), ROLEGT.matches ? 0 : 180)
   }
-  const velja = (v: Val | null) => { setVal(v); setYfirKort(null); setYfirKafla(null) }
-  const loka = () => {
-    const id = val?.kort
-    velja(null)
-    requestAnimationFrame(() => rot.current?.querySelector<HTMLElement>(`[data-kort="${id}"] button, [data-flis="${id}"]`)?.focus({ preventScroll: true }))
+  const flytja = (id: FlokkurId | '') => fara(id ? `forsida/${id}` : 'forsida')
+  /** Á forsíðunni fer smellur í flokkinn, inni í flokki opnar hann kaflann. */
+  const smellt = (n: string) => {
+    const slod = kafliFyrir(n)
+    if (!slod) return
+    const id = flokkurKafla(slod)
+    if (!flokkur) fara(`forsida/${id ?? 'liffaeri'}/${slod}`)
+    else if (id && id !== flokkur) fara(`forsida/${id}/${slod}`)
+    else opna(slod)
   }
-  const veljaLiffaeri = (n: string) => { const k = kortFyrir(kort, n); if (k) velja({ kort: k.id, liffaeri: n }) }
   useEffect(() => {
-    const f = (e: KeyboardEvent) => {
+    const g = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') { e.preventDefault(); setGluggi('leit') }
-      else if (e.key === 'Escape' && !gluggi && val) loka()
+      else if (e.key === 'Escape' && !gluggi && flokkur) { if (mjo && skuffa) setSkuffa(false); else flytja('') }
     }
-    addEventListener('keydown', f)
-    return () => removeEventListener('keydown', f)
+    addEventListener('keydown', g)
+    return () => removeEventListener('keydown', g)
   })
 
-  // Það sem lýsist upp: kafli undir mús, annars líffærið sem var smellt á, annars allt kortið.
-  const virkt = kort.find((k) => k.id === (yfirKort ?? val?.kort)), bent = yfirKort ?? kortFyrir(kort, yfirLif)?.id
-  const einn = (yfirKafla ? hlutar(yfirKafla, stod) : !yfirKort && val?.liffaeri ? [val.liffaeri] : []).filter((n) => TIL.has(n))
-  const syna = einn.length ? einn : virkt?.liffaeri ?? [], aedar = einn.length ? einn.includes('aedar') : !!virkt?.aedar
-  const stakt = einn.length === 1 && einn[0] !== 'aedar' ? einn[0] : null, dauft = syna.length > 0 || aedar
-  // Sé valið bein þegar aðeins vöðvar sjást, eða öfugt, sýnir líkaminn hvort tveggja.
-  const synilegt: Lag = val && syna.length && lag !== 'baedi' && !syna.some((n) => n.startsWith('v_') === (lag === 'vodvar')) ? 'baedi' : lag
-  const lykill = `${syna}|${stakt}|${aedar}`, hud = virkt?.festa === 'hud'
+  // Það sem lýsist upp: kafli undir mús, eða flokkur undir mús á forsíðunni.
+  const flokkurUndir = !flokkur ? yfirFlokki : null, synaStod = stod || flokkurUndir === 'stodkerfi'
+  const syna = (yfirKafla ? hlutar(yfirKafla) : flokkurUndir === 'taugakerfi' ? ['heili'] : []).filter((n) => TIL.has(n)), aedar = syna.includes('aedar')
+  const stakt = syna.length === 1 && !aedar ? syna[0] : null, dauft = syna.length > 0 || flokkurUndir === 'frumur' || flokkurUndir === 'stodkerfi'
+  // Sé bent á bein þegar aðeins vöðvar sjást, eða öfugt, sýnir líkaminn hvort tveggja.
+  const synilegt: Lag = !stod ? 'bein' : syna.length && lag !== 'baedi' && !syna.some((n) => n.startsWith('v_') === (lag === 'vodvar')) ? 'baedi' : lag
   const s = useMemo((): KroppStada => {
-    const vagga = !kafa && !val
+    const vagga = !kafa
     if (stod) return { birta: () => 0, valid: [], aed: () => [0, 0], vagga, hud: thema.ljost ? 1.8 : 0.55 }
     return {
       birta: (n) => (syna.includes(n) ? 1 : dauft ? 0.14 : n === 'hjarta' ? 1 : 0.84), valid: stakt ? [stakt] : [],
-      aed: () => (aedar ? [thema.ljost ? 1.6 : 1, 1] : dauft ? [0.12, 0.3] : thema.ljost ? [1.1, 0.8] : [0.5, 0.8]), vagga, hud: (hud ? 2.2 : 1) * (thema.ljost ? 2 : 1),
+      aed: () => (aedar ? [thema.ljost ? 1.6 : 1, 1] : dauft ? [0.12, 0.3] : thema.ljost ? [1.1, 0.8] : [0.5, 0.8]), vagga, hud: (flokkurUndir === 'frumur' ? 2.4 : 1) * (thema.ljost ? 2 : 1),
     }
-  }, [lykill, hud, kafa, val, stod, thema])
-  const linur = useMemo((): Lina[] => (mjo ? [] : kort.map((k) => {
-    // Sé eitt líffæri valið færist lína kortsins á það.
-    const a = k.id === virkt?.id && stakt ? AUKA.find((x) => x.n === stakt)?.net ?? [stakt] : null
-    return { id: k.id, hlid: k.hlid, festa: a ?? (k.festa ? [k.festa] : undefined), naerri: a ? undefined : k.naerri }
-  })), [kort, mjo, virkt?.id, stakt])
+  }, [syna.join(), dauft, flokkurUndir, kafa, stod, thema])
 
-  const valid = kort.find((k) => k.id === val?.kort), likan = val?.liffaeri && (AUKA.find((a) => a.n === val.liffaeri)?.net[0] ?? val.liffaeri)
-  const horn = useMemo(() => (mjo ? simahorn(valid ? haed(likan || valid.festa, likan ? undefined : valid.naerri) : null) : HEILL), [mjo, valid, likan])
-  const fyrst = val?.liffaeri ? kafliFyrir(val.liffaeri) : ''
-  const heiti = val?.liffaeri && (HEITI[val.liffaeri] ?? AUKA.find((a) => a.n === val.liffaeri)?.heiti)
-  const spjald = (k: Kort) => (
-    <div className="f-spjald">
-      <header><div><h2>{k.nafn}</h2>{heiti && <p>Þú valdir: {heiti}</p>}</div><button type="button" className="f-loka" aria-label="Loka" onClick={loka}>×</button></header>
-      <ul>{[...k.k].sort((a, b) => Number(b.slod === fyrst) - Number(a.slod === fyrst)).map((x) => (
-        <li key={x.slod}><button type="button" className={x.slod === fyrst ? 'fyrst' : ''}
-          onPointerEnter={(e) => { forsaekja(x.slod); if (e.pointerType === 'mouse') setYfirKafla(x) }} onPointerLeave={() => setYfirKafla(null)}
-          onFocus={() => { forsaekja(x.slod); setYfirKafla(x) }} onBlur={() => setYfirKafla(null)} onClick={() => opna(x.slod)}><b>{x.nafn}</b><span>{x.x}</span></button></li>
-      ))}</ul>
-    </div>
-  )
-  const dalkur = (hlid: Hlid) => (
-    <div className={`f-dalkur ${valid?.hlid === hlid ? 'opinn' : ''}`}>
-      {kort.filter((k) => k.hlid === hlid).map((k) => {
-        const opid = val?.kort === k.id
-        return (
-          <section key={k.id} data-kort={k.id} className={`f-kort ${opid ? 'opid' : ''} ${bent === k.id ? 'f-bent' : ''}`} onPointerEnter={(e) => { if (e.pointerType === 'mouse' && !opid) setYfirKort(k.id) }} onPointerLeave={() => setYfirKort(null)}>
-            {opid ? spjald(k) : <button type="button" aria-expanded={false} onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setYfirKort(k.id) }} onBlur={() => setYfirKort(null)} onClick={() => velja({ kort: k.id })}><b>{k.nafn}</b><span>{k.k.map((x) => x.nafn).join(', ')}</span></button>}
-          </section>
-        )
-      })}
-    </div>
-  )
+  // Á tölvu er listinn vinstra megin og líkanið á miðjunni í plássinu sem eftir er.
+  const listabreidd = f ? (f.fjoldi > 12 && w >= 1240 ? 640 : 400) : 0, hlidrun = mjo || !f ? 0 : ((listabreidd + 28) / 2) * (0.5735 / h)
+  const lagur = h <= 480, topp = !mjo ? (h <= 720 ? 82 : 98) : lagur ? 80 : 126, nedst = !mjo ? (!f ? (h <= 720 ? 102 : 118) : w < 1100 ? 188 : 88) : !f ? (lagur ? 66 : 146) : skuffa ? 0.56 * h + 8 : 80 + (likan === 'likami' && !stod || lagur ? 0 : 52)
+  const horn = useMemo(() => (w <= 760 ? HORN[likan] : hornFyrir(likan, w, h, mjo ? 0 : listabreidd, topp, nedst)), [likan, w, h, mjo, listabreidd, topp, nedst])
+  const bent = yfirKafla?.slod ?? (yfirLif ? kafliFyrir(yfirLif) : undefined)
+  const listi = f && <Listi key={f.id} f={f} valinn={valinn} bent={bent} benda={setYfirKafla} opna={opna} />
+  const rofi = stod ? LOG.map(([id, t]) => <button key={id} type="button" aria-pressed={synilegt === id} onClick={() => setLag(id)}>{t}</button>) : flokkur === 'taugakerfi' ? TAUGALOG.map(([id, t]) => <button key={id} type="button" aria-pressed={taugalag === id} onClick={() => setTaugalag(id)}>{t}</button>) : null
 
   return (
-    <div className={`forsida ${kafa ? 'kafar' : ''} ${stod && !einn.length && virkt ? 'an-merkja' : ''}`} ref={rot} style={{ colorScheme: thema.ljost ? 'light' : 'dark' }}>
+    <div className={`forsida ${f ? 'i-flokki' : ''} ${listabreidd > 500 ? 'tvofaldur' : ''} ${kafa ? 'kafar' : ''}`} ref={rot} style={{ colorScheme: thema.ljost ? 'light' : 'dark', ['--listi' as string]: `${listabreidd}px` }}>
       <div className="f-svid">
-        <Myndavorn><Strigi horn={horn} hlidrun={0} min={1} max={62} bakgrunnur={bakgrunnur} ljomi={thema.ljost ? 0 : 0.4} lysing={stod ? 'Þrívíður líkami með beinagrind og vöðvum. Smelltu á svæði til að sjá kaflana um það.' : 'Þrívíður líkami með líffærum og æðum. Smelltu á líffæri til að sjá kaflana um það.'}>
+        <Myndavorn><Strigi key={likan} horn={horn} hlidrun={hlidrun} min={likan === 'heili' ? 2 : 1} max={likan === 'heili' ? 16 : 120} simavidd={likan === 'fruma' ? 1.35 : 1} bakgrunnur={bakgrunnur} ljomi={thema.ljost ? 0 : likan === 'likami' ? 0.4 : 0.3} lysing={f ? `Þrívíddarmynd: ${f.heiti}. Smelltu á hluta til að opna kafla.` : 'Þrívíður líkami. Smelltu á hann til að velja flokk.'}>
           <Litvinnsla ljost={thema.ljost} stod={stod} />
-          <Suspense fallback={null}><Kroppur s={s} onVelja={stod ? undefined : veljaLiffaeri} onYfir={setYfirLif}>
-            <Skra skra="likami" /><Skra skra="liffaeri" />
-            <Linur linur={linur} svg={svg} rot={rot} />
-            {!stod && AUKA.map((a) => <Suspense key={a.n} fallback={null}><Skra skra={a.skra} /><Aukaliffaeri a={a} birta={syna.includes(a.n) ? 1.1 : dauft ? 0.12 : 0.75} valid={stakt === a.n} ljost={thema.ljost} onVelja={veljaLiffaeri} onYfir={setYfirLif} /></Suspense>)}
-            {grind && <Suspense fallback={null}><Skra skra="stod-heim" /><Stodgrind synt={stod} lag={synilegt} valid={stod ? syna : []} onVelja={veljaLiffaeri} /></Suspense>}
-          </Kroppur></Suspense>
+          {likan === 'fruma' ? <Suspense fallback={null}><Fruma bent={yfirKafla?.slod} opna={opna} /></Suspense>
+            : likan !== 'likami' ? <Suspense fallback={null}><Taugakerfi ljost={thema.ljost} lag={likan} bent={yfirKafla?.slod} opna={opna} /></Suspense>
+            : <Suspense fallback={null}><Kroppur s={s} onVelja={stod ? undefined : smellt} onYfir={setYfirLif}>
+              {!stod && AUKA.map((a) => <Suspense key={a.n} fallback={null}><Aukaliffaeri a={a} birta={syna.includes(a.n) ? 1.1 : dauft ? 0.12 : 0.75} valid={stakt === a.n} ljost={thema.ljost} onVelja={smellt} onYfir={setYfirLif} /></Suspense>)}
+              <Suspense fallback={null}><Stodgrind synt={synaStod || !f} adeins={synaStod ? undefined : UTLIMIR} lag={synilegt} valid={stod ? syna : []} onVelja={smellt} onYfir={setYfirLif} /></Suspense>
+              {!f && VISAR.map((v) => <Merki key={v.id} position={v.p} hlid={v.h} texti={FLOKKAR.find((x) => x.id === v.id)!.nafn} flokkur={`f-visar lina ${yfirFlokki === v.id ? 'fremst' : ''}`} onSmell={() => flytja(v.id)} />)}
+            </Kroppur></Suspense>}
         </Strigi></Myndavorn>
       </div>
-      <svg className="f-linur" ref={svg} aria-hidden="true">{!mjo && kort.map((k) => <g key={k.id} data-lina={k.id} className={virkt?.id === k.id || bent === k.id ? 'virk' : ''}><polyline /><circle r="4" cx="-99" /></g>)}</svg>
 
       <header className="f-topp">
-        <h1>Líkaminn</h1>
-        <div className="f-rofar">
-          <div className="f-rofi" role="group" aria-label="Hluti líkamans">
-            <button type="button" aria-pressed={!stod} onClick={() => fara('')}>Líffæri</button>
-            <button type="button" aria-pressed={stod} onPointerEnter={forsaekjaStod} onClick={() => fara('stodkerfi')}>Stoðkerfi</button>
-          </div>
-          {stod && <div className="f-rofi litill" role="group" aria-label="Lag líkamans">{LOG.map(([id, t]) => <button key={id} type="button" aria-pressed={synilegt === id} onClick={() => setLag(id)}>{t}</button>)}</div>}
-        </div>
+        <h1><button type="button" onClick={() => flytja('')}>Líkaminn</button></h1>
+        <nav className="f-rofi f-flokkar" aria-label="Flokkar">{FLOKKAR.map((x) => (
+          <button key={x.id} type="button" aria-current={x.id === flokkur ? 'page' : undefined} onPointerEnter={(e) => { saekjaFlokk(x.id); if (e.pointerType === 'mouse') setYfirFlokki(x.id) }} onPointerLeave={() => setYfirFlokki(null)}
+            onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setYfirFlokki(x.id) }} onBlur={() => setYfirFlokki(null)} onClick={() => flytja(x.id)}>{x.nafn}</button>
+        ))}</nav>
         <div className="f-takkar">
           <button type="button" className="f-takki" onClick={() => setGluggi('leit')} aria-label="Leita að kafla"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M10.6 10.6 14.4 14.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg><span>Leita</span><kbd>{mac ? '⌘K' : 'Ctrl K'}</kbd></button>
+          <button type="button" className="f-takki" onPointerEnter={() => forsaekja(PROF)} onClick={() => opna(PROF)}>Próf</button>
           <Litaval />
-          <button type="button" className="f-takki" onClick={() => setGluggi('kaflar')}>Allir kaflar</button>
+          <button type="button" className="f-takki f-allt" aria-label="Allir kaflar" onClick={() => setGluggi('kaflar')}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg></button>
         </div>
       </header>
 
-      {!mjo && <main className="f-dalkar" aria-label="Kaflar eftir líkamshlutum">{dalkur('v')}{dalkur('h')}</main>}
-      {mjo && <nav className="f-flisar" aria-label="Kaflar eftir líkamshlutum">{kort.map((k) => <button key={k.id} type="button" data-flis={k.id} aria-pressed={val?.kort === k.id} onClick={() => velja({ kort: k.id })}>{k.nafn}</button>)}</nav>}
-      <nav className="f-bryggja" aria-label="Sjúkdómar, lyf og upprifjun">{NIDRI.map((k) => <button key={k.slod} type="button" onPointerEnter={() => forsaekja(k.slod)} onFocus={() => forsaekja(k.slod)} onClick={() => opna(k.slod)}>{k.nafn}</button>)}</nav>
-      {mjo && valid && <section className="f-skuffa" aria-label={valid.nafn}>{spjald(valid)}</section>}
+      {f && !mjo && <main className="f-listi"><h2>{f.heiti}</h2><p>{f.x}</p>{listi}</main>}
+      {f && mjo && <Skuffa heiti={f.heiti} fjoldi={f.fjoldi} opin={skuffa} setOpin={setSkuffa}>{listi}</Skuffa>}
+      {rofi && <div className="f-rofi f-log" role="group" aria-label="Hvað sést á líkaninu">{rofi}</div>}
+      {!f && <p className="f-visir">{FLOKKAR.find((x) => x.id === yfirFlokki)?.x ?? 'Veldu flokk eða smelltu á líkamann'}</p>}
+      {(!mjo || !f) && <nav className="f-bryggja" aria-label="Allur líkaminn">{BANKINN.map((b, i) => <div key={i}>{b.map((k) => <button key={k.slod} type="button" onPointerEnter={() => forsaekja(k.slod)} onFocus={() => forsaekja(k.slod)} onClick={() => opna(k.slod)}>{k.nafn}</button>)}</div>)}</nav>}
 
-      {gluggi === 'leit' && <Leit loka={() => setGluggi(null)} opna={opna} stod={stod} />}
+      {gluggi === 'leit' && <Leit loka={() => setGluggi(null)} opna={opna} flokkur={flokkur} />}
       {gluggi === 'kaflar' && <AllirKaflar loka={() => setGluggi(null)} opna={opna} />}
     </div>
   )

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactN
 import { forsaekja } from '../heim/forsott'
 import { Uppsetning } from '../heim/Uppsetning'
 import { hlustaGoogle, naGoogle } from '../glosur/google'
-import { einfalt, YFIRLIT } from './skipan'
+import { einfalt, YFIRLIT, type FlokkurId } from './skipan'
 import { THEMU, useThema, veljaThema } from './themu'
 
 function Gluggi({ heiti, flokkur, loka, children }: { heiti: string; flokkur: string; loka: () => void; children: ReactNode }) {
@@ -25,15 +25,15 @@ export function AllirKaflar({ loka, opna }: { loka: () => void; opna: (s: string
   )
 }
 
-export function Leit({ loka, opna, stod }: { loka: () => void; opna: (s: string) => void; stod: boolean }) {
+export function Leit({ loka, opna, flokkur }: { loka: () => void; opna: (s: string) => void; flokkur?: FlokkurId }) {
   const [x, setX] = useState(''), [i, setI] = useState(0), listi = useRef<HTMLUListElement>(null), q = einfalt(x.trim())
-  // Heiti kafla vegur þyngst, svo lýsingin og loks leitarorðin. Flipinn sem er opinn kemur á undan.
+  // Heiti kafla vegur þyngst, svo lýsingin og loks leitarorðin. Flokkurinn sem er opinn kemur á undan.
   const svor = useMemo(() => {
-    const allt = [...YFIRLIT].sort((a, b) => Number(b.stod === stod) - Number(a.stod === stod)).flatMap((h) => h.k.map((k) => ({ k, h: h.nafn })))
+    const allt = [...YFIRLIT].sort((a, b) => Number(!!flokkur && b.flokkur === flokkur) - Number(!!flokkur && a.flokkur === flokkur)).flatMap((h) => h.k.map((k) => ({ k, h: h.nafn })))
     if (!q) return allt
     const stig = ({ k, h }: (typeof allt)[0]) => { const n = einfalt(k.nafn); return n.startsWith(q) ? 4 : n.includes(q) ? 3 : einfalt(k.x).includes(q) ? 2 : einfalt(`${h} ${k.leit ?? ''}`).includes(q) ? 1 : 0 }
     return allt.map((a) => ({ ...a, s: stig(a) })).filter((a) => a.s).sort((a, b) => b.s - a.s)
-  }, [q, stod])
+  }, [q, flokkur])
   useEffect(() => { listi.current?.children[i]?.scrollIntoView({ block: 'nearest' }) }, [i])
   return (
     <Gluggi heiti="Leit" flokkur="f-leit" loka={loka}>

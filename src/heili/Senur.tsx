@@ -128,7 +128,7 @@ function sef(E: Efling): { f: Leid; e: Leid; h: P3 } | null {
 }
 export const LIT_T = { heili: '#ffb3a0', maena: '#ffe08a', heilat: '#7fe0b0', maenut: '#ffb347', driftF: '#ff5a4a', driftE: '#ffa07a', sefF: '#4aa8ff', sefE: '#9ad6ff', ens: '#c98cff' }
 export type Taugahopur = 'heili' | 'maena' | 'heilat' | 'maenut' | 'drift' | 'sef' | 'ens'
-export function Taugalikami({ synd, valid, stada, svar, onVelja }: { synd: Partial<Record<Taugahopur, number>>; valid: string | null; stada: 'drif' | 'sef' | null; svar: boolean; onVelja?: (n: string) => void }) {
+export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja }: { hud?: number; synd: Partial<Record<Taugahopur, number>>; valid: string | null; stada: 'drif' | 'sef' | null; svar: boolean; onVelja?: (n: string) => void }) {
   const G = useMemo(() => {
     const D = Object.entries(LIFF).map(([k, e]) => ({ k, ...drift(e) })), S = Object.entries(LIFF).flatMap(([k, e]) => { const x = sef(e); return x ? [{ k, ...x }] : [] })
     const stofn: Leid[] = [1, -1].map((h) => ({ p: Array.from({ length: 24 }, (_, i) => kedja(5.6 - i * 0.2, h)), r: 0.018, f: 0 }))
@@ -141,7 +141,7 @@ export function Taugalikami({ synd, valid, stada, svar, onVelja }: { synd: Parti
     }
   }, [])
   const E = valid ? LIFF[valid] : null, virk = E?.svid ?? [], alls = Object.keys(synd).length > 0
-  const s: KroppStada = useMemo(() => ({ birta: (n) => (n === 'heili' ? synd.heili ?? 0.32 : virk.includes(n) ? 1 : synd.ens && ['smatharmar', 'ristill', 'magi'].includes(n) ? 0.55 : alls ? 0.1 : 0.13), valid: [...(synd.heili === 1 ? ['heili'] : []), ...(svar ? virk : [])], aed: () => [0, 0], merki: false, hud: 1 }), [synd, valid, svar])
+  const s: KroppStada = useMemo(() => ({ birta: (n) => (n === 'heili' ? synd.heili ?? 0.32 : virk.includes(n) ? 1 : synd.ens && ['smatharmar', 'ristill', 'magi'].includes(n) ? 0.55 : alls ? 0.1 : 0.13), valid: [...(synd.heili === 1 ? ['heili'] : []), ...(svar ? virk : [])], aed: () => [0, 0], merki: false, hud }), [synd, valid, svar, hud])
   useFrame((_, dt) => { uTi.value += dt * 0.55; klukka.pulsslog += ((stada === 'drif' ? 125 : stada === 'sef' ? 58 : 75) - klukka.pulsslog) * Math.min(1, dt * 1.5) })
   useEffect(() => () => { klukka.pulsslog = 75 }, [])
   const dimm = E ? 0.1 : 0.85, dD = stada === 'drif' ? dimm : stada === 'sef' ? 0 : synd.drift ?? 0, dS = stada === 'sef' ? dimm : stada === 'drif' ? 0 : synd.sef ?? 0
