@@ -124,6 +124,8 @@ if vill('bupropion'):
 if vill('mirtazapin'):
     # H1-viðtaki úr mönnum með doxepíni (3RZE). Engin bygging fannst með mirtazapíni en merkt doxepín var notað til að mæla bindingu þess á sama stað. T4-lýsósímbútnum (1000+) er sleppt.
     A = [a for a in upp(lesa('opm_3rze.pdb')) if a[2] == 'A' and ((a[5] and a[3] < 1000) or a[1] == '5EH')]; gera('mirtazapin', A, lambda a: a[1] == '5EH', hyrn=24000, fram=0.4, auka=-75)
+if vill('budesonid'):   # Hormónabindihluti sykursteraviðtakans úr mönnum með búdesóníði (5NFP, 8W5)
+    A = [a for a in lesa('5NFP.cif') if a[2] == 'A' and a[5] or a[1] == '8W5']; gera('budesonid', A, lambda a: a[1] == '8W5', himna=False, skali=1.5, fram=0.4)
 if vill('montelukast'):   # CysLT1-viðtaki úr mönnum með zafírlúkasti (6RZ5), skyldu lyfi. Engin opin bygging fannst með montelúkasti. Samrunapróteininu BRIL (224–329 í OPM-skránni) er sleppt.
     A = [a for a in upp(lesa('opm_6rz5.pdb')) if a[2] == 'A' and (a[5] and not 224 <= a[3] <= 329 or a[1] == 'ZLK')]; gera('montelukast', A, lambda a: a[1] == 'ZLK', hyrn=24000, fram=0.4, auka=0)
 if vill('lox'):   # 5-lípoxýgenasi úr mönnum (3O8Y), ensímið sem byrjar smíði leukótríena

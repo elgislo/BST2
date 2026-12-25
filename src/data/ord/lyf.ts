@@ -51,4 +51,10 @@ export default [
   w('Aspirínastmi', 'aspirínastmi, aspirínastma', 'Astmi þar sem aspirín og skyld verkjalyf geta kveikt slæmt kast.', 'RD 375'),
   w('PGE2', 'PGE2', 'Prostaglandín sem heldur aftur af losun leukótríena í berkjum. Það víkkar líka æðar og tekur þátt í hita og verkjum.', 'RD 239, 240', ['monpge']),
   w('Zafírlúkast', 'zafírlúkast, zafírlúkasti', 'Lyf sem lokar CysLT1 eins og montelúkast.', 'RD 377'),
+  w('NF-κB', 'NF-κB', 'Prótein sem situr á DNA og kveikir á genum fyrir bólguboð. Sykursterar þagga niður í því.', 'GG 1048'),
+  w('Sykursteraviðtaki', 'sykursteraviðtak:ki', 'Viðtaki inni í frumum fyrir kortisól og skyld lyf. Hann fer inn í kjarnann og breytir því hvaða gen eru lesin.', 'GG 1047, 1048'),
+  w('Innúðasteri', 'innúðaster:ki', 'Steri sem er andað inn. Hann verkar mest í berkjunum og minna annars staðar.', 'GG 1049'),
+  w('Langvinn lungnateppa', 'langvinn lungnateppa, langvinna lungnateppu, langvinnri lungnateppu, langvinnrar lungnateppu', 'Sjúkdómur þar sem loftvegir þrengjast og lungnablöðrur skemmast. Reykingar eru helsta orsökin.', 'RD 379'),
+  w('Candida', 'Candida', 'Gersveppur sem lifir oft á slímhúðum án þess að valda einkennum. Hann getur fjölgað sér þegar varnir veikjast.', 'Ja 39; RD 443'),
+  w('Fitusýra', 'fitusýr:va', 'Löng kolefniskeðja sem fita er gerð úr. Frumuhimnur eru líka smíðaðar úr fitusýrum.', 'Al 54'),
 ]
