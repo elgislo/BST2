@@ -60,4 +60,6 @@ export default [
   w('M3', 'M3, M3-viðtaki, M3-viðtaka, M3-viðtakar, M3-viðtökum, M3-viðtakanum', 'Gerð af múskarínviðtaka á sléttum vöðvum og kirtlum. Asetýlkólín kveikir á honum og vöðvinn dregst saman.', 'RD 166; GG 1044'),
   w('M2', 'M2, M2-viðtaki, M2-viðtaka', 'Gerð af múskarínviðtaka í hjarta og á taugarendum. Á taugarendum dregur hann úr losun asetýlkólíns.', 'GG 231; RD 377'),
   w('Þvagteppa', 'þvagtepp:va', 'Þegar þvagblaðran tæmist ekki þótt hún sé full. Hún getur komið skyndilega og er þá sár.', undefined, ['tiothvag']),
+  w('Hýdroxýsín', 'hýdroxýsín:hk', 'Eldra ofnæmislyf sem kemst auðveldlega inn í heilann og veldur syfju. Líkaminn breytir því að hluta í cetírizín.', 'GG 911, 925'),
+  w('Levócetírizín', 'levócetírizín:hk', 'Cetírizín er blanda tveggja sameinda sem eru spegilmyndir hvor af annarri. Levócetírizín er sú sem lokar viðtakanum.', 'GG 924', ['cetyfir']),
 ]
