@@ -143,7 +143,6 @@ const RADIR: Rod[] = [
   ['Fituhjúpur|Fituhjúpur með RNA innan í', 'Ysta lag veirunnar. Það rennur saman við himnu frumunnar og þá fer RNA inn.', undefined, ['jackson']],
 
   /* Lyf */
-  ['Metýlfenídat', 'Virka efnið í Concerta. Það lokar ferjunum sem sækja dópamín og noradrenalín aftur.', undefined, ['volkow', 'hannestad']],
   ['Dexamfetamín', 'Virka efnið sem verður til úr Elvanse. Það snýr dópamínferjunni við.', undefined, ['delapena', 'sitte']],
   ['Lýsín', 'Amínósýra sem er fest við dexamfetamín í Elvanse. Lyfið er óvirkt á meðan hún situr á því.', undefined, ['pennick13']],
   ['COX-2', 'Ensím sem býr til forvera prostaglandína úr arakídonsýru.', undefined, ['orlando']],

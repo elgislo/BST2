@@ -7,7 +7,7 @@ import { loka as lokaKastljosi } from '../svid/kastljos'
 
 /** Málsgrein þar sem fræðiorð verða sjálfkrafa smellanleg og opna stutta skýringu í búbblu. Kemur í stað <p>.
  *  Orðin eru skráð í src/data/ord/. Ekki nota í prófspurningum, skýringin gæti gefið svarið.
- *  Utan um heila töflu: <Mal sem="div" className="…"><table>…</table></Mal>. Þá merkist hvert orð einu sinni í töflunni og aldrei í hausum (th).
+ *  Utan um heila töflu: <Mal sem="div" className="…"><table>…</table></Mal>. Þá merkist hvert orð einu sinni í töflunni og aldrei í hausum (th, dt).
  *  Útlitið er allt í .ordhlekkur og .ordbubbla í leiksvid.css. */
 export function Mal({ children, className = 'meginmal', sem: Sem = 'p' }: { children?: ReactNode; className?: string; sem?: 'p' | 'div' }) {
   const id = useId(), [opid, setOpid] = useState<{ e: HTMLElement; o: Ordfaersla; texti: ReactNode } | null>(null), loka = useCallback(() => setOpid(null), [])
@@ -16,7 +16,7 @@ export function Mal({ children, className = 'meginmal', sem: Sem = 'p' }: { chil
   const sed = new Set<string>()
   const merkja = (n: ReactNode): ReactNode => Children.toArray(n).map((b, i) => {
     if (typeof b === 'string') return <Fragment key={`t${i}`}>{finnaOrd(b, sed).map((x, j) => typeof x === 'string' ? x : <Ordhlekkur key={j} {...x} opid={opid?.o === x.o ? id : undefined} smella={smella} />)}</Fragment>
-    if (isValidElement<{ children?: ReactNode }>(b) && (b.type === Fragment || ['b', 'strong', 'em', 'i', 'span', 'table', 'tbody', 'tr', 'td'].includes(b.type as string)) && b.props.children) return cloneElement(b, {}, merkja(b.props.children))
+    if (isValidElement<{ children?: ReactNode }>(b) && (b.type === Fragment || ['b', 'strong', 'em', 'i', 'span', 'table', 'tbody', 'tr', 'td', 'dl', 'dd'].includes(b.type as string)) && b.props.children) return cloneElement(b, {}, merkja(b.props.children))
     return b
   })
   return <Sem className={className}>{merkja(opid ? opid.texti : children)}{opid && createPortal(<Bubbla id={id} e={opid.e} s={opid.o} loka={loka} />, opid.e.closest('.leiksvid') ?? document.body)}</Sem>
