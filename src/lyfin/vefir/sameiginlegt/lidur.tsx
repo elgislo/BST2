@@ -1,9 +1,10 @@
 import { useMemo, useRef, type ReactNode, type RefObject } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { useVef } from '../../../sjukdomar/Senur'
+import { useMjukt, useVef } from '../../../sjukdomar/Senur'
 import { Agnir } from '../../../svid/Agnir'
 import { slembi } from '../../../svid/Leiksvid'
+import { Merki } from '../../../svid/Merki'
 import { lerp, type P2, type P3 } from './grunnur'
 
 /* ---------- Hnúi með liðagigt, skorinn langsum ---------- */
@@ -77,4 +78,13 @@ export function Lidur({ b, e, bod = '#eaff9a', children }: { b: RefObject<number
 export function useSkemmd(virk: boolean, upphaf = 0.3, hradi = 0.055) {
   const r = useRef(upphaf), s = useRef(virk)
   useFrame((_, dt) => { if (s.current !== virk) { s.current = virk; r.current = upphaf } if (virk) r.current = Math.min(1, r.current + Math.min(dt, 0.05) * hradi) }); return r
+}
+/** Hnúinn án lyfs og með því. bolga er hve mikil bólga er eftir með lyfinu, frá 0 til 1. */
+export function Hnuaskref({ lyf, texti, bolga = 0.4, children }: { lyf: boolean; texti: string; bolga?: number; children?: ReactNode }) {
+  const sima = useThree((q) => q.size.width < q.size.height), b = useMjukt(lyf ? bolga : 1, 0.6), e = useSkemmd(!lyf)
+  return <group position={sima ? [0, 0.95, 0] : [0.75, 0.1, 0]} rotation={[0.12, -0.18, 0]} scale={sima ? 0.52 : 1.05}>
+    <Lidur b={b} e={e} />
+    <Merki position={[-3.4, 0, 0.3]} texti="Bein" flokkur="daufur" />
+    <Merki position={[sima ? -0.5 : -1.1, lyf ? 1.7 : 2.05, 0.2]} hlid={sima ? -20 : -60} texti={lyf ? texti : 'Bólgin liðhimna'} flokkur="lina fremst" />{children}
+  </group>
 }

@@ -162,6 +162,18 @@ if vill('sulfasalasin'):
     for n, B, o, R, v in [('ensim', pe, m, be, 16000), ('nfkb', [a for a in pn if a[2] != 'D'], mn, bn, 14000), ('ikb', [a for a in pn if a[2] == 'D'], mn, bn, 8000), ('adna', pg, md, bg, 14000), ('dna', dg, md, bg, 5000)]:
         B = med(B, (X(B) - o) @ R); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, v, h=1.2)
     vista(os.path.abspath('likon/mark-sulfasalasin.glb'))
+if vill('tofasitinib'):
+    # Kínasahluti JAK1 úr mönnum með tófasítíníbi í ATP-vasanum (3EYG).
+    A = [a for a in lesa('3EYG.pdb') if a[5] or a[1] in ('MI1', 'PTR')]; gera('tofasitinib', [a if a[1] == 'MI1' else a[:5] + (True,) + tuple(a[6:]) for a in map(tuple, A)], lambda a: a[1] == 'MI1', himna=False, skali=1.35, fram=0.5, auka=30)
+    # Boðið frá himnu að kjarna, hver hluti í eigin hnitum: IL-2 með viðtakanum (2B5I), JAK1 úr mús í heilu lagi á viðtakabút (7T6F) og STAT1-tvíliða á DNA (1BF5, líffræðileg samsetning).
+    as3 = lambda x, y: np.stack([snid(x - snid(y) * (x @ snid(y))), snid(y), np.cross(snid(x - snid(y) * (x @ snid(y))), snid(y))], 1); mid = lambda B: X(B).mean(0)
+    V = [a for a in lesa('2B5I.pdb') if a[5]]; v = lambda c, lo=0, hi=9999: [a for a in V if a[2] in c and lo <= int(a[3]) <= hi]; mv = mid(v('ABC')); bv = as3(mid(v('B', 105)) - mid(v('C', 130)), mid(v('A')) - (mid(v('B', 105)) + mid(v('C', 130))) / 2)
+    J = [a for a in lesa('7T6F.pdb') if a[5]]; j = lambda c, lo=0, hi=9999: [a for a in J if a[2] in c and lo <= int(a[3]) <= hi]; mj = mid(j('AB')); bj = as3(mid(j('A')) - mid(j('B')), mid(j('AB', 0, 420)) - mid(j('AB', 860)))
+    T = lesa('1BF5_ab.pdb'); tp = [a for a in T if a[5]]; td = [a for a in T if a[1] in ('DA', 'DC', 'DG', 'DT', 'A', 'C', 'G', 'T')]; md = mid(td); bt = as3(np.linalg.svd(X(td) - md, full_matrices=False)[2][0], mid(tp) - md); print('PTR', [((mid([a for a in T if a[1] == 'PTR' and a[0] == 'P' and a[2] == k]) - md) @ bt / 17).round(2) for k in 'AD'])
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    for n, B, o, R, h in [('il2', v('A'), mv, bv, 5000), ('vb', v('B'), mv, bv, 7000), ('vg', v('C'), mv, bv, 7000), ('va', v('D'), mv, bv, 5000), ('jaka', j('AC'), mj, bj, 14000), ('jakb', j('BD'), mj, bj, 14000), ('stata', [a for a in tp if a[2] == 'A'], md, bt, 9000), ('statb', [a for a in tp if a[2] == 'D'], md, bt, 9000), ('sdna', td, md, bt, 5000)]:
+        B = med(B, (X(B) - o) @ R); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, h, h=1.2)
+    vista(os.path.abspath('likon/mark-tofabod.glb'))
 if vill('leflunomid'):
     # Díhýdróórótat-dehýdrógenasi úr mönnum með teríflúnómíði, virka formi leflúnómíðs, í göngunum (1D3H). Lega við innri himnu hvatberans úr OPM. Órótat og FMN sitja innar og eru ekki teiknuð.
     A = upp([a for a in lesa('opm_1d3h.pdb') if a[5] or a[1] == 'A26']); gera('leflunomid', A, lambda a: a[1] == 'A26', himna=False, skali=1.15, fram=0.6, auka=40)

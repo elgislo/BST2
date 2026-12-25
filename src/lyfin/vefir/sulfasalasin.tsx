@@ -7,7 +7,7 @@ import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
 import type { Hlutaeigindi, Senueigindi } from '../sena'
 import { lerp, OpinFruma, type P3 } from './sameiginlegt/grunnur'
-import { Lidur, useSkemmd } from './sameiginlegt/lidur'
+import { Hnuaskref } from './sameiginlegt/lidur'
 import { Tharmaveggur } from './sameiginlegt/tharmur'
 
 const SP = '#4aa8ff', ASA = '#ffae3a', TNF = '#ff6a7a'
@@ -98,14 +98,7 @@ export function Kveikjan({ lyf }: Senueigindi) {
 }
 
 /* ---------- Liðurinn ---------- */
-export function Hnui({ lyf }: Senueigindi) {
-  const sima = useThree((q) => q.size.width < q.size.height), b = useMjukt(lyf ? 0.42 : 1, 0.6), e = useSkemmd(!lyf)
-  return <group position={sima ? [0, 0.95, 0] : [0.75, 0.1, 0]} rotation={[0.12, -0.18, 0]} scale={sima ? 0.52 : 1.05}>
-    <Lidur b={b} e={e} />
-    <Merki position={[-3.4, 0, 0.3]} texti="Bein" flokkur="daufur" />
-    <Merki position={[sima ? -0.5 : -1.1, lyf ? 1.7 : 2.05, 0.2]} hlid={sima ? -20 : -60} texti={lyf ? 'Minni bólga' : 'Bólgin liðhimna'} flokkur="lina fremst" />
-  </group>
-}
+export const Hnui = ({ lyf }: Senueigindi) => <Hnuaskref lyf={lyf} texti="Minni bólga" bolga={0.42} />
 
 /* ---------- Tveir sem brjóta súlfapýridín mishratt niður ---------- */
 const KA = Math.LN2 / 3, TOF = 4.5
