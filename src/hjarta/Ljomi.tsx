@@ -47,11 +47,12 @@ export function Ljomi({ styrkur = 0.45, throskuldur = 0.75 }: { styrkur?: number
     K.k += (stefna - K.k) * Math.min(1, HR.raun * 9); if (Math.abs(stefna - K.k) < 0.005) K.k = stefna
     c.kast.enabled = K.k > 0
     if (c.kast.enabled) { u.k.value = K.k; u.s.value.set(size.width, size.height); if (K.s) u.m.value.set(K.x / size.width, 1 - K.y / size.height) }
-    c.c.render(dt)
     // Ef tækið ræður ekki við myndina minnkar skerpan þar til hún gengur mjúklega. Ekki í sjálfvirkum prófunum.
+    // Þetta er gert á undan teikningunni því ný skerpa tæmir strigann. Annars blikkar myndin.
     const M = ma.current
     if (HR.raun < 0.25 && !navigator.webdriver) { M.n++; M.t += HR.raun }
     if (M.n >= 60) { if (M.t / M.n > 1 / 32 && st.viewport.dpr > 0.8) st.setDpr(Math.max(0.75, st.viewport.dpr * 0.8)); M.n = 0; M.t = 0 }
+    c.c.render(dt)
   }, 1)
   return null
 }
