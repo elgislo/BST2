@@ -25,10 +25,10 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
   useSnerting(rot, ny)
   useEffect(() => {
     const id = setTimeout(() => setInn(true), 60)
-    const f = (e: KeyboardEvent) => { if (e.key === 'Escape') heim() }
+    const f = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (!F.a && F.yfirlit) F.yfirlit(); else heim() } }
     addEventListener('keydown', f)
     return () => { clearTimeout(id); removeEventListener('keydown', f) }
-  }, [heim])
+  }, [heim, F.a, ham])
   return (
     <div className={`leiksvid ${ny ? 's-ny' : ''} ${F.a ? 'k-fram' : ''}`} ref={rot}>
       <div className={`svidsmynd ${inn ? 'inn' : ''}`}>{children}</div>

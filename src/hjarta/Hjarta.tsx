@@ -166,11 +166,11 @@ export default function Hjarta({ heim }: { heim: () => void }) {
       if ((e.target as HTMLElement).tagName === 'INPUT') return
       if (skref && e.key === 'ArrowRight') setK((x) => Math.min(skref.length - 1, x + 1))
       if (skref && e.key === 'ArrowLeft') setK((x) => Math.max(-1, x - 1))
-      if (e.key === 'Escape') { if (flug) setFlug(false); else heim() }
+      if (e.key === 'Escape') { if (flug) setFlug(false); else if (!F.a && F.yfirlit) F.yfirlit(); else heim() }
     }
     addEventListener('keydown', f)
     return () => removeEventListener('keydown', f)
-  }, [skref, flug, heim])
+  }, [skref, flug, heim, F.a, ham])
 
   const leidarkort = <ol className="leidarkort" aria-label="Leið blóðsins">{FLAEDI.map((x, i) => <li key={x.k} className={i < 3 ? 'blatt' : i === 3 ? 'skipti' : 'rautt'}><button type="button" aria-pressed={i === k || (k < 0 && !!valid && (x.valid === valid || x.holf === valid))} onClick={() => { setFlug(false); setValid(null); setK(i) }}>{x.k}</button></li>)}</ol>
   return (

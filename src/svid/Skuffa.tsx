@@ -3,7 +3,7 @@ import { LAUST } from './Simi'
 import './skuffa.css'
 
 /** Listi í síma: kaflar flokksins á forsíðunni eða síður kaflans. Hann er ein lína sem má draga upp eða smella á og líkanið minnkar á meðan hann er opinn. */
-export function Skuffa({ heiti, haus, takki, lokud = 68, opin, setOpin, children }: { heiti: string; /** Það sem sést í línunni, annars heitið. */ haus?: ReactNode; takki: string; /** Hæð línunnar í punktum. */ lokud?: number; opin: boolean; setOpin: (x: boolean) => void; children: ReactNode }) {
+export function Skuffa({ heiti, haus, adal, takki, lokud = 68, opin, setOpin, children }: { heiti: string; /** Það sem sést í línunni, annars heitið. */ haus?: ReactNode; /** Aðaltakkinn hægra megin í línunni. */ adal?: ReactNode; takki: string; /** Hæð línunnar í punktum. */ lokud?: number; opin: boolean; setOpin: (x: boolean) => void; children: ReactNode }) {
   const e = useRef<HTMLElement>(null), d = useRef<{ id: number; y: number; h: number; y1: number; t1: number; v: number; af: boolean } | null>(null), dro = useRef(0), LOKUD = lokud
   // Stuttur listi opnast aðeins eins langt og hann nær.
   const mest = () => Math.min(Math.round(innerHeight * 0.56), LOKUD + ((e.current?.querySelector('.f-skuffuefni > * > *') as HTMLElement | null)?.offsetHeight ?? 9999) + 14)
@@ -32,6 +32,7 @@ export function Skuffa({ heiti, haus, takki, lokud = 68, opin, setOpin, children
   return (
     <section className={`f-skuffa ${opin ? 'opin' : ''}`} ref={e} aria-label={heiti}>
       <button type="button" className="f-grip" style={{ height: LOKUD - 1 }} aria-expanded={opin} onPointerDown={nidur} onPointerMove={faera} onPointerUp={sleppa} onPointerCancel={(x) => sleppa(x, true)} onClick={() => { if (performance.now() - dro.current > 120) setOpin(!opin) }}>{haus ?? <b>{heiti}</b>}<span>{opin ? 'Loka' : takki} <i aria-hidden="true">{opin ? '▾' : '▴'}</i></span></button>
+      {adal}
       <div className="f-skuffuefni" inert={!opin}>{children}</div>
     </section>
   )

@@ -30,7 +30,12 @@ export function Klukkan() {
   return null
 }
 /** Myndavélin á að hlýða strax þótt allt annað sé hægt eða stopp. */
-export function rauntimi(c: { update: (d: number) => boolean } | null) { if (!c) return; const u = c.update.bind(c); c.update = () => u(HR.raun) }
+export function rauntimi(c: { camera: { updateMatrixWorld: () => void }; update: (d: number) => boolean } | null) {
+  if (!c) return
+  const u = c.update.bind(c)
+  // update skilur fylkið eftir með nýrri stöðu en gömlum snúningi. Merkin lesa það á undan teikningunni og hrukku til þegar snúið var.
+  c.update = () => { const r = u(HR.raun); c.camera.updateMatrixWorld(); return r }
+}
 
 let t0 = performance.now(), t = 0
 /** Tími í sekúndum sem fylgir hraðanum, í stað performance.now(). */

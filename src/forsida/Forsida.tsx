@@ -62,9 +62,9 @@ function Listi({ f, valinn, bent, benda, opna }: { f: Flokkur; valinn?: string; 
 export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) => void; flokkur?: FlokkurId; valinn?: string }) {
   const thema = useThema(), mjo = useMjo(), [w, h] = useStaerd(), f = FLOKKAR.find((x) => x.id === flokkur), stod = flokkur === 'stodkerfi'
   const [yfirFlokki, setYfirFlokki] = useState<FlokkurId | null>(null), [yfirKafla, setYfirKafla] = useState<Kaflaheiti | null>(null), [yfirLif, setYfirLif] = useState<string | null>(null)
-  const [lag, setLag] = useState<Lag>('baedi'), [taugalag, setTaugalag] = useState<Taugalag>('heili'), [kafa, setKafa] = useState(false), [gluggi, setGluggi] = useState<'leit' | 'kaflar' | null>(null), [skuffa, setSkuffa] = useState(false)
+  const [lag, setLag] = useState<Lag>('baedi'), [taugalag, setTaugalag] = useState<Taugalag>('heili'), [kafa, setKafa] = useState(false), [gluggi, setGluggi] = useState<'leit' | 'kaflar' | null>(null), [skuffa, setSkuffa] = useState(!!flokkur)
   const timi = useRef(0), rot = useRef<HTMLDivElement>(null)
-  useEffect(() => { setYfirFlokki(null); setYfirKafla(null); setYfirLif(null); setSkuffa(!!valinn) }, [flokkur, valinn])
+  useEffect(() => { setYfirFlokki(null); setYfirKafla(null); setYfirLif(null); setSkuffa(!!flokkur) }, [flokkur, valinn])
   useEffect(() => () => { clearTimeout(timi.current); document.body.style.cursor = '' }, [])
   // Litirnir eru settir á rótina svo glósuhnappurinn, sem er utan forsíðunnar, fái þá líka.
   useLayoutEffect(() => {
@@ -90,14 +90,14 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
     forsaekja(slod); setGluggi(null); setKafa(true)
     timi.current = window.setTimeout(() => fara(slod), ROLEGT.matches ? 0 : 180)
   }
-  const flytja = (id: FlokkurId | '') => fara(id ? `forsida/${id}` : 'forsida')
+  const flytja = (id: FlokkurId | '') => fara(id)
   /** Á forsíðunni fer smellur í flokkinn, inni í flokki opnar hann kaflann. */
   const smellt = (n: string) => {
     const slod = kafliFyrir(n)
     if (!slod) return
     const id = flokkurKafla(slod)
-    if (!flokkur) fara(`forsida/${id ?? 'liffaeri'}/${slod}`)
-    else if (id && id !== flokkur) fara(`forsida/${id}/${slod}`)
+    if (!flokkur) fara(`${id ?? 'liffaeri'}/${slod}`)
+    else if (id && id !== flokkur) fara(`${id}/${slod}`)
     else opna(slod)
   }
   useEffect(() => {
