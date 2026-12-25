@@ -1,0 +1,1 @@
+var e=(e,t,n,r,i,a)=>({q:e,o:t,x:n,b:r||void 0,s:i,r:a});export{e as t};
