@@ -42,7 +42,7 @@ function Gler({ g, litur, s, slag = false, rod = 5, kona = false }: { g: THREE.B
   return <mesh geometry={g} material={m} renderOrder={rod} raycast={() => null} />
 }
 /** Lyf og sjúkdómar sem eru sýnd í kvenlíkama. */
-const KONA = new Set<string>(['pillan', 'legslimuflakk', 'brjostakrabbamein'])
+const KONA = new Set<string>(['pillan', 'legslimuflakk', 'brjostakrabbamein', 'pcos'])
 /** Glerlíkami með völdum líffærum. lif segir birtu hvers líffæris. */
 function Grunnur({ lif, valid = [], hud = 0.55, aed = 0.35, slag, kona, onVelja }: { kona?: boolean; lif: Record<string, number>; valid?: string[]; hud?: number; aed?: number; slag?: boolean; onVelja?: (id: string) => void }) {
   const { g } = useLikan()
