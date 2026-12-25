@@ -1,0 +1,26 @@
+import { g } from '../gerd'
+
+export default [
+  g('tour_nrdp', 'Robertson, M. M., Eapen, V., Singer, H. S., o.fl. (2017). Gilles de la Tourette syndrome. Nature Reviews Disease Primers, 3(1), 16097.', '10.1038/nrdp.2016.97'),
+  g('tour_mat', 'Szejko, N., Robinson, S., Hartmann, A., o.fl. (2022). European clinical guidelines for Tourette syndrome and other tic disorders—version 2.0. Part I: assessment. European Child & Adolescent Psychiatry, 31(3), 383–402.', '10.1007/s00787-021-01842-2'),
+  g('tour_evropa', 'Andrén, P., Jakubovski, E., Murphy, T. L., o.fl. (2022). European clinical guidelines for Tourette syndrome and other tic disorders—version 2.0. Part II: psychological interventions. European Child & Adolescent Psychiatry, 31(3), 403–423.', '10.1007/s00787-021-01845-z'),
+  g('tour_leidb', 'Pringsheim, T., Okun, M. S., Müller-Vahl, K., o.fl. (2019). Practice guideline recommendations summary: Treatment of tics in people with Tourette syndrome and chronic tic disorders. Neurology, 92(19), 896–906.', '10.1212/wnl.0000000000007466'),
+  g('tour_algengi', 'Scharf, J. M., Miller, L. L., Gauvin, C. A., o.fl. (2015). Population prevalence of Tourette syndrome: A systematic review and meta-analysis. Movement Disorders, 30(2), 221–228.', '10.1002/mds.26089'),
+  g('tour_gangur', 'Bloch, M. H., & Leckman, J. F. (2009). Clinical course of Tourette syndrome. Journal of Psychosomatic Research, 67(6), 497–501.', '10.1016/j.jpsychores.2009.09.002'),
+  g('tour_blot', 'Freeman, R. D., Zinner, S. H., Müller-Vahl, K. R., o.fl. (2009). Coprophenomena in Tourette syndrome. Developmental Medicine & Child Neurology, 51(3), 218–227.', '10.1111/j.1469-8749.2008.03135.x'),
+  g('tour_atferli', 'Piacentini, J., Woods, D. W., Scahill, L., o.fl. (2010). Behavior Therapy for Children With Tourette Disorder. JAMA, 303(19), 1929.', '10.1001/jama.2010.607'),
+  g('tour_thorf', 'He, J. L., Mikkelsen, M., Huddleston, D. A., o.fl. (2022). Frequency and Intensity of Premonitory Urges‐to‐Tic in Tourette Syndrome Is Associated With Supplementary Motor Area GABA+ Levels. Movement Disorders, 37(3), 563–573.', '10.1002/mds.28868'),
+  g('tour_blikk', 'Botteron, H. E., Richards, C. A., Nishino, T., o.fl. (2019). The urge to blink in Tourette syndrome. Cortex, 120, 556–566.', '10.1016/j.cortex.2019.07.010'),
+  g('tour_milli', 'Kataoka, Y., Kalanithi, P. S.A., Grantz, H., o.fl. (2010). Decreased number of parvalbumin and cholinergic interneurons in the striatum of individuals with Tourette syndrome. Journal of Comparative Neurology, 518(3), 277–291.', '10.1002/cne.22206'),
+  g('tour_milli25', 'Wang, Y., Fasching, L., Wu, F., o.fl. (2025). Interneuron Loss and Microglia Activation by Transcriptome Analyses in the Basal Ganglia of Tourette Disorder. Biological Psychiatry, 98(3), 260–270.', '10.1016/j.biopsych.2024.12.022'),
+  g('tour_likan', 'Scholl, C., Baladron, J., Vitay, J., & Hamker, F. H. (2022). Enhanced habit formation in Tourette patients explained by shortcut modulation in a hierarchical cortico-basal ganglia model. Brain Structure and Function, 227(3), 1031–1050.', '10.1007/s00429-021-02446-x'),
+  g('tour_arf', 'Zilhão, N. R., Olthof, M. C., Smit, D. J. A., o.fl. (2017). Heritability of tic disorders: a twin-family study. Psychological Medicine, 47(6), 1085–1096.', '10.1017/s0033291716002981'),
+  g('tour_stadur', 'Tsetsos, F., Topaloudi, A., Jain, P., o.fl. (2024). Genome-Wide Association Study Points to Novel Locus for Gilles de la Tourette Syndrome. Biological Psychiatry, 96(2), 114–124.', '10.1016/j.biopsych.2023.01.023'),
+  g('tour_morg', 'de Leeuw, C., Goudriaan, A., Smit, A. B., o.fl. (2015). Involvement of astrocyte metabolic coupling in Tourette syndrome pathogenesis. European Journal of Human Genetics, 23(11), 1519–1522.', '10.1038/ejhg.2015.22'),
+  g('tour_nidri', 'Meidinger, A. L., Miltenberger, R. G., Himle, M., o.fl. (2005). An Investigation of Tic Suppression and the Rebound Effect in Tourette’s Disorder. Behavior Modification, 29(5), 716–745.', '10.1177/0145445505279262'),
+  g('tour_nidri2', 'Verdellen, C. W.J., Hoogduin, C. A.L., & Keijsers, G. P.J. (2007). Tic suppression in the treatment of Tourette’s syndrome with exposure therapy: The rebound phenomenon reconsidered. Movement Disorders, 22(11), 1601–1606.', '10.1002/mds.21577'),
+  g('tour_athygli', 'Misirlisoy, E., Brandt, V., Ganos, C., o.fl. (2015). The relation between attention and tic generation in Tourette syndrome. Neuropsychology, 29(4), 658–665.', '10.1037/neu0000161'),
+  g('tour_starfraen', 'Cavanna, A. E., Spini, L., Ferrari, S., o.fl. (2024). Functional Tic-like Behaviors: From the COVID-19 Pandemic to the Post-Pandemic Era. Healthcare, 12(11), 1106.', '10.3390/healthcare12111106'),
+  g('tour_ord', 'Farhat, L. C., Behling, E., Landeros-Weisenberger, A., o.fl. (2024). Pharmacological Interventions for Attention-Deficit/Hyperactivity Disorder in Children and Adolescents with Tourette Disorder: A Systematic Review and Network Meta-Analysis. Journal of Child and Adolescent Psychopharmacology, 34(9), 373–382.', '10.1089/cap.2024.0049'),
+  g('tour_vera', 'Bervoets, J., Beljaars, D., & De Jaegher, H. (2023). Letting Tourette’s be: The importance of understanding lived experience in research and the clinic. Developmental Medicine & Child Neurology, 65(11), 1422–1428.', '10.1111/dmcn.15545'),
+]
