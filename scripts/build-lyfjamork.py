@@ -151,6 +151,17 @@ if vill('hydroxyklorokin'):
     v = snid(v - as_ * (v @ as_)); B3 = np.stack([v, as_, np.cross(v, as_)], 1); hreint(); D, C = bpy.data, bpy.context; S = 1 / 26
     for nafn, B, h in (('tlr', pr, 26000), ('dna', dna, 5000)): B = med(B, (X(B) - m) @ B3); print('NET', nafn, (X(B) * S).min(0).round(2), (X(B) * S).max(0).round(2)); yfirbord(nafn, B, h, h=1.3)
     vista(os.path.abspath('likon/mark-hydroxyklorokin.glb'))
+if vill('sulfasalasin'):
+    # Azóredúktasi úr bakteríu með balsalasíði, náskyldu lyfi með sama tengi (3LT5). NF-kB með IkB-alfa (1IKN) og NF-kB á DNA (1VKX). Lyfið er notað til að snúa ensíminu og ekki teiknað.
+    as3 = lambda x, y: np.stack([x, y, np.cross(x, y)], 1); pca = lambda P: np.linalg.svd(P - P.mean(0), full_matrices=False)[2]
+    E, N, G = lesa('3LT5.pdb'), lesa('1IKN.pdb'), lesa('1VKX.pdb'); pe = [a for a in E if a[5]]; l = X([a for a in E if a[1] == 'BLQ']); m = X(pe).mean(0); print('BLQ', len(l))
+    fr = snid(X([a for a in E if a[1] == 'BLQ' and a[2] == [b for b in E if b[1] == 'BLQ'][0][2]]).mean(0) - m); x = pca(X(pe))[0]; x = snid(x - fr * (x @ fr)); be = np.stack([x, np.cross(fr, x), fr], 1)
+    pn = [a for a in N if a[5]]; mn = X(pn).mean(0); ik = X([a for a in pn if a[2] == 'D']).mean(0) - X([a for a in pn if a[2] != 'D']).mean(0); y = snid(ik); x = pca(X(pn))[0]; x = snid(x - y * (x @ y)); bn = as3(x, y)
+    pg = [a for a in G if a[5]]; dg = [a for a in G if a[1] in ('DA', 'DC', 'DG', 'DT')]; md = X(dg).mean(0); x = pca(X(dg))[0]; y = X(pg).mean(0) - md; y = snid(y - x * (x @ y)); bg = as3(x, y)
+    hreint(); D, C = bpy.data, bpy.context; S = 1 / 17
+    for n, B, o, R, v in [('ensim', pe, m, be, 16000), ('nfkb', [a for a in pn if a[2] != 'D'], mn, bn, 14000), ('ikb', [a for a in pn if a[2] == 'D'], mn, bn, 8000), ('adna', pg, md, bg, 14000), ('dna', dg, md, bg, 5000)]:
+        B = med(B, (X(B) - o) @ R); P = X(B) * S; print('NET', n, P.min(0).round(2), P.max(0).round(2)); yfirbord(n, B, v, h=1.2)
+    vista(os.path.abspath('likon/mark-sulfasalasin.glb'))
 if vill('litium'):
     # Inósítólmónófosfatasi úr mönnum (4AS4), tvíliða, með magnesíumjónum og fosfati. Litíum er sett á magnesíumstað II þar sem kjarnsegulgreining sýndi að það binst (Asp90, Asp93 og Asp220).
     A = [a for a in lesa('4AS4.pdb') if a[5] or (a[1] == 'MG' and a[2] == 'A' and str(a[3]) == '502')]; A = [a if a[5] else ('LI', 'LI', a[2], a[3], 'LI') + tuple(a[5:]) for a in A]; gera('litium', A, lambda a: a[1] == 'LI', himna=False, skali=1.0, fram=0.8, auka=0)

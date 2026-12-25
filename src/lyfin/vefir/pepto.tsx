@@ -1,24 +1,13 @@
 import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
-import { Aedabutur } from '../../hormon/Ahrif'
 import { useMjukt, useVef } from '../../sjukdomar/Senur'
 import { Agnir } from '../../svid/Agnir'
 import { mjuk, slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
 import { type P3, lerp } from './sameiginlegt/grunnur'
+import { Tharmaveggur } from './sameiginlegt/tharmur'
 
-/* ---------- Þarmaveggur með æð undir ---------- */
-const THF = Array.from({ length: 26 }, (_, i) => [(i % 13 - 6) * 0.78 + (i > 12 ? 0.39 : 0), i > 12 ? -0.85 : 0] as const)
-function Tharmaveggur({ bursti = true }: { bursti?: boolean }) {
-  const e = useVef({ a: '#e6a08e', b: '#a0564e', tid: 2.4, hryf: 0.02, gljai: 0.5 }), k = useVef({ a: '#8a62b8', b: '#4c2f7a', tid: 3, hryf: 0.02, gljai: 0.4 }), g = useMemo(() => new RoundedBoxGeometry(0.74, 1.6, 0.8, 5, 0.17), [])
-  return <group>
-    {THF.map(([x, z], i) => <group key={i} position={[x, -1.75, z]}><mesh geometry={g} material={e} raycast={() => null} /><mesh position={[0, -0.32, 0.27]} scale={[1, 1.25, 0.8]} material={k} raycast={() => null}><sphereGeometry args={[0.19, 22, 16]} /></mesh></group>)}
-    {bursti && <Agnir n={26 * 12} litur="#f0b8a6" f={(i, t, o) => { const [x, z] = THF[Math.floor(i / 12)], j = i % 12; o.position.set(x + ((j % 4) - 1.5) * 0.165, -0.85, z + (Math.floor(j / 4) - 1) * 0.22); o.rotation.z = 0.12 * Math.sin(t * 1.6 + x * 1.5) }}><capsuleGeometry args={[0.055, 0.2, 6, 10]} /></Agnir>}
-    <group position={[0, -3.2, -0.3]}><Aedabutur y={0} r={0.45} l={15} korn={26} /></group>
-  </group>
-}
 /* ---------- Kornið klofnar í sýru ---------- */
 const KORNP: P3[] = [[-2.6, 1.5, 0.1], [-0.5, 2.2, -0.3], [1.5, 1.2, 0.2], [3.3, 2.1, -0.2]], KULA = Array.from({ length: 30 }, (_, i) => { const y = 1 - (2 * (i + 0.5)) / 30, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r, y, Math.sin(a) * r] as P3 })
 export function Klofnun({ lyf }: { lyf: boolean }) {

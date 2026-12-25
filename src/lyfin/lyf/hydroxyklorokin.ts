@@ -10,8 +10,8 @@ export const hydroxyklorokin: Lyfjagogn = {
     munnur('Taflan er gleypt', 'Lyfið var upphaflega búið til gegn malaríu. Nú er það mest notað við gigt og rauðum úlfum.', ['goodman', 'hcqverk']),
     { id: 'tharmar', n: 'Þarmar', h: 'Kemst vel inn', x: 'Um 70 til 80% af lyfinu komast í blóðið.', r: ['hcqkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
     hjarta(' Um 30 til 40% hanga á próteinum í blóðinu.', ['hcqkin']),
-    { id: 'vefir', n: 'Frumurnar', h: 'Safnast í súrar bólur', x: 'Lyfið er veikur basi. Í súrum bólum inni í frumum hleðst það og kemst illa út aftur. Mest safnast í lifur, milta, nýru og litarefni augans.', b: 'RD 119, 124; GG 1405', r: ['hcqverk'], vegur: 'frumur', fra: 'virkt', til: 'virkt', lif: ['lifur', 'milta'] },
-    { id: 'nyru', n: 'Út aftur', h: 'Helmingast á 40 til 50 dögum', x: 'Vefirnir skila lyfinu hægt. Nýrun losa um 40 til 50% þess. Leifar geta fundist löngu eftir að töku er hætt.', b: 'GG 1406', r: ['hcqkin'], vegur: 'nyru', fra: 'virkt', til: 'ovirkt', lif: THVAG },
+    { id: 'vefir', n: 'Frumurnar', h: 'Safnast í súrar bólur', x: 'Lyfið er veikur basi. Í súrum bólum inni í frumum hleðst það og kemst illa út aftur. Mest safnast í lifur, milta, nýru og litarefni augans.', b: 'RD 119, 124; GG 1404', r: ['hcqverk'], vegur: 'frumur', fra: 'virkt', til: 'virkt', lif: ['lifur', 'milta'] },
+    { id: 'nyru', n: 'Út aftur', h: 'Helmingast á 40 til 50 dögum', x: 'Vefirnir skila lyfinu hægt. Nýrun losa um 40 til 50% þess. Leifar geta fundist löngu eftir að töku er hætt.', b: 'GG 1405', r: ['hcqkin'], vegur: 'nyru', fra: 'virkt', til: 'ovirkt', lif: THVAG },
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },
@@ -31,7 +31,7 @@ export const hydroxyklorokin: Lyfjagogn = {
     { id: 'lif', n: 'Lífslíkur', p: [-0.3, 5.3, 0.6], hl: -80, m: 'Færri létust', an: { h: 'Alvarlegur sjúkdómur', x: 'Rauðir úlfar geta skaðað nýru, hjarta og heila.', b: 'Ja 665' }, med: { h: 'Tengt lægri dánartíðni', x: 'Í hópi 608 manns með rauða úlfa létust færri sem tóku lyfið. Þetta var ekki slembirannsókn.', r: ['hcqlif'] } },
   ],
   auka: [
-    { id: 'magi', n: 'Ógleði og magaóþægindi', p: MAGI, tala: 'Tíðni óviss', hopur: 'Í rannsókn á 120 manns með liðagigt sást enginn mikilvægur munur á lyfinu og lyfleysu.', rh: ['hcqhera'], h: 'Oftast væg', x: 'Ógleði og uppköst eru þekkt af klórókíni, náskyldu lyfi, einkum af stórum skömmtum.', b: 'RD 702; GG 1406' },
+    { id: 'magi', n: 'Ógleði og magaóþægindi', p: MAGI, tala: 'Tíðni óviss', hopur: 'Í rannsókn á 120 manns með liðagigt sást enginn mikilvægur munur á lyfinu og lyfleysu.', rh: ['hcqhera'], h: 'Oftast væg', x: 'Ógleði og uppköst eru þekkt af klórókíni, náskyldu lyfi, einkum af stórum skömmtum.', b: 'RD 702; GG 1405' },
     { id: 'litur', n: 'Dökkir blettir á húð', p: [-1.45, 2.1, 0.5], tala: '21 af 41', hopur: 'Fólk sem hafði tekið lyfið lengur en 6 mánuði. Lítil rannsókn án samanburðar.', rh: ['hcqhud'], h: 'Lyfið dregst að litarefni', x: 'Blettirnir geta líka sest í slímhúð og neglur.', r: ['hcqhud', 'hcqmel'] },
     { id: 'auga', n: 'Skemmd í sjónhimnu', p: [0.27, 6.78, 0.85], alv: true, tala: 'Undir 2 af 100 á 10 árum', hopur: 'Fólk á ráðlögðum skömmtum. Eftir 20 ár er talan nærri 20 af 100.', rh: ['hcqauga', 'hcqskod'], h: 'Þess vegna er fylgst með augunum', x: 'Augnskoðun getur fundið skemmdina áður en sjónin versnar. Hættan er meiri ef nýrun starfa illa.', b: 'RD 353', r: ['hcqskod'] },
     { id: 'hjarta', n: 'Hjartavöðvi og leiðslukerfi', p: [0.15, 3.75, 0.7], alv: true, tala: '127 tilfelli skráð', hopur: 'Af báðum lyfjunum, klórókíni og hýdroxýklórókíni, í 86 greinum til ársins 2017.', rh: ['hcqhjarta'], h: 'Mjög sjaldgæft', x: 'Flestir höfðu tekið lyfin í mörg ár. Hjartað náði sér hjá tæplega helmingi þeirra sem hættu.', r: ['hcqhjarta'] },
