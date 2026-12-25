@@ -32,6 +32,7 @@ export const SAEKJA: Record<string, Kafli> = {
   hudin: () => import('../hudin/Hudin'),
   'stod-samdrattur': () => import('../stodkerfi/samdrattur/Samdrattur'),
   'stod-kraftur': () => import('../stodkerfi/kraftur/Kraftur'),
+  'stod-orka': () => import('../stodkerfi/orka/Orka'),
 }
 /** Líkönin sem fyrsti flipi hvers kafla notar. */
 const LIK = ['atlas', 'likami', 'liffaeri', 'ondun', 'loft', 'kirtlar', 'kona', 'karl', 'vefir', 'aedar']

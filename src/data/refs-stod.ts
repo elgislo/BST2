@@ -10,5 +10,12 @@ export const REFS_STOD: Heimild[] = [
   g('henneman65', 'Henneman, E., Somjen, G., & Carpenter, D. O. (1965). Functional significance of cell size in spinal motoneurons. Journal of Neurophysiology, 28(3), 560–580.', '10.1152/jn.1965.28.3.560'),
   g('milner73', 'Milner-Brown, H. S., Stein, R. B., & Yemm, R. (1973). The orderly recruitment of human motor units during voluntary isometric contractions. The Journal of Physiology, 230(2), 359–370.', '10.1113/jphysiol.1973.sp010192'),
   g('nichols18', 'Nichols, T. R. (2018). Distributed force feedback in the spinal cord and the regulation of limb mechanics. Journal of Neurophysiology, 119(3), 1186–1200.', '10.1152/jn.00216.2017'),
+  g('allen08', 'Allen, D. G., Lamb, G. D., & Westerblad, H. (2008). Skeletal muscle fatigue: Cellular mechanisms. Physiological Reviews, 88(1), 287–332.', '10.1152/physrev.00015.2007'),
+  g('westerblad02', 'Westerblad, H., Allen, D. G., & Lännergren, J. (2002). Muscle fatigue: Lactic acid or inorganic phosphate the major cause? News in Physiological Sciences, 17(1), 17–21.', '10.1152/physiologyonline.2002.17.1.17'),
+  g('bogdanis95', 'Bogdanis, G. C., Nevill, M. E., Boobis, L. H., o.fl. (1995). Recovery of power output and muscle metabolites following 30 s of maximal sprint cycling in man. The Journal of Physiology, 482(2), 467–480.', '10.1113/jphysiol.1995.sp020533'),
+  g('morales15', 'Morales-Alamo, D., Losa-Reyna, J., Torres-Peralta, R., o.fl. (2015). What limits performance during whole-body incremental exercise to exhaustion in humans? The Journal of Physiology, 593(20), 4631–4648.', '10.1113/jp270487'),
+  g('schiaffino11', 'Schiaffino, S., & Reggiani, C. (2011). Fiber types in mammalian skeletal muscles. Physiological Reviews, 91(4), 1447–1531.', '10.1152/physrev.00031.2010'),
+  g('kadi04', 'Kadi, F., Schjerling, P., Andersen, L. L., o.fl. (2004). The effects of heavy resistance training and detraining on satellite cells in human skeletal muscles. The Journal of Physiology, 558(3), 1005–1012.', '10.1113/jphysiol.2004.065904'),
+  g('wall13', 'Wall, B. T., Dirks, M. L., Snijders, T., o.fl. (2014). Substantial skeletal muscle loss occurs during only 5 days of disuse. Acta Physiologica, 210(3), 600–611.', '10.1111/apha.12190'),
   g('cox17', 'Cox, P. G. (2017). The jaw is a second-class lever in Pedetes capensis (Rodentia: Pedetidae). PeerJ, 5, e3741. Skilgreining á vogarstöngum.', '10.7717/peerj.3741'),
 ]
