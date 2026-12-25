@@ -15,5 +15,9 @@ export default [
   w('Tromboxan', 'tromboxan:hk, tromboxani', 'Boðefni frá blóðflögum. Það kallar á fleiri flögur og þrengir æðina.', '326, 342'),
   w('Prostasýklín', 'prostasýklín:hk', 'Boðefni úr æðaveggnum sem víkkar æðina og heldur blóðflögum í skefjum.', 'GG 974', ['selpgi']),
   w('CYP2C9', 'CYP2C9', 'Ensím í lifur sem brýtur niður mörg lyf. Sumir erfa hæga gerð af því og þá endist lyfið lengur.', 'GG 991', ['selcyp']),
+  w('Víxlriti', 'víxlrita, víxlriti, víxlritinn, víxlritann, víxlritanum, víxlritans', 'Ensím sem les RNA og smíðar DNA eftir því. HIV og fleiri veirur nota það til að koma genum sínum í frumur.', 'RD 679; 424', ['tfvrt']),
+  w('Kirni', 'kirni, kirnis, kirnið, kirnin', 'Byggingareining DNA og RNA. Hvert kirni er stafur, sykra og fosfat.', 'Al 177'),
+  w('Forlyf', 'forlyf:hk, forlyfi', 'Lyf sem er óvirkt þegar það er tekið. Líkaminn breytir því svo í virka efnið.', 'RD 137'),
+  w('Fosfat', 'fosfat, fosfats, fosföt, fosfötin', 'Lítill hópur úr fosfór og súrefni. Ensím festa hann á sameindir til að kveikja á þeim eða tengja þær saman.', 'Al 76, 153'),
   w('Lyfleysa', 'lyfleys:va', 'Tafla eða sprauta án virks efnis. Hún er notuð til að sjá hvað lyfið sjálft gerir.', 'RD 111, 114'),
 ]

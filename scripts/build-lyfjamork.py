@@ -188,6 +188,17 @@ if vill('coxvasi'):
     for nafn, A, r in (('cox2', B, 509), ('cox1', O, 523)):
         yfirbord(nafn, naer(A), 16000, sker=0.6, h=0.6, sig=1.45); h = [a for a in A if a[3] == r and a[5] and a[0] not in ('N', 'C', 'O')]; ut[nafn] = sameind(h); print(nafn, h[0][1], [np.round(np.array(a[6]) * S, 2).tolist() for a in h])
     vista(os.path.abspath('likon/mark-coxvasi.glb')); json.dump(ut, open('src/data/mork/coxvasi.json', 'w'), separators=(',', ':')); print('BRENNISTEINN', [round(float(q) * S, 2) for q in [a for a in l if a[4] == 'S'][0][6]])
+if vill('tenofovir'):
+    # Bakriti HIV-1 með DNA og virku tenófóvíri (1T05). DNA liggur lárétt í lófa ensímsins og horft er inn í lófann. FTC-TP kemur úr 6UJX, í sömu stöðu.
+    A = lesa('1T05.pdb'); E = [a for a in lesa('6UJX.pdb')]; p66 = [a for a in A if a[2] == 'A' and a[5] and a[1] in AA]; q66 = [a for a in E if a[2] == 'A' and (a[5] or a[1] == '1RY')]
+    l = [a for a in A if a[1] == 'TNV']; f = [a for a in leggja(q66, p66) if a[1] == '1RY']; pr = [a for a in A if a[2] in 'AB' and a[5] and a[1] in AA]; T = [a for a in A if a[2] == 'T' and a[1] not in ('HOH', 'MG', 'GOL')]; P = [a for a in A if a[2] == 'P' and a[1] not in ('HOH', 'MG', 'GOL')]
+    print('T', sorted({(a[3], a[1]) for a in T}), 'P', sorted({(a[3], a[1]) for a in P})); d = X(T + P); c = X(l).mean(0); x = np.linalg.svd(d - d.mean(0))[2][0]; x = x if (c - d.mean(0)) @ x > 0 else -x
+    z = d.mean(0) - X(p66).mean(0); z -= x * (z @ x); z /= np.linalg.norm(z); y = np.cross(z, x); R = np.stack([x, y, z], 1); m = (d.mean(0) + c) / 2; n = lambda A: med(A, (X(A) - m) @ R)
+    pr, T, P, l, f = map(n, (pr, T, P, l, f)); hreint(); D, C = bpy.data, bpy.context; S = 1 / 15
+    yfirbord('mark', pr, 26000, h=1.3, sker=float(X(l)[:, 2].mean()) + 5); yfirbord('snid', T, 7000, h=0.8, sig=1.4); yfirbord('nyr', P, 7000, h=0.8, sig=1.4); q = X(pr) * S
+    o3 = lambda A: max(A, key=lambda a: a[3])[3]; e = [a for a in P if a[3] == o3(P)]
+    ut = {'lyf': sameind(l), 'ftc': sameind(f), 'endi': [round(float(v) * S, 3) for v in X(e).mean(0)], 'vasi': [round(float(v) * S, 3) for v in X(l).mean(0)], 'kassi': [q.min(0).round(2).tolist(), q.max(0).round(2).tolist()]}
+    vista(os.path.abspath('likon/mark-tenofovir.glb')); json.dump(ut, open('src/data/mork/tenofovir.json', 'w'), separators=(',', ':')); print({k: ut[k] for k in ('endi', 'vasi', 'kassi')}, [a[0] for a in l], [a[0] for a in f])
 if vill('kolkisin'):
     # Túbúlín (alfa 1B og beta 2B) með kolkisíni á mótum keðjanna (4O2B, keðjur A og B). Beta-einingin snýr upp, að plúsendanum. Kubbarnir pipa_a og pipa_b eru sama tvennd úr heilli örpíplu (6DPU), í hnitum þar sem x vísar út frá miðju píplunnar og y er lengdarásinn.
     A = [a for a in lesa('4O2B.pdb') if (a[2] in 'AB' and a[5]) or (a[1] == 'LOC' and a[2] == 'B')]; m = {k: X([a for a in A if a[2] == k and a[5]]).mean(0) for k in 'AB'}; y = snid(m['B'] - m['A']); x = snid(np.cross(y, [0.3, 0.5, 0.8])); A = med(A, X(A) @ np.stack([x, y, np.cross(x, y)], 1))

@@ -24,34 +24,35 @@ function Veirur({ n, stada }: { n: number; stada: (i: number, t: number, o: THRE
 /* ---------- Hringrás HIV í T-frumu ---------- */
 const HR = 15, KJ: P3 = [1.35, -0.35, -0.45], KR = 1.75
 /** Miðlína veiru-DNA á leið frá himnu að litningnum. k er staða á leiðinni, 0 til 1. */
-const LEID = new THREE.CatmullRomCurve3(([[-3.6, 1.2, 0.4], [-2.6, 0.5, 0.6], [-1.3, 0.35, 0.7], [0.2, 0.2, 0.6], [1.3, 0.05, 0.75]] as P3[]).map((p) => new THREE.Vector3(...p)))
-export function Hringras({ lyf }: Senueigindi) {
+const LEID = new THREE.CatmullRomCurve3(([[-3.2, 1.05, 0.55], [-2.4, 0.5, 0.65], [-1.3, 0.35, 0.7], [0.2, 0.2, 0.6], [1.3, 0.05, 0.75]] as P3[]).map((p) => new THREE.Vector3(...p)))
+/** vixl: lyfið stöðvar víxlritann, svo DNA veirunnar verður aldrei fullbúið. */
+export function Hringras({ lyf, vixl = false }: Senueigindi & { vixl?: boolean }) {
   const sima = useThree((q) => q.size.width < q.size.height), T = useTimi(lyf), L = useMjukt(lyf ? 1 : 0, 1), kj = useVef({ a: '#8a62b8', b: '#4c2f7a', tid: 2, hryf: 0.02, gljai: 0.35, tvihlida: true }), skel = useMemo(() => new THREE.SphereGeometry(KR, 56, 40, Math.PI, Math.PI), []), v = useMemo(() => new THREE.Vector3(), [])
   /** Tími í hringrásinni. Ferlið endurtekur sig. */
-  const s = () => T.current % HR, fast = () => (lyf ? 0 : mjuk(8, 9, s()))
-  const dna = (u: number, o: THREE.Vector3) => { const q = s(), k = mjuk(4.6, 8, q); LEID.getPoint(Math.min(1, k), v); const rek = lyf ? mjuk(8.2, 10, q) : 0, w = (u - 0.5) * 1.5; o.set(v.x + w * (1 - 0.35 * rek) + rek * 0.1 * Math.sin(q * 2), v.y + 0.1 * Math.sin(u * 7 + q * 2) * (1 - fast()) + rek * (0.75 + 0.1 * Math.sin(q * 1.4)), v.z + rek * 0.2) }
+  const s = () => T.current % HR, hlutfall = () => mjuk(3.1, 5, s()) * (lyf && vixl ? 0.28 : 1), fast = () => (lyf ? 0 : mjuk(8, 9, s()))
+  const dna = (u: number, o: THREE.Vector3) => { const q = s(), k = lyf && vixl ? 0 : mjuk(4.6, 8, q); LEID.getPoint(Math.min(1, k), v); const rek = lyf && !vixl ? mjuk(8.2, 10, q) : 0, w = (u - 0.5) * 1.5; o.set(v.x + w * (1 - 0.35 * rek) + rek * 0.1 * Math.sin(q * 2), v.y + 0.1 * Math.sin(u * 7 + q * 2) * (1 - fast()) + rek * (0.75 + 0.1 * Math.sin(q * 1.4)), v.z + rek * 0.2) }
   const litningur = (u: number, o: THREE.Vector3) => { const w = (u - 0.5) * 2, f = fast(), bil = f * 0.78 * Math.sign(w || 1) * Math.min(1, Math.abs(w) * 30); o.set(KJ[0] - 0.05 + w * 1.15 * (1 - 0.5 * f) + bil * 0.9, KJ[1] + 0.4 - 0.55 * w * w - 0.0 * f, KJ[2] + 1.2) }
   return <group position={sima ? [0.2, 1.35, 0] : [0.75, 0.05, 0]} scale={sima ? 0.55 : 0.88}>
     <OpinFruma w={8.2} h={5.4} d={2.2} a="#2f6f94" b="#15384f" himna="#8fd0f0" />
     <mesh geometry={skel} material={kj} position={KJ} raycast={() => null} /><mesh position={KJ} material={kj} raycast={() => null}><torusGeometry args={[KR, 0.07, 14, 80]} /></mesh>
     <Helix f={litningur} n={96} snun={40} r={0.17} k={0.05} litir={['#5aa8ff', '#9cc8ff']} />
-    <Helix f={dna} n={44} snun={17} r={0.17} k={0.052} litir={['#ff8a3c', '#ffc08a']} syna={(u) => u <= mjuk(3.1, 5, s()) + 0.001 && s() > 3.1 && s() < HR - 0.6} />
+    <Helix f={dna} n={44} snun={17} r={0.17} k={0.052} litir={['#ff8a3c', '#ffc08a']} syna={(u) => u <= hlutfall() + 0.001 && s() > 3.1 && s() < HR - 0.6} />
     {/* Veiran kemur að himnunni og rennur saman við hana */}
     <Veirur n={1} stada={(_i, t, o) => { const q = s(), k = mjuk(0, 1.8, q); if (q > 2.7) return false; o.position.set(lerp(-6.6, -4.25, k), lerp(2.6, 1.25, k), 0.4); o.rotation.set(t * 0.4 * (1 - k), 0.4, 0); o.scale.setScalar(1.25 * (1 - mjuk(2.1, 2.7, q))) }} />
     {/* RNA losnar og er afritað */}
-    <Helix einn f={(u, o) => { const k = mjuk(1.9, 3.1, s()); o.set(-4.1 + k * 0.9 + (u - 0.5) * 1.5, 1.2 - k * 0.15 + 0.17 * Math.sin(u * 11 + s() * 3), 0.55) }} n={36} snun={20} r={0.1} k={0.055} litir={['#ff5a6a', '#ff5a6a']} syna={(u) => s() > 1.9 && s() < 5 && u >= mjuk(3.1, 5, s())} />
+    <Helix einn f={(u, o) => { const k = mjuk(1.9, 3.1, s()); o.set(-4.1 + k * 0.9 + (u - 0.5) * 1.5, 1.2 - k * 0.15 + 0.17 * Math.sin(u * 11 + s() * 3), 0.55) }} n={36} snun={20} r={0.1} k={0.055} litir={['#ff5a6a', '#ff5a6a']} syna={(u) => s() > 1.9 && (lyf && vixl ? s() < HR - 0.6 : s() < 5) && u >= hlutfall()} />
     {/* Nýtt RNA veirunnar og nýjar veirur */}
     <Agnir n={60} litur="#ff5a6a" ljos={0.5} r={0.055} f={(i, _t, o) => { const q = s() - 9.2 - slembi(i, 580) * 3; if (lyf || q < 0 || q > 2.4) return false; const u = q / 2.4, x = 3.75, y = 1.9 - (i % 4) * 1.15; o.position.set(lerp(KJ[0] + (slembi(i, 581) - 0.5), x, u), lerp(KJ[1] + 0.3, y, u) + 0.2 * Math.sin(u * 6 + i), 0.75 + slembi(i, 582) * 0.2); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 8)) }} />
     <Veirur n={8} stada={(i, t, o) => { const q = s() - 10.6 - (i % 4) * 0.45 - Math.floor(i / 4) * 1.5; if (lyf || q < 0) return false; const u = Math.min(1, q / 2.6); o.position.set(3.95 + u * (1.6 + slembi(i, 583) * 1.2), 1.9 - (i % 4) * 1.15 + u * (slembi(i, 584) - 0.5) * 0.8 + 0.05 * Math.sin(t * 2 + i), 0.5); o.rotation.set(t * 0.3 + i, i, 0); o.scale.setScalar(mjuk(0, 0.8, q) * (1 - mjuk(HR - 0.6, HR, s()))) }} />
     {/* Lyfið: laust í frumunni og á endum veiru-DNA */}
     <Agnir n={34} litur="#c8f04a" ljos={0.6} f={(i, t, o) => {
-      if (L.current < 0.03) return false; if (i < 2) { if (s() < 5 || s() > HR - 0.6) return false; dna(i, o.position); o.position.z += 0.12; o.scale.setScalar(1.7 * mjuk(5, 6.2, s())); return }
+      if (L.current < 0.03) return false; if (i < 2) { if (s() < 5 || s() > HR - 0.6 || (vixl && i)) return false; dna(vixl ? 0.28 : i, o.position); o.position.z += 0.12; o.scale.setScalar(1.7 * mjuk(5, 6.2, s())); return }
       o.position.set((slembi(i, 585) - 0.5) * 7.4 + 0.2 * Math.sin(t * 0.6 + i), (slembi(i, 586) - 0.5) * 4.6 + 0.2 * Math.cos(t * 0.5 + i), 0.45 + slembi(i, 587) * 0.4); o.rotation.set(t + i, i, 0); o.scale.setScalar(L.current)
     }}><octahedronGeometry args={[0.085, 0]} /></Agnir>
     <Merki position={[-3.9, 1.75, 0.5]} hlid={-30} texti="HIV fer inn" flokkur="lina daufur" />
     <Merki position={[-2.4, 0.1, 0.8]} texti="RNA verður að DNA" flokkur="daufur" />
     <Merki position={[KJ[0], KJ[1] - 1.05, 1]} texti="Kjarni" flokkur="daufur" />
-    <Merki position={lyf ? [KJ[0] + 0.3, 1.15, 0.9] : [KJ[0] + 0.1, 0.25, 0.9]} hlid={20} texti={lyf ? 'Festist ekki' : 'Límist í DNA frumunnar'} flokkur="lina fremst" />
+    <Merki position={lyf && vixl ? [-3.5, 1.15, 0.9] : lyf ? [KJ[0] + 0.3, 1.15, 0.9] : [KJ[0] + 0.1, 0.25, 0.9]} hlid={lyf && vixl ? 60 : 20} texti={lyf ? (vixl ? 'Afritunin stöðvast' : 'Festist ekki') : 'Límist í DNA frumunnar'} flokkur="lina fremst" />
     {!lyf && <Merki position={[4.7, -2.5, 0.5]} texti="Nýjar veirur" flokkur="" />}
   </group>
 }
