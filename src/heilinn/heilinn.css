@@ -16,3 +16,15 @@
 .leiksvid .talnabord button { height: 54px; border: 0; border-radius: 13px; background: rgba(255, 225, 215, .13); font: 600 22px var(--titill); touch-action: manipulation; }
 .leiksvid .talnabord button:hover { background: rgba(255, 225, 215, .24); }
 @media (max-width: 760px) { .talnabord { top: 44%; } .talnabord output { gap: 4px; font-size: 24px; } .talnabord output i { width: 26px; height: 38px; border-radius: 8px; } }
+.heilarit { margin: 10px 0 2px; }
+.heilarit svg { display: block; width: 100%; border-radius: 12px; background: rgba(16, 7, 12, .5); }
+.heilarit polyline { fill: none; stroke: #7fe0b0; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.heilarit text { fill: #ffd9c8; font: 600 11px var(--titill); opacity: .85; }
+.heilarit figcaption { margin: 4px 2px 0; color: rgba(255, 225, 215, .55); font-size: 12px; }
+.nottargraf { margin: 8px 0 2px; }
+.nottargraf svg { display: block; width: 100%; overflow: visible; }
+.nottargraf .net { stroke: rgba(255, 225, 215, .14); stroke-width: 1; }
+.nottargraf .stigin { fill: none; stroke: #ffc45a; stroke-width: 2.2; stroke-linejoin: round; }
+.nottargraf .nalin { stroke: rgba(255, 225, 215, .55); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.nottargraf text { fill: rgba(255, 225, 215, .6); font: 600 10px var(--titill); }
+.nottargraf .gildi { fill: #fff3ea; font-size: 11px; }

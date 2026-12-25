@@ -13,4 +13,10 @@ export default [
   w('Long-term potentiation', 'long-term potentiation', 'Taugamót styrkjast eftir þétta hrinu boða og haldast sterkari í klukkustundir eða lengur.', 'Me 243, 244', ['bliss73']),
   w('Long-term depression', 'long-term depression', 'Taugamót veikjast eftir hæga og langa runu boða. AMPA-viðtakar eru þá dregnir úr himnunni.', 'Me 245', ['dudek92']),
   w('CaMKII', 'CaMKII', 'Ensím sem kalsíum kveikir á í taugafrumum. Það helst virkt eftir að kalsíumið er farið og fjölgar AMPA-viðtökum.', 'Me 245'),
+  w('Adenósín', 'adenósín:hk, adenósínviðtaki, adenósínviðtaka, adenósínviðtakar, adenósínviðtökum, adenósínviðtakanna', 'Efni sem safnast fyrir í heilanum meðan við erum vakandi. Það hemur frumurnar sem halda okkur vakandi.', 'Me 87', ['porkka97']),
+  w('Koffín', 'koffín:hk', 'Efni sem sest í sæti adenósíns á viðtökunum og felur boðin um þreytu. Helmingurinn er farinn úr blóðinu eftir um fjórar klukkustundir.', 'Me 456'),
+  w('Svefnsnælda', 'svefnsnælda, svefnsnældu, svefnsnældur, svefnsnældum, svefnsnældna, snælda, snældu, snældur', 'Stutt hrina af hraðari bylgjum í léttum svefni. Hún á upptök í stúkunni og berst þaðan í börkinn.', 'Gu 725'),
+  w('Draumsvefn', 'draumsvefn, draumsvefni, draumsvefns, draumsvefninn, REM-svefn, REM-svefni', 'Svefnstig þar sem heilinn er jafn virkur og í vöku, augun hreyfast hratt og vöðvarnir eru lamaðir. Hann er um fjórðungur nætur hjá ungu fólki.', 'Gu 721'),
+  w('Hægur svefn', 'hægur svefn, hægum svefni, hægs svefns, djúpsvefn, djúpsvefni, djúpsvefns, djúpsvefninn', 'Svefn með háum og hægum bylgjum í heilariti. Hann er mestur fyrri hluta nætur og þa lækka blóðþrýstingur og öndun.', 'Gu 721'),
+  w('Líkamsklukka', 'líkamsklukka, líkamsklukku, líkamsklukkan, líkamsklukkuna, líkamsklukkunni, líkamsklukkunnar', 'Kjarni í undirstúku sem heldur sólarhringstakti líkamans. Hann fær boð frá augunum um birtu og stýrir melatóníni.', 'RD 509', ['berson02']),
 ]
