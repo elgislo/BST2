@@ -88,7 +88,7 @@ function Heili({ st, stig, minnk = 0 }: { st: P3; stig: number; minnk?: number }
 export function Stadirnir({ v }: Senueigindi) {
   const sima = useSima()
   return <group><Heili st={[v === 0 ? 1 : 0.12, v === 1 ? 1 : 0.12, v === 2 ? 1 : 0.12]} stig={1} />
-    <Merki key={v} position={sima ? [0.1, -0.25, 0] : [1.05, -2.35, 0]} texti={['Stúka', 'Heilavörtur', 'Miðheili'][v]} flokkur="fremst" /></group>
+    <Merki key={v} position={sima ? [0.1, -0.25, 0] : [1.05, -2.35, 0]} texti={['Stúka', 'Mammillary bodies', 'Miðheili'][v]} flokkur="fremst" /></group>
 }
 export function Medferdin({ v }: Senueigindi) {
   const sima = useSima()

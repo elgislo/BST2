@@ -5,7 +5,7 @@ export default [
   w('Kjálkabarðskirtill', 'kjálkabarðskirtill, kjálkabarðskirtil, kjálkabarðskirtli, kjálkabarðskirtils, kjálkabarðskirtillinn, kjálkabarðskirtilinn', 'Munnvatnskirtill undir kjálkanum. Hann losar bæði þunnt munnvatn og slím.', 'Gr 1103; Gu 775'),
   w('Tungudalskirtill', 'tungudalskirtill, tungudalskirtil, tungudalskirtli, tungudalskirtils, tungudalskirtillinn, tungudalskirtilinn', 'Minnstur af stóru munnvatnskirtlunum. Hann liggur í munnbotninum og opnast með mörgum litlum göngum.', 'Gr 1103, 1104'),
   w('Kirtilblaðra', 'kirtilblaðr:va', 'Kúla úr kirtilfrumum utan um lítið hol. Frumurnar losa vökva í holið og þaðan rennur hann út í gang.', 'Gu 775'),
-  w('Tárapípur', 'tárapípur, tárapípurnar, tárapípum, tárapípunum', 'Tvær fínar pípur í augnkróknum. Þær leiða tárin í tárapokann.', 'Gr 932'),
+  w('Lacrimal canaliculi', 'lacrimal canaliculi', 'Tvær fínar pípur í augnkróknum. Þær leiða tárin í tárapokann.', 'Gr 932'),
   w('Tárapoki', 'tárapok:ki', 'Lítill poki við augnkrókinn sem tekur við tárunum og hleypir þeim niður í nef.', 'Gr 932'),
   w('Táragöng', 'táragöng, táragöngum, táraganga, táragöngin, táragöngunum, táraganganna', 'Göng úr tárapokanum niður í nefholið. Þess vegna rennur úr nefinu þegar þú grætur.', 'Gr 932; 286'),
   w('Lýsósím', 'lýsósím:hk', 'Ensím í tárum og munnvatni sem ver okkur gegn bakteríum.', '286; Gu 776'),

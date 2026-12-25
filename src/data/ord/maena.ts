@@ -5,7 +5,7 @@ export default [
   w('Framhorn', 'framhorn:hk', 'Fremri hluti gráa efnisins í mænunni. Þar eru hreyfitaugafrumurnar sem stjórna vöðvunum.', 'Gu 655'),
   w('Afturhorn', 'afturhorn:hk', 'Aftari hluti gráa efnisins í mænunni. Þar taka taugafrumur við skynboðum.', 'Gu 573, 580'),
   w('Hliðarhorn', 'hliðarhorn:hk', 'Lítið horn á gráa efninu í brjósthluta mænunnar. Þar eru taugafrumur driftaugakerfisins.', '242'),
-  w('Bakstrengur', 'bakstrengur, bakstreng, bakstrengnum, bakstrenginn, bakstrengurinn, bakstrengsins, bakstrengir', 'Hvítt efni aftast í mænunni. Þar fara boð um fína snertingu, titring og stöðu upp í heila.', 'Gu 573'),
+  w('Posterior column', 'posterior column', 'Hvítt efni aftast í mænunni. Þar fara boð um fína snertingu, titring og stöðu upp í heila.', 'Gu 573'),
   w('Hörð himna', 'hörð himna, harða himnan, hörðu himnuna, hörðu himnunni, hörðu himnunnar, harðri himnu', 'Ysta og sterkasta himnan utan um heila og mænu.', 'Gr 103'),
   w('Reifahimna', 'reifahimn:va', 'Innsta himnan. Hún liggur þétt að mænunni og heilanum.', 'Gr 103'),
   w('Utanbast', 'utanbast:hk', 'Bilið á milli hörðu himnunnar og beinsins. Þar er fita og bláæðar og þangað fer deyfing við fæðingu.', 'Gr 104, 106'),

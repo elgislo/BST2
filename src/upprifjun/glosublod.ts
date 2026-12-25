@@ -155,7 +155,7 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 775', '**Vangakirtill** losar þunnt munnvatn með **amýlasa**. **Kjálkabarðs-** og **tungudalskirtill** losa líka **slím**.'),
     p('Gu 775, 776', 'Gangurinn tekur **natríum** og **klóríð** til baka. Við **hratt rennsli** verður meira salt eftir.'),
     p('Gr 912, 933, 1104', '**IX** örvar vangakirtil. **VII** örvar tárakirtil og kirtlana í munnbotninum en liggur líka **í gegnum** vangakirtilinn.'),
-    p('Gr 932', 'Tárin fara um **tárapípur**, **tárapoka** og **táragöng** niður í **nefhol**.'),
+    p('Gr 932', 'Tárin fara um **lacrimal canaliculi**, **tárapoka** og **táragöng** niður í **nefhol**.'),
     p('Gu 1014, 1015', '**Estrógen** þroskar ganga og **prógesterón** bleðla. Bæði **hamla mjólkinni** þar til fylgjan fæðist.'),
     p('Gu 1015, 1016', '**Prólaktín** býr mjólkina til. **Oxýtósín** kreistir hana út með **vöðvaþekjufrumum**.'),
     p('Ro 131, 132', '**Heilkenni Sjögrens**: eitilfrumur eyða tára- og munnvatnskirtlum. Augu og munnur **þorna**.'),
@@ -173,7 +173,7 @@ export const NAMSGLOSUR: Glosublad[] = [
   { k: 'munnur', kj: 'Kokið er sameiginleg leið fyrir loft og mat. Barkakýlið ver öndunarveginn og býr til hljóðið sem munnurinn mótar í tal.', p: [
     p('Gu 763, 764', 'Kynging: fyrsta skrefið er **viljastýrt**. Þegar bitinn snertir kokið tekur **heilastofninn** við og öndun stöðvast.'),
     p('Gu 764, 765; Gr 1065', '**Mjúki gómurinn** lokar upp í nefið. **Raddböndin** lokast og barkakýlið lyftist undir **barkakýlislokið**.'),
-    p('Gr 1062', '**Aftari hrings- og könnuvöðvinn** er sá eini sem **opnar** raddböndin. **Hrings- og skjaldarvöðvinn** strekkir á þeim og fær boð frá efri barkakýlistaug.'),
+    p('Gr 1062', '**Posterior cricoarytenoid** er sá eini sem **opnar** raddböndin. **Cricothyroid** strekkir á þeim og fær boð frá efri barkakýlistaug.'),
     p('Gu 474, 475', 'Strekkt og þunn bönd gefa **háan tón**. **Varir, tunga og mjúki gómur** móta hljóðið og holrúmin magna það.'),
     p('Gu 969–971', '**Glerungur** endurnýjast ekki. Sýklar mynda **sýru** úr sykri og **tíðnin** skiptir meira máli en magnið. Holan stækkar hratt í **tannbeini**.'),
     p('Gu 645–647', 'Fimm brögð: **sætt, salt, súrt, beiskt og umami**. Salt og súrt fara um **göng**. Sætt og beiskt nota **viðtaka og boðefni**.'),

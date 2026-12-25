@@ -37,7 +37,7 @@ export function Blodin({ valid, sundur = 0, birta = 1, hlid, onVelja }: { valid?
   const g = useNet('ondun')
   return <>{BLODIN.filter((x) => !hlid || x.hlid === hlid).map((x) => <Hluti key={x.id} geo={g[x.id]} gerd={LUNGA} litur={x.litur} birta={birta} valid={valid === x.id} stad={x.stad.map((v) => v * sundur) as P3} onVelja={onVelja && (() => onVelja(x.id))} />)}</>
 }
-/** Lungnageirarnir. Hver geiri færist beint út frá lungaportinu og tekinn geiri hverfur. */
+/** Lungnageirarnir. Hver geiri færist beint út frá hilum og tekinn geiri hverfur. */
 export function Geirarnir({ valid, sundur = 0, tekinn = [], hlid, daufir, onVelja }: { valid?: string | null; sundur?: number; tekinn?: string[]; hlid?: Hlid; daufir?: boolean; onVelja?: (id: string) => void }) {
   const g = useNet('geirar')
   return <>{GEIRAR.filter((x) => !hlid || x.hlid === hlid).map((x) => { const r = ROT[x.hlid], t = tekinn.includes(x.id), k = t ? 1.9 : sundur * 0.75, s = [0, 1, 2].map((i) => (x.m[i] - r[i]) * k) as P3; return <Hluti key={x.id} geo={g[x.id]} gerd={{ ...LUNGA, a: x.litur }} litur={x.litur} birta={t ? 0 : daufir && valid !== x.id ? 0.16 : 1} valid={valid === x.id} stad={s} onVelja={onVelja && !t ? () => onVelja(x.id) : undefined} /> })}</>

@@ -25,7 +25,7 @@ export default [
   w('Öndunarstöð', 'öndunarstöð, öndunarstöðvar, öndunarstöðin, öndunarstöðina, öndunarstöðinni, öndunarstöðvarinnar', 'Taugafrumur í heilastofni sem stýra takti öndunar.', 'Gu 505', undefined, ['Öndunarstöð í mænukylfu']),
   w('Hvítkornaefni', 'hvítkornaefn:efni', 'Bólguboðefni sem mastfrumur losa. Þau þrengja berklinga af miklum krafti og heita líka levkótríen.', 'Gu 443; 325'),
   w('Undirþrýstingur', 'undirþrýsting:ur', 'Þrýstingur sem er lægri en loftþrýstingurinn úti. Í fleiðruholinu heldur hann lungunum þöndum.', 'Gu 466'),
-  w('Lungaport', 'lungaport:hk, lungaporti, lungaportinu, lungaportið, lungaportin', 'Svæðið innan á lunganu þar sem berkja, æðar og taugar fara inn og út.', 'Gr 167, 169'),
+  w('Hilum', 'hilum', 'Svæðið innan á lunganu þar sem berkja, æðar og taugar fara inn og út.', 'Gr 167, 169'),
   w('Lungnageiri', 'lungnageiri, lungnageira, lungnageirar, lungnageirum, lungnageirarnir', 'Minnsti hluti lungans sem hefur sína eigin berkju og slagæð.', 'Gr 173'),
   w('Dautt rými', 'dauða rýmið, dautt rými, dauðu rými, dauða rýminu', 'Loftið í nefi, barka og berkjum. Það tekur ekki þátt í loftskiptum.', 'Gu 471'),
   w('Andrýmd', 'andrýmd:kv', 'Mesta loft sem þú getur andað út eftir dýpstu innöndun.', 'Gu 469'),

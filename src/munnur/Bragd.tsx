@@ -42,10 +42,10 @@ function haedir(g: THREE.BufferGeometry) {
 const SKURDUR = (x: number) => 4.3 + 0.72 * Math.abs(x)
 type Tota = 'thrad' | 'svepp' | 'gard' | 'blad'
 const TOTUR: Record<Tota, { n: string; l: string; h: string; x: ReactNode }> = {
-  svepp: { n: 'Svepptotur', l: 'Papillae fungiformes', h: 'Rauðu doppurnar', x: <>Þær eru þéttastar á jöðrunum. Bragðlaukar eru ofan á þeim. <H b="Gr 1095; Gu 647" /></> },
-  gard: { n: 'Gerðistotur', l: 'Papillae vallatae', h: 'Stórar totur í röð sem myndar V', x: <>Þær eru aðeins 8 til 12 en geyma mikinn fjölda bragðlauka. Laukarnir eru í veggjum grófarinnar í kringum hverja totu. <H b="Gr 1095; Gu 647" /></> },
-  blad: { n: 'Blaðfellingar', l: 'Papillae foliatae', h: 'Fellingar á hliðunum', x: <>Þær liggja aftarlega á jöðrunum og bragðlaukar eru í fellingunum. <H b="Gr 1095; Gu 647" /></> },
-  thrad: { n: 'Þráðtotur', l: 'Papillae filiformes', h: 'Finna ekkert bragð', x: <>Örsmáar keilur þekja alla tunguna og gera hana hrjúfa. Þær eru einu toturnar án bragðlauka. <H b="Gr 1095" /></> },
+  svepp: { n: 'Fungiform papillae', l: 'Papillae fungiformes', h: 'Rauðu doppurnar', x: <>Þær eru þéttastar á jöðrunum. Bragðlaukar eru ofan á þeim. <H b="Gr 1095; Gu 647" /></> },
+  gard: { n: 'Vallate papillae', l: 'Papillae vallatae', h: 'Stórar totur í röð sem myndar V', x: <>Þær eru aðeins 8 til 12 en geyma mikinn fjölda bragðlauka. Laukarnir eru í veggjum grófarinnar í kringum hverja totu. <H b="Gr 1095; Gu 647" /></> },
+  blad: { n: 'Foliate papillae', l: 'Papillae foliatae', h: 'Fellingar á hliðunum', x: <>Þær liggja aftarlega á jöðrunum og bragðlaukar eru í fellingunum. <H b="Gr 1095; Gu 647" /></> },
+  thrad: { n: 'Filiform papillae', l: 'Papillae filiformes', h: 'Finna ekkert bragð', x: <>Örsmáar keilur þekja alla tunguna og gera hana hrjúfa. Þær eru einu toturnar án bragðlauka. <H b="Gr 1095" /></> },
 }
 type Kort = 'totur' | 'taugar' | 'kort' | 'rett'
 const TLIT = { vii: '#5ab4ff', ix: '#ffc04a', x: '#7ae08a' }

@@ -55,7 +55,7 @@ export default function Roddin({ ramma }: { ramma: Rammi }) {
       {ham === 'hosti' && <Hostinn s={s} t={ht} />}<Fylgja s={s} mark={mark} />
       <Raddbond s={s}>
         <Andi s={s} att={(t) => (ham === 'ondun' ? 0.3 * Math.sin(t * 1.6) : ham === 'djup' ? -0.5 : ham === 'hosti' ? (ht.current < 1.8 ? -0.6 : ht.current < 3.6 ? 0 : 2.6) : 0.35)} magn={() => (ham === 'areynsla' || (ham === 'hosti' && ht.current > 1.8 && ht.current < 3.6) ? 0 : titrar ? 0.35 + 0.4 * v : 1)} />
-        {!MJO && <><Merki position={[0.3, 1.2, 2.3]} hlid={90} texti="Barkakýlislok" flokkur="lina" /><Merki position={[0.72, -0.1, 0.5]} hlid={130} texti="Skútafelling" flokkur="lina" /><Merki position={[-0.42, -1.3, 0.85]} hlid={-120} texti="Könnubrjósk undir slímhúð" flokkur="lina" /></>}{ham !== 'areynsla' && <Merki position={[-0.24, 0.2, 0.1]} hlid={-150} texti="Raddband" flokkur="lina" />}
+        {!MJO && <><Merki position={[0.3, 1.2, 2.3]} hlid={90} texti="Barkakýlislok" flokkur="lina" /><Merki position={[0.72, -0.1, 0.5]} hlid={130} texti="Vestibular fold" flokkur="lina" /><Merki position={[-0.42, -1.3, 0.85]} hlid={-120} texti="Könnubrjósk undir slímhúð" flokkur="lina" /></>}{ham !== 'areynsla' && <Merki position={[-0.24, 0.2, 0.1]} hlid={-150} texti="Raddband" flokkur="lina" />}
       </Raddbond></group>
     </Suspense></Strigi>
   </Leiksvid>

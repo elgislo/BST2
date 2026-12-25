@@ -212,7 +212,7 @@ export const ORD: Ord[] = [
   o('Gr 900', 'Flökkutaug', 'vagus nerve [X]', 'Fer úr mænukylfu niður í brjóst og kvið.', 'maena', 'heili'),
   o('Gr 1057; Gu 474', 'Raddbönd', 'vocal folds', 'Tvær fellingar í barkakýlinu sem titra þegar loft fer á milli þeirra.', 'munnur', 'barkakyli'),
   o('Gr 1052, 1065', 'Barkakýlislok', 'epiglottis', 'Blaðlaga brjósk sem sveiflast yfir op barkakýlisins við kyngingu.', 'munnur', 'barkakyli'),
-  o('Gr 1062', 'Aftari hrings- og könnuvöðvi', 'posterior cricoarytenoid muscle', 'Eini vöðvinn sem opnar raddböndin.', 'munnur', 'barkakyli'),
+  o('Gr 1062', 'Posterior cricoarytenoid', 'posterior cricoarytenoid muscle', 'Eini vöðvinn sem opnar raddböndin.', 'munnur', 'barkakyli'),
   o('Gr 1053', 'Hringbrjósk', 'cricoid cartilage', 'Eina brjóskið sem nær allan hringinn um öndunarveginn.', 'munnur', 'barkakyli'),
   o('Gu 969', 'Glerungur', 'enamel', 'Ysta lag tannkrónunnar og harðasta efni líkamans. Það endurnýjast ekki.', 'munnur', 'tunga'),
   o('Gu 970; 460', 'Tannkvika', 'dental pulp', 'Mjúkur vefur í miðju tannar með taugum og æðum.', 'munnur', 'tunga'),
