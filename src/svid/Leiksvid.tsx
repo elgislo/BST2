@@ -10,32 +10,35 @@ import { autt, SimaBlad, Simastillingar, useNytt, useSnerting } from './Simi'
 import { Hledsla } from './Hledsla'
 import { Haus, Undirrod } from './Haus'
 import { Radval } from './Radval'
+import { tilBaka } from './leid'
 import { Kaflaforsida, useKaflaforsida } from './Kaflaforsida'
 
 export type V3 = [number, number, number]
 export interface Horn { fra: V3; a: V3 }
 
 /** Rammi utan um kafla: titill og ☰ Efni efst, texti til vinstri og undirsíður neðst. Enginn skrunvegur. */
-export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, blad, lykill, stillingar, nidri, simablad, children }: {
+export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, blad, lykill, stillingar, nidri, simablad, stadur, samantekt, children }: {
+  /** Heiti þess sem er skoðað núna. Það stendur á til-baka-takkanum þegar stokkið er héðan. */ stadur?: string; /** Lengri texti á forsíðu kaflans í tölvu. */ samantekt?: ReactNode
   /** Eigið spjald kaflans í síma, í stað línunnar sem má draga upp. */ simablad?: ReactNode
   titill: string; heim: () => void; hamir: [T, string][]; ham: T; onHam: (h: T) => void; blad: ReactNode; lykill: string; stillingar?: ReactNode; nidri?: ReactNode; children: ReactNode
 }) {
   const [inn, setInn] = useState(false), [rod, setRod] = useState<HTMLElement | null>(null), rot = useRef<HTMLDivElement>(null)
-  const ny = useNytt(), Spjald = ny ? SimaBlad : Blad, F = useKaflaforsida(hamir, ham, onHam, lykill)
+  const ny = useNytt(), Spjald = ny ? SimaBlad : Blad, F = useKaflaforsida(hamir, ham, onHam, lykill), bak = tilBaka(heim, F.a ? undefined : F.yfirlit), upp = useRef(bak.fara)
+  upp.current = bak.fara
   useSimavidmot(rot, `${ham} ${lykill} ${F.a}`)
   useSnerting(rot, ny)
   useEffect(() => {
     const id = setTimeout(() => setInn(true), 60)
-    const f = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (!F.a && F.yfirlit) F.yfirlit(); else heim() } }
+    const f = (e: KeyboardEvent) => { if (e.key === 'Escape') upp.current() }
     addEventListener('keydown', f)
     return () => { clearTimeout(id); removeEventListener('keydown', f) }
-  }, [heim, F.a, ham])
+  }, [])
   return (
-    <div className={`leiksvid ${ny ? 's-ny' : ''} ${F.a ? 'k-fram' : ''}`} ref={rot}>
+    <div className={`leiksvid ${ny ? 's-ny' : ''} ${F.a ? 'k-fram' : ''}`} ref={rot} data-stadur={F.a ? undefined : stadur} data-ham={F.a ? undefined : ham}>
       <div className={`svidsmynd ${inn ? 'inn' : ''}`}>{children}</div>
       <Hledsla />{ny ? <Simastillingar /> : <Hradastilling />}
-      <Haus titill={titill} heim={heim} hamir={hamir} ham={ham} onHam={F.velja} fram={F.a} yfirlit={F.yfirlit} />
-      {F.a ? <Kaflaforsida hamir={hamir} velja={F.velja} ny={ny} /> : ny && simablad ? simablad : <Spjald lykill={lykill} prof={hamir.find(([h]) => h === ham)?.[1] === 'Prófa mig'}><Undirrod value={rod}>{blad}</Undirrod></Spjald>}
+      <Haus titill={titill} bak={bak} hamir={hamir} ham={ham} onHam={F.velja} fram={F.a} yfirlit={F.yfirlit} />
+      {F.a ? <Kaflaforsida hamir={hamir} velja={F.velja} ny={ny} samantekt={samantekt} /> : ny && simablad ? simablad : <Spjald lykill={lykill} prof={hamir.find(([h]) => h === ham)?.[1] === 'Prófa mig'}><Undirrod value={rod}>{blad}</Undirrod></Spjald>}
       <Kastljos lykill={`${ham} ${lykill}`} />
       {stillingar && !F.a && <aside className="stillingar">{stillingar}</aside>}
       <footer className="botn">{!F.a && nidri}<div className="undirrod" ref={setRod} />{ny && <Radval />}</footer>

@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { KASTLJOS, loka, lysaUpp, ordabok } from './kastljos'
 
 /** Textamerki yfir þrívíddarstað. Kemur í stað Html úr drei, sem hrundi þegar skipt var um kafla. */
-export function Merki({ position, texti, flokkur = '', hlid = 0, breyta, onSmell }: { position: THREE.Vector3 | [number, number, number]; texti: string; flokkur?: string; hlid?: number; breyta?: (e: HTMLElement) => void; onSmell?: () => void }) {
+export function Merki({ position, texti, flokkur = '', hlid = 0, breyta, ord, onSmell }: { /** Uppflettiorðið ef merkið sjálft er of stutt til að rétt skýring finnist. */ ord?: string; position: THREE.Vector3 | [number, number, number]; texti: string; flokkur?: string; hlid?: number; breyta?: (e: HTMLElement) => void; onSmell?: () => void }) {
   const { gl, camera, size } = useThree()
   const g = useRef<THREE.Group>(null)
   const e = useMemo(() => document.createElement('span'), [])
@@ -18,21 +18,22 @@ export function Merki({ position, texti, flokkur = '', hlid = 0, breyta, onSmell
   useEffect(() => { e.style.setProperty('--l', `${Math.abs(hl)}px`); lina.current = -1 }, [e, hl])
   const smell = useRef(onSmell)
   smell.current = onSmell
-  useEffect(() => { if (!onSmell) return; const f = () => smell.current?.(); e.classList.add('smellur'); e.addEventListener('click', f); return () => e.removeEventListener('click', f) }, [e, !!onSmell, flokkur, texti])
+  useEffect(() => { if (!onSmell) return; // Smellurinn stoppar hér. Annars lendir hann líka á því sem er á bak við nafnið.
+    const f = (x: Event) => { x.stopPropagation(); loka(); smell.current?.() }; e.classList.add('smellur'); e.addEventListener('click', f); return () => e.removeEventListener('click', f) }, [e, !!onSmell, flokkur, texti])
   // Merki sem gera ekkert annað segja frá hlutnum ef orðasafnið á skýringu. Flokkurinn i-leik slekkur á því þar sem skýringin gæfi svarið.
   useEffect(() => {
     if (onSmell || flokkur.includes('i-leik')) return
     let hreinsa = () => {}, lifir = true
     void ordabok().then(({ skyra }) => {
-      const s = skyra(texti)
+      const s = skyra(ord ?? texti)
       if (!s || !lifir) return
-      const f = () => lysaUpp(e, s), t = (k: KeyboardEvent) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); f() } }
+      const f = (x: Event) => { x.stopPropagation(); lysaUpp(e, s) }, t = (k: KeyboardEvent) => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); f(k) } }
       e.classList.add('smellur', 'skyring'); e.tabIndex = 0; e.setAttribute('role', 'button')
       e.addEventListener('click', f); e.addEventListener('keydown', t)
       hreinsa = () => { if (KASTLJOS.e === e) loka(); e.classList.remove('smellur', 'skyring'); e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeEventListener('click', f); e.removeEventListener('keydown', t) }
     })
     return () => { lifir = false; hreinsa() }
-  }, [e, !!onSmell, flokkur, texti])
+  }, [e, !!onSmell, flokkur, texti, ord])
   useFrame(() => {
     if (!g.current) return
     g.current.getWorldPosition(v).project(camera)

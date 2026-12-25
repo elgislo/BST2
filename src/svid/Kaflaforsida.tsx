@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ALLIR_KAFLAR } from '../heim/kaflar'
+import { komidAftur } from './leid'
 import { LAUST } from './Simi'
 import { Skuffa } from './Skuffa'
 import './kaflaforsida.css'
@@ -19,6 +20,9 @@ addEventListener('click', (e) => { if (e.target instanceof HTMLCanvasElement) sm
 /** Kafli opnast á forsíðu með samantekt og öllum síðunum. lykill breytist þegar smellt er á líkanið og þá fer notandinn beint inn. */
 export function useKaflaforsida<T extends string>(hamir: [T, string][], ham: T, onHam: (h: T) => void, lykill: string) {
   const er = () => { const [s, u] = slod(); return hamir.length > 1 && !u && inni !== s && !AN.includes(s) && ALLIR_KAFLAR.some((k) => k.slod === s) }
+  // Kafli sem hefur síðuna ekki í slóðinni opnast aftur á síðunni sem farið var frá.
+  const [aftur] = useState(() => { const [s, u] = slod(), h = u ? undefined : hamir.find(([x]) => x === komidAftur(s))?.[0]; if (h) inni = s; return h })
+  useLayoutEffect(() => { if (aftur && aftur !== ham) onHam(aftur) }, [])
   const [a, setA] = useState(er), til = !AN.includes(slod()[0]) && hamir.length > 1, fyrri = useRef(lykill), nu = useRef({ ham, onHam }); nu.current = { ham, onHam }
   const inn = () => { inni = slod()[0]; setA(false) }, merkja = () => { if (!slod()[1] && !merkt()) history.pushState({ inni: slod()[0] }, '') }
   useEffect(() => { const f = () => setA(er()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
@@ -42,10 +46,10 @@ export function useKaflaforsida<T extends string>(hamir: [T, string][], ham: T, 
   }
 }
 
-export function Kaflaforsida<T extends string>({ hamir, velja, ny }: { hamir: [T, string][]; velja: (h: T) => void; ny: boolean }) {
+export function Kaflaforsida<T extends string>({ hamir, velja, ny, samantekt }: { samantekt?: ReactNode; hamir: [T, string][]; velja: (h: T) => void; ny: boolean }) {
   const [opin, setOpin] = useState(false), x = ALLIR_KAFLAR.find((k) => k.slod === slod()[0])?.x ?? ''
   useLayoutEffect(() => { if (ny) LAUST.nedst = 0 }, [ny])
   const listi = <ol className="k-sidur">{hamir.map(([h, t]) => <li key={h}><button type="button" onClick={() => velja(h)}>{t}</button></li>)}</ol>
   return ny ? <Skuffa heiti="Síður kaflans" haus={<b className="k-lysing">{x}</b>} lokud={116} takki={`Allar síður (${hamir.length})`} adal={<button type="button" className="k-byrja" onClick={() => velja(hamir[0][0])}>Byrja</button>} opin={opin} setOpin={setOpin}><div className="k-rulla">{listi}</div></Skuffa>
-    : <section className="blad k-blad"><p>{x}</p><h2>Síður</h2>{listi}</section>
+    : <section className="blad k-blad">{samantekt ?? <p>{x}</p>}<h2>Síður</h2>{listi}</section>
 }

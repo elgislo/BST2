@@ -3,6 +3,7 @@ import { Kastljos } from '../svid/kastljos'
 import { Hledsla } from '../svid/Hledsla'
 import { Haus } from '../svid/Haus'
 import { Radval } from '../svid/Radval'
+import { tilBaka } from '../svid/leid'
 import { Kaflaforsida, useKaflaforsida } from '../svid/Kaflaforsida'
 import { Hradastilling } from '../svid/hradi'
 import { SimaBlad, Simastillingar, useNytt, useSnerting } from '../svid/Simi'
@@ -155,7 +156,8 @@ export default function Hjarta({ heim }: { heim: () => void }) {
     if (ny) setjaFellt(true)
   }
   const naesta = () => { setProf({ ...prof, i: prof.i + 1, svar: null }); setValid(null) }
-  const F = useKaflaforsida(HAMIR, ham, skipta, `${ham}-${valid}`)
+  const F = useKaflaforsida(HAMIR, ham, skipta, `${ham}-${valid}`), bak = tilBaka(heim, F.a ? undefined : F.yfirlit), upp = useRef(bak.fara)
+  upp.current = bak.fara
   // Gegnsætt sýnir öll hólfin í einu. Í „Hlutar“ má líka opna hjartað án þess að það verði gegnsætt.
   const opid = gegn || (ham === 'hlutar' && opidH)
   const s: SenuStada = useMemo(() => ({ ham, bil: ham === 'flaedi' && k >= 0 ? k : ham === 'prof' && gerd === 'naest' ? [0, 1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7][leid.i] : null, valid: ham === 'prof' && gerd === 'naest' ? LEID[leid.i] : nu ? nu.valid : valid, opid: ham === 'hringur' || (ham === 'prof' && gerd === 'finna') || opid, allt: gegn, flug, hofn: ham === 'prof' && gerd === 'finna' && !prof.svar }), [ham, nu, valid, opid, gegn, flug, prof.svar, k, gerd, leid.i])
@@ -167,18 +169,18 @@ export default function Hjarta({ heim }: { heim: () => void }) {
       if ((e.target as HTMLElement).tagName === 'INPUT') return
       if (skref && e.key === 'ArrowRight') setK((x) => Math.min(skref.length - 1, x + 1))
       if (skref && e.key === 'ArrowLeft') setK((x) => Math.max(-1, x - 1))
-      if (e.key === 'Escape') { if (flug) setFlug(false); else if (!F.a && F.yfirlit) F.yfirlit(); else heim() }
+      if (e.key === 'Escape') { if (flug) setFlug(false); else upp.current() }
     }
     addEventListener('keydown', f)
     return () => removeEventListener('keydown', f)
-  }, [skref, flug, heim, F.a, ham])
+  }, [skref, flug])
 
   const leidarkort = <ol className="leidarkort" aria-label="Leið blóðsins">{FLAEDI.map((x, i) => <li key={x.k} className={i < 3 ? 'blatt' : i === 3 ? 'skipti' : 'rautt'}><button type="button" aria-pressed={i === k || (k < 0 && !!valid && (x.valid === valid || x.holf === valid))} onClick={() => { setFlug(false); setValid(null); setK(i) }}>{x.k}</button></li>)}</ol>
   return (
-    <div className={`leiksvid ${flug ? 'flug' : ''} ${ny ? 's-ny' : ''} ${F.a ? 'k-fram' : ''}`} ref={rot}>
+    <div className={`leiksvid ${flug ? 'flug' : ''} ${ny ? 's-ny' : ''} ${F.a ? 'k-fram' : ''}`} ref={rot} data-ham={F.a ? undefined : ham}>
       <div className={`svidsmynd ${tilbuid ? 'inn' : ''}`}><HjartaSena ny={ny} s={s} sjonarhorn={horn} onVelja={ham === 'rafbod' || flug ? undefined : smella} flug={flugstada} faersla={faersla} tilbuid={() => setTilbuid(true)} /></div>
       {!tilbuid && <p className="hledsla">Sæki hjartað</p>}
-      <Haus titill="Hjartað" heim={heim} hamir={HAMIR} ham={ham} onHam={F.velja} fram={F.a} yfirlit={F.yfirlit} />
+      <Haus titill="Hjartað" bak={bak} hamir={HAMIR} ham={ham} onHam={F.velja} fram={F.a} yfirlit={F.yfirlit} />
 
       {F.a ? <Kaflaforsida hamir={HAMIR} velja={F.velja} ny={ny} /> : <Spjald lykill={`${ham}-${k}-${valid}-${flug}`}>
         {ham === 'flaedi' && !nu && !v && <><h2>Fylgdu blóðinu</h2><Mal>{opid ? 'Hér sjást öll hólfin og lokurnar í einu.' : 'Smelltu á hjartað. Veggurinn opnast þar sem þú smellir.'} Blá blóðkorn eru súrefnissnauð og rauð súrefnisrík.</Mal><Nuna />

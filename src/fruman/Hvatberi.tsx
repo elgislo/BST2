@@ -56,7 +56,7 @@ export default function Hvatberi({ skref }: { skref: HSkref }) {
   const tR = useRef(0), tH = useRef(0), synd = (l: HSkref[]) => l.includes(sk.current)
   useFrame((_, dt0) => { const dt = Math.min(dt0, 0.05); HV.v += ((HV.o2 ? 1 : 0) - HV.v) * Math.min(1, dt * 1.6); HV.H += (HV.v - HV.H) * Math.min(1, dt * (HV.v > HV.H ? 0.9 : 0.5)); tR.current += dt * HV.v; tH.current += dt * HV.H })
   const a = useMemo(() => V(0, 0), []), b = useMemo(() => V(0, 0), [])
-  const m = (s: HSkref[], p: [number, number, number], t: string, h = 50, f = '') => s.includes(skref) && <Merki key={t} position={p} hlid={h} texti={t} flokkur={h ? `lina ${f}` : f} />
+  const m = (s: HSkref[], p: [number, number, number], t: string, h = 50, f = '') => s.includes(skref) && <Merki key={t} position={p} hlid={h} texti={t} ord={t === 'Kvika' ? 'Kvika hvatberans' : undefined} flokkur={h ? `lina ${f}` : f} />
   const NH = 150
   return (
     <group>

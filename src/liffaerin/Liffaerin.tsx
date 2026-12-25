@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useState } from 'react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
@@ -15,8 +15,12 @@ function Svid({ kerfi, valid, nofn, leikur, onVelja }: { kerfi: Kerfi | 'allt'; 
   const horn = useMemo(() => (l ? hornFyrir(L.kassi[l.id], l, leikur ? 4.2 : 0) : (kerfi !== 'allt' && HORN[kerfi]) || HEILL), [l, leikur, kerfi, L])
   return <Strigi horn={horn} hlidrun={0.1} min={0.5} max={34} ljomi={0.3} lysing="Líkami með öllum helstu líffærum. Smelltu á líffæri til að sjá nafn og hlutverk."><Atlas L={L} kerfi={kerfi} valid={valid} nofn={nofn} leikur={leikur} onVelja={onVelja} /></Strigi>
 }
+/** Kerfið og líffærið eru í slóðinni, `#/liffaerin/melting/magi`, svo til baka úr kafla líffærisins skili á sama stað. */
+const urSlod = () => { const [, k, id] = location.hash.replace(/^#\/?/, '').split('/'); return { k: (k && k in KERFI ? k : 'allt') as Kerfi | 'allt', id: LIFFAERI.some((x) => x.id === id) ? id : null } }
+
 export default function Liffaerin({ heim }: { heim: () => void }) {
-  const [kerfi, setKerfi] = useState<Kerfi | 'allt'>('allt'), [valid, setValid] = useState<string | null>(null), [nofn, setNofn] = useState(true)
+  const [kerfi, setKerfi] = useState(() => urSlod().k), [valid, setValid] = useState(() => urSlod().id), [nofn, setNofn] = useState(true)
+  useEffect(() => { history.replaceState(history.state, '', kerfi === 'allt' && !valid ? '#/liffaerin' : `#/liffaerin/${kerfi}${valid ? `/${valid}` : ''}`) }, [kerfi, valid])
   const listi = useMemo(() => LIFFAERI.filter((l) => (kerfi === 'allt' ? l.k[0] !== 'karl' && l.id !== 'tennur' && l.id !== 'augu' : l.k.includes(kerfi))), [kerfi]), leikur = useNafnaleikur(listi, { fjoldi: 12 }), l = LIFFAERI.find((x) => x.id === valid)
   const blad = leikur.virkt ? leikur.blad : l ? (
     <><button type="button" className="til-baka" onClick={() => setValid(null)}>{kerfi === 'allt' ? 'Allur líkaminn' : KERFI[kerfi]}</button><h2>{l.n}</h2><p className="undirtitill">{l.k.map((k) => KERFI[k]).join(', ')}</p><Mal>{l.x} <H b={l.b} /></Mal>
@@ -27,7 +31,7 @@ export default function Liffaerin({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" className="adal" onClick={() => { setValid(null); leikur.byrja() }}>Nafnaleikur, {Math.min(12, listi.length)} líffæri</button></div></>
   )
   return (
-    <Leiksvid titill="Líffærin" heim={heim} ham="a" hamir={[['a', '']]} onHam={() => {}} lykill={leikur.lykill || `${kerfi}${valid}`} blad={blad} stillingar={leikur.virkt || valid ? undefined : kerfi !== 'allt' && <button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Nöfn</button>}>
+    <Leiksvid titill="Líffærin" stadur={l?.n} heim={heim} ham="a" hamir={[['a', '']]} onHam={() => {}} lykill={leikur.lykill || `${kerfi}${valid}`} blad={blad} stillingar={leikur.virkt || valid ? undefined : kerfi !== 'allt' && <button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Nöfn</button>}>
       <Suspense fallback={null}><Svid kerfi={kerfi === 'allt' && leikur.virkt && leikur.finna ? LIFFAERI.find((x) => x.id === leikur.nu)!.k[0] : kerfi} valid={leikur.virkt ? leikur.lyst : valid} nofn={leikur.virkt ? leikur.nofn : nofn} leikur={leikur.virkt} onVelja={(id) => { if (leikur.virkt) leikur.smella(id); else setValid(valid === id ? null : id) }} /></Suspense>
     </Leiksvid>
   )

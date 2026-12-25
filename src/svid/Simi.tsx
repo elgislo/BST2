@@ -18,7 +18,7 @@ interface Samantekt { /** Spurning með svarmöguleikum. */ spurn: boolean; t: s
 const TOMT: Samantekt = { spurn: false, t: '', litur: '', x: '', domur: '', takki: '', adal: false }
 /** Aðaltakki spjaldsins, eða sá sem stendur næst því að vera það. Takkinn í línunni sjálfri telst ekki með. */
 const TAKKAR = ['.afram .adal:not(:disabled), .takkar .adal:not(:disabled)', '.adal:not(:disabled)', '.afram button:last-of-type:not(:disabled)', '.takkar:not(.s-val) button:not(:disabled, [aria-pressed])']
-const adaltakki = (b: HTMLElement) => { for (const v of TAKKAR) for (const e of b.querySelectorAll<HTMLButtonElement>(v)) if (!e.closest('.s-samantekt') && (e.matches('.adal') || (e.parentElement?.querySelectorAll('button').length ?? 0) < 4)) return e; return null }
+const adaltakki = (b: HTMLElement) => { for (const v of TAKKAR) for (const e of b.querySelectorAll<HTMLButtonElement>(v)) if (!e.closest('.s-samantekt, [data-svor]') && (e.matches('.adal') || (e.parentElement?.querySelectorAll('button').length ?? 0) < 4)) return e; return null }
 /** Les fyrirsögn, byrjun textans og aðaltakkann úr spjaldinu fyrir línuna, sama hvernig kaflinn raðar því. */
 function lesa(b: HTMLElement): Samantekt {
   const ord = (e: Element | null) => { if (!e) return ''; const k = e.cloneNode(true) as Element; k.querySelectorAll('.tilv, sup, button').forEach((x) => x.remove()); return (k.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 140) }

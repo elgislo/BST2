@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
-import { FLOKKAR, flokkurKafla } from '../forsida/skipan'
+import type { Bak } from './leid'
 import './haus.css'
 
 /** Lokar opnum lista þegar smellt er utan við hann eða ýtt á Escape, sem fer þá ekki út úr kaflanum. */
@@ -29,12 +29,11 @@ function Efni<T extends string>({ hamir, ham, onHam, fram, yfirlit }: { /** Fors
   )
 }
 
-/** Efsta röð kaflans: til baka, heitið og ☰ Efni. Til baka fer alltaf eitt þrep upp: síða, forsíða kaflans, flokkurinn, líkaminn. */
-export function Haus<T extends string>({ titill, heim, hamir, ham, onHam, fram = false, yfirlit }: { fram?: boolean; yfirlit?: () => void; titill: string; heim: () => void; hamir: [T, string][]; ham: T; onHam: (h: T) => void }) {
-  const flokkur = flokkurKafla(location.hash.split('/')[1] ?? ''), upp = !fram && yfirlit ? 'Yfirlit' : FLOKKAR.find((f) => f.id === flokkur)?.nafn ?? 'Líkaminn'
+/** Efsta röð kaflans: til baka, heitið og ☰ Efni. Sjá tilBaka í leid.ts. */
+export function Haus<T extends string>({ titill, bak, hamir, ham, onHam, fram = false, yfirlit }: { fram?: boolean; yfirlit?: () => void; titill: string; bak: Bak; hamir: [T, string][]; ham: T; onHam: (h: T) => void }) {
   return (
     <header className="topp">
-      <button type="button" aria-label={`Til baka: ${upp}`} onClick={!fram && yfirlit ? yfirlit : heim}><span aria-hidden="true">←</span> {upp}</button>
+      <button type="button" aria-label={`Til baka: ${bak.heiti}`} onClick={bak.fara}><span aria-hidden="true">←</span> {bak.heiti}</button>
       <h1 className={titill.length > 9 ? 'langt' : ''}>{titill}</h1>
       {hamir.length > 1 && <Efni hamir={hamir} ham={ham} onHam={onHam} fram={fram} yfirlit={yfirlit} />}
     </header>
