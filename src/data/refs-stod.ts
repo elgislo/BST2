@@ -18,4 +18,11 @@ export const REFS_STOD: Heimild[] = [
   g('kadi04', 'Kadi, F., Schjerling, P., Andersen, L. L., o.fl. (2004). The effects of heavy resistance training and detraining on satellite cells in human skeletal muscles. The Journal of Physiology, 558(3), 1005–1012.', '10.1113/jphysiol.2004.065904'),
   g('wall13', 'Wall, B. T., Dirks, M. L., Snijders, T., o.fl. (2014). Substantial skeletal muscle loss occurs during only 5 days of disuse. Acta Physiologica, 210(3), 600–611.', '10.1111/apha.12190'),
   g('cox17', 'Cox, P. G. (2017). The jaw is a second-class lever in Pedetes capensis (Rodentia: Pedetidae). PeerJ, 5, e3741. Skilgreining á vogarstöngum.', '10.7717/peerj.3741'),
+  g('parsons02', 'Parsons, M., Apreleva, M., Fu, F. H., o.fl. (2002). The effect of rotator cuff tears on reaction forces at the glenohumeral joint. Journal of Orthopaedic Research, 20(3), 439–446.', '10.1016/s0736-0266(01)00137-1'),
+  g('markolf95', 'Markolf, K. L., Burchfield, D. M., Shapiro, M. M., o.fl. (1995). Combined knee loading states that generate high anterior cruciate ligament forces. Journal of Orthopaedic Research, 13(6), 930–935.', '10.1002/jor.1100130618'),
+  g('li04', 'Li, G., Zayontz, S., Most, E., o.fl. (2004). In situ forces of the anterior and posterior cruciate ligaments in high knee flexion: An in vitro investigation. Journal of Orthopaedic Research, 22(2), 293–297.', '10.1016/s0736-0266(03)00179-7'),
+  g('jentzsch20', 'Jentzsch, T., Farshad-Amacker, N. A., Farei-Campagna, J. M., o.fl. (2020). Diurnal T2-changes of the intervertebral discs of the entire spine and the influence of weightlifting. Scientific Reports, 10.', '10.1038/s41598-020-71003-z'),
+  g('wilke99', 'Wilke, H.-J., Neef, P., Caimi, M., o.fl. (1999). New in vivo measurements of pressures in the intervertebral disc in daily life. Spine, 24(8), 755–762.', '10.1097/00007632-199904150-00005'),
+  g('neidlinger06', 'Neidlinger-Wilke, C., Wuertz, K., Urban, J. P. G., o.fl. (2006). Regulation of gene expression in intervertebral disc cells by low and high hydrostatic pressure. European Spine Journal, 15(S3), 372–378.', '10.1007/s00586-006-0112-1'),
+  g('chiu15', 'Chiu, C.-C., Chuang, T.-Y., Chang, K.-H., o.fl. (2015). The probability of spontaneous regression of lumbar herniated disc: A systematic review. Clinical Rehabilitation, 29(2), 184–195.', '10.1177/0269215514540919'),
 ]

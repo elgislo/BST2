@@ -28,7 +28,7 @@ const FOKUS: Record<string, Horn> = {
   himna: { fra: [0.4, 2.6, 1.1], a: [0, 2.4, 0.4] },
   fruman: { fra: [0.4, 2.6, 1.1], a: [0, 2.4, 0.4] },
   frumuskipting: { fra: [0.4, 2.6, 1.1], a: [0, 2.4, 0.4] },
-  'stod-beinvefur': { fra: [1.6, -0.6, 5.6], a: [0.5, -0.7, 0] }, 'stod-beinvoxtur': { fra: [1.4, 7.2, 4.6], a: [0.35, 6.7, 0] }, 'stod-beinagrind': { fra: [2.6, 2.6, 7.6], a: [0.6, 2.4, 0] }, 'stod-lidir': { fra: [4.2, 1.4, 6.6], a: [1.7, 1.6, 0] }, 'stod-samdrattur': { fra: [2.6, 3.2, 3.2], a: [1.95, 2.9, -0.2] }, 'stod-kraftur': { fra: [3.6, 2.6, 4.4], a: [2.1, 2.2, -0.2] }, 'stod-orka': { fra: [2.6, -1.2, 5.4], a: [0.7, -1.3, 0] },
+  'stod-beinvefur': { fra: [1.6, -0.6, 5.6], a: [0.5, -0.7, 0] }, 'stod-beinvoxtur': { fra: [1.4, 7.2, 4.6], a: [0.35, 6.7, 0] }, 'stod-beinagrind': { fra: [2.6, 2.6, 7.6], a: [0.6, 2.4, 0] }, 'stod-lidir': { fra: [4.2, 1.4, 6.6], a: [1.7, 1.6, 0] }, 'stod-alag': { fra: [2.6, -1.6, 7.2], a: [0.7, -1.7, 0] }, 'stod-samdrattur': { fra: [2.6, 3.2, 3.2], a: [1.95, 2.9, -0.2] }, 'stod-kraftur': { fra: [3.6, 2.6, 4.4], a: [2.1, 2.2, -0.2] }, 'stod-orka': { fra: [2.6, -1.2, 5.4], a: [0.7, -1.3, 0] },
 }
 const einfalt = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/þ/g, 'th').replace(/ð/g, 'd').replace(/æ/g, 'ae')
 

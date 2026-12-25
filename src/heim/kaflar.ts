@@ -51,6 +51,7 @@ export const STODKAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   ] },
   { hopur: 'Liðir', k: [
     { slod: 'stod-lidir', nafn: 'Liðir og brjósk', x: 'Hreyfðu sex gerðir liða, kreistu brjósksvampinn og togaðu í sin', hluti: ['axlargrind', 'hendur'], leit: 'liður liðamót liðvökvi liðhimna liðpoki glærbrjósk próteóglýkön hjöruliður snúningsliður renniliður eggliður söðulliður kúluliður trefjaliður brjóskliður saumur beygja rétta fráfærsla aðfærsla snúningur rétthverfing ranghverfing iljarbeygja ristarbeygja þumall úlnliður olnbogi sin sinaslíður gikkfingur slímbelgur' },
+    { slod: 'stod-alag', nafn: 'Liðir undir álagi', x: 'Togaðu öxl úr lið, reyndu á krossböndin og horfðu á hryggþófa gefa sig', hluti: ['mjadmagrind', 'laerleggir'], leit: 'öxl mjöðm hné úr lið liðhlaup brjóskvör labrum krossband hliðarband liðþófi slit hryggþófi brjósklos hlaupkjarni trefjahringur taugarót slitgigt iktsýki liðagigt þvagsýrugigt pannus beinnabbi' },
   ] },
   { hopur: 'Vöðvar', k: [
     { slod: 'stod-samdrattur', nafn: 'Vöðvasamdráttur', x: 'Frá taugaboði að togi: sarkómerinn, mýósín, kalk og ATP', hluti: ['v_upphandleggur'], leit: 'sarkómer aktín mýósín taugavöðvamót asetýlkólín kippur stífkrampi líkstirðnun bótox kúrare' },
