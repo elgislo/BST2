@@ -207,6 +207,8 @@ export const ORD: Ord[] = [
   o('Gu 819, 820', 'Lípóprótínlípasi', 'lipoprotein lipase', 'Ensím á æðaþelinu sem klýfur fituna í kýlómíkrónum og VLDL.', 'fitan', 'lifur'),
   o('Gu 846', 'Leptín', 'leptin', 'Hormón úr fituvef sem segir undirstúkunni hve mikill forðinn er.', 'fitan', 'undirstuka'),
   o('Al 462, 463', 'Brún fita', 'brown adipose tissue', 'Fituvefur með mörgum hvatberum sem breytir orku beint í hita.', 'fitan', 'lifur'),
+  o('99, 100', 'Fráseytinn svitakirtill', 'eccrine sweat gland', 'Algengasta gerð svitakirtla. Opnast beint út á húðina og kælir líkamann.', 'utkirtlar'),
+  o('100', 'Toppseytinn svitakirtill', 'apocrine sweat gland', 'Svitakirtill sem opnast í hársekk, mest í handarkrikum og nára, og vaknar við kynþroska.', 'utkirtlar'),
   o('Gu 1016', 'Vöðvaþekjufruma', 'myoepithelial cell', 'Fruma utan um kirtilblöðru sem dregst saman og kreistir innihaldið út.', 'brjostid', 'munnvatn'),
   o('Gu 1014', 'Broddur', 'colostrum', 'Fyrsta mjólkin eftir fæðingu með næstum engri fitu.', 'brjostid', 'heiladingull'),
   o('Gr 107', 'Mænutagl', 'cauda equina', 'Taugarætur sem hanga niður úr enda mænunnar.', 'maena', 'maena'),

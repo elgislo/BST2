@@ -165,6 +165,8 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 775, 776', 'Gangurinn tekur **natríum** og **klóríð** til baka. Við **hratt rennsli** verður meira salt eftir.'),
     p('Gr 912, 933, 1104', '**IX** örvar vangakirtil. **VII** örvar tárakirtil og kirtlana í munnbotninum en liggur líka **í gegnum** vangakirtilinn.'),
     p('Gr 932', 'Tárin fara um **lacrimal canaliculi**, **tárapoka** og **táragöng** niður í **nefhol**.'),
+    p('Gu 870, 871', '**Svitakirtlar** fá boð frá **driftaugum** sem losa **asetýlkólín**. Gangurinn tekur salt til baka og **aldósterón** eykur það.'),
+    p('99, 100', '**Fráseytnir** svitakirtlar kæla. **Toppseytnir** opnast í **hársekk** og **bakteríur** búa til lyktina.'),
     p('Ro 131, 132', '**Heilkenni Sjögrens**: eitilfrumur eyða tára- og munnvatnskirtlum. Augu og munnur **þorna**.'),
   ], ru: p('Gr 912, 1104', '**Andlitstaugin** fer í gegnum vangakirtilinn en **örvar hann ekki**. Það gerir tungu- og koktaugin.') },
   { k: 'maena', kj: 'Mænan flytur boð á milli heila og líkama og svarar sumum sjálf. Hver taug á sitt húðsvæði og sína vöðva, svo einkennin sýna hvar skaðinn er.', p: [

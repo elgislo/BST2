@@ -14,4 +14,8 @@ export default [
   w('Heilkenni Sjögrens', 'heilkenni sjögrens', 'Sjálfsofnæmissjúkdómur þar sem ónæmiskerfið eyðir munnvatns- og tárakirtlum. Munnur og augu þorna.', 'Ro 131, 132'),
   w('Pílókarpín', 'pílókarpín:hk', 'Lyf sem virkjar múskarínviðtaka. Það getur aukið munnvatn og tár.', 'RD 166'),
   w('Hettusótt', 'hettusótt, hettusóttar, hettusóttin, hettusóttina, hettusóttinni', 'Veirusýking þar sem munnvatnskirtlar bólgna, mest vangakirtlarnir.', 'Ro 555'),
+  w('Fráseytinn svitakirtill', 'fráseytnu kirtlarnir, fráseytnu kirtlanna, fráseytnir, fráseytnu svitakirtlarnir', 'Algengari gerð svitakirtla (eccrine). Þeir opnast beint út á húðina og kæla líkamann.', '99, 100'),
+  w('Toppseytinn svitakirtill', 'toppseytnu kirtlarnir, toppseytnu kirtlunum, toppseytnir, toppseytnu svitakirtlarnir', 'Svitakirtill (apocrine) sem opnast í hársekk, mest í handarkrikum og nára. Hann byrjar að starfa við kynþroska.', '100'),
+  w('Atrópín', 'atrópín:hk', 'Efni sem sest á múskarínviðtaka og lokar fyrir asetýlkólín. Húð, munnur og augu þorna.', 'RD 184; GG 229, 230'),
+  w('Kjarnahiti', 'kjarnahit:ki', 'Hitinn djúpt inni í líkamanum. Honum er haldið nærri 37 °C þótt húðin kólni eða hitni.', 'Gu 867, 872'),
 ]
