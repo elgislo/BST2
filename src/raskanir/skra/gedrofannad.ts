@@ -4,7 +4,7 @@ import { pt, stad } from '../stadir'
 
 const LYKILL: Lykill = [['#ff6a7a', 'Geðrof'], ['#6fb8ff', 'Skap'], ['#ffd24a', 'Dópamín']]
 export const gedrofannad: Roskun = {
-  id: 'gedrofannad', n: 'Skammvinnt geðrof og skyldar raskanir', flokkur: 'gedrof', lina: 'Geðrof er einkenni og tíminn segir til um röskunina', litur: '#ff9a8a', leit: 'geðrof brátt geðrof geðhvarfaklofi schizoaffective ranghugmyndaröskun delusional disorder psychosis vímuefnageðrof svefnleysi ofskynjanir', hjalp: 'bradagedi', tenglar: [['Geðklofi', '#/raskanir/gedklofi'], ['Geðhvörf', '#/raskanir/gedhvorf'], ['Vímuefni', '#/vimuefni']],
+  id: 'gedrofannad', n: 'Skammvinnt geðrof og skyldar raskanir', flokkur: 'gedrof', lina: 'Geðrof er einkenni og tíminn segir til um röskunina', litur: '#ff9a8a', leit: 'geðrof brátt geðrof geðhvarfaklofi schizoaffective ranghugmyndaröskun delusional disorder psychosis vímuefnageðrof svefnleysi ofskynjanir', hjalp: 'bradagedi', tenglar: [['Geðrof af völdum efna', '#/raskanir/efnagedrof'], ['Geðklofi', '#/raskanir/gedklofi'], ['Geðhvörf', '#/raskanir/gedhvorf'], ['Vímuefni', '#/vimuefni']],
   hvar: {
     h: 'Margar leiðir að sama ástandi', x: 'Vímuefni, svefnleysi, áfall og margar raskanir geta kallað fram geðrof. Smelltu á stað.', b: 'Me 634; GG 419, 420', r: ['rask_grf_umbr', 'rask_grf_svefn'],
     stadir: [
