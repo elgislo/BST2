@@ -333,4 +333,10 @@ export default [
   w('Hjáveituaðgerð', 'hjáveituaðgerð, hjáveituaðgerðar, hjáveituaðgerðin, hjáveituaðgerðina, hjáveituaðgerðinni, hjáveita, hjáveitu', 'Æð er saumuð við slagæð ofan og neðan við stíflu svo blóðið komist fram hjá henni.', 'Gr 202, 529'),
   w('Drep', 'drep, drepi, drepinu', 'Vefur sem hefur dáið, til dæmis af því að blóðið barst ekki þangað.', 'Ro 9, 10'),
   w('PDE3', 'PDE3', 'Ensím sem brýtur niður boðefnið cAMP inni í frumum, meðal annars í blóðflögum og æðavegg.', 'GG 765'),
+  w('Hepsidín', 'hepsidín:hk', 'Hormón úr lifrinni sem stýrir járni. Það lokar ferróportíni svo minna járn kemst út í blóðið.', 'Ro 420; GG 1079'),
+  w('Ferróportín', 'ferróportín:hk', 'Hlið í himnu þarmafrumna og átfrumna. Járn kemst aðeins út í blóðið um það.', 'Ro 420; GG 1079'),
+  w('Transferrín', 'transferrín:hk', 'Prótein sem flytur járn í blóði. Hver sameind tekur tvær járnjónir.', '337; GG 1077'),
+  w('Transferrínmettun', 'transferrínmettun, transferrínmettunin, transferrínmettunar', 'Hversu stór hluti af sætunum á transferríni er með járn. Venjulega er það um þriðjungur.', 'Ro 420', ['jo_yfirlit']),
+  w('HFE-gen', 'HFE-gen, HFE-genið, HFE-geni, HFE-geninu, HFE-gens, HFE-genin', 'Gen á litningi 6. Prótein þess hjálpar lifrinni að finna hversu mikið járn er til. Það þarf tvö gölluð eintök, eitt frá hvoru foreldri.', 'Ro 629'),
+  w('Hvarfgjörn sameind', 'hvarfgjarnar sameindir, hvarfgjörnum sameindum', 'Sameind sem stelur rafeindum frá öðrum og skemmir þær. Járn hjálpar til við að mynda þær.', 'Ro 14, 630'),
 ]

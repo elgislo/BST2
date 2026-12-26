@@ -17,11 +17,12 @@ float skil=1.-smoothstep(.02,.15,d2-d1),su=vs(vO*3.2),ko=vs(vO*22.);
 diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.5,.31,.07),vec3(.62,.42,.12),ko),kF*(.55+.4*su));
 diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.06,.04),kB*smoothstep(.45,.75,vs(vO*4.6+3.))*.75);
 diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.26,.1,.04),vec3(.36,.15,.05),su),clamp(kO,0.,1.)*.7);
-diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.42,.32),skil*clamp(kO,0.,1.)*.75);`
-/** Lifrin öll. kF er fita, kB bólga og kO örvefur. Hnúðótta lögunin er fyrsta formið í morphTargetInfluences. */
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.42,.32),skil*clamp(kO,0.,1.)*.75);
+diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.05,.014,.004),vec3(.1,.032,.008),ko),clamp(kJ,0.,1.)*(.74+.2*su)*(1.-.6*skil*clamp(kO,0.,1.)));`
+/** Lifrin öll. kF er fita, kB bólga, kO örvefur og kJ járn. Hnúðótta lögunin er fyrsta formið í morphTargetInfluences. */
 export function useLifur() {
   const n = useNet('lifrin').lifrin
-  const { e, u } = useBodefni({ a: '#8e3428', b: '#581c18', tid: 2.4, hryf: 0.006, gljai: 0.7 }, 'skorpa', GLSL, { kF: 0, kB: 0, kO: 0 })
+  const { e, u } = useBodefni({ a: '#8e3428', b: '#581c18', tid: 2.4, hryf: 0.006, gljai: 0.7 }, 'skorpa', GLSL, { kF: 0, kB: 0, kO: 0, kJ: 0 })
   /** Hnúðótt lögun lifrarinnar er geymd sem annað form svo hægt sé að breyta á milli. */
   const g = useMemo(() => {
     const q = new THREE.BufferGeometry(), P = n.attributes.position, N = n.attributes.normal, U = new Float32Array(P.count * 3); for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), h = 0.15 * mjuk(0, 0.36, hnutur(x, y, z)) - 0.09; U[i * 3] = x + N.getX(i) * h; U[i * 3 + 1] = y + N.getY(i) * h; U[i * 3 + 2] = z + N.getZ(i) * h }
