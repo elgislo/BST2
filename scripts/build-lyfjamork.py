@@ -1031,3 +1031,9 @@ if vill('sakubitril'):
 if vill('rivaroxaban'):
     # Storkuþáttur Xa úr mönnum með rívaroxabani (RIV) í virka setinu, 2W26. Báðar keðjur, þung (A) og létt (B).
     gera('rivaroxaban', [a for a in lesa('2W26.cif') if a[5] or a[1] == 'RIV'], lambda a: a[1] == 'RIV', himna=False, fram=0.4, skali=1.15, auka=-40)
+if vill('tikagrelor'):
+    # P2Y12-viðtaki úr mönnum, 4NTJ, með hemlinum AZD1283 (AZJ) í sætinu við hliðina á ADP-blettinum. Tíkagrelor sjálft hefur ekki verið leyst með viðtakanum. Legan í himnu kemur beint úr OPM.
+    A = [a for a in upp(lesa('opm_4ntj.pdb')) if a[2] == 'A' and (a[5] or a[1] == 'AZJ')]; gera('tikagrelor', A, lambda a: a[1] == 'AZJ', fram=0.4, auka=-30)
+if vill('ent1'):
+    # ENT1 úr mönnum, 6OB7, með dílazepi (8DZ) í gangveginum. Aðeins yfirborðið er notað í senunni; sameindin sjálf er ekki sýnd.
+    A = [a for a in upp(lesa('opm_6ob7.pdb')) if a[2] == 'A' and (a[5] or a[1] == '8DZ')]; gera('ent1', A, lambda a: a[1] == '8DZ', fram=0.4, auka=0)

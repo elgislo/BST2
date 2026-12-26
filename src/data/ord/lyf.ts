@@ -241,4 +241,7 @@ export default [
   w('Vasarnir S1 og S4', 'S1, S4', 'Tvær holur hlið við hlið í hvarfstöð storkuþáttar Xa. Próþrombínið festist í þeim, og lyf sem fylla þær loka stöðinni.', undefined, ['rivbygg', 'rivs1s4']),
   w('Klórþíófen', 'klórþíófen:hk', 'Hringur með brennisteini og klóri á öðrum enda rívaroxabans. Hann er sá hluti sem sest dýpst í hvarfstöðina.', undefined, ['rivbygg']),
   w('Lungnablóðrek', 'lungnablóðrek:hk', 'Blóðtappi sem hefur losnað og stíflað æð í lunga. Þá fær hluti lungans ekki blóð og fólk mæðist snögglega.', '344'),
+  w('ENT1', 'ENT1', 'Ferja í frumuhimnu sem dregur adenósín inn í frumur, meðal annars rauð blóðkorn, og heldur magninu utan þeirra lágu.', undefined, ['tikent1', 'tikyfir']),
+  w('Mæði', 'mæði, mæðinni, mæðina, mæðinnar', 'Tilfinning um að loftið nægi ekki og að öndun kosti áreynslu.', 'Gu 258, 261'),
+  w('Brátt kransæðaheilkenni', 'brátt kransæðaheilkenni, bráðu kransæðaheilkenni, bráðs kransæðaheilkennis, bráð kransæðaheilkenni', 'Samheiti yfir hjartadrep og hvikula hjartaöng, þegar skella í kransæð hefur rofnað og blóðflögur safnast á sárið.', 'GG 754; RD 330'),
 ]
