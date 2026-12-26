@@ -60,7 +60,7 @@ const HOLF: [number, number][][] = Array.from({ length: DYPT + 1 }, (_, d) => Ar
   /* Ferningurinn er sveigður í skífu svo klasinn verði ávalur. */
   const u = x / 2.3, z = y / 1.8; return [2.35 * u * Math.sqrt(1 - (z * z) / 2), 1.95 * z * Math.sqrt(1 - (u * u) / 2)]
 }))
-export function Breytingin({ v }: Senueigindi) {
+export function Breytingin({ v, merki }: Senueigindi & { merki?: string }) {
   const t0 = useTimi(v), litur = useMemo(() => [new THREE.Color('#c8a8b8'), new THREE.Color(VIN)], []), stig = v ? 5 : 2, val = v ? 21 : 2
   const G = () => Math.min(DYPT, Math.max(0, (t0.current - 0.5) / 0.95)), breytt = (i: number) => (i >> (DYPT - stig)) === val
   return <Rammi y={0.35} snu={[0.06, -0.12, 0]}>
@@ -68,7 +68,7 @@ export function Breytingin({ v }: Senueigindi) {
       const q = G(), d = Math.min(DYPT - 1, Math.floor(q)), f = S(q - d, 0.25, 0.9), a = HOLF[d][i], b = HOLF[d + 1][i], r0 = 1.25 * Math.pow(0.735, d), r1 = 1.25 * Math.pow(0.735, d + 1)
       o.position.set(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 0.12 * Math.sin(i * 2.1) * (q / DYPT)); o.rotation.set(0.2 * Math.sin(t * 0.6 + i), 0.3 * Math.sin(t * 0.5 + i * 2), 0); o.scale.setScalar((r0 + (r1 - r0) * f) * (1 + 0.015 * Math.sin(t * 2 + i)))
     }}><primitive object={FRUMA} attach="geometry" /></Agnir>
-    <Merki key={v} position={[0, -2.75, 0]} texti={v ? 'Seint: fáar frumur breytast' : 'Snemma: margar frumur breytast'} flokkur="fremst" />
+    <Merki key={v} position={[0, -2.75, 0]} texti={merki ?? (v ? 'Seint: fáar frumur breytast' : 'Snemma: margar frumur breytast')} flokkur="fremst" />
   </Rammi>
 }
 
