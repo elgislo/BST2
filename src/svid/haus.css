@@ -25,3 +25,14 @@
   .botn:has(> :is(.thrystirit, .dagarit, .einkennatafla, .gerdatimi, .samtafla, .ofnkedja)) { padding-bottom: 76px; }
 }
 @media (min-width: 761px) { .leiksvid:has(:is(.ofnkedja, .dagarit)) .blad { bottom: calc(var(--botn) + 10px); } }
+/* Örvarnar sitt hvorum megin við Efni. Í síma víkur orðið Efni og heiti síðunnar stendur undir heiti kaflans, sjá ORVAR_I_SIMA í Haus.tsx. */
+.efnistakki em { font-style: normal; }
+.efnisval.orvar { display: flex; } .leiksvid .topp .efnisval.orvar > button { border-radius: 0; }
+.leiksvid .topp .efnisval.orvar > button:first-of-type { border-radius: 999px 0 0 999px; } .leiksvid .topp .efnisval.orvar > button:last-of-type { border-radius: 0 999px 999px 0; } .leiksvid .topp .efnisval.orvar > .efnistakki { border-width: 1px 0; }
+.leiksvid .topp .e-or { display: grid; place-items: center; width: 46px; padding: 0; } .leiksvid .topp .e-or:disabled { opacity: 1; cursor: default; } .e-or:disabled svg { opacity: .28; }
+.efnistakki .e-heiti { display: grid; max-width: 240px; text-align: left; } .efnistakki .e-heiti { white-space: nowrap; overflow: hidden; } .e-heiti i { height: 0; overflow: hidden; visibility: hidden; font-style: normal; } .e-heiti i::before { content: attr(data-t); }
+.topp h1 small { display: block; overflow: hidden; font: 500 13px/1.2 var(--titill); letter-spacing: 0; color: #fbe3dc; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 760px) {
+  .leiksvid.s-ny:not(.heimili) .t-orvar h1 { font-size: clamp(16px, 4.7vw, 20px); overflow: hidden; } .leiksvid.s-ny:not(.heimili) .t-orvar h1.langt { font-size: clamp(14px, 4vw, 18px); }
+  .leiksvid.s-ny:not(.heimili) .topp .e-or { width: 38px; } .leiksvid.s-ny:not(.heimili) .topp .orvar .efnistakki { width: 32px; padding: 0; justify-content: center; } .orvar .efnistakki em { display: none; }
+}

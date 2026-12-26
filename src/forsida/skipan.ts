@@ -1,30 +1,31 @@
 import { KAFLAR, SLOD_LIFFAERIS, SLOD_SVAEDIS, STODKAFLAR, type Kaflaheiti } from '../heim/kaflar'
 
-/** Fliparnir sex efst á forsíðunni. Nöfn og lýsingar kafla koma úr heim/kaflar.ts, hér er aðeins sagt hvar þeir eiga heima.
+/** Fliparnir fimm efst á forsíðunni. Nöfn og lýsingar kafla koma úr heim/kaflar.ts, hér er aðeins sagt hvar þeir eiga heima.
  *
  * AÐ BÆTA VIÐ
  * - Nýr kafli: skrá hann í kaflar.ts og setja slóðina í réttan hóp hér. Ef það gleymist lendir hann hjá systkinum sínum úr sama hópi í kaflar.ts.
  * - Nýr lokaður flokkur í Líffærum: ein lína með Kerfi, þ.e. líffærunum sem eiga að sjást og rammanum sem myndavélin fer í.
+ * - Kafli í Líffærum sem þarf ekki eigin mynd, eins og Húðin: hópur með einum kafla og engu Kerfi. Hann opnast beint úr listanum.
  * - Stoðkerfið raðast sjálft eftir STODKAFLAR.
  * - Nýtt líffæri í Kroppur.tsx: ein lína í SLOD_LIFFAERIS í kaflar.ts.
  * - Líffæri úr öðru líkani, eins og lungun: ein lína í AUKA hér fyrir neðan. */
-export type FlokkurId = 'grunnurinn' | 'frumur' | 'hudin' | 'taugakerfi' | 'liffaeri' | 'stodkerfi'
+export type FlokkurId = 'grunnurinn' | 'frumur' | 'taugakerfi' | 'liffaeri' | 'stodkerfi'
 /** Lokaður flokkur í listanum. Þegar hann er opinn sýnir líkaminn aðeins líffæri hans og myndavélin fer þangað. */
 export interface Kerfi { id: string; /** Líffærin: nöfn úr Kroppur eða LIFFAERI, sjá Kerfamynd.tsx. */ lif: string[]; /** Karl eða kona, þegar líffærin eru ekki þau sömu. */ karl?: string[]; aedar?: boolean; /** Miðja, hæð og breidd þess sem á að sjást, í hnitum líkansins. Tómt sýnir allan líkamann. */ rammi?: [number, number, number] }
-interface Lysing { id: FlokkurId; nafn: string; /** Styttra heiti á flipann í síma svo allir komist fyrir í einni línu. */ stutt?: string; heiti: string; x: string; hopar: [string, string[], Kerfi?][] }
+interface Lysing { id: FlokkurId; nafn: string; heiti: string; x: string; hopar: [string, string[], Kerfi?][] }
 const LYSING: Lysing[] = [
   // Grunnurinn er síða númer eitt, á undan frumunni.
-  { id: 'grunnurinn', nafn: 'Grunnurinn', stutt: 'Grunnur', heiti: 'Grunnurinn og jafnvægið', x: 'Byrjaðu hér: áttir, líkamshol, jafnvægi og nöfnin á líffærunum', hopar: [['Byrjaðu hér', ['grunnur', 'jafnvaegi', 'liffaerin']]] },
+  { id: 'grunnurinn', nafn: 'Grunnurinn', heiti: 'Grunnurinn og jafnvægið', x: 'Byrjaðu hér: áttir, líkamshol, jafnvægi og nöfnin á líffærunum', hopar: [['Byrjaðu hér', ['grunnur', 'jafnvaegi', 'liffaerin']]] },
   { id: 'frumur', nafn: 'Fruman', heiti: 'Fruman og vefirnir', x: 'Smæsti hluti líkamans: frumur, himnur, skipting og vefir', hopar: [
     ['Inni í frumunni', ['fruman', 'himna']],
     ['Skipting og vefir', ['frumuskipting', 'vefir']],
   ] },
-  { id: 'hudin', nafn: 'Húðin', heiti: 'Húðin', x: 'Stærsta líffærið: lögin, kirtlarnir, sól og sár', hopar: [['Húðin', ['hudin']]] },
   { id: 'taugakerfi', nafn: 'Heilinn', heiti: 'Heilinn og taugakerfið', x: 'Stjórnstöðin: heili, mæna, taugar og skynfæri', hopar: [
     ['Heili og taugar', ['heilinn', 'heili', 'taugar', 'maena']],
     ['Skynfæri', ['auga', 'eyra']],
   ] },
-  { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [
+  { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Húð, hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [
+    ['Húðin', ['hudin']],
     ['Hjarta og blóð', ['hjarta', 'blodras', 'blodid'], { id: 'hjarta-og-blod', lif: ['hjarta', 'beinmergur'], aedar: true }],
     ['Öndun', ['nef', 'rodd', 'ondun'], { id: 'ondunarfaeri', lif: ['nef', 'barkakyli', 'lungu', 'berkjur', 'thind'], rammi: [4.1, 5.8, 2.6] }],
     ['Melting', ['munnur', 'melting', 'magi', 'tharmar', 'botnlangi', 'bris'], { id: 'meltingarfaeri', lif: ['munnvatn', 'tunga', 'tennur', 'velinda', 'magi', 'lifur', 'gallbladra', 'bris', 'smatharmar', 'ristill', 'botnlangi'], rammi: [2.7, 7.6, 2.6] }],
@@ -51,7 +52,7 @@ export const AUKA: Auka[] = [
 ]
 
 export interface Hopur { /** Aftasti hluti slóðarinnar, t.d. #/liffaeri/meltingarfaeri. Tómt ef hópurinn lokast ekki. */ id?: string; nafn: string; k: Kaflaheiti[]; kerfi?: Kerfi }
-export interface Flokkur { id: FlokkurId; nafn: string; stutt?: string; heiti: string; x: string; hopar: Hopur[]; fjoldi: number }
+export interface Flokkur { id: FlokkurId; nafn: string; heiti: string; x: string; hopar: Hopur[]; fjoldi: number }
 const ALLT = new Map(KAFLAR.flatMap((h) => h.k).map((k) => [k.slod, k])), SER = new Set([PROF, ...BANKI.flat().map(([s]) => s)])
 
 /** Raðar köflum í flokka. Enginn kafli getur týnst. */
@@ -68,7 +69,7 @@ function rada(): Flokkur[] {
   }
   return LYSING.map((l, i) => {
     const u = l.id === 'stodkerfi' ? STODKAFLAR.map((h) => ({ id: einfalt(h.hopur), nafn: h.hopur, k: h.k })) : hopar[i].map((h) => ({ id: h.kerfi?.id, kerfi: h.kerfi, nafn: h.nafn, k: h.s.map((s) => ALLT.get(s)!) }))
-    return { id: l.id, nafn: l.nafn, stutt: l.stutt, heiti: l.heiti, x: l.x, hopar: u, fjoldi: u.reduce((n, h) => n + h.k.length, 0) }
+    return { id: l.id, nafn: l.nafn, heiti: l.heiti, x: l.x, hopar: u, fjoldi: u.reduce((n, h) => n + h.k.length, 0) }
   })
 }
 export const einfalt = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/þ/g, 'th').replace(/ð/g, 'd').replace(/æ/g, 'ae')
@@ -81,7 +82,7 @@ export const flokkurKafla = (slod: string) => FLOKKUR_KAFLA.get(slod)
 /** Lokaði flokkurinn sem slóðin á við: heiti hans sjálfs, kafli í honum eða líffæri sem sést í honum. */
 export const hopurFyrir = (f: Flokkur | undefined, u?: string) => (u ? f?.hopar.find((h) => h.id && h.id === u) ?? f?.hopar.find((h) => h.id && h.k.some((k) => k.slod === u)) ?? f?.hopar.find((h) => h.kerfi?.lif.includes(u)) : undefined)
 /** Staðurinn á forsíðunni sem kafli opnast úr þegar notandinn kom ekki þaðan sjálfur. */
-export const heimaKafla = (s: string) => { const f = FLOKKAR.find((x) => x.id === flokkurKafla(s)); return !f || f.id === s ? '' : hopurFyrir(f, s) ? `${f.id}/${s}` : f.id }
+export const heimaKafla = (s: string) => { const f = FLOKKAR.find((x) => x.id === flokkurKafla(s)); return !f ? '' : hopurFyrir(f, s) ? `${f.id}/${s}` : f.id }
 /** Heiti staðar á forsíðunni eftir slóð, fyrir til-baka-takkann. Beri kaflinn sama nafn stendur heiti flokksins, annars virðist takkinn fara á sama stað. */
 export const heitiStadar = (slod: string, kafli?: string) => { const [a, b] = slod.split('/'), f = FLOKKAR.find((x) => x.id === a), n = hopurFyrir(f, b)?.nafn ?? f?.nafn ?? 'Líkaminn'; return n === kafli ? f?.heiti ?? 'Líkaminn' : n }
 
