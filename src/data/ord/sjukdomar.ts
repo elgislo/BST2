@@ -143,7 +143,7 @@ export default [
   w('Tára', 'tára, táru, táran, táruna, tárunni, tárunnar', 'Þunn og glær himna sem klæðir augnlokin að innan og hvítuna að framan.', 'Gr 929–930; 286'),
   w('Adenóveira', 'adenóveira, adenóveiru, adenóveirur, adenóveirum, adenóveiran, adenóveirurnar', 'Veira sem er algengasta orsök tárubólgu af völdum veira. Hún berst auðveldlega með höndum.', undefined, ['tar_born']),
   w('Sveppaþráður', 'sveppaþráður, sveppaþráð, sveppaþræði, sveppaþráðar, sveppaþræðir, sveppaþráðum, sveppaþráða', 'Langur þráður úr sveppafrumum. Hann greinist og leysir upp næringu í kringum sig.', undefined, ['fot_flokk']),
-  w('Gró', 'gró, gróin, gróum, gróunum', 'Harðgerð sveppafruma sem getur beðið lengi og spírað þegar aðstæður eru góðar.', undefined, ['fot_flokk', 'fot_hysill']),
+  w('Gró', 'gró, gróin, gróum, gróunum', 'Harðgert dvalarform sumra sveppa og baktería. Það getur beðið lengi og vaknað þegar aðstæður eru góðar.', undefined, ['fot_flokk', 'fot_hysill', 'stk_lancet']),
   w('Netjubólga', 'netjubólga, netjubólgu, netjubólgan, netjubólguna, netjubólgunni', 'Bráð bakteríusýking í húð. Hún þarf meðferð.', undefined, ['fot_netjubolga']),
   w('Coxsackie-veira', 'coxsackie-veira, coxsackie-veiru, coxsackie-veirur, coxsackie-veirum', 'Veira af gerð A eða B sem er þekkt fyrir að geta sýkt hjartavöðvann.', 'Ro 401'),
   w('Segulómun', 'segulómun, segulómunin, segulómunar', 'Myndataka með sterku segulsviði í stað röntgengeisla. Hún sýnir mjúka vefi vel.', 'Gr 8'),
@@ -339,4 +339,7 @@ export default [
   w('Transferrínmettun', 'transferrínmettun, transferrínmettunin, transferrínmettunar', 'Hversu stór hluti af sætunum á transferríni er með járn. Venjulega er það um þriðjungur.', 'Ro 420', ['jo_yfirlit']),
   w('HFE-gen', 'HFE-gen, HFE-genið, HFE-geni, HFE-geninu, HFE-gens, HFE-genin', 'Gen á litningi 6. Prótein þess hjálpar lifrinni að finna hversu mikið járn er til. Það þarf tvö gölluð eintök, eitt frá hvoru foreldri.', 'Ro 629'),
   w('Hvarfgjörn sameind', 'hvarfgjarnar sameindir, hvarfgjörnum sameindum', 'Sameind sem stelur rafeindum frá öðrum og skemmir þær. Járn hjálpar til við að mynda þær.', 'Ro 14, 630'),
+  w('Synaptobrevin', 'synaptobrevin:hk', 'Prótein utan á blöðrum í taugaenda. Það dregur blöðruna að himnunni svo boðefnið losni.', 'Me 94; GG 184'),
+  w('Hömlunarfruma', 'hömlunarfrum:va', 'Taugafruma sem dregur úr boðum annarra taugafrumna, oftast með glýsíni eða GABA.', '234; Gu 656'),
+  w('Ginklofi', 'ginklof:ki', 'Gamalt heiti á stífkrampa nýbura. Bakterían kemst oftast í naflastúfinn.', undefined, ['stk_eyjar']),
 ]

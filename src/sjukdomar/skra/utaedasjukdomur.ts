@@ -54,7 +54,6 @@ export const utaedasjukdomur: Sjukdomur = {
     { id: 'belgur', n: 'Belgur og stoðnet', hlekkur: 1, an: 2, med: 7, h: 'Æðin þanin út innan frá', x: 'Belgur er þræddur að þrengslunum og blásinn upp. Stoðnetið heldur æðinni svo opinni. Hún getur þrengst aftur þegar vöðvafrumur vaxa inn í netið.', b: 'Gr 529; Ro 362', r: ['pad_opna'] },
     { id: 'hjaveita', n: 'Hjáveituaðgerð', hlekkur: 1, an: 4, med: 8, h: 'Ný leið fram hjá', x: 'Bláæð úr fætinum er oftast saumuð við slagæðina ofan og neðan við stífluna. Í einni stórri rannsókn misstu færri fót eða þurftu nýja aðgerð eftir hana en eftir belg, en í annarri kom belgurinn betur út.', b: 'Gr 529, 603', r: ['pad_best', 'pad_basil'], vissa: 'ovist' },
   ],
-  hjalp: 'bradagedi',
   tenglar: [['Æðakölkun og hjartaáfall', '#/sjukdomar/aedakolkun'], ['Sykursýki 2', '#/sjukdomar/sykursyki2']],
   spurn: [
     { q: 'Hvers vegna kemur verkurinn við göngu en ekki í hvíld?', o: ['Vöðvinn þarf þá meira súrefni en þröng æðin flytur', 'Þrengslin hverfa í hvíld', 'Bláæðarnar lokast við göngu', 'Taugin klemmist í hverju skrefi'], x: 'Í hvíld dugar blóðið. Í göngu margfaldast þörfin.', b: 'GG 764; Gu 243' },

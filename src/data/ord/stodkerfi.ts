@@ -190,7 +190,7 @@ export default [
   w('Iktsýki', 'iktsýki', 'Sjálfsofnæmissjúkdómur þar sem ónæmiskerfið ræðst á liðina. Þeir bólgna og skemmast með tímanum.', 'Ro 784, 785'),
   w('Slitgigt', 'slitgigt, slitgigtar, slitgigtin, slitgigtina, slitgigtinni, slitgigtarinnar', 'Sjúkdómur þar sem brjóskið í liðnum eyðist smám saman og beinið undir breytist.', 'Ro 782'),
   w('Lambert-Eaton heilkenni', 'Lambert-Eaton heilkenni, Lambert-Eaton', 'Mótefni ráðast á kalsíumgöng í taugaendum. Of lítið boðefni losnar og vöðvarnir verða máttlitlir.', 'Ro 801'),
-  w('Stífkrampi', 'stífkramp:ki', 'Samfelldur samdráttur þegar boðin koma svo þétt að vöðvinn nær ekki að slaka á milli. Sýkingin stífkrampi er annað.', 'Gu 80'),
+  w('Stífkrampi', 'stífkramp:ki', 'Samfelldur samdráttur þegar boðin koma svo þétt að vöðvinn slakar ekki á á milli. Líka sýking þar sem eitur úr bakteríu veldur slíkum krömpum.', 'Gu 80; RD 497'),
   w('Þéttikorn', 'þéttikorn, þéttikornum, þéttikorna, þéttikornin, þéttikornunum', 'Prótínkorn í sléttum vöðvafrumum. Aktínþræðir festast í þau, líkt og í Z-línur í öðrum vöðvum.', 'Gu 92'),
   w('Jónir', 'jónir, jónirnar, jónum, jónunum, jóna, jónanna', 'Hlaðnar agnir, til dæmis natríum, kalíum og kalsíum. Boð í taugum og vöðvum byggjast á flutningi þeirra.', 'Gu 57'),
   w('Ca²⁺', 'Ca²⁺', 'Kalsíumjón. Í vöðvafrumu kveikir hún á samdrættinum. Í taugaenda lætur hún boðefnið losna.', 'Gu 74, 83'),
