@@ -1,0 +1,15 @@
+import { g } from '../gerd'
+
+export default [
+  g('rask_kof_yfir', 'Juliano, L. M., & Griffiths, R. R. (2004). A critical review of caffeine withdrawal: empirical validation of symptoms and signs, incidence, severity, and associated features. Psychopharmacology, 176(1), 1–29.', '10.1007/s00213-004-2000-x'),
+  g('rask_kof_blodfl', 'Sigmon, S. C., Herning, R. I., Better, W., o.fl. (2009). Caffeine withdrawal, acute effects, tolerance, and absence of net beneficial effects of chronic administration: cerebral blood flow velocity, quantitative EEG, and subjective effects. Psychopharmacology, 204(4), 573–585.', '10.1007/s00213-009-1489-4'),
+  g('rask_kof_saeti', 'Elmenhorst, D., Meyer, P. T., Matusch, A., o.fl. (2012). Caffeine Occupancy of Human Cerebral A1 Adenosine Receptors: In Vivo Quantification with 18F-CPFPX and PET. Journal of Nuclear Medicine, 53(11), 1723–1729.', '10.2967/jnumed.112.105114'),
+  g('rask_kof_aedar', 'Addicott, M. A., Yang, L. L., Peiffer, A. M., o.fl. (2009). The effect of daily caffeine use on cerebral blood flow: How much caffeine can we tolerate? Human Brain Mapping, 30(10), 3102–3114.', '10.1002/hbm.20732'),
+  g('rask_kof_skerpa', 'James, J. E., & Rogers, P. J. (2005). Effects of caffeine on performance and mood: withdrawal reversal is the most plausible explanation. Psychopharmacology, 182(1), 1–8.', '10.1007/s00213-005-0084-6'),
+  g('rask_kof_roskun', 'Meredith, S. E., Juliano, L. M., Hughes, J. R., & Griffiths, R. R. (2013). Caffeine Use Disorder: A Comprehensive Review and Research Agenda. Journal of Caffeine Research, 3(3), 114–130.', '10.1089/jcr.2013.0016'),
+  g('rask_kof_blind', 'Silverman, K., Evans, S. M., Strain, E. C., & Griffiths, R. R. (1992). Withdrawal Syndrome after the Double-Blind Cessation of Caffeine Consumption. New England Journal of Medicine, 327(16), 1109–1114.', '10.1056/nejm199210153271601'),
+  g('rask_kof_smam', 'Dews, P. B., Curtis, G. L., Hanford, K. J., & O’Brien, C. P. (1999). The Frequency of Caffeine Withdrawal in a Population‐Based Survey and in a Controlled, Blinded Pilot Experiment. The Journal of Clinical Pharmacology, 39(12), 1221–1232.', '10.1177/00912709922012024'),
+  g('rask_kof_medferd', 'Evatt, D. P., Juliano, L. M., & Griffiths, R. R. (2016). A brief manualized treatment for problematic caffeine use: A randomized control trial. Journal of Consulting and Clinical Psychology, 84(2), 113–121.', '10.1037/ccp0000064'),
+  g('rask_kof_svefn', 'Elmenhorst, D., Elmenhorst, E.-M., Hennecke, E., o.fl. (2017). Recovery sleep after extended wakefulness restores elevated A1 adenosine receptor availability in the human brain. Proceedings of the National Academy of Sciences, 114(16), 4243–4248.', '10.1073/pnas.1614677114'),
+  g('rask_kof_syfja', 'Rogers, P. J., Hohoff, C., Heatherley, S. V., o.fl. (2010). Association of the Anxiogenic and Alerting Effects of Caffeine with ADORA2A and ADORA1 Polymorphisms and Habitual Level of Caffeine Consumption. Neuropsychopharmacology, 35(9), 1973–1983.', '10.1038/npp.2010.71'),
+]
