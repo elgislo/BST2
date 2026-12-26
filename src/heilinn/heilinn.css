@@ -32,3 +32,11 @@
 /* Sjálfstýringarferillinn í Blóðflæðinu */
 .flaedirit { display: block; width: 100%; margin: 2px 0 6px; overflow: visible; color: rgba(255, 225, 215, .55); }
 .flaedirit text { fill: rgba(255, 225, 215, .62); font: 600 9px var(--titill); }
+
+/* Prófin þrjú í Málstoli */
+.profrod { display: grid; gap: 6px; margin: 8px 0 4px; }
+.profrod-lina { display: grid; grid-template-columns: 96px 1fr 66px; align-items: center; gap: 8px; font-size: 13px; }
+.profrod-stika { display: block; height: 9px; border-radius: 5px; background: rgba(255, 225, 215, .14); overflow: hidden; }
+.profrod-stika i { display: block; height: 100%; border-radius: 5px; transition: width .25s ease; }
+.profrod strong { font-size: 12px; font-weight: 600; color: rgba(255, 225, 215, .78); }
+@media (max-width: 760px) { .profrod-lina { grid-template-columns: 84px 1fr 60px; font-size: 12px; } }
