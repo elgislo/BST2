@@ -1037,3 +1037,6 @@ if vill('tikagrelor'):
 if vill('ent1'):
     # ENT1 úr mönnum, 6OB7, með dílazepi (8DZ) í gangveginum. Aðeins yfirborðið er notað í senunni; sameindin sjálf er ekki sýnd.
     A = [a for a in upp(lesa('opm_6ob7.pdb')) if a[2] == 'A' and (a[5] or a[1] == '8DZ')]; gera('ent1', A, lambda a: a[1] == '8DZ', fram=0.4, auka=0)
+if vill('tirzepatid'):
+    # GIP-viðtaki úr mönnum, 7FIY, með tirzepatíði (keðja P) og G-próteini. Legan í himnu kemur úr OPM.
+    A = upp(lesa('opm_7fiy.pdb')); gera('tirzepatid', [a for a in A if a[2] in 'RP' and (a[5] or a[2] == 'P')], lambda a: a[2] == 'P', fylgja=gprot(A, 'A', 'BG'))

@@ -244,4 +244,8 @@ export default [
   w('ENT1', 'ENT1', 'Ferja í frumuhimnu sem dregur adenósín inn í frumur, meðal annars rauð blóðkorn, og heldur magninu utan þeirra lágu.', undefined, ['tikent1', 'tikyfir']),
   w('Mæði', 'mæði, mæðinni, mæðina, mæðinnar', 'Tilfinning um að loftið nægi ekki og að öndun kosti áreynslu.', 'Gu 258, 261'),
   w('Brátt kransæðaheilkenni', 'brátt kransæðaheilkenni, bráðu kransæðaheilkenni, bráðs kransæðaheilkennis, bráð kransæðaheilkenni', 'Samheiti yfir hjartadrep og hvikula hjartaöng, þegar skella í kransæð hefur rofnað og blóðflögur safnast á sárið.', 'GG 754; RD 330'),
+  w('DPP-4', 'DPP-4', 'Ensím á yfirborði æðaþels sem klippir tvær amínósýrur framan af GLP-1 og GIP. Bútarnir kveikja ekki á viðtökunum.', 'GG 1262, 1264'),
+  w('β-arrestín', 'β-arrestín:hk, β-arrestín-1, β-arrestín-2', 'Prótein sem grípur í viðtaka eftir að kveikt hefur verið á honum, slekkur á boðinu og dregur hann inn af yfirborði frumunnar.', 'GG 55'),
+  w('HbA1c', 'HbA1c', 'Hlutfall blóðrauða sem sykur hefur sest á. Það segir hvernig blóðsykurinn hefur verið yfir líftíma rauðu blóðkornanna, um 120 daga.', 'RD 414'),
+  w('Ójafnvægur tvíörvi', 'ójafnvægur tvíörvi, ójafnvægum tvíörva, ójafnvægs tvíörva', 'Lyf sem kveikir á tveimur viðtökum en bindst öðrum þeirra mun sterkar en hinum.', undefined, ['tirwillard']),
 ]
