@@ -78,7 +78,7 @@ export function Haedin({ v }: Senueigindi) {
 /* ---------- Ósæðarlokan og ósæðin ---------- */
 const NA = 26, NS = 9, RADIUS = 1.62
 /** Ein blaðka: frá veggnum inn að frjálsa jaðrinum. o er opnun frá 0 til 1. */
-function Bladka({ fra, til, opnun, lit }: { fra: number; til: number; lit: string; opnun: { current: number } }) {
+export function Bladka({ fra, til, opnun, lit }: { fra: number; til: number; lit: string; opnun: { current: number } }) {
   const g = useMemo(() => { const q = new THREE.PlaneGeometry(1, 1, NA, NS); return q }, [])
   useFrame(() => {
     const p = g.attributes.position, o = opnun.current; let n = 0
@@ -93,7 +93,8 @@ function Bladka({ fra, til, opnun, lit }: { fra: number; til: number; lit: strin
   })
   return <mesh geometry={g} raycast={() => null}><meshPhysicalMaterial color={lit} side={THREE.DoubleSide} roughness={0.6} clearcoat={0.2} envMapIntensity={0.25} /></mesh>
 }
-const TH = Math.PI * 2 / 3, THRJAR = [0, 1, 2].map((i) => [Math.PI / 2 + i * TH, Math.PI / 2 + (i + 1) * TH]), TVAER = [[0.2, Math.PI + 0.2], [Math.PI + 0.2, 2 * Math.PI + 0.2]]
+const TH = Math.PI * 2 / 3
+export const THRJAR = [0, 1, 2].map((i) => [Math.PI / 2 + i * TH, Math.PI / 2 + (i + 1) * TH]), TVAER = [[0.2, Math.PI + 0.2], [Math.PI + 0.2, 2 * Math.PI + 0.2]]
 function Lokan({ tvaer }: { tvaer: boolean }) {
   const o = useRef(0), sima = useSima()
   const takt = (t: number) => { const u = (t * 0.55) % 1; return THREE.MathUtils.smoothstep(u, 0.08, 0.2) * (1 - THREE.MathUtils.smoothstep(u, 0.4, 0.52)) }
