@@ -63,7 +63,7 @@ export default function Aexlun({ heim }: { heim: () => void }) {
   } else if (ham === 'hringur') {
     const s = hringtexti(d); horn = HORN.hringur; sena = <Hringrasin d={d} />; lyk += s.h; nidri = <Dagarit d={d} onD={(x) => { setSpilar(false); setD(x) }} />
     blad = <><p className="talning">Dagur {Math.max(1, Math.round(d))}</p><h2>{s.h}</h2><Mal>{s.x} <H b={s.b} r={s.r} /></Mal>
-      <div className="takkar"><button type="button" className="adal" onClick={() => setSpilar(!spilar)}>{spilar ? 'Stöðva' : 'Spila hringinn'}</button><button type="button" onClick={() => { setSpilar(false); setD(13.9) }}>Egglos</button><button type="button" onClick={() => stokkva('/kirtlar/leikur/eggid')}>Leikur: Eggið</button></div>
+      <div className="takkar"><button type="button" className="adal" onClick={() => setSpilar(!spilar)}>{spilar ? 'Stöðva' : 'Spila hringinn'}</button><button type="button" onClick={() => { setSpilar(false); setD(13.9) }}>Egglos</button></div>
       <Mal className="smatt">Miðað við 28 daga. Hringurinn er oftast 24 til 36 dagar. <H b="551, 552" /> Hormónaferlarnir fylgja miðgildum úr mælingum á heilbrigðum konum. Hæðin er hlutfallsleg. <H r={['anckaert', 'salmi', 'egglos26']} /></Mal></>
   } else if (ham === 'egg') {
     const s = EGG[i]; nidri = <Strengur s={EGG.map((x) => x.t)} i={i} fara={fara} />; horn = [HORN.aevi, HORN.los, HORN.egg, HORN.egg, HORN.egg, HORN.bol][i]

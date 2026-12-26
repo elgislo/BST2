@@ -7,10 +7,9 @@ import { Ahrifasena, STYRKUR, Vidtaki } from './Ahrif'
 import Asasena, { ASAR, LIKAN, nullstilla, type As, type Inngrip } from './Asar'
 import { FERD, Kroppsvid, type Fasi } from './Ferd'
 import { finna, HORMON, KIRTLAR, MARK, type Hormon, type Mark } from './gogn'
-import { HAMIR } from './hamir'
-import { LEIKIR } from './leikir/skra'
 
-type Ham = 'ferd' | 'leikur' | 'as' | 'streita' | 'prof'
+type Ham = 'ferd' | 'as' | 'streita' | 'prof'
+const HAMIR: [string, string][] = [['ferd', 'Hormónin'], ['as', 'Afturvirkni'], ['streita', 'Streita'], ['prof', 'Prófa mig']]
 const HEILL: Horn = { fra: [0, 0.6, 31], a: [0, -0.5, 0] }
 const YFIR: Horn = { fra: [1.2, 3.2, 20], a: [0, 2.9, 0] }
 const SENA: Horn = { fra: [1.2, 1.4, 16.5], a: [0, 0, 0] }
@@ -90,10 +89,6 @@ export default function Hormonar({ heim }: { heim: () => void }) {
   const setSt = useCallback((v: number) => { STYRKUR.k = v; setStyrkur(v) }, [])
   const byrja = () => { setFasi(0); setKomid([]); setAhrif(null); setVskref(0); setUmferd((u) => u + 1) }
   const velja = (kirtill: string | null, hormon: string | null) => { setK(kirtill); setH(hormon); byrja() }
-  /** Leikirnir fyrir hormónin sem eru í kirtlinum, og leikurinn sjálfur opnaður þannig að til baka skili í sama kirtil. */
-  const leikirFyrir = (ids: string[]) => LEIKIR.filter((l) => l.hormon.some((x) => ids.includes(x)))
-  const iLeik = (id: string) => { if (k) history.replaceState(null, '', `#/kirtlar/${k.id}`); stokkva(`/kirtlar/leikur/${id}`) }
-  const leikjatakkar = (ids: string[]) => { const l = leikirFyrir(ids); return l.length > 0 && <div className="takkar">{l.map((x) => <button key={x.id} type="button" className="adal" onClick={() => iLeik(x.id)}>Leikur: {x.nafn}</button>)}</div> }
   const opnaAhrif = (i: number) => { setAhrif(i); STYRKUR.k = STYRKUR.m = 0.5; setStyrkur(0.5); setVskref(0) }
   const onFasi = useCallback((f: Fasi) => setFasi(f), []), onKomid = useCallback((m: Mark[]) => setKomid(m), [])
   const skipta = (x: Ham) => { setHam(x); velja(null, null); setStr(0); if (x === 'as') nullstilla(); if (x === 'prof') setQ({ s: nySpurning(), svar: null, rett: 0, alls: 0 }) }
@@ -119,14 +114,12 @@ export default function Hormonar({ heim }: { heim: () => void }) {
   const kirtill = k && (
     <><button type="button" className="til-baka" onClick={() => velja(null, null)}>Allir kirtlar</button>
       <h2>{k.n}</h2><Mal>{k.hvar} <H b={k.b} /></Mal>
-      <ul className="hormonaval" aria-label="Hormón">{k.h.map((x) => <li key={x.id}><button type="button" onClick={() => velja(k.id, x.id)}><i style={{ background: k.litur }} /><b>{x.n}</b><span>{x.gerir}</span></button></li>)}</ul>
-      {leikjatakkar(k.h.map((x) => x.id))}</>
+      <ul className="hormonaval" aria-label="Hormón">{k.h.map((x) => <li key={x.id}><button type="button" onClick={() => velja(k.id, x.id)}><i style={{ background: k.litur }} /><b>{x.n}</b><span>{x.gerir}</span></button></li>)}</ul></>
   )
   const ferdin = k && h && (
     <><button type="button" className="til-baka" onClick={() => velja(k.id, null)}>{k.n}</button>
       <h2>{h.n}</h2>{h.langt && <p className="undirtitill">{h.langt}</p>}
       <Mal><strong>Losnar þegar:</strong> {h.kveikja}</Mal>
-      {leikjatakkar([h.id])}
       {!buin && <ol className="radir">{faslisti.map((t, i) => <li key={t} className={i === nuF ? 'nu' : i < nuF ? 'buid' : ''}>{t}</li>)}</ol>}
       {buin && <><Mal>{h.gerir} <H b={h.b} /></Mal>
         <div className="takkar"><button type="button" className="adal" onClick={() => opnaAhrif(0)}>Prófa áhrifin</button>{h.vatn !== null && <button type="button" onClick={() => opnaAhrif(-1)}>Viðtakinn</button>}<button type="button" onClick={byrja}>Senda aftur</button></div></>}</>
@@ -153,10 +146,6 @@ export default function Hormonar({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" onClick={() => { nullstilla(); setInngrip('edlilegt'); setAs(as === 'skjald' ? 'kortisol' : 'skjald') }}>{as === 'skjald' ? 'Skoða kortisól' : 'Skoða skjaldkirtil'}</button></div>
       <Mal className="smatt">Einfaldað líkan sem sýnir hvert gildin stefna.</Mal></>
   )
-  const leikirnir = (
-    <><h2>Leikirnir</h2><Mal>Þú ert hormónið og gerir með höndunum það sem það gerir í líkamanum.</Mal>
-      <ul className="hormonaval" aria-label="Leikir">{LEIKIR.map((l) => <li key={l.id}><button type="button" onClick={() => stokkva(`/kirtlar/leikur/${l.id}`)}><i style={{ background: finna(l.hormon[0]).k.litur }} /><b>{l.nafn}</b><span>{l.x}</span></button></li>)}</ul></>
-  )
   const st = STREITA[str]
   const streitan = (
     <><p className="talning">{str + 1} / 3</p><h2>{st.t}</h2><Mal>{st.x} <H b={st.b} /></Mal>
@@ -168,9 +157,9 @@ export default function Hormonar({ heim }: { heim: () => void }) {
       {q.svar ? <><p className={`domur ${q.svar === q.s.rett ? 'rett' : 'rangt'}`}>{q.svar === q.s.rett ? 'Rétt' : `Rétt svar: ${q.s.rett}`}</p><Mal>{q.s.k}. {q.s.h.gerir} <H b={q.s.h.b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setQ({ ...q, s: nySpurning(q.s.h.id), svar: null }); byrja() }}>Næsta</button></div></>
         : <div className="valkostir">{q.s.svor.map((x) => <button key={x} type="button" onClick={() => { setQ({ ...q, svar: x, alls: q.alls + 1, rett: q.rett + (x === q.s.rett ? 1 : 0) }); byrja() }}>{x}</button>)}</div>}</>
   )
-  const blad = ham === 'leikur' ? leikirnir : ham === 'as' ? asinn : ham === 'streita' ? streitan : ham === 'prof' ? profid : ahrif !== null ? ahrifin : h ? ferdin : k ? kirtill : yfirlit
+  const blad = ham === 'as' ? asinn : ham === 'streita' ? streitan : ham === 'prof' ? profid : ahrif !== null ? ahrifin : h ? ferdin : k ? kirtill : yfirlit
   return (
-    <Leiksvid titill="Hormónin" heim={heim} ham={ham} hamir={HAMIR} stadur={ham === 'leikur' ? 'Leikirnir' : (h ?? k)?.n} onHam={(x) => skipta(x as Ham)} lykill={`${ham}${virkK}${virkH}${ahrif}${ham === 'prof' ? q.alls + String(!!q.svar) : ''}${str}${as}`} blad={blad}
+    <Leiksvid titill="Hormónin" heim={heim} ham={ham} hamir={HAMIR} stadur={(h ?? k)?.n} onHam={(x) => skipta(x as Ham)} lykill={`${ham}${virkK}${virkH}${ahrif}${ham === 'prof' ? q.alls + String(!!q.svar) : ''}${str}${as}`} blad={blad}
       stillingar={ham === 'ferd' && h && ahrif !== null && <div className="flipar">{h.vatn !== null && <button type="button" aria-pressed={ahrif === -1} onClick={() => opnaAhrif(-1)}>Viðtakinn</button>}{h.ahrif.map((x, i) => <button key={x.flipi} type="button" aria-pressed={ahrif === i} onClick={() => opnaAhrif(i)}>{x.flipi}</button>)}</div>}>
       {ham === 'as' ? <Strigi key="as" horn={{ fra: [0.4, 0.6, 17], a: [0, -0.3, 0] }} hlidrun={0.12} ljomi={0.35} min={6} lysing="Undirstúka, heiladingull og kirtill tengd með hormónum sem hemja hvert annað"><Asasena as={as} inngrip={inngrip} /></Strigi>
         : h && k && ahrif !== null ? <Strigi key={`a${h.id}${ahrif}`} horn={SENA} hlidrun={0.13} ljomi={0.3} min={5} lysing={a ? `${h.n}: ${a.flipi}` : `Viðtaki fyrir ${h.n}`}><Suspense fallback={null}>{a ? <Ahrifasena s={a.s} litur={k.litur} p={a.p} /> : <Vidtaki litur={k.litur} vatn={!!h.vatn} skref={vskref} />}</Suspense></Strigi>

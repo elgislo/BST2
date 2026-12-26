@@ -1,7 +1,6 @@
 import { Suspense, useEffect, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
-import { stokkva } from '../svid/leid'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
@@ -76,8 +75,7 @@ export default function Nyrun({ heim }: { heim: () => void }) {
         : sv === null ? <><h2>{T.q}</h2><div className="valkostir">{T.o.map(([x], i) => <button key={x} type="button" onClick={() => { setSv(i); setAdh(T.adh) }}>{x}</button>)}</div></>
           : <><p className={`domur ${sv === T.rett ? 'rett' : 'rangt'}`}>{sv === T.rett ? 'Rétt' : `Nei, það ${T.o[T.rett][0].toLowerCase()}`}</p><Mal>{T.t} <H b={T.b} /></Mal></>}
       <div className="styrkur"><label>ADH í blóði<input type="range" min={0} max={1} step={0.01} value={adh} onChange={(e) => { setAdh(+e.target.value); if (sv === null) setTil(null) }} /></label></div>
-      <div className="maelar"><div><span>Þvag</span><b>{magn(adh)}</b></div><div><span>Litur</span><b>{adh > 0.7 ? 'dökkur' : adh < 0.3 ? 'nær glær' : 'gulur'}</b></div></div>
-      <div className="takkar"><button type="button" onClick={() => stokkva('/kirtlar/leikur/eydimorkin')}>Leikur: Eyðimörkin</button></div></>
+      <div className="maelar"><div><span>Þvag</span><b>{magn(adh)}</b></div><div><span>Litur</span><b>{adh > 0.7 ? 'dökkur' : adh < 0.3 ? 'nær glær' : 'gulur'}</b></div></div></>
   )
   const K = ked ? KEDJA[ked] : null, S = K?.s[k], rett = !!S && sm === S.rett, bth = !K ? 0.8 : S && !rett ? (k ? K.s[k - 1].bth : ked === 'lagur' ? 0.3 : 1.25) : (S ?? K.s.at(-1)!).bth
   const mael = <div className="maelistikur"><div><span>Blóðþrýstingur{bth < 0.7 ? ', of lágur' : bth > 0.92 ? ', of hár' : ', eðlilegur'}</span><i className="bth"><u style={{ width: `${bth * 64}%`, background: bth < 0.7 || bth > 0.92 ? '#ffc45a' : '#7fe0b0' }} /></i></div></div>
