@@ -62,4 +62,10 @@ export default [
   w('Altækt málstol', 'altækt málstol, altæku málstoli, altæks málstols, altæka málstolið', 'Skemmdin nær yfir Wernicke-svæðið og langt út fyrir það, svo bæði skilningur og tal tapast.', 'Gu 704'),
   w('Orðblinda', 'orðblinda, orðblindu, orðblindan, orðblindunni, orðblindunnar', 'Maður sér orðin og veit að þau eru orð en nær ekki merkingunni. Hún fylgir skemmd í angular gyrus, þar sem sjónboðin eiga að berast inn í Wernicke-svæðið.', 'Gu 701'),
   w('Ráðandi hvel', 'ráðandi hvel, ráðandi hveli, ráðandi hvels, ráðandi hvelið, ráðandi hvelinu', 'Hvelið sem ræður máli og túlkun. Það er vinstra hvelið hjá um 95% fólks.', 'Gu 701'),
+  w('Gyrðilfelling', 'gyrðilfelling, gyrðilfellingu, gyrðilfellingar, gyrðilfellingin, gyrðilfellinguna, gyrðilfellingunni, gyrðilfellingarinnar', 'Hringur af eldri berki ofan á hvelatengslunum. Hann tengir nýja börkinn við randkerfið og heldur meðal annars aftur af reiðiviðbragðinu.', 'Gu 714, 718'),
+  w('Umbunarstöð', 'umbunarstöð:kv, umbunarstöðin, umbunarstöðinni, umbunarstöðvarnar, umbunarstöðvar', 'Svæði sem dópamínfrumur miðheilans senda í. Erting þar er svo sterk að dýr heldur henni sjálft áfram án afláts.', 'Gu 716, 717'),
+  w('Refsisvæði', 'refsisvæði, refsisvæðið, refsisvæðinu, refsisvæðis, refsisvæðin, refsisvæðanna', 'Svæði þar sem erting vekur ótta, sársauka og flótta. Þau geta slökkt alveg á umbunarstöðvunum, svo ótti vegur þyngra en ánægja.', 'Gu 717, 718'),
+  w('Klüver-Bucy-heilkenni', 'Klüver-Bucy-heilkenni, Klüver-Bucy-heilkennið, Klüver-Bucy-heilkennis, Klüver-Bucy', 'Það sem gerist þegar báðar möndlurnar eru farnar: óttaleysi, ýkt forvitni, hröð gleymska og óhamin hegðun.', 'Gu 720'),
+  w('Vani', 'vani, vanann, vananum, venst, venjast, vanist', 'Áreiti sem hvorki umbunar né refsar hættir smám saman að vekja svörun í berkinum og maður hættir að taka eftir því.', 'Gu 718'),
+  w('Dópamínspá', 'dópamínspá, dópamínspár, dópamínspáin, dópamínspána, dópamínspánni', 'Dópamínsvörunin mælir muninn á því sem gerðist og því sem var spáð. Hún hverfur þegar verðlaunin verða fyrirsjáanleg og fer niður fyrir grunnlínu þegar þau bregðast.', 'Me 302', ['schultz97', 'schultz16']),
 ]

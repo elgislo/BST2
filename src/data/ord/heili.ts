@@ -4,7 +4,7 @@ export default [
   w('Heilabörkur', 'heilabörkur, heilabörk, heilaberki, heilaberkinum, heilabörkinn, heilabörkurinn, heilabarkar, heilabarkarins', 'Ysta lag heilans, þunnt og krumpað. Þar fer fram hugsun, skynjun og meðvituð hreyfing.', 'Gu 574; Me 77'),
   w('Randkerfi', 'randkerf:efni, randkerfissvæði', 'Svæði djúpt í heilanum sem tengjast tilfinningum, minni og hvötum.', 'Me 75, 76'),
   w('Stúka', 'stúk:va', 'Skiptistöð djúpt í heilanum. Nær öll skynboð fara þar um á leið upp í heilabörk.', 'Me 76, 80'),
-  w('Mandla', 'mandlan, möndluna, möndlunni, möndlunnar', 'Lítill kjarni í heilanum sem metur hættu og kveikir á ótta.', 'Me 76, 616'),
+  w('Mandla', 'mandla, mandlan, möndluna, möndlunni, möndlunnar, möndlur, möndlum, möndlurnar, mandlanna', 'Lítill kjarni í heilanum sem metur hættu og kveikir á ótta.', 'Me 76, 616'),
   w('Litli heili', 'litli heili, litli heilinn, litla heila, litla heilann, litla heilans, litla heilanum', 'Hnykill aftan við heilastofninn. Hann samhæfir hreyfingar og jafnvægi.', 'Me 73'),
   w('Miðheili', 'miðheil:ki', 'Efsti hluti heilastofnsins.', 'Me 74; Gu 673'),
   w('Mænukylfa', 'mænukylf:va', 'Neðsti hluti heilastofnsins. Þar eru stöðvarnar sem stýra öndun og hjartslætti.', 'Me 72; Gu 673'),
