@@ -43,7 +43,21 @@ const Hluti = ({ n, g, syn, valid, daufur, onVelja, onYfir }: { n: string; g: TH
     onPointerMove={(e) => { if (iKlippu(e)) { if (yfir) { setYfir(false); onYfir(null) } return } e.stopPropagation(); if (!yfir) { setYfir(true); onYfir(n); document.body.style.cursor = 'pointer' } }}
     onPointerOut={() => { setYfir(false); onYfir(null); document.body.style.cursor = '' }} />
 }
-export function Heilinn({ syn, valid, nofn, onVelja, stadir = false }: { syn: Syn; valid: string[]; nofn: Record<string, string>; onVelja: (n: string) => void; stadir?: boolean }) {
+/** Málstöðvarnar eru blettir á yfirborðinu, ekki heil blöð. Hnitin eru þau sömu og í flipanum Málið. */
+const MALSTOD: Record<string, { p: P3; n: string; c: string }> = {
+  broca: { p: [0.57, 7.07, 0.23], n: 'Broca-svæði', c: '#ffd84a' },
+  wernicke: { p: [0.59, 6.99, -0.44], n: 'Wernicke-svæði', c: '#7fc4ff' },
+}
+/** Glóandi blettur á málstöð. */
+function Stodin({ id }: { id: string }) {
+  const s = MALSTOD[id]
+  const m = useMemo(() => new THREE.MeshBasicMaterial({ color: s.c, toneMapped: false, transparent: true, opacity: 0.9 }), [s.c])
+  const ref = useRef<THREE.Mesh>(null)
+  useFrame(({ clock }) => { if (ref.current) ref.current.scale.setScalar(1 + Math.sin(clock.elapsedTime * 2.4) * 0.08) })
+  return <mesh ref={ref} position={s.p} material={m} raycast={() => null} renderOrder={7}><sphereGeometry args={[0.1, 18, 14]} /></mesh>
+}
+
+export function Heilinn({ syn, valid, nofn, onVelja, stadir = false, malstod = null }: { syn: Syn; valid: string[]; nofn: Record<string, string>; onVelja: (n: string) => void; stadir?: boolean; malstod?: string | null }) {
   const g = useGeo('./models/heili.glb'), gl = useThree((s) => s.gl), [yfir, setYfir] = useState<string | null>(null)
   useEffect(() => { gl.localClippingEnabled = true; return () => { document.body.style.cursor = '' } }, [gl])
   const mid = useMemo(() => Object.fromEntries(Object.entries(g).map(([n, x]) => { x.computeBoundingBox(); const b = x.boundingBox!; return [n, b.getCenter(new THREE.Vector3()).setX(b.max.x * 0.55).setY(b.min.y * 0.35 + b.max.y * 0.65)] })), [g])
@@ -52,7 +66,12 @@ export function Heilinn({ syn, valid, nofn, onVelja, stadir = false }: { syn: Sy
     <group position={[-MIDJA.x, -MIDJA.y, -MIDJA.z]}>
       {Object.keys(HL).filter((n) => g[n]).map((n) => <Hluti key={n} n={n} g={g[n]} syn={syn} valid={valid.includes(n)} daufur={valid.length > 0} onVelja={onVelja} onYfir={setYfir} />)}
       {synd.map((n) => { const s = syn === 'sundur' ? 1.12 : 0, o = HL[n].o; return <Merki key={n + syn} position={[syn === 'midja' ? 0.05 : mid[n].x, mid[n].y + o[1] * s, mid[n].z + o[2] * s]} texti={nofn[n]} flokkur={valid.includes(n) ? 'fremst' : ''} /> })}
-      {stadir && syn === 'utan' && valid.length === 0 && !yfir && <><Merki position={[0.6, 7.08, 0.4]} texti="Broca-svæði" flokkur="daufur" onSmell={() => onVelja('broca')} /><Merki position={[0.66, 7.16, -0.4]} texti="Wernicke-svæði" flokkur="daufur" onSmell={() => onVelja('wernicke')} /></>}
+      {stadir && syn === 'utan' && valid.length === 0 && !yfir && !malstod && Object.entries(MALSTOD).map(([k, s]) =>
+        <Merki key={k} position={[s.p[0], s.p[1] + 0.16, s.p[2]]} texti={s.n} flokkur="daufur" onSmell={() => onVelja(k)} />)}
+      {malstod && MALSTOD[malstod] && syn === 'utan' && <>
+        <Stodin id={malstod} />
+        <Merki position={[MALSTOD[malstod].p[0], MALSTOD[malstod].p[1] + 0.18, MALSTOD[malstod].p[2]]} texti={MALSTOD[malstod].n} flokkur="lina fremst" />
+      </>}
     </group>
   )
 }
@@ -128,7 +147,7 @@ function sef(E: Efling): { f: Leid; e: Leid; h: P3 } | null {
 }
 export const LIT_T = { heili: '#ffb3a0', maena: '#ffe08a', heilat: '#7fe0b0', maenut: '#ffb347', driftF: '#ff5a4a', driftE: '#ffa07a', sefF: '#4aa8ff', sefE: '#9ad6ff', ens: '#c98cff' }
 export type Taugahopur = 'heili' | 'maena' | 'heilat' | 'maenut' | 'drift' | 'sef' | 'ens'
-export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja }: { hud?: number; synd: Partial<Record<Taugahopur, number>>; valid: string | null; stada: 'drif' | 'sef' | null; svar: boolean; onVelja?: (n: string) => void }) {
+export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja, hopur }: { hud?: number; synd: Partial<Record<Taugahopur, number>>; valid: string | null; stada: 'drif' | 'sef' | null; svar: boolean; onVelja?: (n: string) => void; /** Mörg líffæri í einu, til dæmis þau sem bera sama viðtaka. */ hopur?: string[] }) {
   const G = useMemo(() => {
     const D = Object.entries(LIFF).map(([k, e]) => ({ k, ...drift(e) })), S = Object.entries(LIFF).flatMap(([k, e]) => { const x = sef(e); return x ? [{ k, ...x }] : [] })
     const stofn: Leid[] = [1, -1].map((h) => ({ p: Array.from({ length: 24 }, (_, i) => kedja(5.6 - i * 0.2, h)), r: 0.018, f: 0 }))
@@ -141,7 +160,12 @@ export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja }: { hu
     }
   }, [])
   const E = valid ? LIFF[valid] : null, virk = E?.svid ?? [], alls = Object.keys(synd).length > 0
-  const s: KroppStada = useMemo(() => ({ birta: (n) => (n === 'heili' ? synd.heili ?? 0.32 : virk.includes(n) ? 1 : synd.ens && ['smatharmar', 'ristill', 'magi'].includes(n) ? 0.55 : alls ? 0.1 : 0.13), valid: [...(synd.heili === 1 ? ['heili'] : []), ...(svar ? virk : [])], aed: () => [0, 0], merki: false, hud }), [synd, valid, svar, hud])
+  const hvirk = useMemo(() => (hopur ? hopur.flatMap((k) => LIFF[k]?.svid ?? []) : []), [hopur])
+  const s: KroppStada = useMemo(() => ({
+    birta: (n) => (hopur ? (hvirk.includes(n) ? 1 : 0.12)
+      : n === 'heili' ? synd.heili ?? 0.32 : virk.includes(n) ? 1 : synd.ens && ['smatharmar', 'ristill', 'magi'].includes(n) ? 0.55 : alls ? 0.1 : 0.13),
+    valid: hopur ? hvirk : [...(synd.heili === 1 ? ['heili'] : []), ...(svar ? virk : [])], aed: () => [0, 0], merki: false, hud,
+  }), [synd, valid, svar, hud, hopur, hvirk])
   useFrame((_, dt) => { uTi.value += dt * 0.55; klukka.pulsslog += ((stada === 'drif' ? 125 : stada === 'sef' ? 58 : 75) - klukka.pulsslog) * Math.min(1, dt * 1.5) })
   useEffect(() => () => { klukka.pulsslog = 75 }, [])
   const dimm = E ? 0.1 : 0.85, dD = stada === 'drif' ? dimm : stada === 'sef' ? 0 : synd.drift ?? 0, dS = stada === 'sef' ? dimm : stada === 'drif' ? 0 : synd.sef ?? 0
@@ -159,6 +183,7 @@ export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja }: { hu
       {valid === 'auga' && <Auga stada={svar ? stada : null} />}
       {stada && !onVelja && E && <Merki position={[E.o[0], E.o[1] + 0.42, E.o[2]]} texti={E.n} flokkur="fremst" />}
       {onVelja && Object.entries(LIFF).map(([k, x]) => <Merki key={k} position={x.o} hlid={x.hl * (k === 'bladra' ? 60 : 70)} flokkur={k === valid ? 'fremst' : 'lina'} texti={x.n} onSmell={() => onVelja(k)} />)}
+      {hopur && hopur.map((k) => LIFF[k] && <Merki key={`h${k}`} position={LIFF[k].o} hlid={LIFF[k].hl * (k === 'bladra' ? 60 : 70)} flokkur="lina fremst" texti={LIFF[k].n} />)}
     </group>
   )
 }
@@ -171,68 +196,4 @@ function Auga({ stada }: { stada: 'drif' | 'sef' | null }) {
   const p = useRef<THREE.Mesh[]>([]), r = useRef(0.4)
   useFrame((_, dt) => { r.current += ((stada === 'drif' ? 0.72 : stada === 'sef' ? 0.2 : 0.42) - r.current) * Math.min(1, dt * 2.5); p.current.forEach((m) => m?.scale.setScalar(r.current)) })
   return <>{[-1, 1].map((s, i) => <group key={s} position={[s * 0.31, 6.68, 0.8]}><mesh><sphereGeometry args={[0.13, 28, 20]} /><meshPhysicalMaterial color="#f4efe8" roughness={0.25} clearcoat={1} /></mesh><mesh position={[0, 0, 0.118]}><circleGeometry args={[0.068, 36]} /><meshBasicMaterial color="#4f9fd8" /></mesh><mesh ref={(m) => { if (m) p.current[i] = m }} position={[0, 0, 0.122]}><circleGeometry args={[0.068, 36]} /><meshBasicMaterial color="#050308" /></mesh></group>)}</>
-}
-
-/* ---------- Hnéviðbragðið ---------- */
-export type Skadi = 'enginn' | 'skyn' | 'hreyfi' | 'heili'
-export const RV = { t: 99, skadi: 'enginn' as Skadi }
-export const rvSkref = (t: number) => (t < 0.45 ? 0 : t < 1.1 ? 1 : t < 2.6 ? 2 : t < 3.3 ? 3 : t < 4.8 ? 4 : t < 7 ? 5 : 6)
-const HNE = new THREE.Vector3(-0.82, -4.9, -0.12), X0 = -0.42
-const SN: P3 = [X0, 2.75, -3.2] // miðja maenusneidar
-const SKYN: P3[] = [[X0, 0.55, -1.9], [X0, 1.25, -1.25], [X0, 2.1, -0.85], [X0, 2.85, -0.95], [X0, 3.5, -1.55], [X0, 3.62, -2.05], [X0, 3.32, -2.55], [X0, 2.9, -2.72]]
-const HREYFI: P3[] = [[X0, 2.32, -2.72], [X0, 1.98, -2.25], [X0, 2.05, -1.6], [X0, 2.5, -1.02], [X0, 2.1, -0.65], [X0, 1.3, -0.95], [X0, 0.62, -1.45]]
-const TILHEILA: P3[] = [[X0, 3.32, -2.55], [X0, 3.75, -2.9], [X0, 4.4, -3], [X0, 5.6, -3.05]]
-function maenusneid() {
-  const h = new THREE.Shape(); h.absellipse(0, 0, 1.18, 1.02, 0, Math.PI * 2, false, 0); const grop = new THREE.Path(); grop.absellipse(0, 0, 0.05, 0.05, 0, Math.PI * 2, true, 0); h.holes.push(grop)
-  const g = new THREE.Shape(), H: [number, number][] = [[0.09, 0.12], [0.3, 0.18], [0.42, 0.55], [0.62, 0.86], [0.72, 0.8], [0.6, 0.45], [0.56, 0.1], [0.72, -0.28], [0.7, -0.6], [0.45, -0.68], [0.28, -0.4], [0.16, -0.12], [0.09, -0.1]]
-  g.moveTo(0, 0.12); g.splineThru(H.map(([x, y]) => new THREE.Vector2(x, y))); g.lineTo(-0.09, -0.1); g.splineThru([...H].reverse().map(([x, y]) => new THREE.Vector2(-x, y))); g.lineTo(0, 0.12)
-  const b = { bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 4, curveSegments: 48 }
-  return { hvitt: new THREE.ExtrudeGeometry(h, { depth: 0.34, ...b }), gratt: new THREE.ExtrudeGeometry(g, { depth: 0.4, ...b }) }
-}
-function Taugathradur({ p, litur, a, b, r = 0.045, skorid }: { p: P3[]; litur: string; a: number; b: number; r?: number; skorid?: number }) {
-  const k = useMemo(() => new THREE.CatmullRomCurve3(p.map((q) => new THREE.Vector3(...q)), false, 'centripetal'), [p]), hl = useRef<THREE.Mesh>(null)
-  const g = useMemo(() => new THREE.TubeGeometry(k, 90, r, 10), [k]), u = useMemo(() => ({ s: { value: -1 }, sk: { value: 9 }, c: { value: new THREE.Color(litur) } }), [litur])
-  const m = useMemo(() => { const m = new THREE.MeshPhysicalMaterial({ color: litur, roughness: 0.4, clearcoat: 0.5, envMapIntensity: 0.4 }); m.defines = { USE_UV: '' }; m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float s,sk;uniform vec3 c;').replace('#include <emissivemap_fragment>', 'if(abs(vUv.x-sk)<.022) discard; float q=s-vUv.x;totalEmissiveRadiance+=c*.18+(vec3(1.,.75,.35)*2.6)*smoothstep(-.03,.01,q)*(1.-smoothstep(.02,.2,q));') }; return m }, [litur, u])
-  useFrame(() => { const x = (RV.t - a) / (b - a); u.sk.value = skorid ?? 9; const st = skorid ? Math.min(x, skorid - 0.02) : x; u.s.value = x > (skorid ? skorid + 0.15 : 1.2) ? -1 : st; if (hl.current) { hl.current.visible = x > 0 && x < (skorid ?? 1); if (hl.current.visible) k.getPoint(x, hl.current.position) } })
-  return <><mesh geometry={g} material={m} /><mesh ref={hl}><sphereGeometry args={[0.11, 20, 14]} /><meshBasicMaterial color={[3.2, 1.8, 0.6]} toneMapped={false} /></mesh></>
-}
-export function Hnevidbragd({ skadi, nofn = true }: { skadi: Skadi; nofn?: boolean }) {
-  const g = useGeo('./models/hne.glb'), leggur = useRef<THREE.Group>(null), skel = useRef<THREE.Group>(null), vodvi = useRef<THREE.Group>(null), hamar = useRef<THREE.Group>(null), hr = useRef(0), sin = useRef<THREE.Mesh>(null), sp = useRef<THREE.Mesh>(null)
-  const E = useMemo(() => { const m = (c: string, r = 0.5) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: 0.4, envMapIntensity: 0.4 }); return { bein: m('#e9dcc0'), vodvi: m('#a8342f', 0.45), vod2: m('#8d2a28', 0.5), kalfi: m('#93302c', 0.5), sin: m('#efe6d6', 0.35), hvitt: m('#efe3d2', 0.6), gratt: m('#b58f98', 0.6) } }, [])
-  const sn = useMemo(maenusneid, []), v = useMemo(() => ({ a: new THREE.Vector3(), b: new THREE.Vector3(), c: new THREE.Vector3(), d: new THREE.Vector3() }), []), sinM = useMemo(() => new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(), new THREE.Vector3(0, 1, 0)), 24, 0.1, 10), [])
-  useEffect(() => { RV.skadi = skadi; RV.t = 99 }, [skadi])
-  useFrame((_, dt) => {
-    RV.t += Math.min(dt, 0.05); const t = RV.t, virkt = skadi === 'enginn' || skadi === 'heili'
-    const spark = virkt ? mjuk(4.75, 5.15, t) * (1 - mjuk(5.5, 6.8, t)) * (1 + 0.12 * Math.sin((t - 5.1) * 9) * (t > 5.1 ? 1 : 0)) : 0, hogg = 0.05 * mjuk(0.38, 0.45, t) * (1 - mjuk(0.5, 1, t))
-    const h = spark * 0.72 + hogg * 0.15; hr.current = h
-    if (leggur.current) leggur.current.rotation.x = -h; if (skel.current) skel.current.rotation.x = -Math.PI / 2 + (Math.PI / 2 - h) * 0.52
-    if (vodvi.current) vodvi.current.scale.set(1 + spark * 0.09, 1 + spark * 0.13, 1)
-    E.vodvi.emissive.set('#ff5a3a'); E.vodvi.emissiveIntensity = spark * 0.45
-    if (hamar.current) { const s = t < 0.42 ? mjuk(0, 0.42, t) : 1 - mjuk(0.5, 1.4, t); hamar.current.rotation.x = -1.05 + s * 1.05 }
-    if (sin.current && leggur.current && skel.current) {
-      v.a.set(0, 0.36, -1.0); v.b.set(0, 0.22, 0.42).applyAxisAngle(v.d.set(1, 0, 0), 0); const s = skel.current.rotation.x
-      const y0 = 0.2, z0 = 0.34; v.b.set(0, y0 * Math.cos(s) - z0 * Math.sin(s), y0 * Math.sin(s) + z0 * Math.cos(s)); const yt = -0.62, zt = 0.36; v.c.set(0, yt * Math.cos(h) + zt * Math.sin(h), -yt * Math.sin(h) + zt * Math.cos(h))
-      const c = new THREE.CatmullRomCurve3([v.a.clone(), v.a.clone().lerp(v.b, 0.6).add(new THREE.Vector3(0, 0.1, 0)), v.b.clone(), v.c.clone()], false, 'centripetal'), ge = new THREE.TubeGeometry(c, 40, 0.085, 10); sin.current.geometry.dispose(); sin.current.geometry = ge
-    }
-    if (sp.current) { const s = mjuk(0.42, 0.6, t) * (1 - mjuk(1, 1.6, t)); sp.current.scale.set(1, 1, 1 + s * 0.35); (sp.current.material as THREE.MeshPhysicalMaterial).emissiveIntensity = 0.3 + s * 2.4 }
-  })
-  const fr: P3 = [-HNE.x, -HNE.y, -HNE.z]
-  return (
-    <group>
-      <group rotation={[-Math.PI / 2, 0, 0]}><group position={fr}><mesh geometry={g.laerleggur} material={E.bein} /><mesh geometry={g.mjadmabein} material={E.bein} /></group>
-        <group ref={vodvi}><group position={fr}><mesh geometry={g.beinlaervodvi} material={E.vodvi} /><mesh geometry={g.vidfadmar} material={E.vod2} /></group></group></group>
-      <group ref={skel}><group position={fr}><mesh geometry={g.hnjeskel} material={E.bein} /></group></group>
-      <group ref={leggur}><group position={fr}><mesh geometry={g.leggur} material={E.bein} /><mesh geometry={g.kalfi} material={E.kalfi} /></group></group>
-      <mesh ref={sin} geometry={sinM} material={E.sin} />
-      {/* Hamar */}
-      <group position={[0, 1.55, 1.95]}><group ref={hamar}><mesh position={[0, -0.9, -0.55]} rotation={[0.55, 0, 0]}><cylinderGeometry args={[0.045, 0.06, 2.1, 16]} /><meshPhysicalMaterial color="#cfd6e0" metalness={0.7} roughness={0.25} /></mesh><mesh position={[0, -1.78, -1.16]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.2, 0.2, 0.34, 3]} /><meshPhysicalMaterial color="#c8452f" roughness={0.6} clearcoat={0.3} /></mesh></group></group>
-      {/* Mænusneið */}
-      <group position={[SN[0] + 0.05, SN[1], SN[2]]} rotation={[0, -Math.PI / 2, 0]}><mesh geometry={sn.hvitt} material={E.hvitt} position={[0, 0, -0.45]} /><mesh geometry={sn.gratt} material={E.gratt} position={[0, 0, -0.46]} /></group>
-      <mesh ref={sp} position={[X0 + 0.02, 0.52, -1.9]}><capsuleGeometry args={[0.1, 0.34, 10, 20]} /><meshPhysicalMaterial color="#8fe0ff" emissive="#4fc0ff" emissiveIntensity={0.3} /></mesh>
-      <Taugathradur p={SKYN} litur="#4fb0ff" a={1.1} b={2.7} skorid={skadi === 'skyn' ? 0.36 : undefined} /><Taugathradur p={HREYFI} litur="#ff6a4a" a={3.2} b={4.8} skorid={skadi === 'hreyfi' ? 0.55 : undefined} /><Taugathradur p={TILHEILA} litur="#8fa6d8" a={2.5} b={3.9} r={0.03} skorid={skadi === 'heili' ? 0.45 : undefined} />
-      <mesh position={[X0, 3.6, -1.75]} scale={[0.17, 0.2, 0.32]}><sphereGeometry args={[1, 28, 20]} /><meshPhysicalMaterial color="#4fb0ff" transparent opacity={0.75} roughness={0.4} clearcoat={0.5} /></mesh>
-      <mesh position={[X0 - 0.03, 2.38, -2.72]}><icosahedronGeometry args={[0.15, 2]} /><meshPhysicalMaterial color="#ff6a4a" emissive="#ff5a2a" emissiveIntensity={0.3} /></mesh>
-      {nofn && <><Merki position={[X0, 0.6, -2.05]} hlid={-40} flokkur="lina" texti="Vöðvaspóla" /><Merki position={[X0, 1.6, -1.05]} hlid={40} flokkur="lina" texti="Mænutaug" /><Merki position={[X0, 3.75, -1.65]} hlid={30} flokkur="lina" texti="Skyntaugahnoð" /><Merki position={[X0, 2.0, -2.0]} hlid={-46} flokkur="lina" texti="Framrót, hreyfitaug" /><Merki position={[X0, 3.4, -3.9]} hlid={-24} flokkur="lina" texti="Mæna" /><Merki position={[X0, 5.1, -3.05]} hlid={24} flokkur="lina" texti="Til heilans" /><Merki position={[-0.4, -0.72, -2.7]} texti="Fjórhöfði læris" /><Merki position={[-0.3, -0.35, 0.5]} hlid={34} flokkur="lina" texti="Hnéskeljarband" /></>}
-    </group>
-  )
 }

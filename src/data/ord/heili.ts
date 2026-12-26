@@ -9,7 +9,7 @@ export default [
   w('Miðheili', 'miðheil:ki', 'Efsti hluti heilastofnsins.', 'Me 74; Gu 673'),
   w('Mænukylfa', 'mænukylf:va', 'Neðsti hluti heilastofnsins. Þar eru stöðvarnar sem stýra öndun og hjartslætti.', 'Me 72; Gu 673'),
   w('Pýramídabraut', 'pýramídabraut:kv', 'Taugabrautin sem ber skipanir um hreyfingu frá heilanum niður í mænu.', 'Gu 669'),
-  w('Hvelatengsl', 'hvelatengsl:hk', 'Þykkur knippi taugasíma sem tengir hægri og vinstri helming heilans.', 'Me 77'),
+  w('Hvelatengsl', 'hvelatengsl:hk', 'Þykkt knippi taugasíma sem tengir hægri og vinstri helming heilans.', 'Me 77'),
   w('Broca-svæði', 'Broca-svæð:efni', 'Svæði í ennisblaðinu, oftast vinstra megin. Það stýrir því hvernig við myndum orð.', 'Gu 700, 704'),
   w('Grátt efni', 'grátt efni, gráa efnið, gráa efninu, gráa efnisins', 'Vefur í heila og mænu með frumubolum taugafrumna.', 'Gr 32; 241'),
   w('Hvítt efni', 'hvítt efni, hvíta efnið, hvíta efninu, hvíts efnis', 'Vefur í heila og mænu úr taugasímum. Mýelínið gerir hann hvítan.', 'Gr 32; 241'),
@@ -26,4 +26,5 @@ export default [
   w('Melatónín', 'melatónín:hk, melatónínlosun', 'Hormón sem líkaminn losar í myrkri. Það segir honum að nóttin sé komin.', 'Gu 986; 325'),
   w('Nýrnahettumergur', 'nýrnahettumerg:ur, nýrnahettumerg', 'Innsti hluti nýrnahettunnar. Hann losar adrenalín þegar mikið liggur við.', 'Gu 736, 921'),
   w('ADH', 'ADH, vasópressín:hk', 'Hormón sem lætur nýrun halda vatni í líkamanum. Það heitir líka vasópressín.', 'Gu 333, 904'),
+  w('β3-viðtaki', 'β3-viðtak:ki', 'Viðtaki fyrir noradrenalín og adrenalín, einkum á fituvef. Hann kveikir varmamyndun.', 'Gu 733'),
 ]
