@@ -9,7 +9,7 @@ import type { Lag } from '../heim/Stodgrind'
 import { AllirKaflar, Leit, Litaval } from './Gluggar'
 import { Aukaliffaeri, bakgrunnurFyrir, Litvinnsla } from './Likami'
 import { Skuffa } from '../svid/Skuffa'
-import { AUKA, BANKINN, FLOKKAR, flokkurKafla, hlutar, hopurFyrir, kafliFyrir, PROF, type Flokkur, type FlokkurId, type Hopur } from './skipan'
+import { AUKA, BANKINN, erIBanka, FLOKKAR, flokkurKafla, hlutar, hopurFyrir, kafliFyrir, PROF, type Flokkur, type FlokkurId, type Hopur } from './skipan'
 import { sidaFyrir } from './sidur'
 import type { Taugalag } from './Taugakerfi'
 import { useThema } from './themu'
@@ -42,7 +42,7 @@ function hornKerfis([y, haed, breidd]: [number, number, number], w: number, h: n
   const laust = Math.max(160, w - listi - 360), d = Math.min(60, Math.max((haed * h) / (Math.max(110, h - topp - nedst) * SJON), (breidd * h) / (SJON * laust))), m = y + ((topp - nedst) / 2 / h) * d * SJON
   return { fra: [0, m, d], a: [0, m, 0] }
 }
-const saekjaFlokk = (id: FlokkurId) => { if (id === 'stodkerfi') void forsaekjaStod(); else if (id === 'grunnurinn') forsaekja('grunnur'); else if (id === 'frumur') forsaekja('fruman'); else if (id === 'taugakerfi') forsaekja('heili') }
+const saekjaFlokk = (id: FlokkurId) => { if (id === 'stodkerfi') void forsaekjaStod(); else if (id === 'grunnurinn') forsaekja('grunnur'); else if (id === 'frumur') forsaekja('fruman'); else if (id === 'taugakerfi') forsaekja('heilinn') }
 
 /** Ef líkanið hleðst ekki eiga listinn, leitin og bánkinn samt að virka. */
 class Myndavorn extends Component<{ children: ReactNode }, { villa: boolean }> {
@@ -113,8 +113,8 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
   const smellt = (n: string) => {
     const slod = kafliFyrir(n)
     if (!slod) return
-    const id = flokkurKafla(slod)
-    // Kafli sem er ekki í neinum flokki, eins og Hormónin, opnar flokkinn sem líffærið sést í.
+    const id = erIBanka(slod) ? undefined : flokkurKafla(slod)
+    // Kafli í bánkanum, eins og Hormónin, opnar flokkinn sem líffærið sést í (undirstúkan í Kirtlum).
     const undir = id ? slod : n
     if (!flokkur) fara(`${id ?? 'liffaeri'}/${undir}`)
     else if (id && id !== flokkur) fara(`${id}/${slod}`)

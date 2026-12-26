@@ -4,6 +4,7 @@ import { H } from '../components/Smatt'
 import { MJO, Sledi, Takkar, undirslod, type Rammi } from '../lifur/efni'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
+import { stokkva } from '../svid/leid'
 import { gogn } from './gogn'
 import { deildY, ENDI, gangz, SVLIT, SVNAFN, TAUGAR, utX, utY } from './likan'
 import { Hryggur, Maena } from './Likon'
@@ -25,7 +26,7 @@ export default function Maenan({ ramma }: { ramma: Rammi }) {
       {munur > 1.2 && <Mal className="smatt">Rótin fer um {Math.round(munur)} cm niður mænuganginn í líkaninu áður en hún kemst út. Ræturnar lengjast eftir því sem neðar dregur því mænan er styttri en hryggurinn. <H b="Gr 107" /></Mal>}</>,
     tagl: <><h2>Mænutaglið</h2><Mal>Mænan endar í keilu. Neðan við hana hanga rætur lenda- og spjaldtauganna eins og tagl á hesti. <H b="Gr 107; 241" /></Mal><Sledi n="Bein" v={bein} set={setBein} /><Mal className="smatt">Hjá nýburum nær mænan niður að þriðja lendalið. Bilið á milli mænuenda og hryggenda skiptir máli þegar mænuvökvi er tekinn. <H b="Gr 99, 106" /></Mal></>,
   }
-  return <Leiksvid {...ramma} lykill={`${syn}${syn === 'taug' ? v : ''}`} blad={<><Takkar merki="Sýn" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{T[syn]}</>}>
+  return <Leiksvid {...ramma} lykill={`${syn}${syn === 'taug' ? v : ''}`} blad={<><Takkar merki="Sýn" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{T[syn]}<div className="takkar"><button type="button" onClick={() => stokkva('/stod-vodvar/taug')}>Taugarnar í vöðvunum</button></div></>}>
     <Strigi horn={horn} hlidrun={0.12} min={0.8} max={20} ljomi={0.25} lysing="Mænan og mænutaugarnar í hryggnum"><Suspense fallback={null}>
       <Hryggur birta={bein} /><Maena valid={syn === 'taug' ? v : null} litud={syn === 'heild' ? 0.8 : 0.55} onVelja={velja} />
       {syn === 'taug' && <><Merki position={[utX(v) + 0.12, utY(v) - 0.03, gangz(utY(v)) + 0.03]} hlid={70} texti={t.n} flokkur="lina fremst" />{!MJO && v > 9 && <Merki position={[-0.05, deildY(v), gangz(deildY(v)) - 0.03]} hlid={-110} texti={`Mænudeild ${t.n}`} flokkur="lina" />}</>}

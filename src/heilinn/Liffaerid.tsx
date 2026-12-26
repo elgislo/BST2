@@ -8,10 +8,12 @@ import { H } from '../components/Smatt'
 import { Heilinn, type Syn } from '../heili/Senur'
 import { MJO, Sledi, Takkar, undirslod, type Rammi } from '../lifur/efni'
 import { HR } from '../svid/hradi'
+import { stokkva } from '../svid/leid'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Barkarsneid, LAG, LOGIN, type Lag } from './Borkurinn'
 import { Hvelasena, type Svid } from './Hvelin'
 import { Kafa } from './Kafa'
+import { DYPRA, HLUTAR } from './hlutar'
 
 type Undir = 'sundur' | 'hvelin' | 'borkur'
 const UNDIR: [Undir, string][] = [['sundur', 'Taka í sundur'], ['hvelin', 'Hvelin tvö'], ['borkur', 'Börkurinn í lögum']]
@@ -65,20 +67,25 @@ function useSundur() {
     <Mal>{G ? G.x : <>Heilinn er byggður utan frá og inn: gráa skelin yst, hvíta efnið með símunum innan við hana, kjarnarnir djúpt inni og stilkurinn niður í mænuna. Veldu lag til að sjá hvar það situr, eða smelltu beint á hluta á myndinni. <H b="Gu 697" /></>}</Mal>
     <Takkar merki="Lag" kostir={(Object.keys(HOPAR) as Hopur[]).map((h) => [h, HOPAR[h].n] as [Hopur, string])} gildi={hopur} velja={velja} />
     <Takkar merki="Sýn" kostir={[['utan', 'Utan frá'], ['midja', 'Skorinn í miðju'], ['sundur', 'Sundurtekinn']]} gildi={syn} velja={setSyn} />
+    {G && G.hlutar.length > 1 && <Takkar merki="Hluti" kostir={G.hlutar.map((h) => [h, NOFN[h]] as [string, string])} gildi={hluti} velja={(h) => setHluti(hluti === h ? null : h)} />}
     {hluti && <p className="domur" role="status">{NOFN[hluti]}</p>}
+    {hluti && HLUTAR[hluti] && <Mal>{HLUTAR[hluti].t} <H b={HLUTAR[hluti].b} r={HLUTAR[hluti].r} /></Mal>}
+    {hluti && ((DYPRA[hluti] && DYPRA[hluti][0] !== 'liffaerid') || HORMON[hluti]) && <div className="takkar">{DYPRA[hluti] && DYPRA[hluti][0] !== 'liffaerid' && <button type="button" onClick={() => stokkva(`/heilinn/${DYPRA[hluti][0]}`)}>Sjá nánar: {DYPRA[hluti][1]}</button>}{HORMON[hluti] && <button type="button" onClick={() => stokkva(HORMON[hluti][0])}>{HORMON[hluti][1]}</button>}</div>}
     <Kafa sp={SUNDURKAFA} />
   </>
   return { blad, syn, valid: hluti ? [hluti] : (G?.hlutar ?? []), setHluti }
 }
+/** Hlutar heilans sem eru líka innkirtlar: hormónin sem þeir losa eru í kaflanum Hormónin. */
+const HORMON: Record<string, [string, string]> = { undirstuka: ['/kirtlar/undirstuka', 'Hormón undirstúkunnar'], heiladingull: ['/kirtlar/framhluti', 'Hormón heiladinguls'], heilakongull: ['/kirtlar/heilakongull', 'Melatónín í Hormónunum'] }
 const NOFN: Record<string, string> = {
-  ennisblad: 'Ennisblað', hreyfiborkur: 'Hreyfirönd', skynborkur: 'Skynrönd', hvirfilblad: 'Hvirfilblað', gagnaugablad: 'Gagnaugablað', hnakkablad: 'Hnakkablað',
+  ennisblad: 'Ennisblað', hreyfiborkur: 'Hreyfibörkur', skynborkur: 'Líkamsskynbörkur', hvirfilblad: 'Hvirfilblað', gagnaugablad: 'Gagnaugablað', hnakkablad: 'Hnakkablað',
   gyrdill: 'Gyrðilfelling', dreki: 'Dreki', mandla: 'Mandla', hvelatengsl: 'Hvelatengsl', djupkjarnar: 'Djúpkjarnar', stuka: 'Stúka', undirstuka: 'Undirstúka',
   heiladingull: 'Heiladingull', heilakongull: 'Heilaköngull', midheili: 'Miðheili', bru: 'Brú', maenukylfa: 'Mænukylfa', litliheili: 'Litli heili',
 }
 
 /* ---------- Hvelin tvö ---------- */
 const HVELAKAFA: [string, ReactNode][] = [
-  ['Af hverju víxlast sjónsviðin?', <>Það er ekki augað sem víxlast heldur sjónsviðið. Það sem er vinstra megin við það sem þú horfir á lendir á hægri helmingi beggja sjónhimna, og þær taugaþræðir fara saman aftur í hægra hvelið. Þess vegna fer vinstra sjónsviðið í hægra hvelið, hvort sem þú notar annað augað eða bæði. <H b="Gu 621, 622" /></>],
+  ['Af hverju víxlast sjónsviðin?', <>Það er ekki augað sem víxlast heldur sjónsviðið. Það sem er vinstra megin við það sem þú horfir á lendir á hægri helmingi beggja sjónhimna, og þeir taugaþræðir fara saman aftur í hægra hvelið. Þess vegna fer vinstra sjónsviðið í hægra hvelið, hvort sem þú notar annað augað eða bæði. <H b="Gu 621, 622" /></>],
   ['Af hverju eru málstöðvarnar bara öðrum megin?', <>Hjá um 95% fólks eru þær í vinstra hveli. Broca-svæðið í ennisblaði skipuleggur hreyfingar munns og barkakýlis til að mynda orð, og Wernicke-svæðið aftar í gagnaugablaðinu tengir hljóð og merkingu. <H b="Gu 700, 704" /></>],
   ['Hvað gerist í raun þegar tengslin eru skorin?', <>Aðgerðin var gerð við illvíga flogaveiki. Guyton lýsir unglingi þar sem aðeins vinstri helmingurinn skildi bæði ritað og talað mál; sá hægri skildi ritað mál en gat ekki talað. Hann gat brugðist við skipun sem aðeins hægra hvelið sá, án þess að það vinstra vissi hvers vegna. <H b="Gu 705" r={['gazzaniga05']} /></>],
   ['Eru þá tvær meðvitundir í hausnum?', <>Um það er deilt. Guyton lýsir tveimur aðskildum meðvitundum. Nýrri rannsókn á tveimur sjúklingum fann hins vegar að þeir gátu gert grein fyrir áreiti alls staðar í sjónsviðinu, hvort sem þeir svöruðu með vinstri hendi, hægri hendi eða með orðum, og höfundarnir telja að um sé að ræða eina meðvitund með klofna skynjun. <H b="Gu 705" r={['pinto17', 'pinto17b']} /></>],
@@ -142,8 +149,9 @@ function useBorkur() {
 }
 
 /* ---------- Flipinn ---------- */
-const HORN_HEILI: Horn = MJO ? { fra: [5.4, 1.2, 2.5], a: [0, -0.06, 0] } : { fra: [4.6, 1, 2.1], a: [0, -0.06, 0] }
-const HORN_SUNDUR: Horn = MJO ? { fra: [9.2, 1.5, 3], a: [0, -0.12, -0.05] } : { fra: [7.4, 1.2, 2.4], a: [0, -0.12, -0.05] }, HORN_MIDJA: Horn = { fra: [4.9, 0.3, 0.5], a: [0, -0.1, 0] }
+export const HORN_HEILI: Horn = MJO ? { fra: [5.4, 1.2, 2.5], a: [0, -0.06, 0] } : { fra: [4.6, 1, 2.1], a: [0, -0.06, 0] }
+export const HORN_SUNDUR: Horn = MJO ? { fra: [9.2, 1.5, 3], a: [0, -0.12, -0.05] } : { fra: [7.4, 1.2, 2.4], a: [0, -0.12, -0.05] }
+export const HORN_MIDJA: Horn = { fra: [4.9, 0.3, 0.5], a: [0, -0.1, 0] }
 const HORN_HVEL: Horn = MJO ? { fra: [0, 10.4, 7], a: [0, -0.1, 0.7] } : { fra: [0, 8.8, 5.9], a: [0, -0.1, 0.55] }
 const HORN_BORKUR: Horn = MJO ? { fra: [1.4, 1.1, 13.4], a: [-0.1, 0.1, 0] } : { fra: [1.6, 1.2, 10.4], a: [-0.1, 0.1, 0] }
 const LYSING: Record<Undir, string> = {

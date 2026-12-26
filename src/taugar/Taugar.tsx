@@ -105,7 +105,7 @@ export default function Taugar({ heim }: { heim: () => void }) {
       <Mal>{hindrad && E.lyf ? <>{E.lyf[1]} <H b={E.lyf[2]} /></> : <>{E.x} <H b={E.b} /></>}</Mal>
       <div className="skrefid"><p className="talning">Skref {sk + 1} af 6</p><h2>{S[sk][0]}</h2><Mal>{S[sk][1]} <H b="Gu 548, 732; Me 56, 84" /></Mal></div>
       <Mal className="smatt">Mótin eru ekki jafnsterk alla ævi. Þegar sama leiðin er notuð aftur og aftur styrkist hún, og þannig verða minningar til.</Mal>
-      <div className="takkar"><button type="button" onClick={() => stokkva('/heilinn/minni')}>Sjá styrkingu taugamóta í Heilanum</button></div>
+      <div className="takkar"><button type="button" onClick={() => stokkva('/heilinn/minni')}>Sjá styrkingu taugamóta í Heilanum</button><button type="button" onClick={() => stokkva('/heili/vidtakar')}>Viðtakarnir</button></div>
       </>
   )
   // Samlagning

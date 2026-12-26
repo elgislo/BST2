@@ -8,6 +8,7 @@ import type { P3 } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { Leiksvid, mjuk, Strigi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
+import { stokkva } from '../svid/leid'
 import { beygja, Fotleggir, type Taugleid, type Vodvi } from './Fotur'
 import { gangz } from './likan'
 import { Maena } from './Likon'
@@ -81,7 +82,8 @@ const SKREF: [number, string, ReactNode][] = [
 export default function Vidbragd({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn] = useState<Syn>(() => undirslod(['nagli', 'inni'] as const, 'nagli')), t = useRef(0), [sk, setSk] = useState(0)
   return <Leiksvid {...ramma} lykill={`${syn}${sk}`} blad={<><Takkar merki="Sýn" kostir={[['nagli', 'Líkaminn'], ['inni', 'Inni í mænunni']]} gildi={syn} velja={setSyn} /><h2>{SKREF[sk][1]}</h2><Mal>{SKREF[sk][2]}</Mal><div className="takkar"><button type="button" className="adal" onClick={() => { t.current = 0.5 }}>Stíga aftur á naglann</button></div>
-    {syn === 'inni' && <p className="maenulykill"><i style={{ background: KVEIK }} /><span>Örvar</span> <i style={{ background: HEML }} /><span>Hamlar</span></p>}<Mal className="smatt">Hér er hægt mikið á. Í líkamanum svarar vöðvinn á nokkrum millisekúndum. <H b="Gu 662" /></Mal></>}>
+    {syn === 'inni' && <p className="maenulykill"><i style={{ background: KVEIK }} /><span>Örvar</span> <i style={{ background: HEML }} /><span>Hamlar</span></p>}<Mal className="smatt">Hér er hægt mikið á. Í líkamanum svarar vöðvinn á nokkrum millisekúndum. <H b="Gu 662" /></Mal>
+    <div className="takkar"><button type="button" onClick={() => stokkva('/maena/brautir')}>Hvert fara boðin upp til heilans?</button></div></>}>
     <Strigi key={syn} horn={syn === 'nagli' ? { fra: MJO ? [-19, 1.5, 34] : [-15, 0.5, 27], a: [0, -2.9, 0] } : { fra: [0, 0.5, MJO ? 15 : 11.4], a: [0, -0.1, 0] }} hlidrun={syn === 'inni' ? 0.13 : 0.12} min={3} max={50} ljomi={0.35} lysing="Viðbragð þegar stigið er á nagla"><Suspense fallback={null}>
       {syn === 'nagli' ? <Naglinn t={t} /> : <Inni t={t} />}<Skrefin t={t} set={setSk} /></Suspense></Strigi>
   </Leiksvid>

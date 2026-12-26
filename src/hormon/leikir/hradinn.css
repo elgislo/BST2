@@ -1,0 +1,37 @@
+.hrad { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.hrad.leikur canvas { cursor: grab; } .hrad.leikur.kreist canvas { cursor: grabbing; }
+.hrad-yfir { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+/* Filmuræman neðst í tölvu, efst í síma. */
+.hrad-filma { position: absolute; left: calc(min(370px, 30vw) + 76px); right: 156px; bottom: 26px; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; }
+.hrad-filma > canvas { width: 100%; height: 92px; display: block; border-radius: 7px; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+.hrad-spilari { display: grid; justify-items: start; gap: 2px; min-width: 92px; font: 700 30px/1 var(--titill); color: #fdeee9; }
+.hrad-spilari small { font: 600 14px/1.2 var(--titill); color: #d3aea8; } .hrad-spilari i { font-style: normal; font-size: 20px; margin-right: 5px; }
+.hrad-maelar { display: grid; gap: 8px; width: 132px; font: 600 14px/1 var(--titill); } .hrad-maelar > div { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 8px; }
+.hrad-maelar i { position: relative; height: 8px; border-radius: 9px; background: linear-gradient(90deg, #5aa8ff, #60d68e 38%, #60d68e 62%, #ff6a4a); } .hrad-maelar u { position: absolute; top: -4px; left: 50%; width: 6px; height: 16px; margin-left: -3px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 2px #1c1016; }
+/* Textinn neðst, eins og í bíó. */
+.hrad-texti { position: absolute; left: calc(min(370px, 30vw) + 76px); right: 156px; bottom: 134px; text-align: center; } .hrad-texti span { display: inline-block; padding: 7px 16px; border-radius: 10px; background: rgba(12,5,8,.8); color: #fff6d8; font: 600 19px/1.35 var(--titill); text-wrap: balance; animation: hrad-inn .3s; }
+@keyframes hrad-inn { from { opacity: 0; translate: 0 8px; } }
+/* Augnlokin síga yfir myndina þegar líkaminn er að sofna. */
+.hrad-lok { position: absolute; left: -12%; right: -12%; height: 62%; background: #050308; transform: translateY(calc(var(--s, 0) * 100% - 100%)); } .hrad-lok.efra { top: 0; border-radius: 0 0 50% 50% / 0 0 34% 34%; } .hrad-lok.nedra { bottom: 0; border-radius: 50% 50% 0 0 / 34% 34% 0 0; transform: translateY(calc(100% - var(--s, 0) * 100%)); }
+/* Filman hitnar og brennur í gegn. */
+.hrad-hiti { position: absolute; inset: 0; opacity: calc(var(--b, 0) * .9); background: radial-gradient(ellipse at 60% 46%, transparent 34%, rgba(255,92,20,.35) 68%, rgba(255,60,0,.85)); }
+.hrad-gat { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+.hrad-rondur { position: absolute; inset: -20px 0; opacity: calc(var(--f, 0) * .5); background: repeating-linear-gradient(0deg, transparent 0 74px, rgba(255,255,255,.13) 74px 77px, transparent 77px 190px); animation: hrad-rul .42s linear infinite; } @keyframes hrad-rul { to { transform: translateY(190px); } }
+/* Prófunarhamurinn: spólan. */
+.hrad-spola { position: absolute; left: calc(min(370px, 30vw) + 76px); right: 32px; bottom: 30px; pointer-events: auto; display: grid; gap: 6px; justify-items: center; } .hrad-spola > b { font: 700 34px/1 var(--titill); text-shadow: 0 2px 14px #000; }
+.hrad-spola label { display: grid; width: min(720px, 100%); gap: 4px; } .hrad-spola label > span { display: flex; justify-content: space-between; font: 600 15px/1.2 var(--titill); color: #f3dcd6; text-shadow: 0 1px 8px #000; }
+.hrad-spola input { appearance: none; -webkit-appearance: none; width: 100%; height: 58px; margin: 0; border-radius: 9px; cursor: ew-resize; touch-action: none; background: radial-gradient(circle, transparent 0, transparent 0), repeating-linear-gradient(90deg, #f3e0da 0 7px, transparent 7px 15px) 4px 4px / 100% 5px repeat-x, repeating-linear-gradient(90deg, #f3e0da 0 7px, transparent 7px 15px) 4px calc(100% - 4px) / 100% 5px repeat-x, linear-gradient(90deg, #3f7fd8, #58b8c8 24%, #60d68e 42%, #60d68e 52%, #ffb84a 70%, #f0452a) 0 50% / 100% 34px no-repeat, #14090d; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+.hrad-spola input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 66px; border-radius: 9px; background: #fff; border: 3px solid #1c1016; box-shadow: 0 0 0 2px #fff, 0 4px 14px rgba(0,0,0,.6); } .hrad-spola input::-moz-range-thumb { width: 26px; height: 60px; border-radius: 9px; background: #fff; border: 3px solid #1c1016; }
+.leiksvid .hrad-tonn { position: absolute; right: 32px; top: 84px; pointer-events: auto; padding: 0 14px; height: 40px; font-size: 14px; }
+.hrad-uppgjor { width: 100%; height: 118px; display: block; border-radius: 7px; } .hrad-leynt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.leiksvid .hrad-tengt { display: flex; flex-wrap: wrap; gap: 6px; } .leiksvid .hrad-tengt button { padding: 7px 13px; font-size: 14px; }
+@media (min-width: 761px) { .hrad-gat { mask-image: linear-gradient(90deg, transparent min(360px, 29vw), #000 min(480px, 40vw)); } }
+@media (max-width: 760px) {
+  .hrad-filma { left: 10px; right: 10px; top: 96px; bottom: auto; grid-template-columns: auto 1fr; gap: 6px 10px; } .hrad-filma > canvas { height: 66px; grid-column: 1 / -1; order: -1; }
+  .hrad-spilari small { font-size: 13px; } .hrad-spilari { font-size: 19px; min-width: 0; display: flex; align-items: baseline; gap: 8px; } .hrad-spilari i { display: none; }
+  .hrad-maelar { width: auto; grid-template-columns: repeat(3, auto); justify-content: end; gap: 9px; font-size: 13px; min-width: 0; } .hrad-maelar > div { grid-template-columns: auto 30px; gap: 5px; } .hrad-maelar i { height: 6px; } .hrad-maelar u { height: 13px; }
+  .hrad-texti { left: 10px; right: 10px; bottom: calc(var(--botn, 56px) + 10px); } .hrad-texti span { font-size: 16px; padding: 7px 12px; }
+  .hrad-spola { left: 14px; right: 14px; bottom: calc(var(--botn, 56px) + 104px); } .hrad-spola > b { font-size: 26px; } .hrad-spola input { height: 50px; } .hrad-spola.falin { visibility: hidden; }
+  .leiksvid .hrad-tonn { right: 14px; top: 104px; height: 44px; } .leiksvid .hrad.leikur .hrad-tonn { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hrad-rondur { display: none; } .hrad-texti span { animation: none; } }

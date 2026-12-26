@@ -7,6 +7,7 @@ import { useNet, type P3 } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { Leiksvid, Strigi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
+import { stokkva } from '../svid/leid'
 import { HVITT, Sneid, stadir } from './Sneid'
 
 /* Mænan er stækkuð og klippt í þrjár sneiðar svo leiðirnar sjáist. Hægri hlið líkamans er við -x og aftur er við -z. */
@@ -51,7 +52,8 @@ export default function Brautir({ ramma }: { ramma: Rammi }) {
   const nid: ReactNode = sk === 'enginn' ? null : !F ? <>Höndin er tengd fyrir ofan skurðinn. Boðin sleppa því alveg við hann.</> : stopp ? b === 'hreyfing' ? <>Skipunin stoppar við skurðinn og {hl === 'H' ? 'hægri' : 'vinstri'} fóturinn lamast. <H b="Gu 590" /></> : <>Boðin stoppa við skurðinn. {b === 'snerting' ? 'Snerting' : 'Sársauki'} í {hlutur} finnst ekki. <H b="Gu 590" /></> : <>Boðin fara upp hinum megin við skurðinn og komast alla leið. <H b="Gu 590" /></>
   return <Leiksvid {...ramma} lykill={b + hl + fot + sk} blad={<><Takkar merki="Boð" kostir={[['snerting', 'Snerting'], ['sarsauki', 'Sársauki'], ['hreyfing', 'Hreyfing']]} gildi={b} velja={setB} /><h2>{sk === 'enginn' ? TEXTI[b].h : stopp ? 'Boðin komast ekki í gegn' : 'Boðin komast í gegn'}</h2><Mal>{sk === 'enginn' ? TEXTI[b].x : nid}</Mal>
     <Takkar merki="Hvar" kostir={[['fotur', 'Fótur'], ['hond', 'Hönd']]} gildi={fot} velja={setFot} /><Takkar merki="Hlið" kostir={[['H', 'Hægri'], ['V', 'Vinstri']]} gildi={hl} velja={setHl} /><Takkar merki="Skurður" kostir={[['enginn', 'Heil mæna'], ['halfur', 'Skera hægri helming'], ['alveg', 'Skera alveg']]} gildi={sk} velja={setSk} />
-    <Mal className="smatt">{sk === 'halfur' ? <>Þetta kallast Brown-Séquard-heilkenni. Hreyfing og fín snerting tapast sömu megin og skurðurinn en sársauki og hiti hinum megin. <H b="Gu 590" /></> : TEXTI[b].s}</Mal></>}>
+    <Mal className="smatt">{sk === 'halfur' ? <>Þetta kallast Brown-Séquard-heilkenni. Hreyfing og fín snerting tapast sömu megin og skurðurinn en sársauki og hiti hinum megin. <H b="Gu 590" /></> : TEXTI[b].s}</Mal>
+    <div className="takkar">{b === 'hreyfing' ? <button type="button" onClick={() => stokkva('/heilinn/hreyfing')}>Hreyfingin í heilanum</button> : <button type="button" onClick={() => stokkva('/heilinn/skynjun')}>Skynjunin í heilanum</button>}</div></>}>
     <Strigi horn={{ fra: [5, 1.6, 13.2], a: [0, -0.75, 0] }} hlidrun={0.12} min={2.5} max={22} ljomi={0.3} lysing="Taugabrautir frá mænu til heila"><Suspense fallback={null}>
       <Heilinn /><Kylfan />{([[YH, HS], [YL, LS]] as const).map(([y, i]) => <group key={y} position={[0, y, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={K}><Sneid i={i} d={0.3} birta={(q) => (q === 'gratt' ? 0.6 : 0.34)} /></group>)}
       <Leidin b={b} fot={F} hl={hl} sk={sk} />
