@@ -13,7 +13,7 @@ export default [
   w('Spennustýrð göng', 'spennustýrðu göngin, spennustýrðu Na⁺-göngin, spennustýrðu K⁺-göngin, spennustýrð K⁺-göng, spennustýrð Na⁺-göng, spennustýrðum Na⁺-göngum', 'Göng í himnunni sem opnast þegar spennan breytist og hleypa þá einni gerð jóna í gegn.', 'Me 60, 61'),
   w('Lekagöng', 'lekagöng, lekagöngum, lekagöngin', 'Göng í himnunni sem eru alltaf opin og hleypa jónum hægt í gegn.', 'Gu 59'),
   w('Raníver-hnútur', 'Raníver-hnút:ur, Ranvier-hnút:ur', 'Bil á milli mýelínkafla á símanum. Taugaboðið hoppar frá einu bili til þess næsta.', 'Me 50, 63'),
-  w('Oligodendrócýtar', 'oligodendrócýt:ki, oligodendrócýtum', 'Hjálparfrumur í heila og mænu sem vefja mýelíni utan um taugasíma.', 'Me 55'),
+  w('Oligodendrócýtar', 'oligodendrócýt:ki, oligodendrócýtum, oligodendróglía, oligodendróglíu', 'Hjálparfrumur í heila og mænu sem vefja mýelíni utan um taugasíma.', 'Me 55'),
   w('Asetýlkólín', 'asetýlkólín:hk', 'Boðefni sem lætur vöðva dragast saman, hægir á hjartanu og hjálpar minninu.', 'Me 214, 217'),
   w('Glútamat', 'glútamat:hk', 'Algengasta örvandi boðefni heilans. Án þess gætum við ekki lært.', 'Me 232, 236'),
   w('NMDA-viðtaki', 'AMPA- og NMDA-viðtaka, NMDA-viðtak:ki, AMPA-viðtak:ki', 'Viðtakar fyrir boðefnið glútamat. Þeir hleypa jónum inn og eiga þátt í námi og minni.', 'Me 236, 239'),
@@ -31,4 +31,9 @@ export default [
   w('Locus coeruleus', 'locus coeruleus', 'Lítill frumuhópur í heilastofninum sem sendir noradrenalín um nær allan heilann.', 'Me 72, 184'),
   w('Saumkjarnar', 'saumkjörnum, saumkjarnar, saumkjarna, saumkjarnarnir', 'Frumuhópar í miðlínu heilastofnsins. Þaðan kemur nær allt serótónín heilans.', 'Me 196'),
   w('Djúpkjarnar', 'djúpkjarna, djúpkjarnar, djúpkjarnarnir, djúpkjörnum, djúpkjarnanna', 'Frumuhópar djúpt í heilanum sem hjálpa til við að hefja hreyfingar og fínstilla þær.', 'Gu 689'),
+  w('Míkróglía', 'míkróglí:va', 'Ónæmisfruma heilans og minnsta stoðfruman. Hún bregst fyrst við þegar vefur skaddast.', 'Me 56'),
+  w('Glútamín', 'glútamín:hk', 'Amínósýra. Stjarnfrumur breyta glútamati í glútamín og skila því aftur til taugafrumunnar.', 'Me 57'),
+  w('Mýelínslíður', 'mýelínslíður, mýelínslíðrið, mýelínslíðri, mýelínslíðrinu, mýelínslíðurs, mýelínslíðrin, mýelínslíðrum, mýelínslíðrunum', 'Fituhjúpurinn utan um taugasíma. Hann einangrar símann svo boðið berist hraðar.', 'Gu 67, 68'),
+  w('Rúmleg samlagning', 'rúmleg samlagning, rúmlegri samlagningu, rúmlegrar samlagningar', 'Mörg taugamót skjóta samtímis á ólíkum stöðum á frumunni og áhrifin leggjast saman.', 'Gu 554, 555'),
+  w('Tímaleg samlagning', 'tímaleg samlagning, tímalegri samlagningu, tímalegrar samlagningar', 'Sama taugamótið skýtur oft í röð og breytingarnar leggjast hver ofan á aðra áður en þær dvína.', 'Gu 555'),
 ]

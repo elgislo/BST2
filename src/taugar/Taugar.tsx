@@ -3,10 +3,15 @@ import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
+import { MJO } from '../lifur/efni'
+import { stokkva } from '../svid/leid'
 import { SPURN } from './spurn'
 import { HI, HI_BIL, hiFasi, hiV, Himnubutur, LJ, nullTF, orva, Spennurit, Taugafruma, Taugamot, TF, Timarit, TM, tmSkref, type Brottnam, type Slidur } from './Senur'
+import { Samsena } from './Samsena'
+import { Trodsena, TRODNOFN, TRODSTADIR, type Trod } from './Trodsena'
+import { ferill, hamark, kviknar, HVILD, THROSK, type Lysing } from './samlagning'
 
-type Ham = 'bod' | 'himna' | 'mot' | 'prof'
+type Ham = 'bod' | 'himna' | 'mot' | 'saman' | 'trod' | 'prof'
 const ATVIK: Record<typeof TF.atvik, { h: string; t: string; b: string }> = {
   '': { h: 'Fáðu frumuna til að senda boð', t: 'Stilltu styrk áreitisins og örvaðu griplurnar. Staðbundin afskautun leggst saman við símahólinn og þarf að lyfta spennunni úr −70 mV upp í þröskuld.', b: 'Me 60, 61; Gu 62' },
   veikt: { h: 'Of veikt', t: 'Staðbundna afskautunin náði ekki þröskuldi. Hún dofnar hratt á leið sinni og spennustýrðu göngin opnast ekki.', b: 'Me 61, 63; Gu 69' },
@@ -42,12 +47,39 @@ const skref = (E: Efni, hindrad: boolean): [string, string][] => [
   E.ahrif === 1 ? ['Afskautun', 'Göng opnast. Þröskuldi er náð og ný boðspenna kviknar.'] : E.ahrif === -1 ? ['Ofskautun', 'Spennan fjarlægist þröskuldinn. Boð verður ólíklegra.'] : ['Göng opnast', 'Jónirnar ráða því hvort himnan afskautast eða ofskautast.'],
   hindrad ? ['Boðefnið situr eftir', 'Áhrifin vara lengur.'] : E.br === 'ensim' ? ['Ensím brýtur það niður', 'Áhrifin hætta fljótt.'] : E.br === 'upptaka' ? ['Það er tekið upp aftur', 'Taugafruman eða taugatróðið sækir það.'] : ['Það flæðir burt', 'Þá nær það ekki lengur til viðtakanna.'],
 ]
-const BO: Horn = { fra: [-5.5, 5, 23], a: [5, -0.2, 0] }, HM: Horn = { fra: [1.8, 1.4, 18.8], a: [-0.6, -1.05, 0] }, MO: Horn = { fra: [1.4, 2.2, 18], a: [0.4, 0.9, 0] }
+
+/** Stoðfrumurnar fjórar. Lýsingarnar eru úr Meyer 55 til 57 og Guyton 743 og 744. */
+const TROD: { id: Trod; t: string; b: string }[] = [
+  { id: 'stjarna', t: 'Stærsta stoðfrumugerðin, stjörnulaga með marga arma. Hún heldur jónum og boðefnum í skefjum í kringum frumurnar, sækir glútamat úr taugamótabilinu og breytir því í glútamín, og fætur hennar liggja að háræðunum þar sem þeir viðhalda blóð-heilaþröskuldinum og tengja virkni frumnanna við blóðflæðið. Í mannsberki eru þær ívið fleiri en taugafrumurnar sjálfar.', b: 'Me 17, 56, 57; Gu 743, 744' },
+  { id: 'oligo', t: 'Býr til mýelínslíðrið í heila og mænu. Hún sendir út marga spaðalaga arma og vefur bútum um marga ólíka síma í einu. Í MS-sjúkdómi ræðst ónæmiskerfið á mýelínið sem þessar frumur búa til.', b: 'Me 50, 57' },
+  { id: 'schwann', t: 'Mýelínfruma úttaugakerfisins. Ein fruma þjónar einum síma og vefur sig um einn bút hans. Þegar úttaug slitnar losa Schwann-frumur vaxtarþætti og leggja símanum leið til baka að marki sínu. Oligodendrócýtar gera hvorugt, og þess vegna gróa taugar í heila og mænu ekki á sama hátt.', b: 'Me 56, 57' },
+  { id: 'mikro', t: 'Ónæmisfruma heilans og sú minnsta. Hún er fyrst á vettvang þegar vefur skaddast og bregst við bólgumerkjum, og ræsir svo stjarnfrumurnar í kringum sig.', b: 'Me 56' },
+]
+
+/** Ferillinn úr hermuninni: spennan í frumubolnum og boðspennan ef þröskuldi er náð. */
+function Samrit({ l }: { l: Lysing }) {
+  const p = ferill(l), B = 320, H = 150, endir = p.length ? p[p.length - 1][0] : 1
+  // Lóðrétta bilið fylgir ferlinum svo litlar breytingar sjáist þegar ekkert boð kviknar.
+  const lagst = Math.min(HVILD - 2, ...p.map(([, v]) => v)), haest = Math.max(THROSK + 2, ...p.map(([, v]) => v))
+  const x = (t: number) => 14 + (t / endir) * (B - 26), y = (v: number) => 12 + ((haest - v) / (haest - lagst)) * (H - 30)
+  const d = p.map(([t, v], i) => `${i ? 'L' : 'M'}${x(t).toFixed(1)} ${y(v).toFixed(1)}`).join('')
+  return <svg viewBox={`0 0 ${B} ${H}`} style={{ display: 'block', width: '100%', margin: '2px 0 6px', overflow: 'visible' }} role="img" aria-label="Himnuspenna í frumubolnum yfir tíma">
+    {([[THROSK, '#ffc45a', 'Þröskuldur −55'], [HVILD, '#a98e8a', 'Hvíld −70']] as const).map(([v, c, n]) => <g key={n}>
+      <line x1={14} y1={y(v)} x2={B - 12} y2={y(v)} stroke={c} strokeWidth={1} strokeDasharray="4 6" opacity={0.6} />
+      <text x={16} y={y(v) - 4} fill={c} style={{ font: '600 9px var(--titill)' }}>{n}</text>
+    </g>)}
+    <path d={d} fill="none" stroke="#fdeee9" strokeWidth={2.2} strokeLinejoin="round" />
+    <text x={B - 12} y={H - 2} textAnchor="end" fill="rgba(255,225,215,.6)" style={{ font: '600 9px var(--titill)' }}>{Math.round(endir)} ms</text>
+  </svg>
+}
+const BO: Horn = { fra: [-5.5, 5, 23], a: [5, -0.2, 0] }, TR: Horn = { fra: [0, 0.6, 28], a: [-0.6, 0, 0] }, SA: Horn = MJO ? { fra: [2.0, 1.0, 27], a: [0, -0.9, 0] } : { fra: [2.2, 1.2, 22], a: [0, -0.9, 0] }, HM: Horn = { fra: [1.8, 1.4, 18.8], a: [-0.6, -1.05, 0] }, MO: Horn = { fra: [1.4, 2.2, 18], a: [0.4, 0.9, 0] }
 const sek = (x: number) => x.toFixed(1).replace('.', ',')
 
 export default function Taugar({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('bod'), [mv, setMv] = useState(8), [slidur, setSlidur] = useState<Slidur>('heilt'), [, tik] = useState(0)
   const [spila, setSpila] = useState(true), [dey, setDey] = useState(false), [e, setE] = useState(0), [k, setK] = useState(1), [hindrad, setHindrad] = useState(false)
+  const [trod, setTrod] = useState<Trod>('stjarna')
+  const [orvandi, setOrvandi] = useState(8), [hamlandi, setHamlandi] = useState(0), [lotur, setLotur] = useState(1), [bil, setBil] = useState(6), [skot, setSkot] = useState(1)
   useEffect(() => { nullTF(); const id = setInterval(() => tik((n) => n + 1), 100); return () => clearInterval(id) }, [ham])
   useEffect(() => { HI.t = HI_BIL[0] }, [ham])
   const A = ATVIK[TF.atvik]
@@ -72,13 +104,44 @@ export default function Taugar({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" className="adal" onClick={() => setK(k + 1)}>Senda boð</button>{E.lyf && <button type="button" aria-pressed={hindrad} onClick={() => { setHindrad(!hindrad); setK(k + 1) }}>{E.lyf[0]}</button>}</div>
       <Mal>{hindrad && E.lyf ? <>{E.lyf[1]} <H b={E.lyf[2]} /></> : <>{E.x} <H b={E.b} /></>}</Mal>
       <div className="skrefid"><p className="talning">Skref {sk + 1} af 6</p><h2>{S[sk][0]}</h2><Mal>{S[sk][1]} <H b="Gu 548, 732; Me 56, 84" /></Mal></div>
+      <Mal className="smatt">Mótin eru ekki jafnsterk alla ævi. Þegar sama leiðin er notuð aftur og aftur styrkist hún, og þannig verða minningar til.</Mal>
+      <div className="takkar"><button type="button" onClick={() => stokkva('/heilinn/minni')}>Sjá styrkingu taugamóta í Heilanum</button></div>
       </>
   )
-  const blad = ham === 'bod' ? bBlad : ham === 'himna' ? hBlad : ham === 'mot' ? mBlad : <Prof spurningar={SPURN} />
+  // Samlagning
+  const L: Lysing = { orvandi, hamlandi, lotur, bil }
+  const kvikn = kviknar(L) !== null, topp = hamark(L)
+  const sBlad = (
+    <><h2>{kvikn ? 'Boðspenna kviknar' : 'Ekkert boð'}</h2>
+      <Mal className="meginmal lagmark">{lotur > 1
+        ? <>Sama mótaknippið skýtur {lotur} sinnum með {bil} ms millibili. Hver breyting dvínar á um 15 ms, svo ef næsta boð kemur áður leggst það ofan á hitt. Þetta er <b>tímaleg samlagning</b>. <H b="Gu 555" /></>
+        : <>{orvandi} mót skjóta samtímis. Hvert þeirra lyftir spennunni í bolnum um tæpan millivolt, og áhrifin leggjast saman hvar sem mótin sitja á frumunni. Þetta er <b>rúmleg samlagning</b>. <H b="Gu 554, 555" /></>}
+        {hamlandi > 0 && <> Hamlandi mótin draga á móti og geta slökkt á boðinu þótt örvunin sé næg ein og sér. <H b="Gu 555" /></>}</Mal>
+      <Samrit l={L} />
+      <p className="domur" role="status">Samlagningin nær {topp.toFixed(1).replace('.', ',').replace('-', '−')} mV · þröskuldur er −55 mV</p>
+      <div className="takkar"><button type="button" className="adal" onClick={() => setSkot(skot + 1)}>Senda boð</button></div>
+      <div className="styrkur"><label>Örvandi mót: {orvandi}<input type="range" min={0} max={20} value={orvandi} onChange={(x) => setOrvandi(+x.target.value)} /></label></div>
+      <div className="styrkur"><label>Hamlandi mót: {hamlandi}<input type="range" min={0} max={8} value={hamlandi} onChange={(x) => setHamlandi(+x.target.value)} /></label></div>
+      <div className="styrkur"><label>Skot í röð: {lotur}<input type="range" min={1} max={5} value={lotur} onChange={(x) => setLotur(+x.target.value)} /></label></div>
+      {lotur > 1 && <div className="styrkur"><label>Millibil: {bil} ms<input type="range" min={1} max={20} value={bil} onChange={(x) => setBil(+x.target.value)} /></label></div>}
+      <Mal className="smatt">Eitt mót gefur 0,5 til 1 mV og þröskuldur er 10 til 20 mV yfir hvíldarspennu. Myndin hjá Guyton sýnir 4, 8 og 16 mót, og það síðasta kveikir boðið. Hér er hvert mót 0,95 mV og hermunin er einfölduð skýringarmynd. <H b="Gu 554, 555" /></Mal>
+      <ul className="lykill"><li><i style={{ background: '#ff8a5c' }} />Örvandi mót</li><li><i style={{ background: '#6fb8ff' }} />Hamlandi mót</li></ul></>
+  )
+  // Taugatróðið. Á mjóum skjá kemst öll senan ekki fyrir, svo þar er þyst að völdu frumunni.
+  const TR0 = TROD.find((x) => x.id === trod)!
+  const trHorn: Horn = MJO ? { fra: [TRODSTADIR[trod][0], TRODSTADIR[trod][1] + 0.2, 30], a: [TRODSTADIR[trod][0], TRODSTADIR[trod][1] - 0.4, 0] } : TR
+  const tBlad = (
+    <><h2>{TRODNOFN[trod]}</h2><Mal className="meginmal lagmark">{TR0.t} <H b={TR0.b} /></Mal>
+      <div className="valkostir i-rod">{TROD.map((x) => <button key={x.id} type="button" aria-pressed={x.id === trod} onClick={() => setTrod(x.id)}>{TRODNOFN[x.id]}</button>)}</div>
+      <Mal className="smatt">Formin eru teiknuð eftir lýsingum og eru skýringarmynd, ekki mæling. Taugatróðið leiðir ekki boð sjálft en án þess kæmust boðin hvorki hratt né örugglega á leiðarenda. <H b="Me 55" /></Mal></>
+  )
+  const blad = ham === 'bod' ? bBlad : ham === 'himna' ? hBlad : ham === 'mot' ? mBlad : ham === 'saman' ? sBlad : ham === 'trod' ? tBlad : <Prof spurningar={SPURN} />
   return (
-    <Leiksvid titill="Taugafruman" heim={heim} ham={ham} hamir={[['bod', 'Sendu boð'], ['himna', 'Boðspennan'], ['mot', 'Taugamótin'], ['prof', 'Prófa mig']]} onHam={setHam} lykill={ham} blad={blad}
+    <Leiksvid titill="Taugafruman" heim={heim} ham={ham} hamir={[['bod', 'Sendu boð'], ['himna', 'Boðspennan'], ['mot', 'Taugamótin'], ['saman', 'Samlagning'], ['trod', 'Taugatróðið'], ['prof', 'Prófa mig']]} onHam={setHam} lykill={ham} blad={blad}
       nidri={ham === 'bod' ? <Spennurit key="a" saga={() => TF.saga} V={() => TF.V} /> : ham === 'himna' ? <Timarit deyfing={dey} onDrag={() => { if (spila) setSpila(false) }} /> : ham === 'mot' ? <Spennurit key="b" saga={() => TM.saga} V={() => TM.V} nafn="Himnuspenna eftirmótafrumu" /> : undefined}>
-      {ham === 'himna' ? <Strigi key="h" horn={HM} hlidrun={0.12} ljomi={0.35} lysing="Sneið úr himnu símans með natríum- og kalíumgöngum"><Himnubutur keyrsla={spila} deyfing={dey} /></Strigi>
+      {ham === 'trod' ? <Strigi key="g" horn={trHorn} hlidrun={0.12} ljomi={0.35} max={40} lysing="Taugafruma og stoðfrumurnar fjórar í kringum hana"><Trodsena valid={trod} /></Strigi>
+        : ham === 'saman' ? <Strigi key="s" horn={SA} hlidrun={0.12} ljomi={0.35} max={30} lysing="Frumubolur með mótum á griplunum og síma niður úr símahólnum"><Samsena l={L} keyrsla={skot} /></Strigi>
+        : ham === 'himna' ? <Strigi key="h" horn={HM} hlidrun={0.12} ljomi={0.35} lysing="Sneið úr himnu símans með natríum- og kalíumgöngum"><Himnubutur keyrsla={spila} deyfing={dey} /></Strigi>
         : ham === 'mot' ? <Strigi key="m" horn={MO} hlidrun={0.12} ljomi={0.35} lysing="Taugamót í nærmynd"><Taugamot litur={E.litur} ahrif={E.ahrif} brottnam={E.br} hindrad={hindrad} keyrsla={k * 100 + e} /></Strigi>
           : <Strigi key="t" simavidd={1.3} horn={BO} hlidrun={0.11} ljomi={0.45} max={60} lysing="Taugafruma með griplum, síma og mýelínslíðri"><Suspense fallback={null}><Taugafruma slidur={slidur} nofn={ham === 'bod'} /></Suspense></Strigi>}
     </Leiksvid>
