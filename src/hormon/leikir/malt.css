@@ -1,0 +1,36 @@
+/* Leikurinn Máltíðin. Staðsetning merkjanna kemur úr S.proj í MaltSena.tsx. */
+.leiksvid:has(.malthud) .svidsmynd::after { background: linear-gradient(90deg, rgba(10,2,8,.7) 0, rgba(10,2,8,.4) 22%, transparent 36%); }
+.malthud { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; font-family: var(--titill); }
+.maltflaedi { position: absolute; inset: 0; pointer-events: auto; touch-action: none; cursor: none; user-select: none; -webkit-user-select: none; }
+.malthud.lok .maltflaedi { cursor: default; }
+.maltrettir { position: absolute; top: 62px; left: calc(min(390px, 31vw) + (100% - min(390px, 31vw)) / 2); transform: translateX(-50%); display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.maltrettir li { padding: 4px 12px; border-radius: 999px; background: rgba(30,10,20,.55); border: 1px solid rgba(255,225,215,.16); color: rgba(255,240,235,.55); font: 600 13px/1.2 var(--titill); transition: all .3s; }
+.maltrettir li.nu { background: #ff7ab8; border-color: #ffb3d4; color: #2a0716; box-shadow: 0 0 16px rgba(255,122,184,.55); }
+.maltrettir li.buid { color: rgba(255,240,235,.9); border-color: rgba(255,225,215,.4); }
+.mlabel { position: absolute; left: 0; top: 0; display: grid; gap: 3px; padding: 5px 9px 6px; border-radius: 11px; background: rgba(28,8,18,.62); border: 1px solid rgba(255,225,215,.14); color: #fff; font: 600 12px/1.15 var(--titill); white-space: nowrap; will-change: transform; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.mlabel b { font-weight: 700; font-size: 12.5px; letter-spacing: .2px; }
+.mlabel.dauf { background: transparent; border-color: transparent; opacity: .72; padding: 0; } .mlabel.dauf b { font-size: 11.5px; font-weight: 600; }
+.mph { justify-self: start; padding: 1px 7px; border-radius: 6px; color: #20080f; font: 700 11.5px/1.3 var(--titill); background: rgba(255,255,255,.18); text-shadow: none; }
+.mlabel i { display: grid; grid-template-columns: 48px 56px; align-items: center; font-style: normal; background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.16)) 48px 50% / 56px 5px no-repeat; }
+.mlabel i em { font: 500 10.5px/1 var(--titill); font-style: normal; opacity: .85; } .mlabel i u { display: block; height: 5px; width: 0; border-radius: 3px; background: #fff; transition: width .12s linear; }
+.bgl u { background: #ff7ab8; } .bsec u { background: #4fd8ff; } .bcck u { background: #9ef045; } .bgb u { background: #6fcf4a; } .bveg u { background: #7fe0a0; } .bfita u { background: #ffe27a; }
+.mlabel[data-k="fita"] i { grid-template-columns: 56px; background-position: 0 50%; } .mlabel[data-k="fita"] i u { grid-column: 1; }
+.mlabel .hatta, .mlabel.hatta { animation: malthatta .45s ease-in-out infinite alternate; } .mlabel i.hatta u { background: #ff4a3a; } @keyframes malthatta { to { filter: drop-shadow(0 0 7px #ff3a30); } }
+.maltkvardi { position: absolute; left: calc(min(390px, 31vw) + 18px); bottom: 92px; display: grid; grid-template-columns: repeat(4, 1fr) auto; align-items: center; width: 150px; gap: 0; font: 600 10.5px/1 var(--titill); color: #ffe7df; }
+.maltkvardi i { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #d7191c 0, #f0442a 20%, #fdae3b 42%, #f7e04a 57%, #a8dc50 71%, #38c172 85%, #2b9fd9 100%); box-shadow: 0 0 8px rgba(255,120,80,.35); margin-bottom: 3px; }
+.maltkvardi b { grid-row: 2; grid-column: 5; padding-left: 6px; } .maltkvardi span { grid-row: 2; }
+.malttag { position: absolute; left: 0; top: 0; display: grid; gap: 1px; justify-items: center; padding: 4px 11px 5px; border-radius: 13px; background: rgba(28,8,18,.78); border: 1px solid rgba(255,225,215,.3); color: #fff; opacity: 0; transition: opacity .15s, background .2s; white-space: nowrap; will-change: transform; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.malttag b { font: 700 14px/1.1 var(--titill); } .malttag small { font: 500 11.5px/1.1 var(--titill); opacity: .9; }
+.malttag[data-z="g"] { border-color: #ff7ab8; box-shadow: 0 0 14px rgba(255,122,184,.5); } .malttag[data-z="sprey"] { border-color: #4fd8ff; box-shadow: 0 0 14px rgba(79,216,255,.5); } .malttag[data-z="gall"], .malttag[data-z="portur"] { border-color: #9ef045; box-shadow: 0 0 14px rgba(158,240,69,.5); }
+.maltrit { margin: 0; } .maltrit svg { display: block; width: 100%; } .maltrit text { font: 500 11px var(--titill); fill: #d9bcb6; } .maltrit .mr { font-size: 10px; fill: #ffc9d8; opacity: .85; }
+.maltrit figcaption { display: flex; flex-wrap: wrap; gap: 4px 14px; font: 500 12.5px var(--titill); color: #d9bcb6; } .maltrit figcaption span { display: flex; align-items: center; gap: 6px; } .maltrit figcaption span::before { content: ''; width: 14px; height: 3px; border-radius: 2px; background: currentColor; }
+.maltrit .mg::before { background: #ff7ab8; } .maltrit .ms::before { background: #ffb02e; } .maltrit .mf::before { background: #ffe27a; height: 8px; opacity: .5; }
+.maltstjornur { margin-left: 10px; color: #ffd45a; letter-spacing: 2px; font-size: .85em; }
+.maltleidir button { padding: 8px 14px; font-size: 14px; }
+@media (max-width: 760px) {
+  .maltrettir { left: 50%; top: 58px; } .maltrettir li { padding: 3px 9px; font-size: 11.5px; }
+  .mlabel { padding: 3px 6px 4px; font-size: 10.5px; gap: 2px; border-radius: 9px; } .mlabel b { font-size: 11px; } .mlabel i { grid-template-columns: 38px 40px; background-position: 38px 50%; background-size: 40px 4px; } .mlabel i em { font-size: 9.5px; } .mlabel i u { height: 4px; } .mph { font-size: 10.5px; }
+  .mlabel.dauf { display: none; } .mlabel[data-k="fita"] i { grid-template-columns: 44px; background-position: 0 50%; background-size: 44px 4px; }
+  .maltkvardi { left: 10px; bottom: 156px; width: 110px; font-size: 9.5px; } .malttag b { font-size: 13px; } .malttag small { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .mlabel .hatta, .mlabel.hatta { animation: none; } }

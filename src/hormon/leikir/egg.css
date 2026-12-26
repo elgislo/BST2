@@ -1,0 +1,36 @@
+/* Leikurinn Eggið. Staðsetningin kemur úr utlit() í egg-svid.ts svo mælarnir og sviðið haldist saman. */
+.leiksvid:has(.eggsvid) .svidsmynd::after { background: linear-gradient(90deg, rgba(12,5,12,.8) 0, rgba(12,5,12,.5) 20%, transparent 32%); }
+.leiksvid:has(.eggsvid.naer) .svidsmynd::after { background: linear-gradient(90deg, rgba(12,5,12,.94) 0, rgba(12,5,12,.86) 22%, transparent 34%); } .eggsvid.opid .egghud { opacity: 0; }
+.leiksvid:has(.eggsvid.opid) .svidsmynd::after { background: linear-gradient(90deg, rgba(12,5,12,.92) 0, rgba(12,5,12,.82) 24%, transparent 38%); }
+.eggsvid { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; } .eggsvid.lokid, .eggsvid.bid { cursor: default; }
+.egghud { position: absolute; inset: 0; pointer-events: none; z-index: 1; transition: opacity .5s; } .egghud > * { position: absolute; } .eggsvid.bid .egghud > :not(.eggritkassi) { opacity: 0; } .eggsvid.bid .eggritkassi { opacity: .55; }
+.leiksvid .eggbyrja { padding: 15px 28px; font-size: 19px; font-weight: 700; } .leiksvid .blad .eggfyrst { font: 700 19px/1.35 var(--titill); color: #ffe3a0; }
+.eggmaelir { width: 46px; transition: opacity .5s, translate .5s; } .eggmaelir.af { opacity: 0; translate: -16px 0; } .eggmaelir > b { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); text-align: center; font: 800 16px/1 var(--titill); color: #d9b3ff; text-shadow: 0 1px 6px #170a14; }
+.eggror { position: absolute; inset: 0; border-radius: 23px; background: rgba(23,10,24,.82); box-shadow: inset 0 0 0 2px rgba(255,225,235,.3), inset 0 6px 16px #000a, 0 6px 20px #0006; overflow: hidden; }
+.eggbelti { position: absolute; left: 3px; right: 3px; bottom: var(--lo); height: calc(var(--hi) - var(--lo)); border-radius: 12px; background: linear-gradient(90deg, #3fae7c, #6fe6ad 45%, #3fae7c); opacity: .5; box-shadow: 0 0 0 2px #8ff0c4; } .eggmaelir[data-st='gott'] .eggbelti { opacity: .95; box-shadow: 0 0 0 2px #c5ffe2, 0 0 18px #55d69c; }
+.eggfyll { position: absolute; left: 12px; right: 12px; bottom: 0; height: var(--f); border-radius: 11px 11px 0 0; background: linear-gradient(90deg, #8f4fe0, #d6a8ff 40%, #8f4fe0); } .eggnal { position: absolute; left: 2px; right: 2px; bottom: calc(var(--f) - 4px); height: 8px; border-radius: 5px; background: #fff; box-shadow: 0 0 12px #e6ccff, 0 1px 3px #000a; }
+.eggflis { position: absolute; top: calc(100% + 9px); left: 50%; translate: -50% 0; white-space: nowrap; padding: 4px 11px 5px; border-radius: 12px; background: rgba(23,10,24,.86); font: 700 14px/1.2 var(--titill); color: #9ff0c8; } .eggflis:empty { display: none; } .eggmaelir[data-st='lagt'] .eggflis { color: #ffb7a6; } .eggmaelir[data-st='hatt'] .eggflis { color: #ffd27a; }
+.eggritkassi { border-radius: 18px; background: rgba(23,10,24,.66); box-shadow: inset 0 0 0 1px rgba(255,225,235,.12); transition: opacity .4s; } .eggrit { display: block; overflow: visible; } .eggrit text { font: 600 12px var(--titill); fill: #d9bcc6; }
+.eggritkassi > .eggskyr { position: absolute; left: 16px; top: 8px; } .eggskyr { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; font: 700 14px/1.2 var(--titill); }
+.eggdagur { position: absolute; right: 14px; top: 6px; margin: 0; font: 600 14px/1.2 var(--titill); color: #fdeee9; } .eggdagur b { font-size: 19px; font-weight: 800; }
+.egghringur { left: 0; top: 0; overflow: visible; transition: opacity .3s; } .egghringur circle { fill: none; transform: rotate(-90deg); } .egghringur .gr { stroke: rgba(23,10,24,.62); stroke-width: 7; } .egghringur .mjo { stroke-width: 4; }
+.egghringur :is(.gu, .mjo, .ma, .tx) { display: none; } .egghringur.lh :is(.gu, .mjo, .ma, .tx) { display: inline; }
+.egghringur .hl { stroke: #ff9ad0; stroke-width: 5; stroke-dasharray: 0 100; } .egghringur.lh .hl { stroke: #8fcbff; } .egghringur .gu { stroke: #ffc24a; stroke-width: 7; opacity: .8; }
+.egghringur.mark .hl { stroke: #fff; } .egghringur.mark .gu { opacity: 1; stroke: #ffe08a; stroke-width: 10; filter: drop-shadow(0 0 5px #ffc24a); } .egghringur .ma { stroke: #5ab0ff; stroke-width: 3; stroke-dasharray: 0 100; }
+.egghringur text { text-anchor: middle; font: 800 13px var(--titill); fill: #fff; paint-order: stroke; stroke: rgba(12,14,40,.85); stroke-width: 4px; stroke-linejoin: round; } .egghringur text.sm { font-size: 7.5px; font-weight: 600; stroke-width: 2.6px; }
+.eggord { margin: 0; translate: -50% -50%; opacity: 0; white-space: nowrap; font: 800 34px/1 var(--titill); letter-spacing: -.01em; color: #fff; text-shadow: 0 3px 14px #170a14, 0 0 3px #170a14; } .eggord.nu { animation: eggord 1.25s cubic-bezier(.2,1.4,.4,1) both; }
+.eggord.gull { color: #ffd76a; } .eggord.lh { color: #a9d6ff; } .eggord.est { color: #ffb3da; } .eggord.dauft { color: #ffd0c4; font-size: 26px; } .eggord.klst { opacity: 1; font-size: 28px; color: #cfe6ff; top: 17% !important; margin-left: 76px; }
+@keyframes eggord { 0% { opacity: 0; scale: .4; } 18% { opacity: 1; scale: 1.08; } 30%, 70% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1; translate: -50% -110%; } }
+@keyframes eggordr { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } }
+.egglokarit { margin: 0; display: grid; gap: 6px; } .egglokarit svg { width: 100%; height: auto; border-radius: 12px; background: rgba(255,225,235,.06); } .eggleidir button { padding: 8px 14px; font-size: 14px; }
+/* Á meðan spilað er má nafn ekki stela takinu. Í hléi, fyrir og eftir hring eru nöfnin smellanleg. */
+html:not(.stopp) .eggsvid:not(.bid, .lokid) .merki { pointer-events: none; text-decoration: none; } html:not(.stopp) .leiksvid:has(.eggsvid:not(.bid, .lokid)) .nafnabending { display: none; }
+.eggsvid.naer :is(.egg-leg, .egg-ov) { display: none; }
+@media (max-width: 760px) {
+  .eggsvid.opid .egg-leg { display: none; }
+  .leiksvid.s-ny:has(.eggsvid) .svidsmynd::after { background: linear-gradient(0deg, rgba(12,5,12,.75) 0, transparent 16%); } .leiksvid.s-ny:has(.eggsvid)[data-snert] :is(.s-blad, .botn, .topp) { opacity: 1; } 
+  .eggmaelir { width: 34px; } .eggmaelir > b { font-size: 14px; } .eggfyll { left: 9px; right: 9px; } .eggflis { font-size: 13px; left: 0; translate: 0 0; padding: 3px 9px 4px; }
+  .eggritkassi { border-radius: 14px; } .eggritkassi > .eggskyr { left: 10px; top: 5px; gap: 0 9px; font-size: 12.5px; } .eggdagur { right: 10px; top: 4px; font-size: 13px; } .eggdagur b { font-size: 15px; } .eggrit text { font-size: 11px; }
+  .eggord { font-size: 26px; } .eggord.dauft { font-size: 21px; } .eggord.klst { font-size: 21px; top: 21% !important; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .eggord.nu { animation-name: eggordr; } }
