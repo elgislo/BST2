@@ -48,15 +48,15 @@ export function Ojafnvaegi({ lyf }: Senueigindi) {
     {/* cAMP inni í frumunni, sitt hvorum megin */}
     <Agnir n={56} litur={CAMP} ljos={0.9} f={(i, t, o) => {
       const h = i % 2 === 1, u = h ? haegri() : vinstri(t)
-      if (slembi(i, 1801) > u * 0.95) return false
-      const w = (slembi(i, 1802) + t * 0.22) % 1, x = h ? PX : GX
-      o.position.set(x + (slembi(i, 1803) - 0.5) * 1.5 * w, -0.55 - w * 1.6, 0.2)
+      if (slembi(i, 2071) > u * 0.95) return false
+      const w = (slembi(i, 2072) + t * 0.22) % 1, x = h ? PX : GX
+      o.position.set(x + (slembi(i, 2073) - 0.5) * 1.5 * w, -0.55 - w * 1.6, 0.2)
       o.rotation.set(t + i, i, 0); o.scale.setScalar(Math.min(1, w * 8, (1 - w) * 4) * 0.95)
     }}><octahedronGeometry args={[0.075, 0]} /></Agnir>
     {/* Lyfið á floti fyrir ofan himnuna */}
     <Agnir n={16} litur={lyf ? LYF : SEMA} ljos={0.45} f={(i, t, o) => {
-      const u = (slembi(i, 1805) + t * 0.05) % 1
-      o.position.set((u - 0.5) * 9 + 0.2 * Math.sin(t * 0.7 + i), 2.5 + slembi(i, 1806) * 1.1, 1 + slembi(i, 1807) * 0.8)
+      const u = (slembi(i, 2074) + t * 0.05) % 1
+      o.position.set((u - 0.5) * 9 + 0.2 * Math.sin(t * 0.7 + i), 2.5 + slembi(i, 2075) * 1.1, 1 + slembi(i, 2076) * 0.8)
       o.rotation.set(0, 0, i + t * 0.4); o.scale.setScalar(0.75 * Math.min(1, u * 10, (1 - u) * 10))
     }}><capsuleGeometry args={[0.08, 0.3, 8, 12]} /></Agnir>
     <Merki position={[GX - 0.2, 2.25, 0.4]} hlid={-60} texti="GLP-1-viðtaki" flokkur="lina" />
@@ -102,9 +102,9 @@ export function Dregidinn({ lyf }: Senueigindi) {
     {/* cAMP: streymir allan tímann með lyfinu, stöðvast þegar viðtakinn er dreginn inn */}
     <Agnir n={60} litur={CAMP} ljos={0.9} f={(i, t, o) => {
       const w = hring(t), k = lyf ? 1 : mjuk(0.08, 0.26, w) * (1 - mjuk(0.32, 0.44, w))
-      if (slembi(i, 1810) > k * 0.95) return false
-      const u = (slembi(i, 1811) + t * 0.22) % 1
-      o.position.set((slembi(i, 1812) - 0.5) * 2.4 * u, -0.6 - u * 1.9, 0.2)
+      if (slembi(i, 2077) > k * 0.95) return false
+      const u = (slembi(i, 2078) + t * 0.22) % 1
+      o.position.set((slembi(i, 2079) - 0.5) * 2.4 * u, -0.6 - u * 1.9, 0.2)
       o.rotation.set(t + i, i, 0); o.scale.setScalar(Math.min(1, u * 8, (1 - u) * 4) * 0.95)
     }}><octahedronGeometry args={[0.075, 0]} /></Agnir>
     {/* β-arrestín: grípur halann án lyfs, nær ekki taki með lyfinu */}
