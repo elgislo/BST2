@@ -320,4 +320,9 @@ export default [
   w('Kínasahemill', 'kínasahemill, kínasahemil, kínasahemli, kínasahemils, kínasahemlar, kínasahemla, kínasahemlum, kínasahemlarnir', 'Lyf sem sest í kínasa og stöðvar hann. Þá hætta boðin sem hann sendir.', 'RD 728'),
   w('Stofnfrumuskipti', 'stofnfrumuskipti, stofnfrumuskipta, stofnfrumuskiptum, stofnfrumuskiptin', 'Mergur sjúklings er eyðilagður og stofnfrumur úr heilbrigðum merg settar í staðinn.', 'Ro 447'),
   w('Sýndaraðgerð', 'sýndaraðgerð, sýndaraðgerðar, sýndaraðgerðir, sýndaraðgerðum, sýndaraðgerðina', 'Skurðir eru gerðir en meðferðinni sjálfri sleppt. Þá sést hve mikið aðgerðin gerir í raun.', undefined, ['sub_csaw']),
+  w('Chorea', 'chorea', 'Snöggar og óreglulegar hreyfingar sem fólk ræður ekki við. Orðið er grískt og þýðir dans.', 'Me 686; Gu 694'),
+  w('Huntingtin', 'huntingtin:hk', 'Prótein sem taugafrumur þurfa til að þroskast. Of langur CAG-kafli í geninu gerir það skaðlegt.', 'GG 624; Ro 840'),
+  w('CAG-kafli', 'CAG-kafli, CAG-kafla, CAG-kaflinn, CAG-kaflann, CAG-kaflanum, CAG-kaflans, CAG-endurtekning, CAG-endurtekningu, CAG-endurtekningar, CAG-endurtekninga, CAG-endurtekningum', 'Stafirnir C, A og G aftur og aftur í geninu. Hver endurtekning bætir einni amínósýru, glútamíni, í próteinið.', '56; Gu 694'),
+  w('Heilahol', 'heilahol:hk', 'Holrúm í heilanum fyllt af heila- og mænuvökva. Þau eru fjögur.', '245'),
+  w('Svelging', 'svelging, svelgingu, svelgingar, svelgingin, svelgingarinnar', 'Matur, drykkur eða munnvatn fer niður í lungun í stað maga.', undefined, ['hd_kyng']),
 ]
