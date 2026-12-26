@@ -16,7 +16,13 @@ import './forsida.css'
 
 const Stodgrind = lazy(() => import('../heim/Stodgrind')), Fruma = lazy(() => import('./Fruma')), Taugakerfi = lazy(() => import('./Taugakerfi')), Kerfamynd = lazy(() => import('./Kerfamynd')), Stodnofn = lazy(() => import('./Kerfamynd').then((m) => ({ default: m.Stodnofn })))
 const LOG: [Lag, string][] = [['bein', 'Beinagrind'], ['vodvar', 'Vöðvar'], ['baedi', 'Bæði']]
-const HORN: Record<'likami' | 'fruma' | 'heili', Horn> = { likami: { fra: [0, 0.4, 42], a: [0, -0.8, 0] }, fruma: { fra: [1.5, 1.4, 25], a: [0, -0.1, 0] }, heili: { fra: [10.4, 0.8, 21.6], a: [0, -0.05, 0] } }
+const HORN: Record<'likami' | 'fruma' | 'heili' | 'taugar' | 'skyn', Horn> = {
+  likami: { fra: [0, 0.4, 42], a: [0, -0.8, 0] },
+  fruma: { fra: [1.5, 1.4, 25], a: [0, -0.1, 0] },
+  heili: { fra: [10.4, 0.8, 21.6], a: [0, -0.05, 0] },
+  taugar: { fra: [0, 0.4, 42], a: [0, -0.8, 0] },
+  skyn: { fra: [24, 2.5, 40], a: [0, 0.6, 0.4] },
+}
 const MJO = matchMedia('(max-width: 899px)'), ROLEGT = matchMedia('(prefers-reduced-motion: reduce)')
 const useMjo = () => useSyncExternalStore((f) => { MJO.addEventListener('change', f); return () => MJO.removeEventListener('change', f) }, () => MJO.matches)
 const useStaerd = () => useSyncExternalStore((f) => { addEventListener('resize', f); return () => removeEventListener('resize', f) }, () => `${innerWidth}x${innerHeight}`).split('x').map(Number)
@@ -28,22 +34,11 @@ const TIL = new Set([...Object.keys(HEITI), ...AUKA.map((a) => a.n), 'aedar', ..
 /** Merkin við líkamann á forsíðunni. Þau eru sömu leiðir og fliparnir efst. */
 const VISAR: { id: FlokkurId; p: [number, number, number]; h: number }[] = [{ id: 'taugakerfi', p: [0.5, 7.1, 0.3], h: 90 }, { id: 'liffaeri', p: [-0.85, 2.6, 0.5], h: -120 }, { id: 'frumur', p: [2.15, 1.7, 0.1], h: 70 }, { id: 'stodkerfi', p: [-0.75, -4.6, 0.1], h: -110 }]
 /** Á breiðari skjá en síma er fjarlægðin reiknuð hér, svo allur líkaminn sjáist milli efstu raðarinnar og þess sem er neðst. Í síma mælir Vel þetta sjálf. */
-const HAED = { likami: 17.65, fruma: 11.5, heili: 9.1 }, BREIDD = { likami: 0, fruma: 14, heili: 2.8 }, SJON = 2 * Math.tan((16 * Math.PI) / 180)
+const HAED = { likami: 17.65, fruma: 11.5, heili: 9.1, taugar: 17.65, skyn: 29 }, BREIDD = { likami: 0, fruma: 14, heili: 2.8, taugar: 0, skyn: 28 }, SJON = 2 * Math.tan((16 * Math.PI) / 180)
 function hornFyrir(l: keyof typeof HORN, w: number, h: number, listi: number, topp: number, nedst: number): Horn {
   const { fra, a } = HORN[l], d0 = Math.hypot(...fra.map((x, i) => x - a[i])), fruma = l === 'fruma'
   const d = Math.min(118, Math.max(fruma ? d0 : 0, (HAED[l] * h) / (Math.max(110, h - topp - nedst) * SJON), (BREIDD[l] * h) / (SJON * (w - listi)))), k = d / d0, y = ((topp - nedst) / 2 / h) * d * SJON
   return { fra: [a[0] + (fra[0] - a[0]) * k, a[1] + (fra[1] - a[1]) * k + y, a[2] + (fra[2] - a[2]) * k], a: [a[0], a[1] + y, a[2]] }
-}
-/** Myndavél fyrir opna flokka í Heilinn (Taugarnar / Skynfæri) með 3/4 sjónarhorni. */
-const HEILA_RAMMI: Record<string, { y: number; haed: number; breidd: number; hli: number }> = {
-  taugarnar: { y: -0.15, haed: 9.1, breidd: 2.6, hli: 0.36 },
-  skynfaeri: { y: 3.15, haed: 2.5, breidd: 2.1, hli: 0.44 },
-}
-function hornHeila(id: string, w: number, h: number, listi: number, topp: number, nedst: number): Horn | null {
-  const r = HEILA_RAMMI[id]; if (!r) return null
-  if (w <= 760) { const d = Math.max(2.6 * r.haed, 3.8 * r.breidd); return { fra: [d * r.hli, r.y + 0.25, d * Math.sqrt(1 - r.hli * r.hli)], a: [0, r.y, 0] } }
-  const laust = Math.max(160, w - listi - 340), d = Math.min(50, Math.max((r.haed * h) / (Math.max(110, h - topp - nedst) * SJON), (r.breidd * h) / (SJON * laust))), m = r.y + ((topp - nedst) / 2 / h) * d * SJON
-  return { fra: [d * r.hli, m + 0.2, d * Math.sqrt(1 - r.hli * r.hli)], a: [0, m, 0] }
 }
 /** Myndavélin fer að líffærum flokksins. */
 function hornKerfis([y, haed, breidd]: [number, number, number], w: number, h: number, listi: number, topp: number, nedst: number): Horn {
@@ -111,7 +106,7 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
     if (!f) LAUST.blad = 0
   }, [mjo, flokkur, opinn, w, h])
 
-  const likan = flokkur === 'frumur' ? 'fruma' : flokkur === 'taugakerfi' ? 'heili' : 'likami'
+  const likan: keyof typeof HORN = flokkur === 'frumur' ? 'fruma' : flokkur === 'taugakerfi' ? (opinn?.id === 'taugarnar' ? 'taugar' : opinn?.id === 'skynfaeri' ? 'skyn' : 'heili') : 'likami'
   const bakgrunnur = useMemo(() => bakgrunnurFyrir(thema.v.bg, thema.ljost, stod || likan === 'heili'), [thema, stod, likan])
   /** Opnar kafla eða síðu í kafla. */
   const opna = (slod: string) => {
@@ -159,8 +154,7 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
   // Á tölvu er listinn vinstra megin og líkanið á miðjunni í plássinu sem eftir er.
   const listabreidd = f ? 400 : 0, hlidrun = mjo || !f ? 0 : ((listabreidd + 28) / 2) * (0.5735 / h)
   const lagur = h <= 480, topp = !mjo ? (h <= 720 ? 82 : 98) : lagur ? 80 : 126, nedst = !mjo ? (!f ? (h <= 720 ? 102 : 118) : w < 1100 ? 188 : 88) : !f ? (lagur ? 66 : 146) : skuffa ? 0.56 * h + 8 : 80 + (likan === 'likami' && !stod || lagur ? 0 : 52)
-  const heilaHorn = likan === 'heili' && opinn?.id ? hornHeila(opinn.id, w, h, mjo ? 0 : listabreidd, topp, nedst) : null
-  const horn = useMemo(() => (heilaHorn ?? (kerfi?.rammi ? hornKerfis(kerfi.rammi, w, h, mjo ? 0 : listabreidd, topp, nedst) : w <= 760 ? HORN[likan] : hornFyrir(likan, w, h, mjo ? 0 : listabreidd, topp, nedst))), [heilaHorn, likan, w, h, mjo, listabreidd, topp, nedst, kerfi])
+  const horn = useMemo(() => (kerfi?.rammi ? hornKerfis(kerfi.rammi, w, h, mjo ? 0 : listabreidd, topp, nedst) : w <= 760 ? HORN[likan] : hornFyrir(likan, w, h, mjo ? 0 : listabreidd, topp, nedst)), [likan, w, h, mjo, listabreidd, topp, nedst, kerfi])
   const bent = yfirKafla?.slod ?? (yfirLif ? kafliFyrir(yfirLif) : undefined)
   const rofi = kerfi?.karl ? ([['kona', 'Kona'], ['karl', 'Karl']] as const).map(([id, t]) => <button key={id} type="button" aria-pressed={kyn === id} onClick={() => { KYN = id; setKyn(id) }}>{t}</button>) : stod && !opinn ? LOG.map(([id, t]) => <button key={id} type="button" aria-pressed={synilegt === id} onClick={() => setLag(id)}>{t}</button>) : null
   const listi = f && <Listi key={f.id} mjo={mjo} rofi={mjo && kerfi?.karl ? <div className="f-rofi f-kyn" role="group" aria-label="Hvað sést á líkaninu">{rofi}</div> : undefined} f={f} valinn={opinn && valinn !== opinn.id ? valinn : undefined} opinn={opinn} bendaHop={setYfirHop} velja={(id) => fara(id ? `${f.id}/${id}` : f.id)} bent={bent} benda={setYfirKafla} opna={opna} />
@@ -168,10 +162,10 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
   return (
     <div className={`forsida ${f ? 'i-flokki' : ''} ${kafa ? 'kafar' : ''}`} ref={rot} style={{ colorScheme: thema.ljost ? 'light' : 'dark', ['--listi' as string]: `${listabreidd}px` }}>
       <div className="f-svid">
-        <Myndavorn><Strigi key={likan} horn={horn} hlidrun={hlidrun} min={likan === 'heili' ? 3 : 1} max={likan === 'heili' ? 50 : 120} simavidd={kerfi?.rammi || heilaHorn ? 0.78 : likan === 'fruma' ? 1.35 : 1} maela={!kerfi?.rammi && !heilaHorn} bakgrunnur={bakgrunnur} ljomi={thema.ljost ? 0 : likan === 'heili' ? 0.14 : likan === 'likami' ? 0.4 : 0.3} lysing={f ? `Þrívíddarmynd: ${f.heiti}. Smelltu á hluta til að opna kafla.` : 'Þrívíður líkami. Smelltu á hann til að velja flokk.'}>
+        <Myndavorn><Strigi key={likan} horn={horn} hlidrun={hlidrun} min={likan === 'skyn' ? 12 : likan === 'heili' ? 3 : 1} max={likan === 'skyn' ? 90 : likan === 'heili' ? 50 : 120} simavidd={kerfi?.rammi ? 0.78 : likan === 'fruma' ? 1.35 : 1} maela={!kerfi?.rammi} bakgrunnur={bakgrunnur} ljomi={thema.ljost ? 0 : likan === 'heili' ? 0.14 : likan === 'skyn' ? 0 : likan === 'likami' ? 0.4 : 0.3} lysing={f ? `Þrívíddarmynd: ${f.heiti}. Smelltu á hluta til að opna kafla.` : 'Þrívíður líkami. Smelltu á hann til að velja flokk.'}>
           <Litvinnsla ljost={thema.ljost} stod={stod || likan === 'heili'} />
           {likan === 'fruma' ? <Suspense fallback={null}><Fruma bent={yfirKafla?.slod} opna={opna} /></Suspense>
-            : likan === 'heili' ? <Suspense fallback={null}><Taugakerfi ljost={thema.ljost} bent={yfirKafla?.slod} opinn={opinn?.id} yfirHop={yfirHop?.id} topp={topp} nedst={nedst} opna={opna} veljaHop={(id) => fara(`taugakerfi/${id}`)} /></Suspense>
+            : likan !== 'likami' ? <Suspense fallback={null}><Taugakerfi ljost={thema.ljost} bent={yfirKafla?.slod} opinn={opinn?.id} yfirHop={yfirHop?.id} topp={topp} nedst={nedst} opna={opna} veljaHop={(id) => fara(`taugakerfi/${id}`)} /></Suspense>
             : <Suspense fallback={null}><Kroppur s={s} onVelja={stod ? undefined : smellt} onYfir={setYfirLif}>
               {!stod && AUKA.map((a) => <Suspense key={a.n} fallback={null}><Aukaliffaeri a={a} birta={lif ? (lif.includes(a.n) ? 1.1 : 0) : syna.includes(a.n) ? 1.1 : dauft ? 0.12 : 0.75} valid={stakt === a.n} ljost={thema.ljost} onVelja={smellt} onYfir={setYfirLif} /></Suspense>)}
               <Suspense fallback={null}><Stodgrind synt={synaStod || !f} adeins={synaStod ? undefined : UTLIMIR} lag={synilegt} valid={stod ? syna : []} onVelja={smellt} onYfir={setYfirLif} /></Suspense>

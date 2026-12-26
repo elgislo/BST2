@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
-import { useLikanskra } from '../svid/net'
+import { Taugalikami, type Taugahopur } from '../heili/Senur'
 import { Merki } from '../svid/Merki'
+import { useLikanskra } from '../svid/net'
 import { Nofn } from '../svid/Nofn'
 import { LAUST } from '../svid/Simi'
+import { vefjaefni } from '../svid/vefur'
 
 type Hluti = 'heili' | 'litliheili' | 'heilastofn' | 'heiladingull' | 'skyn' | 'maena' | 'maenutaugar' | 'taugahnod' | 'aedar'
 const HLUTAR: Hluti[] = ['heili', 'litliheili', 'heilastofn', 'heiladingull', 'skyn', 'maena', 'maenutaugar', 'taugahnod', 'aedar']
@@ -21,7 +23,7 @@ const SLOD_HLUTA: Record<Hluti, string> = {
   skyn: 'auga', maena: 'maena', maenutaugar: 'maena', taugahnod: 'taugar', aedar: 'heilinn',
 }
 
-/** Hvaða hlutar lýsast upp þegar bent er á kafla eða flokk í listanum. */
+/** Hvaða hlutar lýsast upp þegar bent er á kafla eða flokk á yfirlitinu (heili + mæna). */
 const VIRKT_KAFLI: Record<string, Hluti[]> = {
   heilinn: ['heili', 'litliheili', 'aedar'],
   kirtlar: ['heiladingull'],
@@ -34,20 +36,6 @@ const VIRKT_KAFLI: Record<string, Hluti[]> = {
 const VIRKT_HOPUR: Record<string, Hluti[]> = {
   taugarnar: ['heilastofn', 'maena', 'maenutaugar', 'taugahnod'],
   skynfaeri: ['skyn'],
-}
-
-/** Merkingar þegar flokkur er opnaður í listanum — sama snið og Líffæri og Stoðkerfi. */
-const MERKI_HOPS: Record<string, [string, [number, number, number], string][]> = {
-  taugarnar: [
-    ['Heilastofn', [0.16, 2.78, 0.22], 'heili'],
-    ['Mænan', [0.07, 1.05, -0.22], 'maena'],
-    ['Mænutaugar', [0.46, 1.55, -0.02], 'taugar'],
-    ['Mænutagl', [0.15, -2.55, -0.32], 'maena'],
-  ],
-  skynfaeri: [
-    ['Sjóntaug', [0.22, 3.06, 0.72], 'auga'],
-    ['Heyrnartaug', [0.28, 2.80, 0.14], 'eyra'],
-  ],
 }
 
 const GLSL = /* glsl */ `
@@ -73,7 +61,7 @@ function buaEfni(id: Hluti, ljost: boolean) {
   const s = STILLING[id]
   const m = new THREE.MeshPhysicalMaterial({
     color: ljost && (id === 'maena' || id === 'maenutaugar' || id === 'heilastofn' || id === 'skyn') ? '#dfd4c4' : '#ffffff',
-    vertexColors: true, roughness: s.roughness, clearcoat: ljost ? s.gljai * 0.65 : s.gljai, clearcoatRoughness: 0.34, envMapIntensity: ljost ? 0.32 : 0.32,
+    vertexColors: true, roughness: s.roughness, clearcoat: ljost ? s.gljai * 0.65 : s.gljai, clearcoatRoughness: 0.34, envMapIntensity: 0.32,
   })
   const u = {
     uBirta: { value: 1 }, uLjos: { value: 0 }, uTid: { value: s.tid }, uHryf: { value: s.hryf },
@@ -97,9 +85,9 @@ function buaEfni(id: Hluti, ljost: boolean) {
 
 const nedan = (n: number) => (innerWidth <= 760 ? () => LAUST.blad + 22 : n + 14)
 
-export default function Taugakerfi({ bent, opinn, yfirHop, ljost, topp, nedst, opna, veljaHop }: {
-  ljost: boolean; bent?: string; opinn?: string; yfirHop?: string; topp: number; nedst: number
-  opna: (slod: string) => void; veljaHop: (id: string) => void
+/** Yfirlitssýnin á Heilaflipanum: raunverulegur heili tengdur við mænu. */
+function HeiliMaena({ bent, yfirHop, ljost, opna, veljaHop }: {
+  ljost: boolean; bent?: string; yfirHop?: string; opna: (slod: string) => void; veljaHop: (id: string) => void
 }) {
   const { scene } = useLikanskra('./models/heilamaena.glb')
   const g = useRef<THREE.Group>(null), [ro] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -127,42 +115,29 @@ export default function Taugakerfi({ bent, opinn, yfirHop, ljost, topp, nedst, o
 
   const virkir = useMemo(() => {
     if (bent && VIRKT_KAFLI[bent]) return new Set(VIRKT_KAFLI[bent])
-    const h = yfirHop ?? opinn
-    if (h && VIRKT_HOPUR[h]) return new Set(VIRKT_HOPUR[h])
+    if (yfirHop && VIRKT_HOPUR[yfirHop]) return new Set(VIRKT_HOPUR[yfirHop])
     return null
-  }, [bent, opinn, yfirHop])
+  }, [bent, yfirHop])
 
   useFrame(({ clock }, dt) => {
-    if (g.current && !ro) {
-      // Mjúk, tignarleg hreyfing í samræmi við líkamann og frumuna; hægir á þegar flokkur er opinn.
-      const amp = opinn ? 0.10 : 0.24
-      g.current.rotation.y = amp * Math.sin(clock.elapsedTime * 0.26)
-    }
+    if (g.current && !ro) g.current.rotation.y = 0.24 * Math.sin(clock.elapsedTime * 0.26)
     const k = 1 - Math.exp(-dt * 6)
     for (const id of HLUTAR) {
       const u = efni[id].userData.u
       const erYfir = yfir === id, erVirk = !virkir || virkir.has(id)
-      const markBirta = erYfir ? 1.12 : erVirk ? 1 : (opinn === 'skynfaeri' ? 0.44 : 0.28)
-      const markLjos = erYfir ? 0.26 : virkir && virkir.has(id) && (bent || yfirHop) ? 0.22 : 0
-      u.uBirta.value += (markBirta - u.uBirta.value) * k
-      u.uLjos.value += (markLjos - u.uLjos.value) * k
+      u.uBirta.value += ((erYfir ? 1.12 : erVirk ? 1 : 0.28) - u.uBirta.value) * k
+      u.uLjos.value += ((erYfir ? 0.26 : virkir && virkir.has(id) && (bent || yfirHop) ? 0.22 : 0) - u.uLjos.value) * k
     }
   })
 
   const smella = (id: Hluti) => {
     const h = HOPUR_HLUTA[id]
-    if (h && opinn !== h) veljaHop(h)
+    if (h) veljaHop(h)
     else opna(SLOD_HLUTA[id])
   }
 
-  const merkiListi = useMemo(() => {
-    if (!opinn || !MERKI_HOPS[opinn]) return []
-    return MERKI_HOPS[opinn].map(([texti, p, s]) => ({ id: `${s}|${texti}`, texti, p, bent: s === bent }))
-  }, [opinn, bent])
-
   return (
     <group ref={g}>
-      {/* Mjúk hlýja frá hlið til að draga fram fellingar heilans og taugaræturnar án glampa */}
       <directionalLight position={[-5, 5, 6]} intensity={ljost ? 0.24 : 0.45} color="#ffe3d2" />
       <directionalLight position={[0, -5, 5]} intensity={ljost ? 0.14 : 0.28} color="#f5d9c6" />
       {HLUTAR.map((id) => {
@@ -181,8 +156,95 @@ export default function Taugakerfi({ bent, opinn, yfirHop, ljost, topp, nedst, o
           />
         )
       })}
-      {!opinn && yfir && midjur[yfir] && <Merki position={midjur[yfir]!} hlid={60} texti={NOFN[yfir]} flokkur="lina fremst" />}
-      {merkiListi.length > 0 && <Nofn listi={merkiListi} onSmell={(id) => opna(id.split('|')[0])} bil={28} topp={topp + 14} nedst={nedan(nedst)} />}
+      {yfir && midjur[yfir] && <Merki position={midjur[yfir]!} hlid={60} texti={NOFN[yfir]} flokkur="lina fremst" />}
     </group>
   )
+}
+
+/* ---------- Taugarnar: líkaminn með taugakerfinu ---------- */
+const TAUGA_LJOS: Record<string, Partial<Record<Taugahopur, number>>> = {
+  heili: { heili: 1, maena: 1, maenut: 1, heilat: 1 },
+  taugar: { heili: 0.25, maena: 0.4, maenut: 1, heilat: 1 },
+  maena: { heili: 0.25, maena: 1, maenut: 0.9 },
+}
+const TAUGA_OLL: Partial<Record<Taugahopur, number>> = { heili: 0.9, maena: 1, maenut: 0.9, heilat: 0.85 }
+const TAUGA_NOFN: [string, [number, number, number], string][] = [
+  ['Taugakerfið', [0.35, 7.2, 0.3], 'heili'],
+  ['Mænan', [0, 3.6, -0.4], 'maena'],
+  ['Taugafruman', [-2.15, 2.2, 0], 'taugar'],
+]
+
+function TaugarSena({ bent, ljost, topp, nedst, opna }: { ljost: boolean; bent?: string; topp: number; nedst: number; opna: (slod: string) => void }) {
+  const g = useRef<THREE.Group>(null), [ro] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const synd = useMemo(() => (bent && TAUGA_LJOS[bent]) || TAUGA_OLL, [bent])
+  const listi = useMemo(() => TAUGA_NOFN.map(([texti, p, s]) => ({ id: s, texti, p, bent: s === bent })), [bent])
+  useFrame(({ clock }) => { if (g.current && !ro) g.current.rotation.y = 0.22 * Math.sin(clock.elapsedTime * 0.28) })
+  return (
+    <group ref={g}>
+      <Taugalikami synd={synd} valid={null} stada={null} svar={false} hud={ljost ? 2 : 1} />
+      <Nofn listi={listi} onSmell={opna} bil={28} topp={topp + 14} nedst={nedan(nedst)} />
+    </group>
+  )
+}
+
+/* ---------- Skynfæri: höfuðið (hofud.glb) með augum og eyrum ---------- */
+const SKYN_NOFN: [string, [number, number, number], string][] = [
+  ['Augað', [-3.1, 1.05, 7.6], 'auga'],
+  ['Eyrað', [7.8, 0.2, 0.2], 'eyra'],
+]
+
+function SkynSena({ bent, topp, nedst, opna }: { bent?: string; topp: number; nedst: number; opna: (slod: string) => void }) {
+  const { scene } = useLikanskra('./models/hofud.glb')
+  const g = useRef<THREE.Group>(null), [ro] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [yfir, setYfir] = useState<'auga' | 'eyra' | null>(null)
+
+  const net = useMemo(() => {
+    const m: Record<string, THREE.BufferGeometry> = {}
+    scene.traverse((o) => { const x = o as THREE.Mesh; if (x.isMesh) m[x.name] = x.geometry })
+    return m
+  }, [scene])
+
+  const hudEfni = useMemo(() => vefjaefni({ a: '#c08e7a', b: '#a87866', tid: 0.12, hryf: 0, gljai: 0.08 }), [])
+  const eyraEfni = useMemo(() => vefjaefni({ a: '#c4927e', b: '#ac7b68', tid: 0.12, hryf: 0, gljai: 0.10 }), [])
+  const lokEfni = useMemo(() => vefjaefni({ a: '#b48270', b: '#9c6c5c', tid: 0.12, hryf: 0, gljai: 0.08 }), [])
+  useEffect(() => () => { hudEfni.dispose(); eyraEfni.dispose(); lokEfni.dispose(); document.body.style.cursor = '' }, [hudEfni, eyraEfni, lokEfni])
+
+  const virkt = yfir ?? (bent === 'auga' || bent === 'eyra' ? bent : null)
+
+  useFrame(({ clock }, dt) => {
+    if (g.current && !ro) g.current.rotation.y = 0.18 * Math.sin(clock.elapsedTime * 0.26)
+    const k = 1 - Math.exp(-dt * 6)
+    eyraEfni.emissiveIntensity += ((virkt === 'eyra' ? 0.28 : 0) - eyraEfni.emissiveIntensity) * k
+    lokEfni.emissiveIntensity += ((virkt === 'auga' ? 0.28 : 0) - lokEfni.emissiveIntensity) * k
+  })
+
+  const listi = useMemo(() => SKYN_NOFN.map(([texti, p, s]) => ({ id: s, texti, p, bent: s === virkt })), [virkt])
+  const smell = (id: 'auga' | 'eyra') => ({
+    onClick: (e: ThreeEvent<MouseEvent>) => { if (e.delta > 6) return; e.stopPropagation(); opna(id) },
+    onPointerOver: (e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setYfir(id); document.body.style.cursor = 'pointer' },
+    onPointerOut: () => { setYfir((x) => (x === id ? null : x)); document.body.style.cursor = '' },
+  })
+
+  return (
+    <group ref={g}>
+      {net.hud && <mesh geometry={net.hud} material={hudEfni} raycast={() => null} />}
+      {net.eyru && <mesh geometry={net.eyru} material={eyraEfni} {...smell('eyra')} />}
+      {/* Lokuð augnlok í sama stíl og höfuðstyttan — engin óeðlileg augnkúlulíkön */}
+      {[-3.1, 3.1].map((x) => (
+        <mesh key={x} position={[x, 1.05, 6.75]} material={lokEfni} {...smell('auga')}>
+          <sphereGeometry args={[1.34, 32, 24]} />
+        </mesh>
+      ))}
+      <Nofn listi={listi} onSmell={opna} bil={28} topp={topp + 14} nedst={nedan(nedst)} />
+    </group>
+  )
+}
+
+export default function Taugakerfi({ bent, opinn, yfirHop, ljost, topp, nedst, opna, veljaHop }: {
+  ljost: boolean; bent?: string; opinn?: string; yfirHop?: string; topp: number; nedst: number
+  opna: (slod: string) => void; veljaHop: (id: string) => void
+}) {
+  if (opinn === 'taugarnar') return <TaugarSena bent={bent} ljost={ljost} topp={topp} nedst={nedst} opna={opna} />
+  if (opinn === 'skynfaeri') return <SkynSena bent={bent} topp={topp} nedst={nedst} opna={opna} />
+  return <HeiliMaena bent={bent} yfirHop={yfirHop} ljost={ljost} opna={opna} veljaHop={veljaHop} />
 }
