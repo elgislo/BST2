@@ -7,6 +7,7 @@ import Skynjunin from './Skynjunin'
 import Malid from './Malid'
 import Tilfinningar from './Tilfinningar'
 import Throskinn from './Throskinn'
+import Profa from './Profa'
 import Liffaerid from './Liffaerid'
 import Minnid from './Minnid'
 import Svefninn from './Svefninn'
@@ -15,7 +16,7 @@ import '../ondun/ondun.css'
 import './heilinn.css'
 
 /** Nýr flipi: ein skrá hér, sjá skipulagið í athugasemd efst í hverjum flipa. */
-const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['hreyfing', 'Hreyfingin', Hreyfingin], ['minni', 'Minnið', Minnid], ['svefn', 'Svefninn', Svefninn], ['liffaerid', 'Líffærið', Liffaerid], ['blodflaedi', 'Blóðflæðið', Blodflaedi], ['vokvi', 'Vökvinn', Vokvinn], ['skynjun', 'Skynjunin', Skynjunin], ['mal', 'Málið', Malid], ['tilfinningar', 'Tilfinningar', Tilfinningar], ['throski', 'Þroskinn', Throskinn]]
+const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['hreyfing', 'Hreyfingin', Hreyfingin], ['minni', 'Minnið', Minnid], ['svefn', 'Svefninn', Svefninn], ['liffaerid', 'Líffærið', Liffaerid], ['blodflaedi', 'Blóðflæðið', Blodflaedi], ['vokvi', 'Vökvinn', Vokvinn], ['skynjun', 'Skynjunin', Skynjunin], ['mal', 'Málið', Malid], ['tilfinningar', 'Tilfinningar', Tilfinningar], ['throski', 'Þroskinn', Throskinn], ['prof', 'Prófa mig', Profa]]
 const HAMIR = FLIPAR.map(([h, t]) => [h, t] as [string, string])
 const lesa = () => { const u = location.hash.split('/')[2]; return HAMIR.some(([h]) => h === u) ? u : FLIPAR[0][0] }
 
