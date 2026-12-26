@@ -1,0 +1,28 @@
+import { g } from '../gerd'
+
+export default [
+  g('taln_yfirlit', 'Kuhn, J.-T. (2015). Developmental Dyscalculia. Zeitschrift für Psychologie, 223(2), 69–82.', '10.1027/2151-2604/a000205'),
+  g('taln_algengi', 'Morsanyi, K., van Bers, B. M.C.W., McCormack, T., & McGourty, J. (2018). The prevalence of specific learning disorder in mathematics and comorbidity with other developmental disorders in primary school‐age children. British Journal of Psychology, 109(4), 917–940.', '10.1111/bjop.12322'),
+  g('taln_framhald', 'Shalev, R. S., Manor, O., & Gross-Tsur, V. (2005). Developmental dyscalculia: a prospective six-year follow-up. Developmental Medicine & Child Neurology, 47(2), 121–125.', '10.1017/s0012162205000216'),
+  g('taln_myndir', 'Tablante, J., Krossa, L., Azimi, T., & Chen, L. (2023). Dysfunctions associated with the intraparietal sulcus and a distributed network in individuals with math learning difficulties: An ALE meta‐analysis. Human Brain Mapping, 44(7), 2726–2740.', '10.1002/hbm.26240'),
+  g('taln_ips', 'Price, G. R., Holloway, I., Räsänen, P., o.fl. (2007). Impaired parietal magnitude processing in developmental dyscalculia. Current Biology, 17(24), R1042–R1043.', '10.1016/j.cub.2007.10.013'),
+  g('taln_takn', 'Rousselle, L., & Noël, M.-P. (2007). Basic numerical skills in children with mathematics learning disabilities: A comparison of symbolic vs non-symbolic number magnitude processing. Cognition, 102(3), 361–395.', '10.1016/j.cognition.2006.01.005'),
+  g('taln_kerfi', 'Feigenson, L., Dehaene, S., & Spelke, E. (2004). Core systems of number. Trends in Cognitive Sciences, 8(7), 307–314.', '10.1016/j.tics.2004.05.002'),
+  g('taln_ungborn', 'Xu, F., & Spelke, E. S. (2000). Large number discrimination in 6-month-old infants. Cognition, 74(1), B1–B11.', '10.1016/s0010-0277(99)00066-9'),
+  g('taln_frumur', 'Kutter, E. F., Bostroem, J., Elger, C. E., o.fl. (2018). Single Neurons in the Human Brain Encode Numbers. Neuron, 100(3), 753–761.e4.', '10.1016/j.neuron.2018.08.036'),
+  g('taln_hvirfil', 'Piazza, M., & Izard, V. (2009). How Humans Count: Numerosity and the Parietal Cortex. The Neuroscientist, 15(3), 261–273.', '10.1177/1073858409333073'),
+  g('taln_mengi', 'Decarli, G., Paris, E., Tencati, C., o.fl. (2020). Impaired large numerosity estimation and intact subitizing in developmental dyscalculia. PLOS ONE, 15(12), e0244578.', '10.1371/journal.pone.0244578'),
+  g('taln_lina', 'Geary, D. C., Hoard, M. K., Nugent, L., & Byrd-Craven, J. (2008). Development of Number Line Representations in Children With Mathematical Learning Disability. Developmental Neuropsychology, 33(3), 277–299.', '10.1080/87565640801982361'),
+  g('taln_aett', 'Shalev, R. S., Manor, O., Kerem, B., o.fl. (2001). Developmental Dyscalculia Is a Familial Learning Disability. Journal of Learning Disabilities, 34(1), 59–65.', '10.1177/002221940103400105'),
+  g('taln_tviburar', 'Alarcón, M., DeFries, J. C., Light, J. G., & Pennington, B. F. (1997). A Twin Study of Mathematics Disability. Journal of Learning Disabilities, 30(6), 617–623.', '10.1177/002221949703000605'),
+  g('taln_thjalfun', 'Iuculano, T., Rosenberg-Lee, M., Richardson, J., o.fl. (2015). Cognitive tutoring induces widespread neuroplasticity and remediates brain function in children with mathematical learning disabilities. Nature Communications, 6(1), 8453.', '10.1038/ncomms9453'),
+  g('taln_kennsla', 'Chodura, S., Kuhn, J.-T., & Holling, H. (2015). Interventions for Children With Mathematical Difficulties. Zeitschrift für Psychologie, 223(2), 129–144.', '10.1027/2151-2604/a000211'),
+  g('taln_skyn', 'Qiu, K., Chen, E. H., Wan, S., & Bailey, D. H. (2021). A multilevel meta-analysis on the causal effect of approximate number system training on symbolic math performance. Journal of Experimental Psychology: Learning, Memory, and Cognition, 47(11), 1820–1835.', '10.1037/xlm0001087'),
+  g('taln_kvidi', 'Devine, A., Hill, F., Carey, E., & Szűcs, D. (2018). Cognitive and emotional math problems largely dissociate: Prevalence of developmental dyscalculia and mathematics anxiety. Journal of Educational Psychology, 110(3), 431–444.', '10.1037/edu0000222'),
+  g('taln_spil', 'Nelson, G., Boedeker, P., Devlin, B. L., o.fl. (2026). Investigating Main Effects and Moderators of Linear Number Board Games: A Meta-Analytic Review. Review of Educational Research, 96(6), 2226–2265.', '10.3102/00346543251383552'),
+  g('taln_dreki', 'Qin, S., Cho, S., Chen, T., o.fl. (2014). Hippocampal-neocortical functional reorganization underlies children’s cognitive development. Nature Neuroscience, 17(9), 1263–1269.', '10.1038/nn.3788'),
+  g('taln_kyn', 'Devine, A., Soltész, F., Nobes, A., o.fl. (2013). Gender differences in developmental dyscalculia depend on diagnostic criteria. Learning and Instruction, 27, 31–39.', '10.1016/j.learninstruc.2013.02.004'),
+  g('taln_kyn2', 'Moll, K., Kunze, S., Neuhoff, N., o.fl. (2014). Specific Learning Disorder: Prevalence and Gender Differences. PLoS ONE, 9(7), e103537.', '10.1371/journal.pone.0103537'),
+  g('taln_fingur', 'Moeller, K., Martignon, L., Wessolowski, S., o.fl. (2011). Effects of Finger Counting on Numerical Development – The Opposing Views of Neurocognition and Mathematics Education. Frontiers in Psychology, 2.', '10.3389/fpsyg.2011.00328'),
+  g('taln_dreifing', 'Bloechle, J., Huber, J. F., Klein, E., o.fl. (2018). Spatial Arrangement and Set Size Influence the Coding of Non-symbolic Quantities in the Intraparietal Sulcus. Frontiers in Human Neuroscience, 12, 54.', '10.3389/fnhum.2018.00054'),
+]
