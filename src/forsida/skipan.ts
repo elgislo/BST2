@@ -24,8 +24,9 @@ const LYSING: Lysing[] = [
     ['Heili og taugar', ['heilinn', 'heili', 'taugar', 'maena']],
     ['Skynfæri', ['auga', 'eyra']],
   ] },
-  { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Húð, hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [
+  { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Húð, fita, hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [
     ['Húðin', ['hudin']],
+    ['Fitan', ['fitan']],
     ['Hjarta og blóð', ['hjarta', 'blodras', 'blodid'], { id: 'hjarta-og-blod', lif: ['hjarta', 'beinmergur'], aedar: true }],
     ['Öndun', ['nef', 'rodd', 'ondun'], { id: 'ondunarfaeri', lif: ['nef', 'barkakyli', 'lungu', 'berkjur', 'thind'], rammi: [4.1, 5.8, 2.6] }],
     ['Melting', ['munnur', 'melting', 'magi', 'tharmar', 'botnlangi', 'bris'], { id: 'meltingarfaeri', lif: ['munnvatn', 'tunga', 'tennur', 'velinda', 'magi', 'lifur', 'gallbladra', 'bris', 'smatharmar', 'ristill', 'botnlangi'], rammi: [2.7, 7.6, 2.6] }],

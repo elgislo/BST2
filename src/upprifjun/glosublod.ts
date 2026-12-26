@@ -278,6 +278,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 951; 532', 'Súrnun **slævir** taugakerfið og getur leitt til dás. Lýting **oförvar** það.'),
     p('Gu 357', 'Áfengi hemur **ADH**. Þá fer meira vatn út með þvaginu og ofþornunin eykst.'),
   ], ru: p('Gu 391, 392', 'Sé orsökin í **lungum** bæta nýrun upp. Sé hún í **efnaskiptum** bæta lungun og nýrun upp.') },
+  { k: 'fitan', kj: 'Insúlín geymir fituna og adrenalín losar hana. Leptín segir heilanum hve mikið er til.', p: [
+    p('Gu 821', 'Í hvítri fitufrumu er einn dropi af **þríglýseríði**, **80 til 95%** af rúmmálinu.'),
+    p('Gu 819, 820', '**Lípóprótínlípasi** á æðaþelinu klýfur fituna í **kýlómíkrónum**. Fitusýrurnar fara inn í frumuna.'),
+    p('Gu 825, 943', '**Insúlín** örvar geymslu og hemur losun. **Adrenalín** og **noradrenalín** losa.'),
+    p('Gu 820, 821', '**Albúmín** flytur fitusýrurnar í blóðinu. Heili og rauð blóðkorn nota þær ekki.'),
+    p('Gu 846, 847, 849', '**Leptín** hækkar með meiri fitu. Það örvar **POMC**-frumur og hemur **NPY**-frumur og þá minnkar svengdin.'),
+    p('Al 462, 463; Gu 873', 'Brún fita býr til hita með **UCP1**. Róteindirnar fara **fram hjá ATP-synþasa**.'),
+    p('', 'Fjöldi fitufrumna er nokkuð **stöðugur hjá fullorðnum** en um **10%** endurnýjast á ári.', ['spalding08']),
+  ], ru: p('Gu 847, 849', 'Í offitu er leptín oftast **hátt**, ekki lágt. Það er **svarið** við því sem dofnar.') },
   { k: 'brjostid', kj: 'Prólaktín býr mjólkina til og oxýtósín kemur henni út. Sog barnsins heldur báðum gangandi.', p: [
     p('Gr 139', 'Kirtillinn er ummyndaður **svitakirtill**. **Bleðlar** búa mjólkina til og **mjólkurgangar** leiða hana að geirvörtunni.'),
     p('Gu 1014, 1015', '**Estrógen** þroskar ganga og **prógesterón** bleðla. Bæði **hamla mjólkinni** þar til fylgjan fæðist.'),

@@ -8,6 +8,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'frumuskipting', nafn: 'Frumuskipting', x: 'Mítósa, meiósa, víxlun og kynfrumur', hluti: [], leit: 'mítósa meiósa litningar' },
     { slod: 'vefir', nafn: 'Vefirnir', x: 'Byggðu þekju, togaðu í bandvef og greindu sýni', hluti: [] },
     { slod: 'hudin', nafn: 'Húðin', x: 'Lögin, kirtlarnir, neglur, húðlitur, sól, bruni og sár', hluti: [] },
+    { slod: 'fitan', nafn: 'Fitan', x: 'Skerðu fitufrumu í sundur, vertu hún í einn sólarhring og kveiktu á brúnu fitunni', hluti: [], leit: 'fita fitan fituvefur fitufruma fitufrumur líkamsfita brún fita hvít fita kviðfita þríglýseríð fitusýrur kýlómíkrón leptín svengd matarlyst forði orkuforði stóra netja gulur mergur ucp1 lipodystrophy adipose' },
   ] },
   { hopur: 'Blóð, hjarta og öndun', k: [
     { slod: 'hjarta', nafn: 'Hjartað', x: 'Opnaðu það, fylgdu rafboðinu og fljúgðu með blóðinu', hluti: ['hjarta'] },

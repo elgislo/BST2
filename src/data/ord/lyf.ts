@@ -122,7 +122,7 @@ export default [
   w('Úfni jaðarinn', 'úfni jaðarinn, úfna jaðarinn, úfna jaðrinum, úfna jaðarins', 'Fellingar í himnu beinætu þar sem hún snertir beinið. Þaðan kemur sýran sem leysir það upp.', 'Gu 959', ['alerat']),
   w('FPP-synþasi', 'FPP-synþ:asi', 'Ensím sem setur saman fitukeðjur úr litlum bútum. Úr þeim verða bæði fituhalar og kólesteról.', 'GG 1295', ['alebygg']),
   w('Fitukirtill', 'fitukirtill, fitukirtil, fitukirtli, fitukirtils, fitukirtillinn, fitukirtilinn, fitukirtlinum, fitukirtilsins, fitukirtlar, fitukirtla, fitukirtlum, fitukirtlarnir, fitukirtlana, fitukirtlunum, fitukirtlanna', 'Lítill kirtill við hársekk. Frumurnar í honum fyllast af fitu, springa og fitan smyr húð og hár.', '99; RD 364'),
-  w('Fitufruma í kirtli', 'fitufrumurnar, fitufrumunni', 'Fruma í fitukirtli húðar. Hún safnar fitu þar til hún springur. Hún er önnur gerð en frumurnar sem geyma líkamsfitu.', '99', ['isodaudi']),
+  w('Fitufruma í kirtli', 'fitufrumur kirtilsins, fitufrumu kirtilsins', 'Fruma í fitukirtli húðar. Hún safnar fitu þar til hún springur. Hún er önnur gerð en frumurnar sem geyma líkamsfitu.', '99', ['isodaudi']),
   w('A-vítamínsýra', 'A-vítamínsýra, A-vítamínsýru, A-vítamínsýran, A-vítamínsýruna, A-vítamínsýrunnar', 'Líkaminn býr hana til úr A-vítamíni. Hún stýrir því hvaða gen eru lesin og hvernig frumur þroskast.', 'RD 368; GG 1795'),
   w('Retínóíð', 'retínóíð:hk, retínóíðum, retínóíða', 'Efni skyld A-vítamíni. Þau hafa áhrif á vöxt og þroska frumna, til dæmis í húð.', 'GG 1809; RD 368'),
   w('RAR og RXR', 'RAR, RXR, viðtakaparið', 'Tveir viðtakar sem sitja saman á DNA. Þegar A-vítamínsýra sest í þá breytist hvaða gen eru lesin.', 'GG 1809; RD 45', ['isobygg']),
