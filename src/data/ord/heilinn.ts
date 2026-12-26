@@ -21,4 +21,7 @@ export default [
   w('Draumsvefn', 'draumsvefn, draumsvefni, draumsvefns, draumsvefninn, REM-svefn, REM-svefni, draumsvefninum, draumsvefnsins', 'Svefnstig þar sem heilinn er jafn virkur og í vöku, augun hreyfast hratt og vöðvarnir eru lamaðir. Hann er um fjórðungur nætur hjá ungu fólki.', 'Gu 721'),
   w('Hægur svefn', 'hægur svefn, hægum svefni, hægs svefns, djúpsvefn, djúpsvefni, djúpsvefns, djúpsvefninn, djúpsvefninum, djúpsvefnsins', 'Svefn með háum og hægum bylgjum í heilariti. Hann er mestur fyrri hluta nætur og þá lækka blóðþrýstingur og öndun.', 'Gu 721'),
   w('Líkamsklukka', 'líkamsklukka, líkamsklukku, líkamsklukkan, líkamsklukkuna, líkamsklukkunni, líkamsklukkunnar', 'Kjarni í undirstúku sem heldur sólarhringstakti líkamans. Hann fær boð frá augunum um birtu og stýrir melatóníni.', 'RD 509', ['berson02']),
+  w('Píramídafruma', 'píramídafrum:va', 'Taugafruma í heilaberki með keilulaga bol og langa grein upp á við. Síminn frá henni fer út úr berkinum, oft langt niður.', 'Gu 697, 698'),
+  w('Spólufruma', 'spólufrum:va', 'Taugafruma í heilaberki með spólulaga bol, flestar neðst. Hún sendir símann út úr berkinum eins og píramídafruman.', 'Gu 697'),
+  w('Granule cell', 'granule cell, granule cells', 'Lítil fruma í heilaberki með stutta síma sem haldast innan hans. Sumar örva með glútamati, aðrar hemja með GABA. Á íslensku kornafruma.', 'Gu 697'),
 ]
