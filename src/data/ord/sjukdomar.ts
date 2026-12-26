@@ -329,4 +329,8 @@ export default [
   w('PTCH1', 'PTCH1', 'Prótein í frumuhimnu sem heldur SMO niðri. Það er hemill á vöxt í svonefndri Hedgehog-boðleið.', 'Ro 864', ['bcc_hh']),
   w('SMO', 'SMO', 'Prótein í frumuhimnu sem kveikir á vaxtargenum þegar hemillinn PTCH1 sleppir því.', undefined, ['bcc_hh']),
   w('TLR7', 'TLR7', 'Viðtaki í ónæmisfrumum sem þekkir erfðaefni veira og setur varnir í gang.', 'Ja 89, 835'),
+  w('Lærslagæð', 'lærslagæð, lærslagæðin, lærslagæðina, lærslagæðinni, lærslagæðar, lærslagæðarinnar', 'Stóra slagæðin í lærinu. Hún liggur úr náranum, aftur fyrir hnéð og nærir mestallan fótinn.', 'Gr 600, 603'),
+  w('Hjáveituaðgerð', 'hjáveituaðgerð, hjáveituaðgerðar, hjáveituaðgerðin, hjáveituaðgerðina, hjáveituaðgerðinni, hjáveita, hjáveitu', 'Æð er saumuð við slagæð ofan og neðan við stíflu svo blóðið komist fram hjá henni.', 'Gr 202, 529'),
+  w('Drep', 'drep, drepi, drepinu', 'Vefur sem hefur dáið, til dæmis af því að blóðið barst ekki þangað.', 'Ro 9, 10'),
+  w('PDE3', 'PDE3', 'Ensím sem brýtur niður boðefnið cAMP inni í frumum, meðal annars í blóðflögum og æðavegg.', 'GG 765'),
 ]
