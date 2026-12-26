@@ -325,4 +325,8 @@ export default [
   w('CAG-kafli', 'CAG-kafli, CAG-kafla, CAG-kaflinn, CAG-kaflann, CAG-kaflanum, CAG-kaflans, CAG-endurtekning, CAG-endurtekningu, CAG-endurtekningar, CAG-endurtekninga, CAG-endurtekningum', 'Stafirnir C, A og G aftur og aftur í geninu. Hver endurtekning bætir einni amínósýru, glútamíni, í próteinið.', '56; Gu 694'),
   w('Heilahol', 'heilahol:hk', 'Holrúm í heilanum fyllt af heila- og mænuvökva. Þau eru fjögur.', '245'),
   w('Svelging', 'svelging, svelgingu, svelgingar, svelgingin, svelgingarinnar', 'Matur, drykkur eða munnvatn fer niður í lungun í stað maga.', undefined, ['hd_kyng']),
+  w('Grunnfruma', 'grunnfrum:va', 'Fruma í neðstu röð húðþekjunnar. Hún skiptir sér og nýjar frumur færast upp á yfirborðið.', '95'),
+  w('PTCH1', 'PTCH1', 'Prótein í frumuhimnu sem heldur SMO niðri. Það er hemill á vöxt í svonefndri Hedgehog-boðleið.', 'Ro 864', ['bcc_hh']),
+  w('SMO', 'SMO', 'Prótein í frumuhimnu sem kveikir á vaxtargenum þegar hemillinn PTCH1 sleppir því.', undefined, ['bcc_hh']),
+  w('TLR7', 'TLR7', 'Viðtaki í ónæmisfrumum sem þekkir erfðaefni veira og setur varnir í gang.', 'Ja 89, 835'),
 ]
