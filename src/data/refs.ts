@@ -1934,6 +1934,7 @@ export const REFS: Heimild[] = [
   g('bcc_mohs', 'van Loo, E., Mosterd, K., Krekels, G. A.M., o.fl. (2014). Surgical excision versus Mohs’ micrographic surgery for basal cell carcinoma of the face: A randomised clinical trial with 10year follow-up. European Journal of Cancer, 50(17), 3011–3020.', '10.1016/j.ejca.2014.08.018'),
   g('bcc_pdt', 'Roozeboom, M. H., Arits, A. H.M.M., Mosterd, K., o.fl. (2016). Three-Year Follow-Up Results of Photodynamic Therapy vs. Imiquimod vs. Fluorouracil for Treatment of Superficial Basal Cell Carcinoma: A Single-Blind, Noninferiority, Randomized Controlled Trial. Journal of Investigative Dermatology, 136(8), 1568–1574.', '10.1016/j.jid.2016.03.043'),
   g('bcc_vismo', 'Sekulic, A., Migden, M. R., Oro, A. E., o.fl. (2012). Efficacy and Safety of Vismodegib in Advanced Basal-Cell Carcinoma. New England Journal of Medicine, 366(23), 2171–2179.', '10.1056/nejmoa1113713'),
+  g('hd_island2', 'Briem, S., Stefansdottir, V., Jónsson, J. J., & Sveinsson, O. (2025). The Epidemiology of Huntington’s Disease in Iceland. European Neurology, 88(2), 64–70.', '10.1159/000546150'),
   ...REFS_VIMA,
   ...REFS_STOD,
   ...REFS_HEILK,

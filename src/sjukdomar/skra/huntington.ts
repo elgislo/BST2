@@ -5,7 +5,7 @@ const HORN: Sjukdomur['bilun']['horn'] = { fra: [0.6, 0.6, 14], a: [0.4, 0, 0] }
 export const huntington: Sjukdomur = {
   id: 'huntington', n: 'Huntington-sjúkdómur', flokkur: 'heili', lina: 'Lengt gen skemmir frumur djúpt í heilanum', litur: '#a884e0', iBlodi: false, leit: 'huntington huntingtons chorea kórea rykkir ósjálfráðar hreyfingar huntingtin htt cag erfðasjúkdómur striatum caudate putamen djúpkjarnar tetrabenasín ríkjandi erfðir',
   hvar: {
-    h: 'Djúpt í heilanum', x: 'Sjúkdómurinn er arfgengur og kemur oftast fram um miðjan aldur. Á Íslandi er um einn af hverjum 100.000 með hann. Smelltu á stað.', b: 'Me 686; Ro 840', r: ['hd_island'],
+    h: 'Djúpt í heilanum', x: 'Sjúkdómurinn er arfgengur og kemur oftast fram um miðjan aldur. Í lok árs 2022 voru um 4 af hverjum 100.000 á Íslandi með hann. Smelltu á stað.', b: 'Me 686; Ro 840', r: ['hd_island2'],
     stadir: [
       { id: 'heili', n: 'Heili', p: [0.15, 6.95, 0.35], hl: 90, lif: ['heili'], d: 9, m: 'Striatum rýrnar', an: { h: 'Djúpkjarnar stilla hreyfingar', x: 'Þeir hjálpa til við að hefja hreyfingu og stöðva hana.', b: '253' }, med: { h: 'Frumurnar þar hverfa', x: 'Caudate rýrnar mest og oft putamen líka. Þá minnkar hömlunin á hreyfingar.', b: 'Ro 840; Gu 694' } },
       { id: 'hals', n: 'Kok', p: [0, 5.55, 0.7], hl: -90, sv: 'blettur', d: 8, m: 'Erfitt að kyngja', an: { h: 'Vöðvarnir vinna í réttri röð', x: 'Fæðan fer niður í vélindað og öndunarvegurinn lokast á meðan.', b: '432' }, med: { h: 'Röðin ruglast', x: 'Matur getur farið ofan í lungu og valdið lungnabólgu.', b: 'Me 686', r: ['hd_kyng'] } },
