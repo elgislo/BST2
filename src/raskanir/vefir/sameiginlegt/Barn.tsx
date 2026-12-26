@@ -7,7 +7,7 @@ import { ekki, type P3, type Stelling } from './Heilanet'
 const efni = (c: string, r = 0.6) => new THREE.MeshPhysicalMaterial({ color: c, emissive: c, emissiveIntensity: 0.04, roughness: r, clearcoat: 0.25 })
 const BOLUR = [[0, 0.78], [0.045, 0.775], [0.075, 0.755], [0.125, 0.72], [0.14, 0.66], [0.135, 0.55], [0.15, 0.42], [0.155, 0.4], [0, 0.4]].map(([x, y]) => new THREE.Vector2(x, y))
 /** Barnið er um 1,15 einingar á hæð og fullorðinn um 1,75. Iljarnar eru í y = 0. s er stærð. */
-export function Barn({ fullord = false, stelling, p = [0, 0, 0], snun = [0, 0, 0], s = 1.5, bolur = '#d8905a', buxur = '#4a5a8a', har = '#5a3a28', hud = '#e2b48c', hreyfa }: { stelling?: (t: number) => Stelling; p?: P3; snun?: P3; s?: number; bolur?: string; buxur?: string; har?: string; hud?: string; fullord?: boolean; hreyfa?: (g: THREE.Group, t: number, dt: number) => void }) {
+export function Barn({ fullord = false, sofandi = false, stelling, p = [0, 0, 0], snun = [0, 0, 0], s = 1.5, bolur = '#d8905a', buxur = '#4a5a8a', har = '#5a3a28', hud = '#e2b48c', hreyfa }: { stelling?: (t: number) => Stelling; p?: P3; snun?: P3; s?: number; bolur?: string; buxur?: string; har?: string; hud?: string; fullord?: boolean; /** Lokuð augu. */ sofandi?: boolean; hreyfa?: (g: THREE.Group, t: number, dt: number) => void }) {
   const e = useMemo(() => ({ b: efni(bolur), x: efni(buxur), k: efni('#e8e0d4', 0.5) }), [bolur, buxur]), f = useMemo(() => ({ h: efni(har, 0.75), s: efni(hud, 0.5), a: efni('#2a1c22', 0.3) }), [har, hud])
   const M = fullord ? { mj: 0.86, b: [1.3, 1.52, 1.12], hof: 0.98, ax: 0.165, axy: 0.48, fo: 0.095, fl: 0.68, fb: 1.25, al: 1.75, ab: 1.1 } : { mj: 0.42, b: [1, 1, 0.78], hof: 1, ax: 0.12, axy: 0.28, fo: 0.075, fl: 0.26, fb: 1, al: 1, ab: 1 }
   const r = useRef<THREE.Group>(null), hof = useRef<THREE.Group>(null), fot = useRef<(THREE.Group | null)[]>([]), arm = useRef<(THREE.Group | null)[]>([]), T = useRef(0)
@@ -24,7 +24,7 @@ export function Barn({ fullord = false, stelling, p = [0, 0, 0], snun = [0, 0, 0
       <mesh material={f.s} position={[0, 0.02, 0]} raycast={ekki}><cylinderGeometry args={[0.04, 0.045, 0.08, 20]} /></mesh>
       <mesh material={f.s} position={[0, 0.2, 0]} scale={[0.94, 1.03, 0.95]} raycast={ekki}><sphereGeometry args={[0.165, 44, 32]} /></mesh>
       <mesh material={f.h} position={[0, 0.215, -0.012]} rotation={[-0.42, 0, 0]} raycast={ekki}><sphereGeometry args={[0.176, 44, 24, 0, Math.PI * 2, 0, Math.PI * 0.53]} /></mesh>
-      {[-1, 1].map((h) => <group key={h}><mesh material={f.a} position={[h * 0.055, 0.195, 0.15]} raycast={ekki}><sphereGeometry args={[0.015, 16, 12]} /></mesh><mesh material={f.s} position={[h * 0.155, 0.185, 0]} raycast={ekki}><sphereGeometry args={[0.03, 18, 14]} /></mesh></group>)}
+      {[-1, 1].map((h) => <group key={h}><mesh material={f.a} position={[h * 0.055, 0.195, sofandi ? 0.155 : 0.15]} scale={sofandi ? [2, 0.3, 0.6] : 1} raycast={ekki}><sphereGeometry args={[0.015, 16, 12]} /></mesh><mesh material={f.s} position={[h * 0.155, 0.185, 0]} raycast={ekki}><sphereGeometry args={[0.03, 18, 14]} /></mesh></group>)}
     </group>
     {[-1, 1].map((h, i) => <group key={h}>
       <group ref={(q) => { fot.current[i] = q }} position={[h * M.fo, M.mj, 0]}><mesh material={e.x} position={[0, -0.04 - M.fl / 2, 0]} raycast={ekki}><capsuleGeometry args={[0.062 * M.fb, M.fl, 10, 22]} /></mesh><mesh material={e.k} position={[0, 0.045 - M.mj, 0.03]} scale={[0.8, 0.6, 1.35]} raycast={ekki}><sphereGeometry args={[0.07, 24, 18]} /></mesh></group>
