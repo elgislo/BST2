@@ -237,4 +237,8 @@ export default [
   w('Hjartabilun', 'hjartabilun, hjartabilunar, hjartabiluninni, hjartabilunina', 'Hjartað dælir ekki nógu miklu blóði fyrir þarfir líkamans. Vökvi safnast fyrir, fólk mæðist og þreytist.', 'Gu 259, 260'),
   w('Sakúbítrílat', 'sakúbítrílat:hk', 'Virka efnið sem verður til þegar esterasar klippa sakúbítríl. Það situr í virka sæti neprilýsíns.', 'RD 298', ['arnibygg']),
   w('Góðkynja skjálfti', 'góðkynja skjálfti, góðkynja skjálfta, góðkynja skjálftinn, góðkynja skjálftann, góðkynja skjálftanum', 'Taktfastur titringur, oftast í höndum, sem versnar við áreynslu og geðshræringu. Hann er ættgengur og ekki Parkinsonsveiki.', 'RD 212'),
+  w('Þáttur Va', 'þáttur Va, þátt Va, þætti Va, þáttar Va', 'Storkuþáttur sem hefur ekkert ensímvirkni sjálfur. Hann heldur þætti Xa á yfirborði blóðflögunnar og margfaldar hraðann sem próþrombín klippist á.', 'Gu 455, 456'),
+  w('Vasarnir S1 og S4', 'S1, S4', 'Tvær holur hlið við hlið í hvarfstöð storkuþáttar Xa. Próþrombínið festist í þeim, og lyf sem fylla þær loka stöðinni.', undefined, ['rivbygg', 'rivs1s4']),
+  w('Klórþíófen', 'klórþíófen:hk', 'Hringur með brennisteini og klóri á öðrum enda rívaroxabans. Hann er sá hluti sem sest dýpst í hvarfstöðina.', undefined, ['rivbygg']),
+  w('Lungnablóðrek', 'lungnablóðrek:hk', 'Blóðtappi sem hefur losnað og stíflað æð í lunga. Þá fær hluti lungans ekki blóð og fólk mæðist snögglega.', '344'),
 ]

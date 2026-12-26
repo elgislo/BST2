@@ -1028,3 +1028,6 @@ if vill('ezetimib'):
 if vill('sakubitril'):
     # Neprilýsín úr mönnum með sakúbítrílati (6LD) í virka sætinu, 5JMY. Keðja A af tveimur eins í kristallinum. Þetta er utanfrumuhluti ensímsins.
     A = [a for a in lesa('5JMY.cif') if a[2] == 'A' and (a[5] or a[1] == '6LD')]; gera('sakubitril', A, lambda a: a[1] == '6LD', himna=False, hyrn=24000, auka=80)
+if vill('rivaroxaban'):
+    # Storkuþáttur Xa úr mönnum með rívaroxabani (RIV) í virka setinu, 2W26. Báðar keðjur, þung (A) og létt (B).
+    gera('rivaroxaban', [a for a in lesa('2W26.cif') if a[5] or a[1] == 'RIV'], lambda a: a[1] == 'RIV', himna=False, fram=0.4, skali=1.15, auka=-40)
