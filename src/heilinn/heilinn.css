@@ -28,3 +28,7 @@
 .nottargraf .nalin { stroke: rgba(255, 225, 215, .55); stroke-width: 1.4; stroke-dasharray: 3 4; }
 .nottargraf text { fill: rgba(255, 225, 215, .6); font: 600 10px var(--titill); }
 .nottargraf .gildi { fill: #fff3ea; font-size: 11px; }
+
+/* Sjálfstýringarferillinn í Blóðflæðinu */
+.flaedirit { display: block; width: 100%; margin: 2px 0 6px; overflow: visible; color: rgba(255, 225, 215, .55); }
+.flaedirit text { fill: rgba(255, 225, 215, .62); font: 600 9px var(--titill); }
