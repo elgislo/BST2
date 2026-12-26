@@ -7,6 +7,7 @@ import { slembi } from '../../svid/Leiksvid'
 import { Merki } from '../../svid/Merki'
 import type { Senueigindi } from '../gerd'
 import { Barn } from './sameiginlegt/Barn'
+import { Rum } from './sameiginlegt/Rum'
 import { ekki, Ferill, Grunnlina, Heili, lysa, stada, Svid, useSima } from './sameiginlegt/Heilanet'
 
 /** forði: dópamín í blöðrum, lo: losun, vid: sýnilegir D2-viðtakar af átta, st: 0 stendur, 1 liggur, 2 situr í rúminu, grár: litleysi, dagar: dægrahraði, sól: hæð sólar, simi: kveikjan, sv: svar heilans, u: staður á tímalínu. */
@@ -27,7 +28,7 @@ const HB = 0.62, GOLF = -3.5, KX: [number, number] = [1.05, 4.3], KY = -3.05, KH
 export function Kveikjan(e: Senueigindi) {
   const a = stada(STIG, e, 4), sima = useSima(), G = useMjukt(a.gr, 0.8), L = useMjukt(a.lo, 0.9), Fo = useMjukt(a.fo, 0.8), Si = useMjukt(a.simi, 1), T = useRef(0), sol = useRef(0.8), fasi = useRef(0)
   const man = useRef<THREE.Group>(null), sun = useRef<THREE.Group>(null), tung = useRef<THREE.Mesh>(null), vis = useRef<THREE.Group>(null), hr = useRef<THREE.Group>(null), d2 = useRef<(THREE.Group | null)[]>([]), vd = useRef(Array(8).fill(1))
-  const m = useMemo(() => ({ v: lysa('#6a4a78', 0.1), g: lysa('#4a3a58', 0.05), r: lysa('#8a5a3e', 0.05), d: lysa('#d9d2e6', 0.06), sg: lysa('#4f86c8', 0.1), h: lysa('#7fb8ea', 0.45), s: lysa('#ffd45a', 0.9), t: lysa('#e6e9ff', 0.7), sk: lysa('#1c1a26', 0.02), sl: lysa('#7fd6ff', 0), ta: new THREE.MeshPhysicalMaterial({ color: '#d79ab8', transparent: true, opacity: 0.22, roughness: 0.3, clearcoat: 0.6, depthWrite: false, side: THREE.DoubleSide }), vi: lysa('#6fb0ff', 0.12), hi: lysa('#8a78a8', 0.06), bl: lysa('#ffd0e4', 0.1), kl: lysa('#f2eefa', 0.08) }), [])
+  const m = useMemo(() => ({ v: lysa('#6a4a78', 0.1), g: lysa('#4a3a58', 0.05), r: lysa('#8a5a3e', 0.05), d: lysa('#d9d2e6', 0.06), sg: lysa('#4f86c8', 0.1), h: lysa('#7fb8ea', 0.45), s: lysa('#ffd45a', 0.9), t: lysa('#e6e9ff', 0.7), sk: lysa('#1c1a26', 0.02), sl: lysa('#7fd6ff', 0), ta: new THREE.MeshPhysicalMaterial({ color: '#d79ab8', transparent: true, opacity: 0.22, roughness: 0.3, clearcoat: 0.6, depthWrite: false, side: THREE.DoubleSide }), vi: lysa('#6fb0ff', 0.12), hi: lysa('#8a78a8', 0.06), bl: lysa('#ffd0e4', 0.1), }), [])
   const lit = useMemo(() => ({ v: [new THREE.Color('#6a4a78'), new THREE.Color('#4a484f')], sg: [new THREE.Color('#4f86c8'), new THREE.Color('#62646c')], h: [new THREE.Color('#0c1230'), new THREE.Color('#7fb8ea'), new THREE.Color('#8a8f98')] }), [])
   const endi = useMemo(() => new THREE.LatheGeometry([[0.2, 2.1], [0.21, 1.6], [0.3, 1.25], [0.75, 0.95], [1.12, 0.55], [1.2, 0.2], [1.1, 0.03], [0.9, 0], [0, 0]].map(([x, y]) => new THREE.Vector2(x, y)), 72), [])
   useFrame((_, dt0) => {
@@ -61,9 +62,7 @@ export function Kveikjan(e: Senueigindi) {
       <group position={[-2.05, GOLF + 1.62, -0.68]}><mesh material={m.h} raycast={ekki}><planeGeometry args={[1.3, 1.1]} /></mesh>
         <group ref={sun} position={[0.2, 0, 0.03]}><mesh material={m.s} raycast={ekki}><circleGeometry args={[0.13, 40]} /></mesh></group><mesh ref={tung} material={m.t} position={[-0.25, 0, 0.03]} raycast={ekki}><circleGeometry args={[0.1, 40]} /></mesh>
         <mesh material={m.v} position={[0, -0.8, 0.02]} raycast={ekki}><planeGeometry args={[1.5, 0.5]} /></mesh>{[[0, 0.55, 1.4, 0.07], [0, -0.55, 1.5, 0.09], [-0.67, 0, 0.07, 1.1], [0.67, 0, 0.07, 1.1], [0, 0, 0.045, 1.1]].map(([x, y, b, h], i) => <mesh key={i} material={m.d} position={[x, y, 0.06]} raycast={ekki}><boxGeometry args={[b, h, 0.07]} /></mesh>)}</group>
-      <group position={[-2.75, GOLF, 0.2]}><mesh material={m.r} position={[0, 0.25, 0]} raycast={ekki}><boxGeometry args={[2.2, 0.2, 1]} /></mesh><mesh material={m.r} position={[-1.1, 0.55, 0]} raycast={ekki}><boxGeometry args={[0.1, 1.1, 1]} /></mesh>{[[-1, -0.42], [-1, 0.42], [1, -0.42], [1, 0.42]].map(([x, z]) => <mesh key={`${x}${z}`} material={m.r} position={[x, 0.08, z]} raycast={ekki}><cylinderGeometry args={[0.05, 0.05, 0.2, 20]} /></mesh>)}
-        <mesh material={m.d} position={[0.02, 0.45, 0]} raycast={ekki}><boxGeometry args={[2.1, 0.22, 0.94]} /></mesh><mesh material={m.kl} position={[-0.8, 0.62, 0]} scale={[1, 0.45, 1.5]} raycast={ekki}><sphereGeometry args={[0.25, 36, 24]} /></mesh>
-        <mesh material={m.sg} position={[a.st ? 0.42 : 0.55, a.st ? 0.68 : 0.59, 0]} scale={a.st ? [1, 1.15, 1] : [0.4, 1, 1.4]} rotation={[0, 0, Math.PI / 2]} raycast={ekki}><capsuleGeometry args={[0.3, a.st ? 0.75 : 0.5, 12, 36]} /></mesh></group>
+      <Rum p={[-2.75, GOLF, 0.2]} ibui={a.st > 0} efni={m.sg} />
       <group position={[0.05, GOLF, 0.1]}><mesh material={m.r} position={[0, 0.62, 0]} raycast={ekki}><cylinderGeometry args={[0.36, 0.36, 0.06, 48]} /></mesh><mesh material={m.r} position={[0, 0.3, 0]} raycast={ekki}><cylinderGeometry args={[0.05, 0.16, 0.6, 28]} /></mesh>
         <group position={[0, 0.88, 0.05]} rotation={[-0.25, -0.35, 0]}><mesh material={m.sk} raycast={ekki}><boxGeometry args={[0.26, 0.46, 0.04]} /></mesh><mesh material={m.sl} position={[0, 0, 0.023]} raycast={ekki}><planeGeometry args={[0.22, 0.4]} /></mesh>
           <group ref={hr}>{[0, 1, 2].map((i) => <mesh key={i} position={[0, 0, 0.05]} raycast={ekki}><torusGeometry args={[0.5, 0.012, 10, 60]} /><meshBasicMaterial color="#7fd6ff" transparent opacity={0} depthWrite={false} /></mesh>)}</group></group></group>
