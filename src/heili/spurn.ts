@@ -2,7 +2,7 @@ import type { Spurn } from '../svid/Prof'
 
 export const SPURN: Spurn[] = [
   { q: 'Hvað tilheyrir miðtaugakerfinu?', o: ['Heili og mæna', 'Heilataugar og mænutaugar', 'Taugahnoð og skynnemar', 'Drif- og seftaugakerfi'], x: 'Heili og mæna mynda miðtaugakerfið; allar taugar og hnoð utan þeirra tilheyra úttaugakerfinu.', b: 'Gr 31; Me 66' },
-  { q: 'Hve mörg pör eru af heilataugum og mænutaugum?', o: ['12 og 31', '10 og 24', '31 og 12', '12 og 33'], x: 'Mænutaugarnar 31 skiptast í 8 háls-, 12 brjóst-, 5 lendar-, 5 spjald- og 1 rófutaug.', b: 'Gr 109, 866; Me 67, 69' },
+  { q: 'Hve mörg pör eru af heilataugum og mænutaugum?', o: ['12 og 31', '10 og 24', '31 og 12', '12 og 33'], x: 'Mænutaugarnar 31 skiptast í 8 háls-, 12 brjóst-, 5 lendar-, 5 spjald- og 1 rófutaug.', b: 'Gr 109, 850; Me 67, 69' },
   { q: 'Hvaða hluti heilans stýrir hjartslætti og vídd æða?', o: ['Mænukylfa', 'Stúka', 'Litli heili', 'Hnakkablað'], x: 'Hjarta-, æða- og öndunarstjórnstöðvarnar sitja í mænukylfunni.', b: 'Gu 673; Me 72' },
   { q: 'Hvað gerist oft þegar litli heili skaddast?', o: ['Samhæfing hreyfinga tapast', 'Sjónin tapast', 'Öndun stöðvast', 'Málskilningur tapast'], x: 'Hreyfingar verða ónákvæmar og ósamhæfðar, sem nefnist ataxía, þótt engin lömun verði.', b: 'Gu 681, 689; Me 73' },
   { q: 'Hvar eru upptök driftaugakerfisins?', o: ['Í brjóst- og efsta lendarhluta mænu', 'Í heilastofni og spjaldhluta mænu', 'Í heilaberki', 'Í hálshluta mænu'], x: 'Driftaugar koma úr T1–L2, en seftaugakerfið úr heilastofni (III, VII, IX, X) og spjaldhluta mænu (S2–S4).', b: 'Gr 39, 40; Gu 729, 730' },

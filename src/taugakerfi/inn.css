@@ -1,0 +1,39 @@
+/* Flipinn Inn: mælarnir yfir senunni og litir á merkjum. Allt sem hreyfist les breytur eða er sett beint af Innmaelar.tsx. */
+.inn .svidsmynd::after { background: linear-gradient(0deg, rgba(8,3,6,.5) 0, transparent 18%); }
+.inn-maelar { position: fixed; z-index: 3; top: 150px; right: 24px; width: min(340px, 26vw); display: grid; gap: 9px; padding: 13px 15px 14px; border-radius: 20px; background: rgba(22,11,30,.78); box-shadow: inset 0 0 0 1px rgba(255,235,225,.13); pointer-events: none; animation: inn-inn .4s; }
+@keyframes inn-inn { from { opacity: 0; translate: 0 8px; } }
+.inn-bid .inn-maelar { display: none; } .inn-nudda .inn-brautir, .inn-unnid .inn-brautir, .inn-nudda .inn-klukka em, .inn-unnid .inn-klukka em { display: none; } .inn-sam { display: none; } .inn-nudda .inn-sam, .inn-unnid .inn-sam { display: flex; flex-wrap: wrap; gap: 3px 12px; font: 700 13.5px/1.3 var(--titill); } .inn-sam span { color: var(--c); }
+.inn-klukka { display: flex; align-items: baseline; gap: 6px; } .inn-klukka b { font: 800 34px/1 var(--titill); color: #fff3e6; min-width: 4.8ch; } .inn-klukka span { font: 600 16px var(--titill); color: #e9cfc6; }
+.inn-klukka em { margin-left: auto; font: 700 13px/1 var(--titill); font-style: normal; color: #ffd38a; padding: 4px 9px; border-radius: 99px; background: rgba(255,200,120,.13); } .inn-klukka em:empty { display: none; }
+.inn-brautir { position: relative; display: grid; gap: 7px; padding-bottom: 15px; }
+.inn-braut { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'n t' 'l l'; align-items: end; gap: 1px 8px; }
+.inn-nafn { grid-area: n; font: 700 14px/1.2 var(--titill); color: #fdeee9; } .inn-nafn i { font-style: normal; color: var(--c); } .inn-nafn small { margin-left: 7px; font: 500 12.5px var(--titill); color: #d8bdb6; }
+.inn-braut output { grid-area: t; font: 700 14px/1.2 var(--titill); color: var(--c); font-variant-numeric: tabular-nums; }
+.inn-lina { grid-area: l; position: relative; height: 12px; margin: 3px 7px 0 0; } .inn-lina::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 2px; border-radius: 2px; background: rgba(255,235,225,.2); }
+.inn-lina b { position: absolute; top: 0; left: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px rgba(0,0,0,.25), 0 0 14px 2px var(--c); transition: scale .2s; } .inn-braut.komin .inn-lina b { scale: 1.25; }
+.inn-mae { position: absolute; top: 2px; width: 2px; height: 8px; margin-left: -1px; background: rgba(255,235,225,.5); }
+.inn-skyr { position: absolute; left: 0; right: 7px; bottom: 0; height: 13px; font: 500 12px/1 var(--titill); color: #cdb4ad; } .inn-skyr span { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; } .inn-skyr span:first-child { left: 0; translate: 0; } .inn-skyr span:last-child { right: 0; left: auto; translate: 0; }
+.inn-verkur { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 9px; } .inn-vnafn { font: 700 14px var(--titill); color: #fdeee9; }
+.inn-stika { position: relative; height: 15px; border-radius: 8px; background: rgba(255,235,225,.14); overflow: hidden; } .inn-stika i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 8px; background: linear-gradient(90deg, #ffb340, #ff4a3a); }
+.inn-stika u { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; text-decoration: none; }
+.inn-verkur output { font: 700 15px var(--titill); color: #fdeee9; min-width: 2.2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.inn-halda { display: none; position: relative; font: 600 13px/1.3 var(--titill); color: #cdb4ad; } .inn-halda span { position: relative; z-index: 1; display: block; padding: 4px 8px; }
+.inn-halda i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--u, 0%); border-radius: 8px; background: rgba(111,224,154,.34); } .inn-halda::before { content: ''; position: absolute; inset: 0; border-radius: 8px; background: rgba(255,235,225,.08); } .inn-halda.virkt span { color: #e7ffe9; }
+.inn-nudda .inn-halda, .inn-unnid .inn-halda { display: block; } .inn-unnid .inn-halda i { background: rgba(111,224,154,.5); }
+.inn-undir .inn-stika i { background: linear-gradient(90deg, #6fe09a, #b8f0a0); }
+.merki.inn-hugs { font-size: 22px; font-weight: 800; padding: 6px 15px; border-radius: 18px 18px 18px 4px; } .merki.inn-t-ab { background: #5fb4ff; color: #08203a; } .merki.inn-t-ad { background: #ffb340; color: #3a1f00; } .merki.inn-t-c { background: #ff5a5a; color: #3a0808; }
+.merki.inn-m-ab { color: #0b4a80; } .merki.inn-m-ad { color: #8a4a00; } .merki.inn-m-hem { color: #0c6a5a; } .merki.inn-m-verk { color: #8a1c58; }
+.leiksvid .inn-reka { padding: 15px 34px; font-size: 21px; font-weight: 700; } .leiksvid .inn-nudda { padding: 15px 28px; font-size: 19px; font-weight: 700; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.leiksvid .inn-tenglar button { padding: 8px 13px; font-size: 14px; }
+@media (max-width: 760px) {
+  .inn-maelar { top: 60px; left: 8px; right: 8px; width: auto; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; padding: 6px 11px 7px; border-radius: 16px; }
+  .inn-klukka { grid-area: 1 / 1; } .inn-klukka b { font-size: 24px; min-width: 4.4ch; } .inn-klukka span { font-size: 14px; } .inn-klukka em { display: none; }
+  .inn-verkur { grid-area: 1 / 2; gap: 7px; } .inn-stika { height: 12px; } .inn-verkur output { font-size: 14px; }
+  .inn-brautir, .inn-sam, .inn-halda { grid-column: 1 / -1; }
+  .inn-brautir { gap: 1px; padding-bottom: 0; } .inn-nafn { font-size: 12.5px; } .inn-nafn small { display: none; } .inn-braut output { font-size: 12.5px; min-width: 52px; text-align: right; } .inn-skyr { display: none; }
+  .inn-lina { height: 10px; } .inn-lina::before { top: 4px; } .inn-lina b { width: 10px; height: 10px; margin-left: -5px; } .inn-mae { top: 1px; }
+  .inn-braut { grid-template-columns: 112px 1fr auto; grid-template-areas: 'n l t'; align-items: center; } .inn-lina { margin: 0 8px 0 4px; }
+  .inn-sam { font-size: 12.5px; } .inn-halda { font-size: 12px; } .inn-halda span { padding: 2px 7px; }
+  .merki.inn-hugs { font-size: 17px; padding: 4px 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .inn-maelar { animation: none; } }

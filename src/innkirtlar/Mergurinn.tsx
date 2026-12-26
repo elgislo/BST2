@@ -11,6 +11,7 @@ import { Agnir, Fljot } from '../svid/Agnir'
 import { HR } from '../svid/hradi'
 import { Leiksvid, mjuk, slembi, Strigi, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
+import { stokkva } from '../svid/leid'
 import { fruma } from '../utkirtlar/frumur'
 import { Maelar } from '../utkirtlar/Maelar'
 import { LIT } from './hlutar'
@@ -93,7 +94,7 @@ export default function Mergurinn({ ramma }: { ramma: Rammi }) {
   return <Leiksvid {...ramma} lykill={`${syn}${n}${i}${kort}`} blad={<><Takkar merki="Sýn" kostir={[['losun', 'Losunin'], ['smidi', 'Smíðin']]} gildi={syn} velja={setSyn} />
     {syn === 'losun' ? <><h2>{n ? 'Adrenalínið streymir út í blóðið' : 'Mergfruman bíður eftir boði'}</h2>
       <Mal>{n ? <>Taugin losar asetýlkólín og kalsíum streymir inn í frumuna. Kornin renna saman við himnuna og tæmast. Um 80% er adrenalín og 20% noradrenalín. <H b="Gu 736; GG 177, 196" /></> : <>Mergfruman er í raun taugafruma án síma. Driftaugin kemur beint frá mænunni og boðin fara síðan með blóðinu. <H b="Gu 730" /></>}</Mal>
-      <div className="takkar"><button type="button" className="adal" onClick={() => { s.current.timi = 0; setN(n + 1) }}>{n ? 'Hræða aftur' : 'Hræða'}</button></div>
+      <div className="takkar"><button type="button" className="adal" onClick={() => { s.current.timi = 0; setN(n + 1) }}>{n ? 'Hræða aftur' : 'Hræða'}</button><button type="button" onClick={() => stokkva('/heili/drif')}>Drif: Flóttinn</button></div>
       <Maelar merki={[['Adrenalín', ADR], ['Noradrenalín', NOR], ['Hjartsláttur', '#ff7a8a']]} f={() => [[s.current.adr], [s.current.nor], [s.current.puls, s.current.timi < 24 && n ? `eftir ${Math.floor((s.current.timi * 15) / 60)}:${String(Math.floor((s.current.timi * 15) % 60)).padStart(2, '0')} mín.` : '']]} />
       <Mal className="smatt">Hormónin hverfa hægt úr blóðinu. Áhrifin vara því í 2 til 4 mínútur, 5 til 10 sinnum lengur en bein taugaboð. Tíminn hér er 15-falt hraðari. <H b="Gu 736" /></Mal></>
       : <><p className="talning">{i + 1} / 5</p><h2>{!kort && i === 4 ? 'Án kortisóls stoppar smíðin fyrr' : S.h}</h2>

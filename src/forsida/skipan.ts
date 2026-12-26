@@ -20,8 +20,10 @@ const LYSING: Lysing[] = [
     ['Inni í frumunni', ['fruman', 'himna']],
     ['Skipting og vefir', ['frumuskipting', 'vefir']],
   ] },
-  { id: 'taugakerfi', nafn: 'Heilinn', heiti: 'Heilinn og taugakerfið', x: 'Stjórnstöðin: heili, mæna, taugar og skynfæri', hopar: [
-    ['Heili og taugar', ['heilinn', 'heili', 'taugar', 'maena']],
+  { id: 'taugakerfi', nafn: 'Heilinn', heiti: 'Heilinn, taugarnar og hormónin', x: 'Stjórnstöðin: heili, taugar, hormón og skynfæri', hopar: [
+    ['Heilinn', ['heilinn']],
+    ['Taugarnar', ['heili', 'taugar', 'maena']],
+    ['Hormónin', ['kirtlar']],
     ['Skynfæri', ['auga', 'eyra']],
   ] },
   { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Húð, fita, hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [
@@ -54,7 +56,7 @@ export const AUKA: Auka[] = [
 
 export interface Hopur { /** Aftasti hluti slóðarinnar, t.d. #/liffaeri/meltingarfaeri. Tómt ef hópurinn lokast ekki. */ id?: string; nafn: string; k: Kaflaheiti[]; kerfi?: Kerfi }
 export interface Flokkur { id: FlokkurId; nafn: string; heiti: string; x: string; hopar: Hopur[]; fjoldi: number }
-const ALLT = new Map(KAFLAR.flatMap((h) => h.k).map((k) => [k.slod, k])), SER = new Set([PROF, ...BANKI.flat().map(([s]) => s)])
+const ALLT = new Map(KAFLAR.flatMap((h) => h.k).map((k) => [k.slod, k])), BANKASLODIR = new Set(BANKI.flat().map(([s]) => s)), SER = new Set([PROF, ...BANKASLODIR])
 
 /** Raðar köflum í flokka. Enginn kafli getur týnst. */
 function rada(): Flokkur[] {
@@ -77,8 +79,10 @@ export const einfalt = (x: string) => x.toLowerCase().normalize('NFD').replace(/
 export const FLOKKAR = rada()
 export const BANKINN = BANKI.map((h) => h.filter(([s]) => ALLT.has(s)).map(([slod, nafn]) => ({ slod, nafn })))
 const FLOKKUR_KAFLA = new Map(FLOKKAR.flatMap((f) => f.hopar.flatMap((h) => h.k.map((k) => [k.slod, f.id] as const))))
-/** Flokkurinn sem kafli á heima í. Kaflar í bánkanum eiga engan. */
+/** Flokkurinn sem kafli á heima í. Kaflar í bánkanum eiga engan, nema þeir sem eru líka í flokki (Hormónin). */
 export const flokkurKafla = (slod: string) => FLOKKUR_KAFLA.get(slod)
+/** Kafli í bánkanum neðst. Smellur á líffæri hans (undirstúku, heiladingul) opnar flokkinn sem líffærið sést í en ekki flokk kaflans. */
+export const erIBanka = (slod: string) => BANKASLODIR.has(slod)
 
 /** Lokaði flokkurinn sem slóðin á við: heiti hans sjálfs, kafli í honum eða líffæri sem sést í honum. */
 export const hopurFyrir = (f: Flokkur | undefined, u?: string) => (u ? f?.hopar.find((h) => h.id && h.id === u) ?? f?.hopar.find((h) => h.id && h.k.some((k) => k.slod === u)) ?? f?.hopar.find((h) => h.kerfi?.lif.includes(u)) : undefined)

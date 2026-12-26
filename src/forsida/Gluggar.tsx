@@ -36,7 +36,7 @@ export function Leit({ loka, opna, flokkur }: { loka: () => void; opna: (s: stri
   const [x, setX] = useState(''), [i, setI] = useState(0), listi = useRef<HTMLUListElement>(null), q = einfalt(x.trim())
   // Heiti kafla vegur þyngst, svo lýsingin og loks leitarorðin. Flokkurinn sem er opinn kemur á undan.
   const svor = useMemo(() => {
-    const allt = [...YFIRLIT].sort((a, b) => Number(!!flokkur && b.flokkur === flokkur) - Number(!!flokkur && a.flokkur === flokkur)).flatMap((h) => h.k.map((k) => ({ k, h: h.nafn })))
+    const sed = new Set<string>(), allt = [...YFIRLIT].sort((a, b) => Number(!!flokkur && b.flokkur === flokkur) - Number(!!flokkur && a.flokkur === flokkur)).flatMap((h) => h.k.map((k) => ({ k, h: h.nafn }))).filter(({ k }) => !sed.has(k.slod) && !!sed.add(k.slod))
     if (!q) return allt
     const stig = ({ k, h }: { k: Kaflaheiti; h: string }) => { const n = einfalt(k.nafn), o = einfalt(k.leit ?? '').split(' '); return n.startsWith(q) ? 5 : k.slod.includes('/') && o.includes(q) ? 4.5 : likt(n, q) ? 4 : n.includes(q) ? 3 : o.some((w) => likt(w, q)) ? 1.5 : einfalt(k.x).includes(q) ? 2 : einfalt(`${h} ${k.leit ?? ''}`).includes(q) ? 1 : 0 }
     return [...allt, ...UNDIR].map((a) => ({ ...a, s: stig(a) })).filter((a) => a.s).sort((a, b) => b.s - a.s)

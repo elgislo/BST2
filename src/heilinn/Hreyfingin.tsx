@@ -8,6 +8,7 @@ import { Graf, type Kvardi } from '../ondun/Graf'
 import type { P3 } from '../sjukdomar/Senur'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
+import { stokkva } from '../svid/leid'
 import { BRU, Heilamynd, HOND, LITLI, LITUR, PUTAMEN, STUKA, SVART, type LEID, type Virkni } from './Heilamynd'
 import { Kafa } from './Kafa'
 import { GLAS, SV, Skotmark, Teygjan, UPPHAF, byrja, virkni, type Atburdur } from './Teygjan'
@@ -133,6 +134,7 @@ export default function Hreyfingin({ ramma }: { ramma: Rammi }) {
       {nidurstada && <p className="domur" role="status">{nidurstada}</p>}
       {T.s && <Mal>{T.s}</Mal>}
       <p className="smatt">Dragðu glasið til á borðinu. Hermunin er einfölduð og sýnir mynstrið en ekki mælingar.</p>
+      <div className="takkar"><button type="button" onClick={() => stokkva('/maena/brautir')}>Brautirnar niður mænuna</button></div>
       <Kafa key={heili} sp={T.kafa} />
     </>}
     {syn === 'aefa' && <>
