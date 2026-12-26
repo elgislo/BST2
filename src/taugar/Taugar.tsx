@@ -133,7 +133,8 @@ export default function Taugar({ heim }: { heim: () => void }) {
   const tBlad = (
     <><h2>{TRODNOFN[trod]}</h2><Mal className="meginmal lagmark">{TR0.t} <H b={TR0.b} /></Mal>
       <div className="valkostir i-rod">{TROD.map((x) => <button key={x.id} type="button" aria-pressed={x.id === trod} onClick={() => setTrod(x.id)}>{TRODNOFN[x.id]}</button>)}</div>
-      <Mal className="smatt">Formin eru teiknuð eftir lýsingum og eru skýringarmynd, ekki mæling. Taugatróðið leiðir ekki boð sjálft en án þess kæmust boðin hvorki hratt né örugglega á leiðarenda. <H b="Me 55" /></Mal></>
+      <Mal className="smatt">Formin eru teiknuð eftir lýsingum og eru skýringarmynd, ekki mæling. Taugatróðið leiðir ekki boð sjálft en án þess kæmust boðin hvorki hratt né örugglega á leiðarenda. <H b="Me 55" /></Mal>
+      <div className="takkar"><button type="button" onClick={() => stokkva('/heili')}>Sjá taugakerfið í heild</button></div></>
   )
   const blad = ham === 'bod' ? bBlad : ham === 'himna' ? hBlad : ham === 'mot' ? mBlad : ham === 'saman' ? sBlad : ham === 'trod' ? tBlad : <Prof spurningar={SPURN} />
   return (

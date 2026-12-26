@@ -7,6 +7,7 @@ import { MJO, Sledi, Takkar, undirslod, type Rammi } from '../lifur/efni'
 import { Graf, type Kvardi } from '../ondun/Graf'
 import type { P3 } from '../sjukdomar/Senur'
 import { HR } from '../svid/hradi'
+import { stokkva } from '../svid/leid'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import { GL, Griplan } from './Griplan'
@@ -124,6 +125,7 @@ function useTaugamot(virk: boolean) {
     <Graf k={KS} xn="tími" lysing="Svar frumunnar við einu boði, núna og í upphafi" ferlar={() => [{ n: 'Núna', l: '#7fe0b0', f: (q) => svar(q) * ST.w }, { n: 'Í upphafi', l: '#a9b8ff', brot: true, f: svar }]} />
     {!gengur && r && <p className="domur" role="status">{upp ? `Svarið er ${Math.round(br * 100)}% stærra en áður.` : nidur ? `Svarið er ${Math.round(-br * 100)}% minna en áður.` : 'Svarið er jafn stórt og áður.'}</p>}
     {!gengur && r && <button type="button" onClick={() => { nullstilla(); setRuna(null) }}>Byrja upp á nýtt</button>}
+    <div className="takkar"><button type="button" onClick={() => stokkva('/taugar/mot')}>Sjá taugamótin sjálf í Taugafrumunni</button></div>
     <p className="smatt">Hröð hrina er 100 boð á einni sekúndu. Hæg runa er 900 boð, eitt til þrjú á sekúndu. Tíminn er lagaður til svo hægt sé að fylgjast með og hlutföllin eru ekki mælingar.</p>
     <Kafa sp={TAUGAKAFA} />
   </>
