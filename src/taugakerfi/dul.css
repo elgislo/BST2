@@ -1,0 +1,56 @@
+/* Dul: reiptogið, leikurinn og viðtakarnir. Drif er appelsínugult hægra megin, sef blátt vinstra megin. */
+.dulid { --drif: #ff8a4a; --sef: #58b6ff; }
+.dulid .svidsmynd { touch-action: none; cursor: grab; } .dulid .svidsmynd:active { cursor: grabbing; }
+.dulid .svidsmynd::after { background: linear-gradient(90deg, rgba(12,6,16,.94) 0, rgba(12,6,16,.86) 23%, transparent 33%), linear-gradient(0deg, rgba(10,4,12,.6) 0, transparent 13%); }
+.dl-blad { display: grid; gap: 12px; min-width: 0; } .dl-blad h2, .dl-blad p { margin: 0; }
+.dl-haus { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; } .leiksvid .dl-haus h2 { font-size: 24px; } .leiksvid .dl-bak { padding: 7px 12px; font-size: 14px; white-space: nowrap; }
+.dl-svar { font: 700 20px/1.2 var(--titill); color: #ffe3a0; transition: color .2s; } .dl-svar.drif { color: var(--drif); } .dl-svar.sef { color: var(--sef); } .dl-svar.dl-klippt { color: #7fe0b0; }
+.dl-rad { font: 600 15px/1.4 var(--titill); color: #ffc45a; } .leiksvid .dl-leika { padding: 13px 22px; font-size: 17px; font-weight: 700; } .leiksvid .dl-tenglar button { padding: 8px 13px; font-size: 14px; }
+.dl-takkar { display: flex; justify-content: center; align-items: center; gap: 10px; pointer-events: none !important; padding-left: min(350px, 30vw); } .dl-takkar > * { pointer-events: auto; }
+.leiksvid .dl-klippa { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; } .leiksvid .dl-s { border-color: var(--sef); } .leiksvid .dl-d { border-color: var(--drif); } .leiksvid .dl-or { width: 44px; height: 44px; padding: 0; font-size: 24px; line-height: 1; }
+.dl-hvad { margin: 0; font: 600 15px/1.3 var(--titill); color: #ffe3a0; pointer-events: none; }
+.merki.dl-nafn { background: rgba(22,8,16,.82); border: 0; box-shadow: none; padding: 5px 11px 6px; font: 800 17px/1 var(--titill); } .merki.dl-drif { color: var(--drif); } .merki.dl-sef { color: var(--sef); }
+.merki.dl-buid { color: #9ff0c8; }
+@media (max-width: 760px) {
+  .dulid .svidsmynd::after { background: linear-gradient(0deg, rgba(10,4,12,.6) 0, transparent 20%); }
+  .dulid .leiksvid.s-ny[data-snert] :is(.s-blad, .botn, .topp) { opacity: 1; }
+  .leiksvid.s-ny .s-blad.dl-sima { padding: 13px 15px; } .dl-blad { gap: 8px; } .dl-svar { font-size: 18px; } .dl-takkar { padding: 0 8px; gap: 6px; } .leiksvid .dl-klippa { padding: 8px 11px; font-size: 14px; min-height: 44px; }
+  .leiksvid .dl-leika { padding: 11px 18px; font-size: 16px; } .leiksvid .dl-meira { justify-self: start; padding: 6px 13px; font-size: 14px; } .merki.dl-nafn { font-size: 15px; } .dl-hvad { display: none; }
+  .leiksvid.s-ny .s-blad.tomt { display: none; }
+}
+/* Leikurinn: mælirinn efst, reipið neðst. */
+.dl-spil .blad:not(.s-blad) { display: none; } .dl-takkar > .valkostir { display: flex; }
+.dulid .dl-leikur .svidsmynd::after { background: linear-gradient(90deg, rgba(20,9,18,.94) 0, rgba(20,9,18,.84) 24%, transparent 38%), linear-gradient(0deg, rgba(20,9,18,.7) 0, transparent 24%); } .dulid .dl-spil .svidsmynd::after { background: none; }
+.dl-maelir { position: fixed; z-index: 3; top: 84px; left: 50%; translate: -50% 0; width: min(560px, 46vw); padding: 10px 18px 12px; border-radius: 22px; background: rgba(28,11,18,.8); pointer-events: none; display: grid; gap: 7px; animation: dl-inn .4s; } @keyframes dl-inn { from { opacity: 0; } }
+.dl-maelir > b { font: 700 15px/1.2 var(--titill); color: #fdeee9; text-align: center; }
+.dl-braut { position: relative; height: 24px; border-radius: 12px; background: linear-gradient(90deg, #6f83e8 0, #8fa0ee 24%, #4a3040 32%, #4a3040 68%, #ff6a5a 76%, #e8231c 100%); } .dl-graent { position: absolute; left: 32%; right: 32%; top: 0; bottom: 0; background: #3fae7c; } .graent .dl-graent { background: #55d69c; box-shadow: 0 0 20px #55d69c88; }
+.dl-braut span { position: absolute; top: -6px; width: 12px; height: 36px; margin-left: -6px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 3px #2a1216, 0 0 18px #fff8; }
+.dl-endar { display: grid; grid-template-columns: 1fr 1fr 1fr; font: 600 14px/1 var(--titill); color: #e3c3bc; } .dl-endar :nth-child(2) { text-align: center; } .dl-endar :nth-child(3) { text-align: right; }
+.dl-maelir::before, .dl-maelir::after { content: ''; position: fixed; width: 100vw; height: 100vh; left: 50%; top: -84px; translate: -50% 0; z-index: -1; pointer-events: none; } .dl-maelir::before { background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(120,140,190,.94)); opacity: var(--svimi, 0); } .dl-maelir::after { background: radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(225,30,24,.8)); opacity: var(--hiti, 0); }
+.dl-naest { position: fixed; z-index: 3; top: 90px; left: calc(50% + min(280px, 23vw) + 16px); display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 10px; min-width: 150px; padding: 9px 16px 11px; border-radius: 18px; overflow: hidden; background: rgba(28,11,18,.86); color: #fdeee9; pointer-events: none; } .dl-naest small { grid-column: 1 / -1; font: 600 13px/1.2 var(--titill); color: #e3c3bc; } .dl-naest b { font: 700 17px/1.2 var(--titill); } .dl-naest i { position: absolute; left: 0; bottom: 0; height: 4px; width: var(--b, 100%); background: #ffc45a; } .dl-naest.nu { background: #6a3a14; } .dl-naest.ovaent { color: #ffd0c0; }
+.dl-radgjof { position: fixed; z-index: 3; left: 0; right: 0; bottom: 176px; margin: 0; text-align: center; font: 800 26px/1.1 var(--titill); text-shadow: 0 2px 10px #0a0308, 0 0 2px #0a0308; pointer-events: none; } .dl-radgjof.drif { color: #ffb183; } .dl-radgjof.sef { color: #9fd4ff; }
+.merki.dl-ord { background: #fff; color: #2a1216; font: 800 22px/1.1 var(--titill); padding: 7px 15px; border-radius: 18px 18px 18px 4px; transition: opacity .12s; }
+.dl-saga { margin: 0; display: grid; gap: 5px; } .dl-saga svg { width: 100%; border-radius: 8px; background: rgba(255,225,215,.06); } .dl-saga figcaption { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 500 14px/1.4 var(--titill); color: #e3c3bc; } .dl-saga i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin: 0 6px 3px 0; background: #ff5a5a; } .dl-saga .dl-u { background: #ffc45a; } .dl-saga .dl-g { background: #2f7a58; height: 10px; margin-bottom: 0; }
+@media (max-width: 760px) {
+  .dulid .dl-leikur .svidsmynd::after { background: linear-gradient(0deg, rgba(20,9,18,.75) 0, transparent 34%); } .dulid .dl-spil .svidsmynd::after { background: none; }
+  .dl-spil .r-stika { display: none; } .dl-maelir { top: 62px; width: calc(100vw - 24px); box-sizing: border-box; padding: 8px 14px 9px; gap: 6px; } .dl-maelir > b { display: none; } .dl-endar { font-size: 13px; } .dl-maelir::before, .dl-maelir::after { top: -62px; }
+  .dl-naest { top: 136px; left: 12px; padding: 6px 12px 8px; min-width: 120px; } .dl-naest b { font-size: 15px; } .dl-radgjof { bottom: 190px; font-size: 21px; } .merki.dl-ord { font-size: 18px; padding: 5px 12px; }
+}
+/* Viðtakarnir: nærmyndin í spjaldinu og boðefnin í bakka neðst. */
+.dl-linsa { position: relative; height: clamp(170px, 25vh, 240px); border-radius: 22px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,225,215,.2); isolation: isolate; } .dl-linsa canvas { display: block; }
+.dl-linsa::after { content: ''; position: absolute; inset: 0; border-radius: 22px; box-shadow: inset 0 0 26px 6px #150c1c; pointer-events: none; } .dl-uti, .dl-inni { position: absolute; z-index: 2; right: 12px; font: 600 13px/1 var(--titill); color: #e3c3bc; pointer-events: none; } .dl-uti { top: 11px; } .dl-inni { bottom: 11px; }
+.dl-linsa .merki.dl-vid { background: rgba(28,11,18,.85); color: #fdeee9; font: 700 15px/1.1 var(--titill); padding: 3px 9px; border: 0; }
+.dl-flogur { display: flex; flex-wrap: wrap; gap: 6px; } .leiksvid .dl-flogur button { padding: 7px 11px; font-size: 15px; font-weight: 600; opacity: .62; border-style: dashed; } .leiksvid .dl-flogur .fundinn { opacity: 1; border: 1px solid var(--c); box-shadow: inset 0 0 0 1px var(--c); } .leiksvid .dl-flogur button[aria-pressed='true'] { opacity: 1; background: var(--c); border-color: var(--c); color: #1d0b14; }
+.dl-thver { display: grid; gap: 3px; padding: 10px 14px; border-radius: 14px; background: rgba(255,196,90,.14); font: 500 15px/1.35 var(--titill); color: #fdeee9; animation: dl-inn .4s; } .dl-thver b { color: #ffc45a; } .dl-thver span { display: grid; grid-template-columns: 58px 1fr; } .dl-thver em { font-style: normal; font-weight: 700; color: #ffe3a0; }
+.dl-bakki { display: flex; justify-content: center; gap: 12px; padding-left: min(350px, 30vw); pointer-events: none !important; }
+.leiksvid .dl-bakki button { position: relative; display: grid; grid-template-columns: 78px auto; column-gap: 10px; align-items: center; text-align: left; padding: 9px 18px 9px 12px; border-radius: 20px; border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); background: rgba(28,11,18,.86); color: #fdeee9; cursor: grab; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: opacity .15s, border-color .15s; } .leiksvid .dl-bakki button[aria-pressed='true'] { border-color: var(--c); background: color-mix(in srgb, var(--c) 20%, #1c0b12); color: #fff; font-weight: 500; } .leiksvid .dl-bakki .burt { opacity: .4; }
+.dl-bakki svg { grid-row: 1 / 3; width: 78px; height: 54px; pointer-events: none; } .dl-bakki b { font: 700 16px/1.2 var(--titill); align-self: end; } .dl-bakki small { font: 500 13px/1.25 var(--titill); color: #e3c3bc; align-self: start; max-width: 132px; } .dl-bakki kbd { position: absolute; top: -9px; left: -7px; width: 22px; height: 22px; border-radius: 50%; background: #fdeee9; color: #3a0f18; font: 700 13px/22px var(--titill); text-align: center; }
+.dl-dreg { position: fixed; z-index: 40; left: -58px; top: -42px; width: 116px; height: 84px; pointer-events: none; filter: drop-shadow(0 6px 14px #000a); } .dl-dreg svg { width: 100%; height: 100%; overflow: visible; }
+.dl-flug { position: fixed; z-index: 40; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; pointer-events: none; }
+.merki.dl-org.dl-lysir { background: #ffc45a; color: #2a1216; }
+@media (max-width: 1180px) and (min-width: 761px) { .leiksvid .dl-bakki button { grid-template-columns: 56px auto; } .dl-bakki svg { width: 56px; } .dl-bakki small { display: none; } }
+@media (max-width: 760px) {
+  .dl-linsa { height: 124px; border-radius: 14px; } .dl-linsa .merki.dl-vid { font-size: 12px; padding: 2px 6px; } .dl-undir { display: flex; justify-content: center; margin-top: 6px; } .dl-uti, .dl-inni { font-size: 12px; } .dl-uti { top: 7px; } .dl-inni { bottom: 7px; }
+  .dl-bakki { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 10px; } .leiksvid .dl-bakki button { grid-template-columns: 1fr; justify-items: center; padding: 5px 2px 6px; border-radius: 15px; min-height: 0; } .dl-bakki svg { grid-row: auto; width: 60px; height: 38px; } .dl-bakki b { font-size: 14px; } .dl-bakki :is(small, kbd) { display: none; }
+  .dl-flogur { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -15px; padding: 0 15px; } .leiksvid .dl-flogur button { flex: none; min-height: 36px; padding: 5px 10px; font-size: 14px; }
+}

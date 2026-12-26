@@ -97,7 +97,7 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
       const st = t ? stigFyrir(t, Tl.u) : 0
       blad = t ? <><p className="talning">{Tl.n + 1} / {Tl.r.length}, {Tl.stig} stig</p><h2>{t.q}</h2><p className="gisk">{rita(fraStad(t, Tl.u), t.ein)}</p>
         <div className="giskstika"><input type="range" min={0} max={1} step={0.001} value={Tl.u} disabled={Tl.synt} onChange={(e) => setTl({ ...Tl, u: +e.target.value })} aria-label="Gisk" />{Tl.synt && <i style={{ left: `${tilStadar(t, t.v) * 100}%` }} />}</div>
-        {Tl.synt && <><p className={`domur ${st > 1 ? 'rett' : 'rangt'}`}>{t.svar}. {DOMUR[st]}, {st} stig</p><p className="meginmal">{t.x} <H b={t.b} /></p></>}
+        {Tl.synt && <><p className={`domur ${st > 1 ? 'rett' : 'rangt'}`}>{t.svar}. {DOMUR[st]}, {st} stig</p><p className="meginmal">{t.x} <H b={t.b} r={t.r} /></p></>}
         <div className="takkar">{Tl.synt ? <button type="button" className="adal" onClick={() => setTl({ ...Tl, n: Tl.n + 1, u: 0.5, synt: false })}>Næsta</button> : <button type="button" className="adal" onClick={() => setTl({ ...Tl, synt: true, stig: Tl.stig + st })}>Giska</button>}<button type="button" onClick={() => setTl(null)}>Hætta</button></div></>
         : <><h2>{Tl.stig} af {Tl.r.length * 3} stigum</h2><p className="meginmal">{Tl.stig > Tl.r.length * 2 ? 'Þú hefur góða tilfinningu fyrir stærðunum.' : 'Farðu yfir listann og reyndu aftur.'}</p><div className="takkar"><button type="button" className="adal" onClick={() => setTl({ r: stokka(TOLUR).slice(0, 10), n: 0, u: 0.5, synt: false, stig: 0 })}>Aftur</button><button type="button" onClick={() => setTl(null)}>Sjá tölurnar</button></div></>
     } else {

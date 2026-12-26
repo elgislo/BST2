@@ -61,7 +61,7 @@ export default function Flottinn({ ramma }: { ramma: Rammi }) {
       <Saga s={s} />
       <div className="fl-alvoru"><Mal>Þú þurftir að velja. Þegar hættan er raunveruleg sendir næstum allt driftaugakerfið boð í einu, og líkaminn er tilbúinn á augabragði. <H b="Gu 729, 738, 739" /></Mal><button type="button" onClick={lysa}>Sjá allt kvikna í einu</button></div>
       <Kafa sp={SPURT} />
-      <div className="takkar fl-tenglar"><button type="button" onClick={() => stokkva('/innkirtlar/mergurinn')}>Nýrnahettumergurinn</button><button type="button" onClick={() => stokkva('/kirtlar/streita')}>Streita</button><button type="button" onClick={() => stokkva('/heili/ans')}>Drif eða sef</button></div></div>
+      <div className="takkar fl-tenglar"><button type="button" onClick={() => stokkva('/innkirtlar/mergurinn')}>Nýrnahettumergurinn</button><button type="button" onClick={() => stokkva('/kirtlar/streita')}>Streita</button><button type="button" onClick={() => stokkva('/heili/sef')}>Sef: hættan er liðin</button></div></div>
   return <div className={`flotti fl-${fasi}`}>
     <Leiksvid {...ramma} stadur="Flóttinn" lykill={`flottinn${fasi}`} blad={blad} simablad={<Simaspjald tomt={fasi === 'spil'}>{blad}</Simaspjald>} nidri={<Takkar G={G} spil={fasi === 'spil'} />}>
       <Strigi horn={ny ? HORN_S : HORN} hlidrun={0} ljomi={0.4} bakgrunnur="#1a1024" min={14} max={70} simavidd={1.36} maela={false} lysing="Hlaupari með sýnileg líffæri á flótta undan hundi. Taugaboð fara úr mænunni í líffærin.">

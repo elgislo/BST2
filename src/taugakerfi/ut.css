@@ -1,0 +1,50 @@
+/* Út: strengjabrúðan. Takkarnir eru perlur á strengjum. --e er hve mikið er togað og --c er litur taugarinnar. */
+.ut-spil .blad:not(.s-blad) { display: none; }
+.ut .svidsmynd::after { background: linear-gradient(0deg, rgba(10,6,18,.74) 0, transparent 26%); }
+.ut-byrjun .svidsmynd::after, .ut-lok .svidsmynd::after, .ut-skaer .svidsmynd::after { background: linear-gradient(90deg, rgba(10,6,18,.82) 0, rgba(10,6,18,.55) 24%, transparent 42%), linear-gradient(0deg, rgba(10,6,18,.6) 0, transparent 22%); }
+.ut .blad { pointer-events: none; } .ut .blad :is(button, a, .meginmal, .smatt, .ordhlekkur, .ut-yfirlit, .heilakafa) { pointer-events: auto; }
+.ut-takkar { display: flex; justify-content: center; gap: 8px; pointer-events: none; }
+.leiksvid .ut-t { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; width: 118px; padding: 0 0 4px; border: 0; border-radius: 20px; background: none; color: #fdeee9; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+.leiksvid .ut-t:hover { background: none; } .leiksvid .ut-t:active { transform: none; } .ut-t * { pointer-events: none; }
+.ut-kula { position: relative; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle at 36% 28%, #3c2a4a, #170f22 74%); transition: scale .12s; }
+.ut-kula::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--e, 0) * 360deg), rgba(255,235,255,.16) 0); mask: radial-gradient(closest-side, transparent calc(100% - 5.500px), #000 calc(100% - 4.500px)); }
+.ut-kula::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; opacity: 0; box-shadow: 0 0 0 3px var(--c), 0 0 30px 4px var(--c); }
+.ut-t svg { width: 50px; height: 50px; overflow: visible; }
+.ut-t svg path:not([fill]) { fill: none; stroke-width: 4; stroke-linecap: round; }
+.ut-strengur { transform-origin: 24px 17px; transform: scaleY(calc(1 - var(--e, 0) * .5)); } .ut-perla { transform: translateY(calc(var(--e, 0) * -9px)); }
+.ut-t b { font: 700 14px/1.15 var(--titill); text-align: center; text-shadow: 0 1px 6px #0a0612; margin-top: 6px; max-width: 112px; text-wrap: balance; }
+.ut-t kbd { position: absolute; left: 12px; top: -5px; width: 22px; height: 22px; border-radius: 50%; background: #fdeee9; color: #2a1736; font: 700 13px/22px var(--titill); text-align: center; }
+.ut-t.nidri .ut-kula { scale: .92; } .ut-t.nidri .ut-kula::after { opacity: .8; }
+.ut-t.kalla .ut-kula { animation: ut-kalla .62s ease-in-out infinite alternate; }
+.ut-t.klippt .ut-kula { filter: grayscale(.9) brightness(.7); } .ut-t.klippt b { text-decoration: line-through; text-decoration-color: #ff5b4a; opacity: .75; }
+.ut-skaeri { color: #ffd9d2; } .ut-skaeri .ut-kula { background: radial-gradient(circle at 36% 28%, #4a2434, #1d0d16 74%); } .ut-skaeri svg { width: 38px; height: 38px; }
+.ut-skaeri[aria-pressed="true"] .ut-kula { box-shadow: 0 0 0 3px #ff6a56, 0 0 28px 3px #ff6a56; }
+.ut-skaer .svidsmynd canvas { cursor: crosshair; }
+@keyframes ut-kalla { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 80%, transparent); } to { box-shadow: 0 0 0 11px color-mix(in srgb, var(--c) 0%, transparent), 0 0 34px 6px var(--c); scale: 1.07; } }
+.ut-hud { position: fixed; z-index: 3; top: 76px; left: 50%; display: grid; gap: 7px; justify-items: center; width: min(640px, 92vw); translate: -50% 0; text-align: center; pointer-events: none; animation: ut-inn .4s; }
+@keyframes ut-inn { from { opacity: 0; translate: -50% -10px; } }
+.ut-punktar { display: flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px; background: rgba(24,14,36,.7); }
+.ut-punktar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,235,255,.2); } .ut-punktar i.nu { background: #ffd24a; box-shadow: 0 0 10px #ffd24a; } .ut-punktar i.lokid { background: #8dffa0; }
+.ut-punktar span { margin-left: 8px; font: 700 15px var(--titill); color: #fdeee9; font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; }
+.ut-hud .ut-verk { margin: 0; font: 700 clamp(20px, 2.4vw, 28px)/1.25 var(--titill); color: #fff; text-shadow: 0 2px 14px #0a0612, 0 0 3px #0a0612; text-wrap: balance; pointer-events: auto; }
+.ut-stika { display: block; width: min(300px, 70vw); height: 5px; border-radius: 5px; background: rgba(255,235,255,.16); overflow: hidden; } .ut-stika::before { content: ''; display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: #ffd24a; }
+.ut-ath { margin: 0; padding: 7px 16px; border-radius: 16px; background: rgba(255,210,74,.16); box-shadow: inset 0 0 0 1px rgba(255,210,74,.5); font: 600 17px/1.35 var(--titill); color: #ffe7a0; animation: ut-ath .3s; } @keyframes ut-ath { from { opacity: 0; translate: 0 -6px; } }
+.ut-byrjun, .ut-lok, .ut-skaer { display: grid; gap: 14px; min-width: 0; } .leiksvid .ut-byrja { padding: 15px 34px; font-size: 21px; font-weight: 700; }
+.ut-yfirlit { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; } .ut-yfirlit li { padding: 5px 0 5px 12px; border-left: 4px solid var(--c); font: 15px/1.35 var(--texti); color: #f3dcd6; } .ut-yfirlit b { color: #fff; }
+.ut-tenglar button { padding: 8px 13px; font-size: 14px; }
+@media (max-width: 760px) {
+  .ut-hud { top: 60px; gap: 5px; } .ut-hud .ut-verk { font-size: 18px; } .ut-ath { font-size: 14.500px; padding: 5px 12px; } .ut-punktar { padding: 4px 10px; }
+  .leiksvid.s-ny .s-blad.tomt { display: none; } .ut-spil .r-stika { display: none; }
+  .ut-takkar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 8px; }
+  .leiksvid .ut-t { width: auto; height: 78px; gap: 0; padding: 6px 2px 4px; align-content: center; border-radius: 16px; background: rgba(36,22,50,.82); box-shadow: inset 0 0 0 1px rgba(255,235,255,.16); } .leiksvid .ut-t:hover { background: rgba(36,22,50,.82); }
+  .leiksvid .ut-t.nidri { background: color-mix(in srgb, var(--c) 36%, #140c20); }
+  .ut-kula { width: 38px; height: 38px; } .ut-kula::before, .ut-kula::after { inset: -3px; } .ut-t svg { width: 28px; height: 28px; } .ut-skaeri svg { width: 24px; height: 24px; }
+  .ut-t kbd { display: none; } .ut-t b { font-size: 11.500px; margin-top: 3px; max-width: 86px; line-height: 1.1; }
+  .ut-spil .leiksvid.s-ny[data-snert] :is(.s-blad, .topp) { opacity: 1; } .ut .leiksvid.s-ny[data-snert] .botn { opacity: 1; } .ut .leiksvid.s-ny[data-snert] .botn .ut-t { pointer-events: auto; }
+}
+@media (max-width: 1180px) and (min-width: 761px) { .leiksvid .ut-t { width: 100px; } .ut-t b { font-size: 13px; } .ut-kula { width: 64px; height: 64px; } }
+@media (prefers-reduced-motion: reduce) { .ut-t.kalla .ut-kula { animation: none; box-shadow: 0 0 0 5px var(--c); } .ut-hud, .ut-ath { animation: none; } }
+
+@media (min-width: 761px) { .leiksvid.leiksvid:has(:is(.ut-lok, .ut-byrjun, .ut-skaer)) .blad.blad { bottom: 168px; } }
+/* Í tölvu er verkefnið vinstra megin undir heitinu svo það liggi ekki yfir brúðunni. */
+@media (min-width: 761px) { .ut-hud { top: 160px; left: 32px; width: min(330px, 26vw); translate: none; justify-items: start; text-align: left; animation: none; } .ut-stika { width: 100%; } }

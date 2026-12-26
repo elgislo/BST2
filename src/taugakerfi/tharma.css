@@ -1,0 +1,27 @@
+/* Þarmarnir: mælarnir efst og stjórnborðið neðst. */
+.th-leikur .blad:not(.s-blad), .th-leikur .blad:not(.s-blad) * { }
+.th-leikur .blad:not(.s-blad) { display: none; }
+.tharma .blad { pointer-events: none; } .tharma .blad :is(button, a, .meginmal, .heilakafa, .tilv) { pointer-events: auto; }
+.th-spjald { display: grid; gap: 12px; } .th-stada { margin: 0; color: #ffd24a; font: 600 16px/1.4 var(--titill); }
+.th-maelar { position: fixed; z-index: 3; left: 50%; top: 66px; translate: -50% 0; display: grid; gap: 8px; justify-items: center; width: min(560px, 92vw); pointer-events: none; }
+.th-maelar > div, .th-maelar > p { display: none; } .th-maelar[data-fasi='leikur'] .th-leikur { display: grid; } .th-maelar[data-fasi='tengja'] .th-hradi { display: grid; }
+.th-leikur { grid-template-columns: auto 1fr; align-items: center; gap: 14px; width: 100%; padding: 8px 14px; border-radius: 999px; background: rgba(28,11,18,.72); }
+.th-fjoldi { font: 700 16px/1 var(--titill); color: #fdeee9; white-space: nowrap; }
+.th-thensla { display: grid; gap: 3px; font: 500 13px/1 var(--titill); color: #e3c3bc; } .th-thensla i, .th-hradi i { display: block; height: 8px; border-radius: 6px; background: rgba(255,225,215,.17); overflow: hidden; position: relative; }
+.th-thensla i::after, .th-hradi i::after { content: ''; position: absolute; inset: 0; width: calc(var(--t, 0) * 100%); border-radius: 6px; background: linear-gradient(90deg, #ffd24a, #ff9a3a); transition: width .12s; }
+.th-thensla i[data-haett='1']::after { background: linear-gradient(90deg, #ff9a3a, #ff3a2a); } .th-hradi i[data-stopp='1']::after { background: #7a8296; }
+.th-hradi { grid-template-columns: 1fr; gap: 5px; padding: 8px 16px; border-radius: 16px; background: rgba(28,11,18,.72); font: 600 15px/1.2 var(--titill); color: #fdeee9; min-width: 280px; } .th-hradi b { color: #ffd24a; }
+.th-maelar[data-fasi='leikur'] .th-ord { display: block; } .th-ord { margin: 0; max-width: 460px; padding: 8px 14px; border-radius: 14px; background: rgba(28,11,18,.72); color: #f3dcd6; font: 500 15px/1.4 var(--titill); text-align: center; transition: opacity .6s; } .th-ord[data-fela='1'] { opacity: 0; } .th-ord b { color: #ffd24a; }
+.th-ha { position: fixed; display: block; left: 50%; top: 38%; translate: -50% 0; margin: 0; font: 800 clamp(40px, 7vw, 92px)/1 var(--titill); color: #fff3d8; text-shadow: 0 0 30px #ff9d1e, 0 2px 12px #0a0308; opacity: 0; scale: .8; transition: opacity .35s, scale .35s; } .th-ha[data-sja='1'] { opacity: 1; scale: 1; }
+.th-maelar > .th-ha { display: block; }
+.th-stjorn { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 0 10px; pointer-events: auto; } .th-stjorn > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 16px; background: rgba(28,11,18,.74); } .th-stjorn b { font: 700 14px/1 var(--titill); color: #ffd24a; padding: 0 4px; }
+.leiksvid .th-stjorn button { min-height: 40px; padding: 8px 12px; font-size: 14px; } .leiksvid .th-stjorn button[aria-pressed='true'] { background: #e8463f; border-color: #e8463f; color: #fff; } .leiksvid .th-tenglar button { padding: 8px 13px; font-size: 14px; }
+@media (hover: none) { .th-lyk { display: none; } }
+@media (max-width: 760px) {
+  .th-lyk, .th-sek { display: none; } .th-maelar { top: 58px; width: calc(100vw - 20px); } .th-leikur { padding: 6px 12px; gap: 10px; } .th-ord { font-size: 13.5px; padding: 6px 10px; }
+  .leiksvid.s-ny .s-blad.tomt { display: none; } .th-leikur .r-stika { display: none; }
+  .th-stjorn { gap: 5px; padding: 0 6px; } .th-stjorn > div { flex: 1 1 100%; justify-content: center; padding: 3px 6px; gap: 4px; } .th-stjorn b { font-size: 12.5px; padding: 0 2px; } .leiksvid .th-stjorn button { min-height: 36px; padding: 5px 9px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .th-ha, .th-ord, .th-thensla i::after, .th-hradi i::after { transition: none; } }
+/* Í leiknum er ekkert spjald, svo dökki flöturinn undir því má fara af innganginum. */
+.tharma.th-leikur .svidsmynd::after { background: none; }

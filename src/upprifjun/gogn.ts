@@ -31,8 +31,8 @@ export const POR: Par[] = [
 ]
 
 /* ---------- Tölur ---------- */
-export interface Tala { id: string; q: string; v: number; svar: string; ein: string; bil: [number, number]; x: string; b: string; l: string; efni: string }
-const T = (efni: string, l: string, q: string, v: number, svar: string, ein: string, bil: [number, number], x: string, b: string): Tala => ({ id: q, q, v, svar, ein, bil, x, b, l, efni })
+export interface Tala { id: string; q: string; v: number; svar: string; ein: string; bil: [number, number]; x: string; b: string; r?: string[]; l: string; efni: string }
+const T = (efni: string, l: string, q: string, v: number, svar: string, ein: string, bil: [number, number], x: string, b: string, r?: string[]): Tala => ({ id: q, q, v, svar, ein, bil, x, b, r, l, efni })
 export const TOLUR: Tala[] = [
   T('Blóð', 'hjarta', 'Hve stór hluti líkamsþyngdar er blóð?', 8, '8%', '%', [1, 30], 'Það eru 5 til 6 lítrar hjá meðalkarli og 4 til 5 lítrar hjá meðalkonu.', '334'),
   T('Blóð', 'hjarta', 'Hve stór hluti blóðs er blóðvökvi?', 55, '55 til 60%', '%', [5, 95], 'Hin 40 til 45% eru blóðfrumur, nær eingöngu rauð blóðkorn.', 'Gu 413'),
@@ -68,7 +68,7 @@ export const TOLUR: Tala[] = [
   T('Nýru', 'nyru', 'Hve stór hluti vatnsins er endursogaður?', 99, 'Um 99%', '%', [5, 100], 'Um 65% fara til baka strax í nærpíplunni.', 'Gu 319, 329'),
   T('Nýru', 'nyru', 'Hve stór hluti útfalls hjartans fer til nýrna í hvíld, að mesta lagi?', 25, '20 til 25%', '%', [1, 90], 'Það eru um 1100 ml á mínútu.', 'Gu 399'),
   T('Nýru', 'thvagbladra', 'Hve mikið rúmar þvagblaðran?', 750, '700 til 800 ml', 'ml', [50, 5000], 'Hún er minni í konum því legið er rétt fyrir ofan.', '517'),
-  T('Taugar', 'heili', 'Hve margar taugafrumur eru í heilaberkinum?', 1e11, 'Um 100 milljarðar', 'frumur', [1e6, 1e14], 'Auk þeirra eru álíka margar eða fleiri taugatróðsfrumur.', 'Gu 697; Me 77'),
+  T('Taugar', 'heili', 'Hve margar taugafrumur eru í öllum heilanum?', 8.6e10, 'Um 86 milljarðar', 'frumur', [1e6, 1e14], 'Um fimmtungur þeirra er í heilaberkinum en flestar eru í litla heilanum. Taugatróðsfrumurnar eru álíka margar.', '', ['azevedo09', 'herculano09']),
   T('Taugar', 'maena', 'Hve mörg pör eru af mænutaugum?', 31, '31 par', 'pör', [5, 100], 'Átta eru kennd við háls, 12 við brjóst, 5 við lend, 5 við spjald og 1 við rófu.', 'Gr 109; Me 69'),
   T('Melting', 'munnvatn', 'Hve mikið munnvatn rennur á mínútu þegar þú ert vakandi í hvíld?', 0.5, 'Um 0,5 ml', 'ml', [0.01, 100], 'Eitthvað súrt í munninn getur aukið rennslið 8- til 20-falt.', 'Gu 776'),
   T('Taugar', 'eyru', 'Hve langur er kuðungurinn þegar rétt er úr honum?', 35, 'Um 35 mm', 'mm', [2, 500], 'Himnan er mjó og stíf við gluggana en breið og mjúk í toppnum.', 'Gu 635'),
