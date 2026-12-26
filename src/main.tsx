@@ -8,7 +8,7 @@ import './svid/simi.css'
 import Forsida from './forsida/Forsida'
 import { raesaApp } from './heim/Uppsetning'
 import { ALLIR_KAFLAR } from './heim/kaflar'
-import { FLOKKAR } from './forsida/skipan'
+import { FLOKKAR, hopurSidu } from './forsida/skipan'
 import { forsidustadur } from './svid/leid'
 import { SAEKJA } from './heim/forsott'
 import { Heimildagluggi } from './components/Smatt'
@@ -29,7 +29,7 @@ const UMBEINING: Record<string, string> = {
   spjold: 'upprifjun',
 }
 /** Síður sem hafa færst á milli kafla. */
-const FLUTT: Record<string, string> = { 'heili/heili': 'heilinn/liffaerid', 'heili/leikur': 'heilinn/leikur', 'heili/ans': 'heili/dul/togid', 'heili/vidtakar': 'heili/dul/vidtakar', 'utkirtlar/brjostid': 'brjostid/aevin', 'utkirtlar/liffaerid/brjost': 'brjostid/liffaerid', 'utkirtlar/bilun/brjostabolga': 'brjostid/bolgan', ...Object.fromEntries(['mjolkin', 'losun', 'losun/leidin', 'losun/bladran'].map((x) => [`utkirtlar/${x}`, `brjostid/${x}`])), 'sjukdomar/adhd': 'heilkenni/adhd', ...Object.fromEntries(['barkakyli', 'roddin', 'talid'].map((x) => [`munnur/${x}`, `rodd/${x}`])), ...Object.fromEntries(['afallastreita', 'aratta', 'gedhvorf', 'gedklofi', 'kvidi', 'lystarstol', 'svefnleysi', 'thunglyndi'].map((x) => [`sjukdomar/${x}`, `raskanir/${x}`])) }
+const FLUTT: Record<string, string> = { 'taugakerfi/taugarnar': 'taugarnar', 'taugakerfi/skynfaeri': 'skynfaeri', 'heili/heili': 'heilinn/liffaerid', 'heili/leikur': 'heilinn/leikur', 'heili/ans': 'heili/dul/togid', 'heili/vidtakar': 'heili/dul/vidtakar', 'utkirtlar/brjostid': 'brjostid/aevin', 'utkirtlar/liffaerid/brjost': 'brjostid/liffaerid', 'utkirtlar/bilun/brjostabolga': 'brjostid/bolgan', ...Object.fromEntries(['mjolkin', 'losun', 'losun/leidin', 'losun/bladran'].map((x) => [`utkirtlar/${x}`, `brjostid/${x}`])), 'sjukdomar/adhd': 'heilkenni/adhd', ...Object.fromEntries(['barkakyli', 'roddin', 'talid'].map((x) => [`munnur/${x}`, `rodd/${x}`])), ...Object.fromEntries(['afallastreita', 'aratta', 'gedhvorf', 'gedklofi', 'kvidi', 'lystarstol', 'svefnleysi', 'thunglyndi'].map((x) => [`sjukdomar/${x}`, `raskanir/${x}`])) }
 const lesa = () => {
   // simi/ og forsida/ voru prufuslóðir útlitsins sem er nú alls staðar.
   const h = location.hash.replace(/^#\/?/, ''), s = h.replace(/^(simi|forsida)(\/|$)/, ''), ny = FLUTT[s] ?? (s !== h ? s : undefined)
@@ -55,8 +55,8 @@ function Sida() {
   const slod = UMBEINING[rawSlod] ?? rawSlod, flokkur = FLOKKAR.find((f) => f.id === slod)
   useEffect(() => { const f = () => setSlod(lesa()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
   useEffect(() => {
-    const k = ALLIR_KAFLAR.find((x) => x.slod === slod)
-    document.title = k ? `${k.nafn} | Líkaminn` : slod === 'heimildir' ? 'Heimildir | Líkaminn' : flokkur ? `${flokkur.heiti} | Líkaminn` : 'Líkaminn'
+    const k = ALLIR_KAFLAR.find((x) => x.slod === slod), hs = hopurSidu(slod)
+    document.title = k ? `${k.nafn} | Líkaminn` : hs ? `${hs.h.nafn} | Líkaminn` : slod === 'heimildir' ? 'Heimildir | Líkaminn' : flokkur ? `${flokkur.heiti} | Líkaminn` : 'Líkaminn'
     document.body.style.cursor = ''
     if (slod === 'heimildir' && undir) requestAnimationFrame(() => { const e = document.getElementById(`heimild-${undir}`); e?.scrollIntoView({ block: 'center' }); e?.classList.add('bent') })
     else scrollTo(0, 0)

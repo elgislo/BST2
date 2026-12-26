@@ -16,12 +16,10 @@ import './forsida.css'
 
 const Stodgrind = lazy(() => import('../heim/Stodgrind')), Fruma = lazy(() => import('./Fruma')), Taugakerfi = lazy(() => import('./Taugakerfi')), Kerfamynd = lazy(() => import('./Kerfamynd')), Stodnofn = lazy(() => import('./Kerfamynd').then((m) => ({ default: m.Stodnofn })))
 const LOG: [Lag, string][] = [['bein', 'Beinagrind'], ['vodvar', 'Vöðvar'], ['baedi', 'Bæði']]
-const HORN: Record<'likami' | 'fruma' | 'heili' | 'taugar' | 'skyn', Horn> = {
+const HORN: Record<'likami' | 'fruma' | 'heili', Horn> = {
   likami: { fra: [0, 0.4, 42], a: [0, -0.8, 0] },
   fruma: { fra: [1.5, 1.4, 25], a: [0, -0.1, 0] },
   heili: { fra: [10.4, 0.8, 21.6], a: [0, -0.05, 0] },
-  taugar: { fra: [0, 0.4, 42], a: [0, -0.8, 0] },
-  skyn: { fra: [24, 2.5, 40], a: [0, 0.6, 0.4] },
 }
 const MJO = matchMedia('(max-width: 899px)'), ROLEGT = matchMedia('(prefers-reduced-motion: reduce)')
 const useMjo = () => useSyncExternalStore((f) => { MJO.addEventListener('change', f); return () => MJO.removeEventListener('change', f) }, () => MJO.matches)
@@ -34,7 +32,7 @@ const TIL = new Set([...Object.keys(HEITI), ...AUKA.map((a) => a.n), 'aedar', ..
 /** Merkin við líkamann á forsíðunni. Þau eru sömu leiðir og fliparnir efst. */
 const VISAR: { id: FlokkurId; p: [number, number, number]; h: number }[] = [{ id: 'taugakerfi', p: [0.5, 7.1, 0.3], h: 90 }, { id: 'liffaeri', p: [-0.85, 2.6, 0.5], h: -120 }, { id: 'frumur', p: [2.15, 1.7, 0.1], h: 70 }, { id: 'stodkerfi', p: [-0.75, -4.6, 0.1], h: -110 }]
 /** Á breiðari skjá en síma er fjarlægðin reiknuð hér, svo allur líkaminn sjáist milli efstu raðarinnar og þess sem er neðst. Í síma mælir Vel þetta sjálf. */
-const HAED = { likami: 17.65, fruma: 11.5, heili: 9.1, taugar: 17.65, skyn: 29 }, BREIDD = { likami: 0, fruma: 14, heili: 2.8, taugar: 0, skyn: 28 }, SJON = 2 * Math.tan((16 * Math.PI) / 180)
+const HAED = { likami: 17.65, fruma: 11.5, heili: 9.1 }, BREIDD = { likami: 0, fruma: 14, heili: 2.8 }, SJON = 2 * Math.tan((16 * Math.PI) / 180)
 function hornFyrir(l: keyof typeof HORN, w: number, h: number, listi: number, topp: number, nedst: number): Horn {
   const { fra, a } = HORN[l], d0 = Math.hypot(...fra.map((x, i) => x - a[i])), fruma = l === 'fruma'
   const d = Math.min(118, Math.max(fruma ? d0 : 0, (HAED[l] * h) / (Math.max(110, h - topp - nedst) * SJON), (BREIDD[l] * h) / (SJON * (w - listi)))), k = d / d0, y = ((topp - nedst) / 2 / h) * d * SJON
@@ -64,12 +62,21 @@ function Beint({ k, valinn, bent, benda, opna }: { k: Kaflaheiti; valinn?: strin
   )
 }
 
+/** Hópur með eigin síðu (t.d. Taugarnar, Skynfæri) lítur út eins og Beint og fer beint inn í síðuna án fellilista. */
+function BeintSida({ h, bent, bendaHop, opna }: { h: Hopur; bent?: string; bendaHop: (h: Hopur | null) => void; opna: (s: string) => void }) {
+  const s = h.sida!
+  return (
+    <section className="f-lok"><h3><button type="button" data-hopur={s} className={h.k.some((k) => k.slod === bent) ? 'f-bent' : ''} onPointerEnter={(x) => { forsaekja(s); if (x.pointerType === 'mouse') bendaHop(h) }} onPointerLeave={() => bendaHop(null)}
+      onFocus={(x) => { if (x.currentTarget.matches(':focus-visible')) { forsaekja(s); bendaHop(h) } }} onBlur={() => bendaHop(null)} onClick={() => opna(s)}>{h.nafn}<svg viewBox="0 0 8 12" width="9" height="13" aria-hidden="true"><path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button></h3></section>
+  )
+}
+
 /** Kaflar flokksins í einum lista. Kafli undir mús lýsist upp á líkaninu og öfugt. */
 function Listi({ f, mjo, rofi, valinn, bent, opinn, bendaHop, velja, benda, opna }: { f: Flokkur; mjo: boolean; rofi?: ReactNode; valinn?: string; /** Flokkurinn sem er opinn. */ opinn?: Hopur; bendaHop: (h: Hopur | null) => void; velja: (id?: string) => void; bent?: string; benda: (k: Kaflaheiti | null) => void; opna: (s: string) => void }) {
   const e = useRef<HTMLDivElement>(null)
   useEffect(() => { const b = e.current, k = (valinn && b?.querySelector(`[data-kafli="${valinn}"]`)) || (opinn && b?.querySelector(`[data-hopur="${opinn.id}"]`)); if (!b || !k) return; const r = b.getBoundingClientRect(), s = k.getBoundingClientRect(); if (s.top < r.top || s.bottom > Math.min(r.bottom, innerHeight)) b.scrollTop += s.top - r.top - 40 }, [valinn, opinn])
   return (
-    <div className="f-hopar" ref={e}><div>{mjo && opinn && <button type="button" className="f-allirfl" onClick={() => velja()}><span aria-hidden="true">←</span> Allir flokkar</button>}{rofi}{f.hopar.filter((h) => !mjo || !opinn || h === opinn).map((h) => !h.id && h.k.length === 1 && f.hopar.length > 1 ? <Beint key={h.nafn} k={h.k[0]} valinn={valinn} bent={bent} benda={benda} opna={opna} /> : (
+    <div className="f-hopar" ref={e}><div>{mjo && opinn && <button type="button" className="f-allirfl" onClick={() => velja()}><span aria-hidden="true">←</span> Allir flokkar</button>}{rofi}{f.hopar.filter((h) => !mjo || !opinn || h === opinn).map((h) => h.sida ? <BeintSida key={h.nafn} h={h} bent={bent} bendaHop={bendaHop} opna={opna} /> : !h.id && h.k.length === 1 && f.hopar.length > 1 ? <Beint key={h.nafn} k={h.k[0]} valinn={valinn} bent={bent} benda={benda} opna={opna} /> : (
       <section key={h.nafn} className={h.id ? `f-lok ${h === opinn ? 'opinn' : ''}` : ''}><h3 hidden={h.id ? mjo && h === opinn : f.hopar.length === 1}>{h.id ? <button type="button" data-hopur={h.id} className={h !== opinn && h.k.some((k) => k.slod === bent) ? 'f-bent' : ''} aria-expanded={h === opinn} onPointerEnter={(x) => { if (x.pointerType === 'mouse') bendaHop(h) }} onPointerLeave={() => bendaHop(null)} onFocus={(x) => { if (x.currentTarget.matches(':focus-visible')) bendaHop(h) }} onBlur={() => bendaHop(null)} onClick={() => velja(h === opinn ? undefined : h.id)}>{h.nafn}<svg viewBox="0 0 12 8" width="13" height="9" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button> : h.nafn}</h3>{(!h.id || h === opinn) && <ul>{h.k.map((k) => (
         <li key={k.slod}><button type="button" data-kafli={k.slod} className={`${k.slod === valinn ? 'fyrst' : ''} ${k.slod === bent ? 'f-bent' : ''}`}
           onPointerEnter={(x) => { forsaekja(k.slod); if (x.pointerType === 'mouse') benda(k) }} onPointerLeave={() => benda(null)}
@@ -106,7 +113,7 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
     if (!f) LAUST.blad = 0
   }, [mjo, flokkur, opinn, w, h])
 
-  const likan: keyof typeof HORN = flokkur === 'frumur' ? 'fruma' : flokkur === 'taugakerfi' ? (opinn?.id === 'taugarnar' ? 'taugar' : opinn?.id === 'skynfaeri' ? 'skyn' : 'heili') : 'likami'
+  const likan: keyof typeof HORN = flokkur === 'frumur' ? 'fruma' : flokkur === 'taugakerfi' ? 'heili' : 'likami'
   const bakgrunnur = useMemo(() => bakgrunnurFyrir(thema.v.bg, thema.ljost, stod || likan === 'heili'), [thema, stod, likan])
   /** Opnar kafla eða síðu í kafla. */
   const opna = (slod: string) => {
@@ -162,10 +169,10 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
   return (
     <div className={`forsida ${f ? 'i-flokki' : ''} ${kafa ? 'kafar' : ''}`} ref={rot} style={{ colorScheme: thema.ljost ? 'light' : 'dark', ['--listi' as string]: `${listabreidd}px` }}>
       <div className="f-svid">
-        <Myndavorn><Strigi key={likan} horn={horn} hlidrun={hlidrun} min={likan === 'skyn' ? 12 : likan === 'heili' ? 3 : 1} max={likan === 'skyn' ? 90 : likan === 'heili' ? 50 : 120} simavidd={kerfi?.rammi ? 0.78 : likan === 'fruma' ? 1.35 : 1} maela={!kerfi?.rammi} bakgrunnur={bakgrunnur} ljomi={thema.ljost ? 0 : likan === 'heili' ? 0.14 : likan === 'skyn' ? 0 : likan === 'likami' ? 0.4 : 0.3} lysing={f ? `Þrívíddarmynd: ${f.heiti}. Smelltu á hluta til að opna kafla.` : 'Þrívíður líkami. Smelltu á hann til að velja flokk.'}>
+        <Myndavorn><Strigi key={likan} horn={horn} hlidrun={hlidrun} min={likan === 'heili' ? 3 : 1} max={likan === 'heili' ? 50 : 120} simavidd={kerfi?.rammi ? 0.78 : likan === 'fruma' ? 1.35 : 1} maela={!kerfi?.rammi} bakgrunnur={bakgrunnur} ljomi={thema.ljost ? 0 : likan === 'heili' ? 0.14 : likan === 'likami' ? 0.4 : 0.3} lysing={f ? `Þrívíddarmynd: ${f.heiti}. Smelltu á hluta til að opna kafla.` : 'Þrívíður líkami. Smelltu á hann til að velja flokk.'}>
           <Litvinnsla ljost={thema.ljost} stod={stod || likan === 'heili'} />
           {likan === 'fruma' ? <Suspense fallback={null}><Fruma bent={yfirKafla?.slod} opna={opna} /></Suspense>
-            : likan !== 'likami' ? <Suspense fallback={null}><Taugakerfi ljost={thema.ljost} bent={yfirKafla?.slod} opinn={opinn?.id} yfirHop={yfirHop?.id} topp={topp} nedst={nedst} opna={opna} veljaHop={(id) => fara(`taugakerfi/${id}`)} /></Suspense>
+            : likan !== 'likami' ? <Suspense fallback={null}><Taugakerfi ljost={thema.ljost} bent={yfirKafla?.slod} yfirHop={yfirHop?.sida ?? yfirHop?.id} opna={opna} /></Suspense>
             : <Suspense fallback={null}><Kroppur s={s} onVelja={stod ? undefined : smellt} onYfir={setYfirLif}>
               {!stod && AUKA.map((a) => <Suspense key={a.n} fallback={null}><Aukaliffaeri a={a} birta={lif ? (lif.includes(a.n) ? 1.1 : 0) : syna.includes(a.n) ? 1.1 : dauft ? 0.12 : 0.75} valid={stakt === a.n} ljost={thema.ljost} onVelja={smellt} onYfir={setYfirLif} /></Suspense>)}
               <Suspense fallback={null}><Stodgrind synt={synaStod || !f} adeins={synaStod ? undefined : UTLIMIR} lag={synilegt} valid={stod ? syna : []} onVelja={smellt} onYfir={setYfirLif} /></Suspense>

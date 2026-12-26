@@ -4,6 +4,8 @@
 .k-sidur { counter-reset: s; margin: 0; padding: 0; list-style: none; }
 .k-sidur li { counter-increment: s; border-top: 1px solid rgba(255,225,215,.14); } .k-sidur li:first-child { border-top: 0; }
 .leiksvid .k-sidur button { display: grid; grid-template-columns: 26px 1fr; align-items: center; width: 100%; min-height: 40px; padding: 7px 10px; border: 0; border-radius: 9px; background: none; text-align: left; font: 600 17px/1.25 var(--titill); }
+.leiksvid .k-sidur.t-kaflar button { align-items: baseline; padding: 9px 10px; }
+.leiksvid .k-sidur.t-kaflar button small { grid-column: 2; margin-top: 3px; font: 400 14px/1.35 var(--texti); color: #d3b3ae; }
 .k-sidur button::before { content: counter(s); font: 500 14px/1 var(--titill); color: #c9a9a6; }
 .leiksvid .k-sidur button:is(:hover, :focus-visible) { background: rgba(98,38,48,.8); }
 .leiksvid .k-blad { align-content: start; gap: 0; padding-top: 14px; } .leiksvid .k-blad > p { font: 18px/1.5 var(--texti); color: #f3dcd6; text-wrap: pretty; } .leiksvid .k-blad h2 { margin: 22px 0 6px; font: 600 15px/1.2 var(--titill); letter-spacing: 0; color: #ffb7a6; } .k-blad .k-sidur { margin-left: -10px; }

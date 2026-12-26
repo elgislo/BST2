@@ -12,7 +12,7 @@ import { KAFLAR, SLOD_LIFFAERIS, SLOD_SVAEDIS, STODKAFLAR, type Kaflaheiti } fro
 export type FlokkurId = 'grunnurinn' | 'frumur' | 'taugakerfi' | 'liffaeri' | 'stodkerfi'
 /** Lokaður flokkur í listanum. Þegar hann er opinn sýnir líkaminn aðeins líffæri hans og myndavélin fer þangað. */
 export interface Kerfi { id: string; /** Líffærin: nöfn úr Kroppur eða LIFFAERI, sjá Kerfamynd.tsx. */ lif: string[]; /** Karl eða kona, þegar líffærin eru ekki þau sömu. */ karl?: string[]; aedar?: boolean; /** Miðja, hæð og breidd þess sem á að sjást, í hnitum líkansins. Tómt sýnir allan líkamann. */ rammi?: [number, number, number] }
-interface Lysing { id: FlokkurId; nafn: string; heiti: string; x: string; hopar: [string, string[], Kerfi?][] }
+interface Lysing { id: FlokkurId; nafn: string; heiti: string; x: string; hopar: [string, string[], Kerfi?, string?][] }
 const LYSING: Lysing[] = [
   // Grunnurinn er síða númer eitt, á undan frumunni.
   { id: 'grunnurinn', nafn: 'Grunnurinn', heiti: 'Grunnurinn og jafnvægið', x: 'Byrjaðu hér: áttir, líkamshol, jafnvægi og nöfnin á líffærunum', hopar: [['Byrjaðu hér', ['grunnur', 'jafnvaegi', 'liffaerin']]] },
@@ -22,9 +22,9 @@ const LYSING: Lysing[] = [
   ] },
   { id: 'taugakerfi', nafn: 'Heilinn', heiti: 'Heilinn, taugar og hormón', x: 'Stjórnstöðin: heili, taugar, hormón og skynfæri', hopar: [
     ['Heilinn', ['heilinn']],
-    ['Taugarnar', ['heili', 'taugar', 'maena'], { id: 'taugarnar', lif: [] }],
+    ['Taugarnar', ['heili', 'taugar', 'maena'], undefined, 'taugarnar'],
     ['Hormónin', ['kirtlar']],
-    ['Skynfæri', ['auga', 'eyra'], { id: 'skynfaeri', lif: [] }],
+    ['Skynfæri', ['auga', 'eyra', 'snertiskyn'], undefined, 'skynfaeri'],
   ] },
   { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Húð, fita, hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [
     ['Húðin', ['hudin']],
@@ -54,13 +54,13 @@ export const AUKA: Auka[] = [
   { n: 'lungu', heiti: 'Lungun', skra: 'ondun', net: ['lungaHE', 'lungaHM', 'lungaHN', 'lungaVE', 'lungaVN'], slod: 'ondun', litur: '#e88f93', andar: true },
 ]
 
-export interface Hopur { /** Aftasti hluti slóðarinnar, t.d. #/liffaeri/meltingarfaeri. Tómt ef hópurinn lokast ekki. */ id?: string; nafn: string; k: Kaflaheiti[]; kerfi?: Kerfi }
+export interface Hopur { /** Aftasti hluti slóðarinnar, t.d. #/liffaeri/meltingarfaeri. Tómt ef hópurinn lokast ekki. */ id?: string; /** Sér síða fyrir hópinn, t.d. #/taugarnar eða #/skynfaeri, sem opnast beint í stað fellilista. */ sida?: string; nafn: string; k: Kaflaheiti[]; kerfi?: Kerfi }
 export interface Flokkur { id: FlokkurId; nafn: string; heiti: string; x: string; hopar: Hopur[]; fjoldi: number }
 const ALLT = new Map(KAFLAR.flatMap((h) => h.k).map((k) => [k.slod, k])), BANKASLODIR = new Set(BANKI.flat().map(([s]) => s)), SER = new Set([PROF, ...BANKASLODIR])
 
 /** Raðar köflum í flokka. Enginn kafli getur týnst. */
 function rada(): Flokkur[] {
-  const hopar = LYSING.map((l) => l.hopar.map(([nafn, s, kerfi]) => ({ nafn, kerfi, s: s.filter((x) => ALLT.has(x)) }))), hvar = new Map<string, { nafn: string; s: string[] }>()
+  const hopar = LYSING.map((l) => l.hopar.map(([nafn, s, kerfi, sida]) => ({ nafn, kerfi, sida, s: s.filter((x) => ALLT.has(x)) }))), hvar = new Map<string, { nafn: string; s: string[] }>()
   hopar.flat().forEach((h) => h.s.forEach((s) => hvar.set(s, h)))
   for (const h of KAFLAR) for (const { slod } of h.k) {
     if (hvar.has(slod) || SER.has(slod)) continue
@@ -71,7 +71,7 @@ function rada(): Flokkur[] {
     til.s.push(slod)
   }
   return LYSING.map((l, i) => {
-    const u = l.id === 'stodkerfi' ? STODKAFLAR.map((h) => ({ id: einfalt(h.hopur), nafn: h.hopur, k: h.k })) : hopar[i].map((h) => ({ id: h.kerfi?.id, kerfi: h.kerfi, nafn: h.nafn, k: h.s.map((s) => ALLT.get(s)!) }))
+    const u = l.id === 'stodkerfi' ? STODKAFLAR.map((h) => ({ id: einfalt(h.hopur), nafn: h.hopur, k: h.k })) : hopar[i].map((h) => ({ id: h.kerfi?.id, sida: h.sida, kerfi: h.kerfi, nafn: h.nafn, k: h.s.map((s) => ALLT.get(s)!) }))
     return { id: l.id, nafn: l.nafn, heiti: l.heiti, x: l.x, hopar: u, fjoldi: u.reduce((n, h) => n + h.k.length, 0) }
   })
 }
@@ -84,12 +84,26 @@ export const flokkurKafla = (slod: string) => FLOKKUR_KAFLA.get(slod)
 /** Kafli í bánkanum neðst. Smellur á líffæri hans (undirstúku, heiladingul) opnar flokkinn sem líffærið sést í en ekki flokk kaflans. */
 export const erIBanka = (slod: string) => BANKASLODIR.has(slod)
 
+/** Sér síða hóps (t.d. taugarnar, skynfaeri) eftir slóð. */
+export const hopurSidu = (s: string) => { for (const f of FLOKKAR) for (const h of f.hopar) if (h.sida === s) return { f, h }; return undefined }
 /** Lokaði flokkurinn sem slóðin á við: heiti hans sjálfs, kafli í honum eða líffæri sem sést í honum. */
 export const hopurFyrir = (f: Flokkur | undefined, u?: string) => (u ? f?.hopar.find((h) => h.id && h.id === u) ?? f?.hopar.find((h) => h.id && h.k.some((k) => k.slod === u)) ?? f?.hopar.find((h) => h.kerfi?.lif.includes(u)) : undefined)
 /** Staðurinn á forsíðunni sem kafli opnast úr þegar notandinn kom ekki þaðan sjálfur. */
-export const heimaKafla = (s: string) => { const f = FLOKKAR.find((x) => x.id === flokkurKafla(s)); return !f ? '' : hopurFyrir(f, s) ? `${f.id}/${s}` : f.id }
+export const heimaKafla = (s: string) => {
+  const hs = hopurSidu(s); if (hs) return hs.f.id
+  const f = FLOKKAR.find((x) => x.id === flokkurKafla(s))
+  if (!f) return ''
+  const sida = f.hopar.find((h) => h.sida && h.k.some((k) => k.slod === s))?.sida
+  if (sida) return sida
+  return hopurFyrir(f, s) ? `${f.id}/${s}` : f.id
+}
 /** Heiti staðar á forsíðunni eftir slóð, fyrir til-baka-takkann. Beri kaflinn sama nafn stendur heiti flokksins, annars virðist takkinn fara á sama stað. */
-export const heitiStadar = (slod: string, kafli?: string) => { const [a, b] = slod.split('/'), f = FLOKKAR.find((x) => x.id === a), n = hopurFyrir(f, b)?.nafn ?? f?.nafn ?? 'Líkaminn'; return n === kafli ? f?.heiti ?? 'Líkaminn' : n }
+export const heitiStadar = (slod: string, kafli?: string) => {
+  const [a, b] = slod.split('/'), hs = hopurSidu(a)
+  if (hs) return hs.h.nafn === kafli ? hs.f.heiti : hs.h.nafn
+  const f = FLOKKAR.find((x) => x.id === a), n = hopurFyrir(f, b)?.nafn ?? f?.nafn ?? 'Líkaminn'
+  return n === kafli ? f?.heiti ?? 'Líkaminn' : n
+}
 
 const LIFFAERI: Record<string, string> = { ...SLOD_LIFFAERIS, ...Object.fromEntries(AUKA.map((a) => [a.n, a.slod])) }
 /** Kaflinn sem líffæri eða svæði á heima í. */
