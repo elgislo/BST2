@@ -51,7 +51,7 @@ const GLEYMSKUKAFA: [string, ReactNode][] = [
   ['Hvaðan koma punktarnir?', <>Hermann Ebbinghaus lærði raðir af merkingarlausum atkvæðum árið 1880 og mældi hve mikinn tíma hann sparaði við að læra þær aftur. Eftir 20 mínútur sparaði hann 58%, eftir dag 34% og eftir mánuð 21%. Tilraunin var endurtekin og niðurstaðan birt árið 2015. Ferillinn varð svipaður. <H r={['murre15']} /></>],
   ['Er betra að lesa aftur eða rifja upp?', <>Að rifja upp án þess að kíkja. Í tilraun las einn hópur texta aftur og aftur en annar skrifaði niður það sem hann mundi. Eftir fimm mínútur stóð leshópurinn betur. Eftir viku mundi hinn hópurinn miklu meira. <H r={['roediger06']} /></>],
   ['Hve langt á að líða á milli?', <>Það fer eftir því hve lengi þú vilt muna. Í yfirliti yfir 317 tilraunir lengdist besta bilið eftir því sem lengri tími leið fram að prófinu. <H r={['cepeda06']} /></>],
-  ['Er slæmt að gleyma?', <>Nei. Langflest af því sem skynfærin nema skiptir engu máli. Heilinn lærir að hunsa það sem endurtekur sig án afleiðinga og geymir innan við 1%. <H b="Gu 706, 718" /></>],
+  ['Er slæmt að gleyma?', <>Nei. Langflest af því sem skynfærin skynja skiptir engu máli. Heilinn lærir að hunsa það sem endurtekur sig án afleiðinga og geymir innan við 1%. <H b="Gu 706, 718" /></>],
   ['Af hverju festist minning ekki strax?', <>Taugamótin þurfa tíma til að breytast. Það tekur 5 til 10 mínútur að festa minningu lauslega og klukkustund eða meira að festa hana vel. Höfuðhögg eða djúp svæfing á þeim tíma getur stöðvað það. <H b="Gu 708" /></>],
 ]
 
