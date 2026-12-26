@@ -248,4 +248,9 @@ export default [
   w('β-arrestín', 'β-arrestín:hk, β-arrestín-1, β-arrestín-2', 'Prótein sem grípur í viðtaka eftir að kveikt hefur verið á honum, slekkur á boðinu og dregur hann inn af yfirborði frumunnar.', 'GG 55'),
   w('HbA1c', 'HbA1c', 'Hlutfall blóðrauða sem sykur hefur sest á. Það segir hvernig blóðsykurinn hefur verið yfir líftíma rauðu blóðkornanna, um 120 daga.', 'RD 414'),
   w('Ójafnvægur tvíörvi', 'ójafnvægur tvíörvi, ójafnvægum tvíörva, ójafnvægs tvíörva', 'Lyf sem kveikir á tveimur viðtökum en bindst öðrum þeirra mun sterkar en hinum.', undefined, ['tirwillard']),
+  w('Inkretín', 'inkretín:hk, inkretínin, inkretínum', 'Hormón sem þarmarnir losa þegar matur kemur. Þau segja brisinu að sykur sé á leiðinni svo insúlínið komi fyrr og meira af því. GLP-1 og GIP eru inkretínin tvö.', 'Gu 758; RD 408'),
+  w('Ektóensím', 'ektóensím:hk, ektóensíminu, ektóensímsins', 'Ensím sem situr fast í frumuhimnunni en snýr hvarfstöðinni út, svo það vinnur á því sem er fyrir utan frumuna.', 'GG 1262, 1264'),
+  w('Serínprótesi', 'serínprótesi, serínprótesa, serínprótesanum, serínprótesans', 'Ensím sem klippir prótein í sundur og notar serín í hvarfstöðinni til þess.', 'Al 145; GG 1264'),
+  w('CD26', 'CD26', 'Annað heiti á DPP-4. Það situr á yfirborði T-eitilfrumna og tekur þátt í að ræsa þær.', 'GG 1264', ['sitcd26']),
+  w('SDF-1', 'SDF-1, CXCL12', 'Boðefni sem kallar stofnfrumur og hvít blóðkorn á staðinn. DPP-4 klippir það líka, ekki bara inkretínin.', undefined, ['sitsdf', 'sitdpp']),
 ]

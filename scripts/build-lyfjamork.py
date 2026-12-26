@@ -1040,3 +1040,6 @@ if vill('ent1'):
 if vill('tirzepatid'):
     # GIP-viðtaki úr mönnum, 7FIY, með tirzepatíði (keðja P) og G-próteini. Legan í himnu kemur úr OPM.
     A = upp(lesa('opm_7fiy.pdb')); gera('tirzepatid', [a for a in A if a[2] in 'RP' and (a[5] or a[2] == 'P')], lambda a: a[2] == 'P', fylgja=gprot(A, 'A', 'BG'))
+if vill('sitagliptin'):
+    # DPP-4 úr mönnum með sítagliptíni (715) í virka setinu, 1X70. Keðja A af tveimur eins í kristallinum. Þetta er utanfrumuhluti ensímsins; stilkurinn gegnum himnuna er ekki í byggingunni.
+    A = [a for a in lesa('1X70.pdb') if a[2] == 'A' and (a[5] or a[1] == '715')]; gera('sitagliptin', A, lambda a: a[1] == '715', himna=False, hyrn=24000, fram=0.4, auka=0)
