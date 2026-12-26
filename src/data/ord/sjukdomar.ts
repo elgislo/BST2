@@ -304,4 +304,11 @@ export default [
   w('Gaddaprótein', 'gaddaprótein, gaddapróteinið, gaddapróteini, gaddapróteininu, gaddapróteins, gaddapróteinin, gaddapróteina, gaddapróteinum', 'Prótein sem stendur út úr hjúpi kórónuveirunnar. Hún festir sig með því á frumur.', undefined, ['jackson']),
   w('ACE2', 'ACE2', 'Prótein á yfirborði sumra frumna, til dæmis í öndunarvegi. Kórónuveiran SARS-CoV-2 festist á það.', undefined, ['hoffmann', 'jackson']),
   w('TMPRSS2', 'TMPRSS2', 'Ensím á yfirborði frumna. Það klippir gaddaprótein kórónuveirunnar svo hún kemst inn.', undefined, ['hoffmann', 'jackson']),
+  w('Hálabelgur', 'hálabelgur, hálabelg, hálabelgs, hálabelgurinn, hálabelginn, hálabelgnum, hálabelgsins, hálabelgir, hálabelgi', 'Flatur poki með smávegis af vökva. Hann minnkar núning þar sem sin rennur yfir bein (bursa).', 'Gr 708'),
+  w('Þverband', 'þverband:hk, þverbönd, þverböndum', 'Bandvefsband sem heldur sinum þétt að beini við úlnlið og ökkla (retinaculum).', '206'),
+  w('Gikkfingur', 'gikkfingur, gikkfingri, gikkfingurs, gikkfingurinn', 'Fingur sem festist boginn og réttist svo skyndilega. Sinin kemst illa í gegnum þröngt slíður.', 'Gr 802'),
+  w('Sprengifruma', 'sprengifrum:va', 'Óþroskuð blóðfruma. Venjulega er lítið af þeim í merg og engar í blóði (blast).', 'Ro 431'),
+  w('Kínasahemill', 'kínasahemill, kínasahemil, kínasahemli, kínasahemils, kínasahemlar, kínasahemla, kínasahemlum, kínasahemlarnir', 'Lyf sem sest í kínasa og stöðvar hann. Þá hætta boðin sem hann sendir.', 'RD 728'),
+  w('Stofnfrumuskipti', 'stofnfrumuskipti, stofnfrumuskipta, stofnfrumuskiptum, stofnfrumuskiptin', 'Mergur sjúklings er eyðilagður og stofnfrumur úr heilbrigðum merg settar í staðinn.', 'Ro 447'),
+  w('Sýndaraðgerð', 'sýndaraðgerð, sýndaraðgerðar, sýndaraðgerðir, sýndaraðgerðum, sýndaraðgerðina', 'Skurðir eru gerðir en meðferðinni sjálfri sleppt. Þá sést hve mikið aðgerðin gerir í raun.', undefined, ['sub_csaw']),
 ]
