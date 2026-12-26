@@ -33,12 +33,3 @@ export const HOFUD: Hlutinn[] = [
   { id: 'tyggjavodvi', n: 'Tyggivöðvi', l: 'Musculus masseter', x: 'Lokar munninum þegar þú bítur. Spenntu kjálkann og þú finnur hann undir fingrunum. Vangakirtillinn liggur að hluta ofan á honum.', b: 'Gr 911', p: [-5.3, -5, 3.6], hl: -1 },
   { id: 'andlitstaug', n: 'Andlitstaug', l: 'Nervus facialis [VII]', x: 'Greinist inni í vangakirtlinum í fimm greinahópa. Hún á því alltaf á hættu að skaddast þegar kirtillinn er fjarlægður.', b: 'Gr 912', p: [-6.6, 1, 4.2], hl: -1 },
 ]
-export const BRJOST: Hlutinn[] = [
-  { id: 'varta', n: 'Geirvarta', l: 'Papilla mammaria', x: 'Mjólkurgangarnir opnast hér hver fyrir sig. Fjórða millirifjataugin nemur snertinguna.', b: 'Gr 139', p: [0, -0.95, 6.2], hl: 1 },
-  { id: 'gangar', n: 'Mjólkurgangar', l: 'Ductus lactiferi', x: 'Kennslubækur segja að þeir séu 15 til 20. Ómskoðun á konum með barn á brjósti fann að meðaltali 9, og þeir greinast strax innan við vörtubauginn.', b: 'Gr 139', r: ['ramsay05'], p: [-0.2, -0.6, 4], hl: 1 },
-  { id: 'bledlar', n: 'Bleðlar', l: 'Lobuli glandulae mammariae', x: 'Klasar af blöðrum sem búa til mjólkina. Þeir eru litlir þar til á meðgöngu.', b: 'Gr 139; Gu 1014', p: [-0.2, 3.2, 2.3], hl: -1 },
-  { id: 'fita', n: 'Fita', l: 'Tela adiposa', x: 'Stærstur hluti brjóstsins utan brjóstagjafar. Kirtilvefurinn er meiri meðan mjólk er framleidd.', b: 'Gr 139', p: [0, 5.4, 0.9], hl: 1 },
-  { id: 'bond', n: 'Suspensory ligaments', l: 'Ligamenta suspensoria mammaria', x: 'Bandvefsbönd sem festast í leðurhúðina og halda brjóstinu uppi.', b: 'Gr 139', p: [-0.1, 4.6, 2.75], hl: 1 },
-  { id: 'brjostvodvi', n: 'Stóri brjóstvöðvi', l: 'Musculus pectoralis major', x: 'Brjóstið hvílir á himnu yfir honum. Þunnt laust lag á milli leyfir því að hreyfast.', b: 'Gr 139', p: [0, 6.8, -0.5], hl: -1 },
-  { id: 'rif', n: 'Rif', l: 'Costae', x: 'Botn brjóstsins nær frá öðru til sjötta rifs.', b: 'Gr 139', p: [0, -5.3, -1.7], hl: -1 },
-]

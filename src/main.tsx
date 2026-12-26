@@ -29,7 +29,7 @@ const UMBEINING: Record<string, string> = {
   spjold: 'upprifjun',
 }
 /** Síður sem hafa færst á milli kafla. */
-const FLUTT: Record<string, string> = { 'sjukdomar/adhd': 'heilkenni/adhd', ...Object.fromEntries(['barkakyli', 'roddin', 'talid'].map((x) => [`munnur/${x}`, `rodd/${x}`])), ...Object.fromEntries(['afallastreita', 'aratta', 'gedhvorf', 'gedklofi', 'kvidi', 'lystarstol', 'svefnleysi', 'thunglyndi'].map((x) => [`sjukdomar/${x}`, `raskanir/${x}`])) }
+const FLUTT: Record<string, string> = { 'utkirtlar/brjostid': 'brjostid/aevin', 'utkirtlar/liffaerid/brjost': 'brjostid/liffaerid', 'utkirtlar/bilun/brjostabolga': 'brjostid/bolgan', ...Object.fromEntries(['mjolkin', 'losun', 'losun/leidin', 'losun/bladran'].map((x) => [`utkirtlar/${x}`, `brjostid/${x}`])), 'sjukdomar/adhd': 'heilkenni/adhd', ...Object.fromEntries(['barkakyli', 'roddin', 'talid'].map((x) => [`munnur/${x}`, `rodd/${x}`])), ...Object.fromEntries(['afallastreita', 'aratta', 'gedhvorf', 'gedklofi', 'kvidi', 'lystarstol', 'svefnleysi', 'thunglyndi'].map((x) => [`sjukdomar/${x}`, `raskanir/${x}`])) }
 const lesa = () => {
   // simi/ og forsida/ voru prufuslóðir útlitsins sem er nú alls staðar.
   const h = location.hash.replace(/^#\/?/, ''), s = h.replace(/^(simi|forsida)(\/|$)/, ''), ny = FLUTT[s] ?? (s !== h ? s : undefined)

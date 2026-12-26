@@ -10,10 +10,10 @@ import { useNet, type P3 } from '../sjukdomar/Senur'
 import { Agnir, Fljot } from '../svid/Agnir'
 import { glerefni, Leiksvid, mjuk, slembi, Strigi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
-import { bladra, gangur, kjarnar, saman } from './frumur'
-import { LIT } from './hlutar'
+import { bladra, gangur, kjarnar, saman } from '../utkirtlar/frumur'
+import { LIT } from '../utkirtlar/hlutar'
 import { Brjostid, MJO } from './Likon'
-import { Maelar } from './Maelar'
+import { Maelar } from '../utkirtlar/Maelar'
 
 type Syn = 'leidin' | 'bladran'; type Kveikja = 'ekkert' | 'sog' | 'gratur'
 const OXY = '#ffb24a', VPF = '#ff6a5a', HRADI = 7

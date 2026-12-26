@@ -32,7 +32,7 @@ const LYSING: Lysing[] = [
     ['Lifrin', ['lifur'], { id: 'lifrin', lif: ['lifur', 'gallbladra'], rammi: [2.55, 2.5, 2.3] }],
     ['Nýrun', ['nyrun'], { id: 'nyru-og-thvag', lif: ['nyru', 'thvagleidarar', 'thvagbladra'], rammi: [0.9, 3.6, 2] }],
     ['Kirtlar', ['innkirtlar', 'utkirtlar'], { id: 'kirtlarnir', lif: ['undirstuka', 'heiladingull', 'heilakongull', 'munnvatn', 'skjaldkirtill', 'hostarkirtill', 'nyrnahettur', 'bris'], rammi: [4.3, 6.2, 2] }],
-    ['Æxlun', ['aexlun'], { id: 'aexlunarfaeri', lif: ['eggjastokkar', 'eggjaleidarar', 'leg', 'leggong'], karl: ['sadras', 'sadblodrur', 'blodruhals', 'thvagras', 'eistu', 'lyppur'], rammi: [-0.65, 2.3, 1.7] }],
+    ['Æxlun', ['aexlun', 'brjostid'], { id: 'aexlunarfaeri', lif: ['eggjastokkar', 'eggjaleidarar', 'leg', 'leggong'], karl: ['sadras', 'sadblodrur', 'blodruhals', 'thvagras', 'eistu', 'lyppur'], rammi: [-0.65, 2.3, 1.7] }],
     ['Varnir', ['sogaedar', 'varnir', 'ofnaemi'], { id: 'varnirnar', lif: ['eitlar', 'sogaedar', 'hostarkirtill', 'milta', 'beinmergur'], rammi: [2.7, 8, 3.2] }],
   ] },
   { id: 'stodkerfi', nafn: 'Stoðkerfi', heiti: 'Stoðkerfið', x: 'Bein, liðir, vöðvar og sinar', hopar: [] },

@@ -12,6 +12,7 @@ import { SPURN as botnlangi } from '../botnlangi/spurn'
 import { SPURN as nef } from '../nef/spurn'
 import { SPURN as eyra } from '../eyra/spurn'
 import { SPURN as utkirtlar } from '../utkirtlar/spurn'
+import { SPURN as brjostid } from '../brjostid/spurn'
 import { SPURN as innkirtlar } from '../innkirtlar/spurn'
 import { SPURN as maena } from '../maena/spurn'
 import { SPURN as munnur, SPURN_RODD as rodd } from '../munnur/spurn'
@@ -44,7 +45,7 @@ export const hormonaspurn = (): Spurn[] => { const K = [...new Set(HORMON.map((x
   { q: `Hvað gerir ${h.n}?`, o: [h.gerir, ...val(G, 3, h.gerir)], x: `${h.n} kemur úr: ${k.n.toLowerCase()}.`, b: h.b },
 ]) }
 export interface Pottspurn extends Spurn { k: string }
-const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, sogaedar, ondun, munnur, rodd, taugar, heili, maena, auga, eyra, nef, utkirtlar, melting, magi, tharmar, botnlangi, lifur, bris, nyrun, aexlun, kirtlar: hormonaspurn(), innkirtlar, ensim, varnir, ofnaemi, jafnvaegi, sjukdomar, raskanir: RASKANIR.flatMap((s) => s.spurn), heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir, ...SPURN_STOD }
+const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, sogaedar, ondun, munnur, rodd, taugar, heili, maena, auga, eyra, nef, utkirtlar, melting, magi, tharmar, botnlangi, lifur, bris, nyrun, aexlun, brjostid, kirtlar: hormonaspurn(), innkirtlar, ensim, varnir, ofnaemi, jafnvaegi, sjukdomar, raskanir: RASKANIR.flatMap((s) => s.spurn), heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir, ...SPURN_STOD }
 export const POTTUR: Pottspurn[] = Object.entries(SAFN).flatMap(([k, s]) => s.map(({ q, o, x, b, r }) => ({ q, o, x, b, r, k })))
 export const PKAFLAR = Object.keys(SAFN)
 export const erStod = (k: string) => k.startsWith('stod-')

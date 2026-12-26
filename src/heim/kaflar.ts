@@ -30,7 +30,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'auga', nafn: 'Augað', x: 'Stilltu fókusinn, slökktu ljósið og finndu blinda blettinn þinn', hluti: ['heili'], leit: 'augað sjón hornhimna lithimna sjáaldur ljósop augasteinn sjónhimna stafir keilur litblinda nærsýni fjarsýni gleraugu gláka drer sjóntaug augnvöðvar tvísýni tár blindi bletturinn náttblinda norðurljós' },
     { slod: 'eyra', nafn: 'Eyrað', x: 'Láttu hljóðhimnuna titra, rúllaðu upp kuðungnum og snúðu þér þar til þig svimar', hluti: ['heili'], leit: 'eyra heyrn hljóð hljóðhimna hamar steðji ístað kuðungur hárfrumur kokhlust jafnvægi bogagöng svimi eyrnasteinar sjóveiki heyrnarskerðing heyrnartap hávaði desibel tíðni eyrnamergur hella fyrir eyrum' },
     { slod: 'nef', nafn: 'Nefið', x: 'Andaðu að þér frosti, stíflaðu aðra nösina og eltu lykt upp í heilann', hluti: ['heili'], leit: 'nef nefið nefhol nasir nös miðsnesi nefskel nefskeljar slím hor nefrennsli kvef stíflað nef nasal cycle lykt lyktarskyn þefskyn þefa ilmur lyktarklumba lyktartaug olfactory anosmia hyposmia skútar kinnhola ennishola blóðnasir nefúði hnerri bifhár bikarfruma' },
-    { slod: 'utkirtlar', nafn: 'Útkirtlarnir', x: 'Fáðu vatn í munninn, blikkaðu tárunum niður í nef og fylgdu mjólkinni frá frumu að geirvörtu', hluti: ['munnvatnskirtlar'], leit: 'útkirtlar munnvatn munnvatnskirtlar vangakirtill kjálkabarðskirtill tungudalskirtill slef tár tárakirtill gráta tárast brjóst brjóstakirtill mjólk brjóstamjólk brjóstagjöf broddur prólaktín oxýtósín munnþurrkur þurr augu hettusótt Sjögren munnvatnssteinn brjóstabólga amýlasi geirvarta' },
+    { slod: 'utkirtlar', nafn: 'Útkirtlarnir', x: 'Fáðu vatn í munninn, blikkaðu tárunum niður í nef og leystu stein úr gangi', hluti: ['munnvatnskirtlar'], leit: 'útkirtlar munnvatn munnvatnskirtlar vangakirtill kjálkabarðskirtill tungudalskirtill slef tár tárakirtill gráta tárast munnþurrkur þurr augu hettusótt Sjögren munnvatnssteinn amýlasi' },
   ] },
   { hopur: 'Melting, nýru og æxlun', k: [
     { slod: 'melting', nafn: 'Meltingin', x: 'Sendu samloku alla leið í blóðið', hluti: ['magi', 'smatharmar', 'ristill'] },
@@ -42,6 +42,7 @@ export const KAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
     { slod: 'lifur', nafn: 'Lifrin', x: 'Vertu lifrin, leystu gulumál og skerðu burt geira sem vaxa aftur', hluti: ['lifur'], leit: 'lifur gall gallblaðra gallsteinar gula bilirúbín afeitrun skorpulifur portæð glýkógen' },
     { slod: 'nyrun', nafn: 'Nýrun', x: 'Síaðu blóðið, stilltu þrýstinginn og fylltu blöðruna', hluti: ['nyru', 'thvagbladra'] },
     { slod: 'aexlun', nafn: 'Æxlunin', x: 'Frá sáðfrumu og eggi að fæðingu', hluti: ['eistu'] },
+    { slod: 'brjostid', nafn: 'Brjóstið', x: 'Láttu kirtilinn vaxa yfir ævina, eltu mjólkina út úr frumunni og láttu barnið kalla á hana', hluti: [], leit: 'brjóst brjóstið brjóstakirtill mjólkurkirtlar mjólkurkirtill mjólk brjóstamjólk móðurmjólk brjóstagjöf mjólkurgangar bleðlar broddur broddmjólk prólaktín oxýtósín geirvarta vörtubaugur brjóstabólga kasein colostrum mastitis' },
   ] },
   { hopur: 'Varnir og sjúkdómar', k: [
     { slod: 'sogaedar', nafn: 'Sogæðar og eitlar', x: 'Fylgdu vessanum úr vefnum aftur í blóðið', hluti: ['hostarkirtill', 'milta'] },

@@ -1,4 +1,5 @@
 import { tifa } from '../svid/hradi'
+import { stokkva } from '../svid/leid'
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
@@ -99,7 +100,8 @@ export default function Aexlun({ heim }: { heim: () => void }) {
       const M = MJOLK; horn = HORN.mjolk; sena = <Mjolk />; lyk += M.t < 1.8 ? 'a' : M.t < 4.6 ? 'b' : 'c'
       blad = <><h2>{M.t < 1.8 ? 'Boðin fara til heilans' : M.t < 4.6 ? 'Mjólkin losnar' : 'Tvö hormón, tvö verk'}</h2><Mal>{M.t < 1.8 ? 'Sog á geirvörtu sendir taugaboð til undirstúku sem örvar losun bæði oxýtósíns og prólaktíns.' : M.t < 4.6 ? 'Oxýtósín úr afturhluta heiladinguls fær vöðvaþekjufrumur í brjóstinu til að kreista mjólkina út í gangana.' : 'Prólaktín örvar kirtilfrumurnar til að mynda mjólk en oxýtósín losar hana út. Sog barnsins heldur báðum gangandi.'} <H b="Gu 905, 1014, 1015" /></Mal>
         <div className="takkar"><button type="button" className="adal" disabled={M.t < 5} onClick={() => sjuga()}>Barnið sýgur</button></div><ul className="lykill i-rod"><li><i style={{ background: '#5ab0ff' }} />Oxýtósín</li><li><i style={{ background: '#ff8ab8' }} />Prólaktín</li></ul>
-        <Mal className="smatt">Hátt estrógen og prógesterón hamla mjólkurmyndun á meðgöngu. Fyrstu dagana kemur næringarríkur broddur með mikilvægum IgA-mótefnum. <H b="Gu 1014, 1015; Ja 426" /></Mal></>
+        <Mal className="smatt">Hátt estrógen og prógesterón hamla mjólkurmyndun á meðgöngu. Fyrstu dagana kemur næringarríkur broddur með mikilvægum IgA-mótefnum. <H b="Gu 1014, 1015; Ja 426" /></Mal>
+        <div className="takkar"><button type="button" onClick={() => stokkva('/brjostid/losun')}>Sjá allt um brjóstið og mjólkina</button></div></>
     }
   } else if (ham === 'varnir') {
     const v = VARNIR[vorn]; lyk += vorn; horn = v.id === 'karl' ? HORN.karl : HORN.kona; sena = v.id === 'karl' ? <Karl stod={-1} rofin /> : <Kona key={v.id} vorn={v.id as Vorn} />

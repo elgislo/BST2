@@ -165,8 +165,6 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 775, 776', 'Gangurinn tekur **natríum** og **klóríð** til baka. Við **hratt rennsli** verður meira salt eftir.'),
     p('Gr 912, 933, 1104', '**IX** örvar vangakirtil. **VII** örvar tárakirtil og kirtlana í munnbotninum en liggur líka **í gegnum** vangakirtilinn.'),
     p('Gr 932', 'Tárin fara um **lacrimal canaliculi**, **tárapoka** og **táragöng** niður í **nefhol**.'),
-    p('Gu 1014, 1015', '**Estrógen** þroskar ganga og **prógesterón** bleðla. Bæði **hamla mjólkinni** þar til fylgjan fæðist.'),
-    p('Gu 1015, 1016', '**Prólaktín** býr mjólkina til. **Oxýtósín** kreistir hana út með **vöðvaþekjufrumum**.'),
     p('Ro 131, 132', '**Heilkenni Sjögrens**: eitilfrumur eyða tára- og munnvatnskirtlum. Augu og munnur **þorna**.'),
   ], ru: p('Gr 912, 1104', '**Andlitstaugin** fer í gegnum vangakirtilinn en **örvar hann ekki**. Það gerir tungu- og koktaugin.') },
   { k: 'maena', kj: 'Mænan flytur boð á milli heila og líkama og svarar sumum sjálf. Hver taug á sitt húðsvæði og sína vöðva, svo einkennin sýna hvar skaðinn er.', p: [
@@ -280,6 +278,15 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 951; 532', 'Súrnun **slævir** taugakerfið og getur leitt til dás. Lýting **oförvar** það.'),
     p('Gu 357', 'Áfengi hemur **ADH**. Þá fer meira vatn út með þvaginu og ofþornunin eykst.'),
   ], ru: p('Gu 391, 392', 'Sé orsökin í **lungum** bæta nýrun upp. Sé hún í **efnaskiptum** bæta lungun og nýrun upp.') },
+  { k: 'brjostid', kj: 'Prólaktín býr mjólkina til og oxýtósín kemur henni út. Sog barnsins heldur báðum gangandi.', p: [
+    p('Gr 139', 'Kirtillinn er ummyndaður **svitakirtill**. **Bleðlar** búa mjólkina til og **mjólkurgangar** leiða hana að geirvörtunni.'),
+    p('Gu 1014, 1015', '**Estrógen** þroskar ganga og **prógesterón** bleðla. Bæði **hamla mjólkinni** þar til fylgjan fæðist.'),
+    p('Gu 1015, 1016', '**Prólaktín** býr mjólkina til. **Oxýtósín** kreistir hana út með **vöðvaþekjufrumum**.'),
+    p('Gu 1014', '**Broddmjólk** er fyrsta mjólkin. Í henni er **næstum engin fita**.'),
+    p('Ja 426, 503, 508', 'Mótefnið í mjólkinni er **IgA**. Það hindrar að bakteríur **festist** við þarmavegg barnsins og er beint gegn sýklum sem **móðirin** hefur mætt.'),
+    p('', '**Fitan eykst** eftir því sem líður á gjöfina því fitukúlunum **fjölgar**.', ['saarela05', 'mizuno09']),
+    p('Gr 139', 'Um **75%** vessans fara í **holhandareitla** og mest af hinu í **parasternal** eitla.'),
+  ], ru: p('Gu 1014, 1015', 'Prólaktín er **hátt á meðgöngunni** en mjólkin kemur samt ekki fyrr en **eftir fæðingu**, þegar estrógen og prógesterón hrapa.') },
   { k: 'aexlun', kj: 'Hormónin úr heiladingli eru þau sömu hjá báðum kynjum, FSH og LH. Það er svarið sem er ólíkt.', p: [
     p('Gu 980, 984', 'Í eistum örvar **LH** Leydig-frumur til að mynda **testósterón**. **FSH** og testósterón vinna á Sertoli-frumum.'),
     p('Gu 975, 976; Gr 473', 'Sáðfrumur þroskast í 6 m langri **eistnalyppunni**. Megnið af sæðisvökvanum kemur úr **sáðblöðrum** (með frúktósa).'),
