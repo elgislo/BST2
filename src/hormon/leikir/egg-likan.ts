@@ -4,7 +4,7 @@ export type Fasi = 'bid' | 'fsh' | 'lh' | 'toppur' | 'egglos' | 'gul' | 'lok'
 export type Lok = 'sigur' | 'lagt' | 'veikur' | 'morg' | 'slima'
 export interface Bu { /** Stærð, 1 er fullþroska. */ s: number; hamark: number; /** Hve treglega það svarar FSH, 0 er best. */ treg: number; visnar: boolean; /** Hvort það vex, stendur í stað eða rýrnar núna. */ v: number }
 export interface Atvik { t: 'sest' | 'forysta' | 'visnar' | 'throskad' | 'snyst' | 'hogg' | 'nog' | 'springur' | 'gripid' | 'gulslokknar' | 'blaeding' | 'vaknar' | 'lok'; i?: number; g?: number }
-export interface Punktur { d: number; fsh: number; lh: number; est: number; pro: number }
+export interface Punktur { d: number; fsh: number; lh: number; est: number; pro: number; inh: number }
 export interface Egg {
   fasi: Fasi; lok: Lok | null; d: number; t: number; /** Tími í núverandi fasa. */ tf: number
   haldid: boolean; /** Klukkan bíður í nokkrar sekúndur eftir fyrsta takinu. */ hafid: boolean; fsh: number; est: number; inh: number; lh: number; pro: number; hemlun: number; setst: number
