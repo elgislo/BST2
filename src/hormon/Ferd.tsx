@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { lazy, useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
@@ -10,6 +10,7 @@ import LEIDIR from '../data/leidir.json'
 import { KIRTLAR, MARK, type Hormon, type Kirtill, type Mark } from './gogn'
 
 type P3 = [number, number, number]
+const Hudfita = lazy(() => import('../fitan/Hudfita'))
 const L = LEIDIR as unknown as Record<'slag' | 'blaa' | 'port' | 'lungut' | 'lunginn', Record<string, P3[]>>
 export const FERD = { t: 0, hradi: 1 }
 /** Fasar ferðarinnar: 0 losun, 1 til hjartans, 2 um lungun, 3 með slagæðum, 4 komið á markstað. */
@@ -146,7 +147,7 @@ export const KIRTILL_LIFFAERIS: Record<string, string> = { undirstuka: 'undirstu
 const LIF: Record<string, string[]> = { skjaldkirtill: ['berkjur'], undirstuka: ['undirstuka'], heilakongull: ['heilakongull'], hostarkirtill: ['hostarkirtill'], bris: ['bris'], borkur: ['nyrnahettur', 'nyru'], mergur: ['nyrnahettur', 'nyru'], eistu: ['eistu'], nyru: ['nyru'], hjarta: ['hjarta'], melting: ['magi'] }
 const nafnKirtils = (id: string) => (id === 'borkur' ? 'Nýrnahettur' : KIRTLAR.find((x) => x.id === id)!.n)
 /** Merkimiðar í yfirlitinu, til skiptis hægra og vinstra megin svo þeir skarist ekki. */
-const YFIRLIT: [string, 1 | -1, P3][] = [['heilakongull', -1, [0, 7.15, -0.25]], ['undirstuka', 1, [0, 7.15, 0.1]], ['framhluti', 1, [0, 6.6, 0.2]], ['skjaldkirtill', 1, [0.2, 5.4, 0.1]], ['kalkkirtlar', -1, [-0.17, 5.2, 0]], ['hostarkirtill', 1, [0.15, 4.6, 0.5]], ['hjarta', -1, [0, 3.8, 0.4]], ['melting', 1, [0.7, 2.85, 0.5]], ['borkur', -1, [-0.45, 2.4, 0]], ['bris', 1, [0.6, 2, 0.3]], ['nyru', -1, [-0.7, 1.55, 0]], ['eggjastokkar', 1, [0.5, 0.05, 0.1]], ['eistu', -1, [-0.15, -1.46, 0.6]]]
+const YFIRLIT: [string, 1 | -1, P3][] = [['heilakongull', -1, [0, 7.15, -0.25]], ['undirstuka', 1, [0, 7.15, 0.1]], ['framhluti', 1, [0, 6.6, 0.2]], ['skjaldkirtill', 1, [0.2, 5.4, 0.1]], ['kalkkirtlar', -1, [-0.17, 5.2, 0]], ['hostarkirtill', 1, [0.15, 4.6, 0.5]], ['hjarta', -1, [0, 3.8, 0.4]], ['melting', 1, [0.7, 2.85, 0.5]], ['borkur', -1, [-0.45, 2.4, 0]], ['bris', 1, [0.6, 2, 0.3]], ['nyru', -1, [-0.7, 1.55, 0]], ['eggjastokkar', 1, [0.5, 0.05, 0.1]], ['eistu', -1, [-0.15, -1.46, 0.6]], ['fita', 1, [1.1, -1.75, 0.4]]]
 const DINGLAR = [['undirstuka', 1, [0.09, 6.96, 0.12]], ['framhluti', -1, [0.03, 6.75, 0.25]], ['afturhluti', 1, [0.03, 6.75, 0.09]]] as [string, 1 | -1, P3][]
 
 export function Kroppsvid({ k, h, fasi, komid, onKirtill, onFasi, onKomid, mork, merki = true }: { k: Kirtill | null; h: Hormon | null; fasi: Fasi; komid: Mark[]; onKirtill: (id: string) => void; onFasi: (f: Fasi) => void; onKomid: (m: Mark[]) => void; mork?: Mark[]; merki?: boolean }) {
@@ -173,6 +174,7 @@ export function Kroppsvid({ k, h, fasi, komid, onKirtill, onFasi, onKomid, mork,
       {!k && merki && YFIRLIT.map(([id, hl, p]) => <Merki key={id} position={p} hlid={hl * 34} texti={id === 'framhluti' ? 'Heiladingull' : nafnKirtils(id)} flokkur="daufur" onSmell={() => onKirtill(id)} />)}
       {merki && k && !h && k.hopur === 'stjorn' && DINGLAR.map(([id, hl, p]) => <Merki key={id} position={p} hlid={hl * 20} texti={nafnKirtils(id)} flokkur={k.id === id ? '' : 'daufur'} onSmell={() => onKirtill(id)} />)}
       {merki && k && !h && k.hopur !== 'stjorn' && <Merki position={k.stad} hlid={24} texti={k.n} />}
+      {k?.id === 'fita' && (!h || fasi === 0) && <Hudfita />}
       {k && h && <Straumur k={k} h={h} onFasi={onFasi} onKomid={onKomid} />}
       {k && h && !h.stadbundid && fasi < 4 && <Merki position={k.stad} hlid={-18} texti={k.n} flokkur="daufur" />}
       {merki && lysa.map((m) => <Merki key={m} position={MARK[m].stad[0]} hlid={MARK[m].stad[0][0] < 0 ? -22 : 22} texti={MARK[m].n} />)}

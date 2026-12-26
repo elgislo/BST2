@@ -23,8 +23,8 @@ export const offita: Sjukdomur = {
     stig: [
       { n: 'Jafnvægi', h: 'Jafn mikið inn og út', x: 'Taugar og hormón halda þyngdinni innan þröngra marka árum saman.', b: 'Ro 303' },
       { n: 'Umframorka', h: 'Meira inn en út', x: 'Um eitt gramm af fitu geymist fyrir hverjar 9,3 hitaeiningar umfram þörf. Erfðir, orkuríkur matur, kyrrseta og streita geta öll átt þátt.', b: 'Gu 850' },
-      { n: 'Stækkun', h: 'Frumurnar fyllast', x: 'Hver fitufruma getur tvöfaldað innihald sitt.', b: 'Gu 850; 500' },
-      { n: 'Fjölgun', h: 'Nýjar frumur bætast við', x: 'Frumurnar geta orðið fjórum sinnum fleiri í mikilli offitu. Leptín hækkar en áhrifin dvína.', b: 'Gu 850; Ro 304' },
+      { n: 'Stækkun', h: 'Frumurnar fyllast', x: 'Hver fitufruma geymir meira og stækkar. Þannig vex fitan á kviðnum helst þegar fullorðnir þyngjast.', b: 'Gu 850; 500', r: ['tchoukalova10'] },
+      { n: 'Fjölgun', h: 'Nýjar frumur bætast við', x: 'Fjöldinn mótast mest á uppvaxtarárunum og er nokkuð stöðugur eftir það. Hann getur þó aukist við mikla þyngdaraukningu. Þegar fólk léttist minnka frumurnar en þeim fækkar ekki.', b: 'Gu 850', r: ['spalding08', 'tchoukalova10'] },
       { n: 'Fylgikvillar', h: 'Boðefni berast um allt', x: 'Bólgumerki hækka oft í blóði. Hætta á sykursýki 2, háþrýstingi, hjartasjúkdómum og sumum krabbameinum eykst.', b: 'Ro 305; 500' },
     ],
     smatt: 'Offita er ekki merki um lítinn viljastyrk. Þegar fólk léttist lækkar leptín, svengd eykst og líkaminn brennir minna. Þess vegna er erfitt að halda þyngdinni niðri.',
@@ -44,7 +44,7 @@ export const offita: Sjukdomur = {
       { til: 999, n: 'Offita', litur: '#ffae5a', x: 'Hætta á fylgikvillum eykst með hækkandi tölu en hún er misjöfn milli fólks.', s: 0.75 },
     ],
   },
-  kedja: ['Meiri orka inn en út', 'Fitufrumur stækka og fjölgar', 'Boð um seddu komast illa til skila', 'Fylgikvillar'],
+  kedja: ['Meiri orka inn en út', 'Fitufrumur stækka', 'Boð um seddu komast illa til skila', 'Fylgikvillar'],
   lyf: [{ id: 'semaglutid', skref: 'Viðtakinn', hlekkur: 2 }],
   spurn: [
     { q: 'Hvaðan kemur leptín?', o: ['Úr fitufrumum', 'Úr maga', 'Úr brisi', 'Úr skjaldkirtli'], x: 'Því meiri fituforði, því meira leptín.', b: 'Ro 304; Gu 846' },
@@ -52,5 +52,6 @@ export const offita: Sjukdomur = {
     { q: 'Hvaða hormón eykur svengd?', o: ['Ghrelín', 'Leptín', 'Peptíð YY', 'Kólesýstókínín'], x: 'Ghrelín kemur úr maganum og hækkar fyrir máltíð. Hin draga úr áti.', b: 'Gu 846, 847' },
     { q: 'Hvað segir BMI ekki?', o: ['Hve mikið af þyngdinni er fita', 'Hlutfall þyngdar og hæðar', 'Hvort talan er yfir 30', 'Hvernig hópar eru bornir saman'], x: 'Stuðullinn gerir ekki greinarmun á vöðvum og fitu.', b: 'Gu 850' },
   ],
+  tenglar: [['Fitan', '#/fitan'], ['Leptín í Hormónunum', '#/kirtlar/fita'], ['Fitulifur', '#/sjukdomar/fitulifur']],
   visb: ['Líkaminn hans ver orkuforðann af hörku.', 'Hann er með verk í hnjám og blóðþrýstingurinn er að hækka.', 'Leptín í blóði er hátt en svengdin er samt mikil.', 'Líkamsþyngdarstuðullinn er 34.'],
 }

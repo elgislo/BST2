@@ -1,6 +1,6 @@
 import type { Horn } from '../svid/Leiksvid'
 
-export type Sena = 'kirtill' | 'pipla' | 'bein' | 'voxtur' | 'aed' | 'mjolk' | 'leg' | 'litfruma' | 'bruni' | 'glukosi' | 'klukka' | 'hjarta' | 'eggbu' | 'saedi' | 'mergur' | 'bolga' | 'melting' | 'tfruma' | 'slimhud'
+export type Sena = 'kirtill' | 'pipla' | 'bein' | 'voxtur' | 'aed' | 'mjolk' | 'leg' | 'litfruma' | 'bruni' | 'glukosi' | 'klukka' | 'hjarta' | 'eggbu' | 'saedi' | 'mergur' | 'bolga' | 'melting' | 'tfruma' | 'slimhud' | 'svengd'
 export type Mark = 'heiladingull' | 'heili' | 'skjaldkirtill' | 'nyrnahettur' | 'eggjastokkar' | 'eistu' | 'lifur' | 'vodvar' | 'bein' | 'mergur' | 'brjost' | 'leg' | 'hud' | 'nyru' | 'hjarta' | 'aedar' | 'tharmar' | 'magi' | 'bris' | 'gallbladra' | 'hostarkirtill' | 'allt'
 /** [heiti mælis, stefna]: 1 fylgir hormóninu, -1 fer á móti, 2 er hámark í miðjunni */
 export type Maelir = [string, 1 | -1 | 2]
@@ -167,6 +167,10 @@ export const KIRTLAR: Kirtill[] = [
       { id: 'sekretin', n: 'Sekretín', vatn: true, kveikja: 'S-frumur í skeifugörn losa það þegar súrt mauk (pH undir 4,5–5,0) kemur úr maganum.', gerir: 'Kallar á vatnsríkan brissafa með miklu bíkarbónati sem hlutleysir magasýruna og verndar þarminn.', b: 'Gu 758, 782, 783', mark: ['bris'], ahrif: [{ s: 'melting', flipi: 'Brisið', p: 'sekretin', lag: ['Lítið sekretín', 'Sýran í skeifugörn hlutleysist ekki.'], mid: ['Eðlilegt', 'Basískur brissafi (pH um 8,0) rennur í skeifugörnina.'], ha: ['Mikið sekretín', 'Mikið natríumbíkarbónat jafnar sýruna út og stöðvar pepsín.'], m: [['Bíkarbónat', 1], ['Sýra í skeifugörn', -1]], b: 'Gu 782, 783' }] },
       { id: 'cck', n: 'CCK', langt: 'Kólesystókínín', vatn: true, kveikja: 'I-frumur í skeifugörn og ásgörn bregðast við fitusýrum og próteinbrotum.', gerir: 'Dregur gallblöðruna saman, losar ensímríkan brissafa (70–80% af ensímunum), hægir á magatæmingu og vekur seddu.', b: 'Gu 758, 783, 785', mark: ['gallbladra', 'bris', 'magi'], ahrif: [{ s: 'melting', flipi: 'Gallblaðran', p: 'cck', lag: ['Lítið CCK', 'Gallblaðran geymir og þykkir gallið.'], mid: ['Fita í skeifugörn', 'Gallblaðran tæmist og brisensímin flæða út.'], ha: ['Mikið CCK', 'Magatæming hægist svo tími gefist til fitumeltingar og boð um flökkutaug vekja seddu.'], m: [['Gall í skeifugörn', 1], ['Magatæming', -1]], b: 'Gu 758, 783, 785' }] },
     ],
+  },
+  {
+    id: 'fita', n: 'Fituvefur', hopur: 'onnur', litur: '#f6cf62', hvar: 'Fitufrumur undir húð og í kviðarholi geyma orku. Þær losa líka hormón sem segir heilanum hve stór forðinn er.', b: 'Gu 821, 846, 849', stad: [0.95, -1.75, 0.35], horn: { fra: [3.4, 0.6, 13], a: [0, -0.5, 0] }, leid: 'laeriv',
+    h: [{ id: 'leptin', n: 'Leptín', vatn: null, kveikja: 'Fitufrumur losa meira af því eftir því sem fituforðinn er stærri.', gerir: 'Segir undirstúkunni hve mikið er til af fitu, dregur úr svengd og eykur orkunotkun.', b: 'Gu 846, 847, 849', mark: ['heili'], ahrif: [{ s: 'svengd', flipi: 'Undirstúkan', lag: ['Lítið leptín', 'NPY-frumurnar taka við. Svengdin eykst og líkaminn sparar orku.'], mid: ['Í meðallagi', 'Leptín örvar POMC-frumurnar og hemur NPY-frumurnar. Þær halda svengdinni í jafnvægi.'], ha: ['Mikið leptín', 'POMC-frumurnar ráða og svengdin minnkar. Hjá flestum með offitu er leptínið þó hátt án þess að heilinn svari því vel.'], m: [['Svengd', -1], ['Orkunotkun', 1]], b: 'Gu 846, 847, 849; 500' }] }],
   },
 ]
 export const HORMON = KIRTLAR.flatMap((k) => k.h.map((h) => ({ k, h })))

@@ -55,5 +55,6 @@ export const fitulifur: Sjukdomur = {
     { q: 'Hvaðan kemur stór hluti fitunnar í lifrinni við insúlínviðnám?', o: ['Úr fituvef með blóðinu', 'Úr beinmerg', 'Úr nýrum', 'Úr galli'], x: 'Fitusýrur losna úr fituvef og lifrin geymir þær sem þríglýseríð.', b: 'Gu 822' },
     { q: 'Hvernig má greina á milli fitulifrar af áfengi og fitulifrar af efnaskiptum?', o: ['Með sögu fólks, ekki smásjá', 'Á lit fitudropanna', 'Á fjölda kjarna', 'Á lögun miðbláæðar'], x: 'Vefurinn lítur eins út.', b: 'Ro 621–622' },
   ],
+  tenglar: [['Þegar fituvefurinn bilar', '#/fitan/bilun']],
   visb: ['Hún finnur ekki fyrir neinu.', 'Hún er með sykursýki 2.', 'ALAT er hækkað í blóðprufu.', 'Vefjasýni sýnir gula dropa inni í lifrarfrumum.'],
 }

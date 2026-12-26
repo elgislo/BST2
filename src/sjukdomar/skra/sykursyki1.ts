@@ -50,5 +50,6 @@ export const sykursyki1: Sjukdomur = {
     { q: 'Hvaðan koma ketónar?', o: ['Úr fitusýrum í lifur', 'Úr sykri í vöðvum', 'Úr próteinum í nýrum', 'Úr glýkógeni í heila'], x: 'Insúlínskortur lætur fitu brotna niður og lifrin breytir fitusýrunum í ketóna.', b: 'Ro 748; Gu 951' },
     { q: 'Af hverju andar fólk djúpt og hratt í ketónblóðsýringu?', o: ['Til að losa koltvísýring og minnka sýruna', 'Til að kæla líkamann', 'Því berkjurnar þrengjast', 'Því súrefni vantar í loftið'], x: 'Koltvísýringur myndar sýru í blóði. Með því að anda honum út dregur líkaminn úr sýringunni.', b: 'Gu 951' },
   ],
+  tenglar: [['Fitan án insúlíns', '#/fitan/bilun/insulin']],
   visb: ['Unglingur hefur lést þótt matarlystin sé mikil.', 'Hann er sífellt þyrstur og pissar mikið. Þetta kom á fáeinum vikum.', 'Ketónar mælast í þvagi.', 'Mótefni gegn eigin betafrumum finnast og insúlín er nær ekkert.'],
 }

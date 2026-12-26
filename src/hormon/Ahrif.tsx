@@ -7,6 +7,7 @@ import { Agnir, Fruma } from '../svid/Agnir'
 import { glerefni, mjuk, slembi, Slanga } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import type { Sena } from './gogn'
+import { SX, Taug, TAUG, TY } from '../fitan/Taug'
 
 /** Styrkur hormónsins: 0 ekkert, 0,5 eðlilegt, 1 mjög mikið. Stikan breytir k og senan eltir með m. */
 export const STYRKUR = { k: 0.5, m: 0.5 }
@@ -440,6 +441,26 @@ function Slimhud({ litur, p }: S) {
   )
 }
 
+// Undirstúkan: leptín örvar frumuna sem dregur úr svengd og hemur þá sem eykur hana.
+function Svengd({ litur }: S) {
+  const v = useMemo(() => new THREE.Vector3(), [])
+  return (
+    <group position={[-1.1, 0.1, 0]} scale={1.2}>
+      <Aedabutur y={2.35} r={0.5} l={15} />
+      <Agnir n={90} litur={litur} ljos={0.9} r={0.09} f={(i, t, o) => {
+        if (slembi(i, 5) > STYRKUR.m) return false
+        const u = (slembi(i) + t * 0.09) % 1, k = i % 2, h = slembi(i, 1) * TAU, x = TAUG[k].x, z = 0.5 * (slembi(i, 2) - 0.5)
+        if (u < 0.6) o.position.set(lerp(-6, x, u / 0.6), 2.35 + 0.5 * (slembi(i, 3) - 0.5), z)
+        else o.position.set(x, 2.35 + 0.5 * (slembi(i, 3) - 0.5), z).lerp(v.set(x + Math.cos(h) * 0.42, TY + Math.abs(Math.sin(h)) * 0.38, 0.35), mjuk(0.6, 0.85, u))
+        o.scale.setScalar(mjuk(0, 0.06, u) * (1 - mjuk(0.93, 1, u)))
+      }} />
+      <Taug k={0} virkni={() => STYRKUR.m} /><Taug k={1} virkni={() => 1 - STYRKUR.m} />
+      <Merki position={[TAUG[0].x - 0.45, TY - 0.1, 0.3]} hlid={-30} texti="Dregur úr svengd" ord="POMC" /><Merki position={[TAUG[1].x + 0.45, TY - 0.1, 0.3]} hlid={30} texti="Eykur svengd" ord="NPY" />
+      <Merki position={[SX, -2.35, 0.2]} texti="Undirstúka" flokkur="daufur" />
+    </group>
+  )
+}
+
 /** Viðtakinn: vatnsleysanlegt hormón stoppar við himnuna en fituleysanlegt fer inn í kjarna. */
 export function Vidtaki({ litur, vatn, skref }: { litur: string; vatn: boolean; skref: number }) {
   const him = useGler('#8fa6ff', 1), kj = useGler('#b07bff', 1), horm = useRef<THREE.Mesh>(null), vid = useRef<THREE.Group>(null), v = useMemo(() => new THREE.Vector3(), [])
@@ -469,7 +490,7 @@ function Dna({ virk }: { virk: boolean }) {
   return <group ref={r}>{g.map((x, i) => <mesh key={i} geometry={x}><meshPhysicalMaterial color={i ? '#ff7fb0' : '#8ed0ff'} emissive={i ? '#ff3f80' : '#3f90ff'} emissiveIntensity={virk ? 0.8 : 0.15} envMapIntensity={0.3} /></mesh>)}</group>
 }
 
-const SENUR: Record<Sena, (s: S) => React.ReactNode> = { kirtill: KirtillSena, pipla: Pipla, bein: Beinsena, voxtur: Voxtur, aed: Aed, mjolk: Mjolk, leg: Legsena, litfruma: Litfruma, bruni: Bruni, glukosi: Glukosi, klukka: Klukkusena, hjarta: Hjartasena, eggbu: Eggbu, saedi: Saedi, mergur: Mergsena, bolga: Bolga, melting: Melting, tfruma: Tfruma, slimhud: Slimhud }
+const SENUR: Record<Sena, (s: S) => React.ReactNode> = { kirtill: KirtillSena, pipla: Pipla, bein: Beinsena, voxtur: Voxtur, aed: Aed, mjolk: Mjolk, leg: Legsena, litfruma: Litfruma, bruni: Bruni, glukosi: Glukosi, klukka: Klukkusena, hjarta: Hjartasena, eggbu: Eggbu, saedi: Saedi, mergur: Mergsena, bolga: Bolga, melting: Melting, tfruma: Tfruma, slimhud: Slimhud, svengd: Svengd }
 export function Ahrifasena({ s, litur, p }: { s: Sena; litur: string; p?: string }) {
   useFrame((_, dt) => { STYRKUR.m += (STYRKUR.k - STYRKUR.m) * (1 - Math.exp(-dt * 3)) })
   const K = SENUR[s]
