@@ -48,7 +48,7 @@ the licence texts apply.
      stod-armur, stod-bein, stod-fotur, stod-heim, stod-hond, stod-hryggur,
      stod-kupa, stod-leggur, stod-oxl, stod-rif, stod-vodvar, tharmar, vefir
    Líkön reiknuð út frá þeim / models derived from them:
-     folk, holin, hryggjarsula, lifrin, loft, snid, sogaedar, geirar, lungnaaedar, lungnablöðin í / the lung lobes in ondun, barkakyli, munnsnid, tennur, hjartavöðvinn í / the heart muscle in
+     folk, heilamaena, holin, hryggjarsula, lifrin, loft, snid, sogaedar, geirar, lungnaaedar, lungnablöðin í / the lung lobes in ondun, barkakyli, munnsnid, tennur, hjartavöðvinn í / the heart muscle in
      vefjakubbar, ytra eyrað í / the outer ear in eyra,
      utkirtlar nema vangakirtill og tyggjavöðvi / utkirtlar except the parotid gland and masseter, maginn og skeifugörnin í / the stomach and duodenum in
      src/magi/*.json, þarmarnir í / the intestines in src/tharmar/leid.json,

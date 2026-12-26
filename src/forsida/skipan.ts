@@ -20,11 +20,11 @@ const LYSING: Lysing[] = [
     ['Inni í frumunni', ['fruman', 'himna']],
     ['Skipting og vefir', ['frumuskipting', 'vefir']],
   ] },
-  { id: 'taugakerfi', nafn: 'Heilinn', heiti: 'Heilinn, taugarnar og hormónin', x: 'Stjórnstöðin: heili, taugar, hormón og skynfæri', hopar: [
+  { id: 'taugakerfi', nafn: 'Heilinn', heiti: 'Heilinn, taugar og hormón', x: 'Stjórnstöðin: heili, taugar, hormón og skynfæri', hopar: [
     ['Heilinn', ['heilinn']],
-    ['Taugarnar', ['heili', 'taugar', 'maena']],
+    ['Taugarnar', ['heili', 'taugar', 'maena'], { id: 'taugarnar', lif: [] }],
     ['Hormónin', ['kirtlar']],
-    ['Skynfæri', ['auga', 'eyra']],
+    ['Skynfæri', ['auga', 'eyra'], { id: 'skynfaeri', lif: [] }],
   ] },
   { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Húð, fita, hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [
     ['Húðin', ['hudin']],

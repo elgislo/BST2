@@ -77,8 +77,9 @@ const LIKON: Record<string, string[]> = {
   'stod-sjukdomar': ['stod-hryggur', 'stod-kupa'],
 }
 const buid = new Set<string>()
-/** Líkaminn á Stoðkerfisflipanum. */
+/** Líkaminn á Stoðkerfisflipanum og heila- og mænulíkanið á Heilaflipanum. */
 export const forsaekjaStod = () => saekja('stod-heim')
+export const forsaekjaHeila = () => saekja('heilamaena')
 /** Byrjar að sækja kafla um leið og músin fer yfir hann eða fingur snertir hann. */
 export function forsaekja(slod: string) {
   if (buid.has(slod) || !SAEKJA[slod]) return
