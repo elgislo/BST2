@@ -1,8 +1,6 @@
 /* Út: strengjabrúðan. Takkarnir eru perlur á strengjum. --e er hve mikið er togað og --c er litur taugarinnar. */
-.ut-spil .blad:not(.s-blad) { display: none; }
-.ut .svidsmynd::after { background: linear-gradient(0deg, rgba(10,6,18,.74) 0, transparent 26%); }
-.ut-byrjun .svidsmynd::after, .ut-lok .svidsmynd::after, .ut-skaer .svidsmynd::after { background: linear-gradient(90deg, rgba(10,6,18,.82) 0, rgba(10,6,18,.55) 24%, transparent 42%), linear-gradient(0deg, rgba(10,6,18,.6) 0, transparent 22%); }
-.ut .blad { pointer-events: none; } .ut .blad :is(button, a, .meginmal, .smatt, .ordhlekkur, .ut-yfirlit, .heilakafa) { pointer-events: auto; }
+.ut .svidsmynd::after { background: linear-gradient(90deg, rgba(10,6,18,.82) 0, rgba(10,6,18,.55) 24%, transparent 42%), linear-gradient(0deg, rgba(10,6,18,.68) 0, transparent 24%); }
+.ut .blad { pointer-events: none; } .ut .blad :is(button, a, .meginmal, .smatt, .ordhlekkur, .ut-yfirlit, .bilimagn, .maelar) { pointer-events: auto; }
 .ut-takkar { display: flex; justify-content: center; gap: 8px; pointer-events: none; }
 .leiksvid .ut-t { position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; width: 118px; padding: 0 0 4px; border: 0; border-radius: 20px; background: none; color: #fdeee9; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
 .leiksvid .ut-t:hover { background: none; } .leiksvid .ut-t:active { transform: none; } .ut-t * { pointer-events: none; }
