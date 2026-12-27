@@ -221,7 +221,7 @@ export default function Sarsauki({ ramma }: { ramma: Rammi }) {
       {hamur === 'tvofaldur' && (
         <div className="takkar">
           <button type="button" className="adal" onClick={() => setStingT(performance.now())}>Sendu sársaukaboð</button>
-          <button type="button" onClick={() => stokkva('/heili/inn')}>Reka tána í</button>
+          <button type="button" onClick={() => stokkva('/heili/mtk/tain')}>Reka tána í</button>
         </div>
       )}
 

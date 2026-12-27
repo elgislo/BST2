@@ -20,11 +20,11 @@ const ROLEGT = matchMedia('(prefers-reduced-motion: reduce)')
 
 /* ---------- Borðfóturinn ---------- */
 function Bordfotur({ G }: { G: Inn }) {
-  const m = useRef<THREE.MeshStandardMaterial[]>([])
-  useFrame((_, dt) => { const s = G.h.stig === 'bid' || G.h.stig === 'hlaup' ? 1 : 0.1; m.current.forEach((x) => { x.opacity += (s - x.opacity) * Math.min(1, (HR.stopp ? HR.raun : dt) * 4); x.depthWrite = x.opacity > 0.9 }) })
+  const m = useRef<THREE.MeshPhysicalMaterial[]>([])
+  useFrame((_, dt) => { const s = G.h.stig === 'bid' || G.h.stig === 'hlaup' ? 0.85 : 0.08; m.current.forEach((x) => { x.opacity += (s - x.opacity) * Math.min(1, (HR.stopp ? HR.raun : dt) * 4); x.depthWrite = x.opacity > 0.7 }) })
   return <group position={[BORD[0], BORD[1], BORD[2]]}>
-    <mesh position={[0, 2.5, 0]} raycast={() => null}><boxGeometry args={[0.95, 5, 0.95]} /><meshStandardMaterial ref={(e) => { if (e) m.current[0] = e }} color="#9a6f48" roughness={0.62} transparent /></mesh>
-    <mesh position={[0, 5.12, 1.1]} raycast={() => null}><boxGeometry args={[1.5, 0.26, 3.6]} /><meshStandardMaterial ref={(e) => { if (e) m.current[1] = e }} color="#b58558" roughness={0.55} transparent /></mesh>
+    <mesh position={[0, 2.5, 0]} raycast={() => null}><boxGeometry args={[0.95, 5, 0.95]} /><meshPhysicalMaterial ref={(e) => { if (e) m.current[0] = e }} color="#322844" roughness={0.42} clearcoat={0.35} transparent /></mesh>
+    <mesh position={[0, 5.12, 1.1]} raycast={() => null}><boxGeometry args={[1.5, 0.26, 3.6]} /><meshPhysicalMaterial ref={(e) => { if (e) m.current[1] = e }} color="#413458" roughness={0.38} clearcoat={0.4} transparent /></mesh>
   </group>
 }
 
