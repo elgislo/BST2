@@ -7,24 +7,26 @@ import { useNet, type P3 } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { glerefni, Leiksvid, mjuk, slembi, Strigi, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
-import { useNafnaleikur, type Hlutur } from '../svid/Nafnaleikur'
+import type { Hlutur } from '../svid/Nafnaleikur'
 import { Nofn } from '../svid/Nofn'
 import { Aed, GALLGERD, Hluti, LIFRARGERD, LITIR, MJO, ror, Sledi, Takkar, undirslod, useLifur, type Rammi } from './efni'
 
 type Syn = 'yfirlit' | 'geirar' | 'blod' | 'thryst'
 type Leik = 'geymir' | 'sviti' | 'klemma'
-const HLUTAR: (Hlutur & { l: string; p: P3; aftan?: boolean; g?: number[] })[] = [
-  { id: 'haegra', n: 'Hægra blað', l: 'lobus hepatis dexter', g: [5, 6, 7, 8], p: [-1.5, 0.7, 2], x: 'Langstærsta blaðið. Skorurnar fyrir gallblöðruna og holæðina skilja hægra og vinstra blað að.', b: 'Gr 331' },
-  { id: 'vinstra', n: 'Vinstra blað', l: 'lobus hepatis sinister', g: [2, 3], p: [1.5, 0.75, 1.75], x: 'Minna blað sem teygir sig yfir miðlínu. Neðra borðið snertir framhlið magans.', b: 'Gr 328, 330, 331' },
-  { id: 'fernings', n: 'Ferningsblað', l: 'lobus quadratus', g: [4], p: [-0.1, -0.55, 1.3], aftan: true, x: 'Sést á neðra borði, milli gallblöðrunnar og skorunnar fyrir sívalabandið. Það er talið til hægra blaðs en starfar með því vinstra.', b: 'Gr 331' },
-  { id: 'rofu', n: 'Rófublað', l: 'lobus caudatus', g: [1], p: [0.15, 0.7, 0.05], aftan: true, x: 'Aftast á neðra borði, upp við holæðina. Það starfar óháð bæði hægra og vinstra blaði.', b: 'Gr 331' },
-  { id: 'sigd', n: 'Sigðband', l: 'lig. falciforme', p: [0.45, 1, 2.6], x: 'Lífhimnublað sem festir lifrina við framvegg kviðarins og skiptir bilinu undir þindinni í hægri og vinstri hluta.', b: 'Gr 328, 330' },
-  { id: 'sivala', n: 'Sívalaband', l: 'lig. teres hepatis', p: [0.45, -1.1, 2.3], x: 'Skoran fyrir bandið markar vinstri brún ferningsblaðsins. Bandið liggur þaðan niður að nafla.', b: 'Gr 275, 331' },
-  { id: 'hlid', n: 'Lifrarhlið', l: 'porta hepatis', p: [-0.1, -0.25, 0.85], aftan: true, x: 'Dyrnar á lifrinni. Hér fara slagæðin og portæðin inn og gallgangarnir út.', b: 'Gr 330' },
-  { id: 'gallbladra', n: 'Gallblaðra', l: 'vesica biliaris', p: [-0.8, -1.05, 1.3], x: 'Perulaga poki í gróf milli hægra blaðs og ferningsblaðs. Botninn getur staðið niður undan lifrarbrúninni.', b: 'Gr 331' },
-  { id: 'holaed', n: 'Neðri holæð', l: 'v. cava inferior', p: [0, 1.2, -0.25], aftan: true, x: 'Liggur í gróf aftan á lifrinni. Lifrarbláæðarnar tæmast í hana.', b: 'Gr 331; Gu 837' },
-  { id: 'bera', n: 'Bera svæðið', l: 'area nuda', p: [-1.3, 0.9, -1.35], aftan: true, x: 'Hér er engin lífhimna á milli. Lifrin liggur beint upp við þindina.', b: 'Gr 331' },
+export const HLUTAR: (Hlutur & { l: string; p: P3; aftan?: boolean; g?: number[] })[] = [
+  { id: 'haegra', n: 'Hægra blað', l: 'lobus hepatis dexter', g: [5, 6, 7, 8], p: [-1.5, 0.7, 2], x: 'Síar blóð, vinnur úr efnunum í því og býr til gall, eins og lifrin öll. Þetta er stærsta blaðið. Skorurnar fyrir gallblöðruna og holæðina skilja hægra og vinstra blað að.', b: 'Gu 837; Gr 331' },
+  { id: 'vinstra', n: 'Vinstra blað', l: 'lobus hepatis sinister', g: [2, 3], p: [1.5, 0.75, 1.75], x: 'Vinnur sömu verk og hægra blaðið en er minna. Það teygir sig yfir miðlínu og neðra borðið snertir magann.', b: 'Gu 837; Gr 328, 330, 331' },
+  { id: 'fernings', n: 'Ferningsblað', l: 'lobus quadratus', g: [4], p: [-0.1, -0.55, 1.3], aftan: true, x: 'Starfar með vinstra blaði þótt það sé talið til hins hægra. Það sést framan til á neðra borði, milli gallblöðrunnar og skorunnar fyrir sívalabandið.', b: 'Gr 331' },
+  { id: 'rofu', n: 'Rófublað', l: 'lobus caudatus', g: [1], p: [0.15, 0.7, 0.05], aftan: true, x: 'Starfar óháð bæði hægra og vinstra blaði þótt það sé talið til hægra blaðs. Það er aftast á neðra borði, upp við holæðina.', b: 'Gr 331' },
+  { id: 'sigd', n: 'Sigðband', l: 'lig. falciforme', p: [0.45, 1, 2.6], x: 'Festir lifrina við framvegg kviðarins og skiptir bilinu undir þindinni í hægri og vinstri hluta. Það er lífhimnublað.', b: 'Gr 328, 330' },
+  { id: 'sivala', n: 'Sívalaband', l: 'lig. teres hepatis', p: [0.6, -1.1, 2.3], x: 'Tengir naflann við vinstri grein portæðarinnar. Bandið er leifar af naflabláæðinni úr fósturskeiði og markar vinstri brún ferningsblaðsins.', b: 'Gr 275, 331' },
+  { id: 'hlid', n: 'Lifrarhlið', l: 'porta hepatis', p: [-0.1, -0.25, 0.85], aftan: true, x: 'Hér fara slagæðin og portæðin inn í lifrina og gallgangarnir út. Þetta eru dyrnar á lifrinni.', b: 'Gr 330' },
+  { id: 'gallbladra', n: 'Gallblaðra', l: 'vesica biliaris', p: [-0.85, -1.35, 1.3], x: 'Tekur við galli frá lifrinni, þéttir það og geymir. Hún er perulaga poki í gróf milli hægra blaðs og ferningsblaðs. Botninn getur staðið niður undan lifrarbrúninni.', b: 'Gr 331, 332' },
+  { id: 'holaed', n: 'Neðri holæð', l: 'v. cava inferior', p: [0, 1.2, -0.25], aftan: true, x: 'Tekur við blóðinu úr lifrarbláæðunum og flytur það til hægri gáttar hjartans. Hún liggur í gróf aftan á lifrinni.', b: 'Gr 275, 331; Gu 837' },
+  { id: 'bera', n: 'Bera svæðið', l: 'area nuda', p: [-1.3, 0.9, -1.35], aftan: true, x: 'Hér liggur lifrin beint upp við þindina, án lífhimnu á milli. Þar tengjast líka æðar portæðarkerfisins og æðar sem tæmast í holæðarnar.', b: 'Gr 275, 331' },
 ]
+/** Hlutur sést frá þeirri hlið sem horft er á. Hægra blað, vinstra blað og gallblaðra sjást frá báðum. */
+export const synilegt = (h: { id: string; aftan?: boolean }, bak: boolean) => !!h.aftan === bak || ['gallbladra', 'haegra', 'vinstra'].includes(h.id)
 const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 const GLIT = ['', '#e6cf45', '#4f9bf0', '#3fcdbf', '#dd6fc6', '#f2914a', '#74c95e', '#9a76ec', '#ea5a5a']
 const GEIRI: { n: string; x: string; b: string }[] = [{ n: '', x: '', b: '' },
@@ -52,7 +54,7 @@ const KTEXTI: Record<Kerfi, { x: string; b: string; t: [string, string][] }> = {
 /* ---------- Líffærið, geirarnir og blóðrásin ---------- */
 const thenja = (g: THREE.BufferGeometry, k: number) => { const n = g.clone(), p = n.attributes.position, v = n.attributes.normal; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + v.getX(i) * k, p.getY(i) + v.getY(i) * k, p.getZ(i) + v.getZ(i) * k); return n }
 const NIU = [0, 1, 2, 3, 4, 5, 6, 7, 8], ATTA = NIU.slice(1), BAND = { a: '#f0dcc4', b: '#cfa98c', tid: 6, hryf: 0.01 }
-function Lifrin({ syn, valid, onVelja, geiri, onGeiri, sundur, kerfi, aftan, nofn, onNafn }: { syn: Syn; valid: string | null; onVelja: (id: string) => void; geiri: number; onGeiri: (g: number) => void; sundur: number; kerfi: Kerfi; aftan: boolean; nofn: boolean; onNafn: (id: string) => void }) {
+export function Lifrin({ syn, valid, onVelja, geiri = 0, onGeiri = () => {}, sundur = 0, kerfi = 'port' }: { syn: Syn; valid: string | null; onVelja: (id: string) => void; geiri?: number; onGeiri?: (g: number) => void; sundur?: number; kerfi?: Kerfi }) {
   const g = useLifur(), yf = syn === 'yfirlit', ge = syn === 'geirar', bl = syn === 'blod', th = useMemo(() => NIU.map((k) => (k ? thenja(g[`g${k}`], 0.016) : null)), [g])
   const lystir = yf ? HLUTAR.find((h) => h.id === valid)?.g ?? [] : [], l = sundur
   const faersla = (k: number): P3 => ge ? [DREIF[k][0] * l, DREIF[k][1] * l, DREIF[k][2] * l] : [0, 0, 0]
@@ -76,15 +78,27 @@ function Lifrin({ syn, valid, onVelja, geiri, onGeiri, sundur, kerfi, aftan, nof
     <Hluti geo={g.gallbladra} gerd={GALLGERD} birta={yf ? 1 : bl ? (kerfi === 'gall' ? 0.9 : 0.15) : geiri ? 0.08 : 0.9} valid={valid === 'gallbladra'} onVelja={yf ? () => onVelja('gallbladra') : undefined} />
     <Hluti geo={g.sigdband} gerd={{ ...BAND, tvihlida: true }} birta={yf ? 0.94 : 0} valid={valid === 'sigd'} onVelja={yf ? () => onVelja('sigd') : undefined} />
     <Hluti geo={g.ringband} gerd={BAND} birta={yf ? 1 : 0} valid={valid === 'sivala'} onVelja={yf ? () => onVelja('sivala') : undefined} />
-    {yf && !nofn && valid === 'hlid' && <Merki position={[-0.1, -0.25, 0.85]} texti="?" flokkur="fremst" />}
-    {yf && nofn && <Nofn listi={HLUTAR.filter((h) => !!h.aftan === aftan || ['gallbladra', 'haegra', 'vinstra'].includes(h.id)).map((h) => ({ id: h.id, p: aftan && h.id === 'haegra' ? [-1.6, -0.9, -0.6] as P3 : aftan && h.id === 'vinstra' ? [1.6, 0.6, 0.4] as P3 : h.p, texti: h.n, bent: h.id === valid }))} onSmell={onNafn} />}
     {ge && ATTA.filter((k) => !geiri || k === geiri).map((k) => { const f = faersla(k); return <Merki key={k} position={[UTAN[k][0] + f[0], UTAN[k][1] + f[1], UTAN[k][2] + f[2]]} texti={ROM[k]} flokkur={k === geiri ? 'fremst' : ''} onSmell={() => onGeiri(geiri === k ? 0 : k)} /> })}
     {bl && <><Merki position={[-0.35, -1.05, 1]} hlid={60} texti="Portæð inn" flokkur={lina('port')} /><Merki position={[0.5, -0.72, 1.1]} hlid={90} texti="Lifrarslagæð inn" flokkur={lina('slag')} /><Merki position={[0, 2.4, -0.2]} hlid={70} texti="Holæð, til hjartans" flokkur={lina('blaa')} /><Merki position={[-0.6, -1.9, 0.9]} hlid={-70} texti="Gallrás, út í skeifugörn" flokkur={lina('gall')} /></>}
   </group>
 }
+/** Staðir nafnanna þegar horft er aftan og neðan frá. Aðrir hlutir nota `p` úr HLUTAR. */
+const AFTAN: Record<string, P3> = { haegra: [-1.6, -0.9, -0.6], vinstra: [1.6, 0.6, 0.4], gallbladra: [-0.8, -1.05, 1.3], rofu: [0.45, 0.5, -0.1], fernings: [0.4, -0.2, 0.85], hlid: [-0.33, -0.2, 0.85] }
+/** Nöfnin á hlutunum þeim megin sem horft er á. Með `spurt` sést aðeins hlutinn sem spurt er um, með spurningarmerki þar til búið er að svara.
+ * Í síma sést aðeins valda nafnið. */
+export function Nafnasyn({ valid, aftan, onSmell, spurt }: { valid: string; aftan: boolean; onSmell?: (id: string) => void; spurt?: 'nafn' | 'svar' }) {
+  const adeins = MJO || !!spurt
+  return <Nofn listi={HLUTAR.filter((h) => h.id === valid || (!adeins && synilegt(h, aftan))).map((h) => ({ id: h.id, p: (aftan && AFTAN[h.id]) || h.p, texti: spurt === 'nafn' ? '?' : h.n, bent: h.id === valid }))} onSmell={onSmell ?? (() => {})} />
+}
 function BeraSvaedid() { const m = useMemo(() => glerefni('#ffd07a', 1.4), []); return <mesh position={[-1.2, 0.95, -1.05]} rotation={[0, 0.2, 0]} scale={[0.95, 0.72, 0.35]} material={m} raycast={() => null} renderOrder={7}><sphereGeometry args={[1, 40, 28]} /></mesh> }
 
 /* ---------- Blóðgeymirinn og svitnandi lifur ---------- */
+/** Þrepin þrjú í Lifrin svitnar: undir 3, 3 til 7 og 8 og yfir. */
+const SVITI = [
+  { h: 'Blóðið rennur óhindrað til hjartans', x: 'Hjartað tekur við blóðinu úr holæðinni jafnóðum og það safnast ekki fyrir í lifrinni. Þess vegna er þrýstingurinn í lifrarbláæðunum nálægt núlli. Samt myndast hér um helmingur af öllum vessa líkamans í hvíld, því götin í sínusunum hleypa próteinum út.', b: 'Gu 172, 838' },
+  { h: 'Blóðið safnast fyrir', x: 'Nú hefur hjartað ekki undan, til dæmis í hjartabilun. Blóðið safnast fyrir í bláæðunum fyrir framan það og þrýstingurinn nær alla leið inn í lifrina. Hækkun um aðeins 3 til 7 mmHg nægir til að mikill vökvi leki út í vessann og út um hýðið.', b: 'Gu 172, 298, 838' },
+  { h: 'Lifrin svitnar', x: 'Við 10 til 15 mmHg í holæðinni eykst vessaflæðið allt að tuttugufalt. Vökvinn vætlar af yfirborðinu beint út í kviðarholið og kviðurinn þenst út. Í alvarlegum tilfellum safnast þar 20 lítrar eða meira.', b: 'Gu 300, 838; Ro 609' },
+]
 function Geymir({ blod, sviti }: { blod: number; sviti: number }) {
   const g = useLifur(), r = useRef<THREE.Group>(null), sk = useRef(1), pollur = useRef<THREE.Mesh>(null), v = useMemo(() => new THREE.Vector3(), []), haed = useRef(-3.2), lek = mjuk(2, 15, sviti)
   const P = useMemo(() => { const p = g.heil.attributes.position, n = g.heil.attributes.normal; return Array.from({ length: 160 }, (_, i) => { const k = Math.floor(slembi(i, 3) * p.count); return { p: new THREE.Vector3().fromBufferAttribute(p, k), n: new THREE.Vector3().fromBufferAttribute(n, k) } }) }, [g])
@@ -101,7 +115,7 @@ function Geymir({ blod, sviti }: { blod: number; sviti: number }) {
       o.scale.set(1, 1 + d, 1).multiplyScalar(Math.min(1, u * 5))
     }} />
     <mesh ref={pollur} position={[0, -4.8, 0.4]} raycast={() => null} renderOrder={5}><cylinderGeometry args={[3.5, 2.6, 3.2, 64, 1]} /><meshPhysicalMaterial color="#e8c777" transparent opacity={0.42} roughness={0.12} clearcoat={1} depthWrite={false} side={THREE.DoubleSide} /></mesh>
-    {lek > 0.05 && <Merki position={[1.9, 0.3, 1.9]} hlid={70} texti="Vökvi vætlar út um hýðið" flokkur="lina" />}{lek > 0.5 && <Merki position={[2.2, -2.3, 1.6]} hlid={50} texti="Vökvi í kviðarholi (ascites)" flokkur="lina fremst" />}
+    {sviti >= 3 && <><Merki position={[0.05, MJO ? 2.3 : 2.2, -0.2]} hlid={-70} texti={MJO ? 'Blóðið safnast fyrir' : 'Blóðið kemst ekki nógu hratt til hjartans'} flokkur="lina" /><Merki position={[1.9, 0.3, 1.9]} hlid={70} texti="Vökvi vætlar út um hýðið" flokkur="lina" /></>}{sviti >= 8 && <Merki position={[2.2, -2.3, 1.6]} hlid={50} texti="Vökvi í kviðarholi (ascites)" flokkur="lina fremst" />}
   </group>
 }
 
@@ -146,9 +160,9 @@ function Klemma({ a }: { a: boolean }) {
 }
 
 /* ---------- Flipinn ---------- */
-const HORN: Record<string, Horn> = {
+export const HORN: Record<string, Horn> = {
   framan: { fra: MJO ? [0.3, 0.4, 19] : [1.2, 1.4, 12.5], a: [0, MJO ? -0.1 : 0.1, 0.5] }, aftan: { fra: MJO ? [-0.9, -11.8, -14] : [-0.8, -6.6, -9.4], a: [0, 0.1, 0.5] },
-  sundur: { fra: [1.4, 2, 15], a: [0, 0.2, 0.6] }, blod: { fra: MJO ? [0.4, 0.4, 14] : [0.8, 0.9, 11.8], a: [0, 0, 0.5] }, thryst: { fra: [1, 0.8, 15], a: [0, -0.6, 0.5] }, klemma: { fra: MJO ? [4, -1, 27] : [5, -1.2, 23], a: [0, -2.4, 0.4] },
+  sundur: { fra: [1.4, 2, 15], a: [0, 0.2, 0.6] }, blod: { fra: MJO ? [0.4, 0.4, 14] : [0.8, 0.9, 11.8], a: [0, 0, 0.5] }, thryst: { fra: [1, 0.8, 15], a: [0, -0.6, 0.5] }, sviti: { fra: MJO ? [1, 1.4, 19] : [1, 0.8, 15], a: [0, MJO ? 0.9 : -0.6, 0.5] }, klemma: { fra: MJO ? [4, -1, 27] : [5, -1.2, 23], a: [0, -2.4, 0.4] },
 }
 const LEIDIR: Record<string, { n: string; x: string; b: string }> = {
   velinda: { n: 'Vélindað', x: 'Blóðið þrýstist upp í æðar neðst í vélindanu. Þær þenjast í æðahnúta sem geta brostið og blætt mikið. Æðahnútar sjást hjá um 65% fólks með langt gengna skorpulifur.', b: 'Gr 275; Ro 609' },
@@ -156,14 +170,20 @@ const LEIDIR: Record<string, { n: string; x: string; b: string }> = {
   endi: { n: 'Endaþarmurinn', x: 'Við endaþarminn mætast æðar portæðarkerfisins og æðar sem liggja til holæðarinnar. Þar víkka þær þegar þrýstingurinn hækkar.', b: 'Gr 275' },
 }
 export default function Liffaerid({ ramma }: { ramma: Rammi }) {
-  const [syn, setSyn] = useState<Syn>(() => undirslod(['yfirlit', 'geirar', 'blod', 'thryst'] as const, 'yfirlit')), [valid, setValid] = useState('haegra'), [aftan, setAftan] = useState(false), [geiri, setGeiri] = useState(0), [sundur, setSundur] = useState(0), [kerfi, setKerfi] = useState<Kerfi>('port')
+  const [syn, setSyn] = useState<Syn>(() => undirslod(['yfirlit', 'geirar', 'blod', 'thryst'] as const, 'yfirlit')), [valid, setValid] = useState('allt'), [aftan, setAftan] = useState(false), [geiri, setGeiri] = useState(0), [sundur, setSundur] = useState(0), [kerfi, setKerfi] = useState<Kerfi>('port')
   const [leik, setLeik] = useState<Leik>(() => undirslod(['geymir', 'sviti', 'klemma'] as const, 'geymir', 4)), [blod, setBlod] = useState(0), [thr, setThr] = useState(0), [klemma, setKlemma] = useState(false), [leid, setLeid] = useState<string | null>(null)
-  const nl = useNafnaleikur(HLUTAR.map(({ id, n, x, b }) => ({ id, n, x, b })), { adeinsNafn: true }), v = HLUTAR.find((h) => h.id === valid)!, G = GEIRI[geiri], K = KTEXTI[kerfi]
-  const bak = nl.virkt ? !!HLUTAR.find((h) => h.id === nl.nu)?.aftan : aftan   // í nafnaleiknum snýst lifrin svo hluturinn sjáist
-  const blad = nl.virkt ? nl.blad : <><Takkar merki="Sýn á lifrina" kostir={[['yfirlit', 'Yfirlit'], ['geirar', 'Geirarnir átta'], ['blod', 'Tvöföld blóðrás'], ['thryst', 'Þrýstingur']]} gildi={syn} velja={setSyn} />
-    {syn === 'yfirlit' ? <><h2>{v.n}</h2><p className="latina">{v.l}</p><Mal>{v.x} <H b={v.b} /></Mal>
-      <div className="takkar"><button type="button" onClick={() => setAftan(!aftan)}>{aftan ? 'Sjá framan frá' : 'Sjá aftan og neðan frá'}</button><button type="button" className="adal" onClick={nl.byrja}>Nafnaleikur</button></div>
-      <Mal className="smatt">Lifrin vegur um 1,5 kg, um 2% af líkamsþyngd. <H b="Gu 837" /></Mal></>
+  const v = HLUTAR.find((h) => h.id === valid), G = GEIRI[geiri], K = KTEXTI[kerfi], threp = thr < 3 ? 0 : thr < 8 ? 1 : 2
+  // Hlutur sem sést aðeins hinum megin snýr lifrinni við. Smellur á hlutinn sem er valinn fer aftur í heildina.
+  const veldu = (id: string) => { setValid(id); const h = HLUTAR.find((x) => x.id === id); if (h && !synilegt(h, aftan)) setAftan(!aftan) }, smella = (id: string) => (id === valid ? setValid('allt') : veldu(id))
+  const snua = () => { setAftan(!aftan); if (v && !synilegt(v, !aftan)) setValid('allt') }
+  const blad = <><Takkar merki="Sýn á lifrina" kostir={[['yfirlit', 'Yfirlit'], ['geirar', 'Geirarnir átta'], ['blod', 'Tvöföld blóðrás'], ['thryst', 'Þrýstingur']]} gildi={syn} velja={(s) => { setSyn(s); setValid('allt'); setAftan(false) }} />
+    {syn === 'yfirlit' ? <>{v ? <><h2>{v.n}</h2><p className="latina">{v.l}</p><Mal>{v.x} <H b={v.b} /></Mal></>
+      : <><h2>Lifrin vinnur úr blóðinu og býr til gall</h2>
+        <Mal>Lifrin síar og geymir blóð, vinnur úr kolvetnum, próteinum, fitu, hormónum og aðskotaefnum og býr til gall. Hún geymir líka vítamín og járn og býr til storkuþætti. <H b="Gu 837" /></Mal>
+        <Mal>Lifrin er stærsta líffærið í kviðarholinu. Hún liggur mest hægra megin undir rifjunum og ofarlega í kviðnum og nær inn á vinstri hliðina. Efra borðið er slétt og hvelft og liggur upp við þindina. <H b="Gr 328" /></Mal></>}
+      {MJO && <Takkar merki="Hlutar" kostir={[['allt', 'Öll lifrin'], ...HLUTAR.map((h) => [h.id, h.n] as [string, string])]} gildi={valid} velja={veldu} />}
+      <div className="takkar s-val">{!MJO && v && <button type="button" onClick={() => setValid('allt')}>Öll lifrin</button>}<button type="button" onClick={snua}>{aftan ? 'Sjá framan frá' : 'Sjá aftan og neðan frá'}</button></div>
+      {!v && <Mal className="smatt">Smelltu á hluta til að sjá hvað hann gerir. Lifrin vegur um 1,5 kg, um 2% af líkamsþyngd. <H b="Gu 837" /></Mal>}</>
     : syn === 'geirar' ? <>{geiri ? <><h2>Geiri {ROM[geiri]}</h2><p className="latina">{G.n}</p><Mal>{G.x} <H b={G.b} /></Mal><ul className="lykill i-rod"><li><i style={{ background: LITIR.port }} />Grein af portæð</li><li><i style={{ background: LITIR.slag }} />Slagæðargrein</li><li><i style={{ background: LITIR.gall }} />Gallgangur</li></ul></> : <><h2>Átta geirar</h2><Mal>Undir sléttu yfirborðinu eru átta geirar. Hver þeirra fær sínar greinar af slagæð og portæð og hefur eigin gallganga. Þess vegna geta skurðlæknar tekið heila geira og skilið hina eftir. <H b="Gr 340" /></Mal><Mal className="smatt">Smelltu á geira til að sjá æðarnar inni í honum.</Mal></>}
       <Sledi n="Taka í sundur" v={sundur} set={setSundur} />
       {geiri > 0 && <div className="takkar"><button type="button" onClick={() => setGeiri(0)}>Sýna alla</button><button type="button" onClick={() => setGeiri((geiri % 8) + 1)}>Næsti geiri</button></div>}</>
@@ -171,14 +191,14 @@ export default function Liffaerid({ ramma }: { ramma: Rammi }) {
     : <><Takkar merki="Leiktæki" kostir={[['geymir', 'Blóðgeymirinn'], ['sviti', 'Lifrin svitnar'], ['klemma', 'Hjáleiðir']]} gildi={leik} velja={setLeik} />
       {leik === 'geymir' ? <><h2>{blod < 0.05 ? 'Venjulegt blóðmagn' : blod < 0.6 ? 'Lifrin þenst út' : 'Troðfull af blóði'}</h2><Mal>Lifrin gefur eftir og þenst út. Venjulega geymir hún um 450 ml, nærri 10% af blóði líkamans. Þegar þrýstingur hækkar í hægri gátt hjartans getur hún tekið við hálfum til heilum lítra í viðbót. <H b="Gu 838" /></Mal>
         <Sledi n="Blóð í lifrinni" gildi={`um ${Math.round((450 + blod * 1000) / 50) * 50} ml`} v={blod} set={setBlod} /><div className="takkar"><button type="button" className="adal" onClick={() => setBlod(0)}>Blæðing: skila blóðinu</button></div><Mal className="smatt">Þegar blóðrásina vantar blóð leggur lifrin til af sínum forða. <H b="Gu 838" /></Mal></>
-      : leik === 'sviti' ? <><h2>{thr < 3 ? 'Lítill þrýstingur' : thr < 8 ? 'Vökvi fer að leka' : 'Lifrin svitnar'}</h2><Mal>{thr < 3 ? <>Þrýstingur í lifrarbláæðunum er nálægt núlli. Samt myndast hér um helmingur af öllum vessa líkamans í hvíld, því götin í sínusunum hleypa próteinum út. <H b="Gu 838" /></> : thr < 8 ? <>Hækkun um aðeins 3 til 7 mmHg nægir til að mikill vökvi leki út í vessann og út um hýði lifrarinnar. <H b="Gu 838" /></> : <>Við 10 til 15 mmHg í holæðinni eykst vessaflæðið allt að tuttugufalt. Vökvinn vætlar af yfirborðinu beint út í kviðarholið. Hann er nærri því jafn próteinríkur og blóðvökvinn. <H b="Gu 838" /></>}</Mal>
-        <Sledi n="Þrýstingur í lifrarbláæðum" gildi={`${thr} mmHg`} v={thr} set={setThr} max={15} step={1} /></>
+      : leik === 'sviti' ? <><h2>{SVITI[threp].h}</h2><Mal>{SVITI[threp].x} <H b={SVITI[threp].b} /></Mal>
+        <Sledi n="Þrýstingur í lifrarbláæðum" gildi={`${thr} mmHg`} v={thr} set={setThr} max={15} step={1} /><Mal className="smatt">Þetta gerist ekki í heilbrigðum líkama, heldur þegar hjartað eða lifrin bilar. Í skorpulifur er stíflan í lifrinni sjálfri: örvefur þrengir að æðunum, þrýstingurinn hækkar í portæðinni og vökvi lekur líka frá þörmunum. Skorpulifur kemur oftast af langvarandi ofneyslu áfengis eða af mikilli fitu og bólgu í lifrinni. <H b="Gu 298, 838" /></Mal></>
       : <><h2>{leid && klemma ? LEIDIR[leid].n : klemma ? 'Blóðið finnur sér aðra leið' : 'Lokaðu portæðinni'}</h2><Mal>{!klemma ? <>Blóð frá þörmum, maga og milti rennur um portæðina til lifrarinnar. Hvað gerist ef leiðin lokast? <H b="Gr 275" /></> : leid ? <>{LEIDIR[leid].x} <H b={LEIDIR[leid].b} /></> : <>Þrýstingurinn hækkar og blóðið þrýstist til baka þangað sem portæðarkerfið tengist holæðunum. Smelltu á staðina þrjá. <H b="Gr 275" /></>}</Mal>
         <div className="takkar"><button type="button" className="adal" onClick={() => { setKlemma(!klemma); setLeid(null) }}>{klemma ? 'Losa klemmuna' : 'Klemma portæðina'}</button></div>{klemma && <Mal className="smatt">Hjáleiðirnar víkka á löngum tíma, til dæmis í skorpulifur. Lokist æðin skyndilega hækkar þrýstingur í háræðum þarmanna um 15 til 20 mmHg og svo mikill vökvi tapast úr blóðinu að það getur leitt til dauða á nokkrum klukkustundum. <H b="Gu 838" /></Mal>}</>}</>}</>
-  const horn = syn === 'thryst' ? (leik === 'klemma' ? HORN.klemma : HORN.thryst) : syn === 'blod' ? HORN.blod : syn === 'geirar' ? (sundur > 0.3 ? HORN.sundur : HORN.framan) : bak ? HORN.aftan : HORN.framan
-  return <Leiksvid {...ramma} lykill={nl.virkt ? nl.lykill : `${syn}${syn === 'yfirlit' ? valid : syn === 'geirar' ? geiri : syn === 'blod' ? kerfi : `${leik}${klemma}${leid}`}`} blad={blad}>
+  const horn = syn === 'thryst' ? (leik === 'klemma' ? HORN.klemma : leik === 'sviti' ? HORN.sviti : HORN.thryst) : syn === 'blod' ? HORN.blod : syn === 'geirar' ? (sundur > 0.3 ? HORN.sundur : HORN.framan) : aftan ? HORN.aftan : HORN.framan
+  return <Leiksvid {...ramma} lykill={`${syn}${syn === 'yfirlit' ? valid : syn === 'geirar' ? geiri : syn === 'blod' ? kerfi : `${leik}${klemma}${leid}`}`} blad={blad}>
     <Strigi horn={horn} hlidrun={0.1} ljomi={0.28} min={4} max={34} lysing="Lifrin í þrívídd með æðum, gallgöngum og gallblöðru"><Suspense fallback={null}>
-      {syn !== 'thryst' ? <Lifrin syn={syn} valid={syn !== 'yfirlit' ? null : nl.virkt ? nl.lyst : valid} onVelja={(id) => { if (!nl.virkt) setValid(id) }} geiri={geiri} onGeiri={setGeiri} sundur={sundur} kerfi={kerfi} aftan={bak} nofn={!nl.virkt} onNafn={setValid} />
+      {syn !== 'thryst' ? <><Lifrin syn={syn} valid={syn === 'yfirlit' ? valid : null} onVelja={smella} geiri={geiri} onGeiri={setGeiri} sundur={sundur} kerfi={kerfi} />{syn === 'yfirlit' && <Nafnasyn valid={valid} aftan={aftan} onSmell={smella} />}</>
         : leik === 'klemma' ? <Hjaleidir klemma={klemma} valid={leid} onVelja={(s) => setLeid(s === leid ? null : s)} /> : <Geymir blod={leik === 'geymir' ? blod : 0} sviti={leik === 'sviti' ? thr : 0} />}
     </Suspense></Strigi>
   </Leiksvid>

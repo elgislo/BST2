@@ -36,5 +36,9 @@ export default [
   w('TGF-β', 'TGF-β', 'Boðefni sem hemur skiptingu lifrarfrumna þegar lifrin hefur náð réttri stærð.', 'Gu 838'),
   w('Sívalaband', 'sívalaband:hk', 'Leifar af naflabláæðinni úr fósturskeiði. Bandið liggur frá nafla að lifur.', 'Gr 275'),
   w('Ferningsblað', 'ferningsblað:hk', 'Lítið blað neðan á lifrinni, við gallblöðruna.', 'Gr 331'),
+  w('Aðskotaefni', 'aðskotaefn:efni', 'Efni sem líkaminn býr ekki til sjálfur heldur fær utan frá.', 'Gu 837'),
+  w('Beinmeyra', 'beinmeyra, beinmeyru, beinmeyrunnar', 'Bein fullorðinna verða mjúk því of lítið kalk og fosfat fer í þau, oftast vegna skorts á D-vítamíni.', 'Gu 969; Ro 299'),
+  w('Náttblinda', 'náttblind:va', 'Sjónin bregst í rökkri því augað getur ekki búið til nóg af ljósnæma efninu. Orsökin er skortur á A-vítamíni.', 'Gu 612'),
+  w('Járnskortsblóðleysi', 'járnskortsblóðleysi, járnskortsblóðleysis', 'Rauðu blóðkornin eru lítil og með of lítinn blóðrauða því járn vantar til að búa hann til.', 'Gu 420'),
   w('Súrefnisstakeindir', 'súrefnisstakeind:kv, súrefnisstakeindum', 'Mjög hvarfgjarnar gerðir af súrefni sem skemma himnur, prótein og erfðaefni.', 'Ro 14, 15'),
 ]

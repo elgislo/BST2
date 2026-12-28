@@ -164,16 +164,27 @@ const SPOLA = { a: false }
 
 /* ---------- Birgðaskápurinn ---------- */
 type Krukka = 'a' | 'd' | 'b12' | 'jarn' | 'k'
-const KRUKKUR: Record<Krukka, { n: string; s: string; c: string; p: P3; man: number; x: string; b: string }> = {
-  d: { n: 'D-vítamín', s: 'D', c: '#ffd84a', p: [-3.6, 0, 0], man: 3.5, x: 'Birgðirnar duga í 3 til 4 mánuði.', b: 'Gu 840' },
-  a: { n: 'A-vítamín', s: 'A', c: '#ff9a3c', p: [-1.8, 0, 0.35], man: 10, x: 'Mest er geymt af þessu vítamíni. Birgðirnar geta dugað í allt að 10 mánuði. Þær eru í Ito-frumunum.', b: 'Gu 840; Go 327' },
-  b12: { n: 'B12-vítamín', s: 'B12', c: '#ff5a78', p: [0, 0, 0.5], man: 36, x: 'Birgðirnar duga í að minnsta kosti ár og kannski í nokkur ár. Þess vegna kemur skortur seint í ljós.', b: 'Gu 840' },
-  jarn: { n: 'Járn', s: 'Járn', c: '#c8693a', p: [1.8, 0, 0.35], man: 0, x: 'Próteinið apóferritín grípur járn þegar mikið er af því og heitir þá ferritín. Þegar járn lækkar í blóðinu losnar það aftur.', b: 'Gu 840' },
-  k: { n: 'Storkuþættir', s: 'Storka', c: '#a8d86a', p: [3.6, 0, 0], man: 0, x: 'Lifrin býr til flesta storkuþættina. Hún þarf K-vítamín til að búa til prótrombín og þætti VII, IX og X.', b: 'Gu 840' },
+/** x og b: venjulega. tom: þegar krukkan er tóm (h fyrirsögn). af: af hverju birgðirnar klárast. */
+const KRUKKUR: Record<Krukka, { n: string; s: string; c: string; p: P3; man: number; x: string; b: string; tom: { h: string; x: string; b: string }; af: { x: string; b: string } }> = {
+  d: { n: 'D-vítamín', s: 'D', c: '#ffd84a', p: [-3.6, 0, 0], man: 3.5, x: 'Líkaminn þarf D-vítamín til að taka upp kalk úr mat. Húðin býr það til í sólarljósi og lifrin geymir það. Birgðirnar duga í 3 til 4 mánuði.', b: 'Gu 840, 855, 960',
+    tom: { h: 'Beinin verða mjúk og veik', x: 'Nú kemst of lítið kalk úr matnum. Líkaminn heldur kalkinu í blóðinu uppi með því að taka það úr beinunum. Börn geta fengið beinkröm og fullorðnir beinmeyru.', b: 'Gu 967, 968, 969; Ro 299' },
+    af: { x: 'Birgðir frá sumrinu endast fram á vetur. Beinkröm kemur því helst fram á vorin hjá börnum sem eru lítið úti.', b: 'Gu 968' } },
+  a: { n: 'A-vítamín', s: 'A', c: '#ff9a3c', p: [-1.8, 0, 0.35], man: 10, x: 'Augað þarf A-vítamín til að sjá í litlu ljósi og þekjuvefur til að vaxa eðlilega. Mest er geymt af þessu vítamíni og það er í Ito-frumunum. Birgðirnar geta dugað í allt að 10 mánuði.', b: 'Gu 840, 853; Go 327',
+    tom: { h: 'Augað hættir að sjá í rökkri', x: 'Sjónhimnan getur ekki búið til nóg af ljósnæma efninu. Það kallast náttblinda. Húðin verður hreistruð, sýkingar verða algengari og hornhimnan getur orðið ógegnsæ.', b: 'Gu 612, 853' },
+    af: { x: 'Af því að lifrin geymir svona mikið þarf fæðan að vera snauð af A-vítamíni mánuðum saman áður en náttblinda kemur fram.', b: 'Gu 612' } },
+  b12: { n: 'B12-vítamín', s: 'B12', c: '#ff5a78', p: [0, 0, 0.5], man: 36, x: 'Beinmergurinn þarf B12 til að rauð blóðkorn þroskist. Birgðirnar duga í að minnsta kosti ár og oft í nokkur ár. Þess vegna kemur skortur seint í ljós.', b: 'Gu 417, 840',
+    tom: { h: 'Rauðu blóðkornin þroskast ekki', x: 'Þau verða stór og brothætt og lifa stutt, og úr verður blóðleysi. Mýlið utan um taugaþræði í mænunni skemmist líka. Þá minnkar tilfinning og í verstu tilfellum kemur lömun.', b: 'Gu 417, 854' },
+    af: { x: 'Þegar B12 vantar er oftast nóg af því í matnum. Vandinn er að maginn býr ekki til innri þátt, og án hans kemst vítamínið ekki inn í líkamann.', b: 'Gu 854' } },
+  jarn: { n: 'Járn', s: 'Járn', c: '#c8693a', p: [1.8, 0, 0.35], man: 0, x: 'Járn er í blóðrauðanum sem ber súrefnið. Próteinið apóferritín grípur járn þegar mikið er af því og heitir þá ferritín. Þegar járn lækkar í blóðinu losnar það aftur.', b: 'Gu 419, 840',
+    tom: { h: 'Lifrin lánar járn', x: 'Ferritínið skilar járninu út í blóðið og krukkan tæmist smám saman. Dugi birgðirnar ekki verða rauðu blóðkornin lítil og með of lítinn blóðrauða. Það er járnskortsblóðleysi.', b: 'Gu 420, 840' },
+    af: { x: 'Birgðirnar klárast til dæmis þegar blæðir lengi. Þarmarnir ná þá ekki að taka upp járn jafnhratt og það tapast.', b: 'Gu 420' } },
+  k: { n: 'Storkuþættir', s: 'Storka', c: '#a8d86a', p: [3.6, 0, 0], man: 0, x: 'Lifrin býr til flesta storkuþættina. Hún þarf K-vítamín til að búa til prótrombín og þætti VII, IX og X. Þeir stöðva blæðingu með því að láta blóðið storkna.', b: 'Gu 840',
+    tom: { h: 'Blóðið storknar illa', x: 'Styrkur storkuþáttanna fellur og blóðið nær varla að storkna. Þá blæðir meira og lengur.', b: 'Gu 453, 840' },
+    af: { x: 'Bakteríur í ristlinum búa til K-vítamín. Stórir skammtar af sýklalyfjum geta drepið þær og þá kemur skorturinn fljótt.', b: 'Gu 855' } },
 }
 function Skapur({ man, k, blaeding, valin, velja }: { man: number; k: boolean; blaeding: boolean; valin: Krukka; velja: (v: Krukka) => void }) {
   const g = useLifur(), gler = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#dfefff', transparent: true, opacity: 0.16, roughness: 0.05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), []), lok = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#8a5a3a', roughness: 0.5, clearcoat: 0.4 }), [])
-  const kf = useMjukt(k ? 1 : 0.08, 0.5), jf = useMjukt(blaeding ? 0.18 : 0.85, 0.7), mf = useMjukt(man, 6), M = useMemo(() => Array.from({ length: 90 }, (_, i) => { const lag = Math.floor(i / 10), j = i % 10, w = j * 0.698 + lag * 0.35, r = j < 7 ? 0.42 : 0.16; return [Math.cos(j < 7 ? w * 1.286 : w * 3) * r, -0.88 + lag * 0.2, Math.sin(j < 7 ? w * 1.286 : w * 3) * r] as P3 }), [])
+  const kf = useMjukt(k ? 1 : 0.08, 0.5), jf = useMjukt(blaeding ? 0.08 : 0.85, 0.7), mf = useMjukt(man, 6), M = useMemo(() => Array.from({ length: 90 }, (_, i) => { const lag = Math.floor(i / 10), j = i % 10, w = j * 0.698 + lag * 0.35, r = j < 7 ? 0.42 : 0.16; return [Math.cos(j < 7 ? w * 1.286 : w * 3) * r, -0.88 + lag * 0.2, Math.sin(j < 7 ? w * 1.286 : w * 3) * r] as P3 }), [])
   const full = (id: Krukka) => (id === 'k' ? kf.current : id === 'jarn' ? jf.current : Math.max(0, 1 - mf.current / KRUKKUR[id].man))
   return <group position={[0, -0.3, 0]}>
     <group position={[0.2, 1.35, -3.2]} scale={1.25}><Hluti geo={g.heil} gerd={LIFRARGERD} /><Hluti geo={g.gallbladra} gerd={GALLGERD} /></group>
@@ -191,12 +202,15 @@ const HORN: Record<Syn, Horn> = { leikur: { fra: MJO ? [0.4, 0.4, 16] : [1, 0.8,
 export default function Vertu({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn] = useState<Syn>(() => undirslod(['leikur', 'voruhus', 'skapur'] as const, 'leikur')), [spola, setSpola] = useState(false), [man, setMan] = useState(0), [k, setK] = useState(true), [blaeding, setBlaeding] = useState(false), [valin, setValin] = useState<Krukka>('d'), q = KRUKKUR[valin]
   const eftirman = q.man ? Math.max(0, 1 - man / q.man) : 0
+  // Krukkan er tóm: sleðinn hefur gengið á birgðirnar, járnið er lánað út eða K-vítamínið er tekið burt.
+  const tom = q.man ? eftirman === 0 : valin === 'jarn' ? blaeding : valin === 'k' ? !k : false, t = tom ? q.tom : { h: q.n, x: q.x, b: q.b }
   const blad = <><Takkar merki="Sýn" kostir={[['leikur', 'Leikurinn'], ['voruhus', 'Vöruhúsið'], ['skapur', 'Birgðaskápurinn']]} gildi={syn} velja={setSyn} />
     {syn === 'leikur' ? <Leikur /> : syn === 'voruhus' ? <Voruhus spola={spola} setSpola={setSpola} /> : <>
-      <h2>{q.n}</h2><Mal>{q.x} <H b={q.b} /></Mal>
-      {q.man > 0 && <><Sledi n="Mánuðir án vítamína úr mat" gildi={String(man)} v={man} set={setMan} max={24} step={1} /><Mal className="smatt">{eftirman === 0 ? 'Krukkan er tóm.' : `Um ${Math.round(eftirman * 100)}% eftir ef birgðirnar minnka jafnt og þétt.`}</Mal></>}
+      <h2>{t.h}</h2><Mal>{t.x} <H b={t.b} /></Mal>
+      {q.man > 0 && <><Sledi n="Mánuðir án nýrra birgða" gildi={String(man)} v={man} set={setMan} max={36} step={1} /><Mal className="smatt">{tom ? 'Krukkan er tóm.' : `Um ${Math.round(eftirman * 100)}% eftir ef birgðirnar minnka jafnt og þétt. Dragðu sleðann til að sjá hvað gerist þegar krukkan tæmist.`}</Mal></>}
       {valin === 'jarn' && <div className="takkar"><button type="button" className="adal" onClick={() => setBlaeding(!blaeding)}>{blaeding ? 'Borða járnríkan mat' : 'Járn vantar í blóðið'}</button></div>}
-      {valin === 'k' && <><div className="takkar"><button type="button" className="adal" onClick={() => setK(!k)}>{k ? 'Taka K-vítamínið burt' : 'Gefa K-vítamín'}</button></div>{!k && <Mal className="smatt">Styrkur storkuþáttanna fellur og blóðið nær varla að storkna. <H b="Gu 840" /></Mal>}</>}</>}</>
+      {valin === 'k' && <div className="takkar"><button type="button" className="adal" onClick={() => setK(!k)}>{k ? 'Taka K-vítamínið burt' : 'Gefa K-vítamín'}</button></div>}
+      <Mal className="smatt">{q.af.x} <H b={q.af.b} /></Mal></>}</>
   return <Leiksvid {...ramma} lykill={syn === 'skapur' ? `s${valin}` : syn} blad={blad} nidri={syn === 'voruhus' && <Rit />}>
     <Strigi key={syn} horn={HORN[syn]} hlidrun={0.11} ljomi={0.3} min={5} max={34} lysing={syn === 'skapur' ? 'Fimm glerkrukkur með birgðum lifrarinnar' : 'Glær lifur með glýkógeni og ögnum sem streyma inn með portæð og út með holæð, galli og þvagefni'}><Suspense fallback={null}>
       {syn === 'skapur' ? <Skapur man={man} k={k} blaeding={blaeding} valin={valin} velja={setValin} /> : <Vinnan leikur={syn === 'leikur'} />}
