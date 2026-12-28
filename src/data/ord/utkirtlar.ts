@@ -18,4 +18,6 @@ export default [
   w('Toppseytinn svitakirtill', 'toppseytnu kirtlarnir, toppseytnu kirtlunum, toppseytnir, toppseytnu svitakirtlarnir', 'Svitakirtill (apocrine) sem opnast í hársekk, mest í handarkrikum og nára. Hann byrjar að starfa við kynþroska.', '100'),
   w('Atrópín', 'atrópín:hk', 'Efni sem sest á múskarínviðtaka og lokar fyrir asetýlkólín. Húð, munnur og augu þorna.', 'RD 184; GG 229, 230'),
   w('Kjarnahiti', 'kjarnahit:ki', 'Hitinn djúpt inni í líkamanum. Honum er haldið nærri 37 °C þótt húðin kólni eða hitni.', 'Gu 867, 872'),
+  w('Sterkja', 'sterkja, sterkju, sterkjunni, sterkjunnar, sterkjan, sterkjuna, sterkjur, sterkjurnar', 'Löng keðja úr mörgum glúkósasameindum. Hún er í flestri jurtafæðu, til dæmis kartöflum og korni.', 'Gu 790'),
+  w('Innkirtill', 'innkirtill, innkirtilinn, innkirtla, innkirtlar, innkirtlarnir, innkirtlum, innkirtlanna', 'Kirtill án ganga sem losar hormón út í blóðrásina.', '77'),
 ]

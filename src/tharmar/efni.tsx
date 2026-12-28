@@ -27,9 +27,10 @@ function Langinn({ rakt, birta, valid, onVelja }: { rakt: () => number; birta: n
   useFrame((_, dt) => { const k = Math.min(1, dt * 5); m.opacity += (birta * (1 - Math.min(1, rakt() * 4)) - m.opacity) * k; m.depthWrite = m.opacity > 0.5; m.emissiveIntensity += ((valid ? 0.35 : 0.015) - m.emissiveIntensity) * k; if (r.current) r.current.visible = m.opacity > 0.015 })
   return <mesh key={onVelja ? 's' : 'o'} ref={r} geometry={g} material={m} {...smellur({ onVelja })} />
 }
-/** Allur þarmurinn. birta tekur auðkenni hluta og skilar gegnsæi. */
-export function Garnir({ rakt = () => 0, birta = () => 1, valid = '', onVelja }: { rakt?: () => number; birta?: (id: string) => number; valid?: string; onVelja?: (id: string) => void }) {
-  return <>{HLUTAR.map((h) => <Hlutinn key={h.id} h={h} rakt={rakt} birta={birta(h.id)} valid={valid === h.id} onVelja={onVelja && (() => onVelja(h.id))} />)}<Langinn rakt={rakt} birta={birta('botnlangi')} valid={valid === 'botnlangi'} onVelja={onVelja && (() => onVelja('botnlangi'))} /></>
+/** Allur þarmurinn. birta tekur auðkenni hluta og skilar gegnsæi. smellanlegt tekur smelli af hlutum sem eru glærir, svo þeir ná í gegn á þann sem er á bak við. */
+export function Garnir({ rakt = () => 0, birta = () => 1, valid = '', onVelja, smellanlegt = () => true }: { rakt?: () => number; birta?: (id: string) => number; valid?: string; onVelja?: (id: string) => void; smellanlegt?: (id: string) => boolean }) {
+  const velja = (id: string) => (onVelja && smellanlegt(id) ? () => onVelja(id) : undefined)
+  return <>{HLUTAR.map((h) => <Hlutinn key={h.id} h={h} rakt={rakt} birta={birta(h.id)} valid={valid === h.id} onVelja={velja(h.id)} />)}<Langinn rakt={rakt} birta={birta('botnlangi')} valid={valid === 'botnlangi'} onVelja={velja('botnlangi')} /></>
 }
 export const GERD: Record<string, Vefjagerd> = {
   slim: { a: '#e88f80', b: '#b04a48', tid: 3, hryf: 0.03, gljai: 0.9 }, vodvi: { a: '#b8434a', b: '#701c26', tid: 5, hryf: 0.04, gljai: 0.4 }, hala: { a: '#dc8f80', b: '#a85050', tid: 1.4, hryf: 0.015, gljai: 0.8 }, bandv: { a: '#f0d8c0', b: '#c89a80', tid: 3, hryf: 0.03, gljai: 0.4 },
