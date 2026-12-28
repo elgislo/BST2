@@ -1,1 +1,0 @@
-import{i as e,t}from"./efni-D8Uy_6Yr.js";import{kt as n}from"./index-p9HDuNM6.js";var r=n();function i(){return r.jsxs(r.Fragment,{children:[r.jsx(t,{b:e.bak}),r.jsx(t,{b:e.fram})]})}export{i as default};
