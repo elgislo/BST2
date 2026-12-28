@@ -12,11 +12,11 @@ import type { P3 } from './form'
 
 /** Veggfruman býr til saltsýru, eitt skref í einu. */
 export const SKREF = [
-  { n: 'Hráefnið', x: 'Koltvísýringur og vatn verða að vetnisjón og bíkarbónati. Ensímið kolsýruanhýdrasi flýtir fyrir. Koltvísýringurinn kemur úr bruna frumunnar og úr blóðinu.', b: 'Gu 777, 778; RD 396' },
+  { n: 'Maginn þarf sterka sýru', x: 'Sýran drepur margar bakteríur í matnum og kveikir á pepsíni, sem klippir sundur prótein. Veggfruman býr hana til úr koltvísýringi og vatni. Ensímið kolsýruanhýdrasi flýtir því að þau verði að vetnisjón og bíkarbónati.', b: '464, 465; Gu 777, 778' },
   { n: 'Dælan', x: 'Prótónudælan ýtir vetnisjónum út í rásina og tekur kalíum inn í staðinn. Þetta kostar mikla orku, því vetnisjónirnar verða um þremur milljón sinnum fleiri en í jafnmiklu slagæðablóði.', b: 'Gu 777' },
-  { n: 'Bíkarbónat út í blóðið', x: 'Bíkarbónatið fer út hinum megin í skiptum fyrir klóríð. Blóðið sem fer frá maganum er því basískara en blóðið sem kom.', b: 'Gu 777, 778' },
+  { n: 'Bíkarbónat út í blóðið', x: 'Bíkarbónatið verður afgangs. Það er basískt og fer út hinum megin í skiptum fyrir klóríð. Blóðið sem fer frá maganum er því basískara en blóðið sem kom.', b: 'Gu 777, 778' },
   { n: 'Klóríð fylgir', x: 'Klóríð fer í gegnum frumuna og út um göng í rásina. Þar mætast vetni og klóríð. Saman eru þau saltsýra.', b: 'Gu 778' },
-  { n: 'Vatnið eltir', x: 'Jónirnar í rásinni draga til sín vatn með osmósu. Vökvinn sem rennur út er með sýrustig um 0,8.', b: 'Gu 777, 778' },
+  { n: 'Vatnið eltir', x: 'Jónirnar í rásinni draga til sín vatn með osmósu. Vökvinn sem rennur út er með sýrustig um 0,8. Í matnum þynnist hann í um 2 til 3, og þar vinnur pepsín best.', b: 'Gu 777, 778, 791' },
 ]
 const DAELUR: { p: P3; a: number }[] = [...[1.45, 0.65, -0.15].flatMap((y) => [{ p: [-0.78, y, -0.3] as P3, a: -Math.PI / 2 }, { p: [0.78, y, -0.3] as P3, a: Math.PI / 2 }]), { p: [-0.36, -1.02, -0.3], a: -0.5 }, { p: [0.36, -1.02, -0.3], a: 0.5 }]
 const GONG: P3[] = [[-0.73, 1.05, -0.1], [0.73, 1.05, -0.1], [-0.72, 0.25, -0.1], [0.72, 0.25, -0.1]]

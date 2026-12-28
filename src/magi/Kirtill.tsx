@@ -22,7 +22,7 @@ type Teg = 'yfir' | 'hals' | 'vegg' | 'hofud' | 'ecl'
 const FRUMUR: Record<Teg, { n: string; gerd: Vefjagerd; x: string; b: string }> = {
   yfir: { n: 'Slímfruma', gerd: { a: '#f0b8a4', b: '#c8787a', tid: 2.4, hryf: 0.02, gljai: 0.8 }, x: 'Þekur allt yfirborð magans og opið niður í kirtilinn. Hún losar þykkt og basískt slím sem ver vegginn.', b: 'Gu 779' },
   hals: { n: 'Hálsfruma', gerd: { a: '#8fc4c8', b: '#4c8690', tid: 2.4, hryf: 0.02, gljai: 0.6 }, x: 'Situr í hálsi kirtilsins og losar aðallega slím.', b: 'Gu 777' },
-  vegg: { n: 'Veggfruma', gerd: { a: '#ee8f86', b: '#b0484c', tid: 2.2, hryf: 0.025, gljai: 0.6 }, x: 'Eina fruman sem losar saltsýru. Hún losar líka innri þátt, sem þarf til að taka upp B12-vítamín í dausgörninni.', b: 'Gu 777–779' },
+  vegg: { n: 'Veggfruma', gerd: { a: '#ee8f86', b: '#b0484c', tid: 2.2, hryf: 0.025, gljai: 0.6 }, x: 'Eina fruman sem losar saltsýru. Sýran drepur bakteríur og gerir pepsín virkt. Fruman losar líka innri þátt, sem þarf til að taka upp B12-vítamín í dausgörninni.', b: '464; Gu 777–779' },
   hofud: { n: 'Höfuðfruma', gerd: { a: '#9d82cf', b: '#5b3f94', tid: 2.6, hryf: 0.03, gljai: 0.5 }, x: 'Losar mikið af pepsínógeni. Það er óvirkt þar til sýran breytir því í pepsín, sem klippir sundur prótein.', b: 'Gu 777, 778' },
   ecl: { n: 'ECL-fruma', gerd: { a: '#ff9cc4', b: '#c04480', tid: 3, hryf: 0.02, gljai: 0.6 }, x: 'Liggur djúpt í kirtlinum, þétt upp við veggfrumurnar, og losar histamín beint á þær.', b: 'Gu 779' },
 }
@@ -122,7 +122,7 @@ export default function Kirtill({ ramma }: { ramma: Rammi }) {
       <Mal>{bodtexti} <H b={n ? 'Gu 778, 779; RD 396' : 'Gu 780'} /></Mal>
       <div className="lifrarmaelar"><Stika n="Saltsýra" c={LJ.syra} v={syrumagn(bod)} /><Stika n="Pepsínógen" c={LJ.pepsin} v={bod.ach ? 1 : 0.1} /><Stika n="Slím" c={LJ.slimlag} v={bod.ach ? 1 : 0.4} /></div>
       <Mal className="smatt">Svona kirtlar eru í efstu 80% magans. Neðst í honum eru aðrir kirtlar sem losa slím og gastrín. Stikurnar sýna áttina, ekki mælingar. <H b="Gu 777, 778" /></Mal></>
-      : <><p className="talning">{skref + 1} / {SKREF.length}</p><h2>{S.n}</h2><Mal>{S.x} <H b={S.b} /></Mal><div className="takkar">{skref > 0 && <button type="button" onClick={() => setSkref(skref - 1)}>Til baka</button>}<button type="button" className="adal" onClick={() => setSkref((skref + 1) % SKREF.length)}>{skref === SKREF.length - 1 ? 'Byrja aftur' : 'Næsta skref'}</button></div></>}</>
+      : <><p className="talning">{skref + 1} / {SKREF.length}</p><h2>{S.n}</h2><Mal>{S.x} <H b={S.b} /></Mal><div className="takkar">{skref > 0 && <button type="button" onClick={() => setSkref(skref - 1)}>Til baka</button>}<button type="button" className="adal" onClick={() => setSkref((skref + 1) % SKREF.length)}>{skref === SKREF.length - 1 ? 'Byrja aftur' : 'Næsta skref'}</button></div><Mal className="smatt">Eyðist veggfrumurnar, til dæmis í langvinnri magabólgu, hverfur sýran og pepsínið virkar ekki. Þá vantar oft líka innri þátt úr sömu frumum. Án hans nýtist B12-vítamín ekki og blóðleysi getur fylgt. <H b="Gu 778, 800" /></Mal></>}</>
   return <Leiksvid {...ramma} lykill={`${syn}${valin}${n}${skref}`} blad={blad}>
     <Strigi horn={HORN[syn]} hlidrun={0.11} lysing={syn === 'kirtill' ? 'Magakirtill opnaður að framan' : 'Veggfruma í nærmynd'}><Suspense fallback={null}>{syn === 'kirtill' ? <Kirtilsena valin={valin} setValin={setValin} bod={bod} /> : <Veggfruma skref={skref} />}</Suspense></Strigi>
   </Leiksvid>
