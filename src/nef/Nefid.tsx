@@ -10,7 +10,7 @@ import Skutar from './Skutar'
 import Slimid from './Slimid'
 import Snidid from './Snidid'
 
-const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['snidid', 'Í sneið', Snidid], ['loftid', 'Loftið', Loftid], ['slimid', 'Slímið', Slimid], ['skeljar', 'Nefskeljarnar', Skeljar], ['lyktin', 'Lyktin', Lyktin], ['braut', 'Til heilans', Braut], ['holur', 'Skútarnir', Skutar], ['bilun', 'Bilun', Bilun], ['profa', 'Prófa þig', Profa]]
+const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['snidid', 'Líffærið', Snidid], ['loftid', 'Loftið', Loftid], ['slimid', 'Slímið', Slimid], ['skeljar', 'Nefskeljarnar', Skeljar], ['lyktin', 'Lyktin', Lyktin], ['braut', 'Til heilans', Braut], ['holur', 'Skútarnir', Skutar], ['bilun', 'Bilun', Bilun], ['profa', 'Prófa mig', Profa]]
 const HAMIR = FLIPAR.map(([h, t]) => [h, t] as [string, string])
 const lesa = () => { const u = location.hash.split('/')[2]; return HAMIR.some(([h]) => h === u) ? u : FLIPAR[0][0] }
 export default function Nefid({ heim }: { heim: () => void }) {
