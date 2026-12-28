@@ -147,7 +147,7 @@ function sef(E: Efling): { f: Leid; e: Leid; h: P3 } | null {
 }
 export const LIT_T = { heili: '#ffb3a0', maena: '#ffe08a', heilat: '#7fe0b0', maenut: '#ffb347', driftF: '#ff5a4a', driftE: '#ffa07a', sefF: '#4aa8ff', sefE: '#9ad6ff', ens: '#c98cff' }
 export type Taugahopur = 'heili' | 'maena' | 'heilat' | 'maenut' | 'drift' | 'sef' | 'ens'
-export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja, hopur }: { hud?: number; synd: Partial<Record<Taugahopur, number>>; valid: string | null; stada: 'drif' | 'sef' | null; svar: boolean; onVelja?: (n: string) => void; /** Mörg líffæri í einu, til dæmis þau sem bera sama viðtaka. */ hopur?: string[] }) {
+export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja, hopur, merki = true }: { /** Ósatt þegar kaflinn setur sín eigin nöfn á líkanið. */ merki?: boolean; hud?: number; synd: Partial<Record<Taugahopur, number>>; valid: string | null; stada: 'drif' | 'sef' | null; svar: boolean; onVelja?: (n: string) => void; /** Mörg líffæri í einu, til dæmis þau sem bera sama viðtaka. */ hopur?: string[] }) {
   const G = useMemo(() => {
     const D = Object.entries(LIFF).map(([k, e]) => ({ k, ...drift(e) })), S = Object.entries(LIFF).flatMap(([k, e]) => { const x = sef(e); return x ? [{ k, ...x }] : [] })
     const stofn: Leid[] = [1, -1].map((h) => ({ p: Array.from({ length: 24 }, (_, i) => kedja(5.6 - i * 0.2, h)), r: 0.018, f: 0 }))
@@ -178,12 +178,12 @@ export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja, hopur 
       <Taugar g={G.stofn} litur={LIT_T.driftF} s={dD ? Math.max(0.45, dD) : 0} hradi={0} /><Taugar g={G.driftF} litur={LIT_T.driftF} s={dD} /><Taugar g={G.driftE} litur={LIT_T.driftE} s={dD} /><Taugar g={G.sefF} litur={LIT_T.sefF} s={dS} /><Taugar g={G.sefE} litur={LIT_T.sefE} s={dS} /><Taugar g={G.ens} litur={LIT_T.ens} s={synd.ens ?? 0} hradi={0.7} />
       <Agnir n={G.hnod.length} litur="#ff8a6a" r={0.042} ljos={0.5} f={(i, _t, o) => { if (!dD) return false; o.position.set(...G.hnod[i]) }} />
       {par?.[0] && <Taugar key={`${valid}${stada}f`} g={par[0]} litur={stada === 'drif' ? LIT_T.driftF : LIT_T.sefF} s={1} hradi={1.4} />}{par?.[1] && <Taugar key={`${valid}${stada}e`} g={par[1]} litur={stada === 'drif' ? LIT_T.driftE : LIT_T.sefE} s={1} hradi={1.4} />}
-      {hn && !(stada === 'drif' && E?.beint) && <><mesh position={hn.h}><sphereGeometry args={[0.075, 20, 14]} /><meshPhysicalMaterial color="#fff2c9" emissive="#ffc45a" emissiveIntensity={0.9} /></mesh><Merki position={hn.h} hlid={E!.hl * 34} flokkur="lina" texti="Taugahnoð" /></>}
+      {hn && !(stada === 'drif' && E?.beint) && <><mesh position={hn.h}><sphereGeometry args={[0.075, 20, 14]} /><meshPhysicalMaterial color="#fff2c9" emissive="#ffc45a" emissiveIntensity={0.9} /></mesh>{merki && <Merki position={hn.h} hlid={E!.hl * 34} flokkur="lina" texti="Taugahnoð" />}</>}
       {E && <Lysa stad={E.o} litur={stada === 'drif' ? LIT_T.driftE : LIT_T.sefE} a={svar} />}
       {valid === 'auga' && <Auga stada={svar ? stada : null} />}
-      {stada && !onVelja && E && <Merki position={[E.o[0], E.o[1] + 0.42, E.o[2]]} texti={E.n} flokkur="fremst" />}
+      {merki && stada && !onVelja && E && <Merki position={[E.o[0], E.o[1] + 0.42, E.o[2]]} texti={E.n} flokkur="fremst" />}
       {onVelja && Object.entries(LIFF).map(([k, x]) => <Merki key={k} position={x.o} hlid={x.hl * (k === 'bladra' ? 60 : 70)} flokkur={k === valid ? 'fremst' : 'lina'} texti={x.n} onSmell={() => onVelja(k)} />)}
-      {hopur && hopur.map((k) => LIFF[k] && <Merki key={`h${k}`} position={LIFF[k].o} hlid={LIFF[k].hl * (k === 'bladra' ? 60 : 70)} flokkur="lina fremst" texti={LIFF[k].n} />)}
+      {merki && hopur && hopur.map((k) => LIFF[k] && <Merki key={`h${k}`} position={LIFF[k].o} hlid={LIFF[k].hl * (k === 'bladra' ? 60 : 70)} flokkur="lina fremst" texti={LIFF[k].n} />)}
     </group>
   )
 }

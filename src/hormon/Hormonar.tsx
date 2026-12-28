@@ -149,7 +149,7 @@ export default function Hormonar({ heim }: { heim: () => void }) {
   const st = STREITA[str]
   const streitan = (
     <><p className="talning">{str + 1} / 3</p><h2>{st.t}</h2><Mal>{st.x} <H b={st.b} /></Mal>
-      {str === 0 && <div className="takkar"><button type="button" onClick={() => stokkva('/heili/drif')}>Drif: Flóttinn</button></div>}
+      {str === 0 && <div className="takkar"><button type="button" onClick={() => stokkva('/heili/drif')}>Drifkerfið</button></div>}
       <div className="takkar"><button type="button" disabled={!str} onClick={() => { setStr(str - 1); byrja() }}>Til baka</button><button type="button" className="adal" onClick={() => { setStr((str + 1) % 3); byrja() }}>{str === 2 ? 'Byrja aftur' : 'Næsta stig'}</button></div></>
   )
   const profid = (
