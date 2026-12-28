@@ -2,7 +2,7 @@ import type { P3 } from '../sjukdomar/Senur'
 import type { Vefjagerd } from '../svid/vefur'
 
 /** Hlutar hægra augans úr auga.glb. Nefið er við +x og sjónásinn vísar að +z. */
-export interface Augnhluti { id: string; n: string; l: string; x: string; b: string; p: P3; hl: -1 | 1; gerd: Vefjagerd }
+export interface Augnhluti { id: string; n: string; l: string; x: string; b: string; r?: string[]; p: P3; hl: -1 | 1; gerd: Vefjagerd }
 const V = { a: '#b8443c', b: '#6e201e', tid: 5, hryf: 0.012, gljai: 0.7 }, T = { a: '#f2dfa8', b: '#c49c58', tid: 6, hryf: 0.01, gljai: 0.5 }
 /** Kvarði svo augað úr líkaninu passi við Framauga. */
 export const KV = 23
@@ -23,14 +23,14 @@ export const TOTT: Augnhluti[] = [
   { id: 'taug3', n: 'III. heilataug', l: 'Nervus oculomotorius', x: 'Stýrir fjórum af vöðvunum sex og lyftivöðva augnloksins að auki. Hún ber líka sefboð til sjáaldursins.', b: 'Gr 897, 943', p: [0.148, 0.115, -0.349], hl: -1, gerd: { a: '#ffe27a', b: '#c89a34', tid: 6, hryf: 0.01 } },
   { id: 'taug4', n: 'IV. heilataug', l: 'Nervus trochlearis', x: 'Stýrir einum vöðva, efri skávöðvanum.', b: 'Gr 897, 940', p: [0.105, 0.097, -0.373], hl: -1, gerd: { a: '#c8f07a', b: '#7ea034', tid: 6, hryf: 0.01 } },
 ]
-export interface Lagahluti { id: string; n: string; l: string; x: string; b: string; z: number; m: number; gler?: number; gerd: Vefjagerd }
+export interface Lagahluti { id: string; n: string; l: string; x: string; b: string; r?: string[]; z: number; m: number; gler?: number; gerd: Vefjagerd }
 /** Lögin frá framhlið og aftur. z segir hvert hlutinn færist og m er miðja hans í líkaninu. */
 export const LOGIN: Lagahluti[] = [
   { id: 'glaera', n: 'Hornhimna', l: 'Cornea', x: 'Glær gluggi sem þekur einn sjötta af yfirborðinu. Hér brotnar ljósið mest.', b: 'Gr 947; Gu 600', z: 0.46, m: 0.12, gler: 0.42, gerd: { a: '#bfe4ff', b: '#8ac0e8', tid: 2, hryf: 0.002, gljai: 1, tvihlida: true } },
   { id: 'lita', n: 'Lithimna', l: 'Iris', x: 'Litaði hringurinn. Opið í miðjunni er sjáaldrið.', b: 'Gr 947, 950', z: 0.36, m: 0.095, gerd: { a: '#5f93b8', b: '#2c5274', tid: 16, hryf: 0.03, gljai: 0.4, tvihlida: true } },
   { id: 'brarbaugur', n: 'Brárbaugur', l: 'Corpus ciliare', x: 'Vöðvi og fellingar. Vöðvinn stillir augasteininn og fellingarnar mynda augnvökvann.', b: 'Gr 950; Gu 606', z: 0.26, m: 0.085, gerd: { a: '#a8564a', b: '#5e2c2a', tid: 8, hryf: 0.02, tvihlida: true } },
   { id: 'augasteinn', n: 'Augasteinn', l: 'Lens', x: 'Glær og teygjanleg linsa sem breytir um lögun. Ský á honum kallast drer.', b: 'Gr 947', z: 0.17, m: 0.08, gler: 0.75, gerd: { a: '#ffe9b8', b: '#e0b870', tid: 2, hryf: 0.002, gljai: 1 } },
-  { id: 'hlaup', n: 'Augnhlaup', l: 'Corpus vitreum', x: 'Glært hlaup sem fyllir aftari fjóra fimmtu augans. Það endurnýjast ekki.', b: 'Gr 947, 948', z: 0.04, m: 0, gler: 0.35, gerd: { a: '#cfeaff', b: '#9cc8ea', tid: 2, hryf: 0.002, gljai: 1 } },
+  { id: 'hlaup', n: 'Augnhlaup', l: 'Corpus vitreum', x: 'Glært hlaup sem fyllir aftari fjóra fimmtu augans. Það endurnýjast ekki. Með aldrinum verður hluti þess fljótandi og það getur losnað frá sjónhimnunni. Þá sjást oft flygsur og ljósglampar. Rifni sjónhimnan um leið getur hún losnað, svo það þarf að skoða strax.', b: 'Gr 947, 948; 302', r: ['legoff08', 'ramovecchi21'], z: 0.04, m: 0, gler: 0.35, gerd: { a: '#cfeaff', b: '#9cc8ea', tid: 2, hryf: 0.002, gljai: 1 } },
   { id: 'sjona', n: 'Sjónhimna', l: 'Retina', x: 'Innsta lagið. Hér eru ljósnemarnir.', b: 'Gr 951', z: -0.13, m: -0.01, gerd: { a: '#e88a5a', b: '#c4603c', tid: 3, hryf: 0.008, gljai: 0.6, tvihlida: true } },
   { id: 'aeda', n: 'Æða', l: 'Choroidea', x: 'Miðlagið. Þétt net æða og dökkt litarefni.', b: 'Gr 950', z: -0.3, m: 0, gerd: { a: '#8a3a2c', b: '#4a1a16', tid: 9, hryf: 0.02, tvihlida: true } },
   { id: 'hvita', n: 'Hvíta', l: 'Sclera', x: 'Þétt og ógegnsæ trefjahimna sem ver augað. Vöðvarnir festast á hana.', b: 'Gr 938, 949', z: -0.48, m: 0, gerd: { a: '#d8cec4', b: '#a8907e', tid: 3, hryf: 0.006, gljai: 0.7, tvihlida: true } },

@@ -46,6 +46,7 @@ export default function Himna({ heim }: { heim: () => void }) {
     daela: (
       <><h2>Dælt á móti straumnum</h2>
         <Mal>Na⁺-K⁺ dælan vinnur eins og austursdæla á móti styrkhallanum með ATP-orku. Hún dælir þremur Na⁺ út fyrir tvær K⁺ inn, heldur Na⁺ 10–30× lægra inni og skapar neikvæða spennu inni í frumunni. <H b="Al 391, 392; Gu 53, 54" /></Mal>
+        <Mal>Dælan notar um 30% af öllu ATP í dýrafrumu eða meira. Klárist það stöðvast hún, natríum safnast fyrir inni, vatnið eltir og fruman bólgnar. <H b="Al 391; Ro 12" /></Mal>
         <Daeluskref /><Lykill a={[[L.na, 'Natríumjónir, Na⁺'], [L.k, 'Kalíumjónir, K⁺'], [L.pi, 'Fosfat']]} /></>),
     inn: (
       <><h2>Fruman drekkur</h2>

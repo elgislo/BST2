@@ -10,7 +10,7 @@ import { PARTAR, Sneid, Thrystisvid } from './Senur'
 
 type Ham = 'efni' | 'vatn' | 'thryst' | 'sneid' | 'bladra' | 'prof'
 const SPA: Record<EfniId, { rett: number; t: string; tala: string; b: string }> = {
-  vatn: { rett: 1, t: 'Allur blóðvökvinn, um 3 lítrar, fer um síuna um 60 sinnum á dag. Það verða 180 lítrar. Bugapípla nær sækir strax 65% af vatninu og Henle-lykkjan um 20%. Örlögin á restinni ráðast í safnpíplunni og um 1,5 lítrar verða að þvagi.', tala: '180 l síaðir, 178,5 l teknir upp', b: 'Gu 312, 319, 329, 330' },
+  vatn: { rett: 1, t: 'Allur blóðvökvinn, um 3 lítrar, fer um síuna um 60 sinnum á dag. Það verða 180 lítrar. Bugapípla nær sækir strax 65% af vatninu og Henle-lykkjan um 20%. Örlögin á restinni ráðast í safnpíplunni og um 1,5 lítrar verða að þvagi. Þetta virðist sóun en hraðinn borgar sig: úrgangsefnin komast fljótt út og nýrun geta leiðrétt vatn og sölt í blóðinu jafnóðum.', tala: '180 l síaðir, 178,5 l teknir upp', b: 'Gu 312, 319, 329, 330' },
   glukosi: { rett: 0, t: 'Glúkósi síast auðveldlega en er sóttur strax í bugapíplu nær. Ferjan SGLT2 tekur um 90% af honum. Ferjurnar ráða við um 375 mg á mínútu, þrefalt meira en berst venjulega. Í sykursýki getur blóðsykurinn farið yfir þau mörk og þá endar afgangurinn í þvaginu.', tala: '180 g síuð, 180 g tekin upp', b: 'Gu 323, 326, 397; RD 408' },
   protein: { rett: 0, t: 'Albúmín kæmist naumlega um götin í síunni. Það er hins vegar neikvætt hlaðið eins og síuveggurinn og hrindist frá. Sleppi prótein samt í gegn gleypa frumur í bugapíplu nær þau og brjóta í amínósýrur. Prótein í þvagi bendir því til að sían sé skemmd.', tala: 'Albúmín síast 200 sinnum verr en vatn', b: 'Gu 313, 314, 326' },
   natrium: { rett: 1, t: 'Bugapípla nær sækir um 65% af natríum, Henle-lykkjan um 25% og byrjun bugapíplu fjær um 5%. Aldósterón ræður svo hve mikið safnpíplan tekur af því litla sem er eftir. Aðeins um 0,6% enda í þvagi.', tala: '99,4% tekin upp', b: 'Gu 324, 329, 331, 337' },
@@ -20,7 +20,7 @@ const SPA: Record<EfniId, { rett: number; t: string; tala: string; b: string }> 
 }
 const SVOR = ['Nánast ekkert', 'Lítill hluti', 'Helmingur eða meira']
 const HL: Record<Hluti, { t: string; b: string }> = {
-  hnodri: { t: 'Hér byrjar þvagið. Þrýstingurinn í hnoðranum er um 60 mmHg og ýtir vatni og smáum sameindum út. Blóðfrumur og prótein verða eftir. Fráfærsluslagæðlingurinn veitir viðnám á leiðinni út og heldur þrýstingnum uppi.', b: 'Gu 312, 314, 315' },
+  hnodri: { t: 'Hér byrjar þvagið. Þrýstingurinn í hnoðranum er um 60 mmHg og ýtir vatni og smáum sameindum út. Blóðfrumur og prótein verða eftir. Fráfærsluslagæðlingurinn veitir viðnám á leiðinni út og heldur þrýstingnum uppi. Ef blóðflæðið minnkar mikið og þrýstingurinn fellur safnast vatn og úrgangsefni fyrir í líkamanum, og eftir nokkra tíma geta nýrnafrumur dáið.', b: 'Gu 312, 314, 315, 399, 400' },
   bnaer: { t: 'Fyrsti viðkomustaðurinn eftir síuna og sá afkastamesti. Um 65% af vatni og natríum fara aftur í blóðið og nær allur glúkósi og amínósýrur líka. Frumurnar seyta um leið úrgangi og sumum lyfjum út í pípluna.', b: 'Gu 326, 329, 330' },
   nidur: { t: 'Vökvinn fer nú niður í merginn, þar sem umhverfið er mjög salt. Veggurinn hleypir vatni greiðlega í gegn, svo saltið í kring dregur um 20% af síaða vatninu út.', b: 'Gu 330, 349, 350' },
   upp: { t: 'Á uppleið snýst þetta við. Veggurinn er vatnsheldur en sterki hlutinn dælir út natríum, kalíum og klóri, um 25% af því sem síaðist. Vökvinn þynnist og saltið sem fer út heldur mergnum söltum.', b: 'Gu 331, 348, 349' },

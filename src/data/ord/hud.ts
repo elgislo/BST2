@@ -17,4 +17,5 @@ export default [
   w('Blóðleysi', 'blóðleysi, blóðleysis, blóðleysið, blóðleysinu', 'Of lítið er af blóðrauða eða rauðum blóðkornum svo blóðið ber minna súrefni.', 'Gu 420; Ro 408'),
   w('Háræð', 'háræð:kv', 'Grennsta æðin. Súrefni og næring fara í gegnum örþunnan vegginn út í vefinn.', 'Gu 177'),
   w('Karótín', 'karótín:hk', 'Gulrauða litarefnið í gulrótum.', '96'),
+  w('Hitaslag', 'hitaslag, hitaslags, hitaslagi, hitaslagið, hitaslaginu', 'Líkaminn ofhitnar og ræður ekki við að kæla sig. Einkennin eru svimi, óráð og meðvitundarleysi.', 'Gu 876'),
 ]

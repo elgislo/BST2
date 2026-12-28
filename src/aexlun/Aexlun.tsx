@@ -71,7 +71,7 @@ export default function Aexlun({ heim }: { heim: () => void }) {
       const [h, x, b, r] = aevitexti(aldur), n = eggfjoldi(aldur); sena = <Aevi aldur={aldur} />; lyk += h
       blad = <><h2>{h}</h2><Mal>{x} <H b={b} r={r} /></Mal><label className="styrkur"><span>{aldur < 1 ? 'Fæðing' : `${aldur} ára`}</span><input type="range" min={0} max={55} step={1} value={aldur} onChange={(e) => setAldur(+e.target.value)} aria-label="Aldur" /></label>
         <div className="takkar">{([[0, 'Fæðing'], [12, 'Kynþroski'], [30, '30 ára'], [52, 'Tíðahvörf']] as [number, string][]).map(([a, t]) => <button key={t} type="button" aria-pressed={aldur === a} onClick={() => setAldur(a)}>{t}</button>)}</div>{n > 0 && aldur > 0 && aldur !== 12 && aldur < 51 && <Mal className="smatt">Punktarnir sýna fækkunina. Milli þekktra talna er hún áætluð.</Mal>}</>
-    } else if (i === 2) { sena = <Frjovgun lota={lota} onFasi={setFas} />; lyk += fas; blad = <><p className="talning">{fas + 1} / 5</p><h2>{FRJ[fas][0]}</h2><Mal>{FRJ[fas][1]} <H b="Gu 977, 1003" /></Mal><div className="takkar"><button type="button" className={fas === 4 ? 'adal' : ''} onClick={() => setLota(lota + 1)}>Spila aftur</button></div></> }
+    } else if (i === 2) { sena = <Frjovgun lota={lota} onFasi={setFas} />; lyk += fas; blad = <><p className="talning">{fas + 1} / 5</p><h2>{FRJ[fas][0]}</h2><Mal>{FRJ[fas][1]} <H b="Gu 977, 1003" r={FRJ[fas][2]} /></Mal><div className="takkar"><button type="button" className={fas === 4 ? 'adal' : ''} onClick={() => setLota(lota + 1)}>Spila aftur</button></div></> }
     else if (i === 3) { sena = <Klofnun st={klo} />; lyk += klo; blad = <><h2>{KLO[klo][0]}</h2><Mal>{KLO[klo][1]} <H b={KLO[klo][2]} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => (klo < 4 ? setKlo(klo + 1) : fara(4))}>{klo < 4 ? 'Skipta' : 'Áfram að blöðrustigi'}</button>{klo > 0 && <button type="button" onClick={() => setKlo(klo - 1)}>Til baka</button>}</div></> }
     else {
       sena = i === 1 ? <Egglos /> : i === 4 ? <Blodrustig /> : <Bolfesta />
@@ -81,7 +81,7 @@ export default function Aexlun({ heim }: { heim: () => void }) {
     nidri = <Strengur s={MED} i={i} fara={fara} />
     if (i === 0) {
       const v = VIKUR.find((q) => vika <= q.til) ?? VIKUR[8]; horn = HORN.vika; sena = <><Legid vika={vika} /><MedgonguNofn vika={vika} /></>; lyk += v.fra
-      blad = <><h2>Vika {vika}: {vika < 9 ? 'fósturvísir' : 'fóstur'}</h2><Mal>{v.x} <H b="573 til 575" /></Mal><label className="styrkur"><input type="range" min={4} max={38} step={1} value={vika} onChange={(e) => setVika(+e.target.value)} aria-label="Vikur frá frjóvgun" /></label>
+      blad = <><h2>Vika {vika}: {vika < 9 ? 'fósturvísir' : 'fóstur'}</h2><Mal>{v.x} <H b={v.b ?? '573 til 575'} /></Mal><label className="styrkur"><input type="range" min={4} max={38} step={1} value={vika} onChange={(e) => setVika(+e.target.value)} aria-label="Vikur frá frjóvgun" /></label>
         <div className="maelar"><div><span>Lengd í viku {v.fra} til {v.til}</span><b>{v.l}</b></div><div><span>Þyngd</span><b>{v.th}</b></div></div><Medgraf v={vika} />
         <Mal className="smatt">{vika < 13 ? 'Fyrstu mánuðina heldur hCG gulbúinu gangandi svo það myndi prógesterón og estrógen.' : 'Fylgjan hefur tekið við stærstum hluta hormónaframleiðslunnar. Prógesterón heldur leginu rólegu fram að fæðingu.'} <H b="Gu 1008, 1009" /></Mal></>
     } else if (i === 1) {

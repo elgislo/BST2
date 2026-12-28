@@ -34,13 +34,13 @@ class Legskel {
   }
 }
 /** Lengd og þyngd eftir vikum frá frjóvgun. Tafla 24.2 í bókinni, bls. 575. */
-export const VIKUR: { fra: number; til: number; l: string; th: string; x: string }[] = [
+export const VIKUR: { fra: number; til: number; l: string; th: string; x: string; b?: string }[] = [
   { fra: 1, til: 4, l: '0,35 til 0,5 cm', th: '0,02 g', x: 'Kímlögin þrjú myndast. Hjartað byrjar að slá og útlimabrumar koma í ljós.' },
   { fra: 5, til: 8, l: '0,8 til 2,3 cm', th: '1 g', x: 'Heilinn stækkar hratt. Fingur og tær myndast, halinn hverfur og hjartað fær fjögur hólf.' },
   { fra: 9, til: 12, l: '2,3 til 5,4 cm', th: '2 til 14 g', x: 'Nú heitir það fóstur. Höfuðið er um helmingur af lengdinni. Fóstrið hreyfir sig en móðirin finnur það ekki.' },
   { fra: 13, til: 16, l: '7,4 til 11,6 cm', th: '23 til 100 g', x: 'Fæturnir lengjast og andlitið fær mannlegri svip.' },
   { fra: 17, til: 20, l: '13 til 16,4 cm', th: '140 til 300 g', x: 'Fósturfita og fósturhár þekja húðina. Móðirin fer að finna hreyfingar.' },
-  { fra: 21, til: 25, l: '27 til 35 cm', th: '550 til 800 g', x: 'Við 24 vikur byrja lungun að mynda yfirborðsvirkt efni (surfactant).' },
+  { fra: 21, til: 25, l: '27 til 35 cm', th: '550 til 800 g', x: 'Við 24 vikur byrja lungun að mynda yfirborðsvirkt efni (surfactant). Það heldur lungnablöðrunum opnum eftir fæðingu. Börn sem fæðast áður en nóg er komið af því eiga erfitt með að anda.', b: '439, 453, 573 til 575; Gu 468' },
   { fra: 26, til: 29, l: '32 til 42 cm', th: '1.110 til 1.350 g', x: 'Augun opnast. Mörg börn sem fæðast nú lifa með gjörgæslu.' },
   { fra: 30, til: 34, l: '41 til 45 cm', th: '2.000 til 2.300 g', x: 'Fóstrið snýr sér á höfuð. Ljósop augans bregst við ljósi.' },
   { fra: 35, til: 38, l: '50 cm', th: '3.200 til 3.400 g', x: 'Vöxturinn hægir á sér. Eistun eru oftast komin niður í punginn.' },

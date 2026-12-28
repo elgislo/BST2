@@ -15,7 +15,7 @@ export default function Liffaerid({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn] = useState<Syn>(() => undirslod(['tott', 'log'] as const, 'tott')), [v, setV] = useState('allt')
   const L = syn === 'tott' ? TOTT : LOGIN, h = L.find((x) => x.id === v), heild = syn === 'tott' ? 'Allt augað' : 'Öll lögin', smella = (id: string) => setV(id === v ? 'allt' : id)
   const blad = <><Takkar merki="Sýn" kostir={[['tott', 'Í augntóttinni'], ['log', 'Lögin']]} gildi={syn} velja={(s) => { setSyn(s); setV('allt') }} />
-    {h ? <><h2>{h.n}</h2><p className="latina">{h.l}</p><Mal>{h.x} <H b={h.b} /></Mal></>
+    {h ? <><h2>{h.n}</h2><p className="latina">{h.l}</p><Mal>{h.x} <H b={h.b} r={h.r} /></Mal></>
       : syn === 'tott' ? <><h2>Augað breytir ljósi í boð til heilans</h2>
         <Mal>Hornhimnan og augasteinninn beina ljósinu á sjónhimnuna aftast í auganu. Þar verður það að taugaboðum sem fara með sjóntauginni til heilans. <H b="Gu 600, 609" /></Mal>
         <Mal>Augað er kúla framan til í augntóttinni. Sex vöðvar snúa því og tárin renna yfir það. <H b="Gr 932, 937, 947" /></Mal></>

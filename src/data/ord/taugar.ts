@@ -36,4 +36,5 @@ export default [
   w('Mýelínslíður', 'mýelínslíður, mýelínslíðrið, mýelínslíðri, mýelínslíðrinu, mýelínslíðurs, mýelínslíðrin, mýelínslíðrum, mýelínslíðrunum', 'Fituhjúpurinn utan um taugasíma. Hann einangrar símann svo boðið berist hraðar.', 'Gu 67, 68'),
   w('Rúmleg samlagning', 'rúmleg samlagning, rúmlegri samlagningu, rúmlegrar samlagningar', 'Mörg taugamót skjóta samtímis á ólíkum stöðum á frumunni og áhrifin leggjast saman.', 'Gu 554, 555'),
   w('Tímaleg samlagning', 'tímaleg samlagning, tímalegri samlagningu, tímalegrar samlagningar', 'Sama taugamótið skýtur oft í röð og breytingarnar leggjast hver ofan á aðra áður en þær dvína.', 'Gu 555'),
+  w('Strýknín', 'strýknín:hk', 'Eitur sem stöðvar áhrif glýsíns í mænunni svo ekkert heldur aftur af taugafrumunum.', 'Gu 557'),
 ]

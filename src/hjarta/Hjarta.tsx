@@ -91,6 +91,7 @@ function Hringurinn() {
         <div className="blodmaelir"><span>Blóð í hvoru hvolfi</span><b>{Math.round(s.ml)} mL</b><i><u style={{ width: `${(s.ml / 130) * 100}%` }} /></i></div>
       </div>
       <div className="takkar"><button type="button" className="adal" onClick={() => { klukka.stopp = !klukka.stopp; setS({ ...s, stopp: klukka.stopp }) }}>{s.stopp ? 'Spila' : 'Stöðva'}</button></div>
+      <Mal className="smatt">Í gáttatifi hætta gáttirnar að slá í takt. Hjartað dælir þá 20 til 30% minna, sem fólk þolir oft lengi, en blóðið stendur kyrrt í gáttunum og getur storknað þar. <H b="Gu 105, 152; Ro 86, 87" /></Mal>
       <Mal className="smatt">Dragðu eftir línuritinu neðst til að fara fram og til baka í slaginu. Rúmmálið milli mældra gilda bókarinnar er teiknað.</Mal>
     </>
   )

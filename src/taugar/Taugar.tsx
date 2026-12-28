@@ -33,7 +33,7 @@ const EFNI: Efni[] = [
   { n: 'Asetýlkólín', litur: '#ff8ab8', ahrif: 1, br: 'ensim', x: 'Ræsir beinagrindarvöðva og allar fyrirhnoðafrumur dultaugakerfisins, en hægir á hjartanu. Ensímið asetýlkólínesterasi brýtur það hratt niður í bilinu.', b: 'Gu 551, 732; Me 217, 218' },
   { n: 'Glútamat', litur: '#ff7a4a', ahrif: 1, br: 'upptaka', x: 'Aðalörvandi boðefni miðtaugakerfisins. Knýr hröð taugaboð um AMPA- og NMDA-viðtaka og gegnir lykilhlutverki í námi og minni.', b: 'Gu 551; Me 236, 250' },
   { n: 'GABA', litur: '#6fb8ff', ahrif: -1, br: 'upptaka', x: 'Helsta hamlandi boðefni heilans; opnar Cl⁻-göng og ofskautar frumuna. Róandi lyf eins og díazepam auka hamlandi áhrif GABA.', b: 'Gu 551; Me 89, 254' },
-  { n: 'Glýsín', litur: '#8fe0e8', ahrif: -1, br: 'upptaka', x: 'Hamlandi amínósýruboðefni sem verkar einkum í taugamótum mænunnar.', b: 'Gu 551; Me 86' },
+  { n: 'Glýsín', litur: '#8fe0e8', ahrif: -1, br: 'upptaka', x: 'Hamlandi amínósýruboðefni sem verkar einkum í taugamótum mænunnar. Það heldur aftur af taugafrumunum þar. Eitrið strýknín lokar fyrir áhrifin, og þá senda frumurnar boð án afláts og vöðvarnir fá mikla krampa.', b: 'Gu 551, 557; Me 86' },
   { n: 'Noradrenalín', litur: '#ffd24a', ahrif: 0, br: 'upptaka', x: 'Eykur vöku og árvekni frá locus coeruleus í brú, og er aðalboðefni eftirhnoðafrumna driftaugakerfisins við líffæri.', b: 'Gu 551, 731; Me 68, 72' },
   { n: 'Dópamín', litur: '#c98cff', ahrif: 0, br: 'upptaka', x: 'Lykilboðefni í umbunarbrautum og hvatningu (VTA) og í stjórn hreyfinga frá sortukjarna til djúpkjarna.', b: 'Gu 551; Me 74, 172', lyf: ['Gefa kókaín', 'Kókaín lokar endurupptökuferjum fyrir dópamín (auk noradrenalíns og serótóníns). Boðefnið situr þá lengur í bilinu og eykur örvun í umbunarbrautum.', 'Me 165, 395, 396'] },
   { n: 'Serótónín', litur: '#7fe0a0', ahrif: 0, br: 'upptaka', x: 'Kemur frá saumkjörnum í heilastofni og tengist svefni, skapi, verkjastjórnun og tilfinningajafnvægi.', b: 'Gu 551, 722; Me 72, 73', lyf: ['Gefa SSRI-lyf', 'SSRI-lyf eins og flúoxetín hindra endurupptöku serótóníns svo meira verður eftir í taugamótabilinu. Þau eru notuð við þunglyndi.', 'Me 29, 613'] },
@@ -96,6 +96,7 @@ export default function Taugar({ heim }: { heim: () => void }) {
     <><p className="talning">Dragðu ritið. {V > 0 ? '+' : '−'}{Math.abs(V)} mV</p><h2 style={{ color: F.c === '#a98e8a' ? undefined : F.c }}>{F.h}</h2><Mal className="meginmal lagmark">{F.t} <H b={F.b} /></Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => setSpila(!spila)}>{spila ? 'Stöðva' : 'Spila'}</button><button type="button" aria-pressed={dey} onClick={() => { setDey(!dey); HI.t = HI_BIL[0]; setSpila(true) }}>Staðdeyfing</button></div>
       <ul className="lykill"><li><i style={{ background: LJ.na }} />Natríum, Na⁺</li><li><i style={{ background: LJ.k }} />Kalíum, K⁺</li></ul>
+      {!dey && <Mal className="smatt">Strax eftir boðið eru Na⁺-göngin óvirk í örstutta stund. Þetta hlé heitir torleiðnitími. Þess vegna fer boðið aðeins áfram eftir símanum en snýr ekki við, og fruman getur ekki sent boð örar en hléið leyfir. <H b="Gu 69, 70; Al 409" /></Mal>}
       </>
   )
   const E = EFNI[e], sk = tmSkref(TM.t), S = skref(E, hindrad)

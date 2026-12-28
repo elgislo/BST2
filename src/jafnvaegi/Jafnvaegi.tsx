@@ -56,6 +56,8 @@ export default function Jafnvaegi({ heim }: { heim: () => void }) {
       <Ferill nafn="pH" saga={() => SY.saga} as={[7, 7.8]} bil={[7.35, 7.45]} />
       <p className={`domur ${ph >= 7.35 && ph <= 7.45 ? 'rett' : 'rangt'}`}>{s === 'halda' && SY.sprakk ? 'Öndunarstöðin tók völdin og þú andaðir.' : st}</p>
       <div className="takkar">{(s === 'hlaup' || s === 'uppkost' || s === 'keton') && <button type="button" aria-pressed={lungu} onClick={() => setLungu(!lungu)}>Lungun svara</button>}{(s === 'uppkost' || s === 'keton') && <button type="button" aria-pressed={nyru} onClick={() => setNyru(!nyru)}>Nýrun svara</button>}{s !== 'edl' && <button type="button" className="adal" onClick={() => nullaSyra(s)}>Aftur</button>}</div>
+      {(s === 'halda' || s === 'hlaup' || s === 'keton') && <Mal className="smatt">Súrt umhverfi dregur úr virkni örvandi viðtaka og jónaganga á taugafrumum. Fari pH niður fyrir 7,0 fellur fólk yfirleitt í dá. <H b="Gu 557" r={['ziemann08']} /></Mal>}
+      {(s === 'ofondun' || s === 'uppkost') && <Mal className="smatt">Í lýtingu binst meira af kalsíum próteinum í blóðinu og minna er laust. Þá hleypa taugarnar natríum of auðveldlega inn, senda boð af minnsta tilefni og vöðvarnir geta krampað. <H b="Gu 367, 956" /></Mal>}
       {s === 'edl' && <Mal className="smatt">Veldu röskun hér fyrir neðan. Þetta er einfölduð hermun og tíminn er þjappaður.</Mal>}</>
   } else if (ham === 'ef') {
     const E = EF[e], S = E.s[k]

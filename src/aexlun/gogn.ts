@@ -3,7 +3,7 @@ import type { Vorn } from './Liffaeri'
 
 export interface T { t: string; h: string; x: string; b: string; r?: string[] }
 export const SAD: T[] = [
-  { t: 'Eista', h: 'Hér byrjar ferðin', x: 'Í sáðpíplum eistnanna myndast allt að um 120 milljónir sáðfrumna á dag. Pungurinn heldur þeim nokkrum gráðum svalari en kviðarholinu, sem er nauðsynlegt fyrir eðlilega sáðfrumumyndun.', b: 'Gu 973, 975, 978; Gr 472' },
+  { t: 'Eista', h: 'Hér byrjar ferðin', x: 'Í sáðpíplum eistnanna myndast allt að um 120 milljónir sáðfrumna á dag. Pungurinn heldur þeim nokkrum gráðum svalari en kviðarholinu, því í of miklum hita eyðileggjast flestar frumur sáðpíplanna. Gangi eista ekki niður í punginn og sé ekkert gert rýrnar það, hætta á krabbameini eykst og fólk getur orðið ófrjótt.', b: 'Gu 973, 975, 977, 978; Gr 472; Ro 658' },
   { t: 'Sáðpípla', h: 'Hver stýrir hverju?', x: '', b: '' },
   { t: 'Eistnalyppa', h: 'Lært að synda', x: 'Um sex metra löng, hlykkjótt pípa þar sem sáðfrumurnar geymast og þroskast þar til þær verða hreyfanlegar og geta frjóvgað egg.', b: 'Gu 975, 976; Gr 471' },
   { t: 'Sáðrás', h: 'Upp í kviðinn', x: 'Sáðrásin liggur upp úr pungnum inn í grindarholið, aftan við þvagblöðruna, og sameinast gangi sáðblöðrunnar í sáðfallsrás.', b: 'Gr 472, 473' },
@@ -43,12 +43,12 @@ export const EGG: T[] = [
   { t: 'Blöðrustig', h: 'Kímblaðran kemur í legið', x: 'Á ferðinni niður eggjaleiðarann skiptir okfruman sér nokkrum sinnum og verður að kímblöðru (blastocyst) sem nærist af legseyti.', b: 'Gu 1004; 567, 568' },
   { t: 'Bólfesta', h: 'Um viku eftir egglos', x: 'Næringarhýði kímblöðrunnar (trophoblast) grefur sig inn í prógesterónþykka legslímuna, nærir fósturvísinn og losar hCG sem heldur gulbúinu á lífi.', b: 'Gu 1004, 1005, 1008' },
 ]
-export const FRJ: [string, string][] = [
+export const FRJ: [string, string, string[]?][] = [
   ['Síðasti spölurinn', 'Í kvenlíffærunum losnar kólesteról úr himnu sáðfrumunnar og hún verður virk og tilbúin að opna höfuðhettuna (capacitation).'],
   ['Í gegnum kragann', 'Granulósufrumur (kraginn) umlykja eggið enn við egglos. Sáðfruman þarf að brjótast gegnum þær að glærhjúpnum.'],
   ['Ensím opna leið', 'Akrósóm-hettan á höfði sáðfrumunnar losar hýalúrónídasa og próteinkljúfandi ensím sem melta leið gegnum kragann og glærhjúpinn.'],
   ['Eggið lokast', 'Þegar fyrsta sáðfruman nær inn lokast eggið fyrir öðrum, klárar meiósu II og losar aðra skautfrumuna.'],
-  ['Okfruma', 'Kjarnarnir renna saman. Hvor kom með 23 litninga og nýja fruman hefur aftur 46.'],
+  ['Okfruma', 'Kjarnarnir renna saman. Hvor kom með 23 litninga og nýja fruman hefur aftur 46. Þess vegna lokast eggið strax: með tveimur sáðfrumum yrðu litningarnir 69 og þungunin endaði yfirleitt með fósturláti.', ['cheeseman16', 'zaragoza00']],
 ]
 export const KLO: [string, string, string][] = [
   ['Okfruma', 'Frjóvgað egg er ein tvílitna fruma með 46 litninga.', 'Al 180, 647; Gu 1003'],
