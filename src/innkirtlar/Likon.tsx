@@ -2,16 +2,40 @@ import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { Aed, Hluti, ror } from '../lifur/efni'
+import { Aed, Hluti, MJO, ror } from '../lifur/efni'
 import { useMjukt, useNet, type P3 } from '../sjukdomar/Senur'
+import type { Horn } from '../svid/Leiksvid'
+import { Nofn } from '../svid/Nofn'
 import type { Vefjagerd } from '../svid/vefur'
-import { EFRI, HALSAED, HETTA, LIT, NEDRI, NYRA, RADDTAUG, SKJALD } from './hlutar'
+import { EFRI, HALS, HALSAED, HETTA, KVIDUR, LIT, NEDRI, NYRA, RADDTAUG, SKJALD } from './hlutar'
 
-export { MJO } from '../lifur/efni'
+export { MJO }
 export type Val = { valid?: string; onVelja?: (id: string) => void }
 /** Líkönin eru í hnitum líkamans, þar sem 1 eining er um 10 cm. Hér eru þau stækkuð svo ljós og myndavél passi. */
 export const K = 14
 const badum = (l: P3[][], r: number, n = 50) => mergeGeometries(l.flatMap((p, i) => [1, -1].map((s) => ror(p.map(([x, y, z]) => [x * s, y, z]), i ? r * 0.72 : r, n, 12))))!
+/** Sýnirnar þrjár. Notaðar í kynningunni og í nafnaleiknum. */
+export type Syn = 'hals' | 'aftan' | 'kvidur'
+export const HORN: Record<Syn, Horn> = {
+  hals: { fra: MJO ? [-6, 3, 36] : [-10, 3, 35], a: [0, MJO ? -3 : -0.6, 1] },
+  aftan: { fra: MJO ? [10, 2, -50] : [12, 2, -35], a: [0, MJO ? 1 : -0.6, 0] },
+  kvidur: { fra: MJO ? [-3, 5, 60] : [-5, 5, 54], a: [0, MJO ? -4 : -1.5, 1] },
+}
+export const LISTAR = { hals: HALS, aftan: HALS, kvidur: KVIDUR }
+/** Staðir nafnanna þegar horft er aftan frá. */
+const AFTAN: Record<string, P3> = { skjaldkirtill: [-0.23, 5.3, 0.02], barki: [0.095, 4.78, 0.0], barkakyli: [0, 5.6, 0.06], efri: [-0.23, 5.79, 0.16], raddtaug: [-0.115, 5.05, -0.02], velinda: [-0.03, 4.85, -0.13] }
+/** Sjást ekki framan frá. Í kynningunni fá þau þar bara nafn þegar þau eru valin og í nafnaleiknum snýst hálsinn svo þau sjáist. */
+export const FALID = ['kalkkirtlar', 'velinda']
+/** Nöfn á hlutunum. Með `spurt` sést aðeins hlutinn sem spurt er um, með spurningarmerki þar til búið er að svara.
+ * `aftan` segir hvort horft er á bakhliðina. Í nafnaleiknum snýst líkanið og þá verður Nafnasyn að vera inni í hópnum sem snýst. */
+export function Nafnasyn({ syn, valid, onSmell, spurt, aftan = syn === 'aftan' }: { syn: Syn; valid: string; onSmell?: (id: string) => void; spurt?: 'nafn' | 'svar'; aftan?: boolean }) {
+  const ym = syn === 'kvidur' ? 2.05 : 5.25, f = aftan ? -1 : 1, adeins = MJO || !!spurt
+  const listi = LISTAR[syn].filter((x) => x.id === valid || (!adeins && !(syn === 'hals' && FALID.includes(x.id)))).map((x) => {
+    const q = (aftan && AFTAN[x.id]) || x.p
+    return { id: x.id, p: [q[0] * K, (q[1] - ym) * K, q[2] * K] as P3, texti: spurt === 'nafn' ? '?' : x.n, hlid: aftan && (x.id === 'barki' || x.id === 'velinda') ? -x.hl * f : x.hl * f, bent: x.id === valid }
+  })
+  return <Nofn key={`${syn}${aftan}`} listi={listi} onSmell={onSmell ?? (() => {})} jadar={44} />
+}
 export const saekja = ({ valid, onVelja }: Val) => (id: string) => ({ valid: valid === id, onVelja: onVelja && (() => onVelja(id)) })
 const BRJOSK: Vefjagerd = { a: LIT.brjosk, b: '#8a9aa8', tid: 12, hryf: 0.001, gljai: 0.5 }, VEL: Vefjagerd = { a: '#b86a5c', b: '#7c3a34', tid: 12, hryf: 0.002, gljai: 0.4 }
 /** Hálsinn: skjaldkirtill, kalkkirtlar, barkakýli, barki, vélinda, slagæðar og taugarnar að raddböndunum. */

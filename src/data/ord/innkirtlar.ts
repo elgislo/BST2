@@ -16,5 +16,6 @@ export default [
   w('Pregnenólón', 'pregnenólón:hk', 'Fyrsta efnið sem verður til úr kólesteróli þegar steri er smíðaður.', 'Gu 922'),
   w('DHEA', 'DHEA', 'Veikt andrógen úr nýrnahettuberki.', 'Gu 921, 922'),
   w('Addisonian crisis', 'addisonian crisis', 'Bráðaástand þegar líkaminn lendir í álagi en nýrnahetturnar geta ekki aukið kortisól. Blóðþrýstingur og blóðsykur falla.', 'Gu 935'),
+  w('Cricothyroid', 'cricothyroid', 'Vöðvi í barkakýlinu sem lengir raddböndin og strekkir á þeim. Raddbandataugin stýrir honum ekki, það gerir önnur grein flökkutaugarinnar.', 'Gr 1062'),
   w('PNMT', 'PNMT', 'Ensím sem breytir noradrenalíni í adrenalín með því að setja á það metýlhóp.', 'RD 200'),
 ]

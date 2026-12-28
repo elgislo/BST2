@@ -1,36 +1,42 @@
-import { Suspense, useState } from 'react'
+import { Suspense, useState, type ReactNode } from 'react'
 import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
 import { Takkar, undirslod, type Rammi } from '../lifur/efni'
 import '../lifur/lifur.css'
-import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
-import { useNafnaleikur } from '../svid/Nafnaleikur'
-import { Nofn } from '../svid/Nofn'
-import { HALS, KVIDUR } from './hlutar'
-import { Hals, K, Kvidur, MJO } from './Likon'
+import { Leiksvid, Strigi } from '../svid/Leiksvid'
+import { Hals, HORN, Kvidur, LISTAR, MJO, Nafnasyn, type Syn } from './Likon'
 
-type Syn = 'hals' | 'aftan' | 'kvidur'
-const HORN: Record<Syn, Horn> = {
-  hals: { fra: MJO ? [-6, 3, 36] : [-9, 3, 30], a: [0, MJO ? -3 : -0.6, 1] },
-  aftan: { fra: MJO ? [9, 2, -34] : [11, 2, -29], a: [0, MJO ? -3 : -0.6, 0] },
-  kvidur: { fra: MJO ? [-3, 5, 48] : [-5, 5, 46], a: [0, MJO ? -4 : 0, 1] },
+/** Heildarmynd hverrar sýnar: fyrirsögn, texti, takkinn til baka og smátt letur. */
+const HEILD: Record<Syn, { h: string; allt: string; texti: ReactNode; smatt?: ReactNode }> = {
+  hals: { h: 'Skjaldkirtillinn stillir hraðann á efnaskiptum líkamans', allt: 'Allur hálsinn', texti: <>
+    <Mal>Innkirtill er kirtill sem losar hormón beint í blóðið og þaðan berast þau til frumna annars staðar í líkamanum. Skjaldkirtillinn býr til T3 og T4 sem auka hraða efnaskipta í næstum öllum frumum. <H b="Gu 881, 907" /></Mal>
+    <Mal>Skjaldkirtillinn liggur framan á hálsinum, rétt neðan við barkakýlið. Hlutarnir tveir eru sitt hvorum megin við barkann og brú tengir þá. <H b="Gu 907; Gr 1017, 1018" /></Mal></>,
+  smatt: <>Á hverri mínútu streymir um fimm sinnum þyngd kirtilsins af blóði í gegnum hann. <H b="Gu 907" /></> },
+  aftan: { h: 'Kalkkirtlarnir halda kalsíum í blóði stöðugu', allt: 'Allur hálsinn', texti: <>
+    <Mal>Þegar kalsíum í blóði lækkar losa kalkkirtlarnir hormónið PTH. Það losar kalsíum úr beinunum og lætur nýrun halda í það. <H b="Gu 962, 965" /></Mal>
+    <Mal>Kalkkirtlarnir eru oftast fjórir, litlir og gulleitir, og sitja aftan á skjaldkirtlinum. <H b="Gu 962; Gr 1020" /></Mal></> },
+  kvidur: { h: 'Nýrnahetturnar búa til kortisól, aldósterón og adrenalín', allt: 'Báðar nýrnahetturnar', texti: <>
+    <Mal>Börkurinn, ytra lagið, býr til kortisól, sem hækkar blóðsykur, og aldósterón, sem stýrir söltum eins og natríum og kalíum. Mergurinn í miðjunni losar adrenalín og noradrenalín þegar driftaugar örva hann. <H b="Gu 921" /></Mal>
+    <Mal>Nýrnahetturnar eru tvær og sitja ofan á efri enda nýrnanna. Hvor um sig vegur um 4 g. <H b="Gu 921; Gr 386" /></Mal></>,
+  smatt: 'Lifur, magi og bris liggja framan við nýrnahetturnar og eru tekin burt hér.' },
 }
-/** Staðir nafnanna þegar horft er aftan frá. */
-const AFTAN: Record<string, [number, number, number]> = { skjaldkirtill: [-0.23, 5.3, 0.02], barki: [0.095, 4.78, 0.0], barkakyli: [0, 5.6, 0.06], efri: [-0.23, 5.79, 0.16], raddtaug: [-0.115, 5.05, -0.02], velinda: [-0.03, 4.85, -0.13] }
-/** Sjást ekki framan frá og fá þar bara nafn þegar þau eru valin. */
-const FALID = ['kalkkirtlar', 'velinda']
+const SYNIR = ['hals', 'aftan', 'kvidur'] as const
+/** Slóðin er #/innkirtlar/liffaerin/<sýn>/<hluti>. Hálsinn án hluta opnast á skjaldkirtlinum, aðrar sýnir í heild. */
+const fyrstiHluti = (s: Syn) => { const [, , , sl, h] = location.hash.split('/'); return LISTAR[s].some((x) => x.id === h) ? h : sl === 'hals' && !h ? 'skjaldkirtill' : 'allt' }
+
+/** Kynningin: hvað innkirtlarnir í hálsinum og við nýrun gera og hvar þeir eru. Smellur á hluta segir hvað hann gerir. */
 export default function Liffaerin({ ramma }: { ramma: Rammi }) {
-  const [syn, setSyn] = useState<Syn>(() => undirslod(['hals', 'aftan', 'kvidur'] as const, 'hals')), [v0, setV] = useState(() => undirslod(HALS.map((x) => x.id), 'skjaldkirtill', 4))
-  const LISTI = syn === 'kvidur' ? KVIDUR : HALS, v = LISTI.some((x) => x.id === v0) ? v0 : LISTI[0].id, nl = useNafnaleikur(LISTI.map(({ id, n, x, b }) => ({ id, n, x, b })))
-  const valid = nl.virkt ? nl.lyst ?? '' : v, smella = (id: string) => (nl.virkt ? nl.smella(id) : setV(id)), h = LISTI.find((x) => x.id === v)!, ym = syn === 'kvidur' ? 2.05 : 5.25, f = syn === 'aftan' ? -1 : 1
-  const nofn = LISTI.map((x) => ({ x, q: (syn === 'aftan' && AFTAN[x.id]) || x.p })).map(({ x, q }) => ({ id: x.id, p: [q[0] * K, (q[1] - ym) * K, q[2] * K] as [number, number, number], texti: x.n, hlid: syn === 'aftan' && (x.id === 'barki' || x.id === 'velinda') ? -x.hl * f : x.hl * f, bent: x.id === valid }))
-  const blad = nl.virkt ? nl.blad : <><Takkar merki="Sýn" kostir={[['hals', 'Hálsinn'], ['aftan', 'Aftan frá'], ['kvidur', 'Nýrnahetturnar']]} gildi={syn} velja={setSyn} /><h2>{h.n}</h2><p className="latina">{h.l}</p><Mal>{h.x} <H b={h.b} r={h.r} /></Mal>
-    <div className="takkar"><button type="button" className="adal" onClick={nl.byrja}>Nafnaleikur</button></div>
-    <Mal className="smatt">{syn === 'kvidur' ? 'Lifur, magi og bris liggja framan við nýrnahetturnar og eru tekin burt hér.' : <>Á hverri mínútu streymir um fimm sinnum þyngd kirtilsins af blóði í gegnum hann. <H b="Gu 907" /></>}</Mal></>
-  return <Leiksvid {...ramma} lykill={`${syn}${valid}${nl.lykill}`} blad={blad}>
+  const [syn, setSyn] = useState<Syn>(() => undirslod(SYNIR, 'hals')), [v, setV] = useState(() => fyrstiHluti(undirslod(SYNIR, 'hals')))
+  const L = LISTAR[syn], h = L.find((x) => x.id === v), Y = HEILD[syn], smella = (id: string) => setV(id === v ? 'allt' : id)
+  const blad = <><Takkar merki="Sýn" kostir={[['hals', 'Hálsinn'], ['aftan', 'Aftan frá'], ['kvidur', 'Nýrnahetturnar']]} gildi={syn} velja={(s) => { setSyn(s); setV('allt') }} />
+    {h ? <><h2>{h.n}</h2><p className="latina">{h.l}</p><Mal>{h.x} <H b={h.b} r={h.r} /></Mal></> : <><h2>{Y.h}</h2>{Y.texti}</>}
+    {MJO ? <Takkar merki="Hlutar" kostir={[['allt', Y.allt], ...L.map((x) => [x.id, x.n] as [string, string])]} gildi={v} velja={setV} />
+      : h && <div className="takkar"><button type="button" onClick={() => setV('allt')}>{Y.allt}</button></div>}
+    {!h && <Mal className="smatt">Smelltu á hluta til að sjá hvað hann gerir.{Y.smatt && <> {Y.smatt}</>}</Mal>}</>
+  return <Leiksvid {...ramma} lykill={`${syn}${v}`} blad={blad}>
     <Strigi key={syn === 'kvidur' ? 'k' : 'h'} horn={HORN[syn]} hlidrun={0.12} min={6} max={90} ljomi={0.2} lysing={syn === 'kvidur' ? 'Nýrnahettur ofan á nýrum ásamt ósæð og holæð' : 'Skjaldkirtill framan á barkanum'}><Suspense fallback={null}>
-      {syn === 'kvidur' ? <Kvidur valid={valid} onVelja={smella} /> : <Hals valid={valid} onVelja={smella} />}
-      {!nl.virkt && <Nofn key={syn} listi={nofn.filter((x) => x.bent || (!MJO && !(syn === 'hals' && FALID.includes(x.id))))} onSmell={setV} jadar={44} />}
+      {syn === 'kvidur' ? <Kvidur valid={v} onVelja={smella} /> : <Hals valid={v} onVelja={smella} />}
+      <Nafnasyn syn={syn} valid={v} onSmell={smella} />
     </Suspense></Strigi>
   </Leiksvid>
 }
