@@ -46,7 +46,7 @@ function tifTF(dt: number) {
   F.bod = F.bod.filter((b) => b.s < 90); F.ts += dt
   if (F.ts > 0.022) { F.ts = 0; F.saga.push(F.V); if (F.saga.length > 520) F.saga.shift() }
 }
-const simi = (x: number, v = new THREE.Vector3()) => v.set(x, 0.35 * Math.sin(x * 0.45), -0.25 * Math.sin(x * 0.3))
+export const simi = (x: number, v = new THREE.Vector3()) => v.set(x, 0.35 * Math.sin(x * 0.45), -0.25 * Math.sin(x * 0.3))
 const uT = { bod: { value: [0, 0, 0, 0].map(() => new THREE.Vector2(-99, 0)) }, stadb: { value: new THREE.Vector4(0, 0, 0, 0) }, oro: { value: 0 }, blossi: { value: 0 }, heilt: { value: new Array(7).fill(1) as number[] }, stokk: { value: 1 } }
 const AREITI: P3 = [-2.35, 2.1, -0.2]
 

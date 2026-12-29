@@ -6,12 +6,25 @@ import { Prof } from '../svid/Prof'
 import { MJO } from '../lifur/efni'
 import { stokkva } from '../svid/leid'
 import { SPURN } from './spurn'
-import { HI, HI_BIL, hiFasi, hiV, Himnubutur, LJ, nullTF, orva, Spennurit, Taugafruma, Taugamot, TF, Timarit, TM, tmSkref, type Brottnam, type Slidur } from './Senur'
+import { useKynning, type Hluti } from '../liffaerin/Kynning'
+import { Merki } from '../svid/Merki'
+import { tifa } from '../svid/hradi'
+import { HI, HI_BIL, hiFasi, hiV, Himnubutur, LJ, HNUTAR, nullTF, orva, simi, Spennurit, Taugafruma, Taugamot, TF, Timarit, TM, tmSkref, type Brottnam, type Slidur } from './Senur'
 import { Samsena } from './Samsena'
 import { Trodsena, TRODNOFN, TRODSTADIR, type Trod } from './Trodsena'
 import { ferill, hamark, kviknar, HVILD, THROSK, type Lysing } from './samlagning'
 
-type Ham = 'bod' | 'himna' | 'mot' | 'saman' | 'trod' | 'prof'
+type Ham = 'heild' | 'bod' | 'himna' | 'mot' | 'saman' | 'trod' | 'prof'
+/** Kynningin fremst: hlutar frumunnar í þeirri röð sem boðið fer um þá. */
+const vidSima = (x: number, dy: number): [number, number, number] => { const p = simi(x); return [p.x, p.y + dy, p.z] }
+const KYN: Hluti[] = [
+  { id: 'griplur', n: 'Griplur', la: 'Dendrita', x: 'Taka við boðum frá öðrum frumum. Þær greinast eins og tré, og því komast þúsundir taugamóta fyrir á einni frumu.', b: 'Me 48, 49; Gu 543', p: [2.3, 3.3, 0], hl: 70 },
+  { id: 'bolur', n: 'Frumubolur', la: 'Soma', x: 'Geymir kjarnann og heldur frumunni gangandi. Boðin úr griplunum berast hingað.', b: 'Me 48, 49', p: [-0.5, -0.1, 1] },
+  { id: 'holl', n: 'Símahóll', x: 'Hér ræðst hvort boðið fer af stað. Örvandi og hamlandi boð leggjast saman, og nái summan þröskuldi kviknar boðspenna. Nái hún honum ekki gerist ekkert.', b: 'Me 50, 58, 61', p: vidSima(1.9, -0.95) },
+  { id: 'myelin', n: 'Mýelínslíður', x: 'Einangrar símann, svo boðið stekkur 5 til 50 sinnum hraðar en í berum síma. Skemmist slíðrið, eins og í MS, hægir á boðunum eða þau stöðvast.', b: 'Gu 68; Me 50, 51', p: vidSima(5.4, -0.8) },
+  { id: 'hnutur', n: 'Raníver-hnútur', x: 'Bil á milli slíðra. Jónir komast aðeins í gegnum himnuna hér, svo boðið kviknar upp á nýtt við hvern hnút og dofnar ekki á leiðinni.', b: 'Gu 68', p: vidSima(HNUTAR[4], 0.85) },
+  { id: 'endar', n: 'Símaendar', x: 'Hingað kemur boðið og hér losnar boðefni. Það berst yfir á næstu frumu, sem getur verið taugafruma, vöðvi eða kirtill.', b: 'Me 50; Gu 543, 548', p: [15, 1.9, -1] },
+]
 const ATVIK: Record<typeof TF.atvik, { h: string; t: string; b: string }> = {
   '': { h: 'Fáðu frumuna til að senda boð', t: 'Stilltu styrk áreitisins og örvaðu griplurnar. Staðbundin afskautun leggst saman við símahólinn og þarf að lyfta spennunni úr −70 mV upp í þröskuld.', b: 'Me 60, 61; Gu 62' },
   veikt: { h: 'Of veikt', t: 'Staðbundna afskautunin náði ekki þröskuldi. Hún dofnar hratt á leið sinni og spennustýrðu göngin opnast ekki.', b: 'Me 61, 63; Gu 69' },
@@ -76,12 +89,15 @@ const BO: Horn = { fra: [-5.5, 5, 23], a: [5, -0.2, 0] }, TR: Horn = { fra: [0, 
 const sek = (x: number) => x.toFixed(1).replace('.', ',')
 
 export default function Taugar({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('bod'), [mv, setMv] = useState(8), [slidur, setSlidur] = useState<Slidur>('heilt'), [, tik] = useState(0)
+  const [ham, setHam] = useState<Ham>('heild'), [mv, setMv] = useState(8), [slidur, setSlidur] = useState<Slidur>('heilt'), [, tik] = useState(0)
   const [spila, setSpila] = useState(true), [dey, setDey] = useState(false), [e, setE] = useState(0), [k, setK] = useState(1), [hindrad, setHindrad] = useState(false)
   const [trod, setTrod] = useState<Trod>('stjarna')
   const [orvandi, setOrvandi] = useState(8), [hamlandi, setHamlandi] = useState(0), [lotur, setLotur] = useState(1), [bil, setBil] = useState(6), [skot, setSkot] = useState(1)
   useEffect(() => { nullTF(); const id = setInterval(() => tik((n) => n + 1), 100); return () => clearInterval(id) }, [ham])
   useEffect(() => { HI.t = HI_BIL[0] }, [ham])
+  // Í kynningunni fer boð af stað öðru hverju, svo leiðin sjáist.
+  useEffect(() => { if (ham !== 'heild') return; orva(24); const h = tifa(() => orva(24), 7000); return () => { h(); TF.ferd = { heilt: 0, ekkert: 0 } } }, [ham])
+  const kyn = useKynning(KYN, { n: 'Taugafruman ber boð á milli staða', texti: <><Mal>Hún tekur við boðum frá öðrum frumum og sendir þau áfram eftir símanum ef þau eru nógu sterk. Þannig fréttir heilinn af því sem þú snertir, og þannig segir hann vöðva að dragast saman. <H b="Gu 543; Me 48, 50" /></Mal><Mal>Í miðtaugakerfinu eru yfir 100 milljarðar taugafrumna. Boðið fer bara í eina átt um taugamótin, svo það ratar á réttan stað. <H b="Gu 543" /></Mal></>, smatt: 'Fylgdu ljósinu frá griplum að símaendum, eða smelltu á hluta til að sjá hvað hann gerir.' })
   const A = ATVIK[TF.atvik]
   const bBlad = (
     <><h2>{A.h}</h2><Mal className="meginmal lagmark">{A.t} <H b={A.b} /></Mal>
@@ -137,15 +153,15 @@ export default function Taugar({ heim }: { heim: () => void }) {
       <Mal className="smatt">Formin eru teiknuð eftir lýsingum og eru skýringarmynd, ekki mæling. Taugatróðið leiðir ekki boð sjálft en án þess kæmust boðin hvorki hratt né örugglega á leiðarenda. <H b="Me 55" /></Mal>
       <div className="takkar"><button type="button" onClick={() => stokkva('/heili')}>Sjá taugakerfið í heild</button></div></>
   )
-  const blad = ham === 'bod' ? bBlad : ham === 'himna' ? hBlad : ham === 'mot' ? mBlad : ham === 'saman' ? sBlad : ham === 'trod' ? tBlad : <Prof spurningar={SPURN} />
+  const blad = ham === 'heild' ? kyn.blad : ham === 'bod' ? bBlad : ham === 'himna' ? hBlad : ham === 'mot' ? mBlad : ham === 'saman' ? sBlad : ham === 'trod' ? tBlad : <Prof spurningar={SPURN} />
   return (
-    <Leiksvid titill="Taugafruman" heim={heim} ham={ham} hamir={[['bod', 'Sendu boð'], ['himna', 'Boðspennan'], ['mot', 'Taugamótin'], ['saman', 'Samlagning'], ['trod', 'Taugatróðið'], ['prof', 'Prófa mig']]} onHam={setHam} lykill={ham} blad={blad}
+    <Leiksvid titill="Taugafruman" heim={heim} ham={ham} hamir={[['heild', 'Taugafruman'], ['bod', 'Sendu boð'], ['himna', 'Boðspennan'], ['mot', 'Taugamótin'], ['saman', 'Samlagning'], ['trod', 'Taugatróðið'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); kyn.nulla() }} lykill={ham === 'heild' ? kyn.lykill : ham} blad={blad}
       nidri={ham === 'bod' ? <Spennurit key="a" saga={() => TF.saga} V={() => TF.V} /> : ham === 'himna' ? <Timarit deyfing={dey} onDrag={() => { if (spila) setSpila(false) }} /> : ham === 'mot' ? <Spennurit key="b" saga={() => TM.saga} V={() => TM.V} nafn="Himnuspenna eftirmótafrumu" /> : undefined}>
       {ham === 'trod' ? <Strigi key="g" horn={trHorn} hlidrun={0.12} ljomi={0.35} max={40} lysing="Taugafruma og stoðfrumurnar fjórar í kringum hana"><Trodsena valid={trod} /></Strigi>
         : ham === 'saman' ? <Strigi key="s" horn={SA} hlidrun={0.12} ljomi={0.35} max={30} lysing="Frumubolur með mótum á griplunum og síma niður úr símahólnum"><Samsena l={L} keyrsla={skot} /></Strigi>
         : ham === 'himna' ? <Strigi key="h" horn={HM} hlidrun={0.12} ljomi={0.35} lysing="Sneið úr himnu símans með natríum- og kalíumgöngum"><Himnubutur keyrsla={spila} deyfing={dey} /></Strigi>
         : ham === 'mot' ? <Strigi key="m" horn={MO} hlidrun={0.12} ljomi={0.35} lysing="Taugamót í nærmynd"><Taugamot litur={E.litur} ahrif={E.ahrif} brottnam={E.br} hindrad={hindrad} keyrsla={k * 100 + e} /></Strigi>
-          : <Strigi key="t" simavidd={1.3} horn={BO} hlidrun={0.11} ljomi={0.45} max={60} lysing="Taugafruma með griplum, síma og mýelínslíðri"><Suspense fallback={null}><Taugafruma slidur={slidur} nofn={ham === 'bod'} /></Suspense></Strigi>}
+          : <Strigi key="t" simavidd={1.3} horn={ham === 'heild' && MJO ? { fra: [2, 6, 36], a: [6.6, -0.2, 0] } : BO} hlidrun={0.11} ljomi={0.45} max={60} lysing="Taugafruma með griplum, síma og mýelínslíðri"><Suspense fallback={null}><Taugafruma slidur={ham === 'heild' ? 'heilt' : slidur} nofn={ham === 'bod'} />{ham === 'heild' && KYN.filter((x) => kyn.sest(x.id)).map((x) => <Merki key={x.id} position={x.p!} hlid={(x.hl ?? 0) * (MJO ? 0.5 : 1)} texti={x.n} flokkur={`${x.hl ? 'lina' : ''} ${kyn.valid === x.id ? 'fremst' : ''}`} onSmell={() => kyn.smella(x.id)} />)}</Suspense></Strigi>}
     </Leiksvid>
   )
 }
