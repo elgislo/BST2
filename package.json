@@ -6,8 +6,9 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/leyfi.mjs && tsc --noEmit && vite build && node scripts/sw.mjs",
+    "build": "node scripts/leyfi.mjs && tsc --noEmit && node scripts/hlekkir.mjs && vite build && node scripts/sw.mjs",
     "preview": "vite preview",
+    "test": "node --test scripts/hlekkir.test.mjs",
     "models": "node scripts/build-models.mjs",
     "thjappa": "node scripts/thjappa.mjs"
   },

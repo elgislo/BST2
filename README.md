@@ -18,7 +18,7 @@ Ef ekkert íslenskt heiti fannst á líkamshluta stendur enska heitið á síðu
     npm.cmd install
     npm.cmd run dev  # þróun, opnar á http://localhost:5173 (eða tvísmelltu á Opna-sidu.cmd)
     npm.cmd run build    # tilbúin síða í dist/
-    npm.cmd run thjappa  # þjappar líkönum úr likon/ í public/models/ eftir að þeim er breytt
+    npm.cmd run thjappa -- <nafn>  # þjappar líkani úr likon/ í public/models/ eftir að því er breytt
 
 ## Heimildir
 
