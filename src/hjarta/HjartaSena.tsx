@@ -196,19 +196,20 @@ function Leidslukerfi({ syna, valid }: { syna: boolean; valid: string | null }) 
   const brautir = useMemo(() => BRAUTIR.map((b) => ({
     geo: new THREE.TubeGeometry(new THREE.CatmullRomCurve3(b.p.map((x) => new THREE.Vector3(...x))), 40, b.r, 8),
     efni: new THREE.ShaderMaterial({
-      transparent: true, depthTest: false, depthWrite: false, uniforms: { ...U, uBil: { value: new THREE.Vector2(...b.t) }, uSyn: { value: 0 } },
+      transparent: true, depthTest: false, depthWrite: false, uniforms: { ...U, uBil: { value: new THREE.Vector2(...b.t) }, uSyn: { value: 0 }, uNedri: { value: b.t[0] > 0.1 ? 1 : 0 }, uVirk: { value: 1 } },
       vertexShader: 'varying float u; void main(){u=uv.x; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: 'uniform float uT,uSyn; uniform vec2 uBil; varying float u; void main(){ float ta=mix(uBil.x,uBil.y,u); float x=uT-ta; float g=x<0.?0.:exp(-x/.018); gl_FragColor=vec4(mix(vec3(.62,.5,.22),vec3(2.6,2.,.9),g),(.5+g*.5)*uSyn); }',
+      fragmentShader: 'uniform float uT,uTh,uSyn,uNedri,uVirk; uniform vec2 uBil; varying float u; void main(){ float ta=mix(uBil.x,uBil.y,u); float x=mix(uT,uTh,uNedri)-ta; float g=x<0.?0.:exp(-x/.018)*uVirk; gl_FragColor=vec4(mix(vec3(.62,.5,.22),vec3(2.6,2.,.9),g),(.5+g*.5)*uSyn); }',
     }),
   })), [])
   const hn = useRef<THREE.Group>(null)
   const syn = useRef(0)
   useFrame((_, dt) => {
     syn.current += ((syna ? 1 : 0) - syn.current) * (1 - Math.exp(-dt * 5))
-    brautir.forEach((b) => { b.efni.uniforms.uSyn.value = syn.current })
+    // Komist boðið ekki niður kvikna His-knippið og greinarnar aldrei. Purkinje-þræðirnir byrja sjálfir.
+    brautir.forEach((b, i) => { b.efni.uniforms.uSyn.value = syn.current; b.efni.uniforms.uVirk.value = klukka.bilun === 'av' && i > 2 && i < 6 ? 0 : 1 })
     U.uRaf.value = syn.current
     hn.current?.children.forEach((m, i) => {
-      const x = U.uT.value - [0, 0.05][i], g = x < 0 ? 0 : i ? (x < 0.075 ? 1 : Math.exp(-(x - 0.075) / 0.02)) : Math.exp(-x / 0.05)
+      const x = (i && klukka.bilun === 'sa' ? U.uTh : U.uT).value - [0, 0.05][i], g = x < 0 ? 0 : i ? (x < 0.075 ? 1 : Math.exp(-(x - 0.075) / 0.02)) : Math.exp(-x / 0.05)
       m.scale.setScalar(syn.current * (1 + g * 0.7))
       ;((m as THREE.Mesh).material as THREE.MeshBasicMaterial).color.setRGB(1 + g * 2.2, 0.75 + g * 1.4, 0.25 + g * 0.6)
     })

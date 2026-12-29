@@ -56,7 +56,7 @@ export default function Blodras({ heim }: { heim: () => void }) {
   const hh = HARAED[h], G = GERDIR[g]
   const val = <div className="valkostir i-rod">{AFANGAR.map((x, k) => <button key={x.id} type="button" onClick={() => byrja(k)}>{merkt.includes(x.id) ? '✓ ' : ''}{x.n}</button>)}</div>
   const ferdblad = !a ? (
-    <><h2>Vertu blóðkorn</h2><Mal>Veldu áfangastað og rataðu þangað og heim aftur um réttar æðar.</Mal>{val}<Mal className="smatt">Meginhringrás sér öllum vefjum líkamans nema lungunum fyrir blóði, en lungnahringrás fer um lungun. <H b="Gu 157" /></Mal></>
+    <><h2>Vertu blóðkorn</h2><Mal>Eitt blóðkorn þarf að komast frá hjartanu, skila súrefninu á réttum stað og rata heim aftur. Veldu áfangastað og finndu leiðina.</Mal>{val}<Mal className="smatt">Meginhringrás sér öllum vefjum líkamans nema lungunum fyrir blóði, en lungnahringrás fer um lungun. <H b="Gu 157" /></Mal></>
   ) : lok ? (
     <><h2>Hringnum er lokað</h2><Mal>{villur === 0 ? 'Þú rataðir alla leið án þess að villast.' : `Þú villtist ${villur} sinnum.`} Leiðin:</Mal><Mal className="smatt">{a.leggir.map((x) => x.n).join(' → ')}</Mal>{val}</>
   ) : (
@@ -68,7 +68,7 @@ export default function Blodras({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" onClick={() => setAf(-1)}>Hætta</button></div></>
   )
   const aedablad = (
-    <><div className="valkostir i-rod aedaval" role="group" aria-label="Æðagerð">{GERDIR.map((x, k) => <button key={x.id} type="button" aria-pressed={k === g} onClick={() => setG(k)}>{x.n}</button>)}</div>
+    <><Mal className="smatt">Blóðið þarf að komast hratt út í vefina en fara svo hægt um örþunnar háræðar. Æðarnar breytast því á leiðinni. <H b="Gu 157, 158" /></Mal><div className="valkostir i-rod aedaval" role="group" aria-label="Æðagerð">{GERDIR.map((x, k) => <button key={x.id} type="button" aria-pressed={k === g} onClick={() => setG(k)}>{x.n}</button>)}</div>
       <h2>{G.t}</h2><p className="talning">{G.mm}</p><Mal>{G.x} <H b={G.b} /></Mal>
       {(G.id === 'slag' || G.id === 'lingur' || G.id === 'har') && <><label className="sleda">Þrengja<input type="range" min="0" max="1" step="0.01" value={vidd} aria-label="Vídd slagæðlings" onChange={(e) => setVidd(+e.target.value)} />Víkka</label>
         <Mal>{vidd < 0.35 ? 'Slagæðlingurinn er þröngur. Viðnámið vex í fjórða veldi þegar æðin þrengist, þrýstingurinn safnast upp í slagæðunum og minna blóð kemst í háræðarnar.' : vidd > 0.65 ? 'Slagæðlingurinn er víður. Viðnámið fellur skarpt, blóðþrýstingurinn í slagæðunum lækkar og háræðarnar fyllast.' : 'Þrengdu slagæðlinginn og sjáðu hvernig þrýstingurinn breytist báðum megin við hann.'} <H b="Gu 157, 163, 164" /></Mal></>}
@@ -76,7 +76,7 @@ export default function Blodras({ heim }: { heim: () => void }) {
       {G.id === 'har' && <div className="takkar"><button type="button" onClick={() => setHam('haraed')}>Fara inn í háræð</button></div>}</>
   )
   const haraed = (
-    <><p className="talning">{h + 1} / {HARAED.length}</p><h2>{hh[1]}</h2><Mal>{hh[2]} <H b={hh[3]} /></Mal>
+    <>{h === 0 && <Mal className="smatt">Allt hitt í blóðrásinni er til þess gert að koma blóðinu hingað. Aðeins í háræðum skilar það súrefni og næringu og tekur við úrgangi. <H b="Gu 157, 177" /></Mal>}<p className="talning">{h + 1} / {HARAED.length}</p><h2>{hh[1]}</h2><Mal>{hh[2]} <H b={hh[3]} /></Mal>
       <ul className="lykill">
         {hh[0] !== 'vokvi' && <><li><i style={{ background: '#ff4038' }} />Súrefni</li><li><i style={{ background: '#8ea2c9' }} />Koltvísýringur</li></>}
         {hh[0] !== 'loft' && <><li><i style={{ background: '#49c6ff' }} />Vökvi</li><li><i style={{ background: '#7fe0b0' }} />Vessi</li></>}

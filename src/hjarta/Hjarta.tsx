@@ -11,7 +11,7 @@ import { setjaFellt } from '../svid/Blad'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
-import { astand, ekg, GATTASLAG, hlustendur, klukka, lengd, rummal, slokun, TAKKAR, type Fasi } from './hringur'
+import { alls, astand, ekg, ekgAlls, GATTASLAG, hlustendur, HV_FRA, HV_LENGD, HVOLFASLAG, klukka, lengd, rummal, slokun, TAKKAR, type Bilun, type Fasi } from './hringur'
 import HjartaSena, { type SenuStada } from './HjartaSena'
 import { FASAR, FLAEDI, FRAMAN, LEID, NOFN, PROFHLUTAR, RAFBOD, YFIRLIT, type Ham } from './gogn'
 import { leidir, N } from './blod'
@@ -32,23 +32,25 @@ function Rit({ skrubba }: { skrubba: boolean }) {
       x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h)
       const T = lengd(), R = slokun(), fj = skrubba ? 1 : Math.max(2, Math.min(6, w / 230)), nu = klukka.t / T
       const botn = h * 0.76, Y = (v: number) => botn - v * h * 0.55
-      const bilX = w / fj
+      const bilX = w / fj, B = klukka.bilun
       // Bakgrunnur fasa
       for (let k = 0; k < Math.ceil(fj); k++) for (const [f, a, b] of [['gattir', R, R + GATTASLAG], ['hvolf', R + GATTASLAG, T]] as const) {
+        if (f === 'gattir' ? B === 'sa' || B === 'tif' : B === 'av') continue
         x.fillStyle = LITIR[f] + (skrubba ? '2e' : '66'); x.fillRect((k + a / T) * bilX, skrubba ? 0 : h - 3, ((b - a) / T) * bilX, skrubba ? h : 3)
       }
-      const slag = skrubba ? 0 : klukka.slog % Math.ceil(fj), hofud = (slag + nu) * bilX
+      const slag = skrubba ? 0 : klukka.slog % Math.ceil(fj), hofud = (slag + nu) * bilX, grunnur = skrubba ? 0 : (klukka.slog - slag) * T
+      if (B === 'av') for (let a = HV_FRA + Math.floor((grunnur - HV_FRA) / HV_LENGD) * HV_LENGD; a < grunnur + fj * T; a += HV_LENGD) { x.fillStyle = LITIR.hvolf + '66'; x.fillRect(((a - grunnur) / T) * bilX, h - 3, (HVOLFASLAG / T) * bilX, 3) }
       const lina = (fra: number, til: number, st: string, br: number) => {
         x.beginPath()
-        for (let p = Math.max(0, fra); p <= Math.min(w, til); p += 0.75) { const t = ((p / bilX) % 1) * T; if (p === Math.max(0, fra)) x.moveTo(p, Y(ekg(t))); else x.lineTo(p, Y(ekg(t))) }
+        for (let p = Math.max(0, fra); p <= Math.min(w, til); p += 0.75) { const v = skrubba ? ekg((p / w) * T) : ekgAlls(grunnur + (p / bilX) * T); if (p === Math.max(0, fra)) x.moveTo(p, Y(v)); else x.lineTo(p, Y(v)) }
         x.strokeStyle = st; x.lineWidth = br; x.lineJoin = 'round'; x.stroke()
       }
       lina(0, w, 'rgba(255,235,230,.16)', 1.5)
       lina(hofud - bilX * (skrubba ? 1 : 1.6), hofud, '#ffd9cf', 2.2)
-      x.fillStyle = '#fff'; x.shadowColor = '#ff6a5c'; x.shadowBlur = 16; x.beginPath(); x.arc(hofud, Y(ekg(klukka.t)), 4, 0, 7); x.fill(); x.shadowBlur = 0
+      x.fillStyle = '#fff'; x.shadowColor = '#ff6a5c'; x.shadowBlur = 16; x.beginPath(); x.arc(hofud, Y(skrubba ? ekg(klukka.t) : ekgAlls(alls())), 4, 0, 7); x.fill(); x.shadowBlur = 0
       if (skrubba) {
         x.font = "600 13px 'Schibsted Grotesk Variable', sans-serif"; x.textAlign = 'center'; x.fillStyle = 'rgba(255,240,235,.9)'
-        for (const [n, t, v] of TAKKAR()) x.fillText(n, (t / T) * w + (n === 'QRS' ? 24 : 0), Y(v) - 10 + (n === 'QRS' ? 14 : 0))
+        for (const [n, t, v] of TAKKAR()) if (n !== 'P' || B !== 'tif') x.fillText(n, (t / T) * w + (n === 'QRS' ? 24 : 0), Y(v) - 10 + (n === 'QRS' ? 14 : 0))
       }
     }
     teikna()
@@ -79,19 +81,20 @@ function useHljod(a: boolean) {
   }, [a])
 }
 
-function Hringurinn() {
+function Hringurinn({ tif, setTif }: { tif: boolean; setTif: (t: boolean) => void }) {
   const [s, setS] = useState(() => ({ ...astand(), ml: rummal(), stopp: klukka.stopp }))
   useEffect(() => { const id = setInterval(() => setS({ ...astand(), ml: rummal(), stopp: klukka.stopp }), 50); return () => clearInterval(id) }, [])
   const f = FASAR[s.fasi]
   return (
     <>
-      <h2 style={{ color: LITIR[s.fasi] }}>{f.t}</h2>
-      <Mal>{f.x} <H b={f.b} /></Mal>
+      <h2 style={tif ? undefined : { color: LITIR[s.fasi] }}>{tif ? 'Hvað ef gáttirnar titra?' : f.t}</h2>
+      {tif ? <Mal>Rafboðin hringsóla um gáttirnar svo þær titra í stað þess að dragast saman. Blóðið rennur þá aðeins sjálft niður og hjartað dælir 20 til 30% minna. <H b="Gu 152" /></Mal> : <Mal>{f.x} <H b={f.b} /></Mal>}
       <div className="maelar">
         <div className="blodmaelir"><span>Blóð í hvoru hvolfi</span><b>{Math.round(s.ml)} mL</b><i><u style={{ width: `${(s.ml / 130) * 100}%` }} /></i></div>
       </div>
-      <div className="takkar"><button type="button" className="adal" onClick={() => { klukka.stopp = !klukka.stopp; setS({ ...s, stopp: klukka.stopp }) }}>{s.stopp ? 'Spila' : 'Stöðva'}</button></div>
-      <Mal className="smatt">Í gáttatifi hætta gáttirnar að slá í takt. Hjartað dælir þá 20 til 30% minna, sem fólk þolir oft lengi, en blóðið stendur kyrrt í gáttunum og getur storknað þar. <H b="Gu 105, 152; Ro 86, 87" /></Mal>
+      <div className="takkar"><button type="button" className="adal" onClick={() => { klukka.stopp = !klukka.stopp; setS({ ...s, stopp: klukka.stopp }) }}>{s.stopp ? 'Spila' : 'Stöðva'}</button><button type="button" onClick={() => setTif(!tif)}>{tif ? 'Láta gáttirnar slá aftur' : 'Hvað ef gáttirnar titra?'}</button></div>
+      {tif ? <Mal>Þetta heitir gáttatif. Fólk getur lifað með því árum saman, en púlsinn verður óreglulegur. Blóðið stendur kyrrt í gáttunum og getur storknað þar. <H b="Gu 152; Ro 86, 87" /></Mal>
+        : <Mal className="smatt">Eitt slag í hvíld tekur 0,8 sekúndur. Á þeim tíma þarf hjartað bæði að fyllast og tæmast. <H b="Gu 105; 362" /></Mal>}
       <Mal className="smatt">Dragðu eftir línuritinu neðst til að fara fram og til baka í slaginu. Rúmmálið milli mældra gilda bókarinnar er teiknað.</Mal>
     </>
   )
@@ -113,7 +116,7 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   const [valid, setValid] = useState<string | null>(null)
   const [opidH, setOpid] = useState(false), [gegn, setGegn] = useState(false)
   const [flug, setFlug] = useState(false)
-  const [hljod, setHljod] = useState(false)
+  const [hljod, setHljod] = useState(false), [bilun, setBilun] = useState<Bilun>('')
   const [puls, setPuls] = useState(75)
   const [tilbuid, setTilbuid] = useState(false)
   const [rod, setRod] = useState(() => stokka(PROFHLUTAR))
@@ -129,12 +132,14 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   useHljod(hljod)
   useEffect(() => { klukka.pulsslog = puls }, [puls])
   useEffect(() => { klukka.hradi = flug ? 0.6 : ham === 'rafbod' ? 0.1 : ham === 'hringur' ? 0.25 : ham === 'hlutar' ? 1 : 0.5 }, [ham, flug])
-  useEffect(() => () => { klukka.stopp = false; klukka.hradi = 1 }, [])
+  useEffect(() => { klukka.bilun = bilun }, [bilun])
+  useEffect(() => () => { klukka.stopp = false; klukka.hradi = 1; klukka.bilun = '' }, [])
+  const hvadEf = (b: Bilun) => { setK(-1); setBilun(b) }
 
   const skref = ham === 'flaedi' ? FLAEDI : ham === 'rafbod' ? RAFBOD : null
   const nu = skref && k >= 0 ? skref[k] : null
   const skipta = (h: Ham) => {
-    setHam(h); setK(-1); setValid(null); setFlug(false); klukka.stopp = false
+    setHam(h); setK(-1); setBilun(''); setValid(null); setFlug(false); klukka.stopp = false
     setOpid(false)
     // Prófið opnar spjaldið svo hægt sé að velja gerð. Það víkur aftur þegar smellt er á hjartað.
     if (ny && h === 'prof') setjaFellt(false)
@@ -161,7 +166,7 @@ export default function Hjarta({ heim }: { heim: () => void }) {
   upp.current = bak.fara
   // Gegnsætt sýnir öll hólfin í einu. Í „Hlutar“ má líka opna hjartað án þess að það verði gegnsætt.
   const opid = gegn || (ham === 'hlutar' && opidH)
-  const s: SenuStada = useMemo(() => ({ ham, bil: ham === 'flaedi' && k >= 0 ? k : ham === 'prof' && gerd === 'naest' ? [0, 1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7][leid.i] : null, valid: ham === 'prof' && gerd === 'naest' ? LEID[leid.i] : nu ? nu.valid : valid, opid: ham === 'hringur' || (ham === 'prof' && gerd === 'finna') || opid, allt: gegn, flug, hofn: ham === 'prof' && gerd === 'finna' && !prof.svar }), [ham, nu, valid, opid, gegn, flug, prof.svar, k, gerd, leid.i])
+  const s: SenuStada = useMemo(() => ({ ham, bil: ham === 'flaedi' && k >= 0 ? k : ham === 'prof' && gerd === 'naest' ? [0, 1, 2, 2, 3, 3, 4, 4, 5, 6, 6, 7][leid.i] : null, valid: ham === 'prof' && gerd === 'naest' ? LEID[leid.i] : nu ? nu.valid : ham === 'rafbod' && bilun ? 'av' : valid, opid: ham === 'hringur' || (ham === 'prof' && gerd === 'finna') || opid, allt: gegn, flug, hofn: ham === 'prof' && gerd === 'finna' && !prof.svar }), [ham, bilun, nu, valid, opid, gegn, flug, prof.svar, k, gerd, leid.i])
   const horn = nu ? nu.horn : !opid && ham !== 'rafbod' && s.valid && ham !== 'hringur' && !(ham === 'prof' && gerd === 'finna') ? FLAEDI.find((x) => x.valid === s.valid || x.holf === s.valid)?.horn ?? YFIRLIT : ham === 'rafbod' || (!opid && (ham === 'hlutar' || ham === 'flaedi')) ? FRAMAN : YFIRLIT
   const v = valid && !nu ? NOFN[valid] : null
 
@@ -183,16 +188,18 @@ export default function Hjarta({ heim }: { heim: () => void }) {
       {!tilbuid && <p className="hledsla">Sæki hjartað</p>}
       <Haus titill="Hjartað" bak={bak} hamir={HAMIR} ham={ham} onHam={F.velja} fram={F.a} yfirlit={F.yfirlit} />
 
-      {F.a ? <Kaflaforsida hamir={HAMIR} velja={F.velja} ny={ny} /> : <Spjald lykill={`${ham}-${k}-${valid}-${flug}`}>
-        {ham === 'flaedi' && !nu && !v && <><h2>Fylgdu blóðinu</h2><Mal>{opid ? 'Hér sjást öll hólfin og lokurnar í einu.' : 'Smelltu á hjartað. Veggurinn opnast þar sem þú smellir.'} Blá blóðkorn eru súrefnissnauð og rauð súrefnisrík.</Mal><Nuna />
+      {F.a ? <Kaflaforsida hamir={HAMIR} velja={F.velja} ny={ny} /> : <Spjald lykill={`${ham}-${k}-${valid}-${flug}-${bilun}`}>
+        {ham === 'flaedi' && !nu && !v && <><h2>Fylgdu blóðinu</h2><Mal>Blóðið fer alltaf sömu leið, því lokurnar hleypa því aðeins í aðra áttina. Leki loka rennur hluti þess til baka og hjartað þarf að dæla honum aftur. <H b="Gu 106, 268" /></Mal><Mal className="smatt">{opid ? 'Hér sjást öll hólfin og lokurnar í einu.' : 'Smelltu á hjartað. Veggurinn opnast þar sem þú smellir.'} Blá blóðkorn eru súrefnissnauð og rauð súrefnisrík.</Mal><Nuna />
           <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja leiðina</button><button type="button" onClick={() => { flugstada.current = 0; setFlug(true); if (ny) setjaFellt(true) }}>Fljúga með blóðinu</button><button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button></div>
           </>}
-        {ham === 'rafbod' && !nu && <><h2>Rafboðið</h2><Mal>Hjartað ræsir sig sjálft. Sérhæfðar vöðvafrumur kveikja boð aftur og aftur og aðrar bera það hratt um hjartað. Röðin skiptir öllu: gáttirnar fyrst og hvolfin rétt á eftir. <H b="Gu 115" /></Mal>
-          <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja boðið</button></div>
+        {ham === 'rafbod' && !nu && bilun === 'sa' && <><h2>Hvað ef SA-hnúturinn þagnar?</h2><Mal>Þá tekur AV-hnúturinn við. Hann getur líka kveikt á sér sjálfur, en aðeins 40 til 60 sinnum á mínútu. Venjulega er SA-hnúturinn alltaf á undan honum. <H b="Gu 119" /></Mal><Mal>Hjartað slær því áfram, en hægar. Gáttirnar standa kyrrar og P-takkinn hverfur af línuritinu. Þetta er sjaldgæft. <H b="Gu 144" /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => hvadEf('')}>Til baka</button><button type="button" onClick={() => hvadEf('av')}>Hvað ef boðið kemst ekki niður?</button></div></>}
+        {ham === 'rafbod' && !nu && bilun === 'av' && <><h2>Hvað ef boðið kemst ekki niður?</h2><Mal>Gáttirnar slá áfram á sínum hraða en boðið stoppar hjá AV-hnútnum. Purkinje-þræðirnir í hvolfunum taka þá við og slá 15 til 40 sinnum á mínútu, óháð gáttunum. <H b="Gu 119, 145" /></Mal><Mal>Það tekur þá 5 til 20 sekúndur að fara af stað. Á meðan fær heilinn ekkert blóð og það líður yfir fólk. Þetta gerist til dæmis þegar kransæð þrengist eða ör þrýstir á leiðina. Flestir fá gangráð. <H b="Gu 119, 144, 145" /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => hvadEf('')}>Til baka</button><button type="button" onClick={() => hvadEf('sa')}>Hvað ef SA-hnúturinn þagnar?</button></div></>}
+        {ham === 'rafbod' && !nu && !bilun && <><h2>Hvað lætur hjartað slá?</h2><Mal>Hjartað ræsir sig sjálft. Sérhæfðar vöðvafrumur kveikja boð aftur og aftur og aðrar bera það hratt um hjartað. Röðin skiptir öllu: gáttirnar fyrst og hvolfin rétt á eftir. <H b="Gu 115" /></Mal>
+          <div className="takkar"><button type="button" className="adal" onClick={() => setK(0)}>Rekja boðið</button><button type="button" onClick={() => hvadEf('sa')}>Hvað ef SA-hnúturinn þagnar?</button><button type="button" onClick={() => hvadEf('av')}>Hvað ef boðið kemst ekki niður?</button></div>
           <Mal className="smatt">Sýnt á tíunda hluta hraðans. Leiðslukerfið er teiknað eftir lýsingu bókarinnar.</Mal></>}
         {nu && skref && <><p className="talning">{k + 1} / {skref.length}</p><h2>{nu.t}</h2><Mal>{nu.x} <H b={nu.b} /></Mal>{ham === 'flaedi' && !flug && <Nuna />}
-          <div className="takkar">{flug ? <button type="button" onClick={() => setFlug(false)}>Hætta flugi</button> : <><button type="button" onClick={() => setK(k - 1)}>{k === 0 ? 'Yfirlit' : 'Til baka'}</button><button type="button" className="adal" onClick={() => setK(k === skref.length - 1 ? -1 : k + 1)}>{k === skref.length - 1 ? 'Ljúka' : 'Áfram'}</button>{ham === 'flaedi' && <button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button>}</>}</div></>}
-        {ham === 'hringur' && !v && <Hringurinn />}
+          <div className="takkar">{flug ? <button type="button" onClick={() => setFlug(false)}>Hætta flugi</button> : <><button type="button" onClick={() => setK(k - 1)}>{k === 0 ? 'Yfirlit' : 'Til baka'}</button><button type="button" className="adal" onClick={() => setK(k === skref.length - 1 ? -1 : k + 1)}>{k === skref.length - 1 ? 'Ljúka' : 'Áfram'}</button>{ham === 'flaedi' && <button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button>}{ham === 'rafbod' && (k === 0 || k === 2) && <button type="button" onClick={() => hvadEf(k ? 'av' : 'sa')}>{k ? 'Hvað ef boðið stoppar hér?' : 'Hvað ef hann þagnar?'}</button>}</>}</div></>}
+        {ham === 'hringur' && !v && <Hringurinn tif={bilun === 'tif'} setTif={(t) => setBilun(t ? 'tif' : '')} />}
         {ham === 'hlutar' && !v && <><h2>Hjartað er tvær dælur</h2><Mal>Hægri helmingurinn sendir blóðið til lungnanna eftir súrefni og sá vinstri út um allan líkamann. Í hvorum helmingi er gátt sem tekur við blóðinu og hvolf sem dælir því áfram. <H b="Gu 101" /></Mal>
           <Mal>Það liggur á milli lungnanna, á bak við bringubeinið. Hætti það að dæla fær heilinn ekkert blóð og fólk missir meðvitund á 4 til 5 sekúndum. <H b="Gr 128; Gu 149" /></Mal></>}
         {v && ham !== 'prof' && <><h2>{v.nafn}</h2>{v.latina && <p className="latina">{v.latina}</p>}<Mal>{v.x} <H b={v.b} /></Mal>{ham !== 'hlutar' && <div className="takkar"><button type="button" onClick={() => setValid(null)}>Loka</button>{ham === 'flaedi' && <button type="button" aria-pressed={gegn} onClick={() => setGegn(!gegn)}>Gegnsætt</button>}</div>}</>}

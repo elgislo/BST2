@@ -101,7 +101,9 @@ export function Aettartre({ valid, nofn, bent, onVelja }: { valid: FrumuId | nul
 
 /* ---------- Storknun ---------- */
 export type Truflun = 'engin' | 'aspirin' | 'warfarin' | 'dreyrasyki'
-export const ST = { t: -1, leki: 0, tap: 0, leyst: 0, tr: 'engin' as Truflun }
+export const ST = { t: -1, /** Hreyfingin stoppar hér þar til beðið er um næsta skref. */ stopp: 99, leki: 0, tap: 0, leyst: 0, tr: 'engin' as Truflun }
+/** Endir hvers skrefs og blóðtapið sem þá er orðið. */
+export const STMORK = [0, 0.85, 3.9, 8.3, 14.5]
 export const stSkref = () => (ST.t < 0 ? 0 : ST.leyst > 0 ? 5 : ST.t < 1 ? 1 : ST.t < 4.2 ? 2 : ST.t < 8.5 ? 3 : ST.t < 14 ? 4 : 4)
 const RA = 1.75, SAR = 0.62
 const spasmi = () => mjuk(0.9, 2.4, ST.t) * (1 - ST.leyst) * 0.26, tappi = () => mjuk(4, 7.6, ST.t) * (ST.tr === 'aspirin' ? 0.3 : 1) * (1 - ST.leyst), net = () => (ST.tr === 'warfarin' || ST.tr === 'dreyrasyki' ? 0.06 : 1) * mjuk(8.5, 12.5, ST.t) * (ST.tr === 'aspirin' ? 0.5 : 1) * (1 - ST.leyst)
@@ -134,10 +136,10 @@ export function Storknun({ tr }: { tr: Truflun }) {
   const nm = useRef<THREE.Mesh>(null), kol = useRef<THREE.Mesh>(null), fl = useMemo(() => Array.from({ length: 90 }, (_, i) => { const a = slembi(i, 11) * 6.283, r = Math.sqrt(slembi(i, 12)) * 0.82; return { x: Math.cos(a) * r, z: Math.sin(a) * r * 0.8, y: slembi(i, 13) * 0.62 * (1 - (r / 0.95) ** 2) - 0.12, t: slembi(i, 14) } }), [])
   const botn = () => -RA * (1 - spasmi())
   useFrame((_, dt0) => {
-    const dt = Math.min(dt0, 0.05); if (ST.t >= 0) ST.t = Math.min(14.5, ST.t + dt)
-    u.sp.value = spasmi(); u.sar.value = ST.t < 0 ? 0 : Math.min(1, ST.t * 3) * (1 - 0.18 * net()); ST.leki = ST.t < 0 ? 0 : Math.min(1, ST.t * 2) * (1 - 0.35 * (spasmi() / 0.26)) * (1 - 0.8 * tappi()) * (1 - net()); if (ST.t >= 0 && ST.t < 14.4) ST.tap += ST.leki * dt
+    const dt = Math.min(dt0, 0.05); const fyrr = ST.t; if (ST.t >= 0) ST.t = Math.min(14.5, Math.max(ST.t, Math.min(ST.stopp, ST.t + dt)))
+    u.sp.value = spasmi(); u.sar.value = ST.t < 0 ? 0 : Math.min(1, ST.t * 3) * (1 - 0.18 * net()) * (1 - mjuk(0, 0.4, ST.leyst)); ST.leki = ST.t < 0 || ST.leyst > 0 ? 0 : Math.min(1, ST.t * 2) * (1 - 0.35 * (spasmi() / 0.26)) * (1 - 0.8 * tappi()) * (1 - net()); if (ST.t > fyrr && ST.t < 14.4) ST.tap += ST.leki * dt
     if (nm.current) { const n = net(); nm.current.visible = n > 0.02; nm.current.position.y = botn() - 0.03; nm.current.scale.set(1.15 * (1 - 0.14 * mjuk(12.5, 14.4, ST.t)), Math.max(0.01, n), 1.15 * (1 - 0.14 * mjuk(12.5, 14.4, ST.t))); (nm.current.material as THREE.MeshPhysicalMaterial).opacity = Math.min(1, n * 1.4) }
-    if (kol.current) { kol.current.visible = ST.t > 0; kol.current.position.y = botn() - 0.36 }
+    if (kol.current) { kol.current.visible = ST.t > 0 && ST.leyst < 0.2; kol.current.position.y = botn() - 0.36 }
   })
   return (
     <group>
