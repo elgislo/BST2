@@ -5,15 +5,27 @@ import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn, type V3 } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
+import { Kort } from '../sogaedar/Kort'
+import { MJO, useKynning, type Hluti } from '../liffaerin/Kynning'
+import { Merki } from '../svid/Merki'
 import { EITILL, Eitilsena, FL, Hudvefur, Klonsena, LOGUN, MI, Minnissena, Motefnasena, nullaMinni, Ondunarvefur, type KlonStig, type Skrefid } from './Senur'
 
 const Saga = lazy(() => import('./saga/Saga'))
-const HAMIR: [Ham, string][] = [['syking', 'Sýking kemur'], ['saga', 'Teiknimyndin'], ['klon', 'Finndu frumuna'], ['minni', 'Minnið'], ['motefni', 'Mótefnið'], ['prof', 'Prófa mig']]
-type Ham = 'saga' | 'syking' | 'klon' | 'minni' | 'motefni' | 'prof'
+const HAMIR: [Ham, string][] = [['heild', 'Ónæmiskerfið'], ['syking', 'Sýking kemur'], ['saga', 'Teiknimyndin'], ['klon', 'Finndu frumuna'], ['minni', 'Minnið'], ['motefni', 'Mótefnið'], ['prof', 'Prófa mig']]
+type Ham = 'heild' | 'saga' | 'syking' | 'klon' | 'minni' | 'motefni' | 'prof'
 type Leid = 'hud' | 'veira' | 'aftur'
 interface Skref { id: Skrefid; t: string; x: string; b: string }
 const VEFUR: Horn = { fra: [0.8, 0.6, 16.5], a: [0, -0.2, 0] }, NODE: Horn = { fra: [EITILL + 0.8, 0.8, 14.5], a: [EITILL, 0.1, 0] as V3 }
 const MIDJA: Horn = { fra: [1.4, 0.5, 15.5], a: [0.6, 0, 0] }, LEITA: Horn = { fra: [0.4, 0.4, 16], a: [0, 0.1, 0] }, MIN: Horn = { fra: [0.4, -0.2, 21], a: [0, -0.9, 0] }
+/** Kynningin fremst: hvar varnirnar verða til og hvar þær bíða. net eru heitin í Kort. */
+const KYN: Hluti[] = [
+  { id: 'kok', n: 'Hálskirtlar', x: 'Eitilvefur í kokinu, einmitt þar sem sýklar koma inn með lofti og mat. Þeir mæta honum því snemma.', b: 'Gu 434', net: ['halskirtlar'], p: [-0.15, 5.98, 0.25], hl: -130 },
+  { id: 'host', n: 'Hóstarkirtill', x: 'Hér þroskast T-frumurnar. Þær sem ráðast á eigin vefi líkamans eru látnar deyja, annars gætu þær eytt þeim. Hinar fara út í eitlana og bíða þar.', b: 'Gu 435, 442', net: ['hostarkirtill'], p: [0.05, 4.44, 0.6], hl: -150 },
+  { id: 'eitlar', n: 'Eitlar', x: 'Vessinn úr vefjunum rennur í gegnum þá áður en hann fer í blóðið. Þannig stoppa sýklar hér og hitta eitilfrumur sem þekkja þá, áður en þeir ná að dreifa sér.', b: 'Gu 434', net: ['eitlar_kjalki', 'eitlar_hals', 'eitlar_holhond', 'eitlar_nari', 'eitlar_mjodm', 'eitlar_gorn'], p: [1.4, 4.08, 0.1], hl: 110 },
+  { id: 'milta', n: 'Milta', x: 'Gerir við blóðið það sama og eitlarnir við vessann. Það grípur sýkla sem eru þegar komnir út í blóðrásina.', b: 'Gu 434; Ja 20', net: ['milta'], p: [0.95, 2.4, 0.1], hl: 110 },
+  { id: 'mergur', n: 'Beinmergur', x: 'Hér verða hvítu blóðkornin til. Hætti hann að mynda þau komast bakteríur sem eru alltaf í munni og ristli inn í vefina, og án meðferðar deyr fólk oft á innan við viku.', b: 'Gu 424, 431', net: ['beinmergur'], p: [-1, 0.6, 0.2], hl: -110 },
+]
+const KYNH: Horn = MJO ? { fra: [0.8, 3.4, 23], a: [0, 2.7, 0] } : { fra: [1.4, 3.8, 17], a: [0.1, 3, 0] }
 const LEIDIR: Record<Leid, { n: string; s: Skref[] }> = {
   hud: { n: 'Skurður í húð', s: [
     { id: 'rof', t: 'Húðin rofnar', x: 'Húð og slímhimnur eru fyrsta varnarlínan og halda sýklum utan við vefina. Þegar húðin rofnar komast bakteríur inn og ræsa meðfædda ónæmiskerfið strax.', b: 'Ja 5' },
@@ -82,9 +94,10 @@ function MinniBlad() {
 }
 
 export default function Varnir({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('syking'), [leid, setLeid] = useState<Leid>('hud'), [k, setK] = useState(0)
+  const [ham, setHam] = useState<Ham>('heild'), [leid, setLeid] = useState<Leid>('hud'), [k, setK] = useState(0)
   const [kl, setKl] = useState(() => ({ vaki: 3, rod: stokka([0, 1, 2, 3, 4, 5, 6, 7, 8]), stig: 'leita' as KlonStig, rangt: null as number | null, fundin: 0 })), [hiv, setHiv] = useState(false)
   const [fl, setFl] = useState(0), [hl, setHl] = useState<'heild' | 'endar' | 'stofn' | 'bundid'>('endar')
+  const kyn = useKynning(KYN, { n: 'Varnirnar finna það sem á ekki heima hér', texti: <><Mal>Hvítu blóðkornin þekkja eigin frumur líkamans frá bakteríum, veirum og öðru framandi. Þau gleypa það eða mynda mótefni sem gera það óvirkt. <H b="Gu 6" /></Mal><Mal>Húðin og átfrumurnar taka á öllum sýklum eins. Eitilfrumurnar læra aftur á móti að þekkja hvern sýkil, og það tekur tíma. Barn sem fæðist án þeirra deyr úr sýkingu á fyrstu dögunum nema það fái mikla meðferð. <H b="Gu 433, 434" /></Mal></> })
   const L = LEIDIR[leid], s = L.s[k], node = ['syna', 'hjalp', 'plasma', 'tdrap', 'minni', 'muna'].includes(s.id)
   useEffect(() => { if (kl.stig !== 'fjolgun') return; return bida(() => setKl((x) => ({ ...x, stig: 'motefni' })), 4200) }, [kl.stig])
   const nyrVaki = () => setKl({ vaki: (kl.vaki + 1 + Math.floor(Math.random() * 8)) % 9, rod: stokka([0, 1, 2, 3, 4, 5, 6, 7, 8]), stig: 'leita', rangt: null, fundin: kl.fundin })
@@ -96,7 +109,7 @@ export default function Varnir({ heim }: { heim: () => void }) {
     bilud: ['Ekkert gerist', 'Án CD4 T-hjálparfrumna vantar örvunarboðin sem B-fruman þarf. HIV ræðst einmitt á T-hjálparfrumur og lamar bæði frumubundið og mótefnabundið ónæmi.', 'Gu 440, 441; Ja 576'],
   }
   const f = FLOKKAR[fl]
-  const blad = ham === 'syking' ? (
+  const blad = ham === 'heild' ? kyn.blad : ham === 'syking' ? (
     <><div className="valkostir i-rod" role="group" aria-label="Leið sýkilsins">{(Object.keys(LEIDIR) as Leid[]).map((x) => <button key={x} type="button" aria-pressed={x === leid} onClick={() => { setLeid(x); setK(0) }}>{LEIDIR[x].n}</button>)}</div>
       <p className="talning">{k + 1} / {L.s.length}, {node ? 'í eitli' : 'í vefnum'}</p><h2>{s.t}</h2><Mal>{s.x} <H b={s.b} /></Mal>
       <div className="takkar"><button type="button" disabled={!k} onClick={() => setK(k - 1)}>Til baka</button><button type="button" className="adal" onClick={() => { if (k < L.s.length - 1) setK(k + 1); else { setLeid(leid === 'hud' ? 'aftur' : leid === 'aftur' ? 'veira' : 'hud'); setK(0) } }}>{k < L.s.length - 1 ? 'Áfram' : leid === 'hud' ? 'Sami sýkill aftur' : leid === 'aftur' ? 'Prófa veiru' : 'Byrja aftur'}</button></div></>
@@ -112,8 +125,9 @@ export default function Varnir({ heim }: { heim: () => void }) {
   ) : <Prof spurningar={SPURN} />
   if (ham === 'saga') return <Suspense fallback={null}><Saga heim={heim} flipar={{ titill: 'Ónæmiskerfið', ham, hamir: HAMIR, onHam: (x) => { setHam(x as Ham); setK(0) } }} /></Suspense>
   return (
-    <Leiksvid titill="Ónæmiskerfið" heim={heim} ham={ham} hamir={HAMIR} onHam={(x) => { setHam(x); setK(0) }} lykill={ham === 'minni' || ham === 'prof' ? ham : `${ham}${leid}${k}${kl.stig}${kl.rangt}${fl}${hl}`} blad={blad} nidri={ham === 'minni' && <Minnisrit />}>
-      {ham === 'klon' ? <Strigi key="k" horn={LEITA} hlidrun={0.12} ljomi={0.25} min={5} lysing="B-frumur með ólíka viðtaka og sýkill með mótefnavaka"><Suspense fallback={null}><Klonsena vaki={kl.vaki} rod={kl.rod} stig={kl.stig} rangt={kl.rangt} onVelja={(i) => setKl(kl.rod[i] === kl.vaki ? { ...kl, stig: 'bundin', rangt: null } : { ...kl, rangt: i })} /></Suspense></Strigi>
+    <Leiksvid titill="Ónæmiskerfið" heim={heim} ham={ham} hamir={HAMIR} onHam={(x) => { setHam(x); kyn.nulla(); setK(0) }} lykill={ham === 'heild' ? kyn.lykill : ham === 'minni' || ham === 'prof' ? ham : `${ham}${leid}${k}${kl.stig}${kl.rangt}${fl}${hl}`} blad={blad} nidri={ham === 'minni' && <Minnisrit />}>
+      {ham === 'heild' ? <Strigi key="o" horn={KYNH} hlidrun={0.1} ljomi={0.3} lysing="Beinmergur, hóstarkirtill, eitlar, milta og hálskirtlar á sínum stað í líkamanum"><Suspense fallback={null}><Kort lysa={kyn.valid ? KYN.find((x) => x.id === kyn.valid)!.net! : null} onVelja={(id) => { const x = KYN.find((q) => q.net!.includes(id)); if (x) kyn.smella(x.id) }} />{KYN.filter((x) => kyn.sest(x.id)).map((x) => <Merki key={x.id} position={x.p!} hlid={x.hl! * (MJO ? 0.5 : 1)} texti={x.n} flokkur={kyn.valid === x.id ? 'lina fremst' : 'lina'} onSmell={() => kyn.smella(x.id)} />)}</Suspense></Strigi>
+        : ham === 'klon' ? <Strigi key="k" horn={LEITA} hlidrun={0.12} ljomi={0.25} min={5} lysing="B-frumur með ólíka viðtaka og sýkill með mótefnavaka"><Suspense fallback={null}><Klonsena vaki={kl.vaki} rod={kl.rod} stig={kl.stig} rangt={kl.rangt} onVelja={(i) => setKl(kl.rod[i] === kl.vaki ? { ...kl, stig: 'bundin', rangt: null } : { ...kl, rangt: i })} /></Suspense></Strigi>
         : ham === 'minni' ? <Strigi key="m" horn={MIN} hlidrun={0.12} ljomi={0.3} min={5} lysing="Æð með sýklum og mótefnum"><Suspense fallback={null}><Minnissena /></Suspense></Strigi>
           : ham === 'motefni' || ham === 'prof' ? <Strigi key="a" horn={MIDJA} hlidrun={0.12} ljomi={0.3} min={5} lysing="Mótefni í þrívídd"><Suspense fallback={null}><Motefnasena hluti={ham === 'prof' ? 'heild' : hl} /></Suspense></Strigi>
             : <Strigi key="s" horn={node ? NODE : VEFUR} hlidrun={0.12} ljomi={0.3} min={5} max={60} lysing={`${s.t}. ${s.x}`}><Suspense fallback={null}>{leid === 'veira' ? <Ondunarvefur id={s.id} /> : <Hudvefur id={s.id} />}<Eitilsena id={s.id} veira={leid === 'veira'} /></Suspense></Strigi>}
