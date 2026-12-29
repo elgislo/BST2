@@ -2,9 +2,11 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Slanga, glerefni } from '../../svid/Leiksvid'
+import { Merki } from '../../svid/Merki'
 import { useLikanskra } from '../../svid/net'
 import { grindefni, hlid, sameina } from '../sameiginlegt/grindefni'
-import { stilla, nyStada, type Hopur, type Stada } from './beinasafn'
+import { stilla, nyStada, HNE, type Hopur, type Lidur, type Stada } from './beinasafn'
+import J from './lidir.json'
 
 /** heiti hreyfingar, hvaða liður vinnur og mark leiksins (skugginn). flatur: 0 fram og aftur, 1 til hliðar, 2 um lóðréttan ás. */
 export const HRE = { stada: nyStada(), mark: null as Stada | null, flatur: 0, lidur: 'oxl' as string, fokus: 'oxl' as string }
@@ -21,7 +23,9 @@ function Limir({ G, efni, fa, rod = 0 }: { G: Record<string, THREE.BufferGeometr
   </>
 }
 const VIRKT: Record<string, string[]> = { oxl: ['uh', 'herda'], olnbogi: ['oln', 'geisli', 'hond'], velta: ['geisli', 'hond'], ulnlidur: ['hond'], mjodm: ['laeri'], hne: ['leggur'], okkli: ['vala', 'fotur'], il: ['fotur'] }
-export function Hreyfing() {
+// Nöfnin á liðunum: miðja liðarins og hvorum megin nafnið stendur.
+const NOFN: Partial<Record<Lidur, [string, number[], number]>> = { oxl: ['Öxl', J.oxl.c, 60], olnbogi: ['Olnbogi', J.olnbogi.c, 60], ulnlidur: ['Úlnliður', J.ulnlidur.c, 60], mjodm: ['Mjöðm', J.mjodm.c, -90], hne: ['Hné', HNE, -90] }
+export function Hreyfing({ lidir = [], valinn, onLidur }: { lidir?: Lidur[]; valinn?: Lidur; onLidur?: (l: Lidur) => void }) {
   const { scene } = useLikanskra('./models/stod-heim.glb'), { nodes: A } = useLikanskra('./models/stod-hond.glb') as unknown as { nodes: Record<string, THREE.Mesh> }, { nodes: L } = useLikanskra('./models/stod-leggur.glb') as unknown as { nodes: Record<string, THREE.Mesh> }
   const D = useMemo(() => {
     const o: Record<string, THREE.BufferGeometry> = {}; scene.traverse((x) => { if ((x as THREE.Mesh).isMesh) o[x.name] = (x as THREE.Mesh).geometry })
@@ -30,10 +34,11 @@ export function Hreyfing() {
   }, [scene, A, L])
   const E = useMemo(() => { const m: Record<string, ReturnType<typeof grindefni>> = {}; for (const k of ['herda', 'uh', 'oln', 'geisli', 'hond', 'laeri', 'leggur', 'vala', 'fotur']) { m[k] = grindefni({ litur: '#c4ad82' }); m[k].userData.u.gL.value.set('#ffb14a') } return m }, []), mB = useMemo(() => grindefni({ litur: '#7d7365' }), []), mS = useMemo(() => glerefni('#5fd8ff', 1.5), [])
   const R = useRef<Partial<Record<Hopur, THREE.Object3D | null>>>({}), S = useRef<Partial<Record<Hopur, THREE.Object3D | null>>>({}), s = useRef(nyStada()), sk = useRef<THREE.Group>(null), hop = useRef<THREE.Group>(null), ytri = useRef<THREE.Group>(null), fok = useRef([...HEILL]), fl = useRef<THREE.Mesh>(null)
-  const slod = useMemo(() => new Slanga(48, 6), []), fyrst = useRef(true), mSl = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb14a').multiplyScalar(1.2), transparent: true, opacity: 0.8 }), []), v = useMemo(() => new THREE.Vector3(), []), sidast = useRef('')
+  const slod = useMemo(() => new Slanga(48, 6), []), fyrst = useRef(true), N = useRef<Partial<Record<Lidur, THREE.Group | null>>>({}), mSl = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffb14a').multiplyScalar(1.2), transparent: true, opacity: 0.8 }), []), v = useMemo(() => new THREE.Vector3(), []), sidast = useRef('')
   const mF = useMemo(() => new THREE.MeshBasicMaterial({ color: '#7fc8ff', transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false }), [])
   useFrame((_, dt0) => {
     const dt = Math.min(dt0, 0.05), k = 1 - Math.exp(-dt * 8); nalgast(s.current, HRE.stada, k); stilla(R.current, s.current)
+    for (const l of lidir) { const n = N.current[l], b = R.current[l], q = NOFN[l]; if (n && b && q) { b.updateWorldMatrix(true, false); n.position.set(q[1][0], q[1][1], q[1][2]); b.localToWorld(n.position); hop.current!.worldToLocal(n.position) } }
     const F = FOKUS[HRE.fokus] ?? HEILL, ff = fok.current; for (let i = 0; i < 5; i++) ff[i] += (F[i] - ff[i]) * k * 0.5; ytri.current!.scale.setScalar(ff[3]); ytri.current!.position.y = ff[4]; hop.current!.position.set(-ff[0], -ff[1], -ff[2])
     sk.current!.visible = !!HRE.mark; if (HRE.mark) stilla(S.current, HRE.mark)
     for (const [n, m] of Object.entries(E)) { const u = m.userData.u.gM; u.value += ((VIRKT[HRE.lidur]?.includes(n) ? 0.38 : 0) - u.value) * k }
@@ -47,6 +52,7 @@ export function Hreyfing() {
   return <group ref={ytri} position={[0.95, 0.35, 0]} rotation={[0, -0.55, 0]} scale={0.3}><group ref={hop}>
     <group position={[0, -1.5, 0.9]}>{[...D.bolur, ...D.haegri].map((g, i) => <mesh key={i} geometry={g} material={mB} raycast={() => null} />)}</group>
     <Limir G={D.G} efni={(h) => E[h]} fa={(h, e) => { R.current[h] = e }} /><group ref={sk}><Limir G={D.G} efni={() => mS} fa={(h, e) => { S.current[h] = e }} rod={5} /></group>
+    {lidir.map((l) => NOFN[l] && <group key={l} ref={(e) => { N.current[l] = e }}><Merki position={[0, 0, 0]} texti={NOFN[l]![0]} hlid={NOFN[l]![2]} flokkur={l === valinn ? 'lina fremst' : 'lina'} onSmell={() => onLidur?.(l)} /></group>)}
     <mesh geometry={slod.geo} material={mSl} frustumCulled={false} raycast={() => null} /><mesh ref={fl} material={mF} renderOrder={6} raycast={() => null}><planeGeometry /></mesh>
   </group></group>
 }

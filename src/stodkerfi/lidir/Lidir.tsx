@@ -2,6 +2,9 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { H } from '../../components/Smatt'
 import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
+import { MJO, useKynning, type Hluti } from '../../liffaerin/Kynning'
+import { Takkar } from '../../lifur/efni'
+import { Merki } from '../../svid/Merki'
 import type { P3 } from '../sameiginlegt/form'
 import { useTif } from '../sameiginlegt/tif'
 import { ASLITIR, Asar, LI, LIDIR, type Gerd } from './Asar'
@@ -14,10 +17,17 @@ import { useProfa, useSvarsena } from '../sameiginlegt/profa'
 import { SPURN } from '../spurn/lidir'
 import '../stod.css'
 
-type Ham = 'thrir' | 'svampur' | 'sex' | 'hreyf' | 'sina'
+type Ham = 'heild' | 'thrir' | 'svampur' | 'sex' | 'hreyf' | 'sina'
 const simi = matchMedia('(max-width: 760px)').matches
-const HORN: Record<Ham, Horn> = simi ? { thrir: { fra: [0.4, 0.6, 16.5], a: [0.42, -1.55, 0] }, svampur: { fra: [0.9, 0.6, 25], a: [0.95, -1.95, 0] }, sex: { fra: [0.8, 0.6, 20], a: [0.8, -1.55, 0] }, hreyf: { fra: [0.8, 0.4, 25], a: [0.8, -1.8, 0] }, sina: { fra: [0.8, 0.5, 22], a: [0.8, -1.4, 0] } }
-  : { thrir: { fra: [0.4, 0.6, 12.6], a: [-0.1, -0.1, 0] }, svampur: { fra: [0.4, 0.7, 12.2], a: [0, -0.1, 0] }, sex: { fra: [0.4, 0.4, 11.4], a: [0, -0.1, 0] }, hreyf: { fra: [0.4, 0.3, 12.2], a: [0, -0.05, 0] }, sina: { fra: [0.4, 0.4, 11.2], a: [0, -0.1, 0] } }
+const HORN: Record<Ham, Horn> = simi ? { heild: { fra: [0.9, 0.6, 25], a: [0.95, -1.95, 0] }, thrir: { fra: [0.25, 0.6, 16.5], a: [0.27, -1.55, 0] }, svampur: { fra: [0.9, 0.6, 25], a: [0.95, -1.95, 0] }, sex: { fra: [0.8, 0.6, 20], a: [0.8, -1.55, 0] }, hreyf: { fra: [0.8, 0.4, 25], a: [0.8, -1.8, 0] }, sina: { fra: [0.8, 0.5, 22], a: [0.8, -1.4, 0] } }
+  : { heild: { fra: [0.4, 0.7, 12.2], a: [0, -0.1, 0] }, thrir: { fra: [0.4, 0.6, 12.6], a: [-0.1, -0.1, 0] }, svampur: { fra: [0.4, 0.7, 12.2], a: [0, -0.1, 0] }, sex: { fra: [0.4, 0.4, 11.4], a: [0, -0.1, 0] }, hreyf: { fra: [0.4, 0.3, 12.2], a: [0, -0.05, 0] }, sina: { fra: [0.4, 0.4, 11.2], a: [0, -0.1, 0] } }
+const KYN: Hluti[] = [
+  { id: 'brjosk', n: 'Liðbrjósk', x: 'Slétt lag á endum beinanna. Það dregur úr núningi og dreifir höggum. Engar æðar eru í því, svo það grær illa ef það skaddast.', b: '88, 112; Gr 18', p: [-1.9, 0.75, 0.85], hl: -90 },
+  { id: 'vokvi', n: 'Liðvökvi', x: 'Smyr fletina og ber næringu í brjóskið. Hann þynnist þegar þú hreyfir þig. Í lið sem er lengi kyrr verður hann seigur eins og hlaup og liðurinn stirður.', b: '160', p: [0.6, -0.28, 0.85], hl: -230 },
+  { id: 'poki', n: 'Liðpoki', x: 'Sterkur bandvefur sem lykur um liðinn og heldur beinunum saman. Sums staðar þykknar hann í liðbönd. Gefi hann mikið eftir hreyfist liðurinn meira en fer frekar úr lið.', b: '160; Gr 18', p: [-3.0, -0.95, 0.8], hl: -50 },
+  { id: 'himna', n: 'Liðhimna', x: 'Klæðir liðpokann að innan og býr til liðvökvann. Hún er full af æðum og þaðan fær brjóskið næringu sína í gegnum vökvann.', b: '160; Gr 18', p: [2.95, 0.4, 0.85], hl: 50 },
+  { id: 'bein', n: 'Bein', x: 'Beinin mætast en snertast ekki beint, því brjóskið er á milli. Eyðist það nuddast bein við bein og liðurinn verður sár.', b: 'Gr 18, 22', p: [2.45, 2.1, 0.85], hl: 40 },
+]
 const Stika = ({ n, v, l }: { n: string; v: number; l: string }) => <div className="fordi"><span>{n}</span><i><b style={{ width: `${Math.min(100, Math.max(0, v * 100))}%`, background: l }} /></i></div>
 const GERDIR: Record<Gerd, { n: string; asar: string; t: string; b: string; ny: [string, string, string]; saman?: P3 }> = {
   hjor: { n: 'Hjöruliður', asar: '1 ás', t: 'Ölnin grípur utan um kefli á upphandleggnum. Það leyfir beygju og réttu en ekkert annað.', b: 'Gr 20; 165', ny: ['Beygja og rétta', 'Til hliðar', 'Snúa um langás'] },
@@ -52,11 +62,13 @@ function stada(h: number, l: Lidur, v: number): Stada {
 const munur = (a: Stada, b: Stada) => { let d = 0; for (const n of Object.keys(a) as (keyof Stada)[]) { const x = [a[n]].flat(), y = [b[n]].flat(); x.forEach((v, i) => { d = Math.max(d, Math.abs(v - y[i])) }) } return d }
 
 export default function Lidir({ heim }: { heim: () => void }) {
-  const PS = useProfa<Ham>('thrir', SPURN), { ham, setHam } = PS, [kr, setKr] = useState(0)
+  const PS = useProfa<Ham>('heild', SPURN), { ham, setHam } = PS, [leik, setLeik] = useState(false), leikur = PS.profa && leik, [kr, setKr] = useState(0)
   const [thungi, setThungi] = useState(0), [ganga, setGanga] = useState(false), [gag, setGag] = useState(true)
   const [gerd, setGerd] = useState<Gerd>('hjor'), [v, setV] = useState<P3>([0, 0, 0]), [laest, setLaest] = useState(-1)
   const [h, setH] = useState(0), [l, setL] = useState<Lidur>('oxl'), [hv, setHv] = useState(0), [mark, setMark] = useState<{ h: number; l: Lidur; v: number } | null>(null), [stig, setStig] = useState(0), [nadi, setNadi] = useState(false)
   const [tog, setTog] = useState(0), [bond, setBond] = useState(true), [bolga, setBolga] = useState(false), sidast = useRef(-1)
+  const kynning = useKynning(KYN, { n: 'Þar sem bein mætast', allt: 'Allur liðurinn', texti: <><Mal>Liðir halda beinunum saman og leyfa þeim samt að hreyfast. Í þeim sem hreyfast mest er mjótt bil með vökva og brjósk á endum beinanna, svo þau renna mjúklega hvort á öðru. <H b="157, 160; Gr 18" /></Mal>
+    <Mal>Því lausar sem beinin falla saman, því meira hreyfast þau. Þau fara þá líka frekar úr lið. <H b="157" /></Mal></> })
   useTif(ham === 'svampur' || ham === 'sina' ? 160 : 0)
   useEffect(() => { setKr(0); setThungi(0); setGanga(false); setGag(true); setV([0, 0, 0]); setHv(0); setMark(null); setNadi(false); setStig(0); setTog(0); setBond(true); setBolga(false) }, [ham, PS.T])
   useEffect(() => { TH.kraftur = kr / 100 }, [kr])
@@ -66,7 +78,7 @@ export default function Lidir({ heim }: { heim: () => void }) {
   // Læstur ás gefur ekkert eftir og hrekkur til baka.
   useEffect(() => { if (laest < 0) return; const id = setTimeout(() => { setV((x) => x.map((y, i) => (i === laest ? 0 : y)) as P3); setLaest(-1) }, 700); return () => clearTimeout(id) }, [laest, v])
   useEffect(() => {
-    const s = stada(h, l, hv / 100), m = mark && stada(mark.h, mark.l, mark.v); HRE.stada = s; HRE.flatur = HREYF[h].fl; HRE.lidur = l; HRE.fokus = mark ? mark.l : l; HRE.mark = m
+    const s = stada(h, l, hv / 100), m = mark && stada(mark.h, mark.l, mark.v); HRE.stada = s; HRE.flatur = HREYF[h].fl; HRE.lidur = l; HRE.fokus = mark ? mark.l : HREYF[h].lidir.length > 1 ? 'oxl' : l; HRE.mark = m
     if (m && !nadi && munur(s, m) < 0.16) { setNadi(true); setStig((x) => x + 1) }
   }, [h, l, hv, mark, nadi])
   useEffect(() => { SI.tog = tog / 100; SI.bond = bond ? 1 : 0; SI.bolga = bolga ? 1 : 0 }, [tog, bond, bolga])
@@ -83,6 +95,8 @@ export default function Lidir({ heim }: { heim: () => void }) {
     const L = HREYF[a].lidir, b = L[Math.floor(Math.random() * L.length)], ein = (a === 0 && (b === 'olnbogi' || b === 'hne' || b === 'mjodm')) || (a === 1 && b === 'oxl'), s = ein || Math.random() > 0.4 ? 1 : -1
     setMark({ h: a, l: b, v: a === 3 ? -0.9 : s * (0.65 + Math.random() * 0.3) }); setNadi(false); setHv(0)
   }
+
+  useEffect(() => { if (leikur) nyrSkuggi(); else setMark(null) }, [leikur]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const thrir = <>
     <h2>{Math.abs(kr) < 12 ? 'Sama tog, þrír ólíkir liðir' : 'Aðeins einn gefur eftir'}</h2>
@@ -123,10 +137,10 @@ export default function Lidir({ heim }: { heim: () => void }) {
     <h2>{syn ? `${syn.v > 0 ? HREYF[syn.h].b : HREYF[syn.h].a}: ${LN[syn.l].toLowerCase()}` : mark ? 'Náðu skugganum' : nafn}</h2>
     <Mal className="meginmal lagmark">{mark && !nadi ? <>Veldu hreyfingu og lið og dragðu þar til beinin falla ofan í bláa skuggann.</> : <>{HREYF[syn ? syn.h : h].t} <H b={HREYF[syn ? syn.h : h].h} /></>}</Mal>
     <div className="valkostir i-rod">{HREYF.map((x, i) => <button key={i} type="button" aria-pressed={h === i} onClick={() => { setH(i); setHv(0); if (!x.lidir.includes(l)) setL(x.lidir[0]) }}>{x.n}</button>)}</div>
-    {hr.lidir.length > 1 && <div className="valkostir i-rod">{hr.lidir.map((x) => <button key={x} type="button" aria-pressed={l === x} onClick={() => { setL(x); setHv(0) }}>{LN[x]}</button>)}</div>}
+    {leikur && hr.lidir.length > 1 && <div className="valkostir i-rod">{hr.lidir.map((x) => <button key={x} type="button" aria-pressed={l === x} onClick={() => { setL(x); setHv(0) }}>{LN[x]}</button>)}</div>}
     <div className="styrkur"><label>{einhlida ? 'Rétt – beygt' : velta ? 'Lófi aftur – lófi fram' : `${hr.a} – ${hr.b.toLowerCase()}`}<input type="range" min={einhlida ? 0 : -100} max={velta ? 0 : 100} value={hv} onChange={(x) => setHv(+x.target.value)} /></label></div>
-    <div className="takkar"><button type="button" className="adal" onClick={nyrSkuggi}>{mark ? (nadi ? 'Næsti skuggi' : 'Annan skugga') : 'Elta skuggann'}</button>{mark && <button type="button" onClick={() => { setMark(null); setNadi(false) }}>Hætta</button>}</div>
-    <Mal className="smatt">{mark ? `Skuggar sem þú hefur náð: ${stig}` : 'Glæra platan er flöturinn sem hreyfingin liggur í. Vinstri hliðin hreyfist.'}</Mal>
+    {leikur && <div className="takkar"><button type="button" className={nadi ? 'adal' : undefined} onClick={nyrSkuggi}>{nadi ? 'Næsti skuggi' : 'Annan skugga'}</button></div>}
+    <Mal className="smatt">{leikur ? `Skuggar sem þú hefur náð: ${stig}` : `${hr.lidir.length > 1 ? 'Smelltu á nafn á lið til að hreyfa hann. ' : ''}Glæra platan er flöturinn sem hreyfingin liggur í.`}</Mal>
   </>
   const sina = <>
     <h2>{!bond ? 'Sinin strekkist eins og bogastrengur' : bolga ? 'Fingurinn smellur' : tog > 40 ? 'Sinin fylgir beinunum' : 'Sin í slíðri'}</h2>
@@ -139,10 +153,11 @@ export default function Lidir({ heim }: { heim: () => void }) {
     <ul className="lykill i-rod"><li><i style={{ background: '#d8c69c' }} />Sin</li><li><i style={{ background: '#d98a6a' }} />Hringband</li><li><i style={{ background: '#4fa8e0' }} />Slíður með vökva</li></ul>
     <Mal className="smatt">Slímbelgir gera svipað gagn annars staðar. Þeir eru litlir vökvapúðar milli sinar og beins eða húðar og beins. <H b="Gr 18; 161" /></Mal>
   </>
-  const LY: Record<Ham, string> = { thrir: 'Höfuðkúpa, hryggjarliðir og olnbogi undir sama krafti', svampur: 'Þversnið af lið þar sem brjósk þjappast saman', sex: `${G.n} með hreyfiásum`, hreyf: 'Beinagrind sem hreyfir vinstri handlegg og fótlegg', sina: 'Fingur með beygisin í slíðri' }
+  const profval = PS.profa && <Takkar merki="Próf" kostir={[['nei', 'Spurningar'], ['ja', 'Elta skuggann']]} gildi={leik ? 'ja' : 'nei'} velja={(x) => setLeik(x === 'ja')} />, syna: Ham = leikur ? 'hreyf' : ham
+  const LY: Record<Ham, string> = { heild: 'Þversnið af lið með brjóski, vökva og liðpoka', thrir: 'Höfuðkúpa, hryggjarliðir og olnbogi undir sama krafti', svampur: 'Þversnið af lið þar sem brjósk þjappast saman', sex: `${G.n} með hreyfiásum`, hreyf: 'Beinagrind sem hreyfir vinstri handlegg og fótlegg', sina: 'Fingur með beygisin í slíðri' }
   return (
-    <Leiksvid titill="Liðir og brjósk" heim={heim} ham={PS.flipi} hamir={[['thrir', 'Þrjár gerðir'], ['svampur', 'Brjósksvampur'], ['sex', 'Sex liðir'], ['hreyf', 'Hreyfingar'], ['sina', 'Sinar í slíðri'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : `${ham}${ham === 'sex' ? gerd : ''}`} blad={PS.blad ?? { thrir, svampur, sex, hreyf, sina }[ham]}>
-      <Strigi key={ham} horn={HORN[ham]} hlidrun={0.12} ljomi={0.3} lysing={LY[ham]}><Suspense fallback={null}>{{ thrir: <Thrir />, svampur: <Svampur />, sex: <Asar key={gerd} gerd={gerd} />, hreyf: <Hreyfing />, sina: <Sina /> }[ham]}</Suspense></Strigi>
+    <Leiksvid titill="Liðir og brjósk" heim={heim} ham={PS.flipi} hamir={[['heild', 'Liðurinn'], ['thrir', 'Þrjár gerðir'], ['svampur', 'Brjósksvampur'], ['sex', 'Sex liðir'], ['hreyf', 'Hreyfingar'], ['sina', 'Sinar í slíðri'], ['profa', 'Prófa mig']]} onHam={(x) => { kynning.nulla(); setLeik(false); setHam(x) }} lykill={PS.profa ? `profa${leik}` : ham === 'heild' ? kynning.lykill : `${ham}${ham === 'sex' ? gerd : ''}`} blad={PS.profa ? <>{profval}{leikur ? hreyf : PS.blad}</> : { heild: kynning.blad, thrir, svampur, sex, hreyf, sina }[ham]}>
+      <Strigi key={syna} horn={HORN[syna]} hlidrun={0.12} ljomi={0.3} lysing={LY[syna]}><Suspense fallback={null}>{{ heild: <Svampur>{KYN.filter((x) => kynning.sest(x.id)).map((x) => <Merki key={x.id} position={x.p!} hlid={x.hl! * (MJO ? 0.5 : 1)} texti={x.n} flokkur={kynning.valid === x.id ? 'lina fremst' : 'lina'} onSmell={() => kynning.smella(x.id)} />)}</Svampur>, thrir: <Thrir />, svampur: <Svampur />, sex: <Asar key={gerd} gerd={gerd} />, hreyf: <Hreyfing lidir={PS.profa || hr.lidir.length < 2 ? [] : hr.lidir} valinn={l} onLidur={(x) => { setL(x); setHv(0) }} />, sina: <Sina /> }[syna]}</Suspense></Strigi>
     </Leiksvid>
   )
 }

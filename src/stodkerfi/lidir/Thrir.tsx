@@ -28,16 +28,16 @@ export function Thrir() {
     const p = thof.attributes.position, g = grunnur; for (let i = 0; i < p.count; i++) { const y = g[i * 3 + 1], w = mjuk(-0.36, -0.2, y); v.set(g[i * 3], y + 0.28, g[i * 3 + 2] - 0.94).applyMatrix4(M); p.setXYZ(i, g[i * 3], y + (v.y - 0.28 - y) * w, g[i * 3 + 2] + (v.z + 0.94 - g[i * 3 + 2]) * w) } p.needsUpdate = true
     fr.current!.quaternion.setFromAxisAngle(ax, -0.95 - 0.95 * k)
   })
-  const c = J.olnbogi.c, X = simi ? [-1.35, 0.6, 2.3] : [-2.45, 0.4, 2.75], S = simi ? 0.62 : 1
+  const c = J.olnbogi.c, X = simi ? [-1.2, 0.35, 1.75] : [-2.45, 0.4, 2.75], S = simi ? 0.88 : 1
   return <group>
-    <group ref={(e) => { hop.current[0] = e }} position={[X[0], simi ? 0.4 : 0.35, 0]} rotation={[0.5, 0.35, 0]} scale={1.05 * S}>
+    <group ref={(e) => { hop.current[0] = e }} position={[X[0], simi ? -0.55 : 0.35, 0]} rotation={[0.5, 0.35, 0]} scale={1.05 * S}>
       <mesh geometry={G.A} material={E.kupa} raycast={() => null} /><mesh ref={kV} geometry={G.V} material={E.kupa} raycast={() => null} /><mesh ref={kH} geometry={G.H} material={E.kupa} raycast={() => null} />
-      <Merki position={[0, 1.02, 0]} texti="Saumur" />
+      <Merki position={[0, 1.02, 0]} texti="Saumur" hlid={simi ? 0 : 60} flokkur="lina" />
     </group>
-    <group position={[X[1], simi ? 0.4 : 0.35, 0]} rotation={[0.12, -0.95, 0]} scale={1.75 * S}><group position={[0, 0.58, -0.83]}>
+    <group position={[X[1], simi ? 0.9 : 0.35, 0]} rotation={[0.12, -0.95, 0]} scale={1.75 * S}><group position={[0, 0.58, -0.83]}>
       {['l4', 'l5', 'd_l4', 'd_l5'].map((n) => <mesh key={n} geometry={H[n].geometry} material={n[0] === 'd' ? E.thof : E.lid} raycast={() => null} />)}<mesh geometry={thof} material={E.thof} raycast={() => null} frustumCulled={false} />
       <group position={[0, -0.28, 0.94]}><group ref={l3}><group position={[0, 0.28, -0.94]}>{['l3', 'l2', 'd_l2'].map((n) => <mesh key={n} geometry={H[n].geometry} material={n[0] === 'd' ? E.thof : E.lid} raycast={() => null} />)}</group></group></group>
-      <Merki position={[0, 0.72, 0.75]} texti="Hryggþófi" />
+      <Merki position={[0, -0.28, 1.25]} texti="Hryggþófi" hlid={-50} flokkur="lina" />
     </group></group>
     <group position={[X[2], simi ? 0.2 : 0, 0]} rotation={[0.1, -0.9, 0]} scale={0.88 * S}><group position={[-c[0], -c[1], -c[2]]}>
       <mesh geometry={G.uh} material={E.bein} raycast={() => null} /><group position={c as [number, number, number]}><group ref={fr}><mesh geometry={G.fram} material={E.bein} position={[-c[0], -c[1], -c[2]]} raycast={() => null} /></group></group>

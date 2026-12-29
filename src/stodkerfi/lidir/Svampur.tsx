@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mjuk, slembi } from '../../svid/Leiksvid'
@@ -26,7 +26,7 @@ int ki=int(clamp((1.-ku)*${FR}.,0.,${FR - 1}.));float nn=kN[ki];vec3 kc=mix(vec3
   }
   return m
 }
-export function Svampur() {
+export function Svampur({ children }: { children?: ReactNode }) {
   const u = useMemo(() => ({ kP: { value: 0 }, kD: { value: 0 }, kH: { value: 0.3 } }), []), N = useMemo(() => ({ value: new Float32Array(FR).fill(0.8) }), [])
   const M = useMemo(() => ({ bn: lagefni(false, true, u, N), bu: lagefni(true, true, u, N), kn: lagefni(false, false, u, N), ku: lagefni(true, false, u, N) }), [u, N])
   const box = useMemo(() => new THREE.BoxGeometry(B, 1, Dy, 80, 24, 6), []), st = useRef({ t: 0, p: 0, hr: 0.4, sl: 0.4, gag: 1 })
@@ -79,6 +79,6 @@ export function Svampur() {
       const s = i % 2 ? 1 : -1, x0 = 2.9 * s, x1 = (slembi(i, 1) - 0.5) * 4, a = mjuk(0, 0.55, uf), d = mjuk(0.55, 1, uf) * (0.2 + 0.75 * hr), x = x0 + (x1 - x0) * a, xx = Math.max(-B / 2, Math.min(B / 2, x)), uppi = i % 4 < 2, mid = (nedri(xx, 1) + efri(xx, 1)) / 2, y = uppi ? efri(xx, 1 - d) : nedri(xx, 1 - d)
       o.position.set(x, mid + (y - mid) * mjuk(0.5, 0.65, uf), Dy / 2 + 0.05); o.scale.setScalar(0.028 * Math.sin(Math.PI * uf))
     }} />
-    <Merki position={[-1.9, 0.75, Dy / 2]} texti="Glærbrjósk" hlid={-90} flokkur="lina" /><Merki position={[2.45, 2.15, Dy / 2]} texti="Bein" hlid={40} flokkur="lina" /><Merki position={[2.95, 0.4, Dy / 2]} texti="Liðhimna" hlid={50} flokkur="lina" /><Merki position={[0.6, -0.28, Dy / 2]} texti="Liðvökvi" hlid={-230} flokkur="lina" breyta={(e) => { e.style.opacity = innerWidth < 760 ? '0' : '1' }} />
+    {children ?? <><Merki position={[-1.9, 0.75, Dy / 2]} texti="Glærbrjósk" hlid={-90} flokkur="lina" /><Merki position={[2.45, 2.15, Dy / 2]} texti="Bein" hlid={40} flokkur="lina" /><Merki position={[2.95, 0.4, Dy / 2]} texti="Liðhimna" hlid={50} flokkur="lina" /><Merki position={[0.6, -0.28, Dy / 2]} texti="Liðvökvi" hlid={-230} flokkur="lina" breyta={(e) => { e.style.opacity = innerWidth < 760 ? '0' : '1' }} /></>}
   </group>
 }
