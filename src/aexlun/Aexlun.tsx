@@ -6,16 +6,34 @@ import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { Merki } from '../svid/Merki'
+import { Takkar } from '../lifur/efni'
+import { MJO, useKynning, type Hluti } from '../liffaerin/Kynning'
 import { hallaP } from './halli'
-import { HK, Karl, Kona, Pipla, PIPLA, type Syn, type Vorn } from './Liffaeri'
+import { HK, KS, Karl, Kona, Pipla, PIPLA, type Syn, type Vorn } from './Liffaeri'
 import { Dagarit, gildi, Hringrasin, KURFUR, LITIR } from './Hringur'
 import { Aevi, Blodrustig, Bolfesta, eggfjoldi, Egglos, Frjovgun, Klofnun } from './Egg'
 import { EFNI, FAE, Faeding, faeSkref, Fylgjutota, HRID, hrid, Legid, MedgonguNofn, MJOLK, Mjolk, nullaFae, sjuga, VIKUR, type Efni } from './Medganga'
 import { aevitexti, EGG, FRJ, hringtexti, KLO, KVEN, MED, SAD, SPURN, VARNIR } from './gogn'
 
-type Ham = 'sad' | 'kven' | 'hringur' | 'egg' | 'medganga' | 'varnir' | 'prof'
+type Ham = 'heild' | 'sad' | 'kven' | 'hringur' | 'egg' | 'medganga' | 'varnir' | 'prof'
+/** Kynningin fremst: hvert er hlutverk líffæranna hjá konu og karli. */
+const KONA: Hluti[] = [
+  { id: 'stokkur', n: 'Eggjastokkar', la: 'Ovaria', x: 'Geyma eggin og láta oftast eitt losna í mánuði. Þeir mynda líka estrógen og prógesterón, sem segja leginu að búa sig undir þungun.', b: 'Gu 987, 989', p: [4.82, -0.28, -0.11], hl: 110 },
+  { id: 'leidari', n: 'Eggjaleiðarar', la: 'Tubae uterinae', x: 'Grípa eggið þegar það losnar og flytja það í legið. Sáðfrumurnar koma á móti, svo hér verður frjóvgunin oftast. Lokist leiðararnir komast þær ekki að egginu.', b: 'Gu 1003; Gr 478; 555', p: [6.29, 0.81, -0.92], hl: 60 },
+  { id: 'leg', n: 'Leg', la: 'Uterus', x: 'Slímhúðin þykknar í hverjum mánuði svo frjóvgað egg geti fest sig þar og fengið næringu. Vöðvinn utan um heldur á fóstrinu í níu mánuði og ýtir því svo út í fæðingu.', b: 'Gu 987, 1005, 1012', p: [-0.9, -2.2, 1.3], hl: -150 },
+  { id: 'leggong', n: 'Leggöng', la: 'Vagina', x: 'Leiðin inn fyrir sáðfrumurnar og út fyrir barnið. Umhverfið er súrt og sáðfrumurnar komast þar varla áfram fyrr en sæðisvökvinn hefur jafnað sýruna.', b: 'Gu 976; Gr 480', p: [1.2, -10.4, 0.6], hl: 110 },
+]
+/** Röðin er sú sama og stod í Karl: 0 er eistað og 5 þvagrásin. */
+const KARL: Hluti[] = [
+  { id: 'eista', n: 'Eistu', la: 'Testes', x: 'Mynda allt að 120 milljónir sáðfrumna á dag og hormónið testósterón. Þau hanga utan við kviðinn þar sem er um 2 °C svalara, því of mikill hiti stöðvar myndunina.', b: 'Gu 975, 977', p: [4.7, -6.8, 0.3], hl: 80 },
+  { id: 'lyppa', n: 'Eistnalyppur', la: 'Epididymides', x: 'Nýjar sáðfrumur geta ekki synt og ekki frjóvgað egg. Þær eru nokkra daga á leið um sex metra langa píplu hér og fá þá getuna til þess.', b: 'Gu 975', p: [1, -6.6, 0.4], hl: -60 },
+  { id: 'sadras', n: 'Sáðrásir', la: 'Ductus deferentes', x: 'Bera sáðfrumurnar úr pungnum og upp að blöðruhálskirtlinum. Sé skorið á þær komast sáðfrumurnar ekki út. Þannig virkar ófrjósemisaðgerð karla.', b: 'Gu 973; 555', p: [4.8, 5.5, 2.6], hl: 50 },
+  { id: 'bladra', n: 'Sáðblöðrur', la: 'Vesiculae seminales', x: 'Hér verða til um 60% af sæðinu. Vökvinn er með frúktósa sem sáðfrumurnar nærast á þar til ein þeirra nær egginu.', b: 'Gu 976', p: [-2.3, 6.4, 0.9], hl: -30 },
+  { id: 'hals', n: 'Blöðruhálskirtill', la: 'Prostata', x: 'Bætir við um 30% af sæðinu. Vökvinn er örlítið basískur og jafnar sýruna í leggöngunum, svo sáðfrumurnar komist af stað.', b: 'Gu 976', p: [1.7, 2.6, 0.3], hl: 150 },
+  { id: 'ras', n: 'Þvagrás', la: 'Urethra', x: 'Síðasti spölurinn út. Smáir kirtlar meðfram henni gera hana hála með slími.', b: 'Gu 973', p: [5.85, -4.4, 0.3], hl: 80 },
+]
 const HORN: Record<string, Horn> = {
-  karl: { fra: [1.4, 0.5, 14.4], a: [0.7, -0.6, 0] }, kn: { fra: [2.6, -1.6, 8.4], a: [1.6, -2.15, 0] }, ku: { fra: [0.6, 1.8, 8.6], a: [0.4, 1.1, 0] }, pipla: { fra: [1.4, 0.4, 14], a: [0.9, -0.6, 0] },
+  karlk: { fra: [1.3, 0.9, 17], a: [0.6, 0.15, 0] }, karl: { fra: [1.4, 0.5, 14.4], a: [0.7, -0.6, 0] }, kn: { fra: [2.6, -1.6, 8.4], a: [1.6, -2.15, 0] }, ku: { fra: [0.6, 1.8, 8.6], a: [0.4, 1.1, 0] }, pipla: { fra: [1.4, 0.4, 14], a: [0.9, -0.6, 0] },
   kona: { fra: [1, 0.2, 17.6], a: [0.4, -0.7, 0] }, kven: { fra: [2.6, 1.6, 20.4], a: [0.4, -0.85, 0] }, leg: { fra: [1, 0.8, 12.8], a: [0.35, 0.75, 0] }, leid: { fra: [2.7, 3, 8.2], a: [2, 2.6, 0] },
   kutan: { fra: [10.4, 2.6, 15.6], a: [0.4, -0.25, 0.4], }, kutans: { fra: [10, 3, 16.4], a: [0.4, 0.4, 0.4] }, khlid: { fra: [16.5, 1.4, 4.2], a: [0, -0.4, 0.1] }, khlids: { fra: [17.6, 2, 4.4], a: [0, 0.3, 0.1] },
   kvens: { fra: [1.6, 1.4, 19.8], a: [0.35, 0.45, 0] }, kvenv: { fra: [1.6, 0.7, 19.8], a: [0.35, -0.35, 0] },
@@ -31,15 +49,24 @@ function Medgraf({ v }: { v: number }) {
 }
 
 export default function Aexlun({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('sad'), [i, setI] = useState(0), [lota, setLota] = useState(0), [, tik] = useState(0)
+  const [ham, setHam] = useState<Ham>('heild'), [i, setI] = useState(0), [lota, setLota] = useState(0), [, tik] = useState(0)
   const [d, setD] = useState(3), [spilar, setSpilar] = useState(false), [aldur, setAldur] = useState(0), [fas, setFas] = useState(0), [klo, setKlo] = useState(0)
   const [vika, setVika] = useState(6), [efni, setEfni] = useState<Efni>('sur'), [vorn, setVorn] = useState(0), [lh, setLh] = useState(true), [fsh, setFsh] = useState(true), [frumur, setFrumur] = useState(true), [syn, setSyn] = useState<Syn>('utan'), [hl, setHl] = useState<string | null>(null)
   const lif = (ham === 'sad' && i === 1) || (ham === 'medganga' && i > 1)
   useEffect(() => { if (!lif) return; const id = setInterval(() => tik((n) => n + 1), 120); return () => clearInterval(id) }, [lif])
   useEffect(() => { if (!spilar || ham !== 'hringur') return; return tifa(() => setD((x) => (x >= 28 ? 0 : Math.min(28, x + 0.08))), 40) }, [spilar, ham])
+  const [kyn, setKyn] = useState<'kona' | 'karl'>('kona')
+  const konan = useKynning(KONA, { n: 'Hér getur nýtt líf orðið til', texti: <><Mal>Einu sinni í mánuði losnar egg úr eggjastokki og fer um eggjaleiðarann í átt að leginu. Hitti það sáðfrumu á leiðinni festist það í leginu og verður að fóstri. <H b="Gu 987" /></Mal><Mal>Frjóvgist það ekki falla hormónin sem héldu slímhúð legsins við. Þá losnar hún og það eru blæðingarnar. <H b="Gu 993, 998" /></Mal></> })
+  const karlinn = useKynning(KARL, { n: 'Hér verða sáðfrumurnar til', texti: <><Mal>Sáðfrumurnar myndast í eistunum og þroskast í lyppunum. Sáðrásin ber þær upp í grindarholið, þar sem þær fá með sér vökva áður en þær fara út um þvagrásina. <H b="Gu 973, 975" /></Mal><Mal>Án vökvans kæmust þær stutt. Hann nærir þær og jafnar sýruna í leggöngunum. <H b="Gu 976" /></Mal></> })
+  const K = kyn === 'kona' ? konan : karlinn
   const fara = (n: number) => { setI(n); setLota(lota + 1); setKlo(0); nullaFae(); MJOLK.t = 99; MJOLK.n = 0 }
   let blad: ReactNode, sena: ReactNode, horn = HORN.karl, nidri: ReactNode = null, lyk = `${ham}${i}`
-  if (ham === 'sad') {
+  if (ham === 'heild') {
+    const M = (kyn === 'kona' ? KONA : KARL).filter((x) => K.sest(x.id)).map((x) => <Merki key={x.id} position={kyn === 'kona' ? hallaP(x.p!, 1) : x.p!} hlid={x.hl! * (MJO ? 0.5 : 1)} texti={x.n} flokkur={K.valid === x.id ? 'lina fremst' : 'lina'} onSmell={() => K.smella(x.id)} />)
+    lyk = `${kyn}${K.lykill}`; horn = kyn === 'kona' ? HORN[MJO ? 'kutans' : 'kutan'] : HORN.karlk
+    blad = <><Takkar merki="Líkami" kostir={[['kona', 'Konan'], ['karl', 'Karlinn']]} gildi={kyn} velja={(x) => { setKyn(x); konan.nulla(); karlinn.nulla() }} />{K.blad}</>
+    sena = kyn === 'kona' ? <Kona key="heild" syn="utan" val={K.valid} nofn={false}>{M}</Kona> : <><Karl stod={KARL.findIndex((x) => x.id === K.valid)} nofn={false} /><group scale={KS} position={[0.1, 0, 0]}>{M}</group></>
+  } else if (ham === 'sad') {
     const s = SAD[i]; nidri = <Strengur s={SAD.map((x) => x.t)} i={i} fara={fara} />
     blad = <><h2>{s.h}</h2>{s.x && <Mal>{s.x} <H b={s.b} /></Mal>}</>
     if (i === 1) {
@@ -110,7 +137,7 @@ export default function Aexlun({ heim }: { heim: () => void }) {
       <div className="kirtlaval"><h3>Veldu aðferð</h3><div>{VARNIR.map((x, n) => <button key={x.n} type="button" aria-pressed={n === vorn} onClick={() => setVorn(n)}>{x.n}</button>)}</div></div><Mal className="smatt">Hlutfall þungana á fyrsta ári. <H b="555" /></Mal></>
   } else { blad = <Prof spurningar={SPURN} />; sena = <Kona stod={-1} nofn={false} />; horn = HORN.kona }
   return (
-    <Leiksvid titill="Æxlunin" heim={heim} ham={ham} hamir={[['sad', 'Sáðfruman'], ['kven', 'Kvenlíffærin'], ['hringur', 'Tíðahringurinn'], ['egg', 'Eggið'], ['medganga', 'Meðgangan'], ['varnir', 'Getnaðarvarnir'], ['prof', 'Prófa mig']]} onHam={(h) => { setHam(h); fara(0); setSpilar(false) }} lykill={lyk} blad={blad} nidri={nidri}>
+    <Leiksvid titill="Æxlunin" heim={heim} ham={ham} hamir={[['heild', 'Æxlunarfærin'], ['sad', 'Sáðfruman'], ['kven', 'Kvenlíffærin'], ['hringur', 'Tíðahringurinn'], ['egg', 'Eggið'], ['medganga', 'Meðgangan'], ['varnir', 'Getnaðarvarnir'], ['prof', 'Prófa mig']]} onHam={(h) => { setHam(h); konan.nulla(); karlinn.nulla(); fara(0); setSpilar(false) }} lykill={lyk} blad={blad} nidri={nidri}>
       <Strigi horn={horn} hlidrun={0.1} ljomi={0.35} max={ham === 'kven' ? 34 : 26} lysing="Þrívíddarmynd af æxlunarfærum og fósturþroska"><Suspense fallback={null}>{sena}</Suspense></Strigi>
     </Leiksvid>
   )
