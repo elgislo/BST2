@@ -8,7 +8,7 @@ import Profa from './Profa'
 import Veggurinn from './Veggurinn'
 import Verkurinn from './Verkurinn'
 
-const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['liffaerid', 'Líffærið', Liffaerid], ['veggurinn', 'Veggurinn', Veggurinn], ['hlutverk', 'Hlutverkið', Hlutverk], ['bolgan', 'Bólgan', Bolgan], ['verkurinn', 'Verkurinn', Verkurinn], ['adgerd', 'Meðferðin', Adgerd], ['profa', 'Prófa þig', Profa]]
+const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['liffaerid', 'Líffærið', Liffaerid], ['veggurinn', 'Veggurinn', Veggurinn], ['hlutverk', 'Hlutverkið', Hlutverk], ['bolgan', 'Bólgan', Bolgan], ['verkurinn', 'Verkurinn', Verkurinn], ['adgerd', 'Meðferðin', Adgerd], ['profa', 'Prófa mig', Profa]]
 const HAMIR = FLIPAR.map(([h, t]) => [h, t] as [string, string])
 const lesa = () => { const u = location.hash.split('/')[2]; return HAMIR.some(([h]) => h === u) ? u : FLIPAR[0][0] }
 export default function Botnlanginn({ heim }: { heim: () => void }) {
