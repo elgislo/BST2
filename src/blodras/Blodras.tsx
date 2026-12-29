@@ -4,13 +4,16 @@ import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
 import { SPURN } from './spurn'
+import { MJO, useKynning, type Hluti } from '../liffaerin/Kynning'
+import { Merki } from '../svid/Merki'
+import LEIDIR from '../data/leidir.json'
 import Kroppur, { type KroppStada } from '../heim/Kroppur'
 import Aedagerdir, { AED, type Gerd } from './Aedagerdir'
 import Thrystirit from './Thrystirit'
 import { AFANGAR, Ferdalag } from './Ferdalag'
 import Haraed, { type HaraedSyn } from './Haraed'
 
-type Ham = 'ferd' | 'aedar' | 'haraed' | 'prof'
+type Ham = 'heild' | 'ferd' | 'aedar' | 'haraed' | 'prof'
 const HEILL: Horn = { fra: [0, 0.6, 32.5], a: [0, -0.7, 0] }, BYRJUN: Horn = { fra: [1.6, 4.3, 7.5], a: [0.42, 3.5, 0.4] }
 const HH: Horn = { fra: [-2.5, 2.2, 21], a: [0, 0.2, 0] }
 const HARAED: [HaraedSyn, string, string, string][] = [
@@ -28,8 +31,20 @@ const GERDIR: { id: Gerd; n: string; t: string; x: string; b: string; mm: string
 const NONA: number[] = []
 const lesaMerkt = (): string[] => { try { return JSON.parse(localStorage.getItem('ferdir') ?? '[]') } catch { return [] } }
 
+const aSlagaed = LEIDIR.slag.fotv[Math.round(LEIDIR.slag.fotv.length * 0.55)] as [number, number, number], aBlaaed = LEIDIR.blaa.foth[Math.round(LEIDIR.blaa.foth.length * 0.2)] as [number, number, number], ihendi = LEIDIR.blaa.handv[0] as [number, number, number]
+const KYN: Hluti[] = [
+  { id: 'hjarta', n: 'Hjartað', la: 'Cor', x: 'Dælan sem heldur blóðinu á hreyfingu. Það fer allan hringinn á um það bil mínútu í hvíld en allt að sex sinnum á mínútu í mikilli áreynslu, því þá þurfa vöðvarnir meira súrefni.', b: 'Gu 4', p: [0.35, 3.75, 0.5], hl: 130 },
+  { id: 'slag', n: 'Slagæðar', la: 'Arteriae', x: 'Flytja blóðið frá hjartanu út í vefina. Þrýstingurinn er hár og blóðið fer hratt, svo veggurinn er sterkur.', b: 'Gu 157', p: aSlagaed, hl: 120 },
+  { id: 'har', n: 'Háræðar', la: 'Vasa capillaria', x: 'Örþunnar æðar sem tengja slagæðar og bláæðar, svo smáar að þær sjást ekki hér. Aðeins í þeim komast súrefni og næring út til frumnanna og úrgangur inn í blóðið. Nær engin fruma er lengra en 50 míkrómetra frá háræð.', b: 'Gu 5, 157', p: ihendi, hl: 100 },
+  { id: 'blaa', n: 'Bláæðar', la: 'Venae', x: 'Flytja blóðið aftur til hjartans undir lágum þrýstingi og geyma meira en helming alls blóðs. Þær geta dregist saman og skilað hluta af forðanum þegar líkaminn þarf á því að halda.', b: 'Gu 157', p: aBlaaed, hl: -120 },
+  { id: 'lungna', n: 'Lungnahringrás', s: 'Lungun', la: 'Circulatio pulmonalis', x: 'Hægra hvolfið sendir blóðið til lungnanna. Þar losnar það við koltvísýring og sækir nýtt súrefni áður en vinstra hvolfið dælir því út um líkamann.', b: 'Gu 5, 101, 157', p: [-0.75, 4.35, 0.2], hl: -130 },
+]
+const AEDASYN: Record<string, string[]> = { slag: ['slagaedar'], blaa: ['blaaedar'], lungna: ['lungnaslagaedar', 'lungnablaaedar'] }
+
 export default function Blodras({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('ferd'), [af, setAf] = useState(-1), [i, setI] = useState(0), [ferd, setFerd] = useState(false), [rangt, setRangt] = useState(NONA), [villur, setVillur] = useState(0), [merkt, setMerkt] = useState(lesaMerkt)
+  const kyn = useKynning(KYN, { n: 'Blóðið fer í lokaðan hring', allt: 'Allt', texti: <><Mal>Hjartað dælir blóðinu út um slagæðar og það kemur aftur um bláæðar. Á leiðinni færir það frumunum súrefni, næringu og hormón og tekur við úrgangi. <H b="Gu 157" /></Mal><Mal>Þetta má ekki stöðvast, því frumurnar eiga nær engan forða af súrefni. Fái heilinn ekkert blóð missir fólk meðvitund á fáeinum sekúndum. <H b="Gu 149, 557" /></Mal></> })
+  const ks: KroppStada = useMemo(() => ({ birta: (n) => (n === 'hjarta' ? (kyn.valid && kyn.valid !== 'hjarta' ? 0.25 : 1) : 0), valid: [], merki: false, vagga: false, aed: (n) => (!kyn.valid || kyn.valid === 'har' ? [0.95, 1] : AEDASYN[kyn.valid]?.includes(n) ? [1, 1] : [0.12, 0]) }), [kyn.valid])
+  const [ham, setHam] = useState<Ham>('heild'), [af, setAf] = useState(-1), [i, setI] = useState(0), [ferd, setFerd] = useState(false), [rangt, setRangt] = useState(NONA), [villur, setVillur] = useState(0), [merkt, setMerkt] = useState(lesaMerkt)
   const [h, setH] = useState(0), [g, setG] = useState(0), [vidd, setVidd] = useState(0.5)
   const a = AFANGAR[af], leggur = a?.leggir[i], lok = !!a && i >= a.leggir.length
   const s: KroppStada = useMemo(() => ({ birta: (n) => (n === 'hjarta' ? 1 : 0), valid: [], aed: () => [0.95, 1], vagga: true }), [])
@@ -70,8 +85,9 @@ export default function Blodras({ heim }: { heim: () => void }) {
       <Mal className="smatt">Sameindir eru ekki í réttum stærðarhlutföllum.</Mal></>
   )
   return (
-    <Leiksvid titill="Blóðrásin" heim={heim} ham={ham} hamir={[['ferd', 'Vertu blóðkorn'], ['aedar', 'Æðarnar'], ['haraed', 'Inni í háræð'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setAf(-1) }} lykill={ham === 'ferd' ? `f${af}${i}${ferd}` : `${ham}${h}${g}`} blad={ham === 'ferd' ? ferdblad : ham === 'aedar' ? aedablad : ham === 'haraed' ? haraed : <Prof spurningar={SPURN} />} nidri={ham === 'aedar' && <Thrystirit gerd={G.id} onVelja={(x) => setG(GERDIR.findIndex((y) => y.id === x))} />}>
-      {ham === 'aedar' ? <Strigi key="a" horn={G.horn} hlidrun={0.13} ljomi={0.3} lysing={`${G.t}. ${G.x}`}><Aedagerdir gerd={G.id} /></Strigi>
+    <Leiksvid titill="Blóðrásin" heim={heim} ham={ham} hamir={[['heild', 'Æðakerfið'], ['ferd', 'Vertu blóðkorn'], ['aedar', 'Æðarnar'], ['haraed', 'Inni í háræð'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); setAf(-1); kyn.nulla() }} lykill={ham === 'heild' ? kyn.lykill : ham === 'ferd' ? `f${af}${i}${ferd}` : `${ham}${h}${g}`} blad={ham === 'heild' ? kyn.blad : ham === 'ferd' ? ferdblad : ham === 'aedar' ? aedablad : ham === 'haraed' ? haraed : <Prof spurningar={SPURN} />} nidri={ham === 'aedar' && <Thrystirit gerd={G.id} onVelja={(x) => setG(GERDIR.findIndex((y) => y.id === x))} />}>
+      {ham === 'heild' ? <Strigi key="k" horn={HEILL} hlidrun={0.08} ljomi={0.5} lysing="Hjartað og æðarnar í öllum líkamanum"><Suspense fallback={null}><Kroppur s={ks} onVelja={kyn.smella} />{KYN.filter((x) => kyn.sest(x.id)).map((x) => <Merki key={x.id} position={x.p!} hlid={x.hl! * (MJO ? 0.5 : 1)} texti={x.n} flokkur={kyn.valid === x.id ? 'lina fremst' : 'lina'} onSmell={() => kyn.smella(x.id)} />)}</Suspense></Strigi>
+        : ham === 'aedar' ? <Strigi key="a" horn={G.horn} hlidrun={0.13} ljomi={0.3} lysing={`${G.t}. ${G.x}`}><Aedagerdir gerd={G.id} /></Strigi>
         : ham === 'haraed' ? <Strigi key="h" horn={HH} hlidrun={0.12} ljomi={0.3} lysing="Rauð blóðkorn fara í einfaldri röð um háræð"><Haraed syn={hh[0]} /></Strigi>
           : <Strigi key={a ? 'f' : 'b'} horn={a ? BYRJUN : HEILL} hlidrun={a ? 0.12 : 0.05} ljomi={a ? 0.35 : 0.5} lysing="Æðakerfi líkamans"><Suspense fallback={null}>{a ? <Ferdalag a={a} i={i} ferd={ferd} onKomid={() => setKomid(true)} /> : <Kroppur s={s} />}</Suspense></Strigi>}
     </Leiksvid>
