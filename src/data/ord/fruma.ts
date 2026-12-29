@@ -77,7 +77,7 @@ export default [
   w('Na⁺-K⁺-dæla', 'Na⁺-K⁺-dæl:va, Na⁺-K⁺ dæl:va, Na⁺/K⁺ dæl:va', 'Prótein í himnunni sem dælir natríum út og kalíum inn. Það kostar orku úr ATP.', 'Gu 53'),
   w('Viðtaki', 'viðtak:ki, viðtökum, viðtökunum', 'Prótein sem ákveðið efni passar í eins og lykill í skrá. Þá breytist eitthvað í frumunni.', 'Al 528; Ja 12'),
   w('Litni', 'litni, litnið, litninu', 'DNA vafið utan um prótein, eins og það liggur í kjarnanum á milli skiptinga.', 'Al 179, 184'),
-  w('Styrkfallandi', 'styrkfallandi, styrkfallanda, styrkfallandinn, styrkfallandann, styrkhalli, styrkhalla, styrkhallanum, styrkhallinn', 'Munur á styrk efnis á tveimur stöðum. Efnið leitar sjálft þangað sem minna er af því.', 'Al 387'),
+  w('Styrkfallandi', 'styrkfallandi, styrkfallanda, styrkfallandinn, styrkfallandann, styrkhalli, styrkhalla, styrkhallanum, styrkhallinn, styrkfallandanum, styrkfallandans', 'Munur á styrk efnis á tveimur stöðum. Efnið leitar sjálft þangað sem minna er af því.', 'Al 387'),
   w('Blóðrof', 'blóðrof:hk', 'Rauð blóðkorn springa og blóðrauðinn lekur út.', 'Gu 446'),
   w('GLUT4', 'GLUT4', 'Ferja sem hleypir glúkósa inn í vöðva- og fitufrumur. Insúlín kveikir á henni.', 'Gu 50'),
   w('Insúlín', 'insúlín:hk', 'Hormón úr brisinu. Það hleypir sykri úr blóðinu inn í frumurnar svo blóðsykurinn lækkar.', 'Gu 939, 941'),
