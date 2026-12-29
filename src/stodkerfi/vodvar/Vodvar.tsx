@@ -4,7 +4,7 @@ import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
 import { FEST, NR, type Vodvi } from './likan'
 import { VO, Vodvamerki, deyfa, sya, type Tog } from './Likami'
-import { FJOR, HREYFINGAR, THRI, TVI, type Hl, type Togar } from './hreyfingar'
+import { FJOR, HREYFINGAR, THRI, TVI, skref, type Hl, type Togar } from './hreyfingar'
 import { Atridasena, HR, Hreyfisena, Leiksena, Skodun, setjaNofn } from './Senur'
 import { LinaGraf } from '../sameiginlegt/LinaGraf'
 import { BOLUR, TAUGAR } from './atridi'
@@ -45,18 +45,19 @@ const TOGHORN: Record<'laeri' | 'okkli', Horn> = { laeri: { fra: [3.1, -0.15, -3
 const Taug = ({ k }: { k: Vodvi }) => { const t = VOD[k].t; return t ? <>{TAUGNOFN[t][0]} <i>({TAUGNOFN[t][1]})</i></> : <>Engin, þetta er bandvefur</> }
 
 export default function Vodvar({ heim }: { heim: () => void }) {
-  const PS = useProfa<Ham>('heild', SPURN), { setHam } = PS, [leik, setLeik] = useState(false), leikur = PS.profa && leik, ham: Ham = leikur ? 'leikur' : PS.ham, [i, setI] = useState(0), [bil, setBil] = useState(-1), [f, setF] = useState(0), [gengur, setGengur] = useState(true), sledi = useRef<HTMLInputElement>(null)
+  const PS = useProfa<Ham>('heild', SPURN), { setHam } = PS, [leik, setLeik] = useState(false), leikur = PS.profa && leik, ham: Ham = leikur ? 'leikur' : PS.ham, [i, setI] = useState(0), [bil, setBil] = useState(-1), [f, setF] = useState(0), sledi = useRef<HTMLInputElement>(null)
   const [lag, setLag] = useState(0), [sv, setSv] = useState(0), [valinn, setValinn] = useState<Vodvi | null>(null), [flett, setFlett] = useState<Vodvi[]>([])
   const [ta, setTa] = useState(0), [slitin, setSlitin] = useState(false), [bo, setBo] = useState(0)
   const [rod, setRod] = useState<number[]>(() => stokka()), [nr, setNr] = useState(0), [stig, setStig] = useState(0), [svar, setSvar] = useState<{ k: Vodvi; rett: boolean } | null>(null)
   const [tog, setTog] = useState<'laeri' | 'okkli'>('laeri'), [rif, setRif] = useState(0), [spennt, setSpennt] = useState(false)
   useEffect(() => { TO.rif = rif / 100; if (!rif) TO.gengur = true }, [rif]); useEffect(() => { TO.spennt = spennt; TO.ms = 0; TO.gengur = true }, [spennt, tog, ham]); useEffect(() => { if (ham !== 'tognun') setRif(0) }, [ham])
-  useEffect(() => { HR.gengur = gengur }, [gengur])
   const kynning = useKynning(KYN, { n: 'Vöðvar hreyfa beinin með því að toga', allt: 'Allir vöðvar', smatt: 'Smelltu á vöðva til að sjá hvað hann gerir.', texti: <>
     <Mal>Vöðvarnir festast í bein með sinum. Þegar vöðvi styttist togar hann í beinið og liðurinn hreyfist. <H b="189–190" /></Mal>
     <Mal>Til að hreyfa beinið til baka þarf annar vöðvi að toga á móti. Þess vegna vinna þeir flestir í pörum, og á meðan annar dregst saman slaknar á hinum. <H b="190; TG 30" /></Mal>
   </> })
-  useEffect(() => { if (PS.profa) return; setGengur(true); setBil(-1); setF(0) }, [i, ham, PS.profa])
+  useEffect(() => { if (PS.profa) return; setBil(-1); setF(0) }, [i, ham, PS.profa])
+  // Hreyfingin stoppar við lok hvers skrefs. Þegar eitthvað bilar, og í „Prófa mig“, endurtekur hún sig.
+  useEffect(() => { HR.gengur = true; HR.stopp = ham === 'hreyf' && !PS.profa && bil < 0 ? skref(HREYFINGAR[i])[0][1] : null }, [i, ham, bil, PS.profa])
   const h = HREYFINGAR[i], B = bil >= 0 ? h.bilanir[bil] : null, F = h.fasar[Math.min(f, h.fasar.length - 1)], T = TAUGAR[ta], Bo = BOLUR[bo]
   const onFasi = useCallback((x: number) => setF(x), [])
   // Skoðun: flettu lögum og einstökum vöðvum burt.
@@ -76,7 +77,7 @@ export default function Vodvar({ heim }: { heim: () => void }) {
   useSvarsena(PS, (h2, x, y) => {
     const nr = (L: { id: string }[]) => Math.max(0, L.findIndex((m) => m.id === x))
     setValinn(null)
-    if (h2 === 'hreyf') { setI(nr(HREYFINGAR)); setBil(y ? +y : -1); setF(0); setGengur(true) }
+    if (h2 === 'hreyf') { setI(nr(HREYFINGAR)); setBil(y ? +y : -1); setF(0); HR.gengur = true }
     if (h2 === 'taug') { setTa(nr(TAUGAR)); setSlitin(true) }
     if (h2 === 'bolur') setBo(nr(BOLUR))
     if (h2 === 'tognun') { setTog(x as 'laeri' | 'okkli'); setSpennt(false); setRif(x === 'okkli' ? 60 : 0) }
@@ -85,19 +86,23 @@ export default function Vodvar({ heim }: { heim: () => void }) {
   const sp = SPURNINGAR[rod[nr % rod.length]]
   const svara = useCallback((k: Vodvi, hl: 0 | 1) => setSvar((x) => { if (x?.rett) return x; const rett = sp.rett.some((r) => r.k === k && (r.hl === 'b' || (r.hl === 'v') === (hl === 0) || !sp.hlid)); if (rett && !x) setStig((n) => n + 1); return { k, rett } }), [sp])
   const horn = useMemo(() => simahorn(ham === 'heild' ? SVAEDI[0].horn : ham === 'hreyf' ? (h.id === 'standa' ? haekka(h.horn) : h.horn) : ham === 'taug' ? (T.id === 'dalks' ? haekka(T.horn) : T.horn) : ham === 'bolur' ? BOLUR[bo].horn : ham === 'tognun' ? laekka(TOGHORN[tog]) : ham === 'leikur' ? sp.horn : SVAEDI[sv].horn), [ham, h, sv, ta, bo, sp, tog])
-  /** Nöfn á þeim vöðvum sem vinna í atriðinu. Þegar eitthvað er slitið eru það þeir sem duttu út. */
-  const merkin = useMemo(() => ham === 'hreyf' ? merkja(B?.breyta ? [[['hryggrettir'], 's', 'v']] : B ? [[B.burt, 's', 'v']] : h.fasar.flatMap((x) => x.togar), h.horn, B ? 2 : 3) : ham === 'taug' ? merkja(T.togar, T.horn, 3) : ham === 'bolur' ? merkja(Bo.togar, Bo.horn, 3) : [], [ham, h, B, T, Bo])
+  /** Nöfn á þeim vöðvum sem vinna í atriðinu, í hreyfingunum aðeins í skrefinu sem sést. Þegar eitthvað er slitið eru það þeir sem duttu út. */
+  const merkin = useMemo(() => ham === 'hreyf' ? merkja(B?.breyta ? [[['hryggrettir'], 's', 'v']] : B ? [[B.burt, 's', 'v']] : F.togar, h.horn, B ? 2 : 3, F.thett) : ham === 'taug' ? merkja(T.togar, T.horn, 3) : ham === 'bolur' ? merkja(Bo.togar, Bo.horn, 3) : [], [ham, h, B, F, T, Bo])
+  /** Leikur eitt skref. `strax` byrjar á því, annars líður hreyfingin áfram þangað. */
+  const leika = (j: number, strax = false) => { const [a, b] = skref(h)[j]; if (strax) HR.t = a; HR.stopp = b; HR.gengur = true }
   const hreyf = <>
-    <h2>{B ? B.n : F.n}</h2>
+    <h2>{B ? B.hnappur : h.sp[simi ? 1 : 0]}</h2>
+    {!B && <Takkar merki="Skref" kostir={h.fasar.map((x, j): [string, string] => [String(j), `${j + 1}. ${x.n}`])} gildi={String(f)} velja={(x) => leika(+x, true)} />}
     <Mal className="meginmal lagmark">{B ? B.t : F.t}</Mal>
+    <div className="takkar"><button type="button" className="adal" onClick={() => (B ? setBil(-1) : leika((f + 1) % h.fasar.length))}>{B ? 'Til baka í skrefin' : f + 1 < h.fasar.length ? 'Næsta skref' : 'Byrja aftur'}</button>{h.bilanir.map((b, j) => bil !== j && <button key={j} type="button" onClick={() => setBil(j)}>{b.hnappur}</button>)}</div>
     <Takkar merki="Hvað hreyfist" kostir={HOPAR.map(([n]): [string, string] => [n, n])} gildi={hopur(HOPAR, h.id)[0]} velja={(x) => setI(HREYFINGAR.findIndex((y) => y.id === HOPAR.find((z) => z[0] === x)![1][0]))} />
     <Takkar merki="Hreyfing" kostir={hopur(HOPAR, h.id)[1].map((x): [string, string] => [x, HREYFINGAR.find((y) => y.id === x)!.n])} gildi={h.id} velja={(x) => setI(HREYFINGAR.findIndex((y) => y.id === x))} />
-    <div className="styrkur"><label>Hreyfingin<input ref={sledi} type="range" min={0} max={100} step={0.5} defaultValue={0} onPointerUp={(e) => e.currentTarget.blur()} onChange={(e) => { setGengur(false); const L = (B?.lyk ?? h.lyk); HR.t = (+e.target.value / 100) * L[L.length - 1].t * 0.9999 }} /></label></div>
-    <div className="takkar"><button type="button" className="adal" onClick={() => setGengur(!gengur)}>{gengur ? 'Stansa' : 'Spila'}</button>{h.bilanir.map((b, j) => <button key={j} type="button" aria-pressed={bil === j} onClick={() => { setBil(bil === j ? -1 : j); setGengur(true) }}>{b.hnappur}</button>)}</div>
+    <div className="styrkur"><label>Hreyfingin<input ref={sledi} type="range" min={0} max={100} step={0.5} defaultValue={0} onPointerUp={(e) => e.currentTarget.blur()} onChange={(e) => { HR.gengur = false; const L = (B?.lyk ?? h.lyk); HR.t = (+e.target.value / 100) * L[L.length - 1].t * 0.9999 }} /></label></div>
     <ul className="lykill i-rod">{(['s', 'l', 'k'] as Tog[]).map((t) => <li key={t}><i style={{ background: LITIR[t] }} />{TOGNAFN[t]}</li>)}</ul>
     <Mal className="smatt">Smelltu á vöðva til að sjá hvar hann festist.</Mal>
   </>
   const taug = <>
+    <Mal className="smatt">Vöðvi togar aðeins ef taugin segir honum það. Hér sérðu hvað dettur út ef hún skaddast. <H b="TG 18–19" /></Mal>
     <h2>{slitin ? T.nl : T.n}</h2>
     {!slitin && <p className="latina">{T.la}</p>}
     <Mal className="meginmal lagmark">{slitin ? T.tl : T.t}</Mal>
@@ -106,13 +111,16 @@ export default function Vodvar({ heim }: { heim: () => void }) {
     <Takkar merki="Taug" kostir={hopur(TAUGAHOPAR, T.id)[1].map((x): [string, string] => [x, TAUGAR.find((y) => y.id === x)!.n])} gildi={T.id} velja={(x) => { setTa(TAUGAR.findIndex((y) => y.id === x)); setSlitin(false) }} />
   </>
   const bolur = <>
+    <Mal className="smatt">Handleggir og fætur þurfa stöðugan bol til að hreyfast frá. Hér sérðu vöðvana sem halda honum uppi og anda fyrir þig. <H b="TG 161–162" /></Mal>
     <h2>{Bo.n}</h2>
     {Bo.la && <p className="latina">{Bo.la}</p>}
     <Mal className="meginmal lagmark">{Bo.t}</Mal>
     <div className="valkostir i-rod">{BOLUR.map((x, j) => <button key={x.id} type="button" aria-pressed={bo === j} onClick={() => setBo(j)}>{x.n}</button>)}</div>
   </>
   const togval = <div className="valkostir i-rod">{([['laeri', 'Í vöðva'], ['okkli', 'Í liðbandi']] as const).map(([k, n]) => <button key={k} type="button" aria-pressed={tog === k} onClick={() => { setTog(k); setRif(0); setSpennt(false) }}>{n}</button>)}</div>
+  const samhengi = <Mal className="smatt">Vöðvar og liðbönd þola aðeins visst tog. Hér sérðu hvað gerist þegar það verður of mikið.</Mal>
   const tognun = tog === 'laeri' ? <>
+    {samhengi}
     <h2>{!rif ? 'Vöðvinn hemlar um leið og hann lengist' : rif < 40 ? 'Fáir þræðir rifna' : rif < 85 ? 'Fleiri þræðir rifna' : 'Vöðvinn slitnar í sundur'}</h2>
     <Mal className="meginmal lagmark">{!rif ? <>Rétt áður en fóturinn lendir sveiflast fótleggurinn fram. Aftanlærisvöðvarnir hemla hann og eru þá lengstir. Þá er hætta á tognun. <H r={['higashihara14']} /></>
       : rif < 40 ? <>Í vægri tognun er rifan lítil og vökvi safnast fyrir inni í vöðvanum. <H b="Gr 599" /></>
@@ -123,6 +131,7 @@ export default function Vodvar({ heim }: { heim: () => void }) {
     <LinaGraf x={[0, 1]} y={[70, 125]} h={150} linur={[{ p: lengdarferill(), litur: '#4fb4ff' }]} svaedi={[0.74, 0.96]} nu={() => [TO.u, lengdNu()]} asar={['Eitt skref', 'Lengd vöðvans (%)']} merki={[{ x: 0.2, t: 'Á jörðu' }, { x: LENGST, t: 'Hemlar' }]} lysing="Lengd tvíhöfða læris yfir eitt hlaupaskref" onDrag={(x) => { setRif(0); setTimeout(() => { TO.gengur = false; TO.u = Math.min(0.999, x) }) }} />
     <Mal className="smatt">Langi haus tvíhöfðans tognar oftast. Önnur mæling bendir til þess að hættan sé mest um leið og fóturinn lendir. Lengdin er reiknuð úr líkaninu. <H r={['yagiz24', 'ono14']} /></Mal>
   </> : <>
+    {samhengi}
     <h2>{spennt ? 'Vöðvarnir halda á móti' : 'Vöðvarnir svara of seint'}</h2>
     <Mal className="meginmal lagmark">{spennt ? <>Dálksvöðvarnir snúa ilinni út. Ef þeir toga strax halda þeir ökklanum. Séu þeir máttlausir verður ökklinn óstöðugur og liðbandið utan á honum rifnar oft. <H b="TG 147, 148" /></>
       : <>Fóturinn lendir skakkt og rúllar inn á um 50 millisekúndum. Dálksvöðvarnir svara ekki fyrr en eftir um 60. Þá er fremsta liðbandið þegar rifnað. <H r={['fong09']} /></>}</Mal>
@@ -141,6 +150,7 @@ export default function Vodvar({ heim }: { heim: () => void }) {
   </>
   const v = valinn ? VOD[valinn] : null
   const skodun = <>
+    {!v && <Mal className="smatt">Í hreyfingunum sjást aðeins vöðvarnir sem vinna. Hér eru þeir allir, í lögum hver utan á öðrum.</Mal>}
     <h2>{v ? v.n : ['Ysta lagið', 'Annað lag', 'Þriðja lag', 'Innsta lagið'][lag]}</h2>
     {v ? <>
       <p className="latina">{v.la}</p>
@@ -163,14 +173,14 @@ export default function Vodvar({ heim }: { heim: () => void }) {
 const SKYLD: Partial<Record<Svaedi, Svaedi[]>> = { mjodm: ['bolur', 'laeri'], laeri: ['mjodm'], bolur: ['oxl', 'mjodm'], oxl: ['armur', 'hals'], hals: ['oxl'], fram: ['hond'], hond: ['fram'], leggur: ['il'], il: ['leggur'], armur: ['oxl', 'fram'] }
 const hopur = (H: [string, string[]][], id: string) => H.find((x) => x[1].includes(id))!
 /** Helstu vöðvarnir í atriðinu, einn úr hverjum hópi sem togar, þeir ystu fyrst. Nafnið fer þeim megin sem vöðvinn snýr við myndavélinni. */
-function merkja(L: Togar[], horn: Horn, mest: number): [Vodvi, 0 | 1, string, number][] {
+function merkja(L: Togar[], horn: Horn, mest: number, thett = 0): [Vodvi, 0 | 1, string, number][] {
   const s = new Map<string, [Vodvi, Hl]>(), dx = horn.fra[0] - horn.a[0], dz = horn.fra[2] - horn.a[2]
   for (const [v, , hl] of L) { const k = [...v].sort((a, b) => VOD[a].lag - VOD[b].lag)[0]; if (k && !s.has(nafn(k))) s.set(nafn(k), [k, hl]) }
   const ut: [Vodvi, 0 | 1, string, number][] = [], upptekid: [number, number][] = []
   for (const [n, [k, hl]] of [...s].sort((a, b) => VOD[a[1][0]].lag - VOD[b[1][0]].lag)) {
-    if (ut.length >= (simi ? Math.min(2, mest) : mest)) break
+    if (ut.length >= (simi ? Math.min(thett || 2, mest) : mest)) break
     // Nöfn sem lentu í sömu hæð fara sitt hvorum megin. Vöðvar handleggsins teljast allir í sömu hæð af því að hann beygist.
-    const o = hl === 'h' ? 1 : 0, m = FEST[k].m, y = ['armur', 'fram', 'hond'].includes(VOD[k].sv) ? 0.5 : m[1] * 0.3, laust = (x: number) => !upptekid.some(([a, b]) => a === x && Math.abs(b - y) < (simi ? 0.7 : 0.45))
+    const o = hl === 'h' ? 1 : 0, m = FEST[k].m, y = ['armur', 'fram', 'hond'].includes(VOD[k].sv) ? 0.5 : m[1] * 0.3, laust = (x: number) => !upptekid.some(([a, b]) => a === x && Math.abs(b - y) < (thett ? 9 : simi ? 0.7 : 0.45))
     let x = ((o ? -m[0] : m[0]) * 0.3 - horn.a[0]) * dz - (m[2] * 0.3 - horn.a[2]) * dx < 0 ? -1 : 1
     if (!laust(x)) x = -x; if (!laust(x)) continue
     upptekid.push([x, y]); ut.push([k, o, n, x * 80])

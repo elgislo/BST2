@@ -8,8 +8,8 @@ import { Taugaleid } from './Taugar'
 import type { Atridi } from './leidir'
 import { HREYFINGAR, fasiGangs, type Hreyfing } from './hreyfingar'
 
-/** Hreyfingin sem er í gangi: númer, bilun (−1 er engin), tími og hvort hún líður sjálf. */
-export const HR = { i: 0, bil: -1, t: 0, gengur: true, fela: false, bil2: null as [number, number] | null }
+/** Hreyfingin sem er í gangi: númer, bilun (−1 er engin), tími og hvort hún líður sjálf. Hún stoppar við `stopp` ef það er sett. */
+export const HR = { i: 0, bil: -1, t: 0, gengur: true, fela: false, bil2: null as [number, number] | null, stopp: null as number | null }
 /** Vöðvarnir sem hreyfingin notar í einhverjum fasa. */
 export const notadir = (h: Hreyfing) => new Set<Vodvi>([...h.fasar.flatMap((f) => f.togar.flatMap((t) => t[0])), ...h.bilanir.flatMap((b) => b.burt)])
 const bil = new Float32Array(LENGD)
@@ -24,7 +24,7 @@ export function Spilari({ onFasi, sledi }: { onFasi: (f: number) => void; sledi:
   const sidast = useRef(-1)
   useFrame((_, dt0) => {
     const h = HREYFINGAR[HR.i], B = HR.bil >= 0 ? h.bilanir[HR.bil] : null, lyk = B?.lyk ?? h.lyk, enda = lyk[lyk.length - 1].t
-    if (HR.gengur) { HR.t += Math.min(dt0, 0.05); if (HR.bil2) { if (HR.t >= HR.bil2[1] || HR.t < HR.bil2[0]) HR.t = HR.bil2[0] } else if (HR.t >= enda) HR.t %= enda }
+    if (HR.gengur) { const adur = HR.t; HR.t += Math.min(dt0, 0.05); if (HR.bil2) { if (HR.t >= HR.bil2[1] || HR.t < HR.bil2[0]) HR.t = HR.bil2[0] } else if (HR.stopp !== null && adur < HR.stopp && HR.t >= HR.stopp) { HR.t = HR.stopp; HR.gengur = false } else if (HR.t >= enda) HR.t %= enda }
     if (sledi.current && document.activeElement !== sledi.current) sledi.current.value = String((HR.t / enda) * 100)
     VO.hradi = 22; const f = setja(h); hreinsaVirkni()
     const kveikja = (fasi: number, adeins?: 0 | 1) => h.fasar[fasi]?.togar.forEach(([L, t, hl]) => L.forEach((k) => {
