@@ -6,15 +6,13 @@ import { H } from '../components/Smatt'
 import { Aed, MJO, ror, Takkar, type Rammi } from '../lifur/efni'
 import '../lifur/lifur.css'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
-import { useNafnaleikur } from '../svid/Nafnaleikur'
 import { Nofn } from '../svid/Nofn'
-import { stokkva } from '../svid/leid'
 import { vefjaefni } from '../svid/vefur'
 import { NEMAR, type NemiId } from './gogn'
 
-type HudGerd = 'harlaus' | 'haerd'
+export type HudGerd = 'harlaus' | 'haerd'
 
-const HORN: Horn = {
+export const HORN: Horn = {
   fra: MJO ? [3.6, 2.2, 13.5] : [3.8, 2.0, 10.6],
   a: MJO ? [0, -0.5, 0] : [0, -0.1, 0],
 }
@@ -229,38 +227,35 @@ export function HudSena({ hud, valid, onVelja, vagga = false }: {
 
 export default function Nemarnir({ ramma }: { ramma: Rammi }) {
   const [hud, setHud] = useState<HudGerd>('harlaus')
-  const [v0, setV] = useState<NemiId>('meissner')
+  const [v0, setV] = useState<NemiId | 'allt'>('allt')
 
   const syna = useMemo(() => NEMAR.filter((n) => n.hud === 'baedi' || n.hud === hud), [hud])
-  const v = syna.some((n) => n.id === v0) ? v0 : syna[0].id
-  const nl = useNafnaleikur(syna.map(({ id, n, x, b }) => ({ id, n, x, b })), { fjoldi: syna.length })
-  const valid = nl.virkt ? nl.lyst ?? '' : v
-  const h = syna.find((x) => x.id === v)!
-  const nofn = syna.map((x) => ({ id: x.id, p: x.p, texti: x.n, hlid: x.hl, bent: x.id === valid }))
+  const h = syna.find((n) => n.id === v0), v = h ? h.id : 'allt'
+  const nofn = syna.map((x) => ({ id: x.id, p: x.p, texti: x.n, hlid: x.hl, bent: x.id === v }))
+  const smella = (id: NemiId) => setV(id === v ? 'allt' : id)
 
-  const smella = (id: NemiId) => {
-    if (nl.virkt) nl.smella(id)
-    else setV(id)
-  }
-
-  const blad = nl.virkt ? nl.blad : (
+  const blad = (
     <>
       <Takkar merki="Húðgerð" kostir={[['harlaus', 'Hárlaus húð'], ['haerd', 'Hærð húð']]} gildi={hud} velja={setHud} />
-      <h2>{h.n}</h2>
-      {h.l && <p className="latina">{h.l}</p>}
-      <Mal>{h.x} <H b={h.b} /></Mal>
-      <div className="maelar">
-        <div><span>Taugaþráður</span><b>{h.thradur}</b></div>
-        <div><span>Aðlögun</span><b>{h.adlogun}</b></div>
-      </div>
-      <div className="takkar">
-        <button type="button" className="adal" onClick={() => nl.byrja()}>Nafnaleikur</button>
-        <button type="button" onClick={() => stokkva('/hudin')}>Lög húðarinnar</button>
-      </div>
+      {h ? <>
+        <h2>{h.n}</h2>
+        {h.l && <p className="latina">{h.l}</p>}
+        <Mal>{h.x} <H b={h.b} /></Mal>
+        <div className="maelar">
+          <div><span>Taugaþráður</span><b>{h.thradur}</b></div>
+          <div><span>Aðlögun</span><b>{h.adlogun}</b></div>
+        </div>
+      </> : <>
+        <h2>Nemar breyta snertingu í taugaboð</h2>
+        <Mal>Hver gerð svarar sínu: ein léttri snertingu, önnur titringi og sú þriðja stöðugum þrýstingi. Þess vegna finnur þú muninn. Nemarnir vara líka við skaða. Þeir sem missa sársaukaskynið hreyfa sig ekki undan þrýstingi og fá sár. <H b="Gu 571, 572, 583" /></Mal>
+        <Mal>Sumir eru rétt undir yfirhúðinni og aðrir djúpt í húðinni. Þéttastir eru þeir í fingurgómum og vörum, svo þar finnur þú best hvar snertingin er. <H b="Gu 571, 572" /></Mal>
+      </>}
+      {MJO && <Takkar merki="Hlutar" kostir={[['allt', 'Allir nemarnir'], ...syna.map((x) => [x.id, x.n] as [NemiId, string])]} gildi={v} velja={setV} />}
+      {h && !MJO && <div className="takkar"><button type="button" onClick={() => setV('allt')}>Allir nemarnir</button></div>}
       <Mal className="smatt">
         {hud === 'harlaus'
           ? <>Fingurgómar og varir eru hárlaus húð með þéttu neti af Meissner-kornum og Merkel-diskum fyrir fína snertingu. <H b="Gu 571, 572" /></>
-          : <>Í hærðri húð eru nánast engin Meissner-korn en hársekkjanemar taka við hlutverkinu að nema fyrstu snertingu og hreyfingu. <H b="Gu 572" /></>}
+          : <>Í hærðri húð eru nánast engin Meissner-korn en hársekkjanemar taka við hlutverkinu að nema fyrstu snertingu og hreyfingu. <H b="Gu 572" /></>} <a href="#/hudin">Skoða lög húðarinnar</a>
       </Mal>
     </>
   )
@@ -269,7 +264,7 @@ export default function Nemarnir({ ramma }: { ramma: Rammi }) {
     <Leiksvid
       {...ramma}
       stadur="Nemarnir í húðinni"
-      lykill={`${hud}${valid}${nl.lykill}`}
+      lykill={`${hud}${v}`}
       samantekt={
         <Mal>
           Snerting, þrýstingur, titringur, hiti, kuldi, sársauki og staða liðanna berast öll um sérhæfða nema í húð, vöðvum og liðum. Hver tegund taugaþráða ber eina ákveðna tegund skyns alla leið í sinn stað í miðtaugakerfinu. <H b="Gu 559, 571" />
@@ -278,8 +273,8 @@ export default function Nemarnir({ ramma }: { ramma: Rammi }) {
       blad={blad}
     >
       <Strigi horn={HORN} hlidrun={0.12} min={4} max={24} ljomi={0.28} lysing="Þrívíddarsneið af húð með sex tegundum snertinema">
-        <HudSena hud={hud} valid={valid} onVelja={smella} />
-        {!nl.virkt && <Nofn listi={MJO ? nofn.filter((x) => x.bent) : nofn} onSmell={(id) => setV(id as NemiId)} jadar={44} />}
+        <HudSena hud={hud} valid={h ? v : ''} onVelja={smella} />
+        <Nofn listi={MJO ? nofn.filter((x) => x.bent) : nofn} onSmell={(id) => smella(id as NemiId)} jadar={44} />
       </Strigi>
     </Leiksvid>
   )
