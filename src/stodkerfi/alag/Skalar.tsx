@@ -78,11 +78,11 @@ export function Skalar({ adeins }: { adeins?: 'oxl' | 'mjodm' }) {
       <mesh ref={vb} geometry={G.vid} material={E.vid} raycast={() => null} />
       <group ref={herda}><mesh geometry={G.herda} material={E.bein} raycast={() => null} /><mesh geometry={G.lo.g} material={E.brun} raycast={() => null} /><mesh ref={vm} geometry={G.vod} material={E.vod} frustumCulled={false} raycast={() => null} renderOrder={3} />
         <group ref={uh}><mesh geometry={G.uh} material={E.kula} raycast={() => null} /></group></group>
-      <group ref={orO}>{Or()}</group><group ref={geiri} position={[ox, oy, oz + 0.02]}><Geiri r={1.5} horn={() => s.current.tO} lina="#ffb14a" /></group>{!adeins && <Merki position={[ox, oy + 0.45, oz]} texti="Öxl" hlid={simi ? 0 : -60} />}</group></group>
+      <group ref={orO}>{Or()}</group><group ref={geiri} position={[ox, oy, oz + 0.02]}><Geiri r={1.5} horn={() => s.current.tO} lina="#ffb14a" /></group>{!adeins && <Merki position={[ox, oy + 0.45, oz]} texti="Öxl" hlid={simi ? 0 : -60} flokkur="lina" />}</group></group>
     <group ref={yM}><group position={[-mx, -my, -mz]}>
       <mesh geometry={G.mj} material={E.bein} raycast={() => null} /><mesh geometry={G.lm.g} material={E.brun} raycast={() => null} /><group ref={fe}><mesh geometry={G.f} material={E.kula} raycast={() => null} /></group>
       <group visible={SK.lidbond > 0 && SK.ham !== 2}><Knippi {...G.il} mid={[0.02, 0, 0.09]} r={0.034} fB={fB} virkni={spenna} litur="#b8a584" virkur="#ff7a4a" bunga={0.25} sin={0} /><Knippi {...G.pu} mid={[0, 0, 0.09]} r={0.028} fB={fB} virkni={spenna} litur="#a8957a" virkur="#ff7a4a" bunga={0.25} sin={0} /><Knippi {...G.is} mid={[0, 0, -0.08]} r={0.032} fB={fB} virkni={spenna} litur="#a8957a" virkur="#ff7a4a" bunga={0.25} sin={0} /></group>
-      <group ref={orM}>{Or()}</group><group position={[mx, my, mz + 0.02]}><Geiri r={1.5} horn={() => s.current.tM} lina="#4fe0b0" /></group>{!adeins && <Merki position={[mx + 0.1, my + 0.5, mz]} texti="Mjöðm" hlid={simi ? 0 : 80} />}</group></group>
+      <group ref={orM}>{Or()}</group><group position={[mx, my, mz + 0.02]}><Geiri r={1.5} horn={() => s.current.tM} lina="#4fe0b0" /></group>{!adeins && <Merki position={[mx + 0.1, my + 0.5, mz]} texti="Mjöðm" hlid={simi ? 0 : 80} flokkur="lina" />}</group></group>
   </group>
 }
 const Yy = new THREE.Vector3(0, 1, 0)
