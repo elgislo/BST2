@@ -35,7 +35,7 @@ export function Skilvinda({ hct, keyrsla, valid, onVelja }: { hct: number; keyrs
     }
     return m
   }, [u])
-  useEffect(() => { SV.s = 0; SV.snun = 3.4 }, [keyrsla])
+  useEffect(() => { SV.s = keyrsla ? 0 : 1; SV.snun = keyrsla ? 3.4 : 0 }, [keyrsla])
   useFrame((_, dt0) => {
     const dt = Math.min(dt0, 0.05); if (SV.snun > 0) SV.snun = Math.max(0, SV.snun - dt)
     const v = SV.snun > 0 ? mjuk(3.4, 2.9, SV.snun) * mjuk(0, 0.8, SV.snun) : 0; SV.s = SV.snun > 0 ? mjuk(3.1, 0.7, SV.snun) : 1; ha.current += (hct - ha.current) * Math.min(1, dt * 6)

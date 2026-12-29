@@ -4,10 +4,11 @@ import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
+import { useKynning, type Hluti } from '../liffaerin/Kynning'
 import { SPURN } from './spurn'
 import { Aettartre, Blodgjof, FR, Skilvinda, ST, Storknun, stSkref, type Flokkur, type FrumuId, type Lag, type Truflun } from './Senur'
 
-type Ham = 'skil' | 'frumur' | 'storkna' | 'flokkar' | 'prof'
+type Ham = 'heild' | 'skil' | 'frumur' | 'storkna' | 'flokkar' | 'prof'
 const SYNI: Record<string, { n: string; h: number; t: string; b: string }> = {
   heil: { n: 'Heilbrigð', h: 0.45, t: 'Blóðkornaskil (hematocrit) sýna hve stór hluti blóðsins er frumur, venjulega um 40 til 45%. Nær allar þessar frumur eru rauð blóðkorn.', b: 'Gu 413' },
   leysi: { n: 'Blóðleysi', h: 0.27, t: 'Of fá rauð blóðkorn eða of lítill blóðrauði. Seigja blóðsins lækkar og hjartað þarf að dæla mun hraðar til að skila vefjunum nægu súrefni, en í erfiði þrýtur orkuna fljótt.', b: 'Gu 420, 421' },
@@ -54,8 +55,15 @@ const domur = (g: Flokkur, t: Flokkur): { ok: boolean; x: string; b: string } =>
 const SK: Horn = { fra: [0.6, 1.2, 17], a: [0, 0, 0] }, TR: Horn = { fra: [0.3, 1.2, 21.5], a: [0.5, 0.55, 0] }, SO: Horn = { fra: [1.2, 3.4, 14.5], a: [0, -0.5, 0] }, BF: Horn = { fra: [0, 0.4, 15], a: [0, 0.1, 0] }
 const sam = <T,>(a: T[]) => [...a].map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1])
 
+const KYN: Hluti[] = [
+  { id: 'vokvi', n: 'Blóðvökvi', la: 'Plasma', x: 'Er að mestu vatn og ber næringu, hormón og úrgang um líkamann. Próteinin í honum halda vatninu inni í æðunum. Séu þau of lítil lekur vökvi út í vefina og þeir bólgna.', b: 'Gu 184, 298; 333' },
+  { id: 'hvit', n: 'Hvít blóðkorn og blóðflögur', s: 'Hvít og flögur', la: 'Leucocyti, thrombocyti', x: 'Hvítu blóðkornin ráðast á sýkla. Hætti mergurinn að búa þau til er líkaminn varnarlaus gegn bakteríum. Blóðflögurnar loka götum sem koma á æðarnar, svo blóðið renni ekki út.', b: 'Gu 423, 431, 451' },
+  { id: 'raud', n: 'Rauð blóðkorn', la: 'Erythrocyti', x: 'Full af blóðrauða, sem tekur upp súrefni í lungunum og sleppir því í vefjunum. Séu þau of fá þarf hjartað að dæla meira blóði til að frumurnar fái nóg.', b: 'Gu 413, 420' },
+]
+
 export default function Blodid({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('skil'), [syni, setSyni] = useState('heil'), [k, setK] = useState(1), [lag, setLag] = useState<Lag | null>(null), [fr, setFr] = useState<FrumuId | null>(null)
+  const kyn = useKynning(KYN, { n: 'Blóðið er vökvi með frumum', allt: 'Allt blóðið', texti: <><Mal>Það flytur súrefni og næringu til frumnanna og úrgang frá þeim. Það ver líka gegn sýklum, jafnar hitann í líkamanum og lokar sárum þegar það storknar. <H b="333" /></Mal><Mal>Hér er blóð í glasi sem hefur verið snúið hratt. Þá sökkva þyngstu frumurnar til botns og sést úr hverju það er. <H b="Gu 413" /></Mal></>, smatt: 'Smelltu á lag í glasinu til að sjá hvað það gerir.' })
+  const [ham, setHam] = useState<Ham>('heild'), [syni, setSyni] = useState('heil'), [k, setK] = useState(1), [lag, setLag] = useState<Lag | null>(null), [fr, setFr] = useState<FrumuId | null>(null)
   const [leit, setLeit] = useState<typeof LEIT | null>(null), [li, setLi] = useState(0), [lr, setLr] = useState(false), [rangt, setRangt] = useState<FrumuId | null>(null)
   const [tr, setTr] = useState<Truflun>('engin'), [spa, setSpa] = useState(0), [, tik] = useState(0), [th, setTh] = useState(3), [gj, setGj] = useState<number | null>(null), [reynt, setReynt] = useState<number[]>([])
   useEffect(() => { if (ham !== 'storkna') return; const id = setInterval(() => tik((n) => n + 1), 120); return () => clearInterval(id) }, [ham])
@@ -88,10 +96,11 @@ export default function Blodid({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" className="adal" onClick={() => { let n = th; while (n === th) n = Math.floor(Math.random() * 8); setTh(n); setGj(null); setReynt([]) }}>Nýr sjúklingur</button></div>
       <ul className="lykill i-rod"><li><i style={{ background: '#ffc45a' }} />A-vaki</li><li><i style={{ background: '#7fd0ff' }} />B-vaki</li><li><i style={{ background: '#b8f07a' }} />Rh-vaki</li><li><i style={{ background: '#ff9a3a' }} />Anti-A</li><li><i style={{ background: '#4a9fff' }} />Anti-B</li></ul></>
   )
-  const blad = ham === 'skil' ? sBlad : ham === 'frumur' ? fBlad : ham === 'storkna' ? cBlad : ham === 'flokkar' ? bBlad : <Prof spurningar={SPURN} />
+  const blad = ham === 'heild' ? kyn.blad : ham === 'skil' ? sBlad : ham === 'frumur' ? fBlad : ham === 'storkna' ? cBlad : ham === 'flokkar' ? bBlad : <Prof spurningar={SPURN} />
   return (
-    <Leiksvid titill="Blóðið" heim={heim} ham={ham} hamir={[['skil', 'Skilvindan'], ['frumur', 'Frumurnar'], ['storkna', 'Storknun'], ['flokkar', 'Blóðflokkar'], ['prof', 'Prófa mig']]} onHam={setHam} lykill={ham + (leit ? li : '')} blad={blad}>
-      {ham === 'skil' ? <Strigi key="s" horn={SK} hlidrun={0.12} ljomi={0.3} lysing="Tilraunaglas með blóði sem skilst í þrjú lög"><Suspense fallback={null}><Skilvinda hct={Y.h} keyrsla={k} valid={lag} onVelja={(l) => setLag(lag === l ? null : l)} /></Suspense></Strigi>
+    <Leiksvid titill="Blóðið" heim={heim} ham={ham} hamir={[['heild', 'Blóðið'], ['skil', 'Skilvindan'], ['frumur', 'Frumurnar'], ['storkna', 'Storknun'], ['flokkar', 'Blóðflokkar'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); kyn.nulla() }} lykill={ham === 'heild' ? kyn.lykill : ham + (leit ? li : '')} blad={blad}>
+      {ham === 'heild' ? <Strigi key="k" horn={SK} hlidrun={0.12} ljomi={0.3} lysing="Blóð í glasi sem hefur skilist í þrjú lög"><Suspense fallback={null}><Skilvinda hct={0.45} keyrsla={0} valid={kyn.valid as Lag | null} onVelja={kyn.smella} /></Suspense></Strigi>
+        : ham === 'skil' ? <Strigi key="s" horn={SK} hlidrun={0.12} ljomi={0.3} lysing="Tilraunaglas með blóði sem skilst í þrjú lög"><Suspense fallback={null}><Skilvinda hct={Y.h} keyrsla={k} valid={lag} onVelja={(l) => setLag(lag === l ? null : l)} /></Suspense></Strigi>
         : ham === 'storkna' ? <Strigi key="c" horn={SO} hlidrun={0.12} ljomi={0.3} lysing="Rofin æð þar sem blóðið storknar"><Suspense fallback={null}><Storknun tr={tr} /></Suspense></Strigi>
           : ham === 'flokkar' ? <Strigi key="b" horn={BF} hlidrun={0.12} ljomi={0.3} lysing="Gjafablóð í blóðvökva þegans"><Suspense fallback={null}><Blodgjof gjafi={GJA} thegi={TH} keyrsla={`${th}-${k}`} /></Suspense></Strigi>
             : <Strigi key="f" horn={TR} hlidrun={0.11} ljomi={0.35} max={50} lysing="Ættartré blóðfrumna"><Suspense fallback={null}><Aettartre valid={leit ? null : fr} nofn={!leit && ham === 'frumur'} bent={leit && lr && Q ? Q.s[0] : null} onVelja={ham === 'frumur' ? smell : () => {}} /></Suspense></Strigi>}
