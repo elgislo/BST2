@@ -238,6 +238,6 @@ label.styrkur input { width: 100%; }
 .ordhlekkur:hover { text-decoration: underline solid #ffc45a; } .ordhlekkur[aria-expanded='true'] { background: #ffc45a; color: #3a1d00; text-decoration: none; box-shadow: 0 0 0 2px #ffc45a; } .ordhlekkur:focus-visible { outline: 2px solid #ffc45a; outline-offset: 3px; }
 .ordbubbla { position: fixed; z-index: 20; width: min(300px, calc(100vw - 24px)); box-sizing: border-box; padding: 14px 17px 15px; display: grid; gap: 6px; border-radius: 16px; background: #fff3e4; color: #2c1018; box-shadow: 0 14px 40px rgba(0,0,0,.5); animation: skyrkort .16s ease-out; }
 .ordbubbla::before { content: ''; position: absolute; left: var(--orx); top: -6px; width: 14px; height: 14px; margin-left: -7px; background: inherit; transform: rotate(45deg); border-radius: 3px; } .ordbubbla[data-hlid='uppi']::before { top: auto; bottom: -6px; } .ordbubbla[data-hlid='hlid']::before { left: -6px; top: var(--ory); margin: -7px 0 0; }
-.ordbubbla h2 { margin: 0; font: 700 18px/1.2 var(--titill); } .ordbubbla p { margin: 0; font: 16px/1.45 var(--texti); } .ordbubbla .tilv a { color: #8a3324; }
+.ordbubbla h2 { margin: 0; font: 700 18px/1.2 var(--titill); } .ordbubbla p { margin: 0; font: 16px/1.45 var(--texti); } .ordbubbla .tilv a { color: #8a3324; } .ostadfest { font: 14px/1.4 var(--texti); color: #b9aaa8; } .ordbubbla .ostadfest { color: #6b605e; }
 @media (max-width: 760px) { .ordhlekkur::after { content: ''; position: absolute; inset: -5px -3px; } }
 @media (prefers-reduced-motion: reduce) { .ordbubbla { animation: none; } }

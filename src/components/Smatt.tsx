@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { OSTADFEST } from '../data/ostadfest'
 import { klyfa, nr, REFS } from '../data/refs'
 
 const klyfaNafn = (id: string) => id === 'bok' ? 'Tortora' : REFS[nr(id) - 1].texti.replace(/^.*?\)\.? /, '').split(' (')[0]
@@ -30,6 +31,9 @@ export function H({ b, r = [] }: { b?: string; r?: string[] }) {
     </span>
   )
 }
+
+/** Gráa línan neðst í orðskýringu þegar enska eða latneska heitið stendur á síðunni */
+export const Ostadfest = ({ n }: { n: string }) => OSTADFEST.has(n) ? <small className="ostadfest">Íslenskt heiti hefur ekki verið staðfest</small> : null
 
 export function Kafli({ id, titill, inngangur, children }: { id: string; titill: string; inngangur?: ReactNode; children: ReactNode }) {
   return (

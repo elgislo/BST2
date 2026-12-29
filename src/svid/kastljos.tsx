@@ -1,5 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
-import { H } from '../components/Smatt'
+import { H, Ostadfest } from '../components/Smatt'
 import type { Skyring } from '../data/ordabok'
 
 /** Smellt nafn: allt annað dofnar og ein setning birtist um hlutinn. Merki uppfærir x og y í hverjum ramma. */
@@ -52,6 +52,6 @@ export function Kastljos({ lykill }: { lykill: string }) {
   }, [])
   return <>
     {!notad && <p ref={abending} className="nafnabending" hidden>Smelltu á undirstrikað nafn</p>}
-    {s && <div ref={kort} className="skyrkort" role="status"><h2>{s.n}</h2><p>{s.x} <H b={s.b} r={s.r} /></p><button type="button" onClick={loka}>Loka</button></div>}
+    {s && <div ref={kort} className="skyrkort" role="status"><h2>{s.n}</h2><p>{s.x} <H b={s.b} r={s.r} /></p><Ostadfest n={s.n} /><button type="button" onClick={loka}>Loka</button></div>}
   </>
 }

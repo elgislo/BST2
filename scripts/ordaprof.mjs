@@ -7,6 +7,7 @@ import path from 'node:path'
 const v = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } })
 const { TEXTAORD, TVITEKID, finnaOrd } = await v.ssrLoadModule('/src/data/ordmyndir.ts')
 const { klyfa, REFS } = await v.ssrLoadModule('/src/data/refs.ts')
+const { OSTADFEST } = await v.ssrLoadModule('/src/data/ostadfest.ts')
 let villur = 0
 const villa = (x) => { villur++; console.log('VILLA', x) }
 for (const x of TVITEKID) villa(`orðmynd í tveimur færslum: ${x}`)
@@ -19,6 +20,7 @@ for (const o of TEXTAORD) {
   for (const r of o.r ?? []) if (!REFS.some((x) => x.id === r)) villa(`${o.n}: heimildin ${r} er ekki til`)
   if (o.x.length > 190) villa(`${o.n}: skýringin er ${o.x.length} stafir, hámark 190`)
 }
+for (const n of OSTADFEST) if (!nofn.has(n)) villa(`${n}: er í ostadfest.ts en á enga skýringu`)
 console.log(`${TEXTAORD.length} orð, ${villur} villur`)
 const allt = process.argv.includes('--allt')
 for (const m of process.argv.slice(2).filter((x) => !x.startsWith('--'))) {

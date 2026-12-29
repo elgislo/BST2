@@ -1,6 +1,6 @@
 import { Children, cloneElement, Fragment, isValidElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { H } from './Smatt'
+import { H, Ostadfest } from './Smatt'
 import { finnaOrd } from '../data/ordmyndir'
 import type { Ordfaersla } from '../data/ord/gerd'
 import { loka as lokaKastljosi } from '../svid/kastljos'
@@ -51,5 +51,5 @@ function Bubbla({ id, e, s, loka }: { id: string; e: HTMLElement; s: Ordfaersla;
     addEventListener('keydown', esc, true); addEventListener('pointerdown', nidur, true); addEventListener('scroll', skrun, true); addEventListener('resize', loka)
     return () => { removeEventListener('keydown', esc, true); removeEventListener('pointerdown', nidur, true); removeEventListener('scroll', skrun, true); removeEventListener('resize', loka) }
   }, [e, loka])
-  return <div ref={d} id={id} role="tooltip" className="ordbubbla"><h2>{s.n}</h2><p>{s.x} <H b={s.b} r={s.r} /></p></div>
+  return <div ref={d} id={id} role="tooltip" className="ordbubbla"><h2>{s.n}</h2><p>{s.x} <H b={s.b} r={s.r} /></p><Ostadfest n={s.n} /></div>
 }
