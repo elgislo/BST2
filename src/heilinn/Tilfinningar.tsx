@@ -49,7 +49,7 @@ function useHlutarnir() {
     <Mal>{valid ? HLUTATEXTI[valid]
       : <>Innan við börkinn liggur hringur af eldri heila: gyrðilfellingin ofan á hvelatengslunum, drekinn og mandlan inni í gagnaugablaðinu og undirstúkan og stúkan í miðjunni. Þessi kerfi ráða hegðun, tilfinningum og hvötum. Smelltu á hluta. <H b="Gu 714, 715" /></>}</Mal>
     <Takkar merki="Hluti" kostir={HLUTAR.map((h) => [h.id, h.n] as [Hluti, string])} gildi={valid} velja={(h) => setValid((v) => (v === h ? null : h))} />
-    <p className="smatt">Lögunin er úr líkani af heila og hlutföllin eru rétt, en litirnir eru valdir til að greina hlutana að.</p>
+    <Mal className="smatt">Lögunin er úr líkani af heila og hlutföllin eru rétt, en litirnir eru valdir til að greina hlutana að.</Mal>
     <Kafa sp={HLUTAKAFA} />
   </>
   return { blad, valid, setValid }
@@ -89,7 +89,7 @@ function useUmbun() {
     <Mal>{LOTUTEXTI[lota]} <H b="Me 302" r={['schultz97']} /></Mal>
     <Dopaminrit t={t} lota={lota} />
     <Takkar merki="Lota" kostir={LOTUR} gildi={lota} velja={(l) => setLota(l)} />
-    <p className="smatt">Ferillinn er teiknaður eftir lýsingum á dópamínsvörun og er skýringarmynd, ekki mæling.</p>
+    <Mal className="smatt">Ferillinn er teiknaður eftir lýsingum á dópamínsvörun og er skýringarmynd, ekki mæling.</Mal>
     <Kafa sp={UMBUNKAFA} />
   </>
   return { blad, lota, t }
@@ -128,7 +128,7 @@ function useOttinn() {
         : <>Áreiti berst inn um skynfærin og í möndluna. Hún metur stöðuna á hálfmeðvituðu stigi og ákveður hvort viðbragðið eigi að vera ótti, árás eða ekkert. Ýttu á hnappinn og fylgdu keðjunni. <H b="Gu 719, 720" /></>}</Mal>
     <Takkar merki="Áreiti" kostir={[['senda', 'Senda hættumerki']]} gildi={null} velja={() => setKveikt((k) => k + 1)} />
     <Takkar merki="Mandla" kostir={[['a', 'Á sínum stað'], ['af', 'Fjarlægð']]} gildi={mandla ? 'a' : 'af'} velja={(k) => setMandla(k === 'a')} />
-    <p className="smatt">Keðjan er sýnd í réttri röð en tímann er teygður svo hann sjáist. Viðbrögðin sjálf eru ekki hermd.</p>
+    <Mal className="smatt">Keðjan er sýnd í réttri röð en tímann er teygður svo hann sjáist. Viðbrögðin sjálf eru ekki hermd.</Mal>
     <Kafa sp={OTTAKAFA} />
   </>
   return { blad, mandla, virkni }

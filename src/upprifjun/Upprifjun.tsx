@@ -12,6 +12,7 @@ import { PorSena } from './Por'
 import { Spjold } from './Spjold'
 import { POR_STOD } from './stodkerfi'
 import { geymaArangur, hormonaspurn, lesaArangur, erStod, LIFKAFLA, nafnKafla, PKAFLAR, POTTUR, type Arangur, type Pottspurn } from './pottur'
+import { Mal } from '../components/Mal'
 
 const Beinin = lazy(() => import('./Beinin')), Stodmynd = lazy(() => import('./Stodmynd'))
 type Ham = 'prof' | 'spjold' | 'glosur' | 'par' | 'tolur' | 'ord' | 'kort'
@@ -110,15 +111,15 @@ export default function Upprifjun({ heim }: { heim: () => void }) {
     svid = <Kroppur valid={op ? null : o?.l ?? null} />
     if (op) { lyk += 'p'; blad = <><Prof spurningar={op} /><div className="takkar"><button type="button" onClick={() => setOp(null)}>Hætta</button></div></> }
     else blad = <><h2>Orðasafn</h2><div className="ordaleit"><input type="search" value={leit} onChange={(e) => { setLeit(e.target.value); setOrd(null) }} placeholder="Leita á íslensku eða ensku" aria-label="Leita í orðasafni" /></div>
-      <div className="talnalisti ord">{listi.map((x) => <button key={x.i} type="button" aria-pressed={ord === x.i} onClick={() => setOrd(ord === x.i ? null : x.i)}><b>{x.i}</b><span>{x.e}</span>{ord === x.i && <em>{x.x} Bls. {x.b}.</em>}</button>)}{!listi.length && <p className="smatt">Ekkert orð fannst. Prófaðu styttri leit.</p>}</div>
+      <div className="talnalisti ord">{listi.map((x) => <button key={x.i} type="button" aria-pressed={ord === x.i} onClick={() => setOrd(ord === x.i ? null : x.i)}><b>{x.i}</b><span>{x.e}</span>{ord === x.i && <em>{x.x} Bls. {x.b}.</em>}</button>)}{!listi.length && <Mal className="smatt">Ekkert orð fannst. Prófaðu styttri leit.</Mal>}</div>
       <div className="takkar"><button type="button" className="adal" onClick={() => { const R = stokka(ORD); setOp(R.slice(0, 12).map((x, i): Spurn => { const an = stokka(ORD.filter((y) => y !== x)).slice(0, 3); return i % 2 ? { q: `Hvað er ${x.i.toLowerCase() === 'sími' ? 'sími í taugafrumu' : x.i.toLowerCase()} á ensku?`, o: [x.e, ...an.map((y) => y.e)], x: x.x, b: x.b } : { q: x.x, o: [x.i, ...an.map((y) => y.i)], x: `Á ensku: ${x.e}.`, b: x.b } })) }}>Prófa orðin</button>{o && <button type="button" onClick={() => { location.hash = `/${o.k}` }}>Opna: {nafnKafla(o.k)}</button>}</div></>
   } else {
     const h = val?.t === 'h' ? finna(val.id) : null, k = val?.t === 'k' ? KIRTLAR.find((x) => x.id === val.id) : null, m = val?.t === 'm' ? MARK[val.id as Mark] : null, T = THEMU.find((x) => x.id === th)!
     nidri = hp ? null : strengur(THEMU.map((x) => x.n), THEMU.indexOf(T), (n) => { setTh(THEMU[n].id); setVal(null) }); lyk += th + (val?.id ?? '') + !!hp
     svid = hp ? <Kroppur valid={null} nofn={false} /> : <Kort thema={th} val={val} onVal={setVal} />
-    blad = hp ? <><Prof spurningar={hp} /><div className="takkar"><button type="button" onClick={() => setHp(null)}>Hætta</button></div></> : h ? <><h2>{h.h.n}</h2><p className="undirtitill">{h.k.n}</p><p className="meginmal">{h.h.gerir} <H b={h.h.b} /></p><p className="smatt">Losnar þegar: {h.h.kveikja}</p><div className="takkar"><button type="button" onClick={() => { location.hash = '/kirtlar' }}>Sjá það að verki</button></div></>
-      : k ? <><h2>{k.n}</h2><p className="meginmal">{k.hvar} <H b={k.b} /></p></> : m ? <><h2>{m.n}</h2><p className="meginmal">{T.h.map(finna).filter((x) => x.h.mark.includes(val!.id as Mark)).map((x) => `${x.h.n}: ${x.h.gerir}`).join(' ')}</p></>
-      : <><h2>Hormónakortið</h2><p className="meginmal">Veldu kirtil, hormón eða marklíffæri. Þræðirnir sýna hvaðan hormónið kemur og hvert það fer.</p><div className="takkar"><button type="button" className="adal" onClick={() => setHp(stokka(hormonaspurn()).slice(0, 12))}>Pörunarpróf</button></div></>
+    blad = hp ? <><Prof spurningar={hp} /><div className="takkar"><button type="button" onClick={() => setHp(null)}>Hætta</button></div></> : h ? <><h2>{h.h.n}</h2><p className="undirtitill">{h.k.n}</p><Mal>{h.h.gerir} <H b={h.h.b} /></Mal><Mal className="smatt">Losnar þegar: {h.h.kveikja}</Mal><div className="takkar"><button type="button" onClick={() => { location.hash = '/kirtlar' }}>Sjá það að verki</button></div></>
+      : k ? <><h2>{k.n}</h2><Mal>{k.hvar} <H b={k.b} /></Mal></> : m ? <><h2>{m.n}</h2><Mal>{T.h.map(finna).filter((x) => x.h.mark.includes(val!.id as Mark)).map((x) => `${x.h.n}: ${x.h.gerir}`).join(' ')}</Mal></>
+      : <><h2>Hormónakortið</h2><Mal>Veldu kirtil, hormón eða marklíffæri. Þræðirnir sýna hvaðan hormónið kemur og hvert það fer.</Mal><div className="takkar"><button type="button" className="adal" onClick={() => setHp(stokka(hormonaspurn()).slice(0, 12))}>Pörunarpróf</button></div></>
   }
   return <Leiksvid titill="Upprifjun" heim={heim} ham={ham} hamir={HAMIR} onHam={(h) => { location.hash = `/upprifjun/${h}` }} lykill={lyk} blad={blad} nidri={nidri}><Suspense fallback={null}>{svid}</Suspense></Leiksvid>
 }

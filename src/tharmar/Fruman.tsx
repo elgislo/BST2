@@ -18,7 +18,7 @@ const NA = { c: 50, l: 0 }
 const UTI = 142, geta = () => Math.max(0, (UTI - NA.c) / (UTI - 50))
 const TXT: Record<Efni, { h: string; x: string; b: string }> = {
   glu: { h: 'Glúkósi fær far með natríum', x: 'Lítið er af natríum í frumunni og því vill það inn. Flutningspróteinið hleypir því ekki inn nema glúkósi komi með. Þannig knýr natríumdælan upptöku sykursins þótt hún snerti hann aldrei.', b: 'Gu 794–796' },
-  fru: { h: 'Frúktósi þarf enga dælu', x: 'Frúktósi rennur niður eigin styrkhalla um annað prótein. Hann er því óháður natríum en fer líka hægar inn, á um helmingi hraðans.', b: 'Gu 796' },
+  fru: { h: 'Frúktósi þarf enga dælu', x: 'Frúktósi rennur niður eigin styrkfallanda um annað prótein. Hann er því óháður natríum en fer líka hægar inn, á um helmingi hraðans.', b: 'Gu 796' },
   fita: { h: 'Fitan smýgur beint inn', x: 'Mísellur úr gallsöltum ferja fituna að frumunni. Fitusýrurnar leysast upp í himnunni og renna í gegn. Inni í frumunni verða þær aftur að þríglýseríðum og fara út sem kýlómíkrón.', b: 'Gu 797' },
 }
 export function FruBlad({ e, setE, daela, setDaela }: { e: Efni; setE: (e: Efni) => void; daela: boolean; setDaela: (b: boolean) => void }) {

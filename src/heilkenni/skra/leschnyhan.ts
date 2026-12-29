@@ -74,8 +74,8 @@ export const leschnyhan: Heilkenni = {
       smatt: 'Hlutföllin á myndinni eru teiknuð til skýringar.',
     },
     {
-      t: 'Erfðirnar', h: 'Genið er á X-litningi', x: 'Genið heitir HPRT1. Nær eingöngu drengir fá heilkennið því þeir hafa aðeins eitt eintak.', r: ['les_greining'], vissa: 'stadfest', sena: 'Erfdir',
-      lykill: [['#f0a040', 'Breytt gen'], ['#c87aa8', 'X-litningur'], ['#6aa8d8', 'Y-litningur']],
+      t: 'Erfðirnar', h: 'Genið er á X-litningi', x: 'Genið heitir HPRT1. Nær eingöngu drengir fá heilkennið því þeir hafa aðeins eitt eintak. Talið er að 1 af hverjum 235.000 til 380.000 börnum fæðist með það.', r: ['les_greining'], vissa: 'stadfest', sena: 'Erfdir',
+      lykill: [['#f0a040', 'Breytt gen'], ['#c87aa8', 'X-litningur'], ['#6aa8d8', 'Y-litningur']], smatt: 'Góð umönnun getur lengt ævina í 20 til 40 ár.',
       kostir: [
         { n: 'Synir', x: 'Hver sonur móður sem ber genið hefur helmingslíkur á að fá það.', r: ['les_greining'] },
         { n: 'Dætur', x: 'Þær verða oftast arfberar án einkenna. Örfáar hafa þó fengið heilkennið.', r: ['les_greining'] },
@@ -85,10 +85,6 @@ export const leschnyhan: Heilkenni = {
       t: 'Tilraunin', h: 'Að byrja nógu snemma', x: 'Levódópa verður að dópamíni í heilanum. Eldri börnum hjálpaði það ekki. Þrjú börn fengu það um eins árs aldur.', r: ['les_snemma'], vissa: 'ovist', sena: 'Snemma',
       smatt: 'Tvö þeirra höfðu ekki skaðað sig við 14 og 15 ára aldur. Dystónían var þó áfram til staðar. Þrjú börn eru of fá til að sanna neitt.',
       hlekkir: [['#/lyf/levodopa', 'Levódópa']],
-    },
-    {
-      t: 'Fjöldinn', h: 'Afar sjaldgæft', x: 'Um 1 af hverjum 235.000 til 380.000 börnum fæðist með heilkennið.', r: ['les_greining'], vissa: 'liklegt', sena: 'Fjoldinn',
-      smatt: 'Myndin sýnir þúsund punkta. Það þyrfti meira en 200 slíkar myndir til að finna eitt barn. Góð umönnun getur lengt ævina í 20 til 40 ár.',
     },
   ],
   breytt: [

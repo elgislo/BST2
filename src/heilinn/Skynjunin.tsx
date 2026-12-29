@@ -43,7 +43,7 @@ function useKortid() {
     <Mal>{valid ? KORTTEXTI[valid]
       : <>Aftan við miðskoruna liggur ræma þar sem allur líkaminn er teiknaður upp í röð: tærnar innst við miðlínuna og kokið yst niðri. Stærð hvers svæðis fer eftir fjölda nemanna í líkamshlutanum, ekki eftir stærð hans. Fígúran við hliðina er dregin í sömu hlutföllum. Smelltu á lit eða líkamshluta. <H b="Gu 576" /></>}</Mal>
     <Takkar merki="Líkamshluti" kostir={SVAEDI.map((s) => [s.id, s.n] as [Hluti, string])} gildi={valid} velja={velja} />
-    <p className="smatt">Hlutföllin eru dregin eftir korti Penfields hjá Guyton og eru skýringarmynd, ekki mæling.</p>
+    <Mal className="smatt">Hlutföllin eru dregin eftir korti Penfields hjá Guyton og eru skýringarmynd, ekki mæling.</Mal>
     <Kafa sp={KORTKAFA} />
   </>
   return { blad, valid, velja }
@@ -73,7 +73,7 @@ function usePunktar() {
     <Sledi n="Bil milli nálanna" v={fj} set={(v) => setD((x) => ({ ...x, [stadur]: v }))} min={0} max={stadur === 'fingur' ? 10 : 100} step={stadur === 'fingur' ? 0.2 : 1} gildi={`${tala(fj, stadur === 'fingur' ? 1 : 0)} mm`} />
     <Takkar merki="Staður" kostir={[['fingur', 'Fingurgómur'], ['bak', 'Bak']]} gildi={stadur} velja={setStadur} />
     <Takkar merki="Hliðarhömlun" kostir={[['a', 'Á'], ['af', 'Af']]} gildi={hlidar ? 'a' : 'af'} velja={(k) => setHlidar(k === 'a')} />
-    <p className="smatt">Nemarnir í húðinni eru sýndir strjálli en þeir eru og ferlarnir eru reiknaðir til skýringar.</p>
+    <Mal className="smatt">Nemarnir í húðinni eru sýndir strjálli en þeir eru og ferlarnir eru reiknaðir til skýringar.</Mal>
     <Kafa sp={PUNKTAKAFA} />
   </>
   return { blad, stadur, fjarlaegd: fj, hlidar }

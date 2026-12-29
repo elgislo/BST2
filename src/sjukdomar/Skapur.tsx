@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { forhlada } from './sena'
 import type { Kaflagerd } from './Skrarkafli'
+import { Mal } from '../components/Mal'
 
 const einfalt = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/þ/g, 'th').replace(/ð/g, 'd').replace(/æ/g, 'ae')
 const LIFFAERI: [string, string[]][] = [['Heili', ['heili', 'undirstuka']], ['Hjarta', ['hjarta', 'osaed']], ['Lungu', ['lungu', 'berkjur']], ['Bris', ['bris']], ['Nýru', ['nyru']], ['Lifur', ['lifur']], ['Magi', ['magi']], ['Augu', ['augu']]]
@@ -19,6 +20,6 @@ export function Skapur({ K, nu, velja, loka }: { K: Kaflagerd; nu: string; velja
     <div className="sjuksia"><button type="button" className="adal" onClick={() => velja('hvad')}>Leikur: {K.leikur}</button>{K.aukasidur?.map((x) => <button key={x.id} type="button" onClick={() => velja(x.id)}>{x.n}</button>)}{STADIR.length > 0 && <div className="valkostir i-rod" role="group" aria-label="Veldu líffæri">{STADIR.map(([n]) => <button key={n} type="button" aria-pressed={st === n} onClick={() => setSt(st === n ? '' : n)}>{n}</button>)}</div>}{K.efst}</div>
     <div className="hillur">{K.flokkar.map(([f, n]) => { const L = S.filter((x) => x.flokkur === f); return L.length > 0 && <section key={f}><h3>{n}</h3><ul>{L.map((x) => <li key={x.id}><button type="button" aria-pressed={x.id === nu} onPointerEnter={() => forhlada(x.id)} onClick={() => velja(x.id)}><i style={{ background: x.litur }} /><b>{x.n}</b><span>{x.lina}</span></button></li>)}</ul></section> })}
       {S.length === 0 && <p>Ekkert fannst.</p>}</div>
-    <p className="smatt">{K.nedst}</p>
+    <Mal className="smatt">{K.nedst}</Mal>
   </div>
 }

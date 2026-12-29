@@ -6,6 +6,7 @@ import { bitar } from '../glosur/snid'
 import { NAMSGLOSUR, type Glosublad, type Punktur } from './glosublod'
 import { nafnKafla, PKAFLAR } from './pottur'
 import './glosublod.css'
+import { Mal } from '../components/Mal'
 
 const fyrirsogn = (k: string) => `# Námsglósur: ${nafnKafla(k)}`
 const heimild = ({ b, r = [] }: Punktur) => [b && klyfa(b).map((k) => `${k.nafn}, bls. ${k.bls}`).join('; '), ...r.map((id) => REFS[nr(id) - 1].url?.replace('https://doi.org/', 'doi '))].filter(Boolean).join(', ')
@@ -26,7 +27,7 @@ export function Namsglosur({ k, onK, onProf }: { k: string | null; onK: (k: stri
   const [fela, setFela] = useState(false), [opin, setOpin] = useState<Set<string>>(new Set()), gogn = useSyncExternalStore(hlusta, naGogn)
   useEffect(() => setOpin(new Set()), [k, fela])
   const i = NAMSGLOSUR.findIndex((g) => g.k === k), g = NAMSGLOSUR[i]
-  if (!g) return <><h2>Námsglósur</h2><p className="meginmal">Það helsta úr hverjum kafla á einu blaði. Þú getur falið lykilorðin og rifjað þau upp.</p>
+  if (!g) return <><h2>Námsglósur</h2><Mal>Það helsta úr hverjum kafla á einu blaði. Þú getur falið lykilorðin og rifjað þau upp.</Mal>
     {[false, true].map((stod) => <div key={+stod}><h3 className="glosuhopur">{stod ? 'Stoðkerfi' : 'Líffæri'}</h3><div className="kaflaval glosuval">{NAMSGLOSUR.filter((x) => x.k.startsWith('stod-') === stod).map((x) => <button key={x.k} type="button" onClick={() => onK(x.k)}>{nafnKafla(x.k)}</button>)}</div></div>)}</>
   const ord = [...g.p, g.ru].flatMap((p, n) => bitar(p.x).flatMap((b, j) => (b.b ? [`${n}.${j}`] : []))), eftir = ord.filter((l) => !opin.has(l)).length
   const mitt = gogn.sidur[g.k]?.x ?? '', komid = mitt.includes(fyrirsogn(g.k)), opna = (l: string) => setOpin((o) => new Set(o).add(l))

@@ -19,7 +19,7 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Al 453, 457', '**Hvatberar** mynda mestallt ATP. Fellingar innri himnunnar, **kambarnir**, gefa ensímunum stórt yfirborð.'),
     p('Al 226, 244', '**Umritun** býr til mRNA eftir DNA í **kjarnanum**. **Þýðing** býr til prótein eftir mRNA á **netkornum**.'),
     p('Al 242, 248', 'Þrír basar á mRNA mynda einn **tákna** fyrir eina **amínósýru**. Þýðing hefst á **AUG**.'),
-    p('Al 387, 391; Gu 53', '**Flæði** og **osmósa** eru óvirk og kosta enga orku. **Virkur flutningur** vinnur gegn styrkhalla með ATP.'),
+    p('Al 387, 391; Gu 53', '**Flæði** og **osmósa** eru óvirk og kosta enga orku. **Virkur flutningur** vinnur gegn styrkfallanda með ATP.'),
     p('Gu 292', 'Í **undirseltinni** lausn þenst fruman út. Í **yfirseltinni** skreppur hún saman.'),
     p('Al 180, 622, 650', '**Mítósa** gefur tvær eins tvílitna frumur (46). **Meiósa** gefur fjórar ólíkar einlitna (**23**).'),
   ], ru: p('Al 21; Gu 12', '**Umfrymi** er allt á milli himnu og kjarna. **Frumuvökvinn** er bara vökvinn (hlaupið) án frumulíffæranna.') },

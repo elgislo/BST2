@@ -14,12 +14,12 @@ export const parkinson: Sjukdomur = {
     ],
   },
   bilun: {
-    sena: 'Svartefni', horn: HORN, lykill: LYKILL,
+    sena: 'Sortukjarni', horn: HORN, lykill: LYKILL,
     heil: { h: 'Dópamín berst upp í striatum', x: 'Taugafrumur í sortukjarna senda síma þangað og losa dópamín á frumurnar.', b: '262; Ro 839' },
     sjuk: { h: 'Fáar frumur eru eftir', x: 'Flestar dópamínfrumurnar eru horfnar. Í þeim sem lifa sjást Lewy-korn, kekkir úr próteininu alfa-synúkleini.', b: 'Ro 839' },
   },
   framvinda: {
-    sena: 'Svartefni', horn: HORN, lykill: LYKILL,
+    sena: 'Sortukjarni', horn: HORN, lykill: LYKILL,
     stig: [
       { n: 'Heilbrigt', h: 'Nóg af dópamíni', x: 'Frumunum fækkar aðeins með aldrinum en það veldur ekki einkennum hjá flestum.', b: 'GG 611' },
       { n: 'Byrjar neðar', h: 'Fyrst í heilastofni', x: 'Lewy-korn birtast í mænukylfu og svo í brú, áður en sortukjarninn skaðast.', b: 'Ro 839, 840' },

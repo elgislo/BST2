@@ -4,7 +4,7 @@ import { pt, stad } from '../stadir'
 
 const LYKILL: Lykill = [['#ffd28a', 'Tengsl'], ['#ff6a7a', 'Viðvörun'], ['#8fc0ff', 'Tal']]
 export const adskilnadur: Roskun = {
-  id: 'adskilnadur', n: 'Aðskilnaðarkvíði og valkvætt málleysi', flokkur: 'kvidi', lina: 'Þegar öryggið er farið frýs líkaminn eða röddin', litur: '#ffc98a', leit: 'aðskilnaðarkvíði kjörþögli valkvætt málleysi selective mutism separation anxiety börn skólaforðun talar ekki', tenglar: [['Félagskvíði', '#/raskanir/felagskvidi'], ['Kvíði', '#/raskanir/kvidi']],
+  id: 'adskilnadur', n: 'Aðskilnaðarkvíði og valkvætt málleysi', flokkur: 'kvidi', lina: 'Þegar öryggið er farið frýs líkaminn eða röddin', litur: '#ffc98a', leit: 'aðskilnaðarkvíði kjörþögli valkvætt málleysi selective mutism separation anxiety börn skólaforðun talar ekki', hjalp: 'lidan', tenglar: [['Félagskvíði', '#/raskanir/felagskvidi'], ['Kvíði', '#/raskanir/kvidi']],
   hvar: {
     h: 'Öryggi er annað fólk', x: 'Nánd róar taugakerfið. Þegar hún hverfur fer viðvörun af stað, og stundum festist röddin. Smelltu á stað.', r: ['rask_ads_tidni', 'rask_ads_mal'],
     stadir: [

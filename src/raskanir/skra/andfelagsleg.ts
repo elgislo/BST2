@@ -4,14 +4,14 @@ import { pt, stad } from '../stadir'
 
 const LYKILL: Lykill = [['#8fc0ff', 'Skilur líðan annarra'], ['#ff7a8a', 'Finnur til með öðrum'], ['#ffd24a', 'Sjálfsmat']]
 export const andfelagsleg: Roskun = {
-  id: 'andfelagsleg', n: 'Andfélagsleg röskun og sjálfsdýrkun', flokkur: 'personuleiki', lina: 'Að skilja tilfinningu er annað en að finna hana', litur: '#9fb4ff', leit: 'andfélagsleg persónuleikaröskun antisocial siðblinda psychopathy sjálfsdýrkun narcissistic narsissismi athyglissýki histrionic samkennd', tenglar: [['Persónuleikaraskanir', '#/raskanir/personuleiki'], ['Hvatastjórnunar- og hegðunarraskanir', '#/raskanir/hvatastjornun']],
+  id: 'andfelagsleg', n: 'Andfélagsleg röskun og sjálfsdýrkun', flokkur: 'personuleiki', lina: 'Að skilja tilfinningu er annað en að finna hana', litur: '#9fb4ff', leit: 'andfélagsleg persónuleikaröskun antisocial siðblinda psychopathy sjálfsdýrkun narcissistic narsissismi athyglissýki histrionic samkennd', hjalp: 'lidan', tenglar: [['Persónuleikaraskanir', '#/raskanir/personuleiki'], ['Hvatastjórnunar- og hegðunarraskanir', '#/raskanir/hvatastjornun']],
   hvar: {
     h: 'Tvenns konar samkennd', x: 'Hugræn samkennd er að skilja hvað öðrum finnst. Tilfinningaleg samkennd er að finna það með þeim. Smelltu á stað.', r: ['rask_and_samk'],
     stadir: [
       stad('eyja', 'Sársauki annarra snertir minna', { h: 'Finnur til með öðrum', x: 'Eyjarbörkurinn virkjast bæði við eigin sársauka og annarra.', r: ['rask_and_samk'] }, { h: 'Svarar eigin sársauka en ekki annarra', x: 'Fanga með mikla siðblindu vantaði þetta svar þegar þeir ímynduðu sér sársauka annarra.', r: ['rask_and_samk'], vissa: 'liklegt' }),
       stad('mandla', 'Ótti kennir minna', { h: 'Lærir af refsingu', x: 'Mandlan tengir hættu við minningu og hegðun.', b: 'Me 561' }, { h: 'Minni og svarar síður', x: 'Í siðblindu tengist þetta því að ótti og sektarkennd stýra hegðun lítið.', r: ['rask_and_sid'], vissa: 'liklegt' }),
       stad('framheili', 'Afleiðingar vega lítið', { h: 'Vegur kosti', x: 'Framheilinn ber saman gróða núna og tap síðar.', b: 'Me 78' }, { h: 'Hvatvísi og skammsýni', x: 'Yfirborð heilabarkar var minna hjá þeim sem sýndu andfélagslega hegðun frá æsku og fram á fullorðinsár.', r: ['rask_and_heili'], vissa: 'liklegt' }),
-      stad('umbun', 'Umbun togar meira', { h: 'Metur ávinning', x: 'Umbunarkjarninn svarar því sem er eftirsótt.', b: 'Me 289' }, { h: 'Ávinningur vegur þyngra en áhætta', x: 'Truflun í rákakjarna tengist því hvernig fólk velur þegar bæði umbun og refsing eru í boði.', r: ['rask_and_sid'], vissa: 'liklegt' }, undefined, 110),
+      stad('umbun', 'Umbun togar meira', { h: 'Metur ávinning', x: 'Umbunarkjarninn svarar því sem er eftirsótt.', b: 'Me 289' }, { h: 'Ávinningur vegur þyngra en áhætta', x: 'Truflun í striatum tengist því hvernig fólk velur þegar bæði umbun og refsing eru í boði.', r: ['rask_and_sid'], vissa: 'liklegt' }, undefined, 110),
     ],
   },
   bilun: {

@@ -106,7 +106,7 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
         {!brad && <Rofi n={e.stadir ?? [AN, VIMA, LANGT]} st={st} velja={stada} />}
         <Mal>{t ? <>{t.x} <H b={t.b} r={t.r} /></> : brad ? 'Þessi einkenni þola enga bið. Segðu hvað var tekið svo rétt hjálp berist. Smelltu á einkenni til að sjá hvað gerist í líkamanum.' : LIKAMI[st][1]}</Mal>
         <Val n={A} valid={a?.id} velja={(id) => setVal(id === a?.id ? null : id)} heiti={brad ? 'Einkenni' : 'Staður'} />
-        {brad ? <p className="smatt">Neyðarnúmer: 112. Hjálparsími Rauða krossins: 1717.</p> : st > 0 && <p className="smatt">Þetta kemur ekki fram hjá öllum, en enginn getur vitað það fyrir fram.</p>}
+        {brad ? <Mal className="smatt">Neyðarnúmer: 112. Hjálparsími Rauða krossins: 1717.</Mal> : st > 0 && <Mal className="smatt">Þetta kemur ekki fram hjá öllum, en enginn getur vitað það fyrir fram.</Mal>}
       </>
     }
     if (s.g !== 'ferd') blad = <>{blad}<div className="takkar afram">

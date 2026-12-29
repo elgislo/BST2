@@ -5,7 +5,7 @@ export const yfirlit: Heilkenni = {
   id: 'yfirlit', n: 'Hvað er þetta?', lina: 'Taugafjölbreytileiki, heilkenni og hve víst er það sem við vitum', litur: '#b98cf0', leit: 'taugafjölbreytileiki taugsegin neurodivergent neurodiversity taugaþroski',
   skref: [
     {
-      t: 'Ólíkir heilar', h: 'Heilar þroskast á ólíka vegu', x: 'Það kallast taugafjölbreytileiki. Orðið varð til í samfélagi einhverfra á netinu á tíunda áratugnum.', r: ['hkord'], sena: 'sam/Heilar',
+      t: 'Ólíkir heilar', h: 'Heilar þroskast á ólíka vegu', x: 'Það kallast taugafjölbreytileiki. Orðið varð til í samfélagi einhverfra á netinu á tíunda áratugnum.', r: ['hkord'], vissa: 'stadfest', sena: 'sam/Heilar',
       kostir: [
         { n: 'Sem röskun', x: 'Læknisfræðin flokkar einhverfu, ADHD og Tourette sem taugaþroskaraskanir. Hún leitar að orsök vandans og vill draga úr honum.', r: ['hkvidh'] },
         { n: 'Sem fjölbreytni', x: 'Þá er spurt hvernig umhverfið styður fólk eða heftir það. Fólkið sjálft tekur þátt í rannsóknunum.', r: ['hkvidh'] },

@@ -7,7 +7,7 @@ const LYF = '#6fd0ff', KOL = '#ffcf5a'
 export const ezetimib: Lyfjagogn = {
   id: 'ezetimib', n: 'Ezetimíb', efni: 'Ezetimíb', serheiti: ['Ezetrol', 'Zetia'], flokkur: 'hjarta', lina: 'Kólesteról úr fæðunni', litur: LYF,
   ferd: [
-    munnur('Taflan er gleypt', 'Skammturinn er sá sami fyrir alla, 10 mg, og má taka hvenær sem er dags, með mat eða án hans.', ['ggeze']),
+    munnur('Taflan er gleypt', 'Lyfið fer niður í maga og áfram í smáþarmana. Matur breytir litlu um hvernig það virkar.', ['ggeze']),
     { id: 'tharmar', n: 'Þarmar', h: 'Hér á lyfið heima', x: 'Ezetimíb fer inn í þarmafrumuna og þar tengist glúkúrónsýra því. Glúkúróníðið er líka virkt og sest aftur á burstaröndina, þar sem það bindst flutningsprótíninu.', b: 'GG 904; RD 316', r: ['ezeferd', 'ezemark'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
     { id: 'lifur', n: 'Lifur', h: 'Fer aftur niður með galli', x: 'Lifrin skilar glúkúróníðinu út í gall og það rennur aftur í skeifugörnina. Lyfið fer því hring eftir hring og hverfur hægt. Helmingunartíminn er um 22 klukkustundir.', b: 'RD 316; GG 904', r: ['ezeferd'], vegur: 'gall', fra: 'virkt', til: 'virkt', lif: ['lifur', 'skeifugorn'] },
     hjarta(' Aðeins lítill hluti lyfsins er á ferð í blóðinu, enda verkar það í þarmaveggnum en ekki í æðunum.', ['ezeferd']),

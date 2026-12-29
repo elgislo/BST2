@@ -4,7 +4,7 @@ export interface Spjald { efni: string; sp: string; svar: string; bls: string }
 const s = (efni: string, bls: string, sp: string, svar: string): Spjald => ({ efni, sp, svar, bls })
 /** Dæmi þar sem þarf að hugsa, samin fyrir þessa síðu. Staðreyndirnar að baki eru í kennslubókinni á blaðsíðunum sem eru nefndar. */
 export const SPJOLD: Spjald[] = [
-  s('Frumur', 'Al 387, 391; Gu 53', 'Eitur slekkur á allri ATP-myndun í frumu. Hvaða flutningur yfir frumuhimnuna stöðvast og hver heldur áfram?', 'Virkur flutningur stöðvast, til dæmis Na⁺-K⁺ dælan, því hann gengur fyrir ATP. Óvirkur flutningur eins og flæði og osmósa heldur áfram meðan styrkhalli er til staðar.'),
+  s('Frumur', 'Al 387, 391; Gu 53', 'Eitur slekkur á allri ATP-myndun í frumu. Hvaða flutningur yfir frumuhimnuna stöðvast og hver heldur áfram?', 'Virkur flutningur stöðvast, til dæmis Na⁺-K⁺ dælan, því hann gengur fyrir ATP. Óvirkur flutningur eins og flæði og osmósa heldur áfram meðan styrkfallandi er til staðar.'),
   s('Frumur', 'Gu 292', 'Rautt blóðkorn dettur í glas af hreinu vatni. Hvað verður um það?', 'Hreint vatn er undirseltið (<0,9% NaCl). Vatn streymir hratt inn í kornið, það þenst út og springur að lokum (blóðrof).'),
   s('Frumur', 'Al 503, 511, 515', 'Fruma framleiðir ógrynni af próteini til útflutnings. Hvaða frumulíffæri býst þú við að séu áberandi í smásjánni?', 'Kornótt frymisnet, þar sem próteinið verður til og brýst saman, Golgi-kerfi sem breytir sykrukeðjum og flokkar, og seytibólur á leið í útfrymun.'),
   s('Frumur', 'Al 226, 242, 248', 'DNA-röð er TACCGATTT. Skrifaðu mRNA-röðina. Hve margar amínósýrur gæti hún kóðað?', 'AUGGCUAAA. Hver tákni er þrír basar, svo hér eru þrír táknar og þrjár amínósýrur. Sá fyrsti, AUG, er upphafstákninn.'),

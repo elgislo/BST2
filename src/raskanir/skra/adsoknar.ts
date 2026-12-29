@@ -10,7 +10,7 @@ export const adsoknar: Roskun = {
     stadir: [
       stad('heyrnarborkur', 'Breytt heyrnarsvæði', { h: 'Vinnur úr hljóði og máli', x: 'Gagnaugablaðið greinir hljóð og merkingu.', b: 'Gu 640' }, { h: 'Líkt og í geðklofa', x: 'Breytingar sjást í efsta gagnaugagára eins og í geðklofa.', r: ['rask_aas_heili'], vissa: 'liklegt' }, undefined, 45),
       stad('dreki', 'Heldur betur velli', { h: 'Geymir minningar', x: 'Drekinn er innst í gagnaugablaðinu.', b: 'Gu 709' }, { h: 'Gæti verndað', x: 'Innri hluti gagnaugablaðs mældist jafn stór og hjá öðrum, ólíkt geðklofa. Tilgáta er að það haldi geðrofi í skefjum.', r: ['rask_aas_heili'], vissa: 'ovist' }, undefined, -115),
-      stad('umbun', 'Allt gæti þýtt eitthvað', { h: 'Merkir það sem skiptir máli', x: 'Dópamín gefur áreiti vægi.', b: 'Me 377' }, { h: 'Talið vera vægari gerð af því sama', x: 'Í geðklofa verða boðin of sterk. Hér eru niðurstöður um rákakjarna misvísandi.', b: 'Me 657', r: ['rask_aas_yf'], vissa: 'ovist' }, undefined, 125),
+      stad('umbun', 'Allt gæti þýtt eitthvað', { h: 'Merkir það sem skiptir máli', x: 'Dópamín gefur áreiti vægi.', b: 'Me 377' }, { h: 'Talið vera vægari gerð af því sama', x: 'Í geðklofa verða boðin of sterk. Hér eru niðurstöður um striatum misvísandi.', b: 'Me 657', r: ['rask_aas_yf'], vissa: 'ovist' }, undefined, 125),
       stad('mandla', 'Hverjum er treystandi?', { h: 'Metur ógn frá öðrum', x: 'Mandlan bregst við andlitum og svip.', b: 'Me 561' }, { h: 'Ógn lesin þar sem hún er ekki', x: 'Í aðsóknargerð er hlutlaus athugasemd túlkuð sem árás. Heilinn er lítið rannsakaður hér.', r: ['rask_aas_adso'], vissa: 'ovist' }),
     ],
   },

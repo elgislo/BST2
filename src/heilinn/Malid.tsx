@@ -32,7 +32,7 @@ function useLeidin() {
     <Takkar merki="Verk" kostir={(['heyra', 'lesa'] as Verk[]).map((v) => [v, VERK[v].n] as [Verk, string])} gildi={verk} velja={(v) => setVerk(v)} />
     <Takkar merki="Rjúfa" kostir={[['heilt', 'Allt heilt'], ...LEIDIR[verk].map((s) => [s, STOD[s].n] as [string, string])]}
       gildi={bilud ?? 'heilt'} velja={(k) => setBilud(k === 'heilt' ? null : (k as Stod))} />
-    {bilud && <p className="smatt">{STOD[bilud].n}: {STOD[bilud].gerir}</p>}
+    {bilud && <Mal className="smatt">{STOD[bilud].n}: {STOD[bilud].gerir}</Mal>}
     <Kafa sp={LEIDKAFA} />
   </>
   return { blad, verk, bilud, setBilud }
@@ -68,7 +68,7 @@ function useMalstol() {
       </div>)}
     </div>
     <Takkar merki="Tegund" kostir={TEGUNDIR} gildi={valid} velja={(s) => setValid(s)} />
-    <p className="smatt">Stikurnar eru einfölduð mynd af því sem prófin þrjú sýna og eru ekki mæling.</p>
+    <Mal className="smatt">Stikurnar eru einfölduð mynd af því sem prófin þrjú sýna og eru ekki mæling.</Mal>
     <Kafa sp={MALSTOLKAFA} />
   </>
   return { blad, valid }

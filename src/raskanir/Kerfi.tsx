@@ -20,7 +20,7 @@ export function Kerfasida({ opna, skapur, ...R }: Aukaeigindi) {
       : <><h2>{k.h}</h2><Mal>{k.x} <H b={k.b} r={k.r} /></Mal><p className="talning">Kemur við sögu í {T.length} röskunum í skránni. Smelltu á kúlu.</p></>}</div>
     {v && <div className="takkar"><button type="button" onClick={() => setVal(null)}>Til baka</button><button type="button" className="adal" onClick={() => opna(v.s.id)}>Opna röskunina</button></div>}
     <div className="valkostir i-rod" role="group" aria-label="Raskanir">{T.map(({ s }) => <button key={s.id} type="button" aria-pressed={s.id === val} onClick={() => setVal(s.id === val ? null : s.id)}><i className="depill" style={{ background: s.litur }} />{s.n}</button>)}</div>
-    <p className="smatt">Stærri kúla þýðir að tengslin eru betur staðfest. Ekkert eitt svæði eða boðefni veldur röskun.</p></>}>
+    <Mal className="smatt">Stærri kúla þýðir að tengslin eru betur staðfest. Ekkert eitt svæði eða boðefni veldur röskun.</Mal></>}>
     <Strigi horn={HORN} hlidrun={0.1} ljomi={0.35} lysing={`Þrívíddarmynd: ${k.n} og raskanirnar sem kerfið tengist`}><Suspense fallback={null}><Sena key={id} litur={k.litur} net={k.net ?? []} leidir={k.leidir ?? []} p={k.p} n={k.n} kulur={kulur} valin={val} velja={(x) => setVal(x === val ? null : x)} /></Suspense></Strigi>
     <p className="heimildarlina">Fræðsla, ekki læknisráð.</p>{skapur}
   </Leiksvid>

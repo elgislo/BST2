@@ -58,7 +58,7 @@ export const zollinger: Heilkenni = {
       t: 'Árangur', h: 'Hve margir losna við æxlið?', x: 'Rannsókn fylgdi 151 manni sem fór í aðgerð. Súlurnar sýna hve margir voru lausir við æxlið eftir 10 ár.', r: ['zes_skurd'], vissa: 'liklegt', sena: 'Arangur',
       kostir: [
         { n: 'Stakt æxli', x: '34 af hverjum 100 voru lausir við það eftir 10 ár.', r: ['zes_skurd'] },
-        { n: 'MEN1', x: 'Enginn var laus við það eftir 10 ár. Æxlin eru svo mörg.', r: ['zes_skurd'] },
+        { n: 'Með MEN1', x: 'Enginn var laus við það eftir 10 ár. Æxlin eru svo mörg.', r: ['zes_skurd'] },
         { n: 'Á lífi', x: '94 af hverjum 100 í öllum hópnum voru á lífi eftir 10 ár.', r: ['zes_skurd'] },
       ],
       smatt: 'Aðgerðirnar voru gerðar á árunum 1981 til 1998.',

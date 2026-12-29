@@ -10,7 +10,7 @@ export const likamsimynd: Roskun = {
     stadir: [
       stad('hnakki', 'Heildin verður dauf', { h: 'Sér andlit sem heild', x: 'Sjónbörkurinn vinnur bæði grófar línur og fín smáatriði.', b: 'Gu 623' }, { h: 'Minni virkni fyrir heildarmynd', x: 'Þegar fólk sá grófa mynd af eigin andliti var virknin minni en hjá öðrum.', r: ['rask_lik_and'], vissa: 'liklegt' }, undefined, 105),
       stad('framheili', 'Getur ekki hætt að hugsa', { h: 'Metur hvað skiptir máli', x: 'Framheilinn setur hugsanir í samhengi.', b: 'Me 78' }, { h: 'Ofvirkur við eigin spegilmynd', x: 'Virkni í augntóttarberki var aukin þegar fólk horfði á eigið andlit.', r: ['rask_lik_and'], vissa: 'liklegt' }),
-      stad('djupkjarnar', 'Hringurinn heldur áfram', { h: 'Velur og stöðvar hegðun', x: 'Rófukjarninn vinnur með framheilanum í lykkju.', b: 'Me 585' }, { h: 'Svipuð lykkja og í áráttu', x: 'Virkni í rófukjarna var líka aukin. Lykkjan er sú sama og í áráttu- og þráhyggjuröskun.', b: 'Me 585', r: ['rask_lik_and'], vissa: 'liklegt' }, undefined, 60),
+      stad('djupkjarnar', 'Hringurinn heldur áfram', { h: 'Velur og stöðvar hegðun', x: 'Caudate vinnur með framheilanum í lykkju.', b: 'Me 585' }, { h: 'Svipuð lykkja og í áráttu', x: 'Virkni í caudate var líka aukin. Lykkjan er sú sama og í áráttu- og þráhyggjuröskun.', b: 'Me 585', r: ['rask_lik_and'], vissa: 'liklegt' }, undefined, 60),
       stad('andlit', 'Oftast húð, nef eða hár', { h: 'Fáir taka eftir gallanum', x: 'Aðrir sjá andlit, ekki einstakan blett.', r: ['rask_lik_skyn'] }, { h: 'Sýnist áberandi', x: 'Það sem fólk sér sem stóran galla er lítið eða ósýnilegt öðrum.', r: ['rask_lik_skyn', 'rask_lik_tidni'], vissa: 'stadfest' }),
     ],
   },

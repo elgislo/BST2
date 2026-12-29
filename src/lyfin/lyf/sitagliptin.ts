@@ -8,7 +8,7 @@ const TECOS = '14.671 manns með sykursýki 2 og æðasjúkdóm, fylgt eftir í 
 export const sitagliptin: Lyfjagogn = {
   id: 'sitagliptin', n: 'Januvia', efni: 'Sítagliptín', serheiti: ['Januvia'], flokkur: 'hormon', lina: 'Sykursýki 2', litur: LYF,
   ferd: [
-    munnur('Ein tafla á dag', 'Skammturinn er 100 mg einu sinni á dag og má taka með mat eða án hans. Þetta er lítil sameind, ekki peptíð, svo hún þolir magasýruna og meltingarensímin.', ['sitmega']),
+    munnur('Taflan er gleypt', 'Matur breytir litlu um hvernig lyfið virkar. Þetta er lítil sameind, ekki peptíð, svo hún þolir magasýruna og meltingarensímin.', ['sitmega']),
     { id: 'tharmar', n: 'Smáþarmar', h: 'Frásogast nánast allt', x: 'Um 87% af töflunni kemst óbreytt í blóðið. Hámarkið í blóði er eftir eina til fjórar klukkustundir.', r: ['sitmega'], vegur: 'tharmar', fra: 'tafla', til: 'virkt', lif: SMA },
     { id: 'lifur', n: 'Lifrin', h: 'Fer nánast óbreytt í gegn', x: 'Lifrarensímin snerta sítagliptín lítið; aðeins smávegis fer gegnum CYP3A4. Það bindst heldur ekki albúmíni að ráði heldur flýtur laust í blóðinu og kemst þannig strax að markinu.', b: 'GG 1264', r: ['sitmega'], vegur: 'lifur', fra: 'virkt', til: 'virkt', lif: ['lifur'] },
     { id: 'thel', n: 'Æðaþelið', h: 'Þar bíður ensímið', x: 'DPP-4 situr fast á innra borði háræða um allan líkamann, á yfirborði T-eitilfrumna og á floti í blóðinu sjálfu. Lyfið þarf hvergi að komast inn í frumu: markið snýr út í blóðið.', b: 'GG 1262, 1264', r: ['sitcd26'], vegur: 'frumur', merki: 'Háræðar', fra: 'virkt', til: 'virkt', lif: [] },

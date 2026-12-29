@@ -77,4 +77,3 @@ export function Hlifarnar({ v }: Senueigindi) {
 export const Aldurinn = ({ v }: Senueigindi) => <Hundrad hlutlaust fjoldi={[50, 95][v]} lit={['#c8a050', '#d87a60'][v]} />
 export const Erfdir = ({ v }: Senueigindi) => <Xerfdir v={v} haed={-0.34} merki={[['Heilt gen', 'Lesch-Nyhan'], ['Heilt gen', 'Arfberi']]} />
 export const Snemma = () => <Punktar n={3} b={3} lit={2} c="#6ab8a0" merki="2 af 3 sluppu við sjálfsskaða" />
-export const Fjoldinn = () => <Punktar n={1000} b={40} lit={1} c={SYRA} merki="1 af 235.000 til 380.000" />

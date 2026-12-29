@@ -10,20 +10,20 @@ const ferd = (sidast: Stod): Stod[] => [
   sidast,
 ]
 const ahrif = (serstakt: Ahrif, r: string[]): Ahrif[] => [
-  { id: 'mergur', n: 'Beinmergur', p: [-0.9, 0.6, 0], hl: -90, lif: ['beinmergur'], m: 'Færri hvít blóðkorn', an: { h: 'Verksmiðja blóðsins', x: 'Rauður beinmergur býr til blóðkornin. Frumurnar þar skipta sér hratt.', b: '63, 338' }, med: { h: 'Blóðkornum fækkar', x: 'Lyfið drepur líka frumur í beinmergnum. Þá verða til færri hvít blóðkorn og hætta á sýkingum eykst.', b: '63', r } },
-  { id: 'har', n: 'Hár', p: [0, 7.9, 0], hl: 90, sv: 'har', m: 'Hárlos', an: { h: 'Hárið vex', x: 'Frumur í hársekkjum skipta sér hratt.', b: '63' }, med: { h: 'Hárið dettur af', x: 'Lyfið drepur frumurnar í hársekkjunum og hárið losnar.', b: '63' } },
-  { id: 'tharmar', n: 'Meltingarvegur', p: GONG, hl: 100, lif: ['magi', ...SMA], m: 'Klæðningin skaddast', an: { h: 'Klæðning sem endurnýjast', x: 'Frumurnar sem klæða meltingarveginn skipta sér hratt.', b: '63' }, med: { h: 'Frumur í klæðningunni deyja', x: 'Lyfið drepur frumur sem klæða maga og þarma. Það veldur ógleði og uppköstum.', b: '63' } },
+  { id: 'mergur', n: 'Beinmergur', p: [-0.9, 0.6, 0], hl: -90, lif: ['beinmergur'], m: 'Færri hvít blóðkorn', an: { h: 'Verksmiðja blóðsins', x: 'Rauður beinmergur býr til blóðkornin. Frumurnar þar skipta sér hratt.', b: '63, 338' }, med: { h: 'Blóðkornum fækkar', x: 'Lyfið drepur líka frumur í beinmergnum. Þá verða til færri hvít blóðkorn og hætta á sýkingum eykst.', b: 'RD 720', r } },
+  { id: 'har', n: 'Hár', p: [0, 7.9, 0], hl: 90, sv: 'har', m: 'Hárlos', an: { h: 'Hárið vex', x: 'Frumur í hársekkjum skipta sér hratt.', b: 'GG 1672' }, med: { h: 'Hárið dettur af', x: 'Lyfið drepur frumurnar í hársekkjunum og hárið losnar.', b: '63' } },
+  { id: 'tharmar', n: 'Meltingarvegur', p: GONG, hl: 100, lif: ['magi', ...SMA], m: 'Klæðningin skaddast', an: { h: 'Klæðning sem endurnýjast', x: 'Frumurnar sem klæða meltingarveginn skipta sér hratt.', b: 'RD 717' }, med: { h: 'Frumur í klæðningunni deyja', x: 'Lyfið drepur frumur sem klæða maga og þarma. Það veldur ógleði og uppköstum.', b: '63' } },
   { id: 'ogledi', n: 'Ógleði', p: [0.05, 6.35, -0.25], hl: 100, lif: ['heili'], sv: 'heilastofn', m: 'Uppkastaviðbragð örvast', an: { h: 'Uppkastaviðbragðið', x: 'Kjarnar í mænukylfu stýra uppköstum.', b: '248' }, med: { h: 'Fleiri en eitt boðefni', x: 'Fyrstu klukkutímana skiptir mestu serótónín sem losnar úr frumum í þörmum. Ógleði sem kemur seinna tengist frekar efninu P í heilastofni. Fleiri boðefni koma líka við sögu.', r: ['darmani'] } },
   serstakt,
 ]
 const KRABB = '302 sjúklingar á ýmsum krabbameinslyfjum sögðu sjálfir frá. Enginn lyfleysuhópur var í rannsókninni.'
 const auka = (sidast: Aukaverkun): Aukaverkun[] => [
-  { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: '63' },
+  { id: 'har', n: 'Hárlos', p: [0, 7.8, 0.2], lyf: 68, hopur: KRABB, rh: ['vardy'], h: 'Hársekkirnir stöðvast', x: 'Frumur í hársekkjum skipta sér hratt. Lyfin hitta allar slíkar frumur.', b: 'RD 720' },
   { id: 'bragd', n: 'Breytt bragð', p: MUNN, lyf: 58, hopur: KRABB, rh: ['vardy'], h: 'Matur bragðast öðruvísi', x: 'Meira en helmingur sagði bragðskynið hafa dofnað eða breyst.', r: ['vardy'] },
   { id: 'ogledi', n: 'Ógleði', p: MAGI, lyf: 58, hopur: KRABB, rh: ['vardy'], h: 'Þarmar og heilastofn senda boð', x: 'Frumur í þörmum losa serótónín sem kveikir á uppkastaviðbragðinu. Síðar tekur efnið P í heilastofni við. Uppköst eru þó mun sjaldgæfari en áður.', b: '248', r: ['darmani', 'vardy'] },
   { id: 'threyta', n: 'Þreyta', p: [0, 3.8, 0.9], lyf: 56, hopur: KRABB, rh: ['vardy'], h: 'Oft tengd blóðleysi', x: 'Beinmergurinn myndar færri rauð blóðkorn. Þá berst minna súrefni til vefjanna.', b: '63, 338', r: ['carelle'] },
   { id: 'svefn', n: 'Svefnvandi', p: ENNI, lyf: 52, hopur: KRABB, rh: ['vardy'], h: 'Annar hver sefur illa', x: 'Áhyggjur af framtíðinni og fjölskyldunni voru líka meðal þess sem fólki fannst erfiðast.', r: ['vardy'] },
-  { id: 'syking', n: 'Hiti og sýking', p: [-0.6, 0.6, 0.6], lyf: 13, alv: true, hopur: '7.449 með brjóstakrabbamein í Singapúr. Enginn lyfleysuhópur.', rh: ['lim23'], h: 'Hiti í lyfjameðferð er neyðartilvik', x: 'Lyfin fækka hvítum blóðkornum. Líkaminn ræður þá illa við sýkingu og hiti er stundum eina merkið.', b: '63', r: ['gwak', 'zimmer'] },
+  { id: 'syking', n: 'Hiti og sýking', p: [-0.6, 0.6, 0.6], lyf: 13, alv: true, hopur: '7.449 með brjóstakrabbamein í Singapúr. Enginn lyfleysuhópur.', rh: ['lim23'], h: 'Hiti í lyfjameðferð er neyðartilvik', x: 'Lyfin fækka hvítum blóðkornum. Líkaminn ræður þá illa við sýkingu og hiti er stundum eina merkið.', b: 'RD 720', r: ['gwak', 'zimmer'] },
   sidast,
 ]
 interface Serstakt { ut: Stod; arasin: { x: string; r: string[]; an: string }; ahrif: Ahrif; rsyking: string[]; auka: Aukaverkun }

@@ -126,7 +126,7 @@ function useTaugamot(virk: boolean) {
     {!gengur && r && <p className="domur" role="status">{upp ? `Svarið er ${Math.round(br * 100)}% stærra en áður.` : nidur ? `Svarið er ${Math.round(-br * 100)}% minna en áður.` : 'Svarið er jafn stórt og áður.'}</p>}
     {!gengur && r && <button type="button" onClick={() => { nullstilla(); setRuna(null) }}>Byrja upp á nýtt</button>}
     <div className="takkar"><button type="button" onClick={() => stokkva('/taugar/mot')}>Sjá taugamótin sjálf í Taugafrumunni</button></div>
-    <p className="smatt">Hröð hrina er 100 boð á einni sekúndu. Hæg runa er 900 boð, eitt til þrjú á sekúndu. Tíminn er lagaður til svo hægt sé að fylgjast með og hlutföllin eru ekki mælingar.</p>
+    <Mal className="smatt">Hröð hrina er 100 boð á einni sekúndu. Hæg runa er 900 boð, eitt til þrjú á sekúndu. Tíminn er lagaður til svo hægt sé að fylgjast með og hlutföllin eru ekki mælingar.</Mal>
     <Kafa sp={TAUGAKAFA} />
   </>
   return { blad, sena: () => <Styrkingin /> }
@@ -161,7 +161,7 @@ function useGleyma(virk: boolean) {
     <div className="gleymskugraf"><Graf k={KG} xn="" lysing="Hve mikið situr eftir í mánuð" ferlar={() => [{ n: aa === 'aldrei' ? 'Án upprifjunar' : 'Með upprifjun', l: '#ffb45a', f: (q) => (r.some((z) => z <= q && q - z < 31 / 70) ? 1 : eftir(q, r)) }, ...(aa === 'aldrei' ? [] : [{ n: 'Án upprifjunar', l: '#a9b8ff', brot: true, f: (q: number) => eftir(q, []) }])]} punktur={() => [G.current.dag, eftir(G.current.dag, G.current.r)]} />
       {aa === 'aldrei' && <svg viewBox="0 0 330 158" aria-hidden="true">{MAELT.map(([a, b]) => <circle key={a} cx={34 + (a / 31) * 288} cy={132 - (b / 1.04) * 112} r="4" />)}</svg>}</div>
     {buid && <p className="domur" role="status">Eftir mánuð sitja {Math.round(eftir(31, r) * 100)}% eftir{r.length ? `. Án upprifjunar væru það ${Math.round(eftir(31, []) * 100)}%` : ''}.</p>}
-    <p className="smatt">Prósentan er tíminn sem sparast við að læra það sama aftur. Ferillinn án upprifjunar fylgir mælingum. Áhrif upprifjunar eru einfaldað líkan.</p>
+    <Mal className="smatt">Prósentan er tíminn sem sparast við að læra það sama aftur. Ferillinn án upprifjunar fylgir mælingum. Áhrif upprifjunar eru einfaldað líkan.</Mal>
     <Kafa sp={GLEYMSKUKAFA} />
   </>
   return { blad, sena: () => <Griplan /> }
@@ -194,7 +194,7 @@ function useHugur(virk: boolean) {
     <button type="button" className="adal" disabled={upptekid} onClick={() => syna(stig === 'rett' ? Math.min(12, n + 1) : stig === 'rangt' && villur.current > 1 ? Math.max(3, n - 1) : n)}>{stig === 'rett' ? 'Næsta röð' : stig === 'rangt' ? 'Reyna aftur' : 'Byrja'}</button>
     <Takkar merki="Hvernig tölurnar birtast" kostir={[['ein', 'Ein í einu'], ['but', 'Þrjár saman']]} gildi={butar ? 'but' : 'ein'} velja={(v) => { hreinsa(); setButar(v === 'but'); villur.current = 0 }} />
     {lengst && <p className="domur" role="status">Lengst hingað til: {lengst}.</p>}
-    <p className="smatt">Ekkert er vistað.</p>
+    <Mal className="smatt">Ekkert er vistað.</Mal>
     <Kafa sp={HUGARKAFA} />
   </>
   const sena = () => <group scale={K} position={STAD}><Hugurinn><Merki position={[0.36, 7.42, 0.5]} hlid={-90} texti="Ennisblað" flokkur="lina" /><Merki position={[0.45, 7.4, -0.62]} hlid={80} texti="Hvirfilblað" flokkur="lina daufur" /></Hugurinn></group>

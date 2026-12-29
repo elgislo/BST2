@@ -19,7 +19,7 @@ const STIG = [
 const N = 11, FR = Array.from({ length: N }, (_, i) => ({ x: -4 + i * 0.68 + (slembi(i, 1) - 0.5) * 0.25, y: -2.35 + (i % 2 ? 0.5 : -0.35) + (slembi(i, 2) - 0.5) * 0.3, z: i % 2 ? -0.6 : 0.25, deyr: ((i * 5) % N) / N + 0.04 }))
 const TAKA = [-3.5, -1.75, 0, 1.75, 3.5], KYLFA: P3[] = [[4.2, -2.75, 0.2], [4.95, -2.05, -0.2]], TOPP = 1.15
 /** Taugafrumur í sortukjarna senda síma upp í striatum og losa þar dópamín. */
-export function Svartefni({ s, stig }: Senueigindi) {
+export function Sortukjarni({ s, stig }: Senueigindi) {
   const a = STIG[s === 1 && stig === 1 ? 3 : stig], sima = useThree((q) => q.size.width < q.size.height), A = useMjukt(a.lif, 0.6), W = useMjukt(a.lewy, 0.7), M = useMjukt(a.nedar, 0.7), O = useMjukt(a.ofar, 0.7), hop = useRef<(THREE.Group | null)[]>([])
   const fr = useVef({ a: '#8a6a9a', b: '#4a3058', tid: 3, hryf: 0.03, gljai: 0.5 }), tk = useVef({ a: '#6f9ac0', b: '#2f4d74', tid: 2.4, hryf: 0.02, gljai: 0.5 }), kyl = useVef({ a: '#8fb09a', b: '#476a58', tid: 3, hryf: 0.03, gljai: 0.4 }), hjup = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#ffd9e6', roughness: 0.3, transparent: true, opacity: 0.45, depthWrite: false }), [])
   const g = useMemo(() => {

@@ -14,13 +14,13 @@ export const ms: Sjukdomur = {
   },
   bilun: {
     sena: 'Taugasimi', horn: HORN, lykill: LYKILL,
-    heil: { h: 'Boðið stekkur áfram', x: 'Mýlið einangrar símann. Boðið endurnýjast aðeins í hnútunum á milli og fer því hratt.', b: '231, 232' },
+    heil: { h: 'Boðið stekkur áfram', x: 'Mýlið einangrar símann. Boðið endurnýjast aðeins í hnútunum á milli og fer því hratt.', b: 'Gu 68' },
     sjuk: { h: 'Boðið silast yfir skemmdina', x: 'T-frumur ráðast inn og átfrumur éta mýlið. Þar sem það vantar hægist á boðinu eða það stöðvast.', b: '235; Ro 833' },
   },
   framvinda: {
     sena: 'Taugasimi', horn: HORN, lykill: LYKILL,
     stig: [
-      { n: 'Heilbrigt', h: 'Heilt mýli', x: 'Boðin berast hratt eftir símanum.', b: '231, 232' },
+      { n: 'Heilbrigt', h: 'Heilt mýli', x: 'Boðin berast hratt eftir símanum.', b: 'Gu 68' },
       { n: 'Árásin hefst', h: 'T-frumur komast inn', x: 'Þær þekkja mýli ranglega sem framandi. Oft liggur bólgan í kringum litla bláæð.', b: 'Ro 833' },
       { n: 'Kast', h: 'Mýlið brotnar niður', x: 'Einkenni koma á dögum: dofi, máttleysi eða tvísýni.', b: '235; Ro 833' },
       { n: 'Hlé', h: 'Bólgan hjaðnar', x: 'Einkennin ganga til baka að hluta eða öllu leyti. Stjarnfrumur mynda ör þar sem mýlið var.', b: '235; Ro 833' },

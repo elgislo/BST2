@@ -31,8 +31,8 @@ export const fikn: Roskun = {
     smatt: 'Skýringarmynd. Fíkn þróast ekki í föstum þrepum og ferlið er ólíkt milli efna og fólks.',
   },
   einkenni: [
-    { id: 'longun', n: 'Sterk löngun', p: pt('eyja'), x: 'Hugurinn leitar aftur og aftur í efnið.', kedja: ['Kveikjur virkja framheila, rákakjarna og eyjarbörk.', 'Dópamín hefur kennt heilanum að þær boði umbun.'], b: 'Me 291, 295' },
-    { id: 'stjorn', n: 'Meira en til stóð', p: pt('framheili'), x: 'Erfitt er að hætta eða minnka þrátt fyrir vandræði.', kedja: ['Bremsa framheilans er veikari.', 'Vaninn stýrist úr öðrum hluta rákakjarnans en áður.'], b: 'Me 294, 295' },
+    { id: 'longun', n: 'Sterk löngun', p: pt('eyja'), x: 'Hugurinn leitar aftur og aftur í efnið.', kedja: ['Kveikjur virkja framheila, striatum og eyjarbörk.', 'Dópamín hefur kennt heilanum að þær boði umbun.'], b: 'Me 291, 295' },
+    { id: 'stjorn', n: 'Meira en til stóð', p: pt('framheili'), x: 'Erfitt er að hætta eða minnka þrátt fyrir vandræði.', kedja: ['Bremsa framheilans er veikari.', 'Vaninn stýrist úr öðrum hluta striatum en áður.'], b: 'Me 294, 295' },
     { id: 'gledi', n: 'Annað gleður minna', p: pt('umbun'), x: 'Matur, tónlist og vinir vekja minni ánægju.', kedja: ['Umbunarbrautin svarar minna.', 'D2-viðtakar eru færri eftir mikla notkun.'], b: 'Ko 125', r: ['rask_fik_yfir'] },
     { id: 'frahvorf', n: 'Fráhvörf', p: pt('mandla'), x: 'Kvíði, pirringur og svefnleysi, og líkamleg einkenni eftir því hvert efnið er.', kedja: ['Streituboðefni losna í möndlu.', 'Líkaminn hafði stillt sig á að efnið væri til staðar.'], b: 'Me 292' },
   ],
@@ -56,7 +56,7 @@ export const fikn: Roskun = {
     { n: 'Aldrei aftur frjáls', adur: 'Sá sem verður háður er það alla ævi.', nu: 'Margir ná bata. Fæstir hermenn sem urðu háðir heróíni í Víetnam héldu notkuninni áfram heima.', vissa: 'stadfest', b: 'Me 300' },
   ],
   spurn: [
-    { q: 'Hver eru þrepin þrjú í hringrás fíknar?', o: ['Umbun, fráhvörf og löngun', 'Svefn, matur og streita', 'Kvíði, geðrof og gleði', 'Þorsti, hungur og þreyta'], x: 'Þau tengjast rákakjarna, möndlu og framheila.', b: 'Me 289' },
+    { q: 'Hver eru þrepin þrjú í hringrás fíknar?', o: ['Umbun, fráhvörf og löngun', 'Svefn, matur og streita', 'Kvíði, geðrof og gleði', 'Þorsti, hungur og þreyta'], x: 'Þau tengjast striatum, möndlu og framheila.', b: 'Me 289' },
     { q: 'Hvað knýr notkunina helst þegar fíkn er orðin föst?', o: ['Að losna við vanlíðan', 'Sterkari víma en í fyrstu', 'Meira dópamín í hvíld', 'Fleiri D2-viðtakar'], x: 'Umbunin dofnar en streitukerfið vaknar.', b: 'Me 292, 293' },
     { q: 'Hvers vegna er bakslag eftir langt hlé hættulegt?', o: ['Þolið er horfið', 'Viðtakar eru horfnir', 'Lifrin er hætt að starfa', 'Efnið er lengur í blóði'], x: 'Magn sem þoldist áður getur orðið of mikið.', b: 'Go 551' },
     { q: 'Hvað gerðu metadón og búprenorfín í rannsóknum?', o: ['Fækkuðu dauðsföllum', 'Fjölguðu dauðsföllum', 'Læknuðu fíkn á viku', 'Höfðu engin áhrif'], x: 'Dánartíðni var mun lægri á meðan á meðferð stóð.', r: ['rask_fik_vidh'] },

@@ -17,7 +17,7 @@ type Ham = 'heild' | 'ferd' | 'aedar' | 'haraed' | 'prof'
 const HEILL: Horn = { fra: [0, 0.6, 32.5], a: [0, -0.7, 0] }, BYRJUN: Horn = { fra: [1.6, 4.3, 7.5], a: [0.42, 3.5, 0.4] }
 const HH: Horn = { fra: [-2.5, 2.2, 21], a: [0, 0.2, 0] }
 const HARAED: [HaraedSyn, string, string, string][] = [
-  ['loft', 'Súrefni og koltvísýringur', 'Háræðar eru aðeins 4 til 9 míkrómetrar að þvermáli, svo rauð blóðkorn þurfa að treðast í gegn í einfaldri röð. Veggurinn er örþunnur og súrefni og koltvísýringur eru fituleysanleg og smjúga beint gegnum frumuhimnurnar, hvert í sína áttina eftir styrkhallanum.', 'Gu 177, 179, 180'],
+  ['loft', 'Súrefni og koltvísýringur', 'Háræðar eru aðeins 4 til 9 míkrómetrar að þvermáli, svo rauð blóðkorn þurfa að treðast í gegn í einfaldri röð. Veggurinn er örþunnur og súrefni og koltvísýringur eru fituleysanleg og smjúga beint gegnum frumuhimnurnar, hvert í sína áttina eftir styrkfallandanum.', 'Gu 177, 179, 180'],
   ['vokvi', 'Vökvinn síast út og inn', 'Fremst í háræðinni er blóðþrýstingurinn hærri en dráttarkraftur próteinanna í blóðvökvanum, svo vökvi þrýstist út um glufur á milli frumna í veggnum. Eftir því sem líður á háræðina fellur blóðþrýstingurinn, en próteinin verða eftir inni og draga vökvann aftur inn.', 'Gu 177, 184, 185'],
   ['allt', 'Allt í einu', 'Blóðið er aðeins eina til þrjár sekúndur í háræðinni, en á þeim tíma skilar nær níu tíundu af vökvanum sem síaðist út sér aftur inn. Sá tíundi sem verður eftir fer í sogháræðar ásamt þeim próteinum sem sluppu út, og heitir þar vessi.', 'Gu 158, 185, 187'],
 ]

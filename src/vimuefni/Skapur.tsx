@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { EFNI, FLOKKAR } from './skra'
+import { Mal } from '../components/Mal'
 
 const einfalt = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/þ/g, 'th').replace(/ð/g, 'd').replace(/æ/g, 'ae')
 /** Skápurinn: öll vímuefnin flokkuð, með leit. Notar sama útlit og lyfjaskápurinn. */
@@ -15,6 +16,6 @@ export function Skapur({ nu, velja, loka }: { nu: string; velja: (id: string) =>
     <div className="skaphaus"><h2>Veldu efni</h2><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Leita að efni" aria-label="Leita að efni" /><button type="button" onClick={loka}>Loka</button></div>
     <div className="hillur">{Object.entries(FLOKKAR).map(([f, n]) => { const L = S.filter((x) => x.flokkur === f); return L.length > 0 && <section key={f}><h3>{n}</h3><ul>{L.map((x) => <li key={x.id}><button type="button" aria-pressed={x.id === nu} onClick={() => velja(x.id)}><i style={{ background: x.litur }} /><b>{x.n}</b><span>{x.lina}</span></button></li>)}</ul></section> })}
       {S.length === 0 && <p>Ekkert efni fannst.</p>}</div>
-    <p className="smatt">Fræðsla um skaðsemi. Í neyð: 112. Hjálparsími Rauða krossins: 1717.</p>
+    <Mal className="smatt">Fræðsla um skaðsemi. Í neyð: 112. Hjálparsími Rauða krossins: 1717.</Mal>
   </div>
 }

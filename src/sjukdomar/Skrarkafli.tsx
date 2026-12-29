@@ -10,6 +10,7 @@ import { forhlada } from './sena'
 import { Skapur } from './Skapur'
 import type { FYRSTU } from './skra'
 import { skrefin, syn, type Stada, type Syn } from './Syn'
+import { Mal } from '../components/Mal'
 
 /** Lýsing á kafla sem er skrá yfir mörg efni með sömu sex skrefunum. Sjúkdómar og Raskanir nota hann. */
 export interface Kaflagerd {
@@ -66,7 +67,7 @@ export function Skrarkafli({ K, heim }: { K: Kaflagerd; heim: () => void }) {
   const breyta: Stada['breyta'] = (n) => setSt((g) => ({ ...g, ...n })), Y = ham === 'yfirlit' ? K.yfirlit : undefined
   const S = s ? syn({ s, i, ...st, breyta }) : Y?.syn({ i, ...st, breyta }), R = s ? skrefin(s) : Y?.skref ?? []
   let blad: ReactNode = S?.blad, sena: ReactNode = S?.sena, horn = S?.horn ?? HORN_LIKAMI
-  if (S) blad = <>{blad}{s?.tenglar && (i === 0 || i === R.length - 1) && <p className="smatt">Tengt efni: {s.tenglar.map(([n, a], k) => <span key={a}>{k > 0 && ', '}<a href={a}>{n}</a></span>)}</p>}{s?.hjalp && (i === 0 || i === R.length - 1) && <p className="smatt">{HJALP[s.hjalp]}</p>}<div className="takkar afram">{i > 0 && <button type="button" onClick={() => fara(i - 1)}>Til baka</button>}{i < R.length - 1 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {R[i + 1]}</button> : <button type="button" className="adal" onClick={opnaSkap}>Velja næsta</button>}</div></>
+  if (S) blad = <>{blad}{s?.tenglar && (i === 0 || i === R.length - 1) && <Mal className="smatt">Tengt efni: {s.tenglar.map(([n, a], k) => <span key={a}>{k > 0 && ', '}<a href={a}>{n}</a></span>)}</Mal>}{s?.hjalp && (i === 0 || i === R.length - 1) && <Mal className="smatt">{HJALP[s.hjalp]}</Mal>}<div className="takkar afram">{i > 0 && <button type="button" onClick={() => fara(i - 1)}>Til baka</button>}{i < R.length - 1 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {R[i + 1]}</button> : <button type="button" className="adal" onClick={opnaSkap}>Velja næsta</button>}</div></>
   else {
     if (svar) { horn = hornAhrifa(svar.id, null); sena = <Ahrifakort key={svar.id} lyf={svar.id} medLyfi kyrrt={!svar.iBlodi} valid={null} onVelja={() => {}} /> } else sena = <Likami lysa={[]} />
     blad = ham === 'hvad' ? <Leikur listi={K.listi} heiti={K.leikur} onSvar={setSvar} opna={opna} /> : <Prof spurningar={spurningar} />

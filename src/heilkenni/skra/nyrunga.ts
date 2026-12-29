@@ -52,7 +52,7 @@ export const nyrunga: Heilkenni = {
   ],
   breytt: [
     { n: 'Óþekkt efni í blóðinu', adur: 'Eitthvert óþekkt efni í blóðinu skemmir fótfrumurnar.', nu: 'Hjá sumum hafa fundist mótefni gegn nefríni, próteini í rifunum á milli fótanna.', vissa: 'liklegt', b: 'Ro 524', r: ['nefrin'] },
-    { n: 'Ný blóðprufa', adur: 'Mótefni gegn nefríni segja til um sjúkdóminn.', nu: 'Mæliaðferðir gefa ólík svör. Enn er óvíst hvort prófið nýtist í meðferð.', vissa: 'ovist', r: ['nefrin', 'nefrin_vafi'] },
+    { n: 'Ný blóðprufa', adur: 'Mótefni gegn nefríni segja til um heilkennið.', nu: 'Mæliaðferðir gefa ólík svör. Enn er óvíst hvort prófið nýtist í meðferð.', vissa: 'ovist', r: ['nefrin', 'nefrin_vafi'] },
   ],
   spurn: [
     { q: 'Hvað lekur í gegnum nýrnasíuna í nýrungaheilkenni?', o: ['Prótein', 'Rauð blóðkorn eingöngu', 'Loft', 'Galli'], x: 'Mest er það albúmín.', b: 'Ro 518; Gu 404' },

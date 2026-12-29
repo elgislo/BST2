@@ -4,7 +4,7 @@ import { pt, stad } from '../stadir'
 
 const LYKILL: Lykill = [['#ff5a5a', 'Hraða leiðin'], ['#8fd0ff', 'Hæga leiðin um heilabörk'], ['#ffb347', 'Ótti eða blóðþrýstingur']]
 export const faelni: Roskun = {
-  id: 'faelni', n: 'Sértæk fælni', flokkur: 'kvidi', lina: 'Mandlan bregst við áður en hugsunin kemst að', litur: '#ff8f6b', leit: 'fælni fóbía phobia köngulær hæðir flughræðsla sprautuhræðsla blóðfælni lofthræðsla innilokunarkennd', tenglar: [['Ofsakvíði', '#/raskanir/ofsakvidi'], ['Augað', '#/auga']],
+  id: 'faelni', n: 'Sértæk fælni', flokkur: 'kvidi', lina: 'Mandlan bregst við áður en hugsunin kemst að', litur: '#ff8f6b', leit: 'fælni fóbía phobia köngulær hæðir flughræðsla sprautuhræðsla blóðfælni lofthræðsla innilokunarkennd', hjalp: 'lidan', tenglar: [['Ofsakvíði', '#/raskanir/ofsakvidi'], ['Augað', '#/auga']],
   hvar: {
     h: 'Hraður ótti og hæg skynsemi', x: 'Fólk veit oft að hættan er lítil. Líkaminn svarar samt á augabragði. Smelltu á stað.', b: 'Me 581',
     stadir: [
@@ -22,11 +22,11 @@ export const faelni: Roskun = {
   framvinda: {
     sena: 'Leidirnar', horn: HORN, lykill: LYKILL,
     stig: [
-      { n: 'Varkárni', h: 'Hjálpar okkur að lifa', x: 'Margir óttast hæðir og dýr dálítið. Það er gagnlegt.', r: ['rask_fae_yf'] },
+      { n: 'Varkárni', h: 'Hjálpar okkur að lifa', x: 'Margir óttast hæðir og dýr dálítið. Það er gagnlegt.', r: ['rask_faelni_yf'] },
       { n: 'Áreiti', h: 'Mandlan á undan', x: 'Mandlan svaraði hræddum andlitum á 74 þúsundustu úr sekúndu í mælingum innan úr heila.', r: ['rask_fae_hratt'], vissa: 'liklegt' },
-      { n: 'Fælni', h: 'Flótti og forðun', x: 'Milli 3 og 15% fólks fá sértæka fælni einhvern tíma. Hæðir og dýr eru algengust.', r: ['rask_fae_yf'], vissa: 'stadfest' },
+      { n: 'Fælni', h: 'Flótti og forðun', x: 'Milli 3 og 15% fólks fá sértæka fælni einhvern tíma. Hæðir og dýr eru algengust.', r: ['rask_faelni_yf'], vissa: 'stadfest' },
       { n: 'Blóðfælni', h: 'Fyrst upp, svo hratt niður', x: 'Flökkutaugin hægir á hjartanu og æðar í vöðvum víkka. Heilinn fær of lítið blóð í smástund.', b: 'Gu 204' },
-      { n: 'Meðferð', h: 'Minni ótti í hvert sinn', x: 'Fólk nálgast það sem það óttast og bíður þar til kvíðinn hnígur. Ein löng meðferðarlota getur dugað.', r: ['rask_fae_yf', 'rask_fae_medf'], vissa: 'stadfest' },
+      { n: 'Meðferð', h: 'Minni ótti í hvert sinn', x: 'Fólk nálgast það sem það óttast og bíður þar til kvíðinn hnígur. Ein löng meðferðarlota getur dugað.', r: ['rask_faelni_yf', 'rask_fae_medf'], vissa: 'stadfest' },
     ],
     smatt: 'Skýringarmynd. Leiðirnar tvær eru einföldun. Fræðimenn greina á um hve mikið hraða leiðin ein og sér skýrir ótta hjá fólki.',
   },
@@ -37,10 +37,10 @@ export const faelni: Roskun = {
     { id: 'yfirlid', n: 'Yfirlið við blóð eða sprautu', p: pt('stofn'), x: 'Fölvi, ógleði og svo líður yfir fólk.', kedja: ['Blóðþrýstingurinn fellur.', 'Flökkutaugin hægir á hjartanu.', 'Sterk tilfinning setti viðbragðið af stað.'], b: 'Gu 204' },
   ],
   maeling: {
-    h: 'Hræðsla eða fælni?', x: 'Greiningin fer eftir því hve mikið óttinn takmarkar lífið.', r: ['rask_fae_yf'],
+    h: 'Hræðsla eða fælni?', x: 'Greiningin fer eftir því hve mikið óttinn takmarkar lífið.', r: ['rask_faelni_yf'],
     lidir: [
-      { id: 'otti', n: 'Ótti', heil: 'Óþægilegt en gerlegt.', x: 'Kemur nær alltaf og er langt umfram hættuna.', b: 'Me 581', r: ['rask_fae_yf'], s: 0.5 },
-      { id: 'fordun', n: 'Forðun', heil: 'Lítil sem engin.', x: 'Aðstæður eru forðaðar eða þoldar með miklum kvíða í marga mánuði.', r: ['rask_fae_yf'], s: 0.5 },
+      { id: 'otti', n: 'Ótti', heil: 'Óþægilegt en gerlegt.', x: 'Kemur nær alltaf og er langt umfram hættuna.', b: 'Me 581', r: ['rask_faelni_yf'], s: 0.5 },
+      { id: 'fordun', n: 'Forðun', heil: 'Lítil sem engin.', x: 'Aðstæður eru forðaðar eða þoldar með miklum kvíða í marga mánuði.', r: ['rask_faelni_yf'], s: 0.5 },
       { id: 'thryst', n: 'Blóðþrýstingur', heil: 'Hækkar í ótta.', x: 'Í blóðfælni fellur hann eftir stutta hækkun. Þetta breytir meðferðinni.', b: 'Gu 204', s: 0.75 },
     ],
   },

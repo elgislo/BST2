@@ -3,6 +3,7 @@ import { LEITARORD, SKAPURINN, STAFROF, type Hilla } from './flokkun'
 import type { Lyfjagogn } from './gerd'
 import { forhlada } from './sena'
 import { LYFIN } from './skra'
+import { Mal } from '../components/Mal'
 
 const einfalt = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/þ/g, 'th').replace(/ð/g, 'd').replace(/æ/g, 'ae')
 const VAL: [string, string, number][] = [['oll', 'Allir flokkar', LYFIN.length], ['stafrof', 'A til Ö', LYFIN.length], ...SKAPURINN.map((f): [string, string, number] => [f.id, f.n, f.fjoldi])]
@@ -44,6 +45,6 @@ export function Skapur({ nu, velja, loka }: { nu: string; velja: (id: string) =>
           : val === 'stafrof' ? <><h3>A til Ö</h3><div className="hillur">{hillur(STAFROF, true)}</div></>
             : SKAPURINN.map((f) => <div key={f.id} className="flokkabalkur"><h3>{f.n}</h3><div className="hillur">{hillur(f.hillur, true)}</div></div>)}
     </div>
-    <p className="smatt">Sum lyf eru í fleiri en einum flokki. Þetta er fræðsla um hvað lyfin gera í líkamanum, ekki læknisráð.</p>
+    <Mal className="smatt">Sum lyf eru í fleiri en einum flokki. Þetta er fræðsla um hvað lyfin gera í líkamanum, ekki læknisráð.</Mal>
   </div>
 }

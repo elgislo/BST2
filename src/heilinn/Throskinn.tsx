@@ -36,7 +36,7 @@ function usePipan() {
     <Sledi n="Stig" v={i} set={setI} min={0} max={STIG.length - 1} step={1} gildi={n} />
     <Takkar merki="Stig" kostir={STIG.map(([s, h], k) => [String(k), h] as [string, string])} gildi={String(i)} velja={(k) => setI(Number(k))} />
     <Takkar merki="Pípan" kostir={[['lokast', 'Lokast'], ['opin', 'Lokast ekki']]} gildi={lokast ? 'lokast' : 'opin'} velja={(k) => setLokast(k === 'lokast')} />
-    <p className="smatt">Formin eru teiknuð eftir lýsingum á stigunum og eru skýringarmynd, ekki mæling. Hlutföllin milli stiga eru ekki rétt.</p>
+    <Mal className="smatt">Formin eru teiknuð eftir lýsingum á stigunum og eru skýringarmynd, ekki mæling. Hlutföllin milli stiga eru ekki rétt.</Mal>
     <Kafa sp={PIPUKAFA} />
   </>
   return { blad, stig, lokast }
@@ -68,7 +68,7 @@ function useBorkurinn() {
     <p className="domur" role="status">{k + 1} af {LOG.length} kynslóðum komnar · ysta lagið kemur síðast</p>
     <Takkar merki="Kynslóð" kostir={[['naest', k === LOG.length - 1 ? 'Byrja upp á nýtt' : 'Næsta kynslóð']]} gildi={null} velja={naest} />
     <Takkar merki="Lag" kostir={LOG.map(([l, n], i) => [String(i), n] as [string, string])} gildi={String(k)} velja={(s) => setK(Number(s))} />
-    <p className="smatt">Fjöldi þráða og frumna er valinn til skýringar; í berkinum eru þeir margfalt fleiri.</p>
+    <Mal className="smatt">Fjöldi þráða og frumna er valinn til skýringar; í berkinum eru þeir margfalt fleiri.</Mal>
     <Kafa sp={BARKARKAFA} />
   </>
   return { blad, kynslod: k, ferd: () => ferd.current }
@@ -112,7 +112,7 @@ function useMotin() {
     <p className="domur" role="status">{ar < 1 ? `${tala(ar * 12)} mánaða` : `${tala(ar, ar < 10 ? 1 : 0)} ára`} · {Math.round(v * 100)}% af hámarksfjölda tengsla</p>
     <Sledi n="Aldur" v={u} set={setU} min={0} max={1} step={0.01} gildi={ar < 1 ? `${tala(ar * 12)} mán.` : `${tala(ar, ar < 10 ? 1 : 0)} ára`} />
     <Takkar merki="Svæði" kostir={SVAEDIN} gildi={svaedi} velja={(s) => setSvaedi(s)} />
-    <p className="smatt">Ferlarnir eru dregnir eftir lýsingum á mælingum og eru skýringarmynd, ekki mæling.</p>
+    <Mal className="smatt">Ferlarnir eru dregnir eftir lýsingum á mælingum og eru skýringarmynd, ekki mæling.</Mal>
     <Kafa sp={MOTAKAFA} />
   </>
   return { blad, svaedi, hlutfall: () => v }

@@ -5,9 +5,9 @@ const HORN: Sjukdomur['bilun']['horn'] = { fra: [0.6, 0.6, 14], a: [0.4, 0, 0] }
 export const eyrnabolga: Sjukdomur = {
   id: 'eyrnabolga', n: 'Miðeyrnabólga', flokkur: 'syking', lina: 'Kvef lokar loftrásinni úr eyranu', litur: '#ffb070', leit: 'otitis media eyrnabólga eyra eyrnaverkur börn hljóðhimna kokhlust rör gröftur',
   hvar: {
-    h: 'Á bak við hljóðhimnuna', x: 'Miðeyrað er lítið loftfyllt hólf. Það tengist koki með mjórri rás. Smelltu á stað.', b: '294; Gr 958',
+    h: 'Á bak við hljóðhimnuna', x: 'Miðeyrað er lítið loftfyllt hólf. Það tengist koki með mjórri rás. Smelltu á stað.', b: 'Gr 958',
     stadir: [
-      { id: 'eyra', n: 'Eyra', p: [0.62, 6.55, 0.05], hl: 90, sv: 'blettur', m: 'Vökvi í miðeyra', an: { h: 'Loft báðum megin', x: 'Hljóðhimnan sveiflast frjáls og heyrnarbeinin bera hljóðið áfram.', b: '294' }, med: { h: 'Hólfið fyllist', x: 'Vökvinn þrýstir á hljóðhimnuna. Það er sárt og heyrnin dofnar.', b: '301' } },
+      { id: 'eyra', n: 'Eyra', p: [0.62, 6.55, 0.05], hl: 90, sv: 'blettur', m: 'Vökvi í miðeyra', an: { h: 'Loft báðum megin', x: 'Hljóðhimnan sveiflast frjáls og heyrnarbeinin bera hljóðið áfram.', b: 'Gr 958' }, med: { h: 'Hólfið fyllist', x: 'Vökvinn þrýstir á hljóðhimnuna. Það er sárt og heyrnin dofnar.', b: '301' } },
       { id: 'kok', n: 'Nefkok', p: [0.05, 6.15, 0.35], hl: -90, sv: 'blettur', m: 'Kvefið byrjar hér', med: { h: 'Opið á kokhlustinni bólgnar', x: 'Kvefveirur valda bólgu í slímhúðinni. Þá lokast rásin sem loftar miðeyrað.', r: ['eyra_hei'] } },
     ],
   },

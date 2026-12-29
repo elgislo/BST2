@@ -100,7 +100,7 @@ function useNott(virk: boolean) {
     <button type="button" className="adal" onClick={() => { if (T.current >= NOTTIN) T.current = 0; setSpilar(!spilar) }}>{spilar ? 'Stöðva' : T.current >= NOTTIN ? 'Byrja nóttina aftur' : T.current > 0 ? 'Halda áfram' : 'Láta nóttina líða'}</button>
     <Takkar merki="Svefnstig" kostir={STIGIN.map((s) => [s, STIG[s].n] as [Stig, string])} gildi={stig} velja={velja} />
     <p className="domur" role="status">Nóttin byrjar klukkan {stund(0)}. Af henni fara {Math.round((hl.n3 / NOTTIN) * 100)}% í djúpsvefn og {Math.round(((hl.rem + hl.n1) / NOTTIN) * 100)}% í draumsvefn og mók.</p>
-    <p className="smatt">Ein nótt af mörgum mögulegum. Hringirnir eru um 90 mínútur og draumsvefn er um fjórðungur næturinnar hjá ungu fólki.</p>
+    <Mal className="smatt">Ein nótt af mörgum mögulegum. Hringirnir eru um 90 mínútur og draumsvefn er um fjórðungur næturinnar hjá ungu fólki.</Mal>
     <Kafa sp={NOTTARKAFA} />
   </>
   return { blad }
@@ -158,7 +158,7 @@ function useFerlar(virk: boolean) {
       ...(v === 'koffin' ? [{ n: 'Þörfin eins og heilinn skynjar hana', l: '#7fe0b0', brot: true, f: (t: number) => { const q = gildi(t); return q.s * (1 - 0.45 * q.kof) } }] : []),
     ]} punktur={() => [T.current, gildi(T.current).s, gildi(T.current).sofandi ? 'sefur' : 'vakandi']} />
     <p className="domur" role="status">Svefn hverrar nætur: {timar.map((x) => `${x.toFixed(1)} klst`).join(', ')}. Eftir við fótaferð: {morgunthorf(p).map((x) => `${Math.round(x * 100)}%`).join(', ')}.</p>
-    <p className="smatt">Einfölduð mynd. Lögun ferlanna er úr tveggja ferla líkaninu en tölurnar eiga ekki við neina eina manneskju.</p>
+    <Mal className="smatt">Einfölduð mynd. Lögun ferlanna er úr tveggja ferla líkaninu en tölurnar eiga ekki við neina eina manneskju.</Mal>
     <Kafa sp={FERLAKAFA} />
   </>
   return { blad }
@@ -213,7 +213,7 @@ function useMinni(virk: boolean) {
       <button type="button" disabled={h === 'svefn' || h === 'vaka'} onClick={() => byrja(false)}>Vaka í dag</button>
     </div>
     <p className="domur" role="status">{h === 'bid' ? 'Ekkert flutt enn.' : `Komið yfir í börkinn: ${talid} af ${ENDUR.af}.`}{h === 'buid' ? ` Eftir ${svaf ? 'nóttina' : 'daginn'} situr um ${Math.round((svaf ? MUNA.svefn : MUNA.vaka) * 100)}% eftir.` : ''}</p>
-    <p className="smatt">Talan tólf er valin til skýringar. Hlutföllin sýna mynstrið sem kemur fram í rannsóknum en eru ekki niðurstaða einnar tilraunar.</p>
+    <Mal className="smatt">Talan tólf er valin til skýringar. Hlutföllin sýna mynstrið sem kemur fram í rannsóknum en eru ekki niðurstaða einnar tilraunar.</Mal>
     <Kafa sp={MINNISKAFA} />
   </>
   return { blad }
@@ -245,7 +245,7 @@ function useVidtaki() {
   const blad = <>
     <h2>{H2[s]}</h2><Mal>{X[s]}</Mal>
     <Takkar merki="Í sætinu" kostir={[['adenosin', 'Adenósín'], ['koffin', 'Koffín']]} gildi={s} velja={setS} />
-    <p className="smatt">Lögun próteinsins og efnisins er reiknuð úr mældum atómhnitum. Agnirnar sem hreyfast og himnan eru teiknaðar til skýringar.</p>
+    <Mal className="smatt">Lögun próteinsins og efnisins er reiknuð úr mældum atómhnitum. Agnirnar sem hreyfast og himnan eru teiknaðar til skýringar.</Mal>
     <Kafa sp={SETAKAFA} />
   </>
   return { blad, s }

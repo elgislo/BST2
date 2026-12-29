@@ -113,7 +113,7 @@ function useHvelin() {
     <div className="takkar"><button type="button" className="adal" onClick={() => setKeyrsla((n) => n + 1)}>Sýna spjaldið</button></div>
     {domur && <p className="domur" role="status">{domur}</p>}
     <Sledi n="Draga hvelin í sundur" v={sundur} set={setSundur} gildi={`${Math.round(sundur * 100)}%`} />
-    <p className="smatt">Þú horfir framan á heilann, eins og á móti manneskjunni. Þess vegna er vinstra hvelið hægra megin á myndinni.</p>
+    <Mal className="smatt">Þú horfir framan á heilann, eins og á móti manneskjunni. Þess vegna er vinstra hvelið hægra megin á myndinni.</Mal>
     <Kafa sp={HVELAKAFA} />
   </>
   return { blad, svid, skorid, sundur: () => S.current, t: () => T.current, syna: keyrsla > 0, klukka: T }
@@ -142,7 +142,7 @@ function useBorkur() {
     <h2>{lag ? `Lag ${lag}: ${LAG[lag].n}` : 'Sex lög af frumum'}</h2>
     <Mal>{lag ? LAGTEXTI[lag] : <>Börkurinn er ekki einn massi heldur sex lög sem gera hvert sitt. Boðin koma upp úr hvíta efninu og enda í lagi IV; þaðan fara þau bæði upp og niður. Veldu lag til að sjá hvaða frumur sitja þar og hvert símarnir liggja. <H b="Gu 576, 697" /></>}</Mal>
     <Takkar merki="Lag" kostir={LOGIN.map((l) => [l, l] as [Lag, string])} gildi={lag} velja={(l) => setLag(lag === l ? null : l)} />
-    <p className="smatt">Þykkt laganna er skýringarmynd. Í raun er öll skelin tveir til fimm millimetrar og hlutföllin breytileg eftir svæðum.</p>
+    <Mal className="smatt">Þykkt laganna er skýringarmynd. Í raun er öll skelin tveir til fimm millimetrar og hlutföllin breytileg eftir svæðum.</Mal>
     <Kafa sp={BORKURKAFA} />
   </>
   return { blad, lag }

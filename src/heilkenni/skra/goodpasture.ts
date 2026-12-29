@@ -7,7 +7,7 @@ export const goodpasture: Heilkenni = {
       t: 'Líffærin', h: 'Tvö líffæri með sömu himnu', x: 'Ónæmiskerfið býr til mótefni gegn próteini í eigin himnum. Það er aðallega í nýrum og lungum.', b: 'Ja 663; Ro 485, 522', vissa: 'stadfest', sena: 'Liffaerin',
       kostir: [
         { n: 'Nýrun', x: 'Hér er himnan hluti af síunni sem hreinsar blóðið. Hún verður alltaf fyrir skaða.', b: 'Ja 663; Ro 485, 532' },
-        { n: 'Lungun', x: 'Hér er sams konar himna á milli lofts og blóðs. Sum fá aðeins einkenni frá nýrum og þá er ekki talað um Goodpasture-heilkenni.', b: 'Ro 522, 532' },
+        { n: 'Lungnablaðran', x: 'Hér er sams konar himna á milli lofts og blóðs. Sum fá aðeins einkenni frá nýrum og þá er ekki talað um Goodpasture-heilkenni.', b: 'Ro 522, 532' },
       ],
       smatt: 'Próteinið er ein gerð af kollageni sem heitir kollagen IV.',
     },

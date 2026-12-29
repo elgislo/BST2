@@ -133,7 +133,7 @@ export default function Hreyfingin({ ramma }: { ramma: Rammi }) {
       <Graf key={i} k={KV} xn="tími" lysing="Hve langt höndin er komin að glasinu eftir tíma" ferlar={() => [{ n: HEILAR.find(([h]) => h === F.heili)![1], l: FERLL[F.heili], f: (x) => lesa(F.s, Math.min(x, F.tilbaka)) * 100 }, ...(F.heili === 'heill' ? [] : [{ n: 'Heill heili', l: FERLL.heill, brot: true, f: (x: number) => lesa(vidmid.s, Math.min(x, vidmid.tilbaka)) * 100 }])]} punktur={() => (SV.gengur && SV.t > 0 && SV.t < Math.min(4.5, F.tilbaka) ? [SV.t, Math.max(-12, Math.min(138, lesa(F.s, SV.t) * 100))] : null)} />
       {nidurstada && <p className="domur" role="status">{nidurstada}</p>}
       {T.s && <Mal>{T.s}</Mal>}
-      <p className="smatt">Dragðu glasið til á borðinu. Hermunin er einfölduð og sýnir mynstrið en ekki mælingar.</p>
+      <Mal className="smatt">Dragðu glasið til á borðinu. Hermunin er einfölduð og sýnir mynstrið en ekki mælingar.</Mal>
       <div className="takkar"><button type="button" onClick={() => stokkva('/maena/brautir')}>Brautirnar niður mænuna</button></div>
       <Kafa key={heili} sp={T.kafa} />
     </>}

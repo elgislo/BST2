@@ -28,7 +28,8 @@ the licence texts apply.
    code files, the images in public/myndir, and these models:
      aexlun, blodfrumur, blodrur, lungnablodra, ondunarhimna, eitill, fruma, hud, kirtlar, kona, kven, nyra, nyrnahetta,
      raddop, sjuk, taug, tonn, lifrarfrumur, vefjakubbar (nema hjartavöðvinn / except the heart muscle),
-     ofnaemi (nema próteinin / except the proteins)
+     ofnaemi (nema próteinin / except the proteins),
+     brjost, heilahol, saga-folk, saga-hjalp, svitakirtill
    Mænan, taugarnar, himnurnar og húðgeirarnir í src/maena eru reiknuð í kóða.
    The spinal cord, nerves, meninges and dermatomes in src/maena are computed in code.
    Höfundar skal getið sem: höfundur BST2, með tengli á síðuna.
@@ -43,12 +44,12 @@ the licence texts apply.
    https://creativecommons.org/licenses/by/4.0/
    https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
    Líkön þaðan, einfölduð / models from it, simplified:
-     aedar, atlas, auga, bris, eyru, heili, hjarta, hne, hofud, karl, liffaeri, lifur, likami,
+     aedar, atlas, auga, bris, eyru, heili, hjarta, hne, hofud, karl, liffaeri, lifur, likami, nef, nefytra,
      ondun, sjonbraut,
      stod-armur, stod-bein, stod-fotur, stod-heim, stod-hond, stod-hryggur,
      stod-kupa, stod-leggur, stod-oxl, stod-rif, stod-vodvar, tharmar, vefir
    Líkön reiknuð út frá þeim / models derived from them:
-     folk, heilamaena, holin, hryggjarsula, lifrin, loft, snid, sogaedar, geirar, lungnaaedar, lungnablöðin í / the lung lobes in ondun, barkakyli, munnsnid, tennur, hjartavöðvinn í / the heart muscle in
+     folk, heilamaena, holin, hryggjarsula, lifrin, loft, nefsnid, nefskutar, nefthver, snid, sogaedar, geirar, lungnaaedar, lungnablöðin í / the lung lobes in ondun, barkakyli, munnsnid, tennur, hjartavöðvinn í / the heart muscle in
      vefjakubbar, ytra eyrað í / the outer ear in eyra,
      utkirtlar nema vangakirtill og tyggjavöðvi / utkirtlar except the parotid gland and masseter, maginn og skeifugörnin í / the stomach and duodenum in
      src/magi/*.json, þarmarnir í / the intestines in src/tharmar/leid.json,
@@ -60,10 +61,10 @@ the licence texts apply.
 4. Prótein og lyf / Proteins and drugs
    protein, lyf, mark-* og próteinin í / and the proteins in ofnaemi
    eru reiknuð úr atómhnitum í RCSB Protein Data Bank
-   (CC0), PubChem og, fyrir legu í frumuhimnu, OPM. Engin réttindi eru gerð
+   (CC0), PubChem og, fyrir legu í frumuhimnu, OPM (CC BY 3.0). Engin réttindi eru gerð
    tilkall til umfram það sem þau söfn leyfa. Færslurnar eru í src/data/refs.ts.
    Computed from atomic coordinates in the RCSB Protein Data Bank (CC0),
-   PubChem and, for position in the membrane, OPM. No rights are claimed beyond
+   PubChem and, for position in the membrane, OPM (CC BY 3.0). No rights are claimed beyond
    what those databases allow. Entries are listed in src/data/refs.ts.
 
 5. Kóðasöfn og letur / Libraries and fonts

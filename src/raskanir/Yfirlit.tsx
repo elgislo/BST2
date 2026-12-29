@@ -15,7 +15,7 @@ const SKREF: { t: string; S: ComponentType<{ v: number }>; k: Kostur[]; smatt?: 
     { n: 'Hamlar', h: 'Röskun hamlar lífinu', x: 'Talað er um röskun þegar einkennin valda verulegri vanlíðan eða skerða nám, vinnu eða tengsl. Væntanleg viðbrögð við missi teljast ekki röskun.', r: ['rask_yf_def', 'rask_yf_harm'] },
   ] },
   { t: 'Þrjú orð', S: vefur('Ordin'), smatt: 'Skilin eru ekki alltaf skörp og orðin eru stundum notuð hvert um annað.', k: [
-    { n: 'Sjúkdómur', h: 'Þekkt skemmd eða orsök', x: 'Í Parkinsonsveiki deyja frumur í svartefni. Það sést í vefnum.', b: 'Ro 839' },
+    { n: 'Sjúkdómur', h: 'Þekkt skemmd eða orsök', x: 'Í Parkinsonsveiki deyja frumur í sortukjarna. Það sést í vefnum.', b: 'Ro 839' },
     { n: 'Röskun', h: 'Mynstur sem hamlar', x: 'Röskun er greind út frá líðan, hugsun og hegðun. Oft vinna mörg kerfi í heilanum öðruvísi saman en ekkert eitt er skemmt.', b: 'Me 603, 641', r: ['rask_yf_def'] },
     { n: 'Heilkenni', h: 'Einkenni sem fylgjast að', x: 'Heilkenni er safn einkenna sem koma oft saman. Orsökin getur verið þekkt, eins og í Downs-heilkenni, eða óþekkt.', b: 'Ro 237' },
   ] },

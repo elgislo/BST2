@@ -70,7 +70,7 @@ function useHolfin() {
     <p className="domur" role="status">Þrýstingur {tala(thr)} mm vatns ({(thr / 13.6).toFixed(0)} mmHg) · venjulegt 65 til 195</p>
     <Takkar merki="Loka leiðinni" kostir={[['engin', 'Opið'], ['leidsla', 'Vatnsleiðslan'], ['korn', 'Skúmkornin']]} gildi={stifla} velja={(s) => { setStifla(s); setValid(null) }} />
     {valid && <div className="takkar"><button type="button" onClick={() => setValid(null)}>Loka skýringunni</button></div>}
-    <p className="smatt">Lögun hólfanna er dregin eftir legu þeirra og er skýringarmynd, ekki mæling. Útþenslan er ýkt.</p>
+    <Mal className="smatt">Lögun hólfanna er dregin eftir legu þeirra og er skýringarmynd, ekki mæling. Útþenslan er ýkt.</Mal>
     <Kafa sp={HOLFAKAFA} />
   </>
   return { blad, stifla, valid, velja: (h: Holf) => setValid((v) => (v === h ? null : h)), thensla: th.f }
@@ -109,7 +109,7 @@ function useHimnur() {
     <Mal>{valid ? LAGATEXTI[valid] : BLAEDINGAR[blaeding]}</Mal>
     <Takkar merki="Blæðing" kostir={[['engin', 'Engin'], ['utanbast', 'Utan við hörðu'], ['undirhord', 'Undir hörðu'], ['undirskum', 'Undir skúmi']]} gildi={blaeding} velja={(b) => { setBlaeding(b); setValid(null) }} />
     {valid && <div className="takkar"><button type="button" onClick={() => setValid(null)}>Loka skýringunni</button></div>}
-    <p className="smatt">Sneiðin er skýringarmynd og þykkt laganna er ýkt. Himnurnar eru í raun örþunnar.</p>
+    <Mal className="smatt">Sneiðin er skýringarmynd og þykkt laganna er ýkt. Himnurnar eru í raun örþunnar.</Mal>
     <Kafa sp={HIMNUKAFA} />
   </>
   return { blad, valid, blaeding, velja: (l: Lag) => setValid((v) => (v === l ? null : l)) }
@@ -146,7 +146,7 @@ function useThroskuldur() {
     <Mal>{valid ? HLUTATEXTI[valid] : EFNISTEXTI[efni.leid]}</Mal>
     <Takkar merki="Efni" kostir={EFNI.map((e) => [e.id, e.n] as [string, string])} gildi={val} velja={(x) => { setVal(x); setValid(null) }} />
     {valid && <div className="takkar"><button type="button" onClick={() => setValid(null)}>Loka skýringunni</button></div>}
-    <p className="smatt">Myndin er skýringarmynd: hlutföllin eru ýkt og agnirnar sýna leiðina, ekki hraðann.</p>
+    <Mal className="smatt">Myndin er skýringarmynd: hlutföllin eru ýkt og agnirnar sýna leiðina, ekki hraðann.</Mal>
     <Kafa sp={THROSKKAFA} />
   </>
   return { blad, efni, valid, velja: setValid }

@@ -66,7 +66,7 @@ function useHringur() {
     <Takkar merki="Loka æð" kostir={LOKANIR} gildi={LOKANIR.find(([id]) => stiflad.has(id))?.[0] ?? null} velja={velja} />
     <Takkar merki="Hringurinn" kostir={[['heill', 'Heill'], ['ofullkominn', 'Tengiæðar vantar']]} gildi={hringur} velja={setHringur} />
     {stiflad.size > 0 && <div className="takkar"><button type="button" onClick={() => { setStiflad(new Set()); setValin(null) }}>Opna allt aftur</button></div>}
-    <p className="smatt">Myndin segir hvort leið er opin, ekki hversu mikið blóð fer um hana. Vídd tengiæðanna er mjög misjöfn milli fólks.</p>
+    <Mal className="smatt">Myndin segir hvort leið er opin, ekki hversu mikið blóð fer um hana. Vídd tengiæðanna er mjög misjöfn milli fólks.</Mal>
     <Kafa sp={HRINGKAFA} />
   </>
   return { blad, f: () => f, stiflad: allt, vantar: new Set(hringur === 'ofullkominn' ? TENGI : []), valin, velja }
@@ -94,7 +94,7 @@ function useSvaedin() {
     <h2>{valid ? SVAEDI[valid].n : 'Þrjú svæði í hvoru hveli'}</h2>
     <Mal>{valid ? SVAEDATEXTI[valid] : <>Hver slagæð á sinn hluta af berkinum og þau skarast lítið. Þess vegna segja einkennin til um hvaða æð það var: hvaða vöðvar, hvaða skyn, hvaða sjónsvið. Veldu æð til að sjá hvað hún nærir. <H b="Gr 882; Ro 816" /></>}</Mal>
     <Takkar merki="Slagæð" kostir={(['fram', 'mid', 'aftur', 'djup', 'stofn'] as Svaedi[]).map((s) => [s, SVAEDI[s].n] as [Svaedi, string])} gildi={valid} velja={(s) => setValid(valid === s ? null : s)} />
-    <p className="smatt">Skiptingin er dregin eftir legu og er skýringarmynd, ekki mæling. Mörkin eru breytileg og greinarnar skarast á jaðrinum.</p>
+    <Mal className="smatt">Skiptingin er dregin eftir legu og er skýringarmynd, ekki mæling. Mörkin eru breytileg og greinarnar skarast á jaðrinum.</Mal>
     <Kafa sp={SVAEDAKAFA} />
   </>
   return { blad, valid, daud: daudSv }
@@ -125,7 +125,7 @@ function useStjornin() {
     <Sledi n="Koltvísýringur í slagæðablóði" v={pco2} set={setPco2} min={15} max={100} step={1} gildi={`${pco2} mmHg`} />
     <Takkar merki="Svæðið" kostir={[['hvild', 'Í hvíld'], ['vinna', 'Að vinna']]} gildi={virkni > 0.5 ? 'vinna' : 'hvild'} velja={(k) => setVirkni(k === 'vinna' ? 1 : 0)} />
     <div className="takkar"><button type="button" onClick={() => { setThrystingur(90); setPco2(40); setVirkni(0) }}>Núllstilla</button></div>
-    <p className="smatt">Víddin á myndinni er ýkt svo breytingin sjáist. Hvíldarflæðið {HVILD} ml á 100 g á mínútu er miðja bilsins sem Guyton gefur, 50 til 65.</p>
+    <Mal className="smatt">Víddin á myndinni er ýkt svo breytingin sjáist. Hvíldarflæðið {HVILD} ml á 100 g á mínútu er miðja bilsins sem Guyton gefur, 50 til 65.</Mal>
     <Kafa sp={STJORNKAFA} />
   </>
   return { blad, a }
