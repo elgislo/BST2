@@ -3,12 +3,13 @@ import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
+import { Bolur, MJO, useKynning, type Hluti as Kynningarhluti } from '../liffaerin/Kynning'
 import { SPURN } from './spurn'
 import { BL, Bladra, hosta, nullaBl } from './Bladra'
 import { EFNI, HLUTAR, NYRA, Nyrungur, type EfniId, type Hluti } from './Nyrungur'
 import { PARTAR, Sneid, Thrystisvid } from './Senur'
 
-type Ham = 'efni' | 'vatn' | 'thryst' | 'sneid' | 'bladra' | 'prof'
+type Ham = 'lif' | 'efni' | 'vatn' | 'thryst' | 'sneid' | 'bladra' | 'prof'
 const SPA: Record<EfniId, { rett: number; t: string; tala: string; b: string }> = {
   vatn: { rett: 1, t: 'Allur blóðvökvinn, um 3 lítrar, fer um síuna um 60 sinnum á dag. Það verða 180 lítrar. Bugapípla nær sækir strax 65% af vatninu og Henle-lykkjan um 20%. Örlögin á restinni ráðast í safnpíplunni og um 1,5 lítrar verða að þvagi. Þetta virðist sóun en hraðinn borgar sig: úrgangsefnin komast fljótt út og nýrun geta leiðrétt vatn og sölt í blóðinu jafnóðum.', tala: '180 l síaðir, 178,5 l teknir upp', b: 'Gu 312, 319, 329, 330' },
   glukosi: { rett: 0, t: 'Glúkósi síast auðveldlega en er sóttur strax í bugapíplu nær. Ferjan SGLT2 tekur um 90% af honum. Ferjurnar ráða við um 375 mg á mínútu, þrefalt meira en berst venjulega. Í sykursýki getur blóðsykurinn farið yfir þau mörk og þá endar afgangurinn í þvaginu.', tala: '180 g síuð, 180 g tekin upp', b: 'Gu 323, 326, 397; RD 408' },
@@ -55,8 +56,17 @@ const LANGT: Horn = innerWidth < 760 ? { fra: [-0.1, 0.9, 32], a: [-0.2, -0.1, 0
 const BLH: Horn = innerWidth < 760 ? { fra: [0.4, 0.4, 15.5], a: [0, -0.7, 0] } : { fra: [0.8, 0.9, 15.5], a: [0.5, 0.35, 0] }
 const magn = (a: number) => (a > 0.85 ? 'um 0,5 l á dag' : a < 0.2 ? 'mikið og þunnt' : '1 til 2 l á dag')
 
+const KYN: Kynningarhluti[] = [
+  { id: 'nyru', n: 'Nýrun', la: 'Renes', x: 'Sía vökva úr blóðinu í sífellu, skila því nýtilega aftur og láta úrganginn fara. Þau liggja aftan við lífhimnuna, sitt hvorum megin við hrygginn.', b: 'Gu 303; Gr 373', net: ['nyru'], p: [-0.75, 1.85, 0], hl: -120 },
+  { id: 'aedar', n: 'Ósæð og neðri holæð', s: 'Æðarnar', la: 'Aorta, vena cava inferior', x: 'Um fimmtungur þess blóðs sem hjartað dælir fer úr ósæðinni í nýrun. Það er miklu meira en þau þurfa sjálf, en svona ná þau að hreinsa allt blóðið oft á dag. Hreinsað fer það í neðri holæð og aftur til hjartans.', b: 'Gu 157, 312, 316; Gr 378', net: ['osaed', 'holaedar'], p: [0.12, 2.6, 0], hl: 130 },
+  { id: 'leidarar', n: 'Þvagleiðarar', la: 'Ureteres', x: 'Vöðvar í veggnum dragast saman í bylgjum og ýta þvaginu niður í blöðruna. Þeir fara á ská í gegnum blöðruvegginn og klemmast saman þegar blaðran þrýstir á, svo þvagið kemst ekki aftur upp í nýrun.', b: 'Gu 309', net: ['thvagleidarar'], p: [0.42, 0.8, 0], hl: 120 },
+  { id: 'bladra', n: 'Þvagblaðran', la: 'Vesica urinaria', x: 'Safnar þvaginu sem kemur jafnt og þétt frá nýrunum, svo ekki þurfi að losa það nema nokkrum sinnum á dag. Vöðvinn í veggnum tæmir hana.', b: 'Gu 307, 308', net: ['thvagbladra'], p: [-0.2, -0.15, 0.3], hl: -120 },
+]
+const KYNH: Horn = MJO ? { fra: [0.4, 1.2, 15], a: [0, 0.4, 0] } : { fra: [1.2, 2, 12.5], a: [0, 1.25, 0] }
+
 export default function Nyrun({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('efni'), [efni, setEfni] = useState<EfniId>('vatn'), [spa, setSpa] = useState<number | null>(null), [syki, setSyki] = useState(false), [hl, setHl] = useState<Hluti | null>(null), [buid, setBuid] = useState<EfniId[]>([])
+  const kyn = useKynning(KYN, { n: 'Nýrun halda blóðinu hreinu', allt: 'Allt', texti: <><Mal>Frumurnar búa til úrgang allan sólarhringinn. Nýrun taka hann úr blóðinu og ráða líka hve mikið af vatni og söltum verður eftir í líkamanum. <H b="Gu 303" /></Mal><Mal>Hætti þau alveg að starfa safnast vatn, sölt og úrgangur fyrir í blóðinu. Það verður fólki að bana á 8 til 14 dögum ef það kemst ekki í blóðskilun. <H b="Gu 401" /></Mal></> })
+  const [ham, setHam] = useState<Ham>('lif'), [efni, setEfni] = useState<EfniId>('vatn'), [spa, setSpa] = useState<number | null>(null), [syki, setSyki] = useState(false), [hl, setHl] = useState<Hluti | null>(null), [buid, setBuid] = useState<EfniId[]>([])
   const [adh, setAdh] = useState(0.5), [til, setTil] = useState<number | null>(null), [sv, setSv] = useState<number | null>(null), [part, setPart] = useState('borkur')
   const [ked, setKed] = useState<'lagur' | 'har' | null>(null), [k, setK] = useState(0), [sm, setSm] = useState(''), [vill, setVill] = useState(0)
   NYRA.adh = ham === 'vatn' ? adh : 0.5; NYRA.syki = syki
@@ -101,8 +111,9 @@ export default function Nyrun({ heim }: { heim: () => void }) {
     {(B.barn || B.veik) && <Mal className="smatt">{B.barn ? 'Taugarnar til ytri hringvöðvans eru ekki fullþroskaðar. Blaðran tæmist sjálfkrafa þegar hún er nógu full.' : 'Áreynsluþvagleki. Hósti, hlátur eða lyftingar auka þrýsting í kviðnum og þvag lekur.'} <H b="518" /></Mal>}</>
   const lyst = ['nyru', 'lifur', 'berkjur', 'nyrnahettur', 'heiladingull', 'hjarta', 'heili']
   return (
-    <Leiksvid titill="Nýrun" heim={heim} ham={ham} hamir={[['efni', 'Fylgdu efninu'], ['vatn', 'Stýrðu vatninu'], ['thryst', 'Blóðþrýstingur'], ['sneid', 'Nýrað í sneið'], ['bladra', 'Þvagblaðran'], ['prof', 'Prófa mig']]} onHam={setHam} lykill={ham + (ham === 'efni' ? `${efni}${spa}${hl}` : ham === 'vatn' ? `${til}${sv}` : ham === 'thryst' ? `${ked}${k}${rett}` : ham === 'sneid' ? part : '')} blad={ham === 'efni' ? eBlad : ham === 'vatn' ? vBlad : ham === 'thryst' ? kBlad : ham === 'sneid' ? sBlad : ham === 'bladra' ? blBlad : <Prof spurningar={SPURN} />}>
-      {ham === 'thryst' ? <Strigi key="t" horn={KR} hlidrun={0.12} ljomi={0.35} lysing="Líffærin sem stýra blóðþrýstingi"><Suspense fallback={null}><Thrystisvid lyst={lyst} bida={!!S && !rett} hjalp={S && !rett && vill > 1 ? S.rett : undefined} onVelja={(n) => { if (S && !rett && NOFN[n]) { setSm(n); if (n !== S.rett) setVill(vill + 1) } }} straumar={rett ? S!.str ?? TOMT : TOMT} /></Suspense></Strigi>
+    <Leiksvid titill="Nýrun" heim={heim} ham={ham} hamir={[['lif', 'Líffærið'], ['efni', 'Fylgdu efninu'], ['vatn', 'Stýrðu vatninu'], ['thryst', 'Blóðþrýstingur'], ['sneid', 'Nýrað í sneið'], ['bladra', 'Þvagblaðran'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); kyn.nulla() }} lykill={ham === 'lif' ? kyn.lykill : ham + (ham === 'efni' ? `${efni}${spa}${hl}` : ham === 'vatn' ? `${til}${sv}` : ham === 'thryst' ? `${ked}${k}${rett}` : ham === 'sneid' ? part : '')} blad={ham === 'lif' ? kyn.blad : ham === 'efni' ? eBlad : ham === 'vatn' ? vBlad : ham === 'thryst' ? kBlad : ham === 'sneid' ? sBlad : ham === 'bladra' ? blBlad : <Prof spurningar={SPURN} />}>
+      {ham === 'lif' ? <Strigi key="k" horn={KYNH} hlidrun={0.1} ljomi={0.3} lysing="Nýrun, þvagleiðararnir og þvagblaðran á sínum stað í líkamanum"><Suspense fallback={null}><Bolur hlutar={KYN} valid={kyn.valid} onVelja={kyn.smella} sest={kyn.sest} /></Suspense></Strigi>
+        : ham === 'thryst' ? <Strigi key="t" horn={KR} hlidrun={0.12} ljomi={0.35} lysing="Líffærin sem stýra blóðþrýstingi"><Suspense fallback={null}><Thrystisvid lyst={lyst} bida={!!S && !rett} hjalp={S && !rett && vill > 1 ? S.rett : undefined} onVelja={(n) => { if (S && !rett && NOFN[n]) { setSm(n); if (n !== S.rett) setVill(vill + 1) } }} straumar={rett ? S!.str ?? TOMT : TOMT} /></Suspense></Strigi>
         : ham === 'bladra' ? <Strigi key="b" horn={BLH} hlidrun={0.12} ljomi={0.35} lysing="Þvagblaðra í sneið með taugum og hringvöðvum"><Suspense fallback={null}><Bladra /></Suspense></Strigi>
         : ham === 'sneid' ? <Strigi key="s" horn={SN} hlidrun={0.1} ljomi={0.3} lysing="Nýra skorið í tvennt"><Suspense fallback={null}><Sneid valid={part} onVelja={setPart} /></Suspense></Strigi>
           : <Strigi key="n" horn={ham === 'vatn' ? VATN : hl ? NAER[hl] : LANGT} hlidrun={0.13} ljomi={0.35} lysing="Nýrungur með vökva og blóði á ferð"><Nyrungur efni={ham === 'efni' ? [efni] : ham === 'vatn' ? ['vatn'] : ['vatn', 'natrium', 'glukosi', 'urea', 'protein']} merktur={hl} vatnslag={ham === 'vatn'} /></Strigi>}
