@@ -79,6 +79,6 @@ export function Svampur() {
       const s = i % 2 ? 1 : -1, x0 = 2.9 * s, x1 = (slembi(i, 1) - 0.5) * 4, a = mjuk(0, 0.55, uf), d = mjuk(0.55, 1, uf) * (0.2 + 0.75 * hr), x = x0 + (x1 - x0) * a, xx = Math.max(-B / 2, Math.min(B / 2, x)), uppi = i % 4 < 2, mid = (nedri(xx, 1) + efri(xx, 1)) / 2, y = uppi ? efri(xx, 1 - d) : nedri(xx, 1 - d)
       o.position.set(x, mid + (y - mid) * mjuk(0.5, 0.65, uf), Dy / 2 + 0.05); o.scale.setScalar(0.028 * Math.sin(Math.PI * uf))
     }} />
-    <Merki position={[-1.9, 0.75, Dy / 2]} texti="Glærbrjósk" hlid={-90} /><Merki position={[2.45, 2.15, Dy / 2]} texti="Bein" hlid={40} /><Merki position={[2.95, 0.4, Dy / 2]} texti="Liðhimna" hlid={50} /><Merki position={[0.6, -0.28, Dy / 2]} texti="Liðvökvi" hlid={-230} breyta={(e) => { e.style.opacity = innerWidth < 760 ? '0' : '1' }} />
+    <Merki position={[-1.9, 0.75, Dy / 2]} texti="Glærbrjósk" hlid={-90} flokkur="lina" /><Merki position={[2.45, 2.15, Dy / 2]} texti="Bein" hlid={40} flokkur="lina" /><Merki position={[2.95, 0.4, Dy / 2]} texti="Liðhimna" hlid={50} flokkur="lina" /><Merki position={[0.6, -0.28, Dy / 2]} texti="Liðvökvi" hlid={-230} flokkur="lina" breyta={(e) => { e.style.opacity = innerWidth < 760 ? '0' : '1' }} />
   </group>
 }

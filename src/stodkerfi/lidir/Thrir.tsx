@@ -41,7 +41,7 @@ export function Thrir() {
     </group></group>
     <group position={[X[2], simi ? 0.2 : 0, 0]} rotation={[0.1, -0.9, 0]} scale={0.88 * S}><group position={[-c[0], -c[1], -c[2]]}>
       <mesh geometry={G.uh} material={E.bein} raycast={() => null} /><group position={c as [number, number, number]}><group ref={fr}><mesh geometry={G.fram} material={E.bein} position={[-c[0], -c[1], -c[2]]} raycast={() => null} /></group></group>
-      <Merki position={c as [number, number, number]} texti="Olnbogi" hlid={simi ? 1 : 46} />
+      <Merki position={c as [number, number, number]} texti="Olnbogi" hlid={simi ? 1 : 46} flokkur="lina" />
     </group></group>
   </group>
 }

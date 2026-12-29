@@ -60,6 +60,6 @@ export function Asar({ gerd }: { gerd: Gerd }) {
     {gerd === 'snun' && <mesh material={E.band} position={[0, 4.7, 0.755]} rotation={[Math.PI / 2, 0, Math.PI]} raycast={() => null}><torusGeometry args={[0.085, 0.018, 10, 30, Math.PI]} /></mesh>}
     {as.map((_, i) => <mesh key={i} geometry={stong} material={M[i].a} position={c} quaternion={aq[i]} scale={[1.5 / D.sk + 0.5, D.hr * 2.3, 1.5 / D.sk + 0.5]} renderOrder={6} raycast={() => null} />)}
     {bogar.map((b, i) => b && <group key={i}><mesh geometry={b.g} material={M[i].h} position={c} raycast={() => null} /><mesh ref={(e) => { kul.current[i] = e }} geometry={kg} material={M[i].a} renderOrder={7} raycast={() => null} /></group>)}
-    <Merki position={[c[0] + D.p[0], c[1] + D.p[1], c[2] + D.p[2]]} texti={D.m} hlid={D.hl} />
+    <Merki position={[c[0] + D.p[0], c[1] + D.p[1], c[2] + D.p[2]]} texti={D.m} hlid={D.hl} flokkur="lina" />
   </group></group>
 }

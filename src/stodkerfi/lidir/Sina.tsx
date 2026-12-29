@@ -50,7 +50,7 @@ export function Sina() {
     <mesh geometry={rest} material={E.rest} raycast={() => null} renderOrder={2} />{bein('m2')}{hringur(0)}
     <group ref={(e) => { g.current[0] = e }}>{bein('p2')}{hringur(1)}{hringur(2)}<group ref={(e) => { g.current[1] = e }}>{bein('q2')}{hringur(3)}<group ref={(e) => { g.current[2] = e }}>{bein('d2')}</group></group></group>
     <mesh geometry={S.sin.geo} material={E.sin} frustumCulled={false} raycast={() => null} /><mesh geometry={S.sl.geo} material={E.slidur} frustumCulled={false} raycast={() => null} renderOrder={4} /><mesh ref={hn} material={E.hnu} raycast={() => null}><sphereGeometry args={[1, 18, 14]} /></mesh>
-    <Merki position={R0(0, 0.3)} texti="Beygisin" hlid={70} /><Merki position={R0(0, 0.87)} texti="Hringband" hlid={-90} breyta={(e) => { e.style.opacity = SI.bond ? '1' : '0' }} />
+    <Merki position={R0(0, 0.3)} texti="Beygisin" hlid={70} flokkur="lina" /><Merki position={R0(0, 0.87)} texti="Hringband" hlid={-90} flokkur="lina" breyta={(e) => { e.style.opacity = SI.bond ? '1' : '0' }} />
   </group></group>
 }
 const R0 = (b: number, u: number) => upph[b].clone().lerp(upph[b + 1], u).addScaledVector(LOFI[b], 0.12).toArray() as P3
