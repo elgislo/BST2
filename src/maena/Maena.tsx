@@ -14,7 +14,7 @@ import Vidbragd from './Vidbragd'
 import '../lifur/lifur.css'
 import './maena.css'
 
-const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['maenan', 'Mænan', Maenan], ['thversnid', 'Þversnið', Thversnid], ['himnur', 'Himnur', Himnur], ['brautir', 'Brautir', Brautir], ['vidbragd', 'Viðbragð', Vidbragd], ['geirar', 'Húðgeirar', Hudgeirar], ['skadi', 'Mænuskaði', Skadi], ['heilataugar', 'Heilataugar', Heilataugar], ['skodun', 'Skoðun', Skodun], ['bilun', 'Bilun', Bilun], ['prof', 'Próf', Profa]]
+const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['maenan', 'Mænan', Maenan], ['thversnid', 'Þversnið', Thversnid], ['himnur', 'Himnur', Himnur], ['brautir', 'Brautir', Brautir], ['vidbragd', 'Viðbragð', Vidbragd], ['geirar', 'Húðgeirar', Hudgeirar], ['skadi', 'Mænuskaði', Skadi], ['heilataugar', 'Heilataugar', Heilataugar], ['skodun', 'Skoðun', Skodun], ['bilun', 'Bilun', Bilun], ['prof', 'Prófa mig', Profa]]
 const HAMIR = FLIPAR.map(([h, t]) => [h, t] as [string, string])
 const lesa = () => { const u = location.hash.split('/')[2]; return HAMIR.some(([h]) => h === u) ? u : FLIPAR[0][0] }
 
