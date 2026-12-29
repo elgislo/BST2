@@ -1,0 +1,1 @@
+import{r as e}from"./aedar-CUZdbMr9.js";import{kt as t}from"./index-BpNu9oJ5.js";var n=t(),r=({lyf:t})=>n.jsx(e,{lyf:t,agnir:`#7fd4ff`,n:[`Kalsíum fer inn í vöðvann`,`Minna kalsíum kemst inn`],vidd:[`Æðin er þröng`,`Æðin víkkar`]});export{r as Kalsiumaed};
