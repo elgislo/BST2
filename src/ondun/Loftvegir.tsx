@@ -3,9 +3,8 @@ import { Mal } from '../components/Mal'
 import { H } from '../components/Smatt'
 import { Takkar, undirslod, type Rammi } from '../lifur/efni'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
-import { useNafnaleikur } from '../svid/Nafnaleikur'
 import { Brjost, Klasi, nullstilla } from './Senur'
-import { Endinn, Tred, VEGIR, Veggur } from './Vegir'
+import { Endinn, Tred, VEGIR, Veggur, VHORN } from './Vegir'
 
 const FERD: { t: string; q: string; o: string[]; x: string; b: string; horn: Horn }[] = [
   { t: 'Nef', q: 'Hvað gerir nefið við loftið?', o: ['Hitar það, rakar og síar', 'Bætir í það súrefni', 'Fjarlægir koltvísýring'], x: 'Hár við nasirnar grípa stórar agnir, en loftið þyrlast um nefskeljarnar og skilur smærra ryk eftir í slíminu. Á leiðinni hitnar það nær líkamshita og mettar sig af raka áður en það nær í barkann.', b: 'Gu 474', horn: { fra: [3.2, 6.6, 3.4], a: [0, 6.2, 0.6] } },
@@ -21,23 +20,23 @@ type Syn = 'vegir' | 'ferd'
 
 export default function Loftvegir({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn] = useState<Syn>(() => undirslod(['vegir', 'ferd'] as const, 'vegir')), [i, setI] = useState(0), [svar, setSvar] = useState(''), [rangt, setRangt] = useState<string[]>([])
-  const [vg, setVg] = useState('barki'), [allir, setAllir] = useState(false), leikur = useNafnaleikur(VEGIR, { fjoldi: 9 })
+  const [vg, setVg] = useState('barki'), [allir, setAllir] = useState(false)
   useEffect(() => { nullstilla() }, [syn])
   const F = FERD[i], fRett = !!F && svar === F.o[0], fk = useMemo(() => (F ? [...F.o].map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]) : []), [i])
   const fBlad = !F ? <><h2>Súrefnið er komið í blóðið</h2><Mal>Leiðin er: nef, kok, barkakýli, barki, berkjur, berklingar og lungnablöðrur.</Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setI(0); setSvar(''); setRangt([]) }}>Aftur</button><button type="button" onClick={() => ramma.onHam('skipti')}>Skoða loftskiptin</button></div></> : (
     <><p className="talning">{F.t}, {i + 1} / {FERD.length}</p><h2>{F.q}</h2><div className="valkostir">{fk.map((x) => <button key={x} type="button" disabled={rangt.includes(x)} className={fRett && x === F.o[0] ? 'svar-rett' : rangt.includes(x) ? 'svar-rangt' : ''} onClick={() => { if (fRett) return; setSvar(x); if (x !== F.o[0]) setRangt([...rangt, x]) }}>{x}</button>)}</div>
       {svar && !fRett && <p className="domur rangt">Ekki þetta. Reyndu aftur.</p>}{fRett && <><Mal>{F.x} <H b={F.b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setI(i + 1); setSvar(''); setRangt([]) }}>Áfram</button></div></>}</>
   )
-  const V = VEGIR.find((x) => x.id === (leikur.virkt ? leikur.nu : vg)) ?? VEGIR[0], vi = VEGIR.indexOf(V)
-  const vBlad = leikur.virkt ? leikur.blad : (
+  const V = VEGIR.find((x) => x.id === vg) ?? VEGIR[0], vi = VEGIR.indexOf(V)
+  const vBlad = (
     <><h2>{V.n}</h2><Mal>{V.x} <H b={V.b} /></Mal>
-      <div className="takkar"><button type="button" className="adal" onClick={() => { setAllir(false); leikur.byrja() }}>Nafnaleikur</button><button type="button" onClick={() => setVg(VEGIR[(vi + 1) % VEGIR.length].id)}>Dýpra</button></div>
+      <div className="takkar"><button type="button" className="adal" onClick={() => setVg(VEGIR[(vi + 1) % VEGIR.length].id)}>Dýpra</button></div>
       <ol className="skrefalisti">{VEGIR.map((x, k) => <li key={x.id}>{(k === 0 || x.hluti !== VEGIR[k - 1].hluti) && <div className="fyrirsogn">{x.hluti}{k ? ', loftskipti' : ', engin loftskipti'}</div>}<button type="button" aria-current={x.id === V.id} onClick={() => { setVg(x.id); setAllir(false) }}>{x.n}</button></li>)}</ol></>
   )
-  const vVelja = (id: string) => { if (leikur.virkt) leikur.smella(id); else { setVg(id); setAllir(false) } }
+  const vVelja = (id: string) => { setVg(id); setAllir(false) }
   return (
-    <Leiksvid {...ramma} lykill={syn + (syn === 'vegir' ? leikur.lykill || V.id : i)} blad={<>{!leikur.virkt && <Takkar merki="Sýn" kostir={[['vegir', 'Greinarnar'], ['ferd', 'Fylgja loftinu']]} gildi={syn} velja={setSyn} />}{syn === 'vegir' ? vBlad : fBlad}</>} stillingar={syn === 'vegir' && !leikur.virkt ? <div className="hliddalkur"><Veggur v={V} /><button type="button" aria-pressed={allir} onClick={() => setAllir(!allir)}>Sýna öll nöfn</button></div> : undefined}>
-      {syn === 'vegir' ? <Strigi key={V.stort ? 'v1' : 'v2'} horn={leikur.virkt || allir ? (V.stort ? { fra: [0.8, 4.3, 6.4], a: [0, 3.95, 0] } : { fra: [0.8, 2, 15.5], a: [0.1, 1.9, 0] }) : V.horn} hlidrun={0.08} min={1.2} max={24} ljomi={0.3} lysing={V.stort ? 'Berkjutréð í lungunum' : 'Endaberklingur og lungnablöðrur, mikið stækkað'}><Suspense fallback={null}>{V.stort ? <Tred valid={leikur.virkt ? leikur.lyst : V.id} allir={allir && !leikur.virkt} nofn={!leikur.virkt || leikur.nofn} onVelja={vVelja} /> : <Endinn valid={leikur.virkt ? leikur.lyst : V.id} allir={allir && !leikur.virkt} nofn={!leikur.virkt || leikur.nofn} onVelja={vVelja} />}</Suspense></Strigi>
+    <Leiksvid {...ramma} lykill={syn + (syn === 'vegir' ? V.id : i)} blad={<><Takkar merki="Sýn" kostir={[['vegir', 'Greinarnar'], ['ferd', 'Fylgja loftinu']]} gildi={syn} velja={setSyn} />{syn === 'vegir' ? vBlad : fBlad}</>} stillingar={syn === 'vegir' ? <div className="hliddalkur"><Veggur v={V} /><button type="button" aria-pressed={allir} onClick={() => setAllir(!allir)}>Sýna öll nöfn</button></div> : undefined}>
+      {syn === 'vegir' ? <Strigi key={V.stort ? 'v1' : 'v2'} horn={allir ? VHORN[V.stort ? 1 : 0] : V.horn} hlidrun={0.08} min={1.2} max={24} ljomi={0.3} lysing={V.stort ? 'Berkjutréð í lungunum' : 'Endaberklingur og lungnablöðrur, mikið stækkað'}><Suspense fallback={null}>{V.stort ? <Tred valid={V.id} allir={allir} onVelja={vVelja} /> : <Endinn valid={V.id} allir={allir} onVelja={vVelja} />}</Suspense></Strigi>
         : i >= 6 ? <Strigi key="k" horn={KL} hlidrun={0.12} ljomi={0.35} lysing="Berklingur og lungnablöðrur"><Klasi a="heil" /></Strigi>
           : <Strigi key="b" horn={F.horn} hlidrun={0.12} ljomi={0.3} lysing="Leið loftsins niður í lungun"><Suspense fallback={null}><Brjost rif={0.1} lunga={0.3} stod={Math.min(i, 5)} skinn /></Suspense></Strigi>}
     </Leiksvid>

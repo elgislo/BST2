@@ -5,6 +5,7 @@ import { useLikanskra } from '../svid/net'
 import * as THREE from 'three'
 import leidir from '../data/berkjuleid.json'
 import { useGler } from '../hormon/Ahrif'
+import { smellur } from '../lifur/efni'
 import { Agnir } from '../svid/Agnir'
 import { glerefni, mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
@@ -38,7 +39,7 @@ const HREYFING: Record<string, string> = {
   thind: 'float n=smoothstep(-.45,1.2,p.z);p.z+=uB*.17*n;p.x*=1.+.05*uB;p.y-=uB*.42*smoothstep(2.1,2.95,p.y);',
   lunga: 'float n=smoothstep(-.45,1.2,p.z);p.z+=uB*.17*n;p.x*=1.+.05*uB;p.y-=uB*.42*smoothstep(4.5,2.8,p.y);float h=step(0.,p.x)*uG;p=mix(p,vec3(.34,3.85,-.05),h*.55);',
 }
-const hreyfa = (m: THREE.Material, h: string) => { m.onBeforeCompile = (s) => { s.uniforms.uB = uB; s.uniforms.uG = uG; s.vertexShader = 'uniform float uB,uG;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n{vec3 p=transformed;${HREYFING[h]}transformed=p;}`) }; m.customProgramCacheKey = () => h; return m }
+const hreyfa = <M extends THREE.Material>(m: M, h: string) => { m.onBeforeCompile = (s) => { s.uniforms.uB = uB; s.uniforms.uG = uG; s.vertexShader = 'uniform float uB,uG;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n{vec3 p=transformed;${HREYFING[h]}transformed=p;}`) }; m.customProgramCacheKey = () => h; return m }
 const geo = (url: string) => { const { scene } = useLikanskra(url); return useMemo(() => { const u: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) u[o.name] = (o as THREE.Mesh).geometry }); return u }, [scene]) }
 export const BLOD: Record<string, { n: string; l: string }> = { lungaHE: { n: 'Efra blað', l: '#d96f72' }, lungaHM: { n: 'Miðblað', l: '#e39a72' }, lungaHN: { n: 'Neðra blað', l: '#a9506a' }, lungaVE: { n: 'Efra blað', l: '#d96f72' }, lungaVN: { n: 'Neðra blað', l: '#a9506a' } }
 const LEID: P3[] = [[0, 5.75, 2.2], [0, 6.15, 1.35], [0, 6.27, 1], [0, 6.42, 0.7], [0, 6.34, 0.34], [0, 6.05, 0.2], [0, 5.75, 0.2], [0, 5.5, 0.15], [0, 5.1, 0.05], [0, 4.7, -0.04], [0.02, 4.42, -0.06], ...(leidir.hn.slice(1) as P3[])]
@@ -52,27 +53,30 @@ export function aleid(w: number, d: number, o: THREE.Vector3) {
 export const STOD: { t: string; u: number }[] = [{ t: 'nef', u: 0.27 }, { t: 'kok', u: 0.4 }, { t: 'barkakyli', u: 0.5 }, { t: 'barki', u: 0.62 }, { t: 'berkjur', u: 0.77 }, { t: 'berklingar', u: 0.965 }]
 
 /** Brjóstkassinn. nerf sýnir taugaboð, leid sýnir loftkornið á ferð. */
-export function Brjost({ rif = 0.5, lunga = 0.5, nofn, taugar, loft = true, stod, merktur, skinn, gler, stofn }: { gler?: boolean; /** Aðeins heilastofninn og heilinn, án þindartauganna. */ stofn?: boolean; rif?: number; lunga?: number; nofn?: boolean; taugar?: boolean; loft?: boolean; stod?: number; merktur?: string; skinn?: boolean }) {
+export function Brjost({ rif = 0.5, lunga = 0.5, nofn, taugar, loft = true, stod, merktur, skinn, gler, stofn, valid, onVelja }: { /** Hluti sem lýsist upp í kynningunni. */ valid?: string; onVelja?: (id: string) => void; gler?: boolean; /** Aðeins heilastofninn og heilinn, án þindartauganna. */ stofn?: boolean; rif?: number; lunga?: number; nofn?: boolean; taugar?: boolean; loft?: boolean; stod?: number; merktur?: string; skinn?: boolean }) {
   const g = geo('./models/ondun.glb'), l = geo('./models/likami.glb'), h = geo('./models/heili.glb')
   const e = useMemo(() => {
     const g = (c: string, o: number, x: object = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.5, clearcoat: 0.35, envMapIntensity: 0.3, transparent: o < 1, opacity: o, depthWrite: o >= 0.9, ...x })
-    return { rif: hreyfa(g('#bfae94', rif, { side: THREE.DoubleSide }), 'rif'), thind: hreyfa(g('#b8423e', 0.94, { side: THREE.DoubleSide }), 'thind'), hryggur: g('#d8cbb4', 0.55), barki: g('#d9c79a', 1), berkjur: hreyfa(g('#e2c98f', 1), 'lunga'), lunga: Object.fromEntries(Object.keys(BLOD).map((n) => [n, hreyfa(g(BLOD[n].l, lunga, { emissive: BLOD[n].l, emissiveIntensity: 0.05, side: THREE.DoubleSide }), 'lunga')])) as Record<string, THREE.MeshPhysicalMaterial>, hud: glerefni('#9a7fd0', 0.55), heili: g('#c98882', 0.28), kylfa: g('#ffcf6a', 1, { emissive: '#ffb02e', emissiveIntensity: 0.3 }) }
+    return { rif: hreyfa(g('#bfae94', rif, { side: THREE.DoubleSide }), 'rif'), thind: hreyfa(g('#b8423e', 0.94, { side: THREE.DoubleSide }), 'thind'), hryggur: g('#d8cbb4', 0.55), barki: g('#d9c79a', 1), kyli: g('#d9c79a', 1), berkjur: hreyfa(g('#e2c98f', 1), 'lunga'), lunga: Object.fromEntries(Object.keys(BLOD).map((n) => [n, hreyfa(g(BLOD[n].l, lunga, { emissive: BLOD[n].l, emissiveIntensity: 0.05, side: THREE.DoubleSide }), 'lunga')])) as Record<string, THREE.MeshPhysicalMaterial>, hud: glerefni('#9a7fd0', 0.55), heili: g('#c98882', 0.28), kylfa: g('#ffcf6a', 1, { emissive: '#ffb02e', emissiveIntensity: 0.3 }) }
   }, [])
   const taug = useMemo(() => [-1, 1].map((s) => new THREE.CatmullRomCurve3([[s * 0.06, 6.3, -0.25], [s * 0.15, 5.7, -0.2], [s * 0.3, 5.1, 0], [s * 0.42, 4.4, 0.25], [s * 0.5, 3.6, 0.45], [s * 0.55, 2.95, 0.3]].map(v3), false, 'centripetal')), [])
   const taugG = useMemo(() => taug.map((c) => new THREE.TubeGeometry(c, 60, 0.018, 8)), [taug]), s = useRef(0)
   useFrame((_, dt) => {
     tifOndun(Math.min(dt, 0.05)); const k = Math.min(1, dt * 5); s.current += ((stod === undefined ? 0 : STOD[stod].u) - s.current) * Math.min(1, dt * 1.3)
     e.rif.opacity += (rif - e.rif.opacity) * k; e.kylfa.emissiveIntensity = 0.2 + AND.taug * 1.6
-    const gm = gler ? 0.32 : 1; for (const m of [e.barki, e.berkjur]) { m.opacity += (gm - m.opacity) * k; if (m.transparent !== (m.opacity < 0.97)) { m.transparent = m.opacity < 0.97; m.depthWrite = !m.transparent; m.needsUpdate = true } }
+    const gm = gler ? 0.32 : 1; for (const m of [e.barki, e.kyli, e.berkjur]) { m.opacity += (gm - m.opacity) * k; if (m.transparent !== (m.opacity < 0.97)) { m.transparent = m.opacity < 0.97; m.depthWrite = !m.transparent; m.needsUpdate = true } }
     for (const n in e.lunga) { const m = e.lunga[n]; m.opacity += ((merktur && merktur !== n ? lunga * 0.35 : lunga) - m.opacity) * k; m.emissiveIntensity += ((merktur === n ? 0.35 : 0.05) - m.emissiveIntensity) * k }
   })
+  useFrame((_, dt) => { if (!onVelja) return; const k = Math.min(1, dt * 6), f = (m: THREE.MeshPhysicalMaterial, id: string, a = 0) => { m.emissive.copy(m.color); m.emissiveIntensity += ((valid === id ? 0.75 : a) - m.emissiveIntensity) * k }
+    f(e.rif, 'rif'); f(e.thind, 'thind'); f(e.barki, 'barki'); f(e.kyli, 'barkakyli'); f(e.berkjur, 'berkjur'); for (const n in e.lunga) f(e.lunga[n], n[5] === 'H' ? 'haegra' : 'vinstra', 0.05) })
+  const sm = (id: string) => smellur({ onVelja: onVelja && (() => onVelja(id)) })
   const v = useMemo(() => new THREE.Vector3(), [])
   return (
     <group>
       {skinn && <mesh geometry={l.hud} material={e.hud} renderOrder={5} raycast={() => null} />}
-      <mesh geometry={g.hryggur} material={e.hryggur} /><mesh geometry={g.barki} material={e.barki} /><mesh geometry={g.barkakyli} material={e.barki} /><mesh geometry={g.speldi}><meshPhysicalMaterial color="#ffb45c" roughness={0.5} /></mesh>
-      <mesh geometry={g.berkjur} material={e.berkjur} />{Object.keys(BLOD).map((n) => <mesh key={n} geometry={g[n]} material={e.lunga[n]} renderOrder={2} />)}
-      <mesh geometry={g.thind} material={e.thind} renderOrder={1} /><mesh geometry={g.rif} material={e.rif} renderOrder={3} />
+      <mesh geometry={g.hryggur} material={e.hryggur} /><mesh geometry={g.barki} material={e.barki} {...sm('barki')} /><mesh geometry={g.barkakyli} material={e.kyli} {...sm('barkakyli')} /><mesh geometry={g.speldi}><meshPhysicalMaterial color="#ffb45c" roughness={0.5} /></mesh>
+      <mesh geometry={g.berkjur} material={e.berkjur} {...sm('berkjur')} />{Object.keys(BLOD).map((n) => <mesh key={n} geometry={g[n]} material={e.lunga[n]} renderOrder={2} {...sm(n[5] === 'H' ? 'haegra' : 'vinstra')} />)}
+      <mesh geometry={g.thind} material={e.thind} renderOrder={1} {...sm('thind')} /><mesh geometry={g.rif} material={e.rif} renderOrder={3} {...sm('rif')} />
       {(taugar || stofn) && <><mesh geometry={h.maenukylfa} material={e.kylfa} /><mesh geometry={h.bru} material={e.kylfa} />{['ennisblad', 'hvirfilblad', 'gagnaugablad', 'hnakkablad', 'hreyfiborkur', 'skynborkur', 'litliheili'].map((n) => <mesh key={n} geometry={h[n]} material={e.heili} renderOrder={4} />)}</>}
       {taugar && <>{taugG.map((x, i) => <mesh key={i} geometry={x}><meshPhysicalMaterial color="#ffe08a" emissive="#ffc94a" emissiveIntensity={0.35} /></mesh>)}
         <Agnir n={36} litur="#fff2b0" ljos={2.2} r={0.045} f={(i, t, o) => { if (AND.taug < 0.15) return false; const u = (i / 36 * 2 + t * 0.9) % 1; taug[i % 2].getPoint(u, o.position); o.scale.setScalar(AND.taug) }} /></>}

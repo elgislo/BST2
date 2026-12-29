@@ -7,7 +7,6 @@ import { MJO, Sledi, Takkar, undirslod, type Rammi } from '../lifur/efni'
 import { useNet } from '../sjukdomar/Senur'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
-import { useNafnaleikur } from '../svid/Nafnaleikur'
 import { Nofn } from '../svid/Nofn'
 import { BLODIN, GEIRAR, type Hlid } from './geirar'
 import { Aedar, Berkjuhelft, Berkjur, Blodin, Geirarnir, Hjarta, IFleidru } from './Likon'
@@ -36,10 +35,10 @@ function Rif() { const g = useNet('ondun'), m = useMemo(() => new THREE.MeshPhys
 
 export default function Lungun({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn0] = useState<Syn>(() => undirslod(SYNIR.map((x) => x[0]), 'blod')), [bl, setBl] = useState('lungaHE'), [sundur, setSundur] = useState(0), [g, setG] = useState('H1'), [tek, setTek] = useState<string[]>([]), [gs, setGs] = useState(0.35), [hlid, setHlid] = useState<Hlid>('H'), [r, setR] = useState('berkja'), [and, setAnd] = useState(0.15), [him, setHim] = useState<'idra' | 'vegg' | null>(null)
-  const setSyn = (x: Syn) => { setSyn0(x); leikur.haetta(); setTek([]) }
-  const leikur = useNafnaleikur(BLODIN, { fjoldi: 5 }), B = BLODIN.find((x) => x.id === bl)!, G = GEIRAR.find((x) => x.id === g)!, tekinn = tek.includes(g)
+  const setSyn = (x: Syn) => { setSyn0(x); setTek([]) }
+  const B = BLODIN.find((x) => x.id === bl)!, G = GEIRAR.find((x) => x.id === g)!, tekinn = tek.includes(g)
   const T: Record<Syn, ReactNode> = {
-    blod: leikur.virkt ? leikur.blad : <><h2>{B.n}</h2><Mal>{B.x} <H b={B.b} /></Mal><Sledi n="Draga blöðin í sundur" v={sundur} set={setSundur} /><div className="takkar"><button type="button" className="adal" onClick={() => leikur.byrja()}>Nafnaleikur</button></div>
+    blod: <><h2>{B.n}</h2><Mal>{B.x} <H b={B.b} /></Mal><Sledi n="Draga blöðin í sundur" v={sundur} set={setSundur} />
       <Mal className="smatt">Blöðin eru aðskilin nær alla leið inn að hilum og renna hvert við annað þegar þú andar. Vinstra lungað er minna því hjartað þarf pláss. <H b="Gr 167, 169" /></Mal></>,
     geirar: <><p className="talning">Geiri {G.nr}, {BLODIN.find((x) => x.id === G.blad)!.n.toLowerCase()}</p><h2>{tekinn ? 'Geirinn er farinn, hinir virka áfram' : G.n}</h2><Mal>{tekinn ? <>Geiri er minnsti hluti lungans sem skurðlæknir getur fjarlægt án þess að skaða það sem er við hliðina. <H b="Gr 173" /></> : <>Hver geiri er eins og keila með toppinn inn að hilum. Hann hefur sína eigin geiraberkju og sína eigin slagæðargrein. <H b="Gr 173" /></>}</Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => setTek(tekinn ? tek.filter((x) => x !== g) : [...tek, g])}>{tekinn ? 'Setja geirann aftur' : 'Taka geirann'}</button></div><Sledi n="Draga geirana í sundur" v={gs} set={setGs} />
@@ -50,10 +49,9 @@ export default function Lungun({ ramma }: { ramma: Rammi }) {
       <Sledi n="Andardráttur" v={and} set={(v) => { setAnd(v); setHim(null) }} gildi={and < 0.3 ? 'útöndun' : and < 0.6 ? 'róleg innöndun' : 'djúp innöndun'} /><Takkar merki="Himna" kostir={[['vegg', 'Veggfleiðra'], ['idra', 'Iðrafleiðra']]} gildi={him} velja={(v) => setHim(him === v ? null : v)} />
       <Mal className="smatt">Kiminn við þindina er dýpstur í útöndun. Þar safnast vökvi fyrst ef hann myndast og þaðan er hann tekinn með nál. <H b="Gr 166, 167" /></Mal></>,
   }
-  const nofn = syn === 'blod' && (!leikur.virkt || leikur.nofn) ? (leikur.virkt ? BLODIN.filter((x) => x.id === leikur.lyst) : BLODIN) : []
-  return <Leiksvid {...ramma} lykill={`${syn}${leikur.lykill}${syn === 'blod' ? bl : syn === 'geirar' ? g + tekinn : syn === 'rot' ? hlid + r : him ?? ''}`} blad={<>{!leikur.virkt && <Takkar merki="Sýn" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />}{T[syn]}</>}>
+  return <Leiksvid {...ramma} lykill={`${syn}${syn === 'blod' ? bl : syn === 'geirar' ? g + tekinn : syn === 'rot' ? hlid + r : him ?? ''}`} blad={<><Takkar merki="Sýn" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{T[syn]}</>}>
     <Strigi key={syn === 'rot' ? 'rot' : 'fram'} horn={HORN[syn]} hlidrun={0.12} min={2} max={22} ljomi={0.25} lysing={SYNIR.find((x) => x[0] === syn)![1]}><Suspense fallback={null}>
-      {syn === 'blod' && <><Blodin valid={leikur.virkt ? leikur.lyst : sundur > 0.02 ? bl : bl} sundur={leikur.virkt ? 0.35 : sundur} onVelja={(id) => (leikur.virkt ? leikur.smella(id) : setBl(id))} /><Berkjur smaar={false} /><Hjarta />{nofn.length > 0 && <Nofn listi={nofn.map((x) => ({ id: x.id, p: x.nafn.map((v, i) => v + x.stad[i] * (leikur.virkt ? 0.35 : sundur)) as [number, number, number], texti: x.n, hlid: x.hlid === 'H' ? -1 : 1, bent: x.id === (leikur.virkt ? leikur.lyst : bl) }))} onSmell={leikur.virkt ? undefined : setBl} />}</>}
+      {syn === 'blod' && <><Blodin valid={bl} sundur={sundur} onVelja={setBl} /><Berkjur smaar={false} /><Hjarta /><Nofn listi={BLODIN.map((x) => ({ id: x.id, p: x.nafn.map((v, i) => v + x.stad[i] * sundur) as [number, number, number], texti: x.n, hlid: x.hlid === 'H' ? -1 : 1, bent: x.id === bl }))} onSmell={setBl} /></>}
       {syn === 'geirar' && <><Geirarnir valid={g} sundur={gs} tekinn={tek} onVelja={setG} /><Berkjur />{!tekinn && <Merki key={g} position={G.m.map((v, i) => v + (v - (i ? (i === 1 ? 3.95 : 0) : G.hlid === 'H' ? -0.3 : 0.36)) * gs * 0.75 + (i === 2 ? 0.25 : 0)) as [number, number, number]} hlid={G.hlid === 'H' ? -90 : 90} texti={G.n} flokkur="lina fremst" />}</>}
       {syn === 'rot' && <Innhlid key={hlid} hlid={hlid}><Blodin hlid={hlid} /><Berkjuhelft hlid={hlid} /><Aedar hlid={hlid} stofn={false}  />{ROTNOFN[hlid].map((x) => <Merki key={x.id} position={x.p} hlid={x.hl} texti={x.texti} flokkur={`lina ${x.id === r ? 'fremst' : ''}`} onSmell={() => setR(x.id)} />)}</Innhlid>}
       {syn === 'fleidra' && <><IFleidru b={() => and} valid={him} onVelja={(id) => setHim(id as 'idra')} /><Berkjur smaar={false} /><Hjarta /><Rif />{!MJO && <><Merki position={[-1.05, 2.95, 0.35]} hlid={-90} texti="Kimi við þindina" flokkur="lina" /><Merki position={[1.02, 4.4, 0.5]} hlid={80} texti="Fleiðruhol" flokkur="lina" /></>}</>}
