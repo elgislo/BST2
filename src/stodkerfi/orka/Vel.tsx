@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Agnir } from '../../svid/Agnir'
@@ -12,9 +12,12 @@ import { HL, skref } from './hlaup'
 export const OLIT = { p: '#ffd24a', g: '#ff8a4a', a: '#6fb6ff', lak: '#7fe0b0', fita: '#ffe9a8' }
 /** Inni í vöðvaþræði: þrjár leiðir til að búa til ATP og treflarnir sem eyða því. sjalf: senan reiknar hlaupið sjálf. */
 const XP = -3.45, XG = -0.35, XA = 3.05, YV = 1.05, YT = -1.75
+/** Hvar nöfnin standa: beint yfir eða undir því sem þau eiga við. */
+export const STADIR: Record<'pcr' | 'gly' | 'hvat' | 'fita' | 'haed' | 'tref', [number, number, number]> = { pcr: [XP, YV + 1.35, 0], gly: [XG, YV + 1.3, 0], hvat: [XA - 0.1, YV + 0.98, 0], fita: [XA + 1.85, YV - 0.38, 0.2], haed: [4.6, 3.3, -0.9], tref: [0.3, YT - 1.6, 0] }
 const lerp = THREE.MathUtils.lerp
 
-export function Vel({ sjalf = true }: { sjalf?: boolean }) {
+/** children: nöfnin í kynningunni, annars nöfnin sem alltaf sjást. */
+export function Vel({ sjalf = true, children }: { sjalf?: boolean; children?: ReactNode }) {
   const F = useMemo(() => {
     const kre = saman([kula([0, 0, 0], [0.105, 0.075, 0.075], 16, 12), kula([-0.1, 0.05, 0], 0.052, 12, 10), kula([-0.09, -0.06, 0.02], 0.045, 12, 10)])
     // Hvatberi opinn að framan: ytri himna, innri himna í fellingum.
@@ -61,8 +64,7 @@ export function Vel({ sjalf = true }: { sjalf?: boolean }) {
       <Agnir n={70} litur={OLIT.a} r={0.07} ljos={1.1} f={(i, _t, o) => atp(i, o, 2, XA, YV - 0.9, HL.a * 0.9, 1.6)} />
       {/* Fosfat sem safnast upp við treflana þegar kreatínfosfatið klárast */}
       <Agnir n={70} litur="#ff5a5a" r={0.055} ljos={0.6} f={(i, t, o) => { const s = mjuk(0, 0.1, 1 - HL.pcr - slembi(i, 7)); if (s < 0.02) return false; o.position.set((slembi(i) - 0.5) * 9.5 + 0.06 * Math.sin(t + i), YT + 0.1 + (slembi(i, 1) - 0.5) * 1.1, 0.5 + slembi(i, 2) * 0.25); o.scale.setScalar(s) }} />
-      <Merki position={[XP, YV + 1.35, 0]} texti="Kreatínfosfat" /><Merki position={[XG, YV + 1.5, 0]} texti="Glýkógen" /><Merki position={[XA + 0.35, YV + 0.78, 0.4]} texti="Hvatberi" />
-      <Merki position={[XA + 1.85, YV - 1.4, 0.2]} texti="Fita" /><Merki position={[4.9, 2.55, -0.5]} texti="Háræð" />
+      {children ?? <><Merki position={STADIR.pcr} texti="Kreatínfosfat" /><Merki position={STADIR.gly} texti="Glýkógen" /><Merki position={STADIR.hvat} texti="Hvatberi" /><Merki position={STADIR.fita} texti="Fita" /><Merki position={STADIR.haed} texti="Háræð" /></>}
     </group>
   )
 }
