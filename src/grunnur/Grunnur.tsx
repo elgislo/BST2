@@ -2,14 +2,15 @@ import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from '
 import { Faeding, FAE, faeSkref, HRID, hrid, nullaFae } from '../aexlun/Medganga'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
+import { Takkar } from '../lifur/efni'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { useNafnaleikur } from '../svid/Nafnaleikur'
 import { Prof } from '../svid/Prof'
-import { ALDUR, ATTASPURN, FJORIR, GILDI, HOL, HOLLEIKUR, ISL, LIFMERKI, NIU, POR, SNID, SNIDLEIKUR, SPURN, STIG, STODUR, SVAEDI, type Hol } from './gogn'
-import { AttaSena, heiti, HolSena, nullaSam, OldrunSena, SAM, SamvaegiSena, StigSena, SvaediSena, VIDMID, type Kerfi } from './Senur'
+import { ALDUR, ATTASPURN, FJORIR, GILDI, HEILD, HOL, HOLLEIKUR, ISL, LIFMERKI, NIU, POR, SNID, SNIDLEIKUR, SPURN, STIG, STODUR, SVAEDI, type Hol } from './gogn'
+import { AttaSena, HeildSena, heiti, HolSena, nullaSam, OldrunSena, SAM, SamvaegiSena, StigSena, SvaediSena, VIDMID, type Kerfi } from './Senur'
 import { LAG, PLON, Snidsena, type Plan } from './Snid'
 
-type Ham = 'stig' | 'attir' | 'svaedi' | 'snid' | 'hol' | 'samv' | 'old' | 'prof'
+type Ham = 'heild' | 'stig' | 'attir' | 'svaedi' | 'snid' | 'hol' | 'samv' | 'old' | 'prof'
 const MJO = innerWidth < 760
 const HORN: Record<string, Horn> = {
   stig: { fra: [1, 1, 19], a: [-0.6, 0, 0] }, heill: { fra: [2, -0.2, 36], a: [-1.1, -1.9, 0] }, liggur: { fra: [6, 11, 28], a: [-1, 0, 0] },
@@ -41,16 +42,16 @@ const Maelir = ({ n, g, c, t }: { n: string; g: number; c: string; t?: string })
 const pros = (x: number) => `${Math.round(x * 100)}%`
 
 export default function Grunnur({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('stig'), [i, setI] = useState(0), [j, setJ] = useState(0), [sja, setSja] = useState(!MJO)
-  const [lif, setLif] = useState<number | null>(null), [stada, setStada] = useState<'stand' | 'supine' | 'prone' | null>(null)
-  const [sv, setSv] = useState<string | null>(null), [aftan, setAftan] = useState(false), leikur = useNafnaleikur(SVAEDI, { fjoldi: 10 })
+  const [ham, setHam] = useState<Ham>('heild'), [i, setI] = useState(0), [j, setJ] = useState(0), [sja, setSja] = useState(!MJO)
+  const [hl, setHl] = useState<string | null>(null), [lif, setLif] = useState<number | null>(null), [stada, setStada] = useState<'stand' | 'supine' | 'prone' | null>(null)
+  const [sv, setSv] = useState<string | null>(null), [aftan, setAftan] = useState(false), leikur = useNafnaleikur(SVAEDI, { fjoldi: 10, lokatexti: 'Spurningar' })
   const [c, setC] = useState(PLON.sag.u), [nedan, setNedan] = useState(false), [lag, setLag] = useState<string | null>(null)
   const [hol, setHol] = useState<Hol | null>(null), [net, setNet] = useState<0 | 4 | 9>(0), [reitur, setReitur] = useState<number | null>(null), [ireit, setIreit] = useState<string[]>([])
   const [rofin, setRofin] = useState(false), [alag, setAlag] = useState(0), [aldur, setAldur] = useState(10), [, tikk] = useState(0)
   /** Leikirnir þrír deila einni stöðu: röð, númer, svar og stig. */
   const [L, setL] = useState<{ t: 'att' | 'snid' | 'hol'; r: number[]; n: number; s: string | null; st: number } | null>(null)
   const byrja = (t: 'att' | 'snid' | 'hol', m: number, f = 8) => setL({ t, r: stokka(Array.from({ length: m }, (_, k) => k)).slice(0, f), n: 0, s: null, st: 0 })
-  const fara = (n: number) => { setI(n); setJ(0); setLif(null); setStada(null); setSv(null); setLag(null); setHol(null); setNet(0); setReitur(null); setL(null); leikur.haetta(); setRofin(false); setAlag(0); if (ham === 'snid') setC(PLON[SNID[n].id].u); if (ham === 'samv') { nullaSam(n === 1 ? 'bth' : 'hiti'); nullaFae() } if (ham === 'old') setAldur(ALDUR[n].a) }
+  const fara = (n: number) => { setI(n); setJ(0); setHl(null); setLif(null); setStada(null); setSv(null); setLag(null); setHol(null); setNet(0); setReitur(null); setL(null); leikur.haetta(); setRofin(false); setAlag(0); if (ham === 'snid') setC(PLON[SNID[n].id].u); if (ham === 'samv') { nullaSam(n === 1 ? 'bth' : 'hiti'); nullaFae() } if (ham === 'old') setAldur(ALDUR[n].a) }
   const skipta = (h: Ham) => { fara(0); setHam(h); setC(PLON.sag.u); nullaSam('hiti'); nullaFae(); setAldur(10) }
   useEffect(() => { SAM.rofin = rofin; SAM.d = alag }, [rofin, alag])
   useEffect(() => { if (ham !== 'samv' || i !== 2) return; const id = setInterval(() => tikk((x) => x + 1), 120); return () => clearInterval(id) }, [ham, i])
@@ -63,13 +64,20 @@ export default function Grunnur({ heim }: { heim: () => void }) {
   const sh = useMemo(() => { const p = L?.t === 'snid' && q !== null ? SNIDLEIKUR[q] : null; return snidhorn(p ? p.p : (SNID[i]?.id ?? 'sag'), p ? p.c : c, !p && nedan) }, [i, Math.round(c * 8), nedan, q, L?.t])
 
   let blad: ReactNode, sena: ReactNode, nidri: ReactNode = null, horn = HORN.framan, lyk = `${ham}${i}`, sk: string = ham
-  if (ham === 'stig') {
+  /** Leikirnir eru allir í „Prófa mig“ en nota senurnar úr efnisflipunum. */
+  const h0: Ham = ham !== 'prof' ? ham : L ? ({ att: 'attir', snid: 'snid', hol: 'hol' } as const)[L.t] : leikur.virkt ? 'svaedi' : 'prof'
+  if (h0 === 'heild') {
+    const s = HEILD.find((x) => x.id === hl); horn = HORN.heill; lyk += hl ?? ''; sena = <HeildSena valid={hl} onVelja={(x) => setHl(hl === x ? null : x)} />
+    blad = <><h2>{s ? s.n : 'Líkaminn'}</h2>{s ? <><p className="latina">{s.la}</p><Mal>{s.x} <H b={s.b} /></Mal></> : <><Mal>Líkaminn er um 100 billjónir frumna sem lifa allar í sama vökvanum, utanfrumuvökvanum. Þær lifa aðeins ef súrefni, næring og salt í honum haldast næstum óbreytt. <H b="Gu 3, 4" /></Mal><Mal>Að því vinna líffærin saman og það heitir samvægi. Bregðist eitt þeirra líða allar frumurnar fyrir það. <H b="Gu 4, 9" /></Mal></>}
+      {MJO ? <Takkar merki="Líffæri" kostir={[['allt', 'Allt'], ...HEILD.map((x): [string, string] => [x.id, x.id === 'magi' ? 'Melting' : x.n])]} gildi={hl ?? 'allt'} velja={(x) => setHl(x === 'allt' ? null : x)} /> : s && <div className="takkar"><button type="button" onClick={() => setHl(null)}>Allur líkaminn</button></div>}
+      {!s && <Mal className="smatt">Smelltu á líffæri til að sjá hvað það leggur til. Í næstu flipum er hvernig líkaminn er byggður upp og orðin sem lýsa honum.</Mal>}</>
+  } else if (h0 === 'stig') {
     const s = STIG[i]; nidri = strengur(STIG.map((x) => x.n)); horn = HORN.stig; lyk += lif ?? ''; sena = <StigSena stig={i} />
     blad = <><h2>{s.n}</h2><p className="undirtitill">{s.h}</p><Mal>{s.x} <H b={s.b} /></Mal><Mal className="smatt">Á myndinni: {s.l}</Mal>
       <div className="takkar">{i < 5 ? <button type="button" className="adal" onClick={() => setI(i + 1)}>Þysja út</button> : <button type="button" className="adal" onClick={() => setI(0)}>Aftur inn í efnið</button>}</div>
       {i === 5 && <div className="kirtlaval"><h3>Einkenni lífs</h3><div>{LIFMERKI.map(([a], n) => <button key={a} type="button" aria-pressed={lif === n} onClick={() => setLif(lif === n ? null : n)}>{a}</button>)}</div>{lif !== null && <Mal className="smatt">{LIFMERKI[lif][1]} <H b="6" /></Mal>}</div>}</>
-  } else if (ham === 'attir') {
-    nidri = strengur(['Staðan', ...POR.map((x) => x.n)])
+  } else if (h0 === 'attir') {
+    if (!L) nidri = strengur(['Staðan', ...POR.map((x) => x.n)])
     if (L) {
       const s = q === null ? null : ATTASPURN[q]; sk = 'att'; lyk = `al${L.n}${L.s}`
       if (!s) { blad = lok('Farðu yfir áttirnar og reyndu aftur.', () => byrja('att', ATTASPURN.length)); sena = <AttaSena par={0} a={null} b={null} stada="stand" /> }
@@ -80,16 +88,16 @@ export default function Grunnur({ heim }: { heim: () => void }) {
     } else if (i === 0) {
       const s = STODUR.find((x) => x.id === (stada ?? 'stand'))!; lyk += s.id; horn = s.id === 'stand' ? HORN.heill : HORN.liggur; sk = 'att'
       sena = <AttaSena par={-1} a={null} b={null} stada={s.id} />
-      blad = <><h2>{s.n}{s.id === 'stand' ? ' staða' : ''}</h2><p className="undirtitill">{s.h}</p><Mal>{s.x} <H b={s.id === 'stand' ? 'Gr 3' : 'Gr 10; 10'} /></Mal>{s.id === 'stand' && <Mal className="smatt">Úlnliðurinn er distalt við olnbogann, líka þegar höndin er yfir höfði. Þess vegna er alltaf miðað við sömu stöðuna.</Mal>}<div className="takkar">{STODUR.map((x) => <button key={x.id} type="button" aria-pressed={x.id === s.id} onClick={() => setStada(x.id)}>{x.n}</button>)}</div><div className="takkar"><button type="button" className="adal" onClick={() => byrja('att', ATTASPURN.length)}>Áttaleikur</button></div></>
+      blad = <><h2>{s.n}{s.id === 'stand' ? ' staða' : ''}</h2><p className="undirtitill">{s.h}</p><Mal>{s.x} <H b={s.id === 'stand' ? 'Gr 3' : 'Gr 10; 10'} /></Mal>{s.id === 'stand' && <Mal className="smatt">Úlnliðurinn er distalt við olnbogann, líka þegar höndin er yfir höfði. Þess vegna er alltaf miðað við sömu stöðuna.</Mal>}<div className="takkar">{STODUR.map((x) => <button key={x.id} type="button" aria-pressed={x.id === s.id} onClick={() => setStada(x.id)}>{x.n}</button>)}</div></>
     } else {
       const P = POR[i - 1], d = P.d[j]; horn = HORN[P.horn]; lyk += j; sk = 'att'; sena = <AttaSena par={i - 1} a={d.a} b={d.b} stada="stand" />
-      blad = <><h2>{P.a} og {P.b.toLowerCase()}</h2><Mal>{P.x} <H b={P.bb} /></Mal><p className="domur rett">{d.x}</p><div className="takkar">{P.d.map((x, n) => <button key={x.x} type="button" aria-pressed={n === j} onClick={() => setJ(n)}>{heiti(x.a)}</button>)}</div><div className="takkar"><button type="button" className="adal" onClick={() => byrja('att', ATTASPURN.length)}>Áttaleikur</button></div></>
+      blad = <><h2>{P.a} og {P.b.toLowerCase()}</h2><Mal>{P.x} <H b={P.bb} /></Mal><p className="domur rett">{d.x}</p><div className="takkar">{P.d.map((x, n) => <button key={x.x} type="button" aria-pressed={n === j} onClick={() => setJ(n)}>{heiti(x.a)}</button>)}</div></>
     }
-  } else if (ham === 'svaedi') {
+  } else if (h0 === 'svaedi') {
     horn = HORN.heill; const s = SVAEDI.find((x) => x.id === sv); lyk += leikur.lykill || (sv ?? ''); const lyst = leikur.virkt ? leikur.lyst : sv
     sena = <SvaediSena valid={lyst} aftan={leikur.virkt ? leikur.nu === 'dorsum' : aftan} minna={MJO} nofn={leikur.virkt ? (leikur.nofn && leikur.nu ? [leikur.nu] : []) : sv ? [sv] : sja ? SVAEDI.map((x) => x.id).filter((x) => (x === 'dorsum') === aftan || (aftan && ['brachium', 'femur', 'crus', 'caput'].includes(x))) : []} onVelja={(id) => { if (leikur.virkt) leikur.smella(id); else setSv(sv === id ? null : id) }} />
-    blad = leikur.virkt ? leikur.blad : <><h2>{s ? s.n : 'Svæði líkamans'}</h2><p className="undirtitill">{s ? ISL[s.id] : 'Latnesku heitin'}</p><Mal>{s ? s.x : 'Smelltu á líkamann. Möndulhlutinn er höfuð, háls og bolur. Viðhengihlutinn er efri og neðri útlimir.'} <H b={s?.b ?? '10, 11'} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setSv(null); setAftan(false); leikur.byrja() }}>Nafnaleikur</button><button type="button" aria-pressed={aftan} onClick={() => setAftan(!aftan)}>Snúa við</button>{nafnTakki}</div></>
-  } else if (ham === 'snid') {
+    blad = leikur.virkt ? leikur.blad : <><h2>{s ? s.n : 'Svæði líkamans'}</h2><p className="undirtitill">{s ? ISL[s.id] : 'Latnesku heitin'}</p><Mal>{s ? s.x : 'Smelltu á líkamann. Möndulhlutinn er höfuð, háls og bolur. Viðhengihlutinn er efri og neðri útlimir.'} <H b={s?.b ?? '10, 11'} /></Mal><div className="takkar"><button type="button" aria-pressed={aftan} onClick={() => setAftan(!aftan)}>Snúa við</button>{nafnTakki}</div></>
+  } else if (h0 === 'snid') {
     horn = sh
     if (L) {
       const s = q === null ? null : SNIDLEIKUR[q]; lyk = `sl${L.n}${L.s}`
@@ -101,9 +109,9 @@ export default function Grunnur({ heim }: { heim: () => void }) {
       blad = <><h2>{S.n}</h2><p className="undirtitill">{S.h}</p><Mal>{S.x} <H b={S.id === 'obl' ? '12' : 'Gr 3, 4'} /></Mal>
         <label className="styrkur"><span>Færa sniðið</span><input type="range" min={P.a} max={P.b} step={0.01} value={c} onChange={(e) => { setC(+e.target.value) }} aria-label="Staða sniðsins" /></label>
         {S.st.length > 0 && <div className="takkar">{S.st.map(([n, v]) => <button key={n} type="button" aria-pressed={Math.abs(c - v) < 0.02} onClick={() => setC(v)}>{n}</button>)}</div>}{l && <p className="domur rett">{l.n}</p>}
-        <div className="takkar"><button type="button" className="adal" onClick={() => { setLag(null); byrja('snid', SNIDLEIKUR.length) }}>Greindu sniðið</button>{S.id === 'tra' && <button type="button" aria-pressed={nedan} onClick={() => setNedan(!nedan)}>Neðan frá</button>}{nafnTakki}</div></>
+        <div className="takkar">{S.id === 'tra' && <button type="button" aria-pressed={nedan} onClick={() => setNedan(!nedan)}>Neðan frá</button>}{nafnTakki}</div></>
     }
-  } else if (ham === 'hol') {
+  } else if (h0 === 'hol') {
     const h = HOL.find((x) => x.id === hol); lyk += `${hol}${net}${reitur}${L?.n}${L?.s}`; const s = L && q !== null ? HOLLEIKUR[q] : null
     horn = net ? HORN.net : L ? HORN.hol : h ? HORN[h.id] ?? HORN.brjosthol : HORN.hol
     sena = <HolSena valid={L ? (L.s && s ? s.r[0] : null) : hol} onVelja={(x) => { if (L) { if (s && !L.s) setL({ ...L, s: x, st: L.st + (s.r.includes(x) ? 1 : 0) }) } else setHol(x) }} nofn={L ? !!L.s || MJO : sja || !!hol} leit={s?.l ?? null} net={net} reitur={reitur} onReitur={(n) => setReitur(reitur === n ? null : n)} onReikna={setIreit} />
@@ -113,9 +121,9 @@ export default function Grunnur({ heim }: { heim: () => void }) {
       blad = <><h2>{r ? r.n : net === 4 ? 'Fjórðungar kviðar' : 'Níu svæði kviðar'}</h2><p className="undirtitill">{r ? r.h : net === 4 ? 'Notað á spítalanum' : 'Notað í líffærafræði'}</p><Mal>{r ? <>Hér eru meðal annars: {ireit.slice(0, 7).map(heiti).join(', ').toLowerCase()}.</> : net === 4 ? <>Ein lárétt og ein lóðrétt lína skerast í naflanum. Læknar nota fjórðungana til að lýsa hvar líffæri og verkir eru. <H b="Gr 277" /></> : <>Tvær láréttar og tvær lóðréttar línur skipta kviðnum í níu svæði til nákvæmrar staðsetningar. <H b="Gr 278" /></>}</Mal><Mal className="smatt">{r ? 'Listinn er lesinn úr líkaninu á myndinni.' : 'Smelltu á reit. Hægri og vinstri eiga við sjúklinginn.'}</Mal></>
     } else {
       nidri = strengur(['Holin', 'Fjórðungar', 'Níu svæði'], 0, (n) => { setNet(([0, 4, 9] as const)[n]); setHol(null); setReitur(null) })
-      blad = <><h2>{h ? h.n : 'Líkamshol'}</h2><p className="undirtitill">{h ? h.h : 'Rými sem hýsa líffærin'}</p><Mal>{h ? h.x : 'Holin verja líffærin, skilja þau að og halda þeim á sínum stað. Smelltu á hol til að sjá hvað er inni í því.'} <H b={h?.b ?? 'Gr 128, 256'} /></Mal><div className="takkar">{HOL.map((x) => <button key={x.id} type="button" aria-pressed={x.id === hol} onClick={() => setHol(hol === x.id ? null : x.id)}>{x.n}</button>)}</div><div className="takkar"><button type="button" className="adal" onClick={() => { setHol(null); byrja('hol', HOLLEIKUR.length) }}>Hvar á það heima?</button></div></>
+      blad = <><h2>{h ? h.n : 'Líkamshol'}</h2><p className="undirtitill">{h ? h.h : 'Rými sem hýsa líffærin'}</p><Mal>{h ? h.x : 'Holin verja líffærin, skilja þau að og halda þeim á sínum stað. Smelltu á hol til að sjá hvað er inni í því.'} <H b={h?.b ?? 'Gr 128, 256'} /></Mal><div className="takkar">{HOL.map((x) => <button key={x.id} type="button" aria-pressed={x.id === hol} onClick={() => setHol(hol === x.id ? null : x.id)}>{x.n}</button>)}</div></>
     }
-  } else if (ham === 'samv') {
+  } else if (h0 === 'samv') {
     nidri = strengur(['Líkamshiti', 'Blóðþrýstingur', 'Fæðing'])
     if (i === 2) {
       const F = FAE, s = faeSkref(); horn = HORN.faed; sk = `f${j}`; sena = <Faeding key={j} />; lyk = `sf${F.stig}`
@@ -126,14 +134,15 @@ export default function Grunnur({ heim }: { heim: () => void }) {
       const x = rofin ? (alag && k === 'hiti' ? (alag > 0 ? 'Lykkjan er rofin og ekkert kælir líkamann. Yfir um 40,6 °C er hætta á hitaslagi. Þá skemmast frumur, einkum í heilanum, og fólk getur misst meðvitund.' : 'Lykkjan er rofin og ekkert hitar líkamann. Undir um 29 °C ræður undirstúkan ekki lengur við hitann og við um 25 °C getur hjartað stöðvast.') : alag ? 'Lykkjan er rofin. Ekkert snýr breytingunni við og gildið rekur af stað.' : 'Lykkjan er rofin. Prófaðu að raska jafnvæginu.') : k === 'hiti' ? (alag > 0 ? 'Kjarnahitinn stígur yfir 37 °C. Undirstúkan sendir boð til svitakirtla og víkkar húðæðar svo varmi losni með uppgufun.' : alag < 0 ? 'Hitinn fellur. Undirstúkan þrengir húðæðar og kveikir á skjálfta í beinagrindarvöðvum til að mynda varma.' : 'Nemar mæla, undirstúkan metur miðað við stillipunktinn (~37 °C) og svarar leiðrétta gegn breytingunni.') : alag > 0 ? 'Þrýstingurinn hækkar. Þrýstinemar senda örari boð, heilastofninn hægir á hjartanu og víkkar æðar svo þrýstingurinn fellur.' : alag < 0 ? 'Þrýstingurinn fellur. Heilastofninn herðir á hjartanu og þrengir æðar svo þrýstingurinn rís aftur.' : 'Þrýstinemar í slagæðum fylgjast stöðugt með þrýstingnum og stilla hjarta og æðavídd gegn breytingum.'
       blad = <><h2>Neikvæð afturvirkni</h2><Mal>{x} <H b={k === 'hiti' ? (rofin ? 'Gu 8, 876, 877' : 'Gu 8, 872–874') : 'Gu 8, 205'} /></Mal><Ferill k={k} /><div className="takkar">{(k === 'hiti' ? [[-1, 'Kuldi'], [0, 'Ekkert álag'], [1, 'Hiti']] : [[-1, 'Lækka'], [0, 'Ekkert álag'], [1, 'Hækka']]).map(([v, n]) => <button key={n} type="button" aria-pressed={alag === v} onClick={() => setAlag(v as number)}>{n}</button>)}</div><div className="takkar"><button type="button" className={rofin ? '' : 'adal'} aria-pressed={rofin} onClick={() => setRofin(!rofin)}>{rofin ? 'Tengja aftur' : 'Rjúfa lykkjuna'}</button></div></>
     }
-  } else if (ham === 'old') {
+  } else if (h0 === 'old') {
     let n = 0; ALDUR.forEach((x, k) => { if (aldur >= x.a) n = k }); const s = ALDUR[n]; nidri = strengur(ALDUR.map((x) => `${x.a} ára`), n, (k) => setAldur(ALDUR[k].a)); horn = HORN.old; lyk = `old${n}`
     sena = <OldrunSena aldur={aldur} lysa={s.l} />
     blad = <><h2>{s.n}</h2><Mal>{s.x} <H b={s.b} /></Mal><label className="styrkur"><span>{aldur} ára</span><input type="range" min={10} max={90} step={1} value={aldur} onChange={(e) => setAldur(+e.target.value)} aria-label="Aldur" /></label>
       <div className="maelar blodmaelir"><Maelir n="Vöðvamassi" g={GILDI.vodvar(aldur)} c="#ff7a6a" t={pros(GILDI.vodvar(aldur))} /><Maelir n="Lífsrýmd, mesta rýrnun" g={GILDI.lifsrymd(aldur)} c="#7fd0ff" t={pros(GILDI.lifsrymd(aldur))} /><Maelir n="Blóðflæði um nýru" g={GILDI.nyrnaflaedi(aldur)} c="#ffc45a" t={pros(GILDI.nyrnaflaedi(aldur))} /></div><Mal className="smatt">Nálgun á milli talna í bókinni. <H b="189, 449, 518" /></Mal></>
   } else { blad = <Prof spurningar={SPURN} />; sena = <HolSena valid={null} onVelja={() => {}} nofn={false} net={0} reitur={null} onReitur={() => {}} onReikna={() => {}} />; horn = HORN.hol }
+  if (ham === 'prof') blad = <><Takkar merki="Próf" kostir={[['spurn', 'Spurningar'], ['att', 'Áttir'], ['svaedi', 'Svæði'], ['snid', 'Snið'], ['hol', 'Hol']]} gildi={L?.t ?? (leikur.virkt ? 'svaedi' : 'spurn')} velja={(x) => { setL(null); leikur.haetta(); if (x === 'svaedi') leikur.byrja(); else if (x === 'att') byrja('att', ATTASPURN.length); else if (x === 'snid') byrja('snid', SNIDLEIKUR.length); else if (x === 'hol') byrja('hol', HOLLEIKUR.length) }} />{blad}</>
   return (
-    <Leiksvid titill="Grunnurinn" heim={heim} ham={ham} hamir={[['stig', 'Stigin'], ['attir', 'Áttir'], ['svaedi', 'Svæði'], ['snid', 'Snið'], ['hol', 'Líkamshol'], ['samv', 'Samvægi'], ['old', 'Öldrun'], ['prof', 'Prófa mig']]} onHam={skipta} lykill={lyk} blad={blad} nidri={nidri}>
+    <Leiksvid titill="Grunnurinn" heim={heim} ham={ham} hamir={[['heild', 'Líkaminn'], ['stig', 'Stigin'], ['attir', 'Áttir'], ['svaedi', 'Svæði'], ['snid', 'Snið'], ['hol', 'Líkamshol'], ['samv', 'Samvægi'], ['old', 'Öldrun'], ['prof', 'Prófa mig']]} onHam={skipta} lykill={lyk} blad={blad} nidri={nidri}>
       <Strigi horn={horn} hlidrun={0.09} ljomi={0.3} min={3} max={48} lysing="Þrívíddarmynd af líkamanum"><Suspense fallback={null}><group key={sk}>{sena}</group></Suspense></Strigi>
     </Leiksvid>
   )

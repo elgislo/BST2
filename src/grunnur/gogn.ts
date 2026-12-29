@@ -12,6 +12,16 @@ export const STIG: { n: string; h: string; x: string; b: string; l: string }[] =
   { n: 'Líffærakerfi', h: 'Líffæri með sama verkefni', x: 'Líffæri sem sinna sameiginlegu hlutverki mynda kerfi, svo sem meltingarkerfið sem tekur upp næringu handa utanfrumuvökvanum.', b: 'Gu 5, 6; Gr 12', l: 'Meltingarkerfið' },
   { n: 'Lífvera', h: 'Öll kerfin saman', x: 'Öll kerfin vinna saman að samvægi svo frumurnar fái súrefni, næringu og rétt hitastig. Bregðist eitt finna hin fyrir því.', b: 'Gu 3–6', l: 'Maður' },
 ]
+/** Kynningin: líffærin sem halda utanfrumuvökvanum stöðugum og það sem hvert þeirra leggur til. */
+export const HEILD: { id: string; net: string[]; n: string; la: string; x: string; b: string }[] = [
+  { id: 'heili', net: ['heili'], n: 'Heilinn', la: 'Encephalon', x: 'Fær boð frá nemum um ástand líkamans og umhverfið, ákveður viðbrögðin og sendir skipun til baka. Án hans vissu líffærin ekki hvenær þau ættu að bregðast við.', b: 'Gu 5' },
+  { id: 'lungu', net: ['lungu'], n: 'Lungun', la: 'Pulmones', x: 'Hver umferð blóðsins fer um lungun. Þar tekur það upp súrefnið sem frumurnar brenna og losar sig við koltvísýringinn sem verður til við brunann.', b: 'Gu 5' },
+  { id: 'hjarta', net: ['hjarta'], n: 'Hjartað', la: 'Cor', x: 'Dælir öllu blóðinu einn hring á um það bil mínútu í hvíld og hraðar við áreynslu. Þannig fá allar frumur sama vökvann, líka þær sem eru langt frá lungum og þörmum.', b: 'Gu 4, 5' },
+  { id: 'lifur', net: ['lifur'], n: 'Lifrin', la: 'Hepar', x: 'Frumurnar geta ekki notað alla næringu eins og hún kemur úr þörmunum. Lifrin breytir henni í nothæft form og eyðir um leið úrgangi og eiturefnum.', b: 'Gu 5' },
+  { id: 'magi', net: ['velinda', 'magi', 'skeifugorn', 'asgorn', 'dausgorn', 'botnristill', 'risristill', 'thverristill', 'fallristill', 'bugaristill', 'endatharmur'], n: 'Meltingarvegurinn', la: 'Canalis alimentarius', x: 'Hér fara sykrur, fitusýrur og amínósýrur úr matnum yfir í blóðið, svo frumurnar fái orku og byggingarefni. Það sem meltist ekki fer út með hægðum.', b: 'Gu 5' },
+  { id: 'nyru', net: ['nyru'], n: 'Nýrun', la: 'Renes', x: 'Sía blóðið og skila út með þvagi úrgangi frumnanna og því vatni og þeim jónum sem eru umfram. Annars safnaðist þetta fyrir í vökvanum í kringum frumurnar.', b: 'Gu 5' },
+  { id: 'hud', net: [], n: 'Húðin', la: 'Cutis', x: 'Mörkin á milli líkamans og umheimsins. Hún hlífir því sem er undir, tekur þátt í að stilla hitann og finnur fyrir snertingu.', b: 'Gu 5, 6' },
+]
 export const LIFMERKI: [string, string][] = [['Efnaskipti', 'Öll efnahvörf líkamans, bæði niðurbrot og nýmyndun.'], ['Viðbragðshæfni', 'Að skynja breytingu og bregðast við henni.'], ['Hreyfing', 'Allt frá hlaupum niður í flutning innan frumu.'], ['Vöxtur', 'Frumur stækka eða þeim fjölgar.'], ['Sérhæfing', 'Ósérhæfð fruma fær ákveðið hlutverk.'], ['Æxlun', 'Nýjar frumur eða nýr einstaklingur.']]
 
 /* ---------- Áttir ---------- */

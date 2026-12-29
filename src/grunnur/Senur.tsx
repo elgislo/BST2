@@ -8,13 +8,23 @@ import { Agnir } from '../svid/Agnir'
 import { glerefni, mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import { KubbSena } from '../vefir/Kubbar'
-import { FJORIR, GILDI, HOL, ISL, NIU, PUNKTAR, POR, SVAEDI, type Hol } from './gogn'
+import { FJORIR, GILDI, HEILD, HOL, ISL, NIU, PUNKTAR, POR, SVAEDI, type Hol } from './gogn'
 
 const MJO = innerWidth < 760, lerp = THREE.MathUtils.lerp, V = (p: P3) => new THREE.Vector3(...p), YY = new THREE.Vector3(0, 1, 0)
 const L = (id: string) => LIFFAERI.find((x) => x.id === id)!
 type Likan = ReturnType<typeof useLikan>
 const midja = (m: Likan, id: string): P3 => PUNKTAR[id]?.p ?? L(id).p ?? (m.kassi[id].getCenter(new THREE.Vector3()).toArray() as P3)
 export const heiti = (id: string) => PUNKTAR[id]?.n ?? L(id).n
+
+/* ---------- Kynningin: allur líkaminn og líffærin sem halda honum stöðugum ---------- */
+const HMERKI: Record<string, [P3, number]> = { heili: [[0.3, 7.35, 0.3], 1], lungu: [[-0.85, 4.3, 0.6], -1], hjarta: [[0.25, 3.7, 0.9], 1], lifur: [[-0.7, 2.6, 0.8], -1], magi: [[0.55, 1.3, 0.8], 1], nyru: [[-0.62, 1.75, -0.3], -1], hud: [[1.05, -3.4, 0.5], 1] }
+export function HeildSena({ valid, onVelja }: { valid: string | null; onVelja: (id: string) => void }) {
+  const m = useLikan(), gl = useMemo(() => glerefni('#a98ac8', 0.55), []), bein = useMemo(() => glerefni('#d9c9b0', 0.16), [])
+  useFrame((_, dt) => { gl.uniforms.s.value += ((valid === 'hud' ? 1.15 : valid ? 0.32 : 0.55) - gl.uniforms.s.value) * Math.min(1, dt * 5) })
+  return <group><mesh geometry={m.g['likami/hud']} material={gl} renderOrder={6} raycast={() => null} /><mesh geometry={m.g['vefir/bein']} material={bein} renderOrder={5} raycast={() => null} />
+    {HEILD.map((h) => h.net.map((k) => <Eitt key={k} l={L(k)} g={m.g} birta={valid === h.id ? 1 : valid ? 0.14 : k === 'lungu' ? 0.5 : 1} valid={valid === h.id} onVelja={() => onVelja(h.id)} />))}
+    {HEILD.filter((h) => (valid ? h.id === valid : !MJO)).map((h) => <Merki key={h.id} position={HMERKI[h.id][0]} hlid={HMERKI[h.id][1] * (MJO ? 60 : 130)} texti={h.n} flokkur="lina" onSmell={() => onVelja(h.id)} />)}</group>
+}
 
 /* ---------- Skipulagsstigin: hvert stig er innan í því næsta ---------- */
 function Skali({ i, nu, children }: { i: number; nu: { current: number }; children: ReactNode }) {
