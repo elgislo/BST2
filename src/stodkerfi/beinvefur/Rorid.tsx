@@ -55,6 +55,6 @@ export function Hals() {
   })
   return <group scale={3.1} position={[1.05, -5.75, 0]} rotation={[0, 0.14, 0]}><mesh geometry={nodes.laerleggur.geometry} material={m} raycast={() => null} />
     <group ref={or} position={[-0.42, 2.62, 0]}><mesh material={mO} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.07, 0.13, 28]} /></mesh><mesh material={mO} position={[0, 0.15, 0]}><cylinderGeometry args={[0.028, 0.028, 0.19, 20]} /></mesh></group>
-    <Merki position={[0.2, 1.42, 0]} texti="Þétt bein" hlid={1} /><Merki position={[-0.62, 1.98, 0]} texti="Bjálkar" /><Merki position={[0.04, 1.14, 0.03]} texti="Mergur" hlid={1} />
+    <Merki position={[0.08, 1.42, 0]} texti="Þétt bein" hlid={44} flokkur="lina" /><Merki position={[-0.62, 1.98, 0]} texti="Bjálkar" /><Merki position={[0.04, 1.14, 0.03]} texti="Mergur" hlid={44} flokkur="lina" />
   </group>
 }
