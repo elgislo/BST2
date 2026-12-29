@@ -6,8 +6,8 @@ import { mjuk, slembi, useVigra } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import Osmosa from './Osmosa'
 
-export type Leid = 'einfalt' | 'gong' | 'ferja' | 'osmosa' | 'daela' | 'inn' | 'ut'
-export interface HimnuStada { leid: Leid; hlid: boolean; insulin: boolean; lausn: -1 | 0 | 1 }
+export type Leid = 'heild' | 'einfalt' | 'gong' | 'ferja' | 'osmosa' | 'daela' | 'inn' | 'ut'
+export interface HimnuStada { leid: Leid; hlid: boolean; insulin: boolean; lausn: -1 | 0 | 1; /** Innfrymun án viðtaka eða útfrymun með bótúlíneitri. */ stopp?: boolean }
 /** Klukka dælunnar, svo textinn fylgi myndinni. */
 export const daelan = { t: 0, LENGD: 12 }
 export const LITIR_EINDA = { o2: '#ff4038', co2: '#9fb0d6', k: '#b07bff', na: '#ffb347', glu: '#7fe0b0', vatn: '#49c6ff', pi: '#fff27a', bodefni: '#ff9ad0' }
@@ -41,7 +41,9 @@ function flotur(x: number, z: number, k: number, laus: number, p: THREE.Vector3,
     p.set(ux * rr, 0, uz * rr); n.set(0, 1, 0)
   }
 }
-const GOT: Record<Leid, number> = { einfalt: 0, gong: 1.35, ferja: 1.35, osmosa: 0, daela: 1.75, inn: 0, ut: 0 }
+/** Staðir próteinanna þriggja í kynningunni. Í síma er þrengra á milli. */
+export const BILID = innerWidth < 760 ? 3 : 4.2
+const GOT: Record<Leid, number> = { heild: 1.45, einfalt: 0, gong: 1.35, ferja: 1.35, osmosa: 0, daela: 1.75, inn: 0, ut: 0 }
 const FERJUR: [number, number][] = [[0, 0], [-3.6, 0], [3.6, 0], [1.9, -3], [-1.9, -3]]
 const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0)
 const NF = 34, DZ = 1.6
@@ -55,7 +57,7 @@ function Himna({ s }: { s: HimnuStada }) {
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) u.push({ x: -HX + (i + (j % 2) / 2) * BIL, z: -HZ + j * BIL * 0.87, r: slembi(i + j * 97, 3) * 6.28 })
     return u
   }, [])
-  const kv = useMemo(() => ({ p: new THREE.Vector3(), n: new THREE.Vector3(), q: new THREE.Quaternion(), snu: new THREE.Quaternion(), t: 0 }), [])
+  const kv = useMemo(() => ({ p: new THREE.Vector3(), n: new THREE.Vector3(), q: new THREE.Quaternion(), snu: new THREE.Quaternion(), t: 0, v: 0 }), [])
   const farmur = useMemo(() => Array.from({ length: NF }, (_, i) => new THREE.Vector3(slembi(i) - 0.5, slembi(i, 1) - 0.5, slembi(i, 2) - 0.5).normalize().multiplyScalar(Math.cbrt(slembi(i, 3)) * 0.72)), [])
   const erBladra = s.leid === 'inn' || s.leid === 'ut'
   useFrame((_, dt) => {
@@ -64,16 +66,19 @@ function Himna({ s }: { s: HimnuStada }) {
     kv.t += Math.min(dt, 0.05)
     let k = 0, laus = 0
     if (erBladra) {
-      const T = 9, u = (kv.t % T) / T, v = s.leid === 'inn' ? u : 1 - u
+      const T = 9, u = (kv.t % T) / T, ut = s.leid === 'ut'
+      // Sé leiðin stöðvuð bíður myndin þar sem hún festist: úti við himnuna eða í lokaðri bólu.
+      if (s.stopp) { kv.v += ((ut ? 0.7 : 0.03) - kv.v) * Math.min(1, dt * 2.5); if (ut && kv.v < 0.5) kv.v = 0.7 } else kv.v = ut ? 1 - u : u
+      const v = kv.v
       k = mjuk(0.08, 0.6, v); laus = mjuk(0.6, 0.92, v) * 2.6
       if (inn.current) {
         // Farmurinn er í vökvanum þar sem blaðran myndast og fylgir henni.
-        const lokud = mjuk(0.2, 0.85, k), my = 1.9 * (1 - lokud) - (RHO / 2) * lokud - laus, breidd = 1 + 1.7 * (1 - lokud), hverf = Math.min(1, v * 14, (1 - v) * 14)
+        const lokud = mjuk(0.2, 0.85, k), my = 1.9 * (1 - lokud) - (RHO / 2) * lokud - laus, breidd = 1 + 1.7 * (1 - lokud), hverf = s.stopp ? 1 : Math.min(1, v * 14, (1 - v) * 14)
         farmur.forEach((f, i) => { o.position.set(f.x * breidd, my + f.y * (1 + 0.4 * (1 - lokud)) + Math.sin(kv.t * 2 + i) * 0.05, f.z * breidd); o.rotation.set(0, 0, 0); o.scale.setScalar(0.17 * hverf + 0.0001); o.updateMatrix(); inn.current!.setMatrixAt(i, o.matrix) })
         inn.current.instanceMatrix.needsUpdate = true
       }
     }
-    const got = GOT[s.leid], stadir = s.leid === 'ferja' ? FERJUR.slice(0, s.insulin ? 5 : 1) : [[0, 0]]
+    const got = GOT[s.leid], stadir = s.leid === 'ferja' ? FERJUR.slice(0, s.insulin ? 5 : 1) : s.leid === 'heild' ? [[-BILID, 0], [0, 0], [BILID, 0]] : [[0, 0]]
     let j = 0
     for (const q of st) {
       const gat = (s.leid !== 'einfalt' && q.z > 0.15) || got > 0 && stadir.some(([x, z]) => Math.hypot(q.x - x, q.z - z) < got)
@@ -112,7 +117,7 @@ function Protein({ litur, r = 0.95, x = 0, z = 0, halli, op, gormar = 10 }: { li
 }
 
 interface Eind { g: number; x: number; y: number; z: number; vx: number; vy: number; vz: number; k: number }
-const FJOLDI: Record<Leid, number> = { einfalt: 150, gong: 110, ferja: 100, daela: 150, osmosa: 0, inn: 0, ut: 0 }
+const FJOLDI: Record<Leid, number> = { heild: 0, einfalt: 150, gong: 110, ferja: 100, daela: 150, osmosa: 0, inn: 0, ut: 0 }
 /** Sameindir á slembigöngu. Reglurnar fara eftir leiðinni yfir himnuna. */
 function Eindir({ s }: { s: HimnuStada }) {
   const ref = useRef<THREE.InstancedMesh>(null), naest = useRef(0)
@@ -226,6 +231,14 @@ function Daela() {
   )
 }
 
+/** Nokkrar K⁺ sem leka út um göngin í kynningunni. */
+function Leki({ x }: { x: number }) {
+  const g = useRef<THREE.Group>(null), t = useRef(0)
+  useFrame((_, dt) => { t.current += Math.min(dt, 0.05) * 0.22; g.current?.children.forEach((m, i) => { const u = (t.current + i / 5) % 1, b = 1 - mjuk(0, 0.35, u) + mjuk(0.65, 1, u); m.position.set((i - 2) * 0.55 * b, -4.2 + 8.4 * u, Math.sin(i * 2.4) * 0.4 * b); m.scale.setScalar(0.18 * Math.min(1, u * 10, (1 - u) * 10) + 0.0001) }) })
+  return <group ref={g} position={[x, 0, 0]}>{[0, 1, 2, 3, 4].map((i) => <Kula key={i} c={LIT.k} />)}</group>
+}
+const FLAEDI: HimnuStada = { leid: 'einfalt', hlid: true, insulin: false, lausn: 0 }
+
 export default function HimnaSena({ s }: { s: HimnuStada }) {
   const op = useRef(0)
   useFrame((_, dt) => { op.current += ((s.hlid ? 1 : 0) - op.current) * (1 - Math.exp(-dt * 6)) })
@@ -234,11 +247,12 @@ export default function HimnaSena({ s }: { s: HimnuStada }) {
   return (
     <>
       <Himna s={s} />
-      {!bladra && <Eindir key={s.leid} s={s} />}
+      {!bladra && <Eindir key={s.leid} s={s.leid === 'heild' ? FLAEDI : s} />}
+      {s.leid === 'heild' && <><group position={[-BILID, 0, 0]}><Protein litur="#5f8cff" r={0.85} op={() => 0.18} /></group><Leki x={-BILID} /><Ferja x={0} z={0} bid={0} /><group position={[BILID, 0, 0]}><Daela /></group></>}
       {s.leid === 'gong' && <Protein litur="#5f8cff" r={0.85} halli={() => -0.1 * (1 - op.current)} op={() => -0.12 + 0.3 * op.current} />}
       {s.leid === 'ferja' && FERJUR.slice(0, s.insulin ? 5 : 1).map(([x, z], i) => <Ferja key={i} x={x} z={z} bid={i * 0.23} />)}
       {s.leid === 'daela' && <Daela />}
-      {([[2.9, 'Utan frumu'], [-2.9, 'Innan frumu']] as const).map(([y, t]) => <Merki key={t} position={[4.6, y, 0]} flokkur="daufur" texti={t} />)}
+      {([[2.9, 'Utan frumu'], [-2.9, 'Innan frumu']] as const).map(([y, t]) => <Merki key={t} position={s.leid === 'heild' ? [BILID * 0.5, y * 1.35, 0] : [4.6, y, 0]} flokkur="daufur" texti={t} />)}
     </>
   )
 }
