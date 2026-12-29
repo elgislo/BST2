@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mjuk } from '../../svid/Leiksvid'
@@ -14,7 +14,7 @@ const OF: P3 = [0, 1.5, -0.9]
 // Hve langt hver hluti fer: [út til hliðar, upp].
 const UT: Record<Svaedi, [number, number]> = { hofudkupa: [0, 0.55], hryggur: [0, 0], brjostkassi: [0, 0], axlargrind: [0.75, 0.3], armleggir: [1.35, 0.1], hendur: [1.75, -0.35], mjadmagrind: [0.55, -0.15], laerleggir: [0.75, -0.55], fotleggir: [0.75, -1.05], faetur: [0.75, -1.5] }
 const HLIDAR = ['axlargrind', 'armleggir', 'hendur', 'mjadmagrind', 'laerleggir', 'fotleggir', 'faetur'] as const
-export function As({ onVal, nofn = true }: { onVal: (s: Svaedi) => void; nofn?: boolean }) {
+export function As({ onVal, nofn = true, children }: { onVal: (s: Svaedi) => void; nofn?: boolean; children?: ReactNode }) {
   const { scene } = useLikanskra('./models/stod-heim.glb'), H = useLikanskra('./models/stod-hryggur.glb') as unknown as { nodes: Record<string, THREE.Mesh> }
   const B = useMemo(() => {
     const o: Record<string, THREE.BufferGeometry> = {}; scene.traverse((x) => { if ((x as THREE.Mesh).isMesh) o[x.name] = (x as THREE.Mesh).geometry })
@@ -44,6 +44,6 @@ export function As({ onVal, nofn = true }: { onVal: (s: Svaedi) => void; nofn?: 
   return <group ref={hop} position={[0.9, 0.5, 0]} rotation={[0, -0.3, 0]}>
     {B.L.map((b, i) => <mesh key={i} ref={(e) => { R.current[i] = e }} geometry={b.g} material={M[i]} onClick={(e) => { if (e.delta < 6) { e.stopPropagation(); onVal(b.n) } }} />)}
     {TE.flatMap((_, i) => [0, 1, 2].map((j) => <mesh key={`${i}${j}`} ref={(e) => { K.current[i * 3 + j] = e }} geometry={j === 2 ? stong : kula} material={mL} renderOrder={6} raycast={() => null} frustumCulled={false} />))}
-    {nofn && <><Merki position={[B.sc[0] + 0.4, B.sc[1] + 0.12, B.sc[2]]} texti="Bringu- og viðbeinsliður" hlid={70} flokkur="lina" breyta={synt} /><Merki position={[0.8, 0.35, -0.4]} texti="Spjald- og mjaðmarliður" hlid={90} flokkur="lina" breyta={synt} /></>}
+    {children}{nofn && <><Merki position={[B.sc[0] + 0.4, B.sc[1] + 0.12, B.sc[2]]} texti="Bringu- og viðbeinsliður" hlid={70} flokkur="lina" breyta={synt} /><Merki position={[0.8, 0.35, -0.4]} texti="Spjald- og mjaðmarliður" hlid={90} flokkur="lina" breyta={synt} /></>}
   </group>
 }
