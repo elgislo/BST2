@@ -16,15 +16,15 @@ type Syn = 'strengir' | 'skaer'
 
 const HORN: Record<string, [Horn, Horn]> = {
   allt: [{ fra: [5.6, 2.0, 9.6], a: [0.6, 0.1, 0] }, { fra: [3.9, 1.3, 11], a: [0.5, -0.4, 0] }],
-  bolti: [{ fra: [9.6, 1.8, 11], a: [-0.6, -0.5, 1.9] }, { fra: [8.4, 1.2, 13], a: [-1.4, -0.9, 2.4] }],
+  bolti: [{ fra: [-15, 2.6, 13], a: [0, -0.6, 3.4] }, { fra: [8.4, 1.2, 13], a: [-1.4, -0.9, 2.4] }],
   stjarna: [{ fra: [6.4, 2.1, 11.8], a: [0.6, -0.3, 0] }, { fra: [4.4, 1.4, 13], a: [0.5, -1.2, 0] }],
   bolli: [{ fra: [4.2, 2.6, 7.6], a: [1.0, 0.5, 0] }, { fra: [3.4, 2.4, 10.4], a: [0.9, 0.3, 0] }],
-  epli: [{ fra: [5.6, 2.8, 10.4], a: [1.3, 0.6, 0] }, { fra: [4.2, 2, 12], a: [1.0, 0.4, 0] }],
+  epli: [{ fra: [6.4, 2.8, 12.4], a: [1.3, 0.7, 0] }, { fra: [4.2, 2, 12], a: [1.0, 0.4, 0] }],
 }
 const sek = (t: number) => t.toFixed(1).replace('.', ',')
 
 /** Framvinda og tími inni í hliðarspjaldinu á meðan spilað er (í stað fljótandi HUD). */
-function SpilSpjald({ G }: { G: RefObject<Leikur> }) {
+function SpilSpjald({ G, ny, tengja }: { G: RefObject<Leikur>; ny: boolean; tengja: () => void }) {
   const t = useRef<HTMLElement>(null), p = useRef<HTMLElement>(null)
   useEffect(() => {
     let id = 0
@@ -37,11 +37,11 @@ function SpilSpjald({ G }: { G: RefObject<Leikur> }) {
     f()
     return () => cancelAnimationFrame(id)
   }, [G])
-  const L = G.current, V = verk(L)
+  const L = G.current, V = verk(L), tveir = V.rett.length > 1
   return <>
     <p className="talning">Verkefni {L.i + 1} af {VERK.length} · <span ref={t}>0,0 s</span></p>
-    <h2>Stýrðu hreyfitaugunum</h2>
-    <Mal>{V.texti}</Mal>
+    <h2>{tveir ? 'Togaðu í tvo strengi' : 'Stýrðu hreyfitaugunum'}</h2>
+    <Mal>{ny && L.ath ? L.ath : V.texti}</Mal>
     <div className="bilimagn" aria-label="Framvinda verkefnis">
       <div style={{ gridTemplateColumns: '84px 1fr 48px' }}>
         <span>Framvinda</span>
@@ -49,8 +49,9 @@ function SpilSpjald({ G }: { G: RefObject<Leikur> }) {
         <b>{L.i}/{VERK.length}</b>
       </div>
     </div>
-    {L.ath && <p className="domur" role="status">{L.ath}</p>}
-    <Mal className="smatt">Haltu streng niðri neðst (eða tölum 1–7) til að senda hreyfiboð út í vöðvann.</Mal>
+    {!ny && L.ath && <p className="domur" role="status">{L.ath}</p>}
+    <Mal className="smatt">{tveir ? 'Smelltu á streng og hann helst togaður. Smelltu aftur til að sleppa. Þú getur líka haldið tveimur tölum niðri.' : 'Haltu streng niðri neðst (eða tölum 1–7) til að senda hreyfiboð út í vöðvann.'}</Mal>
+    {L.klippt.some(Boolean) && <div className="takkar"><button type="button" onClick={tengja}>Tengja aftur</button></div>}
   </>
 }
 
@@ -72,6 +73,7 @@ export default function Uttaugakerfi({ ramma, rod }: { ramma: Rammi; /** Kaflarn
     return () => { clearInterval(id); m.removeEventListener('change', f) }
   }, [])
 
+  useEffect(() => { G.current.hle = skaer }, [skaer])
   const hefja = useCallback(() => { setSyn('strengir'); byrja(G.current); ra((n) => n + 1) }, [])
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
@@ -118,12 +120,11 @@ export default function Uttaugakerfi({ ramma, rod }: { ramma: Rammi; /** Kaflarn
       </div>
       {!ny && <Mal className="smatt">Þú getur líka haldið niðri tölutökkunum 1 til 7 eða ýtt beint á taugarnar.</Mal>}
     </>
-    : fasi === 'spil' ? <SpilSpjald G={G} />
+    : fasi === 'spil' ? <SpilSpjald G={G} ny={ny} tengja={() => { tengjaAllt(L); ra((n) => n + 1) }} />
     : <>
       <p className="talning">{VERK.length} verkefni á {sek(L.t)} sekúndum</p>
       <h2>Þú hélst í alla þræði</h2>
       <Mal>Í hverri úttaug eru símar margra hreyfitaugafrumna. Hver þeirra losar asetýlkólín við vöðvaþræðina og sendir aðeins skipun um samdrátt — vöðvinn slaknar þegar boðin hætta. <H b="Gr 34; Gu 83, 85" /></Mal>
-      <ul className="ut-yfirlit">{STRENGIR.map((s) => <li key={s.id} style={{ '--c': s.litur } as CSSProperties}><b>{s.n}</b> {s.hreyfir.charAt(0).toLowerCase() + s.hreyfir.slice(1)}</li>)}</ul>
       <div className="takkar">
         <button type="button" className="adal" onClick={hefja}>Aftur</button>
         <button type="button" onClick={() => setSyn('skaer')}>Skærin</button>
@@ -132,10 +133,11 @@ export default function Uttaugakerfi({ ramma, rod }: { ramma: Rammi; /** Kaflarn
         <button type="button" onClick={() => stokkva('/stod-vodvar/taug')}>Taugarnar í vöðvunum</button>
         <button type="button" onClick={() => stokkva('/heilinn/hreyfing')}>Hreyfing í heilanum</button>
       </div>
+      <ul className="ut-yfirlit">{STRENGIR.map((s) => <li key={s.id} style={{ '--c': s.litur } as CSSProperties}><b>{s.n}</b> {s.hreyfir.charAt(0).toLowerCase() + s.hreyfir.slice(1)}</li>)}</ul>
     </>}
   </>
 
-  return <div className="ut">
+  return <div className={skaer ? 'ut ut-skaer' : 'ut'}>
     <Leiksvid {...ramma} stadur="Úttaugakerfið" lykill={`utk-${syn}-${fasi}-${sidasta?.id ?? ''}`} blad={blad} nidri={<Takkar G={G} skaer={skaer} setSkaer={(f) => { setSyn(f ? 'skaer' : 'strengir'); ra((n) => n + 1) }} virkt />}>
       <Strigi horn={horn} hlidrun={0.12} ljomi={0.3} bakgrunnur="#100a18" min={6} max={40} simavidd={1.3} maela={false} lysing="Líkami með lituðum úttaugum frá mænunni út í vöðvana. Þegar haldið er í streng dregst vöðvinn saman.">
         <Suspense fallback={null}><Utsvid G={G} /></Suspense>

@@ -80,24 +80,25 @@ export interface Leikur {
   v: Limir; h: Limir; /** Búkurinn: hve mikið hann sígur fram. */ bak: number; hofud: number; upp: number
   kaffi: number; bolti: Bolti; ond: { heldur: boolean; t: number }
   ath: string | null; athT: number; /** Strengirnir sem ábendingin lýsir. */ kall: Id[]; atb: Atburdur[]; lokid: number[]; sidastHnei: number; roleg: boolean
-  skrefa: number; stad: number[]
+  skrefa: number; stad: number[]; /** Tíminn stendur í stað á meðan skærin eru uppi. */ hle: boolean; /** Hve lengi aðeins einn strengur af tveimur hefur verið togaður. */ einn: number
 }
 
 export function nyttLeikur(): Leikur {
   return { fasi: 'byrjun', i: 0, p: 0, t: 0, tVerk: 0, tilraunir: 0, tafir: 0, a: ID.map(() => 0), va: ID.map(() => 0), nidri: ID.map(() => 0), klippt: ID.map(() => false), klippStad: ID.map(() => 0.5),
-    v: { ...SLOK_V }, h: { ...SLOK_H }, bak: 8, hofud: 14, upp: 0, kaffi: 1, bolti: nyrBolti(), ond: { heldur: true, t: 0 }, ath: null, athT: 0, kall: [], atb: [], lokid: [], sidastHnei: SLOK_V.hne, roleg: false, skrefa: 0, stad: ID.map(() => 0) }
+    v: { ...SLOK_V }, h: { ...SLOK_H }, bak: 8, hofud: 14, upp: 0, kaffi: 1, bolti: nyrBolti(), ond: { heldur: true, t: 0 }, ath: null, athT: 0, kall: [], atb: [], lokid: [], sidastHnei: SLOK_V.hne, roleg: false, skrefa: 0, stad: ID.map(() => 0), hle: false, einn: 0 }
 }
 export function nyrBolti(): Bolti { return { x: BOLTI0[0], y: BOLTI0[1], z: BOLTI0[2], vx: 0, vy: 0, vz: 0, st: 'bida', t: 0, snuningur: 0 } }
 const lata = (L: Leikur, a: Atburdur) => { if (L.atb.length < 40) L.atb.push(a) }
 
-/** Byrjar leikinn upp á nýtt. */
-export function byrja(L: Leikur) { L.fasi = 'spil'; L.i = 0; L.p = 0; L.t = 0; L.tVerk = 0; L.tilraunir = 0; L.lokid = []; L.tafir = 0; verkUpphaf(L) }
-function verkUpphaf(L: Leikur) { L.p = 0; L.tVerk = 0; L.kaffi = 1; L.bolti = nyrBolti(); L.ond = { heldur: true, t: 0 }; L.ath = null; L.tafir = 0; L.stad = ID.map(() => 0) }
+/** Byrjar leikinn upp á nýtt, með allar taugar heilar svo hægt sé að leysa öll verkin. */
+export function byrja(L: Leikur) { L.fasi = 'spil'; L.i = 0; L.p = 0; L.t = 0; L.tVerk = 0; L.tilraunir = 0; L.lokid = []; L.tafir = 0; L.klippt.fill(false); verkUpphaf(L) }
+function verkUpphaf(L: Leikur) { L.p = 0; L.tVerk = 0; L.kaffi = 1; L.bolti = nyrBolti(); L.ond = { heldur: true, t: 0 }; L.ath = null; L.tafir = 0; L.einn = 0; L.stad = ID.map(() => 0) }
 export const verk = (L: Leikur) => VERK[Math.min(L.i, VERK.length - 1)]
 
 /** Einn fingur eða ein tala á takka heldur í streng (d = 1) eða sleppir honum (d = −1). */
 export function halda(L: Leikur, id: Id, d: 1 | -1) {
   const k = nr(id), fyrr = L.nidri[k]; L.nidri[k] = Math.max(0, fyrr + d)
+  if (d === 1 && fyrr === 0 && L.klippt[k] && L.fasi === 'spil') { L.ath = `${STRENGIR[k].n} er klippt, svo vöðvinn fær engin boð.`; L.athT = 4 }
   if (d === 1 && fyrr === 0 && !L.klippt[k]) {
     if (L.fasi === 'spil' && !verk(L).rett.includes(id)) { L.tilraunir++; const t = verk(L).rangt[id]; if (t) { L.ath = t; L.athT = 3.2 } }
   }
@@ -139,8 +140,15 @@ export function skref(L: Leikur, dt: number) {
   const fyrriTa = taZ(L.v.mx, L.v.hne); stadan(L); const vta = (taZ(L.v.mx, L.v.hne) - fyrriTa) / Math.max(dt, 1e-4)
     L.kall = L.fasi === 'spil' && L.tafir <= 0 && ((L.i === 0 && L.tVerk > 1.2) || L.tVerk > 12) ? verk(L).rett : []
   if (L.athT > 0) { L.athT -= dt; if (L.athT <= 0) L.ath = null }
-  if (L.fasi === 'spil') { L.t += dt; L.tVerk += dt }
+  if (L.fasi === 'spil' && !L.hle) { L.t += dt; L.tVerk += dt }
   const V = verk(L), live = L.fasi === 'spil'
+  // Tveggja strengja verk: segir hvað vantar þegar aðeins annar er togaður.
+  if (live && L.tafir <= 0 && V.rett.length > 1) {
+    const tog = V.rett.filter((id) => L.a[nr(id)] > 0.85)
+    L.einn = tog.length === 1 ? L.einn + dt : 0
+    if (L.einn > 0.7 && !L.ath) { L.ath = V.rangt[tog[0]] ?? null; L.athT = 2.5 }
+    if (V.id === 'bolli' && tog.length === 2 && L.kaffi < 0.3) { L.ath = 'Bollinn er tómur. Slepptu til að fylla hann.'; L.athT = 2.5 }
+  }
   // Kaffið
   if (V.id === 'bolli' || L.fasi !== 'spil') {
     const hl = halli(L.v)
