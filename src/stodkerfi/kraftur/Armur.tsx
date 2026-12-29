@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useLikanskra } from '../../svid/net'
@@ -81,7 +81,7 @@ const XV = -0.62, KVARDI = 0.035
 export const LITIR = { vodvi: '#ffc45a', lod: '#7cc4ff' }
 const cm = (x: number) => `${x.toFixed(1).replace('.', ',')} cm`
 
-export function Armur({ orvar = true }: { orvar?: boolean }) {
+export function Armur({ orvar = true, children }: { orvar?: boolean; children?: ReactNode }) {
   const { scene } = useLikanskra('./models/stod-armur.glb')
   const geo = useMemo(() => { const m: Record<string, THREE.BufferGeometry> = {}; scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) m[o.name] = (o as THREE.Mesh).geometry }); return m }, [scene])
   const E = useMemo(() => VODVAR.map(vodvaefni), []), bein = useMemo(() => vefjaefni({ a: '#e3d3b2', b: '#b89a70', tid: 8, hryf: 0.009, gljai: 0.18 }), [])
@@ -142,8 +142,7 @@ export function Armur({ orvar = true }: { orvar?: boolean }) {
         <group ref={merkiV}><Merki position={[0, 0, 0]} hlid={-40} flokkur="lina" texti="4,7 cm" breyta={(e) => { e.textContent = cm(armarVodva(AR.phi, AR.upp)) }} /></group>
         <group ref={merkiL}><Merki position={[0, 0.16, 0]} texti="31,0 cm" breyta={(e) => { e.textContent = cm(armurLods(AR.phi)) }} /></group>
       </group>
-      <Merki position={[-0.35, 1.45, 0.55]} hlid={46} flokkur="lina" texti="Tvíhöfði" />
-      <Merki position={[-0.25, 1.5, -0.55]} hlid={-46} flokkur="lina" texti="Þríhöfði" />
+      {children ?? <><Merki position={[-0.35, 1.45, 0.55]} hlid={46} flokkur="lina" texti="Tvíhöfði" /><Merki position={[-0.25, 1.5, -0.55]} hlid={-46} flokkur="lina" texti="Þríhöfði" /></>}
     </group>
   )
 }

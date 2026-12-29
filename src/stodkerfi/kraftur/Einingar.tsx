@@ -76,8 +76,8 @@ export function Einingar() {
         <Eintok n={P.length} geo={thradur} efni={mTh} f={(i, o) => { const f = HE.f[eig[i]]; o.position.set(P[i][0], P[i][1], f * 0.12); o.scale.set(1 + 0.03 * f, 1 + 0.03 * f, 1) }}
           lita={(i, c) => { const u = eig[i], f = HE.f[u]; lit(u, c).lerp(c1, mjuk(0, 0.7, f) * 0.85); if (HE.val >= 0) c.multiplyScalar(HE.val === u ? 1.5 : 0.35) }} />
       </group>
-      <Merki position={[-3.7, 3.35, 0]} texti="Litlar taugafrumur" /><Merki position={[-0.75, 3.7, 0]} texti="Stórar taugafrumur" />
-      <Merki position={[3.7, 1.95, 0.3]} texti="Þverskurður af vöðva" />
+      <Merki position={[-3.55, 1.75, 0]} texti="Litlar taugafrumur" /><Merki position={[SOMA[NE - 1].x + 0.3, SOMA[NE - 1].y + 0.1, 0]} hlid={40} flokkur="lina" texti="Stórar taugafrumur" />
+      <Merki position={[2.7, 1.95, 0.3]} texti="Þverskurður af vöðva" />
     </group>
   )
 }

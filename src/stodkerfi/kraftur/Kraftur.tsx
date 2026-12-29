@@ -12,9 +12,11 @@ import { kippa, Nemar, NLIT, nullSK, SK } from './Nemar'
 import { Treflar, TR } from './Treflar'
 import { useProfa, useSvarsena } from '../sameiginlegt/profa'
 import { SPURN } from '../spurn/kraftur'
+import { MJO, useKynning, type Hluti } from '../../liffaerin/Kynning'
+import { Merki } from '../../svid/Merki'
 import '../stod.css'
 
-type Ham = 'stong' | 'hradi' | 'einingar' | 'nemar' | 'gerdir'
+type Ham = 'heild' | 'stong' | 'hradi' | 'einingar' | 'nemar' | 'gerdir'
 const simi = matchMedia('(max-width: 760px)').matches
 const ARM: Horn = simi ? { fra: [-19, 0.9, 11.4], a: [0, -0.7, 1.5] } : { fra: [-13.6, 0.9, 7.7], a: [0, -0.75, 0.7] }
 const EIN: Horn = simi ? { fra: [0.2, 0.3, 22.5], a: [0.15, -0.1, 0] } : { fra: [0.6, 0.6, 15], a: [0.5, 0.2, 0] }
@@ -40,12 +42,23 @@ const GERDIR: Record<Exclude<Gerd, 'allar'>, { h: string; t: string; b: string }
   ],
 }
 
+const KYN: Hluti[] = [
+  { id: 'tvi', n: 'Tvíhöfði', la: 'Biceps brachii', x: 'Beygir olnbogann. Því þykkari sem vöðvinn er, því fleiri þræðir toga hlið við hlið. Hver fersentimetri af þverskurðinum getur togað með 3 til 4 kílóa krafti. Ef hann er ekkert notaður í margar vikur rýrnar hann.', b: 'Gu 80–82', p: [-0.35, 1.45, 0.55], hl: 90 },
+  { id: 'thri', n: 'Þríhöfði', la: 'Triceps brachii', x: 'Togar á móti og réttir úr olnboganum. Þegar vöðvarnir tveir toga jafn mikið stendur handleggurinn kyrr. Þannig stýrirðu hvar höndin stoppar.', b: 'Gu 81', p: [-0.25, 1.5, -0.55], hl: -90 },
+  { id: 'festa', n: 'Festan', x: 'Sin tvíhöfðans festist um 5 cm framan við olnbogann en höndin er margfalt lengra í burtu. Þess vegna þarf vöðvinn að toga margfalt fastar en lóðið er þungt.', b: 'Gu 81; Gr 731', p: [-0.35, 0.2, 0.42], hl: -90 },
+  { id: 'lod', n: 'Lóðið', x: 'Þyngdin togar á móti. Því þyngra sem lóðið er, því hægar styttist vöðvinn. Ef það verður of þungt fyrir hann lengist hann og lóðið sígur.', b: 'Gu 78–79', r: ['katz39'], p: [0.05, -1.75, 3.06], hl: -90 },
+]
+
 export default function Kraftur({ heim }: { heim: () => void }) {
-  const PS = useProfa<Ham>('stong', SPURN), { ham, setHam } = PS, [phi, setPhi] = useState(90), [lod, setLod] = useState(5), [upp, setUpp] = useState(false)
+  const PS = useProfa<Ham>('heild', SPURN), { ham, setHam } = PS, [phi, setPhi] = useState(90), [lod, setLod] = useState(5), [upp, setUpp] = useState(false)
   const [P, setP] = useState(0.5), [a, setA] = useState(1), [inn, setInn] = useState(false), [rep, setRep] = useState(0), [aftur, setAftur] = useState(false)
   const [drif, setDrif] = useState(0.12), [takt, setTakt] = useState(false), [teyg, setTeyg] = useState(0), [alfa, setAlfa] = useState(0), [gamma, setGamma] = useState(true), [gerd, setGerd] = useState<Gerd>('allar'), [hz, setHz] = useState(1)
+  const kynning = useKynning(KYN, { n: 'Hvað ræður því hve sterkur vöðvi er?', allt: 'Allur handleggurinn', texti: <>
+    <Mal>Þrennt skiptir mestu: hve þykkur vöðvinn er, hve marga þræði taugarnar virkja og hvar sinin festist á beinið. <H b="Gu 80–81" /></Mal>
+    <Mal>Heilinn virkjar aðeins eins marga þræði og þarf. Þess vegna geturðu bæði haldið laust á eggi og lyft þungri byrði með sömu vöðvum. <H b="Gu 80" /></Mal>
+  </> })
   useTif(ham === 'hradi' || ham === 'nemar' || ham === 'einingar' ? 120 : 0)
-  useEffect(() => { AR.sjalf = ham === 'hradi'; AR.bid = 0; if (ham === 'stong') AR.mPhi = phi; if (ham === 'einingar') nullHE(); if (ham === 'nemar') { nullSK(); setTeyg(0); setAlfa(0) } if (ham === 'gerdir') nullG3() }, [ham, PS.T])
+  useEffect(() => { AR.sjalf = ham === 'hradi'; AR.bid = 0; if (ham === 'stong') AR.mPhi = phi; if (ham === 'heild') { setPhi(90); setLod(5); setUpp(false); AR.mPhi = 90 } if (ham === 'einingar') nullHE(); if (ham === 'nemar') { nullSK(); setTeyg(0); setAlfa(0) } if (ham === 'gerdir') nullG3() }, [ham, PS.T])
   useEffect(() => { AR.mPhi = phi; AR.lod = lod; AR.upp = upp }, [phi, lod, upp])
   useEffect(() => { AR.P = P; AR.a = a }, [P, a])
   useEffect(() => { TR.m = (rep / 70) * (aftur ? 0.3 : 1) }, [rep, aftur])
@@ -81,15 +94,17 @@ export default function Kraftur({ heim }: { heim: () => void }) {
     ['Síga', 'Lóðið er þyngra en vöðvinn ræður við að lyfta. Hann lengist á meðan hann bremsar og þolir þá meira en í kyrrstöðu, um 15% í olnbogabeygjum.', '', ['katz39', 'chapman05']],
     ['Gefur eftir', 'Lóðið er of þungt til að bremsa. Handleggurinn réttist hratt.', '', ['katz39']],
   ]
+  const innval = <div className="valkostir i-rod"><button type="button" aria-pressed={!inn} onClick={() => setInn(false)}>Handleggurinn</button><button type="button" aria-pressed={inn} onClick={() => setInn(true)}>Harðsperrur</button></div>
   const hradiBlad = <>
-    <div className="valkostir i-rod"><button type="button" aria-pressed={!inn} onClick={() => setInn(false)}>Handleggurinn</button><button type="button" aria-pressed={inn} onClick={() => setInn(true)}>Harðsperrur</button></div>
     {!inn ? <><h2>{LYSING[stada][0]}</h2><Mal className="meginmal lagmark">{LYSING[stada][1]} <H b={LYSING[stada][2] || undefined} r={LYSING[stada][3]} /></Mal>
+      {innval}
       <LinaGraf x={[-0.4, 1]} y={[0, 1.25]} linur={[...(a < 1 ? [{ p: FERILL, litur: '#7d5a63', brot: true }] : []), { p: ferill, litur: '#ff9ac8' }]} nu={() => [AR.bid > 0 ? 0 : AR.v, P]} asar={['Hraði', 'Kraftur']} merki={[{ x: -0.24, t: 'Lengist' }, { x: 0, t: '0' }, { x: 0.45, t: 'Styttist' }]} lysing="Kraftur vöðva eftir hraða samdráttar" h={148} />
       <div className="styrkur"><label>Lóð: {Math.round(P * 100)}% af mesta krafti<input type="range" min={0.05} max={1.25} step={0.01} value={P} onChange={(x) => setP(+x.target.value)} /></label></div>
       <div className="styrkur"><label>Áreynsla: {Math.round(a * 100)}%<input type="range" min={0.2} max={1} step={0.01} value={a} onChange={(x) => setA(+x.target.value)} /></label></div>
       <Mal className="smatt">Vöðvinn nýtir orkuna mest við um 30% af mesta hraða. <H b="Gu 78" /></Mal></>
       : <><h2>{rep === 0 ? 'Heilir vöðvatreflar' : aftur ? 'Vöðvinn hefur aðlagast' : 'Z-línurnar rofna'}</h2>
         <Mal className="meginmal lagmark">{aftur ? <>Viku síðar veldur sama æfing miklu minni skemmdum. Ein skýringin er að sarkómerum fjölgi í þráðunum. <H r={['proske01']} /></> : <>Þegar vöðvi lengist undir miklu álagi geta sarkómerar ofteygst og rofnað. Eymslin koma daginn eftir. Það gerist miklu frekar þegar þú sígur en þegar þú lyftir. <H r={['proske01']} /></>}</Mal>
+        {innval}
         <div className="styrkur"><label>Sigið rólega með mestu þyngd: {rep} sinnum<input type="range" min={0} max={70} value={rep} onChange={(x) => setRep(+x.target.value)} /></label></div>
         <div className="valkostir i-rod"><button type="button" aria-pressed={!aftur} onClick={() => setAftur(false)}>Fyrsta skipti</button><button type="button" aria-pressed={aftur} onClick={() => setAftur(true)}>Viku síðar</button></div>
         <div className="maelar thett"><div><span style={{ color: '#ffb03a' }}>Raskaðar</span><b>{Math.round(TR.m * 13)}%</b></div><div><span style={{ color: '#ff7a4a' }}>Eyðilagðar</span><b>{Math.round(TR.m * 15)}%</b></div></div>
@@ -123,19 +138,20 @@ export default function Kraftur({ heim }: { heim: () => void }) {
     <ul className="lykill i-rod"><li><i style={{ background: NLIT.ia }} />Ia</li><li><i style={{ background: NLIT.ii }} />II</li><li><i style={{ background: NLIT.ib }} />Ib</li><li><i style={{ background: NLIT.alfa }} />α</li><li><i style={{ background: NLIT.gamma }} />γ</li></ul>
     <Mal className="smatt">Nýrri rannsóknir sýna að boð frá Golgi-nemum geta líka örvað vöðvann, til dæmis þegar þú stendur eða gengur. Hemjunin er því bara hluti af myndinni. <H r={['nichols18']} /></Mal>
   </>
+  const gerval = <div className="valkostir i-rod">{([['allar', 'Allar'], ['beina', 'Beinagrindar'], ['hjarta', 'Hjarta'], ['slettur', 'Sléttur']] as [Gerd, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={gerd === k} onClick={() => setGerd(k)}>{t}</button>)}</div>
   const gerBlad = <>
-    <div className="valkostir i-rod">{([['allar', 'Allar'], ['beina', 'Beinagrindar'], ['hjarta', 'Hjarta'], ['slettur', 'Sléttur']] as [Gerd, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={gerd === k} onClick={() => setGerd(k)}>{t}</button>)}</div>
     {gerd === 'allar' ? <><h2>{hz <= 2 ? 'Sama boð, þrjú svör' : hz < 12 ? 'Hjartað sleppir boðum' : 'Tveir halda, hjartað slær'}</h2><Mal className="meginmal lagmark">{hz <= 2 ? <>Beinagrindarvöðvinn kippist við og er strax búinn. Hjartað er þrefalt lengur. Slétti vöðvinn er varla byrjaður þegar hinir slaka. <H b="Gu 93, 104" /></> : <>Hjartavöðvinn tekur ekki við nýju boði á meðan sá fyrri stendur yfir. Hann slakar því alltaf á milli slaga, en hinir tveir festast í samdrætti. <H b="Gu 80, 103" /></>}</Mal></>
-      : <Mal sem="div" className=""><dl className="stadreyndir">{GERDIR[gerd].map((x) => <div key={x.h}><dt>{x.h}</dt><dd>{x.t} <H b={x.b} /></dd></div>)}</dl></Mal>}
+      : <><h2>{{ beina: 'Beinagrindarvöðvi', hjarta: 'Hjartavöðvi', slettur: 'Sléttur vöðvi' }[gerd]}</h2><Mal sem="div" className=""><dl className="stadreyndir">{GERDIR[gerd].map((x) => <div key={x.h}><dt>{x.h}</dt><dd>{x.t} <H b={x.b} /></dd></div>)}</dl></Mal></>}
+    {gerval}
     <div className="styrkur"><label>Boð: {hz} á sekúndu<input type="range" min={1} max={40} value={hz} onChange={(x) => setHz(+x.target.value)} /></label></div>
     {gerd === 'allar' && <Mal className="smatt">Rauntími. Hjartað og slétti vöðvinn eru ert með rafskauti hér, en í líkamanum stjórna þau sér að miklu leyti sjálf.</Mal>}
   </>
   return (
-    <Leiksvid titill="Kraftur" heim={heim} ham={PS.flipi} hamir={[['stong', 'Vogarstöngin'], ['hradi', 'Lyfta og síga'], ['einingar', 'Hreyfieiningar'], ['nemar', 'Nemar í vöðva og sin'], ['gerdir', 'Þrjár vöðvagerðir'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : ham} blad={PS.blad ?? { stong, hradi: hradiBlad, einingar: einBlad, nemar: nemBlad, gerdir: gerBlad }[ham]}
+    <Leiksvid titill="Kraftur" heim={heim} ham={PS.flipi} hamir={[['heild', 'Handleggurinn'], ['stong', 'Vogarstöngin'], ['hradi', 'Lyfta og síga'], ['einingar', 'Hreyfieiningar'], ['nemar', 'Nemar í vöðva og sin'], ['gerdir', 'Þrjár vöðvagerðir'], ['profa', 'Prófa mig']]} onHam={(x) => { kynning.nulla(); setHam(x) }} lykill={PS.profa ? 'profa' : ham === 'heild' ? kynning.lykill : ham} blad={PS.blad ?? { heild: kynning.blad, stong, hradi: hradiBlad, einingar: einBlad, nemar: nemBlad, gerdir: gerBlad }[ham]}
       nidri={ham === 'einingar' ? <Sagarit key="e" nafn="Kraftur vöðvans yfir tíma" bil={[-0.04, 1]} rodir={[{ saga: () => HE.saga, litur: '#ff9ac8' }]} linur={[{ v: 0, t: 'Slakur', litur: '#a98e8a' }]} eining={(x) => `${Math.round(x * 100)}%`} />
         : ham === 'nemar' ? <Sagarit key="n" nafn="Taugaboð frá Ia, II og Ib" bil={[-0.1, 3.8]} rodir={[{ saga: () => SK.saga[0], litur: NLIT.ia }, { saga: () => SK.saga[1], litur: NLIT.ii }, { saga: () => SK.saga[2], litur: NLIT.ib }]} linur={[{ v: 2.7, t: 'Ia: lengd, hraði', litur: NLIT.ia }, { v: 1.35, t: 'II: lengd', litur: NLIT.ii }, { v: 0, t: 'Ib: spenna', litur: NLIT.ib }]} eining={() => ''} />
           : ham === 'gerdir' ? <Sagarit key="g" nafn="Samdráttur vöðvagerðanna þriggja" bil={[-0.05, 1.05]} rodir={[...(gerd === 'allar' || gerd === 'beina' ? [{ saga: () => G3.sB, litur: '#ff9ac8' }] : []), ...(gerd === 'allar' || gerd === 'hjarta' ? [{ saga: () => G3.sH, litur: '#ffc45a' }] : []), ...(gerd === 'allar' || gerd === 'slettur' ? [{ saga: () => G3.sS, litur: '#8fd0ff' }] : [])]} linur={gerd === 'allar' ? [{ v: 0.95, t: 'Beinagrindar', litur: '#ff9ac8' }, { v: 0.5, t: 'Hjarta', litur: '#ffc45a' }, { v: 0.05, t: 'Sléttur', litur: '#8fd0ff' }] : []} eining={gerd === 'allar' ? () => '' : (x) => `${Math.round(Math.max(0, x) * 100)}%`} /> : undefined}>
-      {ham === 'stong' || (ham === 'hradi' && !inn) ? <Strigi key="a" horn={ARM} hlidrun={0.12} ljomi={0.3} lysing="Handleggur með vöðvum sem halda á lóði"><Suspense fallback={null}><Armur orvar={ham === 'stong'} /></Suspense></Strigi>
+      {ham === 'heild' || ham === 'stong' || (ham === 'hradi' && !inn) ? <Strigi key="a" horn={ARM} hlidrun={0.12} ljomi={0.3} lysing="Handleggur með vöðvum sem halda á lóði"><Suspense fallback={null}>{ham === 'heild' ? <Armur orvar={false}>{KYN.filter((x) => kynning.sest(x.id)).map((x) => <Merki key={x.id} position={x.p!} hlid={x.hl! * (MJO ? 0.5 : 1)} texti={x.n} flokkur={kynning.valid === x.id ? 'lina fremst' : 'lina'} onSmell={() => kynning.smella(x.id)} />)}</Armur> : <Armur orvar={ham === 'stong'} />}</Suspense></Strigi>
         : ham === 'hradi' ? <Strigi key="t" horn={TREFL} hlidrun={0.12} ljomi={0.3} lysing="Vöðvatreflar með Z-línum sem rofna"><Treflar /></Strigi>
           : ham === 'einingar' ? <Strigi key="e" horn={EIN} hlidrun={0.13} ljomi={0.35} lysing="Hreyfitaugafrumur í mænu og þverskurður af vöðva"><Einingar /></Strigi>
             : ham === 'nemar' ? <Strigi key="n" horn={NEM} hlidrun={0.13} ljomi={0.3} lysing="Vöðvaspóla, sin og taugabrautir í mænu"><Nemar /></Strigi>

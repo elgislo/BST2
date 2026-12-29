@@ -93,7 +93,7 @@ export function Nemar() {
       <mesh geometry={F.so} material={M.alfa} /><mesh geometry={F.gso} material={M.gamma} /><mesh geometry={F.mi} material={M.milli} />
       <Eintok n={96} geo={F.hn} efni={mp} f={(i, o) => { const a = i % 6, t = SK.pul[a][Math.floor(i / 6)]; if (t === undefined || t < 0) return false; kurf[a].getPoint(t, o.position); o.scale.setScalar(a === 4 || a === 1 ? 0.065 : 0.085) }} lita={(i, c) => c.set(LP[i % 6]).multiplyScalar(1.9)} />
       <group ref={gildi}><group><Merki position={[0, 0, 0]} hlid={-40} flokkur="lina" texti="Vöðvaspóla" /></group><group><Merki position={[0, 0, 0]} texti="Golgi-sinanemi" /></group></group>
-      <Merki position={[SOMA.x - 0.05, SOMA.y + 0.85, 0]} texti="Alfa-hreyfitaugafruma" /><Merki position={[GSOMA.x - 0.2, GSOMA.y + 0.1, 0]} hlid={-24} flokkur="lina" texti="Gamma" /><Merki position={[MILLI.x + 0.1, MILLI.y + 0.6, 0]} texti="Hemjandi millifruma" />
+      <Merki position={[SOMA.x - 0.05, SOMA.y + 0.85, 0]} texti="Alfa-hreyfitaugafruma" /><Merki position={[GSOMA.x - 0.2, GSOMA.y + 0.1, 0]} hlid={-24} flokkur="lina" texti="Gamma" /><Merki position={[MILLI.x + 0.2, MILLI.y + 0.05, 0]} hlid={40} flokkur="lina" texti="Hemjandi millifruma" />
     </group>
   )
 }
