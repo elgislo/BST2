@@ -26,9 +26,9 @@ const Stika = ({ n, v, l }: { n: string; v: number; l: string }) => <div classNa
 const FERILL = Array.from({ length: 61 }, (_, i) => [i / 10, togkraftur(i / 10)] as [number, number])
 const FINGUR: { id: Fingurmein; hn: string; n: string; t: React.ReactNode }[] = [
   { id: 'heil', hn: 'Heil sin', n: 'Ein sin, þrjú bönd', t: <>Réttisinin klofnar yfir hnúanum. Miðbandið réttir miðliðinn. Ytri böndin fara fram hjá honum og rétta ysta liðinn. <H b="TG 116; Gr 802" /></> },
-  { id: 'hamar', hn: 'Ytri böndin slitna', n: 'Hamarfingur', t: <>Bolti sem lendir á fingurgómnum getur slitið ytri böndin. Fingurgómurinn lafir þá og réttist ekki nema þú ýtir honum upp með hinni hendinni. <H b="TG 117" /></> },
-  { id: 'hnapp', hn: 'Miðbandið slitnar', n: 'Hnappagatsfingur', t: <>Skurður eða bruni ofan á fingrinum getur slitið miðbandið. Ytri böndin renna niður fyrir liðinn og toga hann þá í beygju í stað þess að rétta hann. <H b="TG 117" /></> },
-  { id: 'svanur', hn: 'Beygisinin slitnar', n: 'Svanshálsfingur', t: <>Í iktsýki getur djúpa beygisinin slitnað. Þá ofréttist miðliðurinn og ysti liðurinn beygist. <H b="TG 117" /></> },
+  { id: 'hamar', hn: 'Hvað ef ytri böndin slitna?', n: 'Hamarfingur', t: <>Bolti sem lendir á fingurgómnum getur slitið ytri böndin. Fingurgómurinn lafir þá og réttist ekki nema þú ýtir honum upp með hinni hendinni. <H b="TG 117" /></> },
+  { id: 'hnapp', hn: 'Hvað ef miðbandið slitnar?', n: 'Hnappagatsfingur', t: <>Skurður eða bruni ofan á fingrinum getur slitið miðbandið. Ytri böndin renna niður fyrir liðinn og toga hann þá í beygju í stað þess að rétta hann. <H b="TG 117" /></> },
+  { id: 'svanur', hn: 'Hvað ef beygisinin slitnar?', n: 'Svanshálsfingur', t: <>Í iktsýki getur djúpa beygisinin slitnað. Þá ofréttist miðliðurinn og ysti liðurinn beygist. <H b="TG 117" /></> },
 ]
 
 /** Staðirnir eru í hnitum Bylgjur. */
@@ -57,6 +57,7 @@ export default function Sinar({ heim }: { heim: () => void }) {
   })
   const h = HRADAR[hr], F = FINGUR[fi], M = MEIN[me]
   const bygging = <>
+    <Mal className="smatt">Vöðvinn hreyfir ekkert fyrr en togið nær í beinið. Togaðu í sinina og sjáðu hvað gerist á leiðinni. <H b="TG 12" /></Mal>
     <h2>{e < 0.4 ? 'Þræðirnir liggja í bylgjum' : e < SLETT ? 'Bylgjurnar réttast' : 'Nú berst togið í beinið'}</h2>
     <Mal className="meginmal lagmark">{e < 0.4 ? <>Sin er knippi af kollageni sem tengir vöðva við bein. Þræðirnir liggja allir í sömu átt og vöðvinn togar. <H b="TG 4" /></>
       : e < SLETT ? <>Fyrst fer togið í að slétta úr bylgjunum. Sinin gefur því aðeins eftir í byrjun og dregur úr rykknum. <H b="TG 12" r={['hansen01', 'franchi07']} /></>
@@ -66,6 +67,7 @@ export default function Sinar({ heim }: { heim: () => void }) {
     <Mal className="smatt">Bylgjurnar eru stækkaðar. Í rottusinum hverfa þær áður en sinin hefur lengst um 3%. <H r={['hansen01']} /></Mal>
   </>
   const gormur = <>
+    <Mal className="smatt">Hvert skref kostar vöðvana vinnu. Hér sérðu hvernig sinin sparar þeim hluta af henni.</Mal>
     <h2>Hásinin er gormur</h2>
     <Mal className="meginmal lagmark">Þegar þú stígur í fótinn teygist á hásininni og hún geymir orku. Þegar þú spyrnir skreppur hún saman og skilar nær allri orkunni. Vöðvinn þarf þá að vinna minna. <H r={['kharazi21', 'lai14']} /></Mal>
     <div className="valkostir i-rod">{(Object.keys(HRADAR) as Hradi[]).map((k) => <button key={k} type="button" aria-pressed={hr === k} onClick={() => setHr(k)}>{HRADAR[k].n}</button>)}<button type="button" aria-pressed={haegt} onClick={() => setHaegt(!haegt)}>Hægt</button></div>
@@ -75,17 +77,19 @@ export default function Sinar({ heim }: { heim: () => void }) {
   </>
   const nuna = slokkt ? -52 : ulnl
   const gripblad = <>
+    <Mal className="smatt">Þú kreppir hnefann með vöðvum í framhandleggnum. Hér sérðu af hverju staða úlnliðsins ræður svo miklu um gripið. <H b="TG 104, 118" /></Mal>
     <h2>{slokkt ? 'Úlnliðurinn bognar með' : ulnl < -8 ? 'Boginn úlnliður, veikt grip' : 'Aflið kemur úr framhandleggnum'}</h2>
-    <Mal className="meginmal lagmark">{slokkt ? <>Sinarnar sem kreppa fingurna fara líka yfir úlnliðinn. Ef enginn heldur á móti beygja þær hann um leið og gripið tapar afli. <H b="TG 30, 104" /></>
+    <Mal className="meginmal lagmark">{slokkt ? <>Sinarnar sem kreppa fingurna fara líka yfir úlnliðinn. Ef enginn heldur á móti beygja þær hann um leið og gripið tapar afli. Þetta gerist þegar geislataugin skaddast. Þá lafir höndin. <H b="TG 30, 104, 125" /></>
       : ulnl < -8 ? <>Með úlnliðinn boginn um 30° mældist gripið 13,9 kg. Þegar hann var reistur um 45° mældist það 27,9 kg. <H r={['bhardwaj11']} /></>
         : <>Vöðvarnir sem kreppa fingurna eru uppi í framhandlegg og toga í langar sinar. Um leið og þú grípur halda aðrir vöðvar úlnliðnum reistum. <H b="TG 104, 118" /></>}</Mal>
-    <div className="takkar"><button type="button" className="adal" onClick={() => setKreppa(!kreppa)}>{kreppa ? 'Sleppa' : 'Kreppa hnefann'}</button><button type="button" aria-pressed={slokkt} onClick={() => { setSlokkt(!slokkt); if (!slokkt) setKreppa(true) }}>Slökkva á úlnliðsréttunum</button></div>
+    <div className="takkar"><button type="button" className="adal" onClick={() => setKreppa(!kreppa)}>{kreppa ? 'Sleppa' : 'Kreppa hnefann'}</button><button type="button" aria-pressed={slokkt} onClick={() => { setSlokkt(!slokkt); if (!slokkt) setKreppa(true) }}>{slokkt ? 'Kveikja aftur á úlnliðsréttunum' : 'Hvað ef úlnliðsréttarnir lamast?'}</button></div>
     <div className="styrkur"><label>Úlnliður<input type="range" min={-45} max={45} value={ulnl} disabled={slokkt} onChange={(x) => setUlnl(+x.target.value)} /></label></div>
     <Stika n="Gripstyrkur" v={kreppa ? Math.max(0.12, grip(nuna) / 30) : 0} l="#ffb14a" />
     <Mal className="smatt">Því fastar sem þú grípur, þeim mun meira vinna úlnliðsréttarnir. <H b="TG 118" /></Mal>
     <Mal className="smatt"><a href="#/stod-lidir">Togaðu í beygisin inni í slíðrinu</a> eða sjáðu <a href="#/sjukdomar/karpal">hvað gerist þegar þrengir að í úlnliðnum</a>.</Mal>
   </>
   const retti = <>
+    <Mal className="smatt">Ein sin réttir tvo liði í fingrinum. Slíttu hana á ólíkum stöðum og sjáðu hvaða liður bregst. <H b="TG 116–117" /></Mal>
     <h2>{F.n}</h2>
     <Mal className="meginmal lagmark">{F.t}</Mal>
     <div className="valkostir i-rod">{FINGUR.map((x, j) => <button key={x.id} type="button" aria-pressed={fi === j} onClick={() => setFi(j)}>{x.hn}</button>)}</div>
@@ -93,6 +97,7 @@ export default function Sinar({ heim }: { heim: () => void }) {
     <Mal className="smatt">{fi === 0 ? <>Litlir vöðvar í hendinni toga líka í ytri böndin. Þess vegna geturðu beygt hnúann og haldið fingrinum beinum um leið, til dæmis þegar þú skrifar. <H b="Gr 804; TG 116" /></> : <>Reyndu að rétta fingurinn með sleðanum og sjáðu hvaða liður verður eftir.</>}</Mal>
   </>
   const mein = <>
+    <Mal className="smatt">Sinar slitna, bólgna og þrengjast. Prófaðu hverja fyrst heila og sjáðu svo hvað þú getur ekki lengur gert.</Mal>
     <h2>{sjuk ? M.ns : M.n}</h2>
     <Mal className="meginmal lagmark">{sjuk ? M.ts : M.t}</Mal>
     <div className="takkar"><button type="button" className="adal" onClick={() => setSjuk(!sjuk)}>{M.hnappur[sjuk ? 1 : 0]}</button></div>

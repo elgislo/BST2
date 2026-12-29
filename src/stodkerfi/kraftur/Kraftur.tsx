@@ -77,6 +77,7 @@ export default function Kraftur({ heim }: { heim: () => void }) {
   const F = togkraftur(phi, lod, upp), rV = armarVodva(phi, upp), rL = armurLods(phi)
 
   const stong = <>
+    <Mal className="smatt">Sinin festist miklu nær olnboganum en lóðið. Breyttu horninu og þyngdinni og sjáðu hve fast vöðvinn þarf að toga. <H b="Gu 81" /></Mal>
     <h2>{upp ? 'Þríhöfðinn réttir' : phi < 40 ? 'Næstum útréttur' : phi > 115 ? 'Kreppt að öxl' : 'Stuttur armur, mikið tog'}</h2>
     <Mal className="meginmal lagmark">{upp ? <>Nú togar trissan höndina upp og þríhöfðinn þarf að halda á móti. Vöðvar geta bara togað, aldrei ýtt. Þess vegna vinna þeir í pörum. <H b="190; Gu 81" /></>
       : phi < 40 ? <>Lóðið hangir nærri beint undir olnboganum. Þá þarf lítið til að halda því, en vöðvinn togar líka næstum eftir beininu og lyftir illa. <H b="Gu 81" /></>
@@ -96,6 +97,7 @@ export default function Kraftur({ heim }: { heim: () => void }) {
   ]
   const innval = <div className="valkostir i-rod"><button type="button" aria-pressed={!inn} onClick={() => setInn(false)}>Handleggurinn</button><button type="button" aria-pressed={inn} onClick={() => setInn(true)}>Harðsperrur</button></div>
   const hradiBlad = <>
+    <Mal className="smatt">Vöðvi getur lyft, haldið á móti eða látið síga. Hér sérðu hvað ræður því og hvers vegna harðsperrur koma helst af því að síga.</Mal>
     {!inn ? <><h2>{LYSING[stada][0]}</h2><Mal className="meginmal lagmark">{LYSING[stada][1]} <H b={LYSING[stada][2] || undefined} r={LYSING[stada][3]} /></Mal>
       {innval}
       <LinaGraf x={[-0.4, 1]} y={[0, 1.25]} linur={[...(a < 1 ? [{ p: FERILL, litur: '#7d5a63', brot: true }] : []), { p: ferill, litur: '#ff9ac8' }]} nu={() => [AR.bid > 0 ? 0 : AR.v, P]} asar={['Hraði', 'Kraftur']} merki={[{ x: -0.24, t: 'Lengist' }, { x: 0, t: '0' }, { x: 0.45, t: 'Styttist' }]} lysing="Kraftur vöðva eftir hraða samdráttar" h={148} />
@@ -112,6 +114,7 @@ export default function Kraftur({ heim }: { heim: () => void }) {
   </>
   const nv = virkar(HE.d), v = HE.val
   const einBlad = <>
+    <Mal className="smatt">Sömu vöðvar geta haldið á eggi og lyft þungu. Breyttu kraftinum og sjáðu hvernig mænan skammtar hann. <H b="Gu 80" /></Mal>
     <h2>{v >= 0 ? `Eining með ${STAERD[v]} þræði` : takt ? 'Allar í takt' : nv < 7 ? 'Litlu einingarnar byrja' : nv < STAERD.length ? 'Stærri bætast við' : 'Allar með'}</h2>
     <Mal className="meginmal lagmark">{v >= 0 ? <>Ein taugafruma og allir þræðirnir sem hún stjórnar heita hreyfieining. Þræðirnir liggja dreifðir innan um aðra. <H b="Gu 80" /></>
       : takt ? <>Ef allar einingar kipptust við í einu myndi höndin titra. Mænan dreifir boðunum svo ein tekur við af annarri. <H b="Gu 80" /></>
@@ -120,11 +123,12 @@ export default function Kraftur({ heim }: { heim: () => void }) {
     <div className="styrkur"><label>Kraftur sem þarf: {Math.round(drif * 100)}%<input type="range" min={0} max={1} step={0.01} value={drif} onChange={(x) => setDrif(+x.target.value)} /></label></div>
     <div className="valkostir i-rod">{BYRDI.map(([k, t]) => <button key={t} type="button" aria-pressed={Math.abs(drif - k) < 0.005} onClick={() => setDrif(k)}>{t}</button>)}</div>
     <div className="maelar thett"><div><span>Virkar einingar</span><b>{nv} af {STAERD.length}</b></div><div><span>Þræðir með</span><b>{STAERD.slice(0, nv).reduce((s, x) => s + x, 0)} af 331</b></div></div>
-    <div className="valkostir i-rod"><button type="button" aria-pressed={takt} onClick={() => setTakt(!takt)}>Láta allar slá í takt</button></div>
+    <div className="valkostir i-rod"><button type="button" aria-pressed={takt} onClick={() => setTakt(!takt)}>{takt ? 'Dreifa boðunum aftur' : 'Hvað ef allar slá í takt?'}</button></div>
     <Mal className="smatt">Smelltu á taugafrumu til að sjá þræðina hennar. Raunverulegur vöðvi hefur miklu fleiri einingar. Í barkakýli eru 2 eða 3 þræðir í hverri en nokkur hundruð í sólavöðva. Sýnt hægt. <H b="Gu 80" /></Mal>
   </>
   const thogn = SK.alfa > 0.25 && !SK.gamma && SK.hz[0] < 3
   const nemBlad = <>
+    <Mal className="smatt">Mænan þarf að vita hve langur og spenntur vöðvinn er til að geta stýrt honum. Tveir nemar segja henni það. <H b="Gu 657" /></Mal>
     <h2>{SK.refl > 0.15 ? 'Teygjuviðbragð' : thogn ? 'Spólan þagnar' : SK.hemja > 0.28 ? 'Sinin hemur' : SK.alfa > 0.25 ? 'Báðar taugar með' : SK.teyg > 0.25 ? 'Vöðvinn er teygður' : 'Tveir nemar'}</h2>
     <Mal className="meginmal lagmark">{SK.refl > 0.15 ? <>Snöggur kippur ærir Ia-taugina. Hún tengist hreyfitaugafrumunni beint, svo vöðvinn togar strax á móti. <H b="Gu 658" /></>
       : thogn ? <>Þegar γ vantar slaknar á vöðvaspólunni um leið og vöðvinn styttist. Mænan fréttir þá ekkert af lengdinni. <H b="Gu 659" /></>
@@ -134,12 +138,13 @@ export default function Kraftur({ heim }: { heim: () => void }) {
               : <>Vöðvaspólan mælir lengd vöðvans og hve hratt hún breytist. Golgi-neminn í sininni mælir spennuna. <H b="Gu 657, 661" /></>}</Mal>
     <div className="styrkur"><label>Teygja á vöðvanum<input type="range" min={0} max={1} step={0.01} value={teyg} onChange={(x) => setTeyg(+x.target.value)} /></label></div>
     <div className="styrkur"><label>Spenna vöðvann<input type="range" min={0} max={1} step={0.01} value={alfa} onChange={(x) => setAlfa(+x.target.value)} /></label></div>
-    <div className="takkar"><button type="button" className="adal" onClick={kippa}>Kippa snöggt í</button><button type="button" aria-pressed={!gamma} onClick={() => setGamma(!gamma)}>{gamma ? 'Taka γ úr sambandi' : 'Tengja γ aftur'}</button></div>
+    <div className="takkar"><button type="button" className="adal" onClick={kippa}>Kippa snöggt í</button><button type="button" aria-pressed={!gamma} onClick={() => { setGamma(!gamma); if (gamma) setAlfa(Math.max(alfa, 0.7)) }}>{gamma ? 'Hvað ef γ-taugin þagnar?' : 'Tengja γ aftur'}</button></div>
     <ul className="lykill i-rod"><li><i style={{ background: NLIT.ia }} />Ia</li><li><i style={{ background: NLIT.ii }} />II</li><li><i style={{ background: NLIT.ib }} />Ib</li><li><i style={{ background: NLIT.alfa }} />α</li><li><i style={{ background: NLIT.gamma }} />γ</li></ul>
     <Mal className="smatt">Nýrri rannsóknir sýna að boð frá Golgi-nemum geta líka örvað vöðvann, til dæmis þegar þú stendur eða gengur. Hemjunin er því bara hluti af myndinni. <H r={['nichols18']} /></Mal>
   </>
   const gerval = <div className="valkostir i-rod">{([['allar', 'Allar'], ['beina', 'Beinagrindar'], ['hjarta', 'Hjarta'], ['slettur', 'Sléttur']] as [Gerd, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={gerd === k} onClick={() => setGerd(k)}>{t}</button>)}</div>
   const gerBlad = <>
+    <Mal className="smatt">Allir vöðvar toga, en ekki eins. Hjartað má aldrei festast í samdrætti og sléttur vöðvi þarf að geta haldið spennu lengi. Hér sérðu hvað er ólíkt í þeim. <H b="Gu 93, 103" /></Mal>
     {gerd === 'allar' ? <><h2>{hz <= 2 ? 'Sama boð, þrjú svör' : hz < 12 ? 'Hjartað sleppir boðum' : 'Tveir halda, hjartað slær'}</h2><Mal className="meginmal lagmark">{hz <= 2 ? <>Beinagrindarvöðvinn kippist við og er strax búinn. Hjartað er þrefalt lengur. Slétti vöðvinn er varla byrjaður þegar hinir slaka. <H b="Gu 93, 104" /></> : <>Hjartavöðvinn tekur ekki við nýju boði á meðan sá fyrri stendur yfir. Hann slakar því alltaf á milli slaga, en hinir tveir festast í samdrætti. <H b="Gu 80, 103" /></>}</Mal></>
       : <><h2>{{ beina: 'Beinagrindarvöðvi', hjarta: 'Hjartavöðvi', slettur: 'Sléttur vöðvi' }[gerd]}</h2><Mal sem="div" className=""><dl className="stadreyndir">{GERDIR[gerd].map((x) => <div key={x.h}><dt>{x.h}</dt><dd>{x.t} <H b={x.b} /></dd></div>)}</dl></Mal></>}
     {gerval}

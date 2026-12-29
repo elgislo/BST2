@@ -84,6 +84,7 @@ export default function Orka({ heim }: { heim: () => void }) {
 
   const h = hlutar(HL), tomt = HL.gk <= 0.011, dett = HL.gangur && HL.t > 6 && HL.v < Math.min(7.5, HL.vm) * 0.93, mest = HL.p > HL.g && HL.p > HL.a ? 0 : HL.g > HL.a ? 1 : 2
   const hlaupBlad = <>
+    <Mal className="smatt">Hvaðan orkan kemur fer eftir því hve hratt og lengi þú hleypur. Prófaðu ólíkar vegalengdir og fylgstu með birgðunum. <H b="Gu 1033" /></Mal>
     <h2>{HL.buinn ? `Í mark á ${klukka(HL.t)}` : !HL.gangur ? 'Hvernig dreifir þú kröftunum?' : tomt ? 'Veggurinn' : dett ? 'Vöðvinn heldur ekki hraðanum' : ['Kreatínfosfat gefur sprettinn', 'Sykur án súrefnis', 'Súrefnið ber þig'][mest]}</h2>
     <Mal className="meginmal lagmark">{HL.buinn ? <>{h[0] > 0.4 ? 'Mest af orkunni kom úr kreatínfosfati.' : h[1] > 0.4 ? 'Mest af orkunni kom úr sykri án súrefnis.' : h[2] > 0.9 ? 'Næstum öll orkan kom frá hvatberunum.' : 'Leiðirnar þrjár unnu saman.'} Hraðari byrjun er ekki alltaf hraðara hlaup. Breyttu hraðanum á leiðinni og reyndu að bæta þig.</>
       : !HL.gangur ? <>Vöðvinn á ATP í um 3 sekúndur. Eftir það þarf hann að búa það til jafnóðum og á þrjár leiðir til þess. <H b="Gu 1032, 1033" /></>
@@ -103,6 +104,7 @@ export default function Orka({ heim }: { heim: () => void }) {
   const kr = TH.vinna ? TH.k : 1
   const gerRofi = <div className="valkostir i-rod"><button type="button" aria-pressed={syn === 'tveir'} onClick={() => setSyn('tveir')}>Tveir þræðir</button><button type="button" aria-pressed={syn === 'folk'} onClick={() => setSyn('folk')}>Íþróttafólk</button></div>
   const gerBlad = <>
+    <Mal className="smatt">Sumir vöðvaþræðir eru gerðir fyrir snögg átök og aðrir til að endast. Blandan ræður því í hverju vöðvinn er góður. <H b="Gu 1036" /></Mal>
     {syn === 'tveir' ? <><h2>{!vinna ? 'Rauður og þunnur, ljós og sver' : kr > 0.7 || TH.t < 9 ? 'Sá sveri togar fastar' : kr > 0.2 ? 'Sá sveri er að þreytast' : 'Sá þunni heldur áfram'}</h2>
       <Mal className="meginmal lagmark">{!vinna ? <>Hægi þráðurinn er fullur af hvatberum og rauðu mýóglóbíni sem flytur súrefni. Sá hraði er um tvöfalt sverari og byggir á glýkógeni og kreatínfosfati. <H b="Gu 1036" /></>
         : kr > 0.7 || TH.t < 9 ? <>Hraðir þræðir geta skilað um tvöföldu afli hægra þráða, en bara í stutta stund. <H b="Gu 1036" /></> : <>Hröðu þræðirnir endast í nokkrar sekúndur upp í um mínútu. Þeir hægu geta unnið í margar mínútur eða klukkutíma. <H b="Gu 1036" /></>}</Mal>{gerRofi}
@@ -119,6 +121,7 @@ export default function Orka({ heim }: { heim: () => void }) {
   const M = MATUR[mat], bensin = Math.max(0, 1 - lmin / M.m)
   const thrRofi = <div className="valkostir i-rod">{([['sprettur', 'Eftir sprett'], ['lang', 'Langt hlaup'], ['halda', 'Kreista og halda']] as [Thr, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={thr === k} onClick={() => setThr(k)}>{t}</button>)}</div>
   const thrBlad = <>
+    <Mal className="smatt">Vöðvinn þreytist ekki alltaf af sömu ástæðu. Hér eru þrjú dæmi og hvað vantar í hverju þeirra.</Mal>
     {thr === 'sprettur' ? <><h2>{min < 0.5 ? 'Sprettinum var að ljúka' : min < 3 ? 'Krafturinn kemur aftur' : 'Enn þá súrt en kraftmikið'}</h2>
       <Mal className="meginmal lagmark">{min < 0.5 ? <>Eftir 30 sekúndur á fullu er aðeins fimmtungur eftir af kreatínfosfatinu. Fosfatið sem losnaði safnast upp við treflana og veikir takið. <H r={['bogdanis95', 'westerblad02']} /></>
         : <>Krafturinn fylgir kreatínfosfatinu upp aftur. Sýrustigið breytist varla á sama tíma, svo mjólkursýran ein skýrir ekki þreytuna. <H r={['bogdanis95']} /></>}</Mal>{thrRofi}
@@ -141,6 +144,7 @@ export default function Orka({ heim }: { heim: () => void }) {
   </>
   const voxRofi = <div className="valkostir i-rod">{([['thjalfun', 'Lyfta lóðum'], ['gifs', 'Fótur í gifsi'], ['taug', 'Taugin slitin']] as [Saga, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={saga === k} onClick={() => setSaga(k)}>{t}</button>)}</div>
   const voxBlad = <>
+    <Mal className="smatt">Vöðvinn er alltaf að endurnýja sig og fer eftir því hvernig hann er notaður. Hér sérðu hvað gerist við mikið álag, ekkert álag og þegar engin taugaboð koma. <H b="Gu 81–82" /></Mal>
     {saga === 'thjalfun' ? <><h2>{vik === 0 ? 'Fyrir fyrstu æfingu' : vik < 7 ? 'Þræðirnir gildna' : 'Nú hægir á'}</h2>
       <Mal className="meginmal lagmark">{vik < 7 ? <>Vöðvinn stækkar af því að hver þráður gildnar og fær fleiri trefla. Þráðunum sjálfum fjölgar sjaldan. <H b="Gu 81, 82, 1036" /></> : <>Eftir 6 til 8 vikur er styrkurinn um 30% meiri og bætist hægt við eftir það. <H b="Gu 1035" /></>}</Mal>{voxRofi}
       <LinaGraf x={[0, 12]} y={[0, 36]} linur={[{ p: ferill(styrkur, 0, 12), litur: '#ff9ac8' }, { p: ferill(stofn, 0, 12), litur: '#7fe0b0' }]} nu={() => [vik, styrkur(vik)]} asar={['Vikur', 'Aukning í %']} merki={[{ x: 0, t: '0' }, { x: 4, t: '4' }, { x: 8, t: '8' }]} lysing="Styrkur og stofnfrumur eftir vikum í þjálfun" h={146} onDrag={(x) => setVik(+x.toFixed(1))} />

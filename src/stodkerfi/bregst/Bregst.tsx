@@ -100,6 +100,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
   const beRofi = <div className="valkostir i-rod">{([['thynning', 'Beinþynning'], ['krom', 'Beinkröm'], ['stokk', 'Stökk bein']] as [Beinham, string][]).map(([k, n]) => <button key={k} type="button" aria-pressed={be === k} onClick={() => setBe(k)}>{n}</button>)}</div>
   const vdRofi = <div className="valkostir i-rod">{([['dys', 'Vöðvarýrnun'], ['slen', 'Vöðvaslensfár']] as [Vodvaham, string][]).map(([k, n]) => <button key={k} type="button" aria-pressed={vd === k} onClick={() => setVd(k)}>{n}</button>)}</div>
   const thynning = <>
+    <Mal className="smatt">Beinið gisnar hægt og enginn finnur fyrir því fyrr en það brotnar. Dragðu aldurinn og reyndu svo á hrygginn. <H b="Ro 768–770" /></Mal>
     <h2>{BT.brot ? (BT.brot === 1 ? 'Liðbolur féll saman' : `${BT.brot} liðbolir hafa fallið saman`) : m0 > 0.93 ? 'Þétt og samtengt' : m0 > 0.72 ? 'Bjálkarnir þynnast' : 'Tengslin eru slitin'}</h2>
     <Mal className="meginmal lagmark">{BT.brot ? <>Liðbolurinn fleygast að framan, bakið bognar og hæðin minnkar. Oft er þetta það fyrsta sem segir til um sjúkdóminn. <H b="Ro 768–770" /></>
       : m0 > 0.93 ? <>Mestur er beinmassinn á fyrstu fullorðinsárum. Eftir það brjóta beinbrjótar örlítið meira niður en beinmyndunarfrumur ná að byggja. <H b="Ro 768" /></>
@@ -113,6 +114,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
   </>
   const kromRofi = <div className="valkostir i-rod"><button type="button" aria-pressed={barn} onClick={() => setBarn(true)}>Barn: beinkröm</button><button type="button" aria-pressed={!barn} onClick={() => setBarn(false)}>Fullorðinn: beinmeyra</button></div>
   const krom = <>
+    <Mal className="smatt">Bein harðna aðeins ef nóg er af kalki, og til þess þarf D-vítamín. Taktu það burt og sjáðu af hverju börn og fullorðnir fara ólíkt út úr því. <H b="Ro 299–301" /></Mal>
     <h2>{KR.s < 0.08 ? 'Beinið harðnar jafnóðum' : barn ? (KR.s < 0.5 ? 'Vaxtarplöturnar þykkna' : 'Fæturnir svigna') : KR.s < 0.5 ? 'Nýja beinið harðnar ekki' : 'Sprungur í veiku beini'}</h2>
     <Mal className="meginmal lagmark">{KR.s < 0.08 ? <>Beinmyndunarfrumur leggja fyrst niður mjúkan grunn úr kollageni. Svo setjast kalsíum og fosfat í hann. D-vítamín sér til þess að nóg frásogist úr fæðunni. <H b="Ro 299–301; Gu 968" /></>
       : barn ? <>Brjóskið í vaxtarplötunni nær ekki að kalkast. Það hleðst upp og beinendarnir breikka. Mjúk beinin bogna svo undan þunganum þegar barnið gengur. <H b="Ro 300–301" /></>
@@ -129,6 +131,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
   }
   const kolRofi = <div className="valkostir i-rod">{([['heilt', 'Heilbrigt'], ['minna', 'Of lítið'], ['gallad', 'Gallaðar keðjur']] as [Kollagen, string][]).map(([k, n]) => <button key={k} type="button" aria-pressed={kg === k} onClick={() => setKg(k)}>{n}</button>)}</div>
   const stokk = <>
+    <Mal className="smatt">Hér er nóg kalk en kollagenið er gallað. Það er meðfætt og beinin brotna við lítið högg. Slepptu lóðinu á beinin þrjú og berðu saman. <H b="Ro 767" /></Mal>
     <h2>{OI.brotid ? 'Beinið hrökk í sundur' : KOL[kg][0]}</h2>
     <Mal className="meginmal lagmark">{KOL[kg][1]} <H b={KOL[kg][2]} /></Mal>{beRofi}{kolRofi}
     <div className="styrkur"><label>Fallhæð<input type="range" min={5} max={100} value={haed} onChange={(e) => setHaed(+e.target.value)} /></label></div>
@@ -141,6 +144,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
   const X = GIGT[gi]
   const giRofi = <div className="valkostir i-rod">{(Object.keys(GIGT) as Gerd[]).map((k) => <button key={k} type="button" aria-pressed={gi === k} onClick={() => setGi(k)}>{GIGT[k].n}</button>)}</div>
   const lidir = <>
+    <Mal className="smatt">Læknir getur oft séð á því hvaða liðir eru sárir um hvaða gigt er að ræða. Berðu saman hvar hver þeirra byrjar.</Mal>
     <h2>{gi === 'slit' ? 'Ystu liðirnir og þumalrótin' : gi === 'ikt' ? 'Hnúarnir, báðum megin' : 'Stóra táin fyrst'}</h2>
     <Mal className="meginmal lagmark">{gi === 'slit' ? <>Beinnabbar mynda harða hnúta við ystu fingurliðina, sem kallast Heberdenshnútar. Hnúarnir sleppa yfirleitt. Annars leggst slitgigt á hné, mjaðmir og hrygg. <H b="Ro 783" /></>
       : gi === 'ikt' ? <>Bólgan er samhverf og leggst á hnúa, miðliði fingra og úlnlið. Ystu liðirnir sleppa oftast. Þegar liðböndin gefa sig hallast fingurnir út að litla fingri. <H b="Ro 785" /></>
@@ -152,6 +156,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
 
   const dysRofi = <div className="valkostir i-rod">{DYS.map(([k, n]) => <button key={k} type="button" aria-pressed={dy === k} onClick={() => setDy(k)}>{n}</button>)}</div>
   const dys = <>
+    <Mal className="smatt">Vöðvar þola tog af því að himna þráðanna er studd innan frá. Taktu stuðninginn burt og láttu vöðvann vinna. <H b="Ro 802" /></Mal>
     {!syni ? <>
       <h2>{dy === 'heilt' ? 'Fjöðrun innan við himnuna' : dy === 'becker' ? 'Stytt dystrófín' : DY.rof > 0.3 ? 'Himnan rifnar við samdrátt' : 'Tengingin er horfin'}</h2>
       <Mal className="meginmal lagmark">{dy === 'heilt' ? <>Dystrófín tengir aktínið við prótein í himnunni og grindina fyrir utan. Þegar vöðvinn togar dreifist krafturinn og himnan helst heil. <H b="Ro 802" r={['petrof93']} /></>
@@ -171,6 +176,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
   const sjuk = SL.S
   const slRofi = <div className="valkostir i-rod">{SLE.map(([k, n]) => <button key={k} type="button" aria-pressed={sl === k} onClick={() => { setSl(k); setLyf(false) }}>{n}</button>)}</div>
   const slen = <>
+    <Mal className="smatt">Hér er vöðvinn heill en boðið frá tauginni kemst illa til hans. Haltu augunum uppi og sjáðu hvað gerist þegar vöðvinn þreytist. <H b="Ro 800–801" /></Mal>
     <h2>{sl === 'heilt' ? 'Mikið upp á að hlaupa' : sl === 'slen' ? (lyf ? 'Boðefnið endist lengur' : SL.afl < 0.45 ? 'Augnlokin síga' : 'Rétt yfir þröskuldinum') : SL.ta > 3 ? 'Krafturinn eykst við notkun' : 'Of lítið boðefni losnar'}</h2>
     <Mal className="meginmal lagmark">{sl === 'heilt' ? <>Hvert boð er um þrefalt sterkara en þarf. Þótt boðefnið minnki aðeins við mikla notkun svara allir þræðirnir. <H b="Gu 85" /></>
       : sl === 'slen' ? (lyf ? <>Kólínesterasahemill hægir á niðurbroti asetýlkólíns. Það vegur upp á móti því hve fáir viðtakar eru eftir. <H b="Ro 801; Gu 86–87" /></> : <>Mótefni eyða asetýlkólínviðtökum. Í byrjun dugir boðið en við notkun losnar minna boðefni og einn þráður af öðrum dettur út. <H b="Ro 800–801; Gu 86" /></>)

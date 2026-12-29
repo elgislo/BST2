@@ -65,6 +65,7 @@ export default function Alag({ heim }: { heim: () => void }) {
 
   const ur = SK.oxlUr, mur = SK.mjodmUr
   const skal = <>
+    <Mal className="smatt">Öxl og mjöðm eru báðar kúla í skál, en öxlin fer miklu auðveldar úr lið. Hreyfðu þær og togaðu í þær til að sjá af hverju. <H b="Gr 558, 712" /></Mal>
     <div className="valkostir i-rod">{['Hreyfa', 'Toga úr lið', 'Skálarnar'].map((n, i) => <button key={n} type="button" aria-pressed={sk === i} onClick={() => { setSk(i); iLid(); setSv(0) }}>{n}</button>)}</div>
     <h2>{sk === 2 ? 'Grunn skál og djúp' : sk === 1 ? (ur && mur ? 'Báðir úr lið' : ur ? 'Öxlin fór úr lið' : mur ? 'Mjöðmin fór úr lið' : 'Hvor gefur fyrst eftir?') : sv > 45 ? 'Mjöðmin stoppar, öxlin heldur áfram' : 'Hreyfanleiki eða stöðugleiki'}</h2>
     <Mal className="meginmal lagmark">{sk === 2 ? <>Axlarskálin er lítil og grunn, svo stór hluti kúlunnar stendur út úr. Mjaðmarskálin nær næstum alveg utan um lærleggshöfuðið. Brjóskvör dýpkar báðar. <H b="Gr 558, 707" /></>
@@ -72,7 +73,7 @@ export default function Alag({ heim }: { heim: () => void }) {
         : <>Sama kúla í skál en ólík hönnun. Öxlin nær langt af því að skálin er grunn. Mjöðmin ber líkamann og fórnar hreyfingu fyrir stöðugleika. <H b="Gr 558, 707" /></>}</Mal>
     {sk === 0 && <><div className="styrkur"><label>Lyfta út til hliðar<input type="range" min={0} max={100} value={sv} onChange={(e) => setSv(+e.target.value)} /></label></div><Stika n="Öxl" v={(sv * 1.7) / 180} l="#ffb14a" /><Stika n="Mjöðm" v={Math.min(45, sv * 1.7) / 180} l="#4fe0b0" /></>}
     {sk === 1 && <><div className="styrkur"><label>Tog<input type="range" min={0} max={100} value={tog} onChange={(e) => setTog(+e.target.value)} /></label></div>
-      <div className="takkar"><button type="button" aria-pressed={vo} onClick={() => setVo(!vo)}>Spenna snúningshettuna</button><button type="button" aria-pressed={!lb} onClick={() => setLb(!lb)}>Klippa mjaðmarliðbönd</button>{(ur || mur) ? <button type="button" className="adal" onClick={iLid}>Setja aftur í lið</button> : null}</div>
+      <div className="takkar"><button type="button" aria-pressed={vo} onClick={() => setVo(!vo)}>Spenna snúningshettuna</button><button type="button" aria-pressed={!lb} onClick={() => setLb(!lb)}>{lb ? 'Hvað ef mjaðmarliðböndin slitna?' : 'Laga mjaðmarliðböndin'}</button>{(ur || mur) ? <button type="button" className="adal" onClick={iLid}>Setja aftur í lið</button> : null}</div>
       <Stika n="Öxlin heldur" v={SK.oxl} l={SK.oxl > 0.4 ? '#8fc7a0' : '#ff7a4a'} /><Stika n="Mjöðmin heldur" v={SK.mjodm} l={SK.mjodm > 0.4 ? '#8fc7a0' : '#ff7a4a'} /></>}
     {sk === 2 && <ul className="lykill i-rod"><li><i style={{ background: '#5fa8a0' }} />Brjóskvör</li><li><i style={{ background: '#4a7f92' }} />Liðbrjósk</li></ul>}
     <Mal className="smatt">{sk === 0 ? <>Herðablaðið snýst með þegar handleggurinn fer upp fyrir öxl. Án þess kemst höndin ekki upp fyrir höfuð. Mjaðmagrindin er höfð kyrr hér. <H b="Gr 89, 99" /></> : sk === 1 ? <>Styrkurinn er sýndur í hlutföllum en ekki mældum krafti. Holhandartaugin liggur rétt neðan við öxlina og getur skaðast. <H b="Gr 712" /></> : <>Upphandleggurinn og lærleggurinn eru teknir burt svo sjáist ofan í skálarnar.</>}</Mal>
@@ -81,6 +82,7 @@ export default function Alag({ heim }: { heim: () => void }) {
   const S = KN.spenna, laus = KN.slit.fremra && ytt > 25 ? 'fram' : KN.slit.aftara && ytt < -25 ? 'aftur' : KN.slit.innra && hl > 25 ? 'inn' : KN.slit.ytra && hl < -25 ? 'ut' : ''
   const mest = BOND.reduce((a, b) => (S[b[0]] > S[a[0]] ? b : a))
   const hne = <>
+    <Mal className="smatt">Beinin í hnénu halda ekki hvort öðru á sínum stað. Það gera liðböndin. Slíttu eitt í einu og sjáðu hvað það gerði. <H b="Gr 611–612" /></Mal>
     <h2>{thr ? 'Óheppna þrennan' : thm ? 'Þrennt slitnar í einu' : laus === 'fram' ? 'Leggurinn rennur fram' : laus === 'aftur' ? 'Leggurinn sígur aftur' : laus ? 'Liðurinn gapir' : S[mest[0]] > 0.55 ? `${mest[1]} heldur á móti` : be < 6 ? 'Læst í réttu' : 'Fjögur bönd halda hnénu'}</h2>
     <Mal className="meginmal lagmark">{thr || thm ? <>Högg utan á hnéð þvingar það inn á við. Innra hliðarbandið slitnar og svo fremra krossbandið. Innri liðþófinn er fastur við hliðarbandið og rifnar oft með. <H b="Gr 607, 613" /></>
       : laus === 'fram' ? <>Fremra krossbandið hindrar að sköflungurinn renni fram undan lærleggnum. Læknir togar legginn svona fram þegar bandið er prófað. <H b="Gr 612, 614" /></>
@@ -93,12 +95,13 @@ export default function Alag({ heim }: { heim: () => void }) {
     {prova === 'be' ? <div className="styrkur"><label>Beygja hnéð<input type="range" min={0} max={100} value={be} onChange={(e) => setBe(+e.target.value)} /></label></div>
       : prova === 'ytt' ? <div className="styrkur"><label>Ýta leggnum aftur – toga fram<input type="range" min={-100} max={100} value={ytt} onChange={(e) => setYtt(+e.target.value)} /></label></div>
         : <div className="styrkur"><label>Þvinga hnéð út – inn<input type="range" min={-100} max={100} value={hl} onChange={(e) => setHl(+e.target.value)} /></label></div>}
-    <div className="takkar"><button type="button" className="adal" disabled={thr} onClick={thrennan}>Högg utan á hnéð</button>{!thr && (thm > 0 || Object.values(slit).some(Boolean)) && <button type="button" onClick={nyttHne}>Heilt hné</button>}</div>
+    <div className="takkar"><button type="button" className="adal" disabled={thr} onClick={thrennan}>Hvað ef hnéð fær högg utan á sig?</button>{!thr && (thm > 0 || Object.values(slit).some(Boolean)) && <button type="button" onClick={nyttHne}>Heilt hné</button>}</div>
     <Mal className="smatt">Smelltu á band til að slíta það. Fremra krossbandið tekur mest þegar hnéð er lítið beygt en það aftara nálægt 90 gráðum. <H b="" r={['markolf95', 'li04']} /> Hnéskelin er tekin af og bilið er ýkt.</Mal>
   </>
 
   const cm = (1 - vatn(t)) * 1.8, P = STELL[st], los = TF.ut > 0.2
   const thofi = <>
+    <Mal className="smatt">Þófarnir á milli hryggjarliðanna bera þunga líkamans allan daginn. Hér sérðu hvað dagurinn, stellingin og slit gera við þá. <H b="Gr 78" /></Mal>
     <div className="valkostir i-rod">{([['dagur', 'Sólarhringur'], ['stada', 'Stellingar'], ['los', 'Brjósklos']] as [Thofaham, string][]).map(([k, n]) => <button key={k} type="button" aria-pressed={th === k} onClick={() => setTh(k)}>{n}</button>)}</div>
     {th === 'dagur' && <>
       <h2>{t < 1 ? 'Hæst á morgnana' : t <= 16 ? 'Þófarnir þynnast yfir daginn' : t < 23 ? 'Vatnið sogast inn í svefni' : 'Aftur í fulla hæð'}</h2>
@@ -131,6 +134,7 @@ export default function Alag({ heim }: { heim: () => void }) {
 
   const X = GIGT[gi], K = GI.kast > 0.12
   const gigt = <>
+    <Mal className="smatt">Liðurinn skemmist í öllum þremur, en það byrjar á ólíkum stað. Láttu árin líða og berðu þær saman. <H b="Ro 782–789" /></Mal>
     <div className="valkostir i-rod">{(Object.keys(GIGT) as Gerd[]).map((k) => <button key={k} type="button" aria-pressed={gi === k} onClick={() => { setGi(k); setGt(0); GI.kast = 0 }}>{GIGT[k].n}</button>)}</div>
     <h2>{gi === 'slit' ? (gt < 15 ? 'Heilbrigður liður' : gt < 55 ? 'Brjóskið trosnar' : 'Bein við bein') : gi === 'ikt' ? (gt < 10 ? 'Heilbrigður liður' : gt < 45 ? 'Liðhimnan bólgnar' : gt < 80 ? 'Pannus étur brjóskið' : 'Fingurnir skekkjast') : K ? 'Kast' : gt < 45 ? 'Kristallar í vökvanum' : 'Hnútur úr þvagsýru'}</h2>
     <Mal className="meginmal lagmark">{gi === 'slit' ? <>Byrjar í brjóskinu. Það missir próteóglýkön, trosnar og eyðist. Beinið undir þéttist og myndar nabba við jaðrana. Bólgan er lítil. <H b="Ro 782–783; Gr 614" /></>

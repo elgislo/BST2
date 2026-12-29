@@ -17,6 +17,8 @@ export const hsSkref = (u: number) => (u < 0.06 || u >= 0.985 ? 0 : u < 0.44 ? 1
 export const nullHaus = () => Object.assign(HS, { s: 0.86 * 2 * P, u: 0.86, ca: 0, atp: 1, mCa: true, mAtp: true, spila: true, mark: -1 })
 /** Færir hringinn að næsta skrefi og stoppar þar. */
 export function naestaSkref() { const u = HS.u, i = MORK.findIndex((m) => m > u + 0.015); HS.spila = false; HS.mark = Math.floor(HS.s / (2 * P)) + (i < 0 ? 1 + MORK[0] : MORK[i]) }
+/** Leikur skref j í hringnum: byrjar þar sem það næsta á undan endaði. */
+export function hausSkref(j: number) { const k = Math.floor(HS.s / (2 * P)) + 1; HS.spila = false; HS.s = (j ? k + MORK[j - 1] : k - 1 + MORK[4]) * 2 * P; HS.mark = k + MORK[j] }
 const urS = (s: number, x: number) => { const u = ((s + x) / (2 * P)) % 1; return u < 0 ? u + 1 : u }
 
 const LADEN = '#8fd0ff', LFOS = '#ffd24a'

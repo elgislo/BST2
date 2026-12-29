@@ -99,6 +99,7 @@ export default function Lidir({ heim }: { heim: () => void }) {
   useEffect(() => { if (leikur) nyrSkuggi(); else setMark(null) }, [leikur]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const thrir = <>
+    <Mal className="smatt">Sumir liðir eiga að sitja fastir og aðrir að hreyfast. Togaðu í þrjá liði og sjáðu hvað ræður því. <H b="157" /></Mal>
     <h2>{Math.abs(kr) < 12 ? 'Sama tog, þrír ólíkir liðir' : 'Aðeins einn gefur eftir'}</h2>
     <Mal className="meginmal lagmark">{Math.abs(kr) < 12 ? <>Liður er staður þar sem bein mætast. Það sem er á milli þeirra ræður því hve mikið þau geta hreyfst. <H b="157; Gr 18" /></>
       : <>Bandvefur heldur saumnum föstum. Þófinn svignar aðeins. Í olnboganum er liðhol með vökva og hann hreyfist frjálst. <H b="157; Gr 18, 21" /></>}</Mal>
@@ -108,20 +109,22 @@ export default function Lidir({ heim }: { heim: () => void }) {
   </>
   const svelt = SV.djup < 0.25
   const svampur = <>
+    <Mal className="smatt">Engar æðar eru í liðbrjóski. Samt þarf það næringu og að þola mikinn þunga. Hér sérðu hvernig það fer að því. <H b="88, 160" /></Mal>
     <h2>{!gag ? 'Svampurinn rís ekki aftur' : svelt ? 'Frumurnar neðst svelta' : ganga ? 'Skrefin dæla næringu inn' : thungi > 40 ? 'Vatnið kreistist út' : 'Brjósk er blautur svampur'}</h2>
-    <Mal className="meginmal lagmark">{!gag ? <>Próteóglýkön eru hlaðin sameindatré sem draga vatn að sér. Án þeirra vantar þrýstinginn sem lyftir brjóskinu upp aftur. <H b="Al 693, 694" /></>
+    <Mal className="meginmal lagmark">{!gag ? <>Próteóglýkön eru hlaðin sameindatré sem draga vatn að sér. Án þeirra vantar þrýstinginn sem lyftir brjóskinu upp aftur. Þetta gerist í slitgigt. <H b="Al 693, 694; Ro 782–783" /></>
       : svelt ? <>Engar æðar eru í brjóskinu og næringin kemur úr liðvökvanum. Þegar liðurinn er kyrr nær hún illa niður. <H b="88, 160" /></>
         : ganga ? <>Í hverju skrefi þrýstist vökvi út og sogast svo inn aftur með næringu úr liðvökvanum. Vökvinn þynnist líka við hreyfingu. <H b="160" /></>
           : thungi > 40 ? <>Þunginn þrýstir vatni úr brjóskinu út í liðinn. Kollagenþræðirnir halda á móti og dreifa álaginu. <H b="Al 693, 694" /></>
             : <>Vatnið er bundið á milli kollagenþráða og ber þungann. Brjósk í hné þolir hundruð kílóa á fersentimetra. <H b="Al 694" /></>}</Mal>
     <div className="styrkur"><label>Þungi<input type="range" min={0} max={100} value={thungi} disabled={ganga} onChange={(x) => setThungi(+x.target.value)} /></label></div>
-    <div className="takkar"><button type="button" className="adal" aria-pressed={ganga} onClick={() => setGanga(!ganga)}>{ganga ? 'Stansa' : 'Ganga'}</button><button type="button" aria-pressed={!gag} onClick={() => setGag(!gag)}>Án próteóglýkana</button></div>
+    <div className="takkar"><button type="button" className="adal" aria-pressed={ganga} onClick={() => setGanga(!ganga)}>{ganga ? 'Stansa' : 'Ganga'}</button><button type="button" aria-pressed={!gag} onClick={() => { setGag(!gag); if (gag && !ganga) setThungi(60) }}>{gag ? 'Hvað ef próteóglýkön vantar?' : 'Setja próteóglýkön aftur í'}</button></div>
     <Stika n="Næring dýpst" v={SV.djup} l={svelt ? '#ff7a4a' : '#ffc45a'} /><Stika n="Vatn í brjóskinu" v={SV.vatn} l="#4fb4ff" /><Stika n="Vökvinn rennur vel" v={SV.sleipt} l="#e0cf6a" />
     <ul className="lykill i-rod"><li><i style={{ background: '#4fb4ff' }} />Vatn</li><li><i style={{ background: '#ffc23a' }} />Næring</li><li><i style={{ background: '#e88a42' }} />Brjóskfruma</li></ul>
     <Mal className="smatt">Tíminn er margfalt hraðari en í líkamanum og lögin eru þykkari en í raun. Liðhimnan býr til vökvann. <H b="Gr 18; 160" /></Mal>
   </>
   const G = GERDIR[gerd], D = LIDIR[gerd]
   const sex = <>
+    <Mal className="smatt">Lögun beinanna ræður því í hvaða áttir liður kemst. Reyndu að hreyfa hvern lið um alla þrjá ásana og sjáðu hvar hann stoppar. <H b="Gr 20" /></Mal>
     <div className="valkostir i-rod">{(Object.keys(GERDIR) as Gerd[]).map((k) => <button key={k} type="button" aria-pressed={gerd === k} onClick={() => setGerd(k)}>{GERDIR[k].n}</button>)}</div>
     <h2>{laest >= 0 ? 'Læst' : G.asar}</h2>
     <Mal className="meginmal lagmark">{G.t} <H b={G.b} /></Mal>
@@ -134,6 +137,7 @@ export default function Lidir({ heim }: { heim: () => void }) {
   </>
   const hr = HREYF[h], syn = mark && nadi ? mark : null, nafn = Math.abs(hv) < 6 ? hr.n : hv > 0 ? hr.b : hr.a, einhlida = h === 0 && (l === 'olnbogi' || l === 'hne'), velta = h === 3
   const hreyf = <>
+    {!leikur && <Mal className="smatt">Nafn hreyfingar segir í hvaða átt beinið fer. Þú hittir nöfnin aftur í köflunum um vöðvana og taugarnar.</Mal>}
     <h2>{syn ? `${syn.v > 0 ? HREYF[syn.h].b : HREYF[syn.h].a}: ${LN[syn.l].toLowerCase()}` : mark ? 'Náðu skugganum' : nafn}</h2>
     <Mal className="meginmal lagmark">{mark && !nadi ? <>Veldu hreyfingu og lið og dragðu þar til beinin falla ofan í bláa skuggann.</> : <>{HREYF[syn ? syn.h : h].t} <H b={HREYF[syn ? syn.h : h].h} /></>}</Mal>
     <div className="valkostir i-rod">{HREYF.map((x, i) => <button key={i} type="button" aria-pressed={h === i} onClick={() => { setH(i); setHv(0); if (!x.lidir.includes(l)) setL(x.lidir[0]) }}>{x.n}</button>)}</div>
@@ -143,12 +147,13 @@ export default function Lidir({ heim }: { heim: () => void }) {
     <Mal className="smatt">{leikur ? `Skuggar sem þú hefur náð: ${stig}` : `${hr.lidir.length > 1 ? 'Smelltu á nafn á lið til að hreyfa hann. ' : ''}Glæra platan er flöturinn sem hreyfingin liggur í.`}</Mal>
   </>
   const sina = <>
+    <Mal className="smatt">Vöðvarnir sem beygja fingurna eru uppi í framhandlegg. Hér sérðu hvernig sinin kemst alla leið fram í fingur án þess að skaga út. <H b="Gr 801" /></Mal>
     <h2>{!bond ? 'Sinin strekkist eins og bogastrengur' : bolga ? 'Fingurinn smellur' : tog > 40 ? 'Sinin fylgir beinunum' : 'Sin í slíðri'}</h2>
     <Mal className="meginmal lagmark">{!bond ? <>Án hringbandanna fer sinin stystu leið. Sama tog beygir fingurinn þá miklu minna. <H b="Gr 801" /></>
       : bolga ? <>Þegar slíðrið bólgnar og þrengist festist sinin við bandið. Hún losnar svo með smelli. Þetta er kallað gikkfingur. <H b="Gr 802" /></>
         : <>Vöðvarnir sem beygja fingurinn eru í framhandleggnum. Löng sin liggur um göng úr hringböndum og slíður með vökva minnkar núninginn. <H b="Gr 18, 801" /></>}</Mal>
     <div className="styrkur"><label>Toga í sinina<input type="range" min={0} max={100} value={tog} onChange={(x) => setTog(+x.target.value)} /></label></div>
-    <div className="takkar"><button type="button" aria-pressed={!bond} onClick={() => { setBond(!bond); setBolga(false) }}>Klippa hringböndin</button><button type="button" aria-pressed={bolga} onClick={() => { setBolga(!bolga); setBond(true) }}>Bólga í slíðrinu</button></div>
+    <div className="takkar"><button type="button" aria-pressed={!bond} onClick={() => { setBond(!bond); setBolga(false); if (bond) setTog(Math.max(tog, 65)) }}>{bond ? 'Hvað ef hringböndin slitna?' : 'Laga hringböndin'}</button><button type="button" aria-pressed={bolga} onClick={() => { setBolga(!bolga); setBond(true); if (!bolga) setTog(Math.max(tog, 65)) }}>{bolga ? 'Laga slíðrið' : 'Hvað ef slíðrið bólgnar?'}</button></div>
     <Stika n="Fingur beygður" v={SI.beygt} l="#ffc45a" /><Stika n="Sinin skagar út" v={SI.skagar / 30} l="#ff7a4a" />
     <ul className="lykill i-rod"><li><i style={{ background: '#d8c69c' }} />Sin</li><li><i style={{ background: '#d98a6a' }} />Hringband</li><li><i style={{ background: '#4fa8e0' }} />Slíður með vökva</li></ul>
     <Mal className="smatt">Slímbelgir gera svipað gagn annars staðar. Þeir eru litlir vökvapúðar milli sinar og beins eða húðar og beins. <H b="Gr 18; 161" /></Mal>

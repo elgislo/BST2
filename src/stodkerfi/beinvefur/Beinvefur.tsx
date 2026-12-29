@@ -26,7 +26,7 @@ const KYN: Hluti[] = [
   { id: 'mergur', n: 'Mergur', x: 'Fyllir holið í skaftinu og bilin í frauðbeininu. Rauður mergur býr til blóðfrumur. Hjá fullorðnum er mergurinn í skaftinu að mestu gul fita sem líkaminn getur gripið til.', b: '112; Gr 13', p: [0.95, -0.4, 0.2], hl: 80 },
 ]
 const tala = (x: number, n = 1) => x.toFixed(n).replace('.', ',')
-const BLONDUR: [string, number, number][] = [['Heilbrigt bein', 100, 100], ['Vantar kalk', 20, 100], ['Vantar kollagen', 100, 15]]
+const BLONDUR: [string, number, number][] = [['Heilbrigt bein', 100, 100], ['Hvað ef kalk vantar?', 20, 100], ['Hvað ef kollagen vantar?', 100, 15]]
 const BEIN: { k: Bein; n: string; h: string; t: string; b: string }[] = [
   { k: 'laerleggur', n: 'Langt', h: 'Lærleggur: vogarstöng', t: 'Löng bein eru hólkar sem vöðvar toga í. Frauðbein er í endunum en mergholið tekur við í miðjunni.', b: '112, 114; Gr 13' },
   { k: 'kollbein', n: 'Stutt', h: 'Úlnliðsbein: lítill kubbur', t: 'Stutt bein eru álíka löng og breið og eru í úlnlið og ökkla. Þau eru að mestu frauðbein með þunnri skel.', b: '112, 114; Gr 13' },
@@ -58,11 +58,12 @@ export default function Beinvefur({ heim }: { heim: () => void }) {
   const beygja = Math.min(1.5, (0.13 * P) / 100 / stifni(k / 100)) / 0.13
 
   const prof = <>
+    <Mal className="smatt">Bein er bæði hart og seigt af því að í því eru tvö efni. Taktu annað þeirra burt, auktu þungann og sjáðu hvað það gerði. <H b="Gu 957–958" /></Mal>
     <h2>{brot ? (c < 50 ? 'Brast eins og krít' : 'Beinið brotnaði') : k <= 30 && P > 20 ? 'Bognar eins og gúmmí' : 'Tvö efni í einu beini'}</h2>
     <Mal className="meginmal lagmark">{brot ? (c < 50 ? <>Án kollagens er ekkert sem heldur á móti togi. Beinið gefur sig fyrirvaralaust. Í beinstökkva (osteogenesis imperfecta) er kollagenið gallað. <H b="Gu 958; Ro 767" /></> : <>Brotið byrjar að neðan, þar sem beinið togast í sundur. <H b="Gu 958" /></>)
       : k <= 30 && P > 20 ? <>Án kalksalta heldur beinið ekki lögun. Það gerist í beinkröm hjá börnum, þegar D-vítamín vantar og fæturnir bogna. <H b="Ro 299, 301" /></>
         : <>Kollagen þolir tog og kalksölt þola þrýsting. Þau vinna saman eins og járn og steypa. Um 70% af þyngd þétts beins eru kalksölt. <H b="Gu 957, 958; Al 688" /></>}</Mal>
-    <div className="valkostir i-rod">{BLONDUR.map(([t, x, y]) => <button key={t} type="button" aria-pressed={k === x && c === y} onClick={() => { setK(x); setC(y); nytt() }}>{t}</button>)}</div>
+    <div className="valkostir i-rod">{BLONDUR.map(([t, x, y]) => <button key={t} type="button" aria-pressed={k === x && c === y} onClick={() => { setK(x); setC(y); nytt(); setP(x < 100 ? 60 : y < 100 ? 100 : 0) }}>{t}</button>)}</div>
     <div className="styrkur"><label>Þungi: {P}%<input type="range" min={0} max={100} value={P} disabled={brot} onChange={(x) => setP(+x.target.value)} /></label></div>
     {brot ? <div className="takkar"><button type="button" className="adal" onClick={nytt}>Nýtt bein</button></div>
       : <div className="maelar thett"><div><span>Sveigja</span><b>{tala(beygja)}-föld</b></div><div><span>Þolir</span><b>{k <= 30 ? 'brotnar ekki' : `${Math.round(togthol(c / 100) * 100)}%`}</b></div></div>}
@@ -70,6 +71,7 @@ export default function Beinvefur({ heim }: { heim: () => void }) {
   </>
   const t1 = thol(hol / 100), s1 = stifn(hol / 100)
   const ror = <>
+    <Mal className="smatt">Lærleggurinn er holur í miðjunni. Hér beygir þú gegnheila stöng og rör úr jafn miklu efni og sérð af hverju það borgar sig. <H b="Gr 13" /></Mal>
     <h2>{af[0] && !af[1] ? 'Rörið heldur enn' : af[0] && af[1] ? 'Bæði gáfu sig' : 'Sama efni, betri nýting'}</h2>
     <Mal className="meginmal lagmark">{af[0] && !af[1] ? <>Jafn mikið bein, en rörið ber meira. Efnið er allt komið út á brún þar sem beygjan reynir mest á.</> : <>Þegar stöng bognar teygist hún öðrum megin og þjappast hinum megin. Í miðjunni gerist nær ekkert, svo beinið má vera holt. <H b="Gr 13" /></>}</Mal>
     <div className="styrkur"><label>Hol: {hol}% af þvermáli<input type="range" min={0} max={80} value={hol} onChange={(x) => { setHol(+x.target.value) }} /></label></div>
@@ -80,6 +82,7 @@ export default function Beinvefur({ heim }: { heim: () => void }) {
     <Mal className="smatt">Reiknað með venjulegri burðarþolsfræði fyrir stangir með sömu þyngd. Mjög þunnt rör getur þó lagst saman, og það er ekki með í reikningnum.</Mal>
   </>
   const alagBlad = <>
+    <Mal className="smatt">Bein er ekki eins alla ævi. Það styrkist þar sem reynir á það og eyðist þar sem ekkert reynir á. Breyttu álaginu og sjáðu muninn. <H b="Gu 960" /></Mal>
     <h2>{alag < 30 ? 'Bein sem fær ekkert að gera' : alag > 70 ? 'Bein sem er látið vinna' : 'Bjálkar eftir kraftlínum'}</h2>
     <Mal className="meginmal lagmark">{alag < 30 ? <>Án álags er beini eytt hraðar en það er byggt. Fótur í gifsi getur tapað allt að 30% af kalkinu á nokkrum vikum. <H b="Gu 960" /></>
       : alag > 70 ? <>Bein þykknar þar sem mest reynir á. Bein íþróttafólks verða því talsvert þyngri en annarra. <H b="Gu 960" /></>
@@ -91,6 +94,7 @@ export default function Beinvefur({ heim }: { heim: () => void }) {
     <Mal className="smatt">Efri endi lærleggs, skorinn í miðju. Bjálkarnir eru stækkaðir og stefna þeirra einfölduð.</Mal>
   </>
   const thattur = <>
+    <Mal className="smatt">Þétt bein lítur út eins og steinn en er lifandi. Dragðu það í sundur og sjáðu hvernig frumurnar inni í því fá næringu. <H b="Gu 958, 960" /></Mal>
     <h2>{ut < 15 ? 'Þétt bein er ekki þétt' : ut < 70 ? 'Hringir utan um æð' : 'Lifandi frumur í steini'}</h2>
     <Mal className="meginmal lagmark">{ut < 15 ? <>Þétt bein er knippi af súlum sem heita beinþættir (osteon). Í miðju hverrar súlu er gangur með æðum og taug. <H b="114; Gu 960" /></>
       : ut < 70 ? <>Beinbrjótar grafa göng í gamalt bein. Beinmyndunarfrumur fylla þau svo lag fyrir lag, utan frá og inn, þar til æðin ein er eftir. Innsti hringurinn er yngstur. <H b="Gu 959, 960" /></>
@@ -101,6 +105,7 @@ export default function Beinvefur({ heim }: { heim: () => void }) {
   </>
   const V = BEIN.find((x) => x.k === bein)!
   const logun = <>
+    <Mal className="smatt">Lögun beins segir hvað það gerir. Berðu saman fimm bein og skerðu í þau til að sjá hvar þau eru þétt og hvar frauð. <H b="112" /></Mal>
     <div className="valkostir i-rod">{BEIN.map((x) => <button key={x.k} type="button" aria-pressed={bein === x.k} onClick={() => setBein(x.k)}>{x.n}</button>)}</div>
     <h2>{V.h}</h2>
     <Mal className="meginmal lagmark">{V.t} <H b={V.b} /></Mal>

@@ -11,8 +11,13 @@ import { LIT } from './Sarkomer'
 export type Bilun = 'heilt' | 'botox' | 'kurare' | 'mg' | 'mglyf'
 /** x á endaplötunni og T-píplunni. */
 const XE = -2.9, XT = 2.7, YH = 1.15
-export const EC = { t: 0, V: -85, saga: [] as number[], ts: 0, ca: 0, stytt: 0, bilun: 'heilt' as Bilun, beint: false, ap: 99, epp: 0, hljop: false }
-export const nullEC = (bilun: Bilun, beint = false) => Object.assign(EC, { t: 0, V: -85, ap: 99, epp: 0, hljop: false, bilun, beint })
+export const EC = { t: 0, V: -85, saga: [] as number[], ts: 0, ca: 0, stytt: 0, bilun: 'heilt' as Bilun, beint: false, ap: 99, epp: 0, hljop: false, stopp: null as number | null }
+/** `stopp` er tíminn þar sem senan bíður. Án hans leikur hún til enda. */
+export const nullEC = (bilun: Bilun, beint = false, stopp: number | null = null) => Object.assign(EC, { t: 0, V: -85, ap: 99, epp: 0, hljop: false, bilun, beint, stopp })
+/** Byrjun og endir hvers skrefs í heilbrigðu boði. */
+export const ECMORK: [number, number][] = [[0, 1.15], [1.2, 2.85], [2.9, 3.7], [3.9, 5.6], [5.7, 6.65], [6.7, 8.5], [8.6, 12]]
+/** Leikur eitt skref. `strax` byrjar á því, annars líður senan áfram þangað. */
+export const leikaEC = (j: number, strax = false) => { if (strax || EC.t > ECMORK[j][1]) { const t = ECMORK[j][0]; nullEC('heilt'); EC.t = t } EC.stopp = ECMORK[j][1] }
 /** Hámark endaplötuspennunnar í mV. Eðlilegt boð er um þrefalt það sem þarf (Guyton 85). */
 const EPP: Record<Bilun, number> = { heilt: 62, botox: 6, kurare: 10, mg: 14, mglyf: 40 }
 const THR = 25
@@ -78,13 +83,13 @@ export function Tenging({ bilun }: { bilun: Bilun }) {
   const opin = (t: number) => mjuk(2.7, 3.2, t) * (1 - mjuk(EC.bilun === 'mglyf' ? 5.8 : 3.9, EC.bilun === 'mglyf' ? 8.3 : 4.7, t))
   const virkur = (i: number) => (EC.bilun === 'mg' || EC.bilun === 'mglyf' ? i % 4 === 1 : EC.bilun === 'kurare' ? i === 4 : true)
   useFrame((_, dt0) => {
-    const dt = Math.min(dt0, 0.05); EC.t = Math.min(12, EC.t + dt * 0.95); const t = EC.t, T = tb()
+    const dt = Math.min(dt0, 0.05); const kyrr = EC.stopp !== null && EC.t >= EC.stopp; EC.t = Math.min(EC.stopp ?? 12, 12, EC.t + dt * 0.95); const t = EC.t, T = tb()
     EC.epp = EC.beint ? 0 : EPP[EC.bilun] * opin(t)
     epp.value = Math.min(1, EC.epp / 50); wave.value = T > 0 && T < 3.4 ? T * 4.7 : -9
     if (T > 0) EC.hljop = true
     const ap = T > 0 && T < 0.9 ? (T < 0.18 ? mjuk(0, 0.18, T) : 1 - mjuk(0.18, 0.62, T)) : 0
     EC.V = Math.max(-85 + EC.epp * (T > 0.2 ? 0.45 : 1), -85 + ap * 118)
-    EC.ts += dt; if (EC.ts > 0.022) { EC.ts = 0; EC.saga.push(EC.V); if (EC.saga.length > 520) EC.saga.shift() }
+    if (!kyrr) EC.ts += dt; if (EC.ts > 0.022) { EC.ts = 0; EC.saga.push(EC.V); if (EC.saga.length > 520) EC.saga.shift() }
     // Kalsíum kemur út þegar bylgjan nær niður að endablöðrunum og er dælt inn aftur.
     EC.ca = mjuk(1.75, 2.3, T) * (1 - mjuk(3.7, 5.6, T)); EC.stytt = mjuk(2.1, 3.2, T) * (1 - mjuk(4.4, 6.2, T))
     rond.L.value = 3.6 - 0.62 * EC.stytt; rond.k.value = EC.stytt
