@@ -48,7 +48,7 @@ function Sena({ f }: { f: Fasi }) {
 }
 export default function Kveikja({ ramma }: { ramma: Rammi }) {
   const [f, setF] = useState<Fasi>(() => undirslod(['hvild', 'hofud', 'magi', 'tharmur', 'hemlun'] as const, 'hofud')), S = SENUR.find((x) => x.id === f)!
-  const blad = <><h2>{S.h}</h2><Mal>{S.x} <H b={S.b} /></Mal>
+  const blad = <>{f === 'hofud' && <Mal className="smatt">Sýran kemur að gagni þegar matur er í maganum en getur skaðað hann þess á milli. Þess vegna eykst seytið í þrepum með máltíðinni. <H b="Gu 779, 780, 800" /></Mal>}<h2>{S.h}</h2><Mal>{S.x} <H b={S.b} /></Mal>
     <div className={MJO ? 'valkostir i-rod' : 'valkostir'} role="group" aria-label="Hvað er að gerast?">{SENUR.map((x) => <button key={x.id} type="button" aria-pressed={x.id === f} onClick={() => setF(x.id)}>{x.t}</button>)}</div>
     <div role="img" aria-label="Höfuðfasi 30%, magafasi 60% og þarmafasi 10% af seytinu" style={{ display: 'flex', gap: 3, fontSize: 13 }}>{HLUTI.map((h) => <div key={h.id} style={{ flex: h.p + 9, opacity: f === h.id ? 1 : 0.5, transition: 'opacity .3s' }}><div style={{ height: 12, borderRadius: 6, background: h.c }} />{h.n}<br /><b>{h.p}%</b></div>)}</div>
     <Mal className="smatt">Hlutur hvers fasa í seytinu eftir máltíð. Á sólarhring losnar um einn og hálfur lítri af magasafa. <H b="Gu 779" /></Mal></>

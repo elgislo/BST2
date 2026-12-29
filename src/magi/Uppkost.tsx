@@ -58,8 +58,7 @@ function Speldi({ geo, hlif }: { geo: THREE.BufferGeometry; hlif: { current: num
 }
 export default function Uppkost({ ramma }: { ramma: Rammi }) {
   const [k, setK] = useState(0), S = SKREF[k]
-  const blad = <><p className="talning">{k + 1} / {SKREF.length}</p><h2>{S.n}</h2><Mal>{S.x} <H b={S.b} /></Mal>
-    <div className="takkar">{k > 0 && <button type="button" onClick={() => setK(k - 1)}>Til baka</button>}<button type="button" className="adal" onClick={() => setK((k + 1) % SKREF.length)}>{k === SKREF.length - 1 ? 'Byrja aftur' : 'Næsta skref'}</button></div>
-    <Mal className="smatt">Uppköst eru vörn. Líkaminn losar sig við það sem ertir efsta hluta meltingarvegarins. <H b="Gu 803" /></Mal></>
+  const blad = <>{k === 0 && <Mal className="smatt">Uppköst eru vörn. Líkaminn losar sig við það sem ertir efsta hluta meltingarvegarins. <H b="Gu 803" /></Mal>}<p className="talning">{k + 1} / {SKREF.length}</p><h2>{S.n}</h2><Mal>{S.x} <H b={S.b} /></Mal>
+    <div className="takkar">{k > 0 && <button type="button" onClick={() => setK(k - 1)}>Til baka</button>}<button type="button" className="adal" onClick={() => setK((k + 1) % SKREF.length)}>{k === SKREF.length - 1 ? 'Byrja aftur' : 'Næsta skref'}</button></div></>
   return <Leiksvid {...ramma} lykill={`${k}`} blad={blad}><Strigi horn={S.horn} hlidrun={0.1} min={1.2} max={30} lysing="Líkami með maga, vélinda, þind og barkakýli"><Suspense fallback={null}><Sena k={k} /></Suspense></Strigi></Leiksvid>
 }

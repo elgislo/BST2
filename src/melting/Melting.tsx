@@ -68,7 +68,7 @@ export default function Melting({ heim }: { heim: () => void }) {
   useEffect(() => { if (spyrja || !komid || bid || !s) return; return bida(() => fara(i + 1), 5200) }, [komid, bid, spyrja, i, s])
   const val = <div className="matarval">{(Object.keys(MATUR) as Matur[]).map((m) => <button key={m} type="button" onClick={() => byrja(m)}><span aria-hidden="true">{(m === 'samloka' ? ['kolvetni', 'protein', 'fita'] as const : [m]).map((e) => <i key={e} style={{ background: EFNI[e] }} />)}</span><b>{MATUR[m].n}</b>{MATUR[m].x}</button>)}</div>
   const hamur = <div className="takkar" role="group" aria-label="Aðferð"><button type="button" aria-pressed={!spyrja} onClick={() => setSpyrja(false)}>Horfa</button><button type="button" aria-pressed={spyrja} onClick={() => setSpyrja(true)}>Svara á leiðinni</button></div>
-  const maltid = !M ? <><h2>Hvað viltu senda í gegn?</h2>{hamur}{val}</>
+  const maltid = !M ? <><h2>Hvað viltu senda í gegn?</h2><Mal className="smatt">Líkaminn nær ekki næringunni úr matnum fyrr en hann er kominn í litlar sameindir. Kolvetni, prótein og fita eru klippt á ólíkum stöðum. Veldu mat og fylgdu honum út í blóðið. <H b="Gu 789–792" /></Mal>{hamur}{val}</>
     : lok ? <><h2>{matur === 'samloka' ? 'Öll leiðin búin' : 'Komið í blóðið'}</h2>{spyrja && <Mal>{villur ? `Röng svör á leiðinni: ${villur}.` : 'Allt rétt í fyrstu tilraun.'}</Mal>}<Mal>{matur === 'fita' ? 'Fitan fór um vessaæðar og framhjá lifrinni. Berðu það saman við brauðið.' : matur === 'samloka' ? 'Brauðið og kjúklingurinn fóru með portæð til lifrar en smjörið um vessaæðar.' : 'Þetta fór með portæð til lifrar. Fitan fer aðra leið.'} <H b="Gu 794, 796, 797; Gr 354" /></Mal>{hamur}{val}</>
       : (
         <><p className="talning">{M.n}, {i + 1} / {M.s.length}</p>

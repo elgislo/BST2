@@ -78,6 +78,11 @@ function Sykurrit() {
   }, [])
   return <canvas ref={c} className="rit" role="img" aria-label="Blóðsykur, insúlín og glúkagon yfir tíma" />
 }
+/** Sama röð þegar blóðsykurinn er of hár, en insúlínið vantar eða virkar illa. */
+const HATT: Partial<Record<Madur, string[]>> = {
+  t1: ['Blóðsykur er of hár', 'Beta-frumurnar vantar og nær ekkert insúlín losnar', 'Með insúlínsprautu kemst glúkósi inn í vöðva', 'Blóðsykur lækkar'],
+  t2: ['Blóðsykur er of hár', 'Beta-frumur losa mikið insúlín', 'Vöðvar og lifur svara því illa', 'Blóðsykur lækkar hægt'],
+}
 function useAstand() {
   const [s, setS] = useState({ a: 'edlilegt' as keyof typeof HRING, n: 0, hlaup: false })
   useEffect(() => {
@@ -92,7 +97,7 @@ function useAstand() {
 }
 function Nuna() {
   const { a, n } = useAstand()
-  return <ol className="radir" aria-live="off">{HRING[a].map((x, i) => <li key={a + i} className={n < 0 || i === n ? 'nu' : i < n ? 'buid' : ''}>{x}</li>)}</ol>
+  return <ol className="radir" aria-live="off">{((a === 'hatt' && HATT[S.madur]) || HRING[a]).map((x, i) => <li key={a + i} className={n < 0 || i === n ? 'nu' : i < n ? 'buid' : ''}>{x}</li>)}</ol>
 }
 
 const LENGD = 60
@@ -161,12 +166,13 @@ export default function Brisid({ heim }: { heim: () => void }) {
       <div className="takkar">{([['allt', 'Yfirlit'], ['gangar', 'Gangar'], ['slag', 'Slagæðar'], ['blaa', 'Bláæðar']] as [Sjonarhorn, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={k === syn} onClick={() => { setSyn(k); setValid(FYRST[k]) }}>{t}</button>)}</div>
       <div className="takkar"><button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Sýna nöfn</button></div></>
   ) : ham === 'safi' ? (
-    <><h2>{bordar ? 'Eftir máltíð' : 'Milli mála'}</h2><Mal>{bordar ? <>Súrt mauk og fita koma í skeifugörn. Hún losar CCK og sekretín; Oddi-hringvöðvinn slakar á, gallblaðran tæmist og basískur brissafi streymir út. <H b="Gu 782, 783, 785" /></> : <>Oddi-hringvöðvinn við skeifugörn er lokaður. Gallið frá lifrinni safnast í gallblöðruna og þykknar þar 5- til 20-falt. <H b="Gu 784, 785" /></>}</Mal>
+    <>{!bordar && <Mal className="smatt">Skeifugörnin þolir illa súrt mauk úr maganum. Brisið sendir henni því basískan safa, og ensím sem melta matinn. <H b="Gu 781, 783" /></Mal>}<h2>{bordar ? 'Eftir máltíð' : 'Milli mála'}</h2><Mal>{bordar ? <>Súrt mauk og fita koma í skeifugörn. Hún losar CCK og sekretín; Oddi-hringvöðvinn slakar á, gallblaðran tæmist og basískur brissafi streymir út. <H b="Gu 782, 783, 785" /></> : <>Oddi-hringvöðvinn við skeifugörn er lokaður. Gallið frá lifrinni safnast í gallblöðruna og þykknar þar 5- til 20-falt. <H b="Gu 784, 785" /></>}</Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => setBordar(!bordar)}>{bordar ? 'Fasta' : 'Borða'}</button><button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Sýna nöfn</button></div>
       <ul className="lykill i-rod"><li><i style={{ background: '#7ce0ff' }} />Brissafi, pH um 8,0 (8,0–8,3)</li><li><i style={{ background: '#c8f03a' }} />Gall</li></ul>
       <Mal className="smatt">Brissafinn hlutleysir magasýru, stöðvar pepsín og flytur ensím. Gallsölt og lesitín sundra fitunni í örsmáa dropa. <H b="Gu 775, 783, 792" /></Mal></>
   ) : ham === 'stjorn' ? (
-    <><div className="valkostir i-rod" role="group" aria-label="Hver">{FOLK.map(([m, t]) => <button key={m} type="button" aria-pressed={m === hver} onClick={() => velja(m)}>{t}</button>)}</div>
+    <>{hver === 'heill' && <Mal className="smatt">Heilinn getur varla notað annað en glúkósa. Blóðsykurinn má því ekki falla of lágt, en of hár blóðsykur skemmir æðar. <H b="Gu 949, 950" /></Mal>}<h2>{{ heill: 'Hvað heldur blóðsykrinum jöfnum?', t1: 'Hvað ef beta-frumurnar eyðast?', t2: 'Hvað ef frumurnar hætta að svara insúlíni?' }[hver]}</h2>
+      <div className="valkostir i-rod" role="group" aria-label="Hver">{FOLK.map(([m, t]) => <button key={m} type="button" aria-pressed={m === hver} onClick={() => velja(m)}>{t}</button>)}</div>
       <Mal>{f[2]} <H b={f[3]} /></Mal>
       <h3 className="lidan">Hvað á að gera?</h3>
       <div className="takkar"><button type="button" className="adal" onClick={() => { S.matur = Math.min(2, S.matur + 0.9) }}>Borða máltíð</button><button type="button" aria-pressed={hlaup} onClick={() => { S.hlaup = !hlaup; setHlaup(!hlaup) }}>{hlaup ? 'Hætta að hlaupa' : 'Hlaupa'}</button><button type="button" onClick={() => { S.matur = 0; S.fasta = 10 }}>Fasta</button>{hver !== 'heill' && <button type="button" onClick={() => { S.i = Math.min(1.6, S.i + (hver === 't2' ? 1.2 : 0.55)) }}>Sprauta insúlíni</button>}</div>
@@ -178,12 +184,12 @@ export default function Brisid({ heim }: { heim: () => void }) {
         <button type="button" aria-pressed={frumaSyn === 'beta'} onClick={() => { setFrumaSyn('beta'); setSkref(0); glu(0.2) }}>Inni í beta-frumu</button>
       </div>
       {frumaSyn === 'beta' ? (
-        <><p className="talning">{skref + 1} / {SKREF.length}</p><h2>{sk.t}</h2><Mal>{sk.x} <H r={sk.r} /></Mal>
-          <div className="takkar"><button type="button" disabled={!skref} onClick={() => { setSkref(skref - 1); glu(SKREF[skref - 1].g) }}>Til baka</button><button type="button" className="adal" onClick={() => { const n = (skref + 1) % SKREF.length; setSkref(n); glu(SKREF[n].g) }}>{skref === SKREF.length - 1 ? 'Byrja aftur' : 'Áfram'}</button></div>
+        <>{skref === 0 && <Mal className="smatt">Beta-fruman þarf að vita hve mikill sykur er í blóðinu. Hún mælir hann með því að brenna honum: meiri sykur gefur meira ATP. <H r={['rorsman', 'choi']} /></Mal>}<p className="talning">{skref + 1} / {SKREF.length}</p><h2>{sk.t}</h2><Mal>{sk.x} <H r={sk.r} /></Mal>
+          <div className="takkar"><button type="button" disabled={!skref} onClick={() => { setSkref(skref - 1); glu(SKREF[skref - 1].g) }}>Til baka</button><button type="button" className="adal" onClick={() => { const n = (skref + 1) % SKREF.length; setSkref(n); glu(SKREF[n].g) }}>{skref === SKREF.length - 1 ? 'Byrja aftur' : 'Næsta skref'}</button></div>
           <div className="styrkur"><label><span>Glúkósi í blóði</span><input type="range" min="0" max="1" step="0.01" value={g} onChange={(e) => glu(+e.target.value)} /></label></div>
           <Mal className="smatt">Dragðu sleðann og sjáðu hvenær göngin lokast og insúlín losnar.</Mal></>
       ) : (
-        <><div className="valkostir i-rod" role="group" aria-label="Tegund"><button type="button" aria-pressed={teg === 'madur'} onClick={() => { setTeg('madur'); setValin(null) }}>Maður</button><button type="button" aria-pressed={teg === 'mus'} onClick={() => { setTeg('mus'); setValin(null) }}>Mús</button></div>
+        <>{!valin && <Mal className="smatt">Brisið er líka hormónakirtill. Eyjarnar losa insúlín og glúkagon beint í blóðið og stýra þannig blóðsykrinum. <H b="Gu 939" /></Mal>}<div className="valkostir i-rod" role="group" aria-label="Tegund"><button type="button" aria-pressed={teg === 'madur'} onClick={() => { setTeg('madur'); setValin(null) }}>Maður</button><button type="button" aria-pressed={teg === 'mus'} onClick={() => { setTeg('mus'); setValin(null) }}>Mús</button></div>
           <ul className="hormonaval">{hl.map(([t, h]) => <li key={t}><button type="button" aria-pressed={t === valin} onClick={() => setValin(t === valin ? null : t)}><i style={{ background: TLIT[t] }} /><b>{FRUMUR[t].n} {h}</b><span>{FRUMUR[t].h}</span></button></li>)}</ul>
           {fr ? <Mal>{fr.x} <H b={fr.b} r={fr.r} /></Mal> : <Mal>{teg === 'madur' ? <>Í brisinu eru 1 til 2 milljónir Langerhans-eyja (um 1% kirtilfrumnanna). Í manni eru frumugerðirnar dreifðar um eyjuna. <H b="Gu 939" r={['cabrera']} /></> : <>Í nagdýrum mynda beta-frumur kjarna með möttli úr öðrum frumum. Sneiddu eyjuna til að sjá það. <H r={['cabrera']} /></>}</Mal>}
           <div className="styrkur"><label><span>Sneiða eyjuna</span><input type="range" min="0" max="1" step="0.01" value={sneid} onChange={(e) => setSneid(+e.target.value)} /></label></div>

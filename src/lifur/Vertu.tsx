@@ -208,8 +208,8 @@ export default function Vertu({ ramma }: { ramma: Rammi }) {
     {syn === 'leikur' ? <Leikur /> : syn === 'voruhus' ? <Voruhus spola={spola} setSpola={setSpola} /> : <>
       <h2>{t.h}</h2><Mal>{t.x} <H b={t.b} /></Mal>
       {q.man > 0 && <><Sledi n="Mánuðir án nýrra birgða" gildi={String(man)} v={man} set={setMan} max={36} step={1} /><Mal className="smatt">{tom ? 'Krukkan er tóm.' : `Um ${Math.round(eftirman * 100)}% eftir ef birgðirnar minnka jafnt og þétt. Dragðu sleðann til að sjá hvað gerist þegar krukkan tæmist.`}</Mal></>}
-      {valin === 'jarn' && <div className="takkar"><button type="button" className="adal" onClick={() => setBlaeding(!blaeding)}>{blaeding ? 'Borða járnríkan mat' : 'Járn vantar í blóðið'}</button></div>}
-      {valin === 'k' && <div className="takkar"><button type="button" className="adal" onClick={() => setK(!k)}>{k ? 'Taka K-vítamínið burt' : 'Gefa K-vítamín'}</button></div>}
+      {valin === 'jarn' && <div className="takkar"><button type="button" className="adal" onClick={() => setBlaeding(!blaeding)}>{blaeding ? 'Borða járnríkan mat' : 'Hvað ef járn vantar í blóðið?'}</button></div>}
+      {valin === 'k' && <div className="takkar"><button type="button" className="adal" onClick={() => setK(!k)}>{k ? 'Hvað ef K-vítamín vantar?' : 'Gefa K-vítamín'}</button></div>}
       <Mal className="smatt">{q.af.x} <H b={q.af.b} /></Mal></>}</>
   return <Leiksvid {...ramma} lykill={syn === 'skapur' ? `s${valin}` : syn} blad={blad} nidri={syn === 'voruhus' && <Rit />}>
     <Strigi key={syn} horn={HORN[syn]} hlidrun={0.11} ljomi={0.3} min={5} max={34} lysing={syn === 'skapur' ? 'Fimm glerkrukkur með birgðum lifrarinnar' : 'Glær lifur með glýkógeni og ögnum sem streyma inn með portæð og út með holæð, galli og þvagefni'}><Suspense fallback={null}>

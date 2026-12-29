@@ -67,7 +67,7 @@ export default function Hreyfingin({ ramma }: { ramma: Rammi }) {
   const [ham, setHam] = useState<Hamur>(() => undirslod(['blanda', 'faera', 'ristill'] as const, 'blanda')), [sjalf, setSjalf] = useState(true), [nyr, setNyr] = useState(0), [, tikk] = useState(0), st = useRef<Stada>({ k: [], bland: 0, ut: 0, klar: false }), t = TXT[ham]
   useEffect(() => { const id = setInterval(() => tikk((n) => n + 1), 350); return () => clearInterval(id) }, [])
   const tala = ham === 'blanda' ? `Blandað: ${Math.round(st.current.bland * 100)}%` : `Komið áfram: ${Math.round(st.current.ut * 100)}%`
-  const blad = <><Takkar merki="Hreyfing" kostir={[['blanda', 'Blanda'], ['faera', 'Færa'], ['ristill', 'Ristillinn']]} gildi={ham} velja={(h) => { setHam(h); setSjalf(true) }} /><h2>{t.h}</h2><Mal>{t.x} <H b={t.b} /></Mal>
+  const blad = <><Takkar merki="Hreyfing" kostir={[['blanda', 'Blanda'], ['faera', 'Færa'], ['ristill', 'Ristillinn']]} gildi={ham} velja={(h) => { setHam(h); setSjalf(true) }} />{ham === 'blanda' && sjalf && <Mal className="smatt">Maukið þarf bæði að blandast safanum og komast áfram. Þarmurinn hefur sína hreyfinguna fyrir hvort. <H b="Gu 768" /></Mal>}<h2>{t.h}</h2><Mal>{t.x} <H b={t.b} /></Mal>
     <p className="talning" aria-live="off">{tala}</p>
     <div className="takkar"><button type="button" className="adal" onClick={() => { setSjalf(!sjalf); if (sjalf) setNyr(nyr + 1) }}>{sjalf ? 'Klípa sjálf(ur)' : 'Láta þarminn um þetta'}</button><button type="button" onClick={() => setNyr(nyr + 1)}>Aftur</button></div>
     <Mal className="smatt">{sjalf ? <>{t.s} <H b={t.sb} /></> : 'Smelltu á rörið þar sem þú vilt klípa.'}</Mal></>

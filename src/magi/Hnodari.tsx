@@ -106,10 +106,11 @@ export default function Hnodari({ ramma }: { ramma: Rammi }) {
   const L = l.current, buid = L.v <= 0, ytt = (b: boolean) => () => { if (buid) return; L.hafin = true; L.sjalf = false; L.dael = b; tikk((k) => k + 1) }
   const blad = <><Takkar merki="Hreyfingar magans" kostir={[['fylla', 'Fylla'], ['blanda', 'Hnoða'], ['taema', 'Tæma']]} gildi={syn} velja={setSyn} />
     {syn === 'fylla' ? <>
-      <h2>Maginn gefur eftir</h2>
-      <Mal>{vidbragd ? 'Þegar matur teygir á veggnum fara boð til heilans og til baka með flökkutauginni. Vöðvarnir slaka þá á og þrýstingurinn helst lágur þar til 0,8 til 1,5 lítrar eru komnir.' : 'Án slökunarinnar heldur veggurinn á móti og þrýstingurinn hækkar strax. Þessi samanburður er einfaldaður.'} <H b="Gu 766" /></Mal>
+      {vidbragd && <Mal className="smatt">Maginn gerir þrennt við matinn. Hann tekur við honum, hnoðar hann í mauk og hleypir litlu í einu niður í skeifugörnina. <H b="Gu 765, 766" /></Mal>}
+      <h2>{vidbragd ? 'Maginn gefur eftir' : 'Hvað ef maginn slaknaði ekki?'}</h2>
+      <Mal>{vidbragd ? 'Þegar matur teygir á veggnum fara boð til heilans og til baka með flökkutauginni. Vöðvarnir slaka þá á og þrýstingurinn helst lágur þar til 0,8 til 1,5 lítrar eru komnir.' : 'Þá heldur veggurinn á móti og þrýstingurinn hækkar strax við fyrstu bitana. Borðaðu og berðu saman. Þessi samanburður er einfaldaður.'} <H b="Gu 766" /></Mal>
       <div className="lifrarmaelar"><Maelir n="Rúmmál" v={ml} max={HAMARK * ML} t={`${ml} ml`} /><Maelir n="Þrýstingur" v={thrys} t={thrys > 0.7 ? 'Hár' : thrys > 0.35 ? 'Hækkar' : 'Lágur'} illa={thrys > 0.7} /></div>
-      <div className="takkar"><button type="button" className="adal" disabled={n >= HAMARK} onClick={() => setN(n + 1)}>Borða {ML} ml</button>{n > 0 && <button type="button" onClick={() => setN(0)}>Tæma</button>}<button type="button" aria-pressed={vidbragd} onClick={() => setVidbragd(!vidbragd)}>Slökunarviðbragð</button></div>
+      <div className="takkar"><button type="button" className="adal" disabled={n >= HAMARK} onClick={() => setN(n + 1)}>Borða {ML} ml</button>{n > 0 && <button type="button" onClick={() => setN(0)}>Tæma</button>}<button type="button" aria-pressed={!vidbragd} onClick={() => setVidbragd(!vidbragd)}>{vidbragd ? 'Hvað ef maginn slaknaði ekki?' : 'Láta magann slakna'}</button></div>
       <Mal className="smatt">Maturinn leggst í lög. Sá elsti liggur við vegginn og sá nýjasti næst magaopinu. <H b="Gu 766" /></Mal></>
       : syn === 'blanda' ? <>
         <h2>{h === 'hungur' ? 'Hungursamdrættir' : h === 'hvild' ? 'Maginn hvílist' : 'Fram og til baka'}</h2>

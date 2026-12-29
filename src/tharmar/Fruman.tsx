@@ -21,11 +21,17 @@ const TXT: Record<Efni, { h: string; x: string; b: string }> = {
   fru: { h: 'Frúktósi þarf enga dælu', x: 'Frúktósi rennur niður eigin styrkfallanda um annað prótein. Hann er því óháður natríum en fer líka hægar inn, á um helmingi hraðans.', b: 'Gu 796' },
   fita: { h: 'Fitan smýgur beint inn', x: 'Mísellur úr gallsöltum ferja fituna að frumunni. Fitusýrurnar leysast upp í himnunni og renna í gegn. Inni í frumunni verða þær aftur að þríglýseríðum og fara út sem kýlómíkrón.', b: 'Gu 797' },
 }
+/** Það sem gerist þegar natríumdælan stöðvast. */
+const AN: Record<Efni, { h: string; x: string; b: string }> = {
+  glu: { h: 'Hvað ef natríumdælan stöðvast?', x: 'Þá safnast natríum fyrir í frumunni og hættir að streyma inn. Glúkósinn missir farið og verður eftir í þarminum, þótt nóg sé af honum. Dælan gengur fyrir ATP og því kostar það orku að taka upp sykur.', b: 'Gu 53, 794–796' },
+  fru: { h: 'Frúktósinn heldur áfram', x: 'Hann rennur niður eigin styrkfallanda og þarf ekki natríum. Dælan skiptir hann því ekki máli hér.', b: 'Gu 796' },
+  fita: { h: 'Fitan smýgur samt inn', x: 'Fitusýrurnar leysast upp í himnunni og þurfa hvorki dælu né natríum til að komast inn í frumuna.', b: 'Gu 797' },
+}
 export function FruBlad({ e, setE, daela, setDaela }: { e: Efni; setE: (e: Efni) => void; daela: boolean; setDaela: (b: boolean) => void }) {
-  const [, tikk] = useState(0), t = TXT[e]
+  const [, tikk] = useState(0), t = (daela ? TXT : AN)[e]
   useEffect(() => { const id = setInterval(() => tikk((n) => n + 1), 300); return () => clearInterval(id) }, [])
-  return <><h2>{!daela && e === 'glu' ? 'Án dælunnar stöðvast glúkósinn' : t.h}</h2><Takkar merki="Efni" kostir={[['glu', 'Glúkósi'], ['fru', 'Frúktósi'], ['fita', 'Fita']]} gildi={e} velja={setE} /><Mal>{t.x} <H b={t.b} /></Mal>
-    <div className="takkar"><button type="button" className="adal" aria-pressed={!daela} onClick={() => setDaela(!daela)}>{daela ? 'Slökkva á natríumdælunni' : 'Kveikja á dælunni aftur'}</button></div>
+  return <><h2>{t.h}</h2><Takkar merki="Efni" kostir={[['glu', 'Glúkósi'], ['fru', 'Frúktósi'], ['fita', 'Fita']]} gildi={e} velja={setE} /><Mal>{t.x} <H b={t.b} /></Mal>
+    <div className="takkar"><button type="button" className="adal" aria-pressed={!daela} onClick={() => setDaela(!daela)}>{daela ? 'Hvað ef natríumdælan stöðvast?' : 'Kveikja á dælunni aftur'}</button></div>
     <p className="talning" aria-live="off">Natríum í frumunni: {Math.round(NA.c)} mEq/L, í þarminum 142{e === 'glu' ? `. Upptaka glúkósa: ${Math.round(geta() * 100)}%` : ''}</p></>
 }
 const HB = 2.55, HH = 3

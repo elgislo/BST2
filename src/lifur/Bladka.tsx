@@ -135,6 +135,7 @@ export default function Bladka({ ramma }: { ramma: Rammi }) {
   const f = FRUMUR[fr], g = gestur && GESTIR[gestur], B = efni && BRUNI[efni]
   const blad = <><Takkar merki="Sýn" kostir={[['bladka', 'Blaðkan'], ['frumur', 'Frumurnar'], ['gestir', 'Sendu gest inn'], ['bruni', 'Hvar brennur fyrst?']]} gildi={syn} velja={(s) => { setSyn(s); setGestur(null); setSvar(null); setEfni(null); setAgisk(null); if (s === 'bruni') setSvoth('blodbera'); if (s === 'bladka') setSvoth('bladka') }} />
     {syn === 'bladka' ? <><Takkar merki="Hvernig er skipt" kostir={[['bladka', 'Lifrarblaðka'], ['blodbera', 'Blóðberasvæði (acinus)']]} gildi={svoth} velja={setSvoth} />
+      {svoth === 'bladka' && <Mal className="smatt">Blaðkan er minnsta starfseining lifrarinnar. Hér rennur blóðið fram hjá frumunum sem hreinsa það og vinna úr því. <H b="Gu 837, 839" /></Mal>}
       <h2>{svoth === 'bladka' ? 'Lifrarblaðkan' : 'Svæðin þrjú'}</h2>
       <Mal>{svoth === 'bladka' ? <>Lifrin er gerð úr 50.000 til 100.000 blöðkum sem eru 0,8 til 2 mm í þvermál. Blóðið kemur inn við hornin og rennur milli frumuplatnanna inn í miðbláæðina. Gallið fer öfuga leið. <H b="Gu 837" /></> : <>Hér er sama blaðka lituð eftir blóðflæði. Svæði 1 fær blóðið fyrst og hefur tvöfalt meira súrefni en svæði 3. Svæði 3 hefur mest af ensímunum sem afeitra. <H b="Go 328" /></>}</Mal>
       <Sledi n="Opna blöðkuna" v={sneid} set={setSneid} />

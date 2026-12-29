@@ -43,7 +43,7 @@ const HORN: Record<'tota' | 'fruma', Horn> = { tota: { fra: [2.2, 1.6, MJO ? 20 
 export default function Totan({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn] = useState(() => undirslod(['tota', 'fruma'] as const, 'tota')), [f, setF] = useState<Faeda>('glu'), [e, setE] = useState<Efni>('glu'), [daela, setDaela] = useState(true), o = F[f]
   const blad = <><Takkar merki="Sýn" kostir={[['tota', 'Öll totan'], ['fruma', 'Ein fruma']]} gildi={syn} velja={setSyn} />
-    {syn === 'tota' ? <><h2>{o.h}</h2><Takkar merki="Hvað á að elta?" kostir={(Object.keys(F) as Faeda[]).map((k) => [k, F[k].n] as [Faeda, string])} gildi={f} velja={setF} /><Mal>{o.x} <H b={o.b} /></Mal>
+    {syn === 'tota' ? <><Mal className="smatt">Hér fer næringin úr þarminum út í líkamann. Veldu efni og fylgdu því í gegnum þekjuna. <H b="Gu 793, 794" /></Mal><h2>{o.h}</h2><Takkar merki="Hvað á að elta?" kostir={(Object.keys(F) as Faeda[]).map((k) => [k, F[k].n] as [Faeda, string])} gildi={f} velja={setF} /><Mal>{o.x} <H b={o.b} /></Mal>
       <Mal className="smatt">Hver tota er um millimetri á hæð. Slagæð kemur upp, háræðanet liggur þétt undir þekjunni og í miðjunni er ein vessaæð. <H b="Gu 793, 794" /></Mal></>
       : <FruBlad e={e} setE={setE} daela={daela} setDaela={setDaela} />}</>
   return <Leiksvid {...ramma} lykill={`${syn}${f}${e}${daela}`} blad={blad}><Strigi horn={HORN[syn]} hlidrun={0.12} lysing="Þarmatota skorin eftir endilöngu"><Suspense fallback={null}>

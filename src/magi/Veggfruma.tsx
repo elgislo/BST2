@@ -29,11 +29,13 @@ function Straumur({ n, litur, r = 0.07, f, a, hradi = 0.16 }: { n: number; litur
 }
 /** Efni sem lýsist upp í sínu skrefi. */
 const useLjosefni = (a: string, b: string, a_skrefi: boolean) => { const m = useVef({ a, b, tid: 2.4, hryf: 0.03 }); useFrame((_, dt) => { m.emissive.copy(m.color); m.emissiveIntensity += ((a_skrefi ? 0.4 : 0.05) - m.emissiveIntensity) * Math.min(1, dt * 5) }); return m }
-export function Veggfruma({ skref }: { skref: number }) {
+export type Bil = '' | 'daela' | 'eydd'
+export function Veggfruma({ skref: s, bilun = '' }: { skref: number; bilun?: Bil }) {
+  const skref = bilun === 'daela' ? 1 : bilun ? -1 : s, stopp = bilun !== ''
   const g = useNet('mark-omeprazol'), hm = useVef({ a: '#e0a0b8', b: '#a5567a', tid: 3, hryf: 0.012, gljai: 0.6 }), um = useVef({ a: '#8a4058', b: '#4a1f3a', tid: 1.4, hryf: 0.03, gljai: 0.2 }), hv = useVef({ a: '#e88a5a', b: '#8e3a24', tid: 4, hryf: 0.03, gljai: 0.6 })
   const en = useLjosefni('#e58fd0', '#8e3a7c', skref === 0), da = useLjosefni('#f0c25a', '#9a6a1e', skref === 1), sk = useLjosefni('#5ab8d8', '#24687e', skref === 2), go = useLjosefni('#7fcf86', '#3a7c46', skref === 3)
   const vg = useMemo(() => veggur(SELLA, 1.5), []), bak = useMemo(() => new THREE.ShapeGeometry(new THREE.Shape(new THREE.CatmullRomCurve3(SELLA.map((p) => new THREE.Vector3(...p)), false, 'centripetal').getSpacedPoints(160).map((p) => new THREE.Vector2(p.x, p.y)))), [])
-  const styrkur = (k: number) => (skref < k ? 0 : skref === k ? 1 : 0.55), a0 = useMjukt(styrkur(0), 2.2), a1 = useMjukt(styrkur(1), 2.2), a2 = useMjukt(styrkur(2), 2.2), a3 = useMjukt(styrkur(3), 2.2), a4 = useMjukt(styrkur(4), 2.2)
+  const styrkur = (k: number) => (stopp && (k > 0 || bilun === 'eydd') ? 0 : skref < k ? 0 : skref === k ? 1 : 0.55), a0 = useMjukt(styrkur(0), 2.2), a1 = useMjukt(styrkur(1), 2.2), a2 = useMjukt(styrkur(2), 2.2), a3 = useMjukt(styrkur(3), 2.2), a4 = useMjukt(styrkur(4), 2.2)
   return <group position={[0.3, 0.15, 0]} scale={1.12}>
     <mesh geometry={bak} material={um} position={[0, 0, -1.45]} raycast={() => null} /><mesh geometry={vg} material={hm} position={[0, 0, -1.5]} raycast={() => null} />
     {[-6.5, 6.5].map((x) => <OpinFruma key={x} x={x} y={-0.25} w={6.2} h={5} d={1.5} a="#7c3a58" b="#4a1f3a" himna="#d794ae" />)}
@@ -54,7 +56,7 @@ export function Veggfruma({ skref }: { skref: number }) {
     <group position={[0, -3.35, -0.4]}><Aedabutur y={0} r={0.5} l={15} korn={26} /></group>
     <Merki position={[-3.1, 3.3, 0]} texti="Magahol" flokkur="daufur" /><Merki position={[0, -3.35, 0.2]} texti="Blóð" flokkur="daufur" />
     {skref === 0 && <Merki position={[1.25, -1.7, 0.1]} hlid={60} texti="Kolsýruanhýdrasi" flokkur="lina fremst" />}
-    {skref === 1 && <><Merki position={[0.95, 0.65, 0.1]} hlid={70} texti="Prótónudæla" flokkur="lina fremst" /><Merki position={[0, 2.6, 0]} texti="H⁺" /><Merki position={[1.7, 1.55, 0.1]} texti="K⁺" /></>}
+    {skref === 1 && <><Merki position={[0.95, 0.65, 0.1]} hlid={70} texti={stopp ? 'Dælan er stöðvuð' : 'Prótónudæla'} flokkur="lina fremst" />{!stopp && <><Merki position={[0, 2.6, 0]} texti="H⁺" /><Merki position={[1.7, 1.55, 0.1]} texti="K⁺" /></>}</>}
     {skref === 2 && <><Merki position={[2.7, -3.05, 0.2]} texti="HCO₃⁻" flokkur="fremst" /><Merki position={[-2.3, -3.05, 0.2]} texti="Cl⁻" /></>}
     {skref === 3 && <><Merki position={[0.72, 1.05, 0.1]} hlid={80} texti="Klóríðgöng" flokkur="lina fremst" /><Merki position={[0, 2.6, 0]} texti="HCl" flokkur="fremst" /></>}
     {skref === 4 && <><Merki position={[2.1, 0.2, 0.2]} texti="Vatn" flokkur="fremst" /><Merki position={[0, 2.6, 0]} texti="pH 0,8" flokkur="fremst" /></>}

@@ -15,7 +15,7 @@ import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 import { LITIR as LJ, MJO } from './efni'
 import type { P3 } from './form'
 import { pudi } from './pudi'
-import { SKREF, Veggfruma } from './Veggfruma'
+import { SKREF, Veggfruma, type Bil } from './Veggfruma'
 
 /* ---------- Frumur kirtilsins ---------- */
 type Teg = 'yfir' | 'hals' | 'vegg' | 'hofud' | 'ecl'
@@ -112,18 +112,23 @@ type Syn = 'kirtill' | 'veggfruma'
 const HORN: Record<Syn, Horn> = { kirtill: { fra: [1.8, 1.6, MJO ? 21 : 18.5], a: [0, -0.2, 0] }, veggfruma: { fra: [0.8, 0.8, 14.5], a: [0.3, 0, 0] } }
 const BOD: { k: keyof Bod; n: string; c: string }[] = [{ k: 'ach', n: 'Asetýlkólín', c: LJ.ach }, { k: 'gas', n: 'Gastrín', c: LJ.gastrin }, { k: 'his', n: 'Histamín', c: LJ.hista }]
 const Stika = ({ n, v, c }: { n: string; v: number; c: string }) => <div><span>{n}</span><i><em style={{ width: `${v * 100}%`, background: c, opacity: 0.8, transition: 'width .8s' }} /></i></div>
+const BIL: Record<Exclude<Bil, ''>, { h: string; x: string; b: string }> = {
+  daela: { h: 'Hvað ef dælan stöðvast?', x: 'Þá komast vetnisjónirnar ekki út í rásina og nær engin sýra verður til, sama hvaða boð berast. Þannig virka lyf eins og ómeprazól. Þau festast við dæluna og sár fær frið til að gróa.', b: 'RD 398, 399' },
+  eydd: { h: 'Hvað ef veggfrumurnar eyðast?', x: 'Þá hverfur sýran og pepsínið virkar ekki. Þetta gerist til dæmis í langvinnri magabólgu. Oft vantar líka innri þátt úr sömu frumum. Án hans nýtist B12-vítamín ekki og blóðleysi getur fylgt.', b: 'Gu 778, 800' },
+}
 export default function Kirtill({ ramma }: { ramma: Rammi }) {
-  const [syn, setSyn] = useState<Syn>(() => undirslod(['kirtill', 'veggfruma'] as const, 'kirtill')), [valin, setValin] = useState<Teg>('vegg'), [bod, setBod] = useState<Bod>({ ach: false, gas: false, his: false }), [skref, setSkref] = useState(0)
+  const [syn, setSyn] = useState<Syn>(() => undirslod(['kirtill', 'veggfruma'] as const, 'kirtill')), [valin, setValin] = useState<Teg>('vegg'), [bod, setBod] = useState<Bod>({ ach: false, gas: false, his: false }), [skref, setSkref] = useState(0), [bil, setBil] = useState<Bil>('')
   const F = FRUMUR[valin], S = SKREF[skref], n = +bod.ach + +bod.gas + +bod.his
   const bodtexti = bod.ach ? 'Asetýlkólín frá flökkutauginni örvar allar frumurnar: sýru, pepsínógen og slím.' : bod.gas ? 'Gastrín kemur með blóðinu frá portvarðarhlutanum. Það fær ECL-frumurnar til að losa histamín sem kveikir á veggfrumunum.' : bod.his ? 'Histamín berst stutta leið að veggfrumunum og eykur sýruna. Hinar frumurnar svara því lítið.' : 'Án boða losar kirtillinn mest slím og næstum enga sýru.'
   const blad = <><Takkar merki="Sýn" kostir={[['kirtill', 'Kirtillinn'], ['veggfruma', 'Veggfruman']]} gildi={syn} velja={setSyn} />
-    {syn === 'kirtill' ? <><h2>{F.n}</h2><Mal>{F.x} <H b={F.b} /></Mal>
+    {syn === 'kirtill' ? <>{!n && <Mal className="smatt">Magasafinn verður til í milljónum svona kirtla. Smelltu á frumu til að sjá hvað hún losar og sendu svo boðin. <H b="Gu 777; 464" /></Mal>}<h2>{F.n}</h2><Mal>{F.x} <H b={F.b} /></Mal>
       <div className="valkostir i-rod" role="group" aria-label="Boð til kirtilsins">{BOD.map((b) => <button key={b.k} type="button" aria-pressed={bod[b.k]} onClick={() => setBod({ ...bod, [b.k]: !bod[b.k] })}><span aria-hidden="true" style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 9, background: b.c, marginRight: 7 }} />{b.n}</button>)}</div>
       <Mal>{bodtexti} <H b={n ? 'Gu 778, 779; RD 396' : 'Gu 780'} /></Mal>
       <div className="lifrarmaelar"><Stika n="Saltsýra" c={LJ.syra} v={syrumagn(bod)} /><Stika n="Pepsínógen" c={LJ.pepsin} v={bod.ach ? 1 : 0.1} /><Stika n="Slím" c={LJ.slimlag} v={bod.ach ? 1 : 0.4} /></div>
       <Mal className="smatt">Svona kirtlar eru í efstu 80% magans. Neðst í honum eru aðrir kirtlar sem losa slím og gastrín. Stikurnar sýna áttina, ekki mælingar. <H b="Gu 777, 778" /></Mal></>
-      : <><p className="talning">{skref + 1} / {SKREF.length}</p><h2>{S.n}</h2><Mal>{S.x} <H b={S.b} /></Mal><div className="takkar">{skref > 0 && <button type="button" onClick={() => setSkref(skref - 1)}>Til baka</button>}<button type="button" className="adal" onClick={() => setSkref((skref + 1) % SKREF.length)}>{skref === SKREF.length - 1 ? 'Byrja aftur' : 'Næsta skref'}</button></div><Mal className="smatt">Eyðist veggfrumurnar, til dæmis í langvinnri magabólgu, hverfur sýran og pepsínið virkar ekki. Þá vantar oft líka innri þátt úr sömu frumum. Án hans nýtist B12-vítamín ekki og blóðleysi getur fylgt. <H b="Gu 778, 800" /></Mal></>}</>
-  return <Leiksvid {...ramma} lykill={`${syn}${valin}${n}${skref}`} blad={blad}>
-    <Strigi horn={HORN[syn]} hlidrun={0.11} lysing={syn === 'kirtill' ? 'Magakirtill opnaður að framan' : 'Veggfruma í nærmynd'}><Suspense fallback={null}>{syn === 'kirtill' ? <Kirtilsena valin={valin} setValin={setValin} bod={bod} /> : <Veggfruma skref={skref} />}</Suspense></Strigi>
+      : bil ? <><h2>{BIL[bil].h}</h2><Mal>{BIL[bil].x} <H b={BIL[bil].b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => setBil('')}>Til baka í skrefin</button></div></>
+      : <><p className="talning">{skref + 1} / {SKREF.length}</p><h2>{S.n}</h2><Mal>{S.x} <H b={S.b} /></Mal><div className="takkar">{skref > 0 && <button type="button" onClick={() => setSkref(skref - 1)}>Til baka</button>}<button type="button" className="adal" onClick={() => setSkref((skref + 1) % SKREF.length)}>{skref === SKREF.length - 1 ? 'Byrja aftur' : 'Næsta skref'}</button><button type="button" onClick={() => setBil('daela')}>{BIL.daela.h}</button><button type="button" onClick={() => setBil('eydd')}>{BIL.eydd.h}</button></div></>}</>
+  return <Leiksvid {...ramma} lykill={`${syn}${valin}${n}${skref}${bil}`} blad={blad}>
+    <Strigi horn={HORN[syn]} hlidrun={0.11} lysing={syn === 'kirtill' ? 'Magakirtill opnaður að framan' : 'Veggfruma í nærmynd'}><Suspense fallback={null}>{syn === 'kirtill' ? <Kirtilsena valin={valin} setValin={setValin} bod={bod} /> : <Veggfruma skref={skref} bilun={bil} />}</Suspense></Strigi>
   </Leiksvid>
 }
