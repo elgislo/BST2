@@ -44,6 +44,6 @@ export function As({ onVal, nofn = true }: { onVal: (s: Svaedi) => void; nofn?: 
   return <group ref={hop} position={[0.9, 0.5, 0]} rotation={[0, -0.3, 0]}>
     {B.L.map((b, i) => <mesh key={i} ref={(e) => { R.current[i] = e }} geometry={b.g} material={M[i]} onClick={(e) => { if (e.delta < 6) { e.stopPropagation(); onVal(b.n) } }} />)}
     {TE.flatMap((_, i) => [0, 1, 2].map((j) => <mesh key={`${i}${j}`} ref={(e) => { K.current[i * 3 + j] = e }} geometry={j === 2 ? stong : kula} material={mL} renderOrder={6} raycast={() => null} frustumCulled={false} />))}
-    {nofn && <><Merki position={[B.sc[0] + 0.4, B.sc[1] + 0.12, B.sc[2]]} texti="Bringu- og viðbeinsliður" hlid={70} breyta={synt} /><Merki position={[0.8, 0.35, -0.4]} texti="Spjald- og mjaðmarliður" hlid={90} breyta={synt} /></>}
+    {nofn && <><Merki position={[B.sc[0] + 0.4, B.sc[1] + 0.12, B.sc[2]]} texti="Bringu- og viðbeinsliður" hlid={70} flokkur="lina" breyta={synt} /><Merki position={[0.8, 0.35, -0.4]} texti="Spjald- og mjaðmarliður" hlid={90} flokkur="lina" breyta={synt} /></>}
   </group>
 }

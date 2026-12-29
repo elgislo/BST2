@@ -66,6 +66,6 @@ export function Kjalki() {
       <Knippi fra={q.pA} til={q.pB} r={0.03} fB={fB} virkni={opna} litur="#8f4a2a" virkur="#ffb04a" sin={0.12} />
       <Knippi fra={q.dA} til={q.dB} mid={[0, -0.04, 0.02]} r={0.028} fB={fB} virkni={opna} litur="#8f4a2a" virkur="#ffb04a" sin={0.12} />
     </group>)}
-    <Merki position={[0.7, 0.28, 0.05]} texti="Gagnaugavöðvi" hlid={-150} /><Merki position={[0.6, -0.68, 0.4]} texti="Tyggivöðvi" hlid={110} breyta={(e) => { e.style.opacity = KJ.glaer && innerWidth < 760 ? '0' : '1' }} /><Merki position={[0.45, -0.33, 0.12]} texti="Liðdiskur" hlid={-120} /><Merki position={[0.3, -0.5, 0.4]} texti="Hliðlægur vængvöðvi" hlid={150} breyta={(e) => { e.style.opacity = KJ.glaer ? '1' : '0' }} /><Merki position={[0.42, -1.3, -0.03]} texti="Æðar á hálsi" hlid={-90} />
+    <Merki position={[-0.7, 0.28, 0.05]} texti="Gagnaugavöðvi" hlid={-150} flokkur="lina" /><Merki position={[-0.58, -0.66, 0.4]} texti="Tyggivöðvi" hlid={-170} flokkur="lina" breyta={(e) => { e.style.opacity = KJ.glaer && innerWidth < 760 ? '0' : '1' }} /><Merki position={[-0.45, -0.33, 0.12]} texti="Liðdiskur" hlid={-120} flokkur="lina" /><Merki position={[-0.3, -0.5, 0.4]} texti="Hliðlægur vængvöðvi" hlid={150} flokkur="lina" breyta={(e) => { e.style.opacity = KJ.glaer ? '1' : '0' }} /><Merki position={[-0.42, -1.3, -0.03]} texti="Æðar á hálsi" hlid={-90} flokkur="lina" />
   </group>
 }
