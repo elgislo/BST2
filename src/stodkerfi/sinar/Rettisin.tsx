@@ -65,9 +65,9 @@ export function Rettisin() {
   const mid = Q[0].clone().lerp(Q[2], 0.25), P = (b: number, u: number, d: number) => V([0, 0, 0]).copy(upph[b]).lerp(upph[b + 1], u).addScaledVector(LOFI[b], -d).toArray() as P3
   return <group position={[0.35, 0.1, 0]} rotation={[0, 0, 0.36]}><group rotation={[0, -2.45, 0]} scale={3.7}><group ref={rot} position={[-mid.x, -mid.y, -mid.z]}>
     <mesh geometry={D.aflettad} material={D.rest} raycast={() => null} renderOrder={2} />{bein('m2')}
-    <group ref={(e) => { g.current[0] = e }}>{bein('p2')}<Merki position={P(1, 0.62, -0.02)} texti="Ytra band" hlid={-90} /><Merki position={P(1, 0.3, 0.09)} texti="Miðband" hlid={90} /><group ref={(e) => { g.current[1] = e }}>{bein('q2')}<group ref={(e) => { g.current[2] = e }}>{bein('d2')}</group></group></group>
+    <group ref={(e) => { g.current[0] = e }}>{bein('p2')}<Merki position={P(1, 0.62, -0.02)} texti="Ytra band" hlid={-90} flokkur="lina" /><Merki position={P(1, 0.3, 0.09)} texti="Miðband" hlid={90} flokkur="lina" /><group ref={(e) => { g.current[1] = e }}>{bein('q2')}<group ref={(e) => { g.current[2] = e }}>{bein('d2')}</group></group></group>
     {D.S.flatMap((x, j) => x.map((y, i) => <mesh key={`${j}${i}`} geometry={y.geo} material={D.M[j]} frustumCulled={false} raycast={() => null} />))}
     {D.S.map((_, j) => <mesh key={j} ref={(e) => { sar.current[j] = e }} material={D.sar} raycast={() => null}><sphereGeometry args={[1, 16, 12]} /></mesh>)}
-    <Merki position={P(0, 0.72, 0.1)} texti="Réttisin" hlid={90} /><Merki position={P(0, 0.8, -0.14)} texti="Beygisin" hlid={-90} />
+    <Merki position={P(0, 0.72, 0.1)} texti="Réttisin" hlid={90} flokkur="lina" /><Merki position={P(0, 0.8, -0.085)} texti="Beygisin" hlid={-90} flokkur="lina" />
   </group></group></group>
 }

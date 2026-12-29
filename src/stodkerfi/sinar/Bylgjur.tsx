@@ -66,6 +66,6 @@ export function Bylgjur() {
   return <group scale={1.8} position={[-0.62 * 1.8, 9.1 * 1.8, -0.45 * 1.8]}>
     <mesh geometry={D.bein} material={D.mb} raycast={() => null} /><mesh geometry={D.t} material={D.m} raycast={() => null} frustumCulled={false} />
     <group position={[0, -10.3, 0]} ref={frumur}><group position={[0, 10.3, 0]}><primitive object={D.f} /></group></group>
-    <Merki position={[0.98, -8.05, 0.3]} texti="Vöðvi" hlid={70} /><Merki position={[0.7, -9.5, 0.36]} texti="Sin" hlid={70} /><Merki position={[0.52, -10.38, 0.25]} texti="Hælbein" hlid={-80} />
+    <Merki position={[0.98, -8.3, 0.3]} texti="Vöðvi" hlid={70} flokkur="lina" /><Merki position={[0.7, -9.5, 0.36]} texti="Sin" hlid={70} flokkur="lina" /><Merki position={[0.5, -10.62, 0.25]} texti="Hælbein" hlid={-80} flokkur="lina" />
   </group>
 }
