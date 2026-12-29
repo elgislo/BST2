@@ -2,6 +2,8 @@ import { Suspense, useEffect, useState } from 'react'
 import { H } from '../../components/Smatt'
 import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
+import { MJO, useKynning, type Hluti } from '../../liffaerin/Kynning'
+import { Merki } from '../../svid/Merki'
 import { LO, Logun, type Bein } from './Logun'
 import { BP, nyttBein, Prof, stifni, togthol } from './Prof'
 import { Hals, nullRO, RO, Rorid, stifn, thol, WO } from './Rorid'
@@ -10,13 +12,19 @@ import { useProfa, useSvarsena } from '../sameiginlegt/profa'
 import { SPURN } from '../spurn/beinvefur'
 import '../stod.css'
 
-type Ham = 'prof' | 'ror' | 'alag' | 'thattur' | 'logun'
+type Ham = 'heild' | 'prof' | 'ror' | 'alag' | 'thattur' | 'logun'
 const simi = matchMedia('(max-width: 760px)').matches
 const PROF: Horn = simi ? { fra: [0.4, 1.6, 23.5], a: [0.3, -1.3, 0] } : { fra: [0.6, 1.9, 13.4], a: [-0.15, 0.35, 0] }
 const ROR: Horn = simi ? { fra: [0.4, 3.4, 22], a: [0.3, -2.2, 0] } : { fra: [0.6, 2.8, 13], a: [-0.25, -0.55, 0] }
 const HALS: Horn = simi ? { fra: [0.3, 0.8, 20], a: [0.2, -1.35, 0] } : { fra: [0.4, 0.5, 11.5], a: [-0.35, 0, 0] }
 const THA: Horn = simi ? { fra: [0.5, 9.5, 23], a: [0.2, -2.2, 0] } : { fra: [0.8, 7.2, 13.6], a: [-0.35, 0.15, 0] }
 const LOG: Horn = simi ? { fra: [0.9, 1.2, 25], a: [0.85, -1.75, 0] } : { fra: [0.5, 0.8, 12.8], a: [0, 0, 0] }
+const KYN: Hluti[] = [
+  { id: 'fraud', n: 'Frauðbein', x: 'Net af beinbjálkum með merg á milli. Það léttir beinið en heldur styrknum, því bjálkarnir liggja þar sem mest reynir á.', b: '114, 115; Gu 960; Gr 13', p: [0.5, 2.72, 0.2], hl: -70 },
+  { id: 'brjosk', n: 'Liðbrjósk', x: 'Slétt lag á endunum þar sem beinið mætir öðru beini. Það dregur úr núningi og höggum. Þynnist það verður liðurinn sár og stirður.', b: '112; Gr 12, 22', p: [0.95, -2.52, 0.3], hl: 70 },
+  { id: 'thett', n: 'Þétt bein', x: 'Hörð skel utan um öll bein. Hún stenst þunga og beygju og er þykkust í skaftinu, þar sem mest reynir á. Um 80% af beinagrindinni eru þétt bein.', b: '114; Gr 13', p: [0.76, 1.1, 0.2], hl: -80 },
+  { id: 'mergur', n: 'Mergur', x: 'Fyllir holið í skaftinu og bilin í frauðbeininu. Rauður mergur býr til blóðfrumur. Hjá fullorðnum er mergurinn í skaftinu að mestu gul fita sem líkaminn getur gripið til.', b: '112; Gr 13', p: [0.95, -0.4, 0.2], hl: 80 },
+]
 const tala = (x: number, n = 1) => x.toFixed(n).replace('.', ',')
 const BLONDUR: [string, number, number][] = [['Heilbrigt bein', 100, 100], ['Vantar kalk', 20, 100], ['Vantar kollagen', 100, 15]]
 const BEIN: { k: Bein; n: string; h: string; t: string; b: string }[] = [
@@ -28,11 +36,13 @@ const BEIN: { k: Bein; n: string; h: string; t: string; b: string }[] = [
 ]
 
 export default function Beinvefur({ heim }: { heim: () => void }) {
-  const PS = useProfa<Ham>('prof', SPURN), { ham, setHam } = PS, [k, setK] = useState(100), [c, setC] = useState(100), [P, setP] = useState(0), [brot, setBrot] = useState(false)
+  const PS = useProfa<Ham>('heild', SPURN), { ham, setHam } = PS, [k, setK] = useState(100), [c, setC] = useState(100), [P, setP] = useState(0), [brot, setBrot] = useState(false)
   const [hol, setHol] = useState(55), [Q, setQ] = useState(40), [af, setAf] = useState<[boolean, boolean]>([false, false])
   const [alag, setAlag] = useState(50), [litir, setLitir] = useState(false), [ut, setUt] = useState(0), [bein, setBein] = useState<Bein>('laerleggur'), [sk, setSk] = useState(0)
+  const kyn = useKynning(KYN, { n: 'Bein er lifandi vefur', allt: 'Allt beinið', texti: <><Mal>Beinin halda þér uppi, verja líffærin og eru stangirnar sem vöðvarnir toga í. Í þeim verða blóðfrumur til og þar geymir líkaminn kalk. <H b="111; Gr 13" /></Mal>
+    <Mal>Bein er úr seigum kollagenþráðum sem kalksölt setjast á. Vanti kalkið bognar beinið, vanti kollagenið brestur það. Frumur í beininu brjóta það niður og byggja það upp alla ævi. <H b="Gu 957–959; Ro 299, 767" /></Mal></> })
   const nytt = () => { nyttBein(); setBrot(false); setP(0) }, nyttR = () => { nullRO(); setAf([false, false]); setQ(0) }
-  useEffect(() => { nytt(); nullRO(); setAf([false, false]); setQ(40); setUt(ham === 'thattur' ? 45 : 0); setSk(ham === 'logun' ? 70 : 0) }, [ham, PS.T]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { nytt(); nullRO(); setAf([false, false]); setQ(40); setUt(ham === 'thattur' ? 45 : 0); setSk(ham === 'logun' ? 70 : ham === 'heild' ? 70 : 0) }, [ham, PS.T]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { BP.k = k / 100; BP.c = c / 100; if (!brot) BP.P = P / 100 }, [k, c, P, brot])
   useEffect(() => { RO.h = hol / 100; RO.P = Q / 100 }, [hol, Q])
   useEffect(() => { WO.alag = alag / 100; WO.litir = litir ? 1 : 0 }, [alag, litir])
@@ -53,8 +63,6 @@ export default function Beinvefur({ heim }: { heim: () => void }) {
       : k <= 30 && P > 20 ? <>Án kalksalta heldur beinið ekki lögun. Það gerist í beinkröm hjá börnum, þegar D-vítamín vantar og fæturnir bogna. <H b="Ro 299, 301" /></>
         : <>Kollagen þolir tog og kalksölt þola þrýsting. Þau vinna saman eins og járn og steypa. Um 70% af þyngd þétts beins eru kalksölt. <H b="Gu 957, 958; Al 688" /></>}</Mal>
     <div className="valkostir i-rod">{BLONDUR.map(([t, x, y]) => <button key={t} type="button" aria-pressed={k === x && c === y} onClick={() => { setK(x); setC(y); nytt() }}>{t}</button>)}</div>
-    <div className="styrkur"><label>Kalksölt: {k}%<input type="range" min={0} max={100} value={k} disabled={brot} onChange={(x) => setK(+x.target.value)} /></label></div>
-    <div className="styrkur"><label>Kollagen: {c}%<input type="range" min={0} max={100} value={c} disabled={brot} onChange={(x) => setC(+x.target.value)} /></label></div>
     <div className="styrkur"><label>Þungi: {P}%<input type="range" min={0} max={100} value={P} disabled={brot} onChange={(x) => setP(+x.target.value)} /></label></div>
     {brot ? <div className="takkar"><button type="button" className="adal" onClick={nytt}>Nýtt bein</button></div>
       : <div className="maelar thett"><div><span>Sveigja</span><b>{tala(beygja)}-föld</b></div><div><span>Þolir</span><b>{k <= 30 ? 'brotnar ekki' : `${Math.round(togthol(c / 100) * 100)}%`}</b></div></div>}
@@ -100,11 +108,12 @@ export default function Beinvefur({ heim }: { heim: () => void }) {
     <Mal className="smatt">Beinin eru ekki í sömu stærð innbyrðis. Um 80% af beinagrindinni er þétt bein og 20% frauðbein. <H b="114" /></Mal>
   </>
   return (
-    <Leiksvid titill="Beinvefur" heim={heim} ham={PS.flipi} hamir={[['prof', 'Kalk og kollagen'], ['ror', 'Af hverju holt?'], ['alag', 'Sniðið að álagi'], ['thattur', 'Inn í beinið'], ['logun', 'Lögun beina'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : ham} blad={PS.blad ?? { prof, ror, alag: alagBlad, thattur, logun }[ham]}>
+    <Leiksvid titill="Beinvefur" heim={heim} ham={PS.flipi} hamir={[['heild', 'Beinið'], ['prof', 'Kalk og kollagen'], ['ror', 'Af hverju holt?'], ['alag', 'Sniðið að álagi'], ['thattur', 'Inn í beinið'], ['logun', 'Lögun beina'], ['profa', 'Prófa mig']]} onHam={(x) => { setHam(x); kyn.nulla() }} lykill={PS.profa ? 'profa' : ham === 'heild' ? kyn.lykill : ham} blad={PS.blad ?? { heild: kyn.blad, prof, ror, alag: alagBlad, thattur, logun }[ham]}>
       {ham === 'prof' ? <Strigi key="p" horn={PROF} hlidrun={0.12} ljomi={0.3} lysing="Lærleggur í beygjuprófi með lóðum"><Suspense fallback={null}><Prof rofna={() => setBrot(true)} /></Suspense></Strigi>
         : ham === 'ror' ? <Strigi key="r" horn={ROR} hlidrun={0.12} ljomi={0.3} lysing="Gegnheil stöng og holt rör undir sama þunga"><Rorid h={hol / 100} rofna={(i) => setAf((a) => (i ? [a[0], true] : [true, a[1]]))} /></Strigi>
           : ham === 'alag' ? <Strigi key="a" horn={HALS} hlidrun={0.12} ljomi={0.3} lysing="Skorinn lærleggsháls með beinbjálkum"><Suspense fallback={null}><Hals /></Suspense></Strigi>
             : ham === 'thattur' ? <Strigi key="t" horn={THA} hlidrun={0.12} ljomi={0.3} lysing="Beinþáttur dreginn sundur í hringlög"><Thattur /></Strigi>
+              : ham === 'heild' ? <Strigi key="h" horn={LOG} hlidrun={0.12} ljomi={0.3} lysing="Lærleggur skorinn í miðju"><Suspense fallback={null}><Logun bein="laerleggur" />{KYN.filter((x) => kyn.sest(x.id)).map((x) => <Merki key={x.id} position={x.p!} hlid={x.hl! * (MJO ? 0.5 : 1)} texti={x.n} flokkur={kyn.valid === x.id ? 'lina fremst' : 'lina'} onSmell={() => kyn.smella(x.id)} />)}</Suspense></Strigi>
               : <Strigi key="l" horn={LOG} hlidrun={0.12} ljomi={0.3} lysing="Bein sem hægt er að skera í"><Suspense fallback={null}><Logun bein={bein} /></Suspense></Strigi>}
     </Leiksvid>
   )

@@ -48,7 +48,7 @@ export function Prof({ rofna }: { rofna: () => void }) {
       <group position={[0.2, 2.02, 0]} rotation={[0.25, -0.3, 0]} scale={1.18}>
         {nr.map(([z, y], j) => <Trefill key={j} geo={F.thr} efni={mK} p={[(j % 2) * 0.12, y, z]} j={j} c={cc} />)}
         <Eintok n={170} geo={F.kr} efni={mKr} f={(i, o) => { const j = i % 5, r = Math.floor(i / 5), s = Math.min(1, Math.max(0, (kk.current - slembi(i, 5)) * 9)); if (s < 0.02) return false; const w = (r % 3) * 2.1 + j, d = Math.floor(r / 3); o.position.set(-1.18 + d * 0.215 + (r % 3) * 0.07 + (j % 2) * 0.12, nr[j][1] + 0.115 * Math.cos(w), nr[j][0] + 0.115 * Math.sin(w)); o.rotation.x = -w + Math.PI / 2 - 1.57; o.scale.setScalar(s) }} />
-        <Merki position={[-1.35, 0.82, 0]} texti="Kollagen" /><Merki position={[1.35, 0.82, 0]} texti="Kalksölt" />
+        <Merki position={[-1.15, 0.1, 0.1]} hlid={-44} flokkur="lina" texti="Kollagen" /><Merki position={[1.2, 0.36, 0.1]} hlid={44} flokkur="lina" texti="Kalksölt" />
       </group>
     </group>
   )

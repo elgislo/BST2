@@ -38,7 +38,7 @@ export function Rorid({ h, rofna }: { h: number; rofna: (i: number) => void }) {
       {[-L, L].map((x) => <mesh key={x} position={[x, -R - 1, 0]} material={mS} raycast={() => null}><boxGeometry args={[0.22, 2, 0.9]} /></mesh>)}
       <group ref={G[i]}><mesh material={mO} rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[R + 0.03, 0.035, 12, 44]} /></mesh><mesh material={mL} position={[0, -R - 0.32, 0]}><cylinderGeometry args={[0.03, 0.03, 0.62, 12]} /></mesh>
         <Eintok n={12} geo={lod} efni={mL} f={(k, o) => { const s = Math.min(1, Math.max(0, RO.P * 5 - k)); if (s < 0.02) return false; o.position.set(0, -R - 0.66 - k * 0.155, 0); o.scale.set(s, 1, s) }} /></group>
-      <Merki position={[-L - 0.35, R + 0.4, 0]} texti={i ? 'Holt rör' : 'Gegnheil stöng'} />
+      <Merki position={[-L, R * 0.6, 0]} hlid={-44} flokkur="lina" texti={i ? 'Holt rör' : 'Gegnheil stöng'} />
     </group>) })}</group>
 }
 
@@ -55,6 +55,6 @@ export function Hals() {
   })
   return <group scale={3.1} position={[1.05, -5.75, 0]} rotation={[0, 0.14, 0]}><mesh geometry={nodes.laerleggur.geometry} material={m} raycast={() => null} />
     <group ref={or} position={[-0.42, 2.62, 0]}><mesh material={mO} rotation={[Math.PI, 0, 0]}><coneGeometry args={[0.07, 0.13, 28]} /></mesh><mesh material={mO} position={[0, 0.15, 0]}><cylinderGeometry args={[0.028, 0.028, 0.19, 20]} /></mesh></group>
-    <Merki position={[0.08, 1.42, 0]} texti="Þétt bein" hlid={44} flokkur="lina" /><Merki position={[-0.62, 1.98, 0]} texti="Bjálkar" /><Merki position={[0.04, 1.14, 0.03]} texti="Mergur" hlid={44} flokkur="lina" />
+    <Merki position={[0.08, 1.42, 0]} texti="Þétt bein" hlid={44} flokkur="lina" /><Merki position={[-0.42, 2.14, 0]} hlid={-54} flokkur="lina" texti="Bjálkar" /><Merki position={[0.04, 1.14, 0.03]} texti="Mergur" hlid={44} flokkur="lina" />
   </group>
 }

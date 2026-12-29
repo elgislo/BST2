@@ -72,7 +72,7 @@ export function Thattur({ merki = true }: { merki?: boolean }) {
       <mesh geometry={F.vo} material={mS} raycast={() => null} />
       <Eintok n={fr.length} geo={F.fr} efni={mF} f={(i, o) => { const q = fr[i], r = RC + (q.l + 1) * TY - 0.004; o.position.set(r * Math.cos(q.w), q.y + lyfta(q.l), r * Math.sin(q.w)); o.rotation.y = Math.PI / 2 - q.w; o.scale.setScalar(q.s) }} lita={(i, c) => c.copy(a).lerp(b, bylgja(fr[i].l))} />
       <Eintok n={12} geo={F.kor} efni={mS} f={(i, o) => { const c = OD[i]; if (!c) return false; o.position.set(c[0], -0.05, c[1]) }} />
-      {merki && <><Merki position={[0.05, 4.2, 0]} texti="Æðar og taug" breyta={(e) => { e.style.opacity = '1' }} /><Merki position={[-3.5, -0.75, -1.3]} texti="Æð úr beinhimnu" /><Merki position={[-1.9, 0.35, -1.7]} texti="Þétt bein" /></>}
+      {merki && <><Merki position={[0.2, 3.5, 0]} hlid={44} flokkur="lina" texti="Æðar og taug" breyta={(e) => { e.style.opacity = '1' }} /><Merki position={[-3.5, -1.7, -1.3]} hlid={-34} flokkur="lina" texti="Æð úr beinhimnu" /><Merki position={[-1.9, -0.05, -1.7]} hlid={-54} flokkur="lina" texti="Þétt bein" /></>}
     </group>
   )
 }
