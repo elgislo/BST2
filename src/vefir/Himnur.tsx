@@ -7,7 +7,7 @@ import { slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 import { useNet, useVef, type P3 } from '../sjukdomar/Senur'
-import type { Liffaeri, Vefur } from './gogn'
+import { VEFNOFN, type Liffaeri, type Vefur } from './gogn'
 import { blanda, Thekja } from './Thekja'
 
 const FL = blanda('flogu1', 'flogu1', 0), ST = blanda('stu1', 'stu1', 0)
@@ -53,9 +53,16 @@ const LAG: Record<Liffaeri, { net: string; s: number; p: P3; r?: P3; h: Hl[] }> 
   hjarta: { net: 'hjarta', s: 3.1, p: [-0.1, -0.35, 0], h: [['hgatt', 'thekja'], ['vgatt', 'thekja'], ['hslegill', 'thekja'], ['vslegill', 'thekja'], ['thriblodka', 'stod'], ['miturloka', 'stod'], ['lungnaloka', 'stod'], ['osaedarloka', 'stod'], ['sleglaveggur', 'vodvi'], ['vgattveggur', 'vodvi'], ['hgattveggur', 'vodvi'], ['nabbavodvar', 'vodvi'], ['hjarta_taugar', 'taug']] },
   hud: { net: 'hud', s: 0.66, p: [0, 1.7, 0], h: [['hornlag', 'thekja', { ...T, a: '#e8c090', b: '#b88058' }], ['kornalag', 'thekja'], ['thyrnalag', 'thekja'], ['grunnlag', 'thekja'], ['harsekkur', 'thekja'], ['harrot', 'thekja', { ...T, a: '#7a4a30', b: '#3a2018' }], ['harleggur', 'thekja', { ...T, a: '#7a4a30', b: '#3a2018' }], ['fitukirtill', 'thekja'], ['svitakirtill', 'thekja'], ['apokrin', 'thekja'], ['nabbalag', 'stod'], ['netlag', 'stod'], ['fita', 'stod', { ...S, a: '#dcb050', b: '#a8782c' }], ['harreisir', 'vodvi'], ['vodvi', 'vodvi'], ['taugar', 'taug'], ['snertinemi', 'taug'], ['thrystinemi', 'taug']] },
 }
-export function Rontgen({ l, v }: { l: Liffaeri; v: Vefur | null }) {
+/** Einn staður fyrir hvern vef sem sést utan á líffærinu. Smellur sýnir vefinn einan. */
+const NOFN: Record<Liffaeri, [Vefur, P3, number][]> = {
+  barki: [['thekja', [-1.15, -0.5, 1.5], -90], ['stod', [1.25, 0.6, 1.3], 80], ['vodvi', [0.1, -1.3, 1.4], -110], ['taug', [2.0, -0.7, 0.5], 40]],
+  hjarta: [['vodvi', [-0.6, -0.7, 1.2], -100], ['taug', [1.1, 0.1, 1], 100]],
+  magi: [['thekja', [-1, 1.75, 0.3], 130], ['stod', [-1.7, 1.38, 0.9], -40], ['vodvi', [-1.2, -0.7, 1], -90], ['taug', [1.5, -0.6, 0.9], 60]],
+  hud: [['thekja', [-1.8, 1.15, 0], -50], ['stod', [1.9, 0.3, 0], 50], ['vodvi', [1.6, -2.1, 0.1], 60], ['taug', [1.6, -1.2, 0.1], 60]],
+}
+export function Rontgen({ l, v, onVelja }: { l: Liffaeri; v: Vefur | null; onVelja?: (v: Vefur) => void }) {
   const L = LAG[l], a = useNet(L.net), b = useNet('vefjakubbar'), g = { ...a, ...b }
   const e = useMemo(() => L.h.map(([, t, u], i) => { const m = vefjaefni(u ?? { thekja: T, stod: S, vodvi: V, taug: G }[t]); m.transparent = true; m.userData.o = 1; m.side = l === 'hjarta' && t === 'stod' ? THREE.DoubleSide : THREE.FrontSide; void i; return m }), [l])
   useFrame((_, dt) => e.forEach((m, i) => { const mark = v === 'stod' && (L.h[i][0] === 'barki_slima' || L.h[i][0] === 'barki_ytra') ? 0.16 : !v || v === L.h[i][1] ? 1 : 0.07; m.opacity += (mark - m.opacity) * Math.min(1, dt * 5); const heil = m.opacity > 0.95; if (m.depthWrite !== heil) m.depthWrite = heil; m.userData.u.vR.value = v === L.h[i][1] ? 0.5 : 0.22 }))
-  return <group scale={L.s} position={L.p} rotation={L.r ?? [0, 0, 0]}>{L.h.map(([n], i) => <mesh key={n} geometry={g[n]} material={e[i]} renderOrder={v && L.h[i][1] !== v ? 4 : 0} />)}</group>
+  return <>{!v && NOFN[l].map(([k, p, h]) => <Merki key={k} position={p} hlid={innerWidth < 760 ? h * 0.5 : h} flokkur="lina" texti={VEFNOFN[k]} onSmell={onVelja && (() => onVelja(k))} />)}<group scale={L.s} position={L.p} rotation={L.r ?? [0, 0, 0]}>{L.h.map(([n], i) => <mesh key={n} geometry={g[n]} material={e[i]} renderOrder={v && L.h[i][1] !== v ? 4 : 0} />)}</group></>
 }
