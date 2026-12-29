@@ -13,7 +13,7 @@ const HAMIR: [Ham, string][] = [['mitosa', 'Mítósa'], ['meiosa', 'Meiósa'], [
 
 const MIT_FASAR: { t: string; fra: number; x: string }[] = [
   { t: 'Interfasi', fra: 0, x: 'Fruman vex, afritar DNA sitt og tvöfaldar geislaskautið. Litningarnir eru óþéttir innan kjarnahjúpsins svo hægt er að lesa genin.' },
-  { t: 'Prófasi', fra: 0.16, x: 'Afritaðir litningar (tveir systurlitningsþræðir tengdir með cohesin-próteinum) þéttast. Örpípluspóla myndast frá geislaskautunum tveimur og kjarnahjúpurinn rofnar síðan í lokaupphafi svo spólan nái til litninganna.' },
+  { t: 'Prófasi', fra: 0.16, x: 'Afritaðir litningar (tveir systurlitningsþræðir tengdir með cohesin-próteinum) þéttast. Örpípluspóla myndast frá geislaskautunum tveimur. Strax á eftir brotnar kjarnahjúpurinn niður svo spólan nái til litninganna.' },
   { t: 'Metafasi', fra: 0.44, x: 'Spóluþræðir frá gagnstæðum endum festast á þráðhöft systurlitningsþráðanna og toga þá á nákvæma miðlínu frumunnar. Spennan staðfestir að allt sé rétt fest áður en skipt er.' },
   { t: 'Anafasi', fra: 0.57, x: 'Cohesin-tengin eru klippt í sundur samtímis. Systurlitningsþræðirnir skiljast að, spóluþræðirnir styttast og skautin færast fjær hvort öðru svo hvort safn dregst að sínum enda.' },
   { t: 'Telófasi', fra: 0.74, x: 'Bæði litningasöfnin eru komin að skautunum. Nýr kjarnahjúpur lokast um hvorn kjarna og samdráttarhringur úr aktíni og mýósíni byrjar að myndast undir frumuhimnunni.' },
@@ -48,16 +48,18 @@ function nyrMitFasi() {
   timi.spilar = false
 }
 
-const S = (p: number, i: number, o: string[]): [Spurn, number] => [{ q: 'Hvaða fasi er á myndinni?', o: [MEI_FASAR[i].t, ...o], x: MEI_FASAR[i].x, b: MEI_FASAR[i].b }, p]
-const T = (q: string, o: string[], x: string, b: string, p = 1): [Spurn, number] => [{ q, o, x, b }, p]
-const SP: [Spurn, number][] = [
+/** Spurningin, hvar myndin stendur á meðan spurt er og hvað sést eftir svar. Myndin má ekki gefa svarið eða vísa á rangt svar. */
+type Profspurn = [Spurn, number, { p: number; egg: boolean }?]
+const S = (p: number, i: number, o: string[]): Profspurn => [{ q: 'Hvaða fasi er á myndinni?', o: [MEI_FASAR[i].t, ...o], x: MEI_FASAR[i].x, b: MEI_FASAR[i].b }, p]
+const T = (q: string, o: string[], x: string, b: string, p = 0, eftir?: Profspurn[2]): Profspurn => [{ q, o, x, b }, p, eftir]
+const SP: Profspurn[] = [
   S(0.27, 1, ['Prófasi II', 'Metafasi I', 'Interfasi']), S(0.35, 2, ['Metafasi II', 'Anafasi I', 'Prófasi I']), S(0.45, 3, ['Anafasi II', 'Telófasi I', 'Metafasi I']), S(0.69, 6, ['Metafasi I', 'Anafasi II', 'Prófasi II']), S(0.78, 7, ['Anafasi I', 'Telófasi II', 'Metafasi II']),
   T('Hvað skilst að í anafasa I?', ['Samstæðir litningar', 'Systurlitningsþræðir', 'Kjarnakorn', 'Deilikorn'], 'Systurlitningsþræðirnir skiljast ekki að fyrr en í anafasa II.', 'Al 653, 654', 0.44),
   T('Hvenær verður víxlun?', ['Í prófasa I', 'Í prófasa II', 'Í metafasa I', 'Í interfasa'], 'Víxlun verður þegar samstæðir litningar parast og mynda víxlstaði.', 'Al 652, 653', 0.28),
-  T('Hve marga litninga hefur sáðfruma manns?', ['23', '46', '92', '22'], 'Kynfrumur eru einlitna (n). Við frjóvgun verða litningarnir aftur 46 (2n).', 'Al 180, 647; Gu 1003'),
+  T('Hve marga litninga hefur sáðfruma manns?', ['23', '46', '92', '22'], 'Kynfrumur eru einlitna (n). Við frjóvgun verða litningarnir aftur 46 (2n).', 'Al 180, 647; Gu 1003', 0, { p: 1, egg: false }),
   T('Hver er útkoma mítósu?', ['Tvær eins tvílitna frumur', 'Fjórar ólíkar einlitna frumur', 'Tvær einlitna frumur', 'Fjórar eins tvílitna frumur'], 'Meiósa gefur hins vegar fjórar ólíkar einlitna frumur.', 'Al 622, 650'),
-  T('Hve margar eggfrumur verða úr einni eggmóðurfrumu?', ['Ein', 'Tvær', 'Fjórar', 'Átta'], 'Hinar verða skautfrumur svo eggfruman haldi næringu og umfrymi.', 'Gu 1003; 546'),
-  T('Hvenær lýkur eggfruman meiósu II?', ['Þegar sáðfruma kemst inn í hana', 'Fyrir fæðingu', 'Við egglos', 'Við kynþroska'], 'Meiósa I klárast rétt fyrir egglos en meiósa II aðeins við frjóvgun.', 'Gu 1003; 546'),
+  T('Hve margar eggfrumur verða úr einni eggmóðurfrumu?', ['Ein', 'Tvær', 'Fjórar', 'Átta'], 'Hinar verða skautfrumur svo eggfruman haldi næringu og umfrymi.', 'Gu 1003; 546', 0, { p: 1, egg: true }),
+  T('Hvenær lýkur eggfruman meiósu II?', ['Þegar sáðfruma kemst inn í hana', 'Fyrir fæðingu', 'Við egglos', 'Við kynþroska'], 'Meiósa I klárast rétt fyrir egglos en meiósa II aðeins við frjóvgun.', 'Gu 1003; 546', 0, { p: 1, egg: true }),
   T('Hvað eru samstæðir litningar?', ['Litningar með sömu gen, einn frá hvoru foreldri', 'Tveir eins þræðir á sama þráðhafti', 'Litningar í tveimur systurfrumum', 'Tveir X-litningar'], 'Annar kemur frá móður og hinn frá föður. Tveir afritaðir þræðir á sama litningi eru systurlitningsþræðir.', 'Al 180, 651', 0.28),
 ]
 const ANNAR = [['#8a5cf0', '#c05cf0'], ['#3fae5a', '#8fbe3a']]
@@ -159,7 +161,7 @@ export default function Frumuskipting({ heim }: { heim: () => void }) {
         <button type="button" aria-pressed={profGerd === 'mitosa'} onClick={() => { setProfGerd('mitosa'); setQ({ rett: 0, alls: 0, svar: -1 }); nyrMitFasi(); setPm(timi.p) }}>Hvaða fasi? (Mítósa)</button>
       </div>
       {profGerd === 'meiosa' ? (
-        <Prof spurningar={SP.map((x) => x[0])} onStada={(n) => { mei.spilar = false; mei.p = SP[n][1] }} />
+        <Prof spurningar={SP.map((x) => x[0])} onStada={(n, sv) => { const e = sv ? SP[n][2] : undefined; mei.spilar = false; mei.egg = !!e?.egg; mei.p = e ? e.p : SP[n][1] }} />
       ) : (
         <><p className="talning">{q.rett} af {q.alls} rétt</p><h2>Hvaða fasi er þetta?</h2>
           <div className="valkostir">{MIT_FASAR.slice(0, 5).map((k, j) => <button key={k.t} type="button" disabled={svarad} className={svarad && j === im ? 'svar-rett' : q.svar === j ? 'svar-rangt' : ''} onClick={() => setQ({ rett: q.rett + (j === im ? 1 : 0), alls: q.alls + 1, svar: j })}>{k.t}</button>)}</div>
