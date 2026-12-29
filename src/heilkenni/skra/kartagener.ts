@@ -1,7 +1,7 @@
 import type { Heilkenni } from '../gerd'
 
 export const kartagener: Heilkenni = {
-  id: 'kartagener', n: 'Kartagener', lina: 'Bifhárin slá ekki og líffærin geta speglast', litur: '#e0a070', leit: 'kartagener syndrome bifhár cilia primary ciliary dyskinesia PCD situs inversus dextrocardia bronchiectasis dynein DNAH5 spegluð líffæri immotile cilia',
+  id: 'kartagener', n: 'Kartagener', lina: 'Bifhárin slá ekki og líffærin geta speglast', litur: '#e0a070', leit: 'kartagener syndrome bifhár cilia primary ciliary dyskinesia PCD situs inversus dextrocardia berkjuskúlk bronchiectasis dynein DNAH5 spegluð líffæri immotile cilia',
   skref: [
     {
       t: 'Bifhárin', h: 'Færibandið í öndunarveginum stöðvast', x: 'Örfín bifhár þekja öndunarveginn. Þau slá í takt og ýta slími með ryki og bakteríum upp í kok. Í Kartagener slá þau illa eða alls ekki.', b: 'Al 582; Ro 471', r: ['kar_yfirlit'], vissa: 'stadfest', sena: 'Harin',
@@ -29,7 +29,7 @@ export const kartagener: Heilkenni = {
       smatt: 'Myndin sýnir fóstrið eins og það snúi að þér. Vinstri hlið þess er því hægra megin á skjánum.',
     },
     {
-      t: 'Líffærin', h: 'Hjartað getur verið hægra megin', x: 'Þegar öll líffærin eru spegluð heitir það situs inversus. Kartagener er nafnið á því þegar það fer saman við bronchiectasis og langvinna skútabólgu.', r: ['kar_situs', 'kar_yfirlit'], vissa: 'stadfest', sena: 'Liffaerin',
+      t: 'Líffærin', h: 'Hjartað getur verið hægra megin', x: 'Þegar öll líffærin eru spegluð heitir það situs inversus. Kartagener er nafnið á því þegar það fer saman við berkjuskúlk og langvinna skútabólgu.', r: ['kar_situs', 'kar_yfirlit'], vissa: 'stadfest', sena: 'Liffaerin',
       lykill: [['#b83c48', 'Hjarta'], ['#8a4a38', 'Lifur'], ['#d89a78', 'Magi'], ['#7a4a90', 'Milta']],
       kostir: [
         { n: 'Algengasta röðin', x: 'Hjartað vísar til vinstri. Lifrin er hægra megin og maginn vinstra megin.' },
@@ -39,7 +39,7 @@ export const kartagener: Heilkenni = {
       smatt: 'Þriðja myndin er eitt dæmi af mörgum.',
     },
     {
-      t: 'Lungun', h: 'Berkjurnar víkka og ná sér ekki', x: 'Slím sem situr eftir veldur sýkingum aftur og aftur. Bólgan skemmir veggi berkjanna og þær víkka til frambúðar. Þetta heitir bronchiectasis.', b: 'Ro 470–471', r: ['kar_yfirlit'], vissa: 'stadfest', sena: 'Lungun',
+      t: 'Lungun', h: 'Berkjurnar víkka og ná sér ekki', x: 'Slím sem situr eftir veldur sýkingum aftur og aftur. Bólgan skemmir veggi berkjanna og þær víkka til frambúðar. Þetta heitir berkjuskúlk.', b: 'Ro 470–471', r: ['kar_yfirlit'], vissa: 'stadfest', sena: 'Lungun',
       lykill: [['#e08a80', 'Berkjur'], ['#c8d880', 'Slím'], ['#58b070', 'Bakteríur']],
       kostir: [
         { n: 'Slímið fer upp', x: 'Berkjurnar mjókka út og haldast hreinar.' },
@@ -92,14 +92,14 @@ export const kartagener: Heilkenni = {
     },
   ],
   breytt: [
-    { n: 'Orsökin', adur: 'Árið 1933 var þrennunni lýst: spegluð líffæri, bronchiectasis og skútabólga. Ekki var vitað hvað tengdi þetta saman.', nu: 'Á áttunda áratugnum kom í ljós að bifhárin slá ekki rétt. Það skýrir allt þrennt.', vissa: 'stadfest', r: ['kar_tilfelli', 'kar_yfirlit'] },
+    { n: 'Orsökin', adur: 'Árið 1933 var þrennunni lýst: spegluð líffæri, berkjuskúlk og skútabólga. Ekki var vitað hvað tengdi þetta saman.', nu: 'Á áttunda áratugnum kom í ljós að bifhárin slá ekki rétt. Það skýrir allt þrennt.', vissa: 'stadfest', r: ['kar_tilfelli', 'kar_yfirlit'] },
     { n: 'Greiningin', adur: 'Bifhárin voru skoðuð í rafeindasmásjá. Þannig finnast um 70 af hverjum 100.', nu: 'Nú er fleiru beitt saman: mælingu á NO í nefi, erfðaprófi og smásjá. Ekkert eitt próf útilokar þetta.', vissa: 'stadfest', r: ['kar_yfirlit'] },
   ],
   spurn: [
     { q: 'Hvað gera bifhárin í öndunarveginum?', o: ['Ýta slími og ryki upp í kok', 'Taka upp súrefni', 'Hita loftið', 'Búa til slím'], x: 'Þau slá í takt og færa slímið í eina átt.', b: 'Al 582' },
     { q: 'Hvaða prótein sveigir bifhárið?', o: ['Dynein', 'Mýósín', 'Kollagen', 'Hemóglóbín'], x: 'Það situr á pípupörunum og togar í næsta par.', b: 'Al 582–583' },
     { q: 'Hvers vegna geta líffærin speglast?', o: ['Straumurinn sem velur hlið verður ekki til í fóstrinu', 'Hjartað flyst eftir fæðingu', 'Lungun ýta hjartanu', 'Barnið snýr öfugt í móðurkviði'], x: 'Án straumsins ræður tilviljun.', r: ['kar_yfirlit'] },
-    { q: 'Hvað er bronchiectasis?', o: ['Varanleg víkkun á berkjum', 'Krampi í berkjum', 'Vökvi í brjóstholi', 'Of mörg bifhár'], x: 'Sýkingar og bólga skemma veggi berkjanna.', b: 'Ro 470–471' },
+    { q: 'Hvað er berkjuskúlk?', o: ['Varanleg víkkun á berkjum', 'Krampi í berkjum', 'Vökvi í brjóstholi', 'Of mörg bifhár'], x: 'Sýkingar og bólga skemma veggi berkjanna.', b: 'Ro 470–471' },
     { q: 'Hvers vegna synda sáðfrumur oft illa?', o: ['Halinn er byggður eins og bifhár', 'Þær eru of stórar', 'Þær vantar kjarna', 'Þær eru of margar'], x: 'Halinn notar líka dynein.', b: 'Ro 471' },
     { q: 'Hvernig erfist þetta oftast?', o: ['Tvö breytt gen, eitt frá hvoru foreldri', 'Eitt breytt gen frá öðru foreldri', 'Aðeins frá móður', 'Það erfist aldrei'], x: 'Foreldrarnir eru þá arfberar.', b: 'Ro 471' },
   ],

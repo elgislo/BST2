@@ -35,7 +35,7 @@ export const hippellindau: Heilkenni = {
         { id: 'nyru', n: 'Nýru', p: [-0.5, 1.95, 0.1], hl: -90, lif: ['nyru'], d: 7, m: 'Blöðrur og æxli', med: { h: 'Nýru', x: 'Blöðrur eru algengar og hættan á nýrnakrabbameini er aukin.', b: 'Ro 847', r: ['vhl_taug'] } },
         { id: 'bris', n: 'Bris', p: [0.2, 2.3, 0.6], hl: 90, lif: ['bris'], d: 7, m: 'Blöðrur', med: { h: 'Bris', x: 'Þar myndast helst blöðrur og stundum æxli úr hormónafrumum.', b: 'Ro 847', r: ['vhl_taug'] } },
       ],
-      smatt: 'Í sumum fjölskyldum myndast líka æxli í nýrnahettum, pheochromocytoma, sem losar adrenalín.',
+      smatt: 'Í sumum fjölskyldum myndast líka æxli í nýrnahettum, litfíklaæxli, sem losa adrenalín.',
     },
     {
       t: 'Erfðirnar', h: 'Annað höggið kemur síðar', x: 'Börn fólks með heilkennið erfa breytta genið í helmingi tilfella. Æxli myndast þó ekki fyrr en hitt eintakið bilar líka í einhverri frumu.', b: 'Ro 847', r: ['vhl_taug'], vissa: 'stadfest', sena: 'Arfur', horn: { fra: [1.4, 5.6, 13], a: [0.45, 0, 0] },

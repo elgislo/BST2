@@ -7,5 +7,5 @@ export default [
   w('Belzutifan', 'belzutifan', 'Lyf sem sest á HIF-2 og hindrar að það tengist samstarfspróteini sínu. Þá kviknar ekki á genunum sem það stýrir.', undefined, ['vhl_surefni']),
   w('Endothelin', 'endothelin', 'Boðefni úr æðaþeli sem dregur æðar kröftuglega saman.', 'RD 294'),
   w('Bosentan', 'bosentan', 'Lyf sem sest á viðtaka endothelins og hindrar að það dragi æðar saman. Notað við lungnaháþrýstingi.', 'RD 294, 308'),
-  w('Clubbing', 'clubbing', 'Fingurgómar breikka og neglur verða kúptar. Sést við langvinnan súrefnisskort.', 'Ro 372', ['eis_blod']),
+  w('Kylfufingur', 'kylfufingur, kylfufingri, kylfufingurs, kylfufingra, kylfufingrum, kylfufingurnir, kylfufingurna, kylfufingrunum, kylfufingranna, klumbufingur, clubbing', 'Fingurgómar breikka og neglur verða kúptar (clubbing). Sést við langvinnan súrefnisskort.', 'Ro 372', ['eis_blod']),
 ]

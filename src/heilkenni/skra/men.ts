@@ -1,7 +1,7 @@
 import type { Heilkenni } from '../gerd'
 
 export const men: Heilkenni = {
-  id: 'men', n: 'MEN-heilkenni', lina: 'Æxli í mörgum innkirtlum', litur: '#d86a9a', leit: 'men multiple endocrine neoplasia men1 men2 men2a men2b wermer sipple ret kalkkirtlar pheochromocytoma skjaldkirtill innkirtlar',
+  id: 'men', n: 'MEN-heilkenni', lina: 'Æxli í mörgum innkirtlum', litur: '#d86a9a', leit: 'men multiple endocrine neoplasia men1 men2 men2a men2b wermer sipple ret kalkkirtlar litfíklaæxli pheochromocytoma skjaldkirtill innkirtlar',
   skref: [
     {
       t: 'Kirtlarnir', h: 'Sama breyting, margir kirtlar', x: 'MEN stendur fyrir multiple endocrine neoplasia, æxli í mörgum innkirtlum. Til eru tvær megingerðir. Hér eru kirtlarnir í MEN1.', b: 'Ro 761', vissa: 'stadfest',
@@ -49,7 +49,7 @@ export const men: Heilkenni = {
       smatt: 'Hvenær það er gert fer meðal annars eftir því hvaða breyting er í RET.',
     },
     {
-      t: 'Adrenalín', h: 'Hviður úr nýrnahettu', x: 'Um helmingur fólks með MEN2A fær pheochromocytoma, æxli í nýrnahettumerg. Það losar adrenalín og noradrenalín.', b: 'Ro 760, 762', vissa: 'stadfest', sena: 'Adrenalin',
+      t: 'Adrenalín', h: 'Hviður úr nýrnahettu', x: 'Um helmingur fólks með MEN2A fær litfíklaæxli, æxli í nýrnahettumerg. Það losar adrenalín og noradrenalín.', b: 'Ro 760, 762', vissa: 'stadfest', sena: 'Adrenalin',
       lykill: [['#e86a50', 'Adrenalín'], ['#8a4a90', 'Æxli']],
       kostir: [
         { n: 'Án æxlis', x: 'Nýrnahettan losar adrenalín þegar líkaminn þarf á því að halda.', b: 'Gu 737' },
@@ -77,7 +77,7 @@ export const men: Heilkenni = {
     { q: 'Hvað er oftast fyrsta merkið um MEN1?', o: ['Ofvirkir kalkkirtlar', 'Krabbamein í skjaldkirtli', 'Flog', 'Útbrot'], x: 'Kalk í blóði hækkar.', b: 'Ro 761' },
     { q: 'Hvernig breytist RET í MEN2?', o: ['Viðtakinn er alltaf virkur', 'Viðtakinn hverfur', 'Viðtakinn eyðir insúlíni', 'Genið færist á Y-litning'], x: 'Fruman fær vaxtarboð án boðefnis.', b: 'Ro 762' },
     { q: 'Hvaða frumur í skjaldkirtli eiga í hlut í MEN2?', o: ['C-frumur', 'Rauð blóðkorn', 'Beinfrumur', 'Stafir'], x: 'Þær mynda kalsítónín.', b: 'Gu 966; Ro 762' },
-    { q: 'Hvað losar pheochromocytoma?', o: ['Adrenalín og noradrenalín', 'Insúlín', 'Gastrín', 'Melatónín'], x: 'Blóðþrýstingur hækkar.', b: 'Ro 760' },
+    { q: 'Hvað losar litfíklaæxli?', o: ['Adrenalín og noradrenalín', 'Insúlín', 'Gastrín', 'Melatónín'], x: 'Blóðþrýstingur hækkar.', b: 'Ro 760' },
     { q: 'Hvers vegna er skjaldkirtill stundum fjarlægður úr börnum með MEN2?', o: ['Til að koma í veg fyrir krabbamein', 'Til að lækka blóðsykur', 'Til að laga genið', 'Til að stöðva flog'], x: 'Genapróf sýnir hverjir eru með breytinguna.', b: 'Ro 762', r: ['men_born'] },
   ],
 }

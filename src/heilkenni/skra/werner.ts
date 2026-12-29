@@ -1,7 +1,7 @@
 import type { Heilkenni } from '../gerd'
 
 export const werner: Heilkenni = {
-  id: 'werner', n: 'Werner', lina: 'Merki öldrunar koma áratugum fyrr', litur: '#c87ab0', leit: 'werner progeria ótímabær öldrun öldrun wrn helicase telomere drer grátt hár sykursýki beinþynning',
+  id: 'werner', n: 'Werner', lina: 'Merki öldrunar koma áratugum fyrr', litur: '#c87ab0', leit: 'werner progeria ótímabær öldrun öldrun wrn helicase oddhulsa telomere drer grátt hár sykursýki beinþynning',
   skref: [
     {
       t: 'Ensímið', h: 'WRN greiðir úr DNA', x: 'Þegar DNA er afritað þarf að opna það. Ensímið WRN hjálpar til þar sem DNA er flókið. Í Werner vantar það.', r: ['wer_wrn'], vissa: 'stadfest', sena: 'Vinda',
@@ -21,8 +21,8 @@ export const werner: Heilkenni = {
       smatt: 'Fjöldi frumna á myndinni er til skýringar.',
     },
     {
-      t: 'Endarnir', h: 'Stöku litningsendar týnast', x: 'Á enda hvers litnings er telomere, hetta sem ver endann. Án WRN hverfur ein og ein hetta við afritun.', b: 'Ro 26–27; Al 182', r: ['wer_wrn', 'wer_telo'], vissa: 'liklegt', sena: 'Endarnir',
-      lykill: [['#f0b040', 'Telomere'], ['#7a88c8', 'Litningur']],
+      t: 'Endarnir', h: 'Stöku litningsendar týnast', x: 'Á enda hvers litnings er oddhulsa, hetta sem ver endann. Án WRN hverfur ein og ein hetta við afritun.', b: 'Ro 26–27; Al 182', r: ['wer_wrn', 'wer_telo'], vissa: 'liklegt', sena: 'Endarnir',
+      lykill: [['#f0b040', 'Oddhulsa'], ['#7a88c8', 'Litningur']],
       kostir: [
         { n: 'Með WRN', x: 'Hettan er á öllum endum. Hún styttist aðeins við hverja skiptingu.', b: 'Ro 26–27' },
         { n: 'Án WRN', x: 'Flestar hettur eru á sínum stað en stöku vantar. Fruman les beran enda sem brotið DNA og hættir að skipta sér.', b: 'Ro 27', r: ['wer_wrn'] },

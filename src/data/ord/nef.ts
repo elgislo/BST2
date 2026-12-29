@@ -8,7 +8,7 @@ export default [
   w('Miðsnesi', 'miðsnesi, miðsnesið, miðsnesinu, miðsnesis, miðsnesisins', 'Veggurinn á milli nasanna. Hann er úr brjóski að framan og beini að aftan.', 'Gr 1077'),
   w('Ennishola', 'ennishola, ennisholu, ennisholan, ennisholuna, ennisholunni, ennisholur, ennisholum, ennisholurnar', 'Loftfyllt hol í enninu, fóðrað slímhúð. Það tæmist niður í nefið.', 'Gr 1074'),
   w('Ethmoidal cells', 'ethmoidal cells', 'Mörg lítil lofthólf á milli augnanna. Þau eru einn af fjórum skútum nefsins.', 'Gr 1074, 1075'),
-  w('Sphenoidal sinus', 'sphenoidal sinus', 'Loftfyllt hol í fleygbeininu, aftast og efst í nefinu. Heiladingullinn liggur ofan á því.', 'Gr 1076'),
+  w('Fleygskúti', 'fleygskúti, fleygskúta, fleygskútinn, fleygskútann, fleygskútanum, fleygskútans, fleygskútar, fleygskútum, fleygskútarnir, fleygskútana, fleygskútunum, fleygskútanna, sphenoidal sinus', 'Loftfyllt hol í fleygbeininu (sphenoidal sinus), aftast og efst í nefinu. Heiladingullinn liggur ofan á því.', 'Gr 1076'),
   w('Cribriform plate', 'cribriform plate', 'Þunn beinplata í nefþakinu með mörgum götum. Þræðir lyktarnemanna fara þar upp í heila.', 'Gr 1071; Gu 650'),
   w('Glomerulus í lyktarklumbu', 'glomerulus, glomeruli', 'Hnoðri í lyktarklumbunni þar sem þræðir úr lyktarnemum af sömu gerð enda.', 'Gu 650'),
   w('Nasal cycle', 'nasal cycle', 'Nasirnar þrútna og hjaðna til skiptis yfir daginn.', undefined, ['pendolino18']),

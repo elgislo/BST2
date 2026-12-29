@@ -43,7 +43,7 @@ export const eisenmenger: Heilkenni = {
         { id: 'hjarta', n: 'Hjarta', p: [0.25, 3.8, 0.7], hl: 90, lif: ['hjarta'], d: 7, m: 'Hægri slegill', med: { h: 'Hjarta', x: 'Hægri slegillinn dælir á móti háum þrýstingi. Það getur endað með hjartabilun og takttruflunum.', b: 'Ro 370', r: ['eis_blod', 'eis_yfirlit'] } },
         { id: 'lungu', n: 'Lungu', p: [-0.55, 4.1, 0.7], hl: -90, lif: ['lungu'], d: 7, m: 'Blóðhósti', med: { h: 'Lungu', x: 'Æðar í lungum geta rofnað og blóð komið upp með hósta.', r: ['eis_blod'] } },
         { id: 'heili', n: 'Heili', p: [0.2, 7.1, 0.5], hl: 90, lif: ['heili'], d: 7, m: 'Ígerð', med: { h: 'Heili', x: 'Lungun sía ekki blóðið sem fer um opið. Blóðtappar geta því borist til heilans. Ígerð í heila er líka þekktur fylgikvilli.', b: 'Ro 371–372', r: ['eis_blod'] } },
-        { id: 'hendur', n: 'Fingur', p: [-2.88, -1.35, 0.45], hl: 90, sv: 'blettur', d: 10, m: 'Breiðir gómar', med: { h: 'Fingurgómar', x: 'Þeir verða breiðir og kúptir við langvinnan súrefnisskort. Það heitir clubbing á ensku.', b: 'Ro 372', r: ['eis_blod'] } },
+        { id: 'hendur', n: 'Fingur', p: [-2.88, -1.35, 0.45], hl: 90, sv: 'blettur', d: 10, m: 'Breiðir gómar', med: { h: 'Fingurgómar', x: 'Þeir verða breiðir og kúptir við langvinnan súrefnisskort. Slíkir fingur heita kylfufingur.', b: 'Ro 372', r: ['eis_blod'] } },
       ],
     },
     {

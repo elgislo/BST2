@@ -36,7 +36,7 @@ export const hepatopulmonary: Heilkenni = {
         { id: 'varir', n: 'Varir', p: [-0.3, 6.4, 0.55], hl: -90, sv: 'blettur', d: 7, m: 'Blámi', med: { h: 'Varir', x: 'Varir og neglur geta orðið bláleitar þegar súrefni vantar í blóðið.', b: 'Ro 610', r: ['hps_fimm'] } },
         { id: 'lungu', n: 'Lungu', p: [0.55, 4.1, 0.7], hl: 90, lif: ['lungu'], d: 7, m: 'Mæði', med: { h: 'Lungu', x: 'Mæði kemur fyrst við áreynslu og síðar í hvíld.', r: ['hps_yfirlit'] } },
         { id: 'lifur', n: 'Lifur', p: [-0.35, 2.7, 0.65], hl: -90, lif: ['lifur'], d: 7, m: 'Upphafið', med: { h: 'Lifur', x: 'Heilkennið getur komið fram þótt lifrin sé aðeins lítið skemmd.', r: ['hps_fimm'] } },
-        { id: 'hendur', n: 'Fingur', p: [-2.88, -1.35, 0.45], hl: 90, sv: 'blettur', d: 10, m: 'Breiðir gómar', med: { h: 'Fingur', x: 'Fingurgómarnir geta breikkað og neglurnar orðið kúptar. Það heitir clubbing á ensku.', r: ['hps_fimm'] } },
+        { id: 'hendur', n: 'Fingur', p: [-2.88, -1.35, 0.45], hl: 90, sv: 'blettur', d: 10, m: 'Breiðir gómar', med: { h: 'Fingur', x: 'Fingurgómarnir geta breikkað og neglurnar orðið kúptar. Slíkir fingur heita kylfufingur.', r: ['hps_fimm'] } },
       ],
     },
     {
