@@ -2,20 +2,29 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { H } from '../../components/Smatt'
 import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
+import { MJO, useKynning, type Hluti } from '../../liffaerin/Kynning'
+import { Merki } from '../../svid/Merki'
 import { useTif } from '../sameiginlegt/tif'
 import { GI, Gigt, type Gerd } from './Gigt'
 import { Hne, KN, type Band } from './Hne'
 import { SK, Skalar } from './Skalar'
 import { STELL, TF, Thofi } from './Thofi'
 import { useProfa, useSvarsena } from '../sameiginlegt/profa'
+import { Takkar } from '../../lifur/efni'
 import { SPURN } from '../spurn/alag'
 import '../stod.css'
 
-type Ham = 'skal' | 'hne' | 'thofi' | 'gigt'
+type Ham = 'heild' | 'skal' | 'hne' | 'thofi' | 'gigt'
 type Thofaham = 'dagur' | 'stada' | 'los'
 const simi = matchMedia('(max-width: 760px)').matches
-const HORN: Record<Ham, Horn> = simi ? { skal: { fra: [0.4, 0.3, 19], a: [0.4, -1.4, 0] }, hne: { fra: [0.9, 0.5, 20], a: [0.95, -1.5, 0] }, thofi: { fra: [0.9, 0.4, 20], a: [0.95, -1.6, 0] }, gigt: { fra: [0.4, 0.4, 20], a: [0.4, -2.1, 0] } }
-  : { skal: { fra: [0.4, 0.3, 12], a: [0, -0.1, 0] }, hne: { fra: [0.4, 0.4, 11.4], a: [0, -0.05, 0] }, thofi: { fra: [0.4, 0.3, 11.6], a: [0, -0.05, 0] }, gigt: { fra: [0.3, 0.3, 12], a: [0, -0.1, 0] } }
+const HORN: Record<Ham, Horn> = simi ? { heild: { fra: [0.4, 0.3, 19], a: [0.4, -1.4, 0] }, skal: { fra: [0.4, 0.3, 19], a: [0.4, -1.4, 0] }, hne: { fra: [0.9, 0.5, 20], a: [0.95, -1.5, 0] }, thofi: { fra: [0.9, 0.4, 20], a: [0.95, -1.6, 0] }, gigt: { fra: [0.4, 0.4, 20], a: [0.4, -2.1, 0] } }
+  : { heild: { fra: [0.4, 0.3, 12], a: [0, -0.1, 0] }, skal: { fra: [0.4, 0.3, 12], a: [0, -0.1, 0] }, hne: { fra: [0.4, 0.4, 11.4], a: [0, -0.05, 0] }, thofi: { fra: [0.4, 0.3, 11.6], a: [0, -0.05, 0] }, gigt: { fra: [0.3, 0.3, 12], a: [0, -0.1, 0] } }
+const KYN: (Hluti & { l: 'oxl' | 'mjodm' })[] = [
+  { id: 'oxl', l: 'oxl', n: 'Öxl', x: 'Skálin er lítil og grunn svo stór hluti kúlunnar stendur út úr. Þess vegna nær höndin langt í allar áttir, en öxlin fer líka auðveldlega úr lið.', b: 'Gr 707, 712', p: [1.66, 3.23, 0.95], hl: 80 },
+  { id: 'vor', l: 'oxl', n: 'Brjóskvör', x: 'Hringur úr brjóski á brún skálarinnar. Hann dýpkar hana svo kúlan sitji betur. Rifni hann þegar öxlin fer úr lið gerist það frekar aftur.', b: 'Gr 558, 707, 712', p: [1.48, 3.0, 0.9], hl: -110 },
+  { id: 'mjodm', l: 'mjodm', n: 'Mjöðm', x: 'Djúp skál sem lykur næstum alveg um kúluna. Mjöðmin hreyfist því minna en öxlin, en hún ber líkamann án þess að fara úr skorðum.', b: 'Gr 558', p: [0.92, -1.8, 1.0], hl: MJO ? -100 : 100 },
+  { id: 'bond', l: 'mjodm', n: 'Liðbönd', x: 'Þrjú sterk bönd liggja úr mjaðmabeininu í lærlegginn. Þau strekkjast þegar þú stendur og halda mjöðminni stöðugri með lítilli vinnu vöðva.', b: 'Gr 558–560', p: [1.02, -2.03, 1.0], hl: -110 },
+]
 const Stika = ({ n, v, l }: { n: string; v: number; l: string }) => <div className="fordi"><span>{n}</span><i><b style={{ width: `${Math.min(100, Math.max(0, v * 100))}%`, background: l }} /></i></div>
 const hiti = (v: number) => (v > 0.7 ? '#ff5230' : v > 0.4 ? '#ffb14a' : '#8fc7a0')
 const BOND: [Band, string][] = [['fremra', 'Fremra krossband'], ['aftara', 'Aftara krossband'], ['innra', 'Innra hliðarband'], ['ytra', 'Ytra hliðarband']]
@@ -25,16 +34,18 @@ const klukka = (t: number) => `${String(Math.floor((7 + t) % 24)).padStart(2, '0
 const GIGT: Record<Gerd, { n: string; slod: string }> = { slit: { n: 'Slitgigt', slod: 'slitgigt' }, ikt: { n: 'Iktsýki', slod: 'lidagigt' }, urat: { n: 'Þvagsýrugigt', slod: 'thvagsyrugigt' } }
 
 export default function Alag({ heim }: { heim: () => void }) {
-  const PS = useProfa<Ham>('skal', SPURN), { ham, setHam } = PS
+  const PS = useProfa<Ham>('heild', SPURN), { ham, setHam } = PS
+  const kynning = useKynning(KYN, { n: 'Hreyfanlegur eða stöðugur', allt: 'Báðir liðirnir', texti: <><Mal>Því lausar sem beinin falla saman, því lengra kemst liðurinn. En þá heldur minna á móti þegar togað er í hann. Öxlin er gerð til að hreyfast og mjöðmin til að bera. <H b="157; Gr 558, 712" /></Mal>
+    <Mal>Þar sem beinin halda ekki sjálf gera liðbönd og vöðvar það. Gefi þau sig rennur liðurinn til, slitnar eða fer úr lið. <H b="Gr 611, 707, 712" /></Mal></> })
   const [sk, setSk] = useState(0), [sv, setSv] = useState(0), [tog, setTog] = useState(0), [vo, setVo] = useState(false), [lb, setLb] = useState(true)
-  const [be, setBe] = useState(20), [ytt, setYtt] = useState(0), [hl, setHl] = useState(0), [slit, setSlit] = useState<Record<Band, number>>({ fremra: 0, aftara: 0, innra: 0, ytra: 0 }), [thm, setThm] = useState(0), [thr, setThr] = useState(false), timar = useRef<ReturnType<typeof setTimeout>[]>([])
+  const [be, setBe] = useState(20), [prova, setProva] = useState<'be' | 'ytt' | 'hl'>('be'), [ytt, setYtt] = useState(0), [hl, setHl] = useState(0), [slit, setSlit] = useState<Record<Band, number>>({ fremra: 0, aftara: 0, innra: 0, ytra: 0 }), [thm, setThm] = useState(0), [thr, setThr] = useState(false), timar = useRef<ReturnType<typeof setTimeout>[]>([])
   const [th, setTh] = useState<Thofaham>('dagur'), [t, setT] = useState(0), [spila, setSpila] = useState(false), [st, setSt] = useState(1), [rifa, setRifa] = useState(0), [man, setMan] = useState(0)
   const [gi, setGi] = useState<Gerd>('slit'), [gt, setGt] = useState(0)
   useTif(150)
   const haetta = () => { timar.current.forEach(clearTimeout); timar.current = []; setThr(false) }
   const nyttHne = () => { haetta(); setBe(20); setYtt(0); setHl(0); setSlit({ fremra: 0, aftara: 0, innra: 0, ytra: 0 }); setThm(0) }
   const iLid = () => { SK.oxlUr = 0; SK.mjodmUr = 0; setTog(0) }
-  useEffect(() => { setSk(0); setSv(0); setVo(false); setLb(true); iLid(); nyttHne(); setTh('dagur'); setT(0); setSpila(false); setSt(1); setRifa(0); setMan(0); setGi('slit'); setGt(0); GI.kast = 0; return haetta }, [ham, PS.T])
+  useEffect(() => { setSk(0); setSv(0); setProva('be'); setVo(false); setLb(true); iLid(); nyttHne(); setTh('dagur'); setT(0); setSpila(false); setSt(1); setRifa(0); setMan(0); setGi('slit'); setGt(0); GI.kast = 0; return haetta }, [ham, PS.T])
   useEffect(() => { SK.ham = sk; SK.v = sv / 100; SK.tog = tog / 100; SK.vodvar = vo ? 1 : 0; SK.lidbond = lb ? 1 : 0 }, [sk, sv, tog, vo, lb])
   useEffect(() => { KN.beygja = be / 100; KN.ytt = ytt / 100; KN.hlid = hl / 100; KN.slit = slit; KN.thofi = thm }, [be, ytt, hl, slit, thm])
   useEffect(() => { TF.vokvi = vatn(t); TF.stell = st; TF.rifa = rifa / 100; TF.gromt = man / 12 }, [t, st, rifa, man])
@@ -78,10 +89,11 @@ export default function Alag({ heim }: { heim: () => void }) {
             : be < 6 ? <>Í fullri réttu snýst lærleggurinn aðeins inn og öll böndin strekkjast. Þá þarf nánast engan vöðvakraft til að standa. <H b="Gr 612–613" /></>
               : <>Lærleggurinn stendur á næstum flötum sköflungi. Krossböndin stöðva skrið fram og aftur en hliðarböndin halla til hliðanna. <H b="Gr 611–612" /></>}</Mal>
     <div className="rofabond">{BOND.map(([k, n]) => <button key={k} type="button" className="fordi" aria-pressed={!!slit[k]} title={slit[k] ? 'Laga bandið' : 'Slíta bandið'} onClick={() => setSlit({ ...slit, [k]: slit[k] ? 0 : 1 })}><span>{n}</span>{slit[k] ? <em>slitið</em> : <i><b style={{ width: `${S[k] * 100}%`, background: hiti(S[k]) }} /></i>}</button>)}</div>
-    <div className="styrkur"><label>Beygja hnéð<input type="range" min={0} max={100} value={be} onChange={(e) => setBe(+e.target.value)} /></label></div>
-    <div className="styrkur"><label>Ýta leggnum aftur – toga fram<input type="range" min={-100} max={100} value={ytt} onChange={(e) => setYtt(+e.target.value)} /></label></div>
-    <div className="styrkur"><label>Þvinga hnéð út – inn<input type="range" min={-100} max={100} value={hl} onChange={(e) => setHl(+e.target.value)} /></label></div>
-    <div className="takkar"><button type="button" className="adal" disabled={thr} onClick={thrennan}>Högg utan á hnéð</button><button type="button" onClick={nyttHne}>Heilt hné</button></div>
+    <Takkar merki="Prófun" kostir={[['be', 'Beygja'], ['ytt', 'Fram og aftur'], ['hl', 'Til hliðar']]} gildi={prova} velja={setProva} />
+    {prova === 'be' ? <div className="styrkur"><label>Beygja hnéð<input type="range" min={0} max={100} value={be} onChange={(e) => setBe(+e.target.value)} /></label></div>
+      : prova === 'ytt' ? <div className="styrkur"><label>Ýta leggnum aftur – toga fram<input type="range" min={-100} max={100} value={ytt} onChange={(e) => setYtt(+e.target.value)} /></label></div>
+        : <div className="styrkur"><label>Þvinga hnéð út – inn<input type="range" min={-100} max={100} value={hl} onChange={(e) => setHl(+e.target.value)} /></label></div>}
+    <div className="takkar"><button type="button" className="adal" disabled={thr} onClick={thrennan}>Högg utan á hnéð</button>{!thr && (thm > 0 || Object.values(slit).some(Boolean)) && <button type="button" onClick={nyttHne}>Heilt hné</button>}</div>
     <Mal className="smatt">Smelltu á band til að slíta það. Fremra krossbandið tekur mest þegar hnéð er lítið beygt en það aftara nálægt 90 gráðum. <H b="" r={['markolf95', 'li04']} /> Hnéskelin er tekin af og bilið er ýkt.</Mal>
   </>
 
@@ -129,10 +141,11 @@ export default function Alag({ heim }: { heim: () => void }) {
     <Stika n="Brjósk eftir" v={GI.brjosk} l="#6fb0cc" /><Stika n="Bólga" v={GI.bolga} l="#ff5230" /><Stika n="Breytt bein" v={GI.bein} l="#e0c48a" />
     <Mal className="smatt">{gi === 'slit' ? <>Leggst á hné, mjaðmir, hrygg, þumalrót og ystu fingurliði. Beinin gróa ekki saman. <H b="Ro 782–783" /></> : gi === 'ikt' ? <>Leggst á sömu smáliði beggja handa en hlífir oftast ystu fingurliðunum. <H b="Ro 784–786" /></> : <>Um helmingur fyrstu kasta er í grunnlið stóru táar. <H b="Ro 786–789" /></>} <a href={`#/sjukdomar/${X.slod}`}>{X.n} í sjúkdómaskránni</a></Mal>
   </>
-  const LY: Record<Ham, string> = { skal: 'Axlarliður og mjaðmarliður hlið við hlið', hne: 'Hné með krossböndum, hliðarböndum og liðþófum', thofi: 'Lendhryggur skorinn langsum með hryggþófa milli L4 og L5', gigt: `Liður með merkjum um ${GIGT[gi].n.toLowerCase()}` }
+  const LY: Record<Ham, string> = { heild: 'Axlarliður og mjaðmarliður hlið við hlið', skal: 'Axlarliður og mjaðmarliður hlið við hlið', hne: 'Hné með krossböndum, hliðarböndum og liðþófum', thofi: 'Lendhryggur skorinn langsum með hryggþófa milli L4 og L5', gigt: `Liður með merkjum um ${GIGT[gi].n.toLowerCase()}` }
+  const nofn = (l: 'oxl' | 'mjodm') => <>{KYN.filter((x) => x.l === l && kynning.sest(x.id)).map((x) => <Merki key={x.id} position={x.p!} hlid={x.hl! * (MJO ? 0.5 : 1)} texti={x.n} flokkur={kynning.valid === x.id ? 'lina fremst' : 'lina'} onSmell={() => kynning.smella(x.id)} />)}</>
   return (
-    <Leiksvid titill="Liðir undir álagi" heim={heim} ham={PS.flipi} hamir={[['skal', 'Öxl eða mjöðm'], ['hne', 'Hné'], ['thofi', 'Hryggþófi'], ['gigt', 'Þrjár gigtir'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : `${ham}${ham === 'skal' ? sk : ham === 'thofi' ? th : ham === 'gigt' ? gi : ''}`} blad={PS.blad ?? { skal, hne, thofi, gigt }[ham]}>
-      <Strigi key={ham} horn={HORN[ham]} hlidrun={0.12} ljomi={0.3} lysing={LY[ham]}><Suspense fallback={null}>{{ skal: <Skalar />, hne: <Hne />, thofi: <Thofi ham={th} />, gigt: <Gigt /> }[ham]}</Suspense></Strigi>
+    <Leiksvid titill="Liðir undir álagi" heim={heim} ham={PS.flipi} hamir={[['heild', 'Liðirnir'], ['skal', 'Öxl eða mjöðm'], ['hne', 'Hné'], ['thofi', 'Hryggþófi'], ['gigt', 'Þrjár gigtir'], ['profa', 'Prófa mig']]} onHam={(x) => { kynning.nulla(); setHam(x) }} lykill={PS.profa ? 'profa' : ham === 'heild' ? kynning.lykill : `${ham}${ham === 'skal' ? sk : ham === 'thofi' ? th : ham === 'gigt' ? gi : ''}`} blad={PS.blad ?? { heild: kynning.blad, skal, hne, thofi, gigt }[ham]}>
+      <Strigi key={ham} horn={HORN[ham]} hlidrun={0.12} ljomi={0.3} lysing={LY[ham]}><Suspense fallback={null}>{{ heild: <Skalar oxl={nofn('oxl')} mjodm={nofn('mjodm')} />, skal: <Skalar />, hne: <Hne />, thofi: <Thofi ham={th} />, gigt: <Gigt /> }[ham]}</Suspense></Strigi>
     </Leiksvid>
   )
 }

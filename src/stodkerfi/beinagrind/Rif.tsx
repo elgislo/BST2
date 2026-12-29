@@ -61,6 +61,6 @@ export function Rif() {
     {D.rif.map((r, i) => <mesh key={i} ref={(e) => { rR.current[i] = e }} geometry={r.g} material={E.rif[i]} matrixAutoUpdate={false} frustumCulled={false} raycast={() => null} />)}
     {[...D.k17, ...D.k810].map((k, i) => <mesh key={i} geometry={k.g} material={E.brj[i]} frustumCulled={false} raycast={() => null} />)}
     <mesh ref={br} geometry={R.bringa.geometry} material={E.bringa} matrixAutoUpdate={false} frustumCulled={false} raycast={() => null} /><mesh geometry={D.hryggur} material={E.hr} raycast={() => null} /><mesh geometry={D.draugur} material={E.draugur} raycast={() => null} renderOrder={4} />
-    <Merki position={[0, 2.5, 1.95]} texti="Bringubein" hlid={-120} flokkur="lina" breyta={syna(['allt', 'pumpa'])} /><Merki position={[1.33, 1.6, 0.9]} texti="Rif lyftast út" hlid={50} flokkur="lina" breyta={syna(['fata'])} /><Merki position={[0.3, 2.15, 2.0]} texti="Rifbrjósk" hlid={150} flokkur="lina" breyta={syna(['allt'])} /><Merki position={[1.0, 0.1, 0.9]} texti="Lausarif" hlid={60} flokkur="lina" breyta={syna(['allt'])} />
+    <Merki position={[0, 2.5, 1.95]} texti="Bringubein" hlid={-120} flokkur="lina" breyta={syna(['allt', 'pumpa'])} /><Merki position={[1.33, 1.6, 0.9]} texti="Rif lyftast út" hlid={50} flokkur="lina" breyta={syna(['fata'])} /><Merki position={[0.3, 2.15, 2.0]} texti="Rifbrjósk" hlid={150} flokkur="lina" breyta={syna(['allt'])} /><Merki position={D.rif[22].tip} texti="Lausarif" hlid={-60} flokkur="lina" breyta={syna(['allt'])} />
   </group>
 }

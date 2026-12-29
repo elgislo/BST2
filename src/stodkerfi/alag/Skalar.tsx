@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mjuk } from '../../svid/Leiksvid'
@@ -34,8 +34,8 @@ function Geiri({ r, horn, lina }: { r: number; horn: () => number; lina: string 
   useFrame(() => { const a = geo.attributes.position, t = horn(); for (let k = 0; k <= N; k++) a.setXYZ(k + 1, Math.sin((t * k) / N) * r, -Math.cos((t * k) / N) * r, 0); a.needsUpdate = true })
   return <mesh geometry={geo} material={m} frustumCulled={false} raycast={() => null} renderOrder={5} />
 }
-/** adeins sýnir annan liðinn einan í miðju. */
-export function Skalar({ adeins }: { adeins?: 'oxl' | 'mjodm' }) {
+/** adeins sýnir annan liðinn einan í miðju. oxl og mjodm eru merki kynningarinnar í stað venjulegu nafnanna. */
+export function Skalar({ adeins, oxl, mjodm }: { adeins?: 'oxl' | 'mjodm'; oxl?: ReactNode; mjodm?: ReactNode }) {
   const { nodes: A } = useLikanskra('./models/stod-hond.glb') as unknown as { nodes: Record<string, THREE.Mesh> }, { nodes: H } = useLikanskra('./models/stod-hryggur.glb') as unknown as { nodes: Record<string, THREE.Mesh> }, { nodes: L } = useLikanskra('./models/stod-leggur.glb') as unknown as { nodes: Record<string, THREE.Mesh> }, { nodes: O } = useLikanskra('./models/stod-oxl.glb') as unknown as { nodes: Record<string, THREE.Mesh> }
   const G = useMemo(() => {
     const h = A.herdablad.geometry, u = A.upphandleggur.geometry, m = H.mjodmV.geometry, f = L.laerleggur.geometry, vod = sameina(['ofan', 'aftan', 'litli', 'framan'].map((n) => O[n].geometry))
@@ -78,11 +78,11 @@ export function Skalar({ adeins }: { adeins?: 'oxl' | 'mjodm' }) {
       <mesh ref={vb} geometry={G.vid} material={E.vid} raycast={() => null} />
       <group ref={herda}><mesh geometry={G.herda} material={E.bein} raycast={() => null} /><mesh geometry={G.lo.g} material={E.brun} raycast={() => null} /><mesh ref={vm} geometry={G.vod} material={E.vod} frustumCulled={false} raycast={() => null} renderOrder={3} />
         <group ref={uh}><mesh geometry={G.uh} material={E.kula} raycast={() => null} /></group></group>
-      <group ref={orO}>{Or()}</group><group ref={geiri} position={[ox, oy, oz + 0.02]}><Geiri r={1.5} horn={() => s.current.tO} lina="#ffb14a" /></group>{!adeins && <Merki position={[ox, oy + 0.45, oz]} texti="Öxl" hlid={simi ? 0 : -60} flokkur="lina" />}</group></group>
+      <group ref={orO}>{Or()}</group><group ref={geiri} position={[ox, oy, oz + 0.02]}><Geiri r={1.5} horn={() => s.current.tO} lina="#ffb14a" /></group>{oxl ?? (!adeins && <Merki position={[ox + 0.05, oy + 0.08, oz + 0.2]} texti="Öxl" hlid={70} flokkur="lina" />)}</group></group>
     <group ref={yM}><group position={[-mx, -my, -mz]}>
       <mesh geometry={G.mj} material={E.bein} raycast={() => null} /><mesh geometry={G.lm.g} material={E.brun} raycast={() => null} /><group ref={fe}><mesh geometry={G.f} material={E.kula} raycast={() => null} /></group>
       <group visible={SK.lidbond > 0 && SK.ham !== 2}><Knippi {...G.il} mid={[0.02, 0, 0.09]} r={0.034} fB={fB} virkni={spenna} litur="#b8a584" virkur="#ff7a4a" bunga={0.25} sin={0} /><Knippi {...G.pu} mid={[0, 0, 0.09]} r={0.028} fB={fB} virkni={spenna} litur="#a8957a" virkur="#ff7a4a" bunga={0.25} sin={0} /><Knippi {...G.is} mid={[0, 0, -0.08]} r={0.032} fB={fB} virkni={spenna} litur="#a8957a" virkur="#ff7a4a" bunga={0.25} sin={0} /></group>
-      <group ref={orM}>{Or()}</group><group position={[mx, my, mz + 0.02]}><Geiri r={1.5} horn={() => s.current.tM} lina="#4fe0b0" /></group>{!adeins && <Merki position={[mx + 0.1, my + 0.5, mz]} texti="Mjöðm" hlid={simi ? 0 : 80} flokkur="lina" />}</group></group>
+      <group ref={orM}>{Or()}</group><group position={[mx, my, mz + 0.02]}><Geiri r={1.5} horn={() => s.current.tM} lina="#4fe0b0" /></group>{mjodm ?? (!adeins && <Merki position={[mx + 0.02, my + 0.05, mz + 0.24]} texti="Mjöðm" hlid={simi ? -60 : 90} flokkur="lina" />)}</group></group>
   </group>
 }
 const Yy = new THREE.Vector3(0, 1, 0)
