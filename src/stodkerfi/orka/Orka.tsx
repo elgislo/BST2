@@ -16,7 +16,7 @@ import '../stod.css'
 type Ham = 'hlaup' | 'gerdir' | 'threyta' | 'voxtur'
 type Thr = 'sprettur' | 'lang' | 'halda'
 const simi = matchMedia('(max-width: 760px)').matches
-const VEL: Horn = simi ? { fra: [0.2, 0.4, 25], a: [0.1, -1.6, 0] } : { fra: [0.1, 0.7, 15.6], a: [-0.12, -0.1, 0] }
+const VEL: Horn = simi ? { fra: [0.2, 0.4, 25], a: [0.1, -1.6, 0] } : { fra: [0.67, 0.7, 17], a: [0.45, -0.1, 0] }
 const TVE: Horn = simi ? { fra: [0.3, 0.3, 23], a: [0.2, -1.7, 0] } : { fra: [0.3, 0.4, 14.8], a: [-0.05, -0.15, 0] }
 const KNI: Horn = simi ? { fra: [0.2, -0.3, 28.5], a: [0.1, -2.5, 0] } : { fra: [0.4, 0.3, 14], a: [0.1, -0.2, 0] }
 const tala = (x: number, n = 0) => x.toFixed(n).replace('.', ',')
@@ -147,7 +147,7 @@ export default function Orka({ heim }: { heim: () => void }) {
   const rodVel = useMemo(() => [{ saga: () => HL.saga[0], litur: OLIT.p }, { saga: () => HL.saga[1], litur: OLIT.g }, { saga: () => HL.saga[2], litur: OLIT.a }], [])
   return (
     <Leiksvid titill="Orka og þjálfun" heim={heim} ham={PS.flipi} hamir={[['hlaup', 'Hlaupið'], ['gerdir', 'Þráðagerðir'], ['threyta', 'Af hverju stopparðu?'], ['voxtur', 'Þjálfun og gifs'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : ham} blad={PS.blad ?? { hlaup: hlaupBlad, gerdir: gerBlad, threyta: thrBlad, voxtur: voxBlad }[ham]}
-      nidri={ham === 'hlaup' ? <Sagarit key="h" nafn="Afl leiðanna þriggja" bil={[-0.1, Math.max(1.3, Math.min(4.2, aflAf(hr) * 1.1))]} rodir={rodVel} linur={[{ v: Math.min(4.05, aflAf(hr)) * 0.98, t: 'Kreatínfosfat', litur: OLIT.p }, { v: Math.min(4.05, aflAf(hr)) * 0.5, t: 'Sykur án O₂', litur: OLIT.g }, { v: 0, t: 'Með súrefni', litur: OLIT.a }]} eining={() => ''} />
+      nidri={PS.profa ? undefined : ham === 'hlaup' ? <Sagarit key="h" nafn="Afl leiðanna þriggja" bil={[-0.1, Math.max(1.3, Math.min(4.2, aflAf(hr) * 1.1))]} rodir={rodVel} linur={[{ v: Math.min(4.05, aflAf(hr)) * 0.98, t: 'Kreatínfosfat', litur: OLIT.p }, { v: Math.min(4.05, aflAf(hr)) * 0.5, t: 'Sykur án O₂', litur: OLIT.g }, { v: 0, t: 'Með súrefni', litur: OLIT.a }]} eining={() => ''} />
         : ham === 'gerdir' && syn === 'tveir' ? <Sagarit key="t" nafn="Kraftur þráðanna tveggja" bil={[-0.05, 1.08]} rodir={[{ saga: () => TH.sK, litur: '#ffb7a0' }, { saga: () => TH.sH, litur: '#e0485a' }]} linur={[{ v: 1, t: 'Hraður', litur: '#ffb7a0' }, { v: 0.5, t: 'Hægur', litur: '#e0485a' }]} eining={() => ''} /> : undefined}>
       {ham === 'hlaup' || ham === 'threyta' ? <Strigi key={ham} horn={VEL} hlidrun={0.13} ljomi={0.35} lysing="Þrjár leiðir til að búa til ATP inni í vöðvaþræði"><Vel sjalf={ham === 'hlaup'} /></Strigi>
         : ham === 'gerdir' ? syn === 'tveir' ? <Strigi key="t" horn={TVE} hlidrun={0.13} ljomi={0.3} lysing="Hægur og hraður vöðvaþráður hlið við hlið"><Tveir /></Strigi> : <Strigi key="m" horn={KNI} hlidrun={0.13} ljomi={0.3} lysing="Þverskurður af fjórhöfða með hægum og hröðum þráðum"><Mosaik /></Strigi>

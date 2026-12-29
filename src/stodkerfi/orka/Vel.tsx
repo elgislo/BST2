@@ -21,7 +21,7 @@ export function Vel({ sjalf = true }: { sjalf?: boolean }) {
     const n = 6, kam: [number, number][] = []
     for (let i = 0; i < n; i++) { const x = -0.98 + (i / (n - 1)) * 1.96, h = 0.62 * Math.sqrt(1 - (x / 1.35) ** 2), s = i % 2 ? 1 : -1; kam.push([x - 0.15, s * h * 0.55], [x - 0.13, -s * h * 0.35], [x - 0.09, -s * h * 0.86], [x + 0.03, -s * h * 0.86], [x + 0.08, -s * h * 0.3], [x + 0.1, s * h * 0.55]) }
     const innri = bordi([[-1.26, 0], ...kam, [1.26, 0]], 0.05, -0.5, 0.18, 8).g
-    const syl = (y: number, z: number, r: number) => { const g = new THREE.CylinderGeometry(r, r, 13, 34, 1); g.rotateZ(Math.PI / 2); g.translate(0, y, z); return g }
+    const syl = (y: number, z: number, r: number) => { const g = new THREE.CylinderGeometry(r, r, 10.6, 34, 1); g.rotateZ(Math.PI / 2); g.translate(0.3, y, z); return g }
     const aed = pipa([V(6.4, 3.2, -1.1), V(5.3, 2.55, -0.9), V(3.4, 2.42, -0.8), V(1.6, 2.6, -0.9), V(0.3, 3.3, -1.2)], 0.36, 70, 26)
     const rbk = new THREE.LatheGeometry([[0, 0.028], [0.07, 0.034], [0.14, 0.062], [0.19, 0.055], [0.21, 0], [0.19, -0.055], [0.14, -0.062], [0.07, -0.034], [0, -0.028]].map(([x, y]) => new THREE.Vector2(x, y)), 26)
     return { kre, innri, tref: saman([syl(0, 0, 0.5), syl(-0.62, -0.75, 0.5), syl(0.55, -0.85, 0.46)]), aed, rbk, leid: new THREE.CatmullRomCurve3([V(6.4, 3.2, -1.1), V(5.3, 2.55, -0.9), V(3.4, 2.42, -0.8), V(1.6, 2.6, -0.9), V(0.3, 3.3, -1.2)]) }
