@@ -20,7 +20,7 @@ export function useProfa<H extends string>(byrja: H, spurningar: Stodspurn[]) {
     setSvarad(sv)
     if (sv) { const [h, ...v] = spurningar[i].s.split(':'); setSy((x) => ({ h: h as H, v, nr: x.nr + 1, synt: true })) }
   }} /> : null
-  return { ham, flipi, setHam, profa, T: profa ? `p${sy.nr}` : '', blad, sy }
+  return { ham, flipi, setHam, profa, svarad, T: profa ? `p${sy.nr}` : '', blad, sy }
 }
 /** Kallað á eftir öllum áhrifum kaflans: stillir atriðið sem svarar spurningunni. */
 export function useSvarsena<H extends string>({ sy, profa, T }: { sy: { h: H; v: string[]; synt: boolean }; profa: boolean; T: string }, f: (h: H, v: string, v2: string, v3: string) => void | (() => void)) {
