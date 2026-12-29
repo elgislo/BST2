@@ -47,4 +47,4 @@ br = .34 + .16 * np.clip((4.9 - Y) / 1.2, 0, 1); mid = smax(smax(np.sqrt((X / br
 brj = smin(smin(lung - .05, mid, .3), gol - .04, .2); ut_('brjosthol', brj, 9000, 8)
 kv = smin(kvid - .1, np.sqrt((X / 1.0) ** 2 + ((Y - 1.3) / 1.3) ** 2 + ((Z - .3) / .55) ** 2) * .55 - .55, .35); kv = smax(smax(kv, -(brj - .05), .05), .12 - Y, .1); ut_('kvidarhol', kv, 9000, 8)
 gr = smin(grind - .12, np.sqrt((X / (.62 + .2 * np.clip(Y + .7, 0, 1))) ** 2 + ((Y + .25) / .72) ** 2 + ((Z + .05) / .62) ** 2) * .6 - .6, .3); gr = smax(gr, Y - .08, .08); ut_('grindarhol', gr, 6000, 8)
-vista(os.path.join(ut, 'holin.glb'))
+vista(os.path.join(ut, 'holin.glb'), BP3D)

@@ -29,4 +29,4 @@ def mota_(nafn, d, H, mn, hyrn, mykt):
 hud = lesa_glb(os.path.join(ut, 'likami.glb'))['hud']; on = lesa_glb(os.path.join(ut, 'ondun.glb'))
 d, mn = fylla([hud], .04, (-3.6, -9.5, -1.7), (3.6, 8.15, 1.9), .1, 8); mota_('bolur', d, .04, mn, 60000, 3)
 for n, L in (('lungaH', ('lungaHE', 'lungaHM', 'lungaHN')), ('lungaV', ('lungaVE', 'lungaVN'))): d, mn = fylla([on[k] for k in L], .025, (-1.5, 2.5, -1), (1.5, 5.4, 1.3), .03, 8); mota_(n, d, .025, mn, 16000, 1)
-vista(os.path.join(ut, 'snid.glb'))
+vista(os.path.join(ut, 'snid.glb'), BP3D)

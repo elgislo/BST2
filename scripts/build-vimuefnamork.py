@@ -3,6 +3,30 @@
 import os
 Q = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build-lyfjamork.py'), encoding='utf8').read()
 exec(Q[:Q.index("if vill('atorvastatin')")])
+VF = dict(ILE=1.0, LEU=1.0, PHE=1.0, VAL=0.8, MET=0.7, TRP=0.6, ALA=0.4, CYS=0.4, THR=-0.2, SER=-0.3, PRO=-0.3, HIS=-0.6, GLN=-0.8, ASN=-0.8, GLU=-1.0, ASP=-1.0, LYS=-1.0, ARG=-1.0)
+def himna_reiknud(A, th=15.0):
+    """Lega í himnu reiknuð hér úr hnitunum: z verður normallinn og z = 0 miðja himnunnar.
+    Fyrst meðalstefna gormanna sem ganga gegnum himnuna. Svo, innan 10° frá henni, stefnan og miðjan þar sem 30 Å belti nær flestum
+    vatnsfælnum amínósýrum á yfirborðinu og fæstum vatnssæknum. Prófað á 4XP6, 6AWO og 8EF5: 1 til 18° frá OPM."""
+    ca = [a for a in A if a[0] == 'CA']; P = X(ca); m = P.mean(0); P = P - m; n = len(P)
+    gormur = np.array([i + 4 < n and 4.2 < np.linalg.norm(P[i + 3] - P[i]) < 6.4 and 5.0 < np.linalg.norm(P[i + 4] - P[i]) < 7.4 for i in range(n)])
+    G = []; i = 0
+    while i < n:
+        j = i
+        while j < n and gormur[j]: j += 1
+        if j - i >= 14: u = P[j + 3] - P[i]; G.append((j - i, u / np.linalg.norm(u), P[i:j + 4].mean(0)))
+        i = j + 1
+    h = np.array([VF.get(a[1], 0.0) for a in ca]) * ((np.linalg.norm(P[:, None] - P[None], axis=2) < 10).sum(1) < 16)   # aðeins yfirborðið snertir fituna
+    def belti(z):
+        d = P @ z; return max((h[np.abs(d - c) < th].sum() - h[np.abs(d - c) >= th].sum(), c) for c in np.arange(-15, 15.5, 1.0))
+    nota = G
+    for _ in range(5):
+        z = np.linalg.eigh(sum(l * np.outer(u, u) for l, u, _ in nota))[1][:, -1]; c = belti(z)[1]
+        nota = [g for g in G if abs(g[2] @ z - c) < th and abs(g[1] @ z) > 0.6] or G   # aðeins gormar í himnunni, nokkurn veginn þvert á hana
+    g = np.pi * (3 - np.sqrt(5)); k = np.arange(4000); y = 1 - (k + 0.5) / 4000; r = np.sqrt(1 - y * y); N = np.stack([r * np.cos(g * k), y, r * np.sin(g * k)], 1)
+    z = max([z] + list(N[N @ z > np.cos(np.radians(10))]), key=lambda n: belti(n)[0]); c = belti(z)[1]
+    x = np.cross([0, 1, 0] if abs(z[1]) < 0.9 else [1, 0, 0], z); x /= np.linalg.norm(x); R = np.stack([x, np.cross(z, x), z])
+    print('HIMNA', len(nota), 'af', len(G), 'gormum', np.round(z, 3), c); return (X(A) - m) @ R.T - np.array([0, 0, c])
 if vill('kokain'):
     # Dópamínferja úr mönnum með kókaíni, 9EO4. Lega í himnu er tekin af náskyldri serótónínferju í OPM.
     B = [a for a in upp(lesa('opm_6awo.pdb')) if a[2] == 'A' and a[5]]; A = lesa('9EO4.cif'); k = max(set(a[2] for a in A if a[5]), key=lambda c: sum(a[2] == c for a in A)); l = [a for a in A if a[1] == 'COC']; print('KEDJA', k, 'COC', len(l))
@@ -32,10 +56,9 @@ if vill('metamfetamin'):
     A = [a for a in lesa('4XP6.cif') if a[2] == 'A']; B = [a for a in upp(lesa('opm_4xp6.pdb')) if a[2] == 'A' and a[5]]; print('B40', sum(a[1] == 'B40' for a in A), len(B))
     A = [a for a in A if a[5] or a[1] == 'B40']; gera('metamfetamin', leggja(A, B), lambda a: a[1] == 'B40', hyrn=24000, fram=0.4, auka=60)
 if vill('mdma'):
-    # Mónóamínferja blaðranna (VMAT2) úr mönnum með MDMA, 9W8D. Lega í himnu er úr PDBTM fyrir 8WLJ, sama prótein. Snúið svo umfrymið sé uppi og blaðran niðri.
-    M = json.load(open(os.path.join(sys.argv[sys.argv.index('--') + 1], 'pdbtm_8wlj.json')))['additional_entry_annotations']['membrane']['transformation_matrix']
-    R = np.array([[M[r][c] for c in 'xyz'] for r in ('rowx', 'rowy', 'rowz')]); t = np.array([M[r]['t'] for r in ('rowx', 'rowy', 'rowz')])
-    B = [a for a in lesa('8WLJ.cif') if a[2] == 'A' and a[5]]; B = med(B, X(B) @ R.T + t); lykkja = X([a for a in B if 45 <= int(a[3]) <= 125])[:, 2].mean(); print('LYKKJA', lykkja)
+    # Mónóamínferja blaðranna (VMAT2) úr mönnum með MDMA, 9W8D. Hvorki OPM né annar opinn gagnabanki hefur leguna í himnu, svo hún er reiknuð hér á 8WLJ, sama próteini:
+    # himnunormallinn er stefnan þar sem 30 Å belti nær flestum vatnsfælnum amínósýrum og fæstum hlöðnum. Snúið svo umfrymið sé uppi og blaðran niðri.
+    B = [a for a in lesa('8WLJ.cif') if a[2] == 'A' and a[5]]; B = med(B, himna_reiknud(B)); lykkja = X([a for a in B if 45 <= int(a[3]) <= 125])[:, 2].mean(); print('LYKKJA', lykkja)
     if lykkja > 0: B = med(B, X(B) * np.array([1, -1, -1]))
     A = lesa('9W8D.cif'); print('B41', sum(a[1] == 'B41' for a in A), sorted(set(a[2] for a in A if a[5])))
     A = [a for a in A if a[5] or a[1] == 'B41']; gera('mdma', leggja(A, upp(B)), lambda a: a[1] == 'B41', hyrn=24000, fram=0.4, auka=60)

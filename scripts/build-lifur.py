@@ -128,4 +128,4 @@ fjarlaegd([f's{k}' for k in range(9)], lambda V: [max(range(len(V) if False else
 KH = tre(D.objects['holaed']); fjarlaegd(['lifrarblaaedar'], lambda V: sorted(range(len(V)), key=lambda i: KH.find_nearest(V[i])[3])[:12])
 fjarlaegd(['milta_v'], lambda V: [min(range(len(V)), key=lambda i: V[i].x)]); fjarlaegd(['hengi_v', ], lambda V: [max(range(len(V)), key=lambda i: V[i].y)])
 fjarlaegd(['nedri_v'], lambda V: [max(range(len(V)), key=lambda i: V[i].y)]); fjarlaegd(['enda_v'], lambda V: [max(range(len(V)), key=lambda i: V[i].y)]); fjarlaegd(['maga_v'], lambda V: [min(range(len(V)), key=lambda i: V[i].y)]); fjarlaegd(['holaed'], nedst)
-bpy.ops.export_scene.gltf(filepath=ut + '/lifur.glb', export_format='GLB', export_yup=False, export_materials='NONE', export_texcoords=True); print('BUID')
+bpy.ops.export_scene.gltf(filepath=ut + '/lifur.glb', export_format='GLB', export_yup=False, export_materials='NONE', export_texcoords=True, export_copyright=BP3D + '. Böndin: Líkaminn'); print('BUID')

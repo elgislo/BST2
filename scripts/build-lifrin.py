@@ -27,4 +27,4 @@ for x in list(bpy.data.objects):
     if x is not b: bpy.data.objects.remove(x)
 b.name = 'lifrin'; b.data.materials.clear(); b.data.shade_smooth()
 print('HNUTAR', len(b.data.vertices), b.dimensions)
-bpy.ops.export_scene.gltf(filepath=R + '/likon/lifrin.glb', export_materials='NONE', export_texcoords=False)
+bpy.ops.export_scene.gltf(filepath=R + '/likon/lifrin.glb', export_materials='NONE', export_texcoords=False, export_copyright='BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (breytt)')

@@ -223,4 +223,4 @@ def atf(X, Y, Z):
     for c, r in A0: d = smin(d, np.sqrt((X - c[0]) ** 2 + (Y - c[1]) ** 2 + (Z - c[2]) ** 2) - r, .22)
     return d + .035 * np.sin(X * 11 + Y * 3) * np.sin(Y * 11 + Z * 2) * np.sin(Z * 10 + X)
 svid('atfruma', atf, (-1.3, -1.3, -.9), (1.3, 1.2, .9), .045, 6000)
-vista(os.path.join(ut, 'vefjakubbar.glb'))
+vista(os.path.join(ut, 'vefjakubbar.glb'), 'Hjartavöðvinn: ' + BP3D + '. Annað: Líkaminn')

@@ -73,7 +73,7 @@ for r0 in range(len(HN)):
     L0 = [ft, r0]
     while L0[-1] in born: L0.append(max(born[L0[-1]], key=lambda k: th[k]))
     L1 = L0[:1] + L0[1::2] + ([L0[-1]] if len(L0) % 2 else []); slanga(L1)
-print('berklingar', len(HN) - NR, len(f)); net('berklingar', v, f); vista(ut + '/loft.glb')
+print('berklingar', len(HN) - NR, len(f)); net('berklingar', v, f); vista(ut + '/loft.glb', BP3D)
 
 # ---------- Lungnablöðrur ----------
 hreint(); D, C = bpy.data, bpy.context; random.seed(21); V = lambda *a: Vector(a)

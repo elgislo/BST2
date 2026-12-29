@@ -147,7 +147,7 @@ for i in sorted(upph, key=lambda i: random.random()):
 for x in TL: L0.append({'h': 0, 's': 'gorn', 'p': [[round(q, 2) for q in y] for y in slett(x[:-1] + RAS, .16)]})
 json.dump({'mot': {'v': [round(q, 3) for q in E[1]], 'h': [round(q, 3) for q in E[-1]]}, 'leidir': L0}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/data/sogleidir.json'), 'w', newline='\n'), separators=(',', ':'))
 print('leiðir', len(L0), fj)
-vista(ut + '/sogaedar.glb')
+vista(ut + '/sogaedar.glb', BP3D)
 
 # ==================== Eitill, miltavefur og þelfruma ====================
 hreint(); D, C = mota.D, mota.C

@@ -62,10 +62,12 @@ the licence texts apply.
    protein, lyf, mark-* og próteinin í / and the proteins in ofnaemi
    eru reiknuð úr atómhnitum í RCSB Protein Data Bank
    (CC0), PubChem og, fyrir legu í frumuhimnu, OPM (CC BY 3.0). Engin réttindi eru gerð
-   tilkall til umfram það sem þau söfn leyfa. Færslurnar eru í src/data/refs.ts.
+   tilkall til umfram það sem þau söfn leyfa. Lega VMAT2 í himnunni í mark-mdma
+   er reiknuð hér. Færslurnar eru í src/data/refs*.ts.
    Computed from atomic coordinates in the RCSB Protein Data Bank (CC0),
    PubChem and, for position in the membrane, OPM (CC BY 3.0). No rights are claimed beyond
-   what those databases allow. Entries are listed in src/data/refs.ts.
+   what those databases allow. The membrane position of VMAT2 in mark-mdma is computed
+   here. Entries are listed in src/data/refs*.ts.
 
 5. Kóðasöfn og letur / Libraries and fonts
    Hvert með sínu leyfi, sjá public/leyfi.txt.

@@ -1,5 +1,5 @@
 // Munnur, kok og barkakýli. Húð, bein, tennur, tunga og brjósk eru úr BodyParts3D (CC BY 4.0), mýkt, skorin og einfölduð.
-// Holið, slímhúðin, gómfillan, eitlurnar og sneiðin sjálf eru eigin líkön, reiknuð úr málunum hér að neðan. Hnitakerfið er það sama og í hofud.glb.
+// Holið, slímhúðin, gómfillan, eitlurnar og sneiðin sjálf eru eigin líkön, reiknuð úr málunum hér að neðan. tonn og raddop eru að öllu leyti eigin smíð, ekkert úr BodyParts3D. Hnitakerfið er það sama og í hofud.glb.
 // node scripts/build-munnur.mjs <mappa með isa/ og po/> [snid tennur barkakyli]  ->  likon/*.glb (1 eining = 10 mm)
 import fs from 'node:fs'
 import { Document, NodeIO } from '@gltf-transform/core'
@@ -10,7 +10,7 @@ import { haus, loop, mykja, net, vigrar } from './form.mjs'
 await MeshoptSimplifier.ready
 const HVAD = process.argv.slice(3), gera = (n) => !HVAD.length || HVAD.includes(n)
 const LEYFI = 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (breytt). Hol, slímhúð, gómfilla og sneið: Líkaminn'
-const skjal = () => { const d = new Document(); d.getRoot().getAsset().copyright = LEYFI; return [d, d.createBuffer(), d.createScene()] }
+const skjal = (eigid = false) => { const d = new Document(); d.getRoot().getAsset().copyright = eigid ? 'Líkaminn' : LEYFI; return [d, d.createBuffer(), d.createScene()] }
 function baeta([d, b, s], nafn, { pos, idx }, mark, villa = 0.02) {
   if (mark && idx.length > mark * 3) idx = MeshoptSimplifier.simplify(idx, pos, 3, mark * 3, villa)[0]
   const kort = new Map(), P = [], J = new Uint32Array(idx.length); idx.forEach((v, i) => { if (!kort.has(v)) { kort.set(v, P.length / 3); P.push(pos[v * 3] / 10, pos[v * 3 + 1] / 10, pos[v * 3 + 2] / 10) } J[i] = kort.get(v) })
@@ -151,7 +151,7 @@ function marghyrningur(p, lo, hi, R, k = 6) {
   return (x, y) => { const a = Math.max(0, Math.min(nx - 1.001, (x - lo[0]) / R)), b = Math.max(0, Math.min(ny - 1.001, (y - lo[1]) / R)), i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j; return (G[i * ny + j] * (1 - v) + G[i * ny + j + 1] * v) * (1 - u) + (G[(i + 1) * ny + j] * (1 - v) + G[(i + 1) * ny + j + 1] * v) * u }
 }
 if (gera('tonn')) {
-  const s = skjal(), LO = [-13, -21], HI = [13, 11], M = (p) => marghyrningur(p, LO, HI, 0.1)
+  const s = skjal(true), LO = [-13, -21], HI = [13, 11], M = (p) => marghyrningur(p, LO, HI, 0.1)
   const YTRI = M([[-4.6, 0], [-5.5, 2.4], [-5.4, 4.8], [-4.4, 6.7], [-3, 7.3], [-1.6, 6.5], [-0.1, 5.7], [1.5, 6.3], [2.9, 7.1], [4.3, 6.6], [5.4, 4.8], [5.6, 2.4], [4.7, 0], [4.7, -3], [4.5, -7], [3.8, -11], [3, -13.3], [2.3, -12.9], [1.9, -10], [1.3, -6.6], [0, -4.8], [-1.3, -6.6], [-1.9, -10], [-2.5, -13.2], [-3.2, -13.6], [-4, -11], [-4.5, -7], [-4.6, -3]])
   const KVIKA = M([[-2.1, 0.6], [-2.5, 2], [-2.75, 3.7], [-2, 2.9], [-1, 2.2], [0, 2], [1, 2.2], [2, 2.9], [2.75, 3.6], [2.5, 2], [2.1, 0.6], [2.6, -2.4], [3.1, -6], [3.15, -10], [2.95, -13.1], [2.7, -13.1], [2.6, -10], [2.3, -6], [1.5, -3], [0.7, -1.9], [0, -1.6], [-0.7, -1.9], [-1.5, -3], [-2.3, -6], [-2.75, -10], [-2.85, -13.4], [-3.1, -13.4], [-3.3, -10], [-3.1, -6], [-2.6, -2.4]])
   const o = (x, y, z) => YTRI(x, y) + 0.16 * z * z, kv = (x, y, z) => KVIKA(x, y) + 0.3 * z * z, thykkt = (y) => 0.28 + 1.55 * threp(0.1, 3.2, y) + 0.35 * threp(4, 7, y)
@@ -167,7 +167,7 @@ if (gera('tonn')) {
 /* ---------- Barkakýlisopið séð ofan frá ---------- */
 if (gera('raddop')) {
   // x er til hliðar, y fram að barkakýlisloki og z upp. Raddböndin sjálf eru hreyfð í vafranum (src/munnur/Raddbond.tsx). Mál í mm.
-  const s = skjal(), B = (n, f, lo, hi, r, m) => baeta(s, n, mykja(net(f, lo, hi, r), 2), m, 0.004)
+  const s = skjal(true), B = (n, f, lo, hi, r, m) => baeta(s, n, mykja(net(f, lo, hi, r), 2), m, 0.004)
   const hv = (z) => 9.8 - 1.9 * Math.exp(-(((z - 4.2) / 1.7) ** 2)) + 1.6 * threp(7, 15, z), hl = (z) => 13 + 1.5 * threp(4, 12, z)
   const gat = (x, y, z) => { const a = hv(z), b = hl(z), q = Math.hypot(x / a, (y + 1.6) / b); return z > -1 ? (q - 1) * Math.min(a, b) : 1e3 }, barki = (x, y, z) => Math.hypot(x, (y + 1) * 0.92) - 8.2 - 0.45 * Math.cos(z * 1.5) - 0.9 * threp(-9, -1, z)
   const kula = (x, y, z, m, r) => (Math.hypot((x - m[0]) / r[0], (y - m[1]) / r[1], (z - m[2]) / r[2]) - 1) * Math.min(...r)

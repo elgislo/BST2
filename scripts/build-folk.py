@@ -19,4 +19,4 @@ for nafn, mark in (('stor', 9000), ('mid', 1500), ('litil', 420)):
     for p in k.data.polygons: p.use_smooth = True
     print('FOLK', nafn, n0, '->', len(k.data.polygons), [round(x, 2) for x in k.dimensions])
 bpy.data.objects.remove(hud)
-bpy.ops.export_scene.gltf(filepath=os.path.join(R, 'folk.glb'), export_format='GLB', export_normals=True, export_texcoords=False, export_materials='NONE')
+bpy.ops.export_scene.gltf(filepath=os.path.join(R, 'folk.glb'), export_format='GLB', export_normals=True, export_texcoords=False, export_materials='NONE', export_copyright='BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (breytt)')

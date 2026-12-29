@@ -56,7 +56,8 @@ def aedanet(nafn, o, upphaf, r0, skref=.02, lengd=22, dypt=4, sveigja=.55, sokkv
         if len(pt) > 3: L.append(rofi('a', pt, lambda u: r * (1 - .55 * u), 7, 3))
     for p, d in upphaf: vaxa(Vector(p), Vector(d), r0, lengd, dypt)
     return sameina(nafn, L)
-def vista(slod): bpy.ops.export_scene.gltf(filepath=slod, export_format='GLB', export_yup=False, export_materials='NONE', export_texcoords=False); print('BUID', slod.split('/')[-1], [(o.name, len(o.data.polygons)) for o in D.objects])
+BP3D = 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (breytt)'
+def vista(slod, leyfi=''): bpy.ops.export_scene.gltf(filepath=slod, export_format='GLB', export_yup=False, export_materials='NONE', export_texcoords=False, export_copyright=leyfi); print('BUID', slod.split('/')[-1], [(o.name, len(o.data.polygons)) for o in D.objects])
 L = lambda a, b, t: a + (b - a) * t
 def net(nafn, v, f):
     me = D.meshes.new(nafn); me.from_pydata([tuple(x) for x in v], [], f); o = D.objects.new(nafn, me); C.collection.objects.link(o)
