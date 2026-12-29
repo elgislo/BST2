@@ -107,7 +107,9 @@ export default function Hormonar({ heim }: { heim: () => void }) {
   const VT = h?.vatn ? ['Vatnsleysanlega hormónið er í blóðinu. Það kemst ekki í gegnum fituna í frumuhimnunni.', 'Það binst viðtaka utan á himnunni. Aðeins markfrumur hafa réttan viðtaka.', 'Bindingin kveikir á innri boðbera, til dæmis cAMP.', 'cAMP virkjar prótein sem fyrir eru í frumunni. Svarið er hratt.'] : ['Fituleysanlega hormónið ferðast með flutningspróteini í blóðinu.', 'Það fer beint í gegnum himnuna og binst viðtaka inni í frumunni.', 'Hormón og viðtaki kveikja eða slökkva á genum. Nýtt mRNA myndast.', 'Ríbósóm mynda ný prótein sem breyta starfsemi frumunnar. Það tekur lengri tíma.']
 
   const yfirlit = (
-    <><h2>Veldu kirtil</h2>
+    <><h2>Hormón eru boð í blóðinu</h2>
+      <Mal>Kirtill losar hormón út í blóðið og það berst um allan líkamann, en aðeins frumur með réttan viðtaka svara. <H b="Gu 881" /></Mal>
+      <Mal>Vanti eitt þeirra sést það víða. Án skjaldkirtilshormóna hægir á nær öllum frumum og án insúlíns nýtast kolvetnin illa. <H b="Gu 881" /></Mal>
       {HOPAR.map(([id, t]) => <div key={id} className="kirtlaval"><h3>{t}</h3><div>{KIRTLAR.filter((x) => x.hopur === id).map((x) => <button key={x.id} type="button" onClick={() => velja(x.id, null)}><i style={{ background: x.litur }} />{x.n}</button>)}</div></div>)}
     </>
   )
