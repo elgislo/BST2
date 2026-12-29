@@ -348,7 +348,7 @@ export default function HjartaSena({ ny = false, s, sjonarhorn, onVelja, flug, f
       <directionalLight position={[2.5, 4, 5]} intensity={1.9} color="#fff1e6" />
       <directionalLight position={[-5, 1, -3]} intensity={1.5} color="#8fa6ff" />
       <directionalLight position={[3, -4, -2]} intensity={0.8} color="#ff6a5c" />
-      <Suspense fallback={null}><Likan s={s} onVelja={onVelja} /><Blod s={s} />{!s.flug && (s.ham === 'flaedi' || s.ham === 'hringur') && <Nofn s={s} onVelja={onVelja} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} /><Tilbuid lata={lata} /></Suspense>
+      <Suspense fallback={null}><Likan s={s} onVelja={onVelja} /><Blod s={s} />{!s.flug && (s.ham === 'flaedi' || s.ham === 'hringur' || s.ham === 'hlutar') && <Nofn s={s} onVelja={onVelja} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} /><Tilbuid lata={lata} /></Suspense>
       <Stjorn ny={ny} hladid={hladid} s={s} sjonarhorn={sjonarhorn} flug={flug} faersla={faersla} />
       <Ljomi styrkur={s.ham === 'rafbod' ? 0.7 : 0.22} throskuldur={1} />
     </Canvas>
