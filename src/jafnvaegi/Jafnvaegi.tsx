@@ -4,12 +4,23 @@ import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Prof } from '../svid/Prof'
+import { Bolur, useKynning, type Hluti } from '../liffaerin/Kynning'
 import { ATVIK, EF, HATH, SPURN, SYRA, type Atvik, type Syra } from './gogn'
 import { BTH, bthSkref, BthSena, HVILD, KerfaSena, LITIR, nullaBth, nullaSyra, ofBth, SY, SyruSena } from './Senur'
 
-type Ham = 'bth' | 'syra' | 'ef' | 'prof'
+type Ham = 'heild' | 'bth' | 'syra' | 'ef' | 'prof'
 const MJO = innerWidth < 760
+/** Kynningin fremst: líffærin sem halda jafnvæginu og hvað hvert þeirra gerir. */
+const KYN: Hluti[] = [
+  { id: 'heili', n: 'Heilinn', x: 'Fær boð frá nemum um allan líkamann og svarar án þess að þú takir eftir því. Hann lætur hjartað slá hraðar, æðarnar þrengjast og kirtlana losa hormón eftir því hvað vantar.', b: 'Gu 5, 205', net: ['heili'], p: [0.5, 7.1, 0.2], hl: 110 },
+  { id: 'lungu', n: 'Lungun', x: 'Losa koltvísýring. Safnist hann fyrir súrnar blóðið, og þá andar þú hraðar þar til hann er farinn. Það tekur nokkrar mínútur.', b: 'Gu 5, 380', net: ['lungu'], p: [-0.9, 3.8, 0.4], hl: -100 },
+  { id: 'hjarta', n: 'Hjartað', x: 'Heldur blóðinu á hreyfingu svo allar frumur fái það sama. Allt blóðið fer hringinn á um það bil einni mínútu í hvíld. Þegar þrýstingurinn fellur slær hjartað hraðar.', b: 'Gu 4, 206', net: ['hjarta'], p: [0.35, 3.7, 0.5], hl: 130 },
+  { id: 'lifur', n: 'Lifrin', x: 'Breytir næringunni í form sem frumurnar geta notað og geymir hluta hennar þar til hennar er þörf. Hún hreinsar líka eiturefni úr blóðinu.', b: 'Gu 5', net: ['lifur'], p: [-0.8, 2.7, 0.6], hl: -110 },
+  { id: 'nyrnahettur', n: 'Nýrnahetturnar', x: 'Losa aldósterón sem lætur nýrun halda í salt og losa kalíum. Hverfi hormón nýrnahettubarkarins alveg deyr fólk oftast á 3 dögum til 2 vikum án meðferðar.', b: 'Gu 921, 924', net: ['nyrnahettur'], p: [0.55, 2.35, -0.05], hl: 120 },
+  { id: 'nyru', n: 'Nýrun', x: 'Losa úrgang, vatn og sölt sem eru umfram. Þau eru lengi að bregðast við súru blóði, klukkustundir eða daga, en ná á endanum meiru en lungun.', b: 'Gu 5, 380', net: ['nyru'], p: [-0.72, 1.6, 0], hl: -120 },
+]
 const HORN: Record<Ham, Horn> = {
+  heild: MJO ? { fra: [0.8, 4.2, 25], a: [0, 3.3, 0] } : { fra: [1.4, 4.6, 19], a: [0.1, 4, 0] },
   bth: MJO ? { fra: [1.5, 3, 27], a: [0.5, 1.2, 0] } : { fra: [2, 3.6, 21.5], a: [0.4, 2.7, 0] },
   syra: MJO ? { fra: [0, 1.6, 21], a: [0, -0.7, 0] } : { fra: [-0.4, 0.8, 23], a: [-1.5, -0.35, 0] },
   ef: MJO ? { fra: [1, 3, 30], a: [0, 0.5, 0] } : { fra: [1.6, 2.6, 26], a: [-0.9, 1.3, 0] }, prof: { fra: [1.6, 2.6, 26], a: [-0.9, 1.3, 0] },
@@ -25,20 +36,22 @@ function Ferill({ saga, as, bil, nafn }: { saga: () => number[]; as: [number, nu
 const TEG = { taug: 'Taugaboð', hormon: 'Hormón', vatn: 'Vatn', blod: 'Blóð', loft: 'Koltvísýringur' }
 
 export default function Jafnvaegi({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>('bth'), [a, setA] = useState<Atvik>('ekkert'), [s, setS] = useState<Syra>('edl'), [sja, setSja] = useState(!MJO)
+  const [ham, setHam] = useState<Ham>('heild'), [a, setA] = useState<Atvik>('ekkert'), [s, setS] = useState<Syra>('edl'), [sja, setSja] = useState(!MJO)
   const [taug, setTaug] = useState(true), [horm, setHorm] = useState(true), [lungu, setLungu] = useState(true), [nyru, setNyru] = useState(true), [flokkar, setFlokkar] = useState(false)
   const [e, setE] = useState(0), [k, setK] = useState(0), [spila, setSpila] = useState(false), [R, setR] = useState<{ r: number[]; n: number; villur: number; rangt: number | null } | null>(null), [, tikk] = useState(0)
   useEffect(() => { Object.assign(BTH, { taug, horm }); Object.assign(SY, { lungu, nyru }) }, [taug, horm, lungu, nyru])
   useEffect(() => { if (ham !== 'bth' && ham !== 'syra') return; const id = setInterval(() => tikk((x) => x + 1), 150); return () => clearInterval(id) }, [ham])
   useEffect(() => { if (!spila) return; return bida(() => { if (k < EF[e].s.length - 1) setK(k + 1); else setSpila(false) }, 6000) }, [spila, k, e])
   useEffect(() => { nullaBth(); nullaSyra('edl') }, [])
-  const skipta = (h: Ham) => { setHam(h); setA('ekkert'); nullaBth(); setS('edl'); nullaSyra('edl'); Object.assign(SY, { co2: 40, hco3: 24, vent: 1, ph: 7.4, saga: [] }); setTaug(true); setHorm(true); setLungu(true); setNyru(true); setFlokkar(false); setE(0); setK(0); setSpila(false); setR(null) }
+  const skipta = (h: Ham) => { setHam(h); kyn.nulla(); setA('ekkert'); nullaBth(); setS('edl'); nullaSyra('edl'); Object.assign(SY, { co2: 40, hco3: 24, vent: 1, ph: 7.4, saga: [] }); setTaug(true); setHorm(true); setLungu(true); setNyru(true); setFlokkar(false); setE(0); setK(0); setSpila(false); setR(null) }
+  const kyn = useKynning(KYN, { n: 'Líkaminn heldur sér stöðugum', texti: <><Mal>Frumurnar þrífast aðeins ef hiti, sýrustig, þrýstingur og næring í vökvanum í kringum þær haldast nær óbreytt. Þegar eitthvað fer úr skorðum finna nemar það, og svarið snýr breytingunni við. Það heitir neikvæð afturvirkni. <H b="Gu 4, 7, 8" /></Mal><Mal>Bregðist það þarf ekki mikið til. Fari sýrustigið um 0,5 frá 7,4 er það banvænt, og fari hitinn um 7 °C yfir það eðlilega hitar líkaminn sig æ meira þar til frumurnar skemmast. <H b="Gu 7" /></Mal></> })
   const strengur = (l: string[], nu: number, f: (n: number) => void) => <ol className="leidarkort">{l.map((x, n) => <li key={x} className={n < nu ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === nu} onClick={() => f(n)}>{x}</button></li>)}</ol>
   const nafnTakki = <button type="button" aria-pressed={sja} onClick={() => setSja(!sja)}>Sýna nöfn</button>
   const lif = useMemo(() => ({ ...HVILD, ...EF[e].s[R ? Math.max(0, R.n - 1) : k].p }), [e, k, R?.n])
 
   let blad: ReactNode, sena: ReactNode, nidri: ReactNode = null, lyk: string = ham
-  if (ham === 'bth') {
+  if (ham === 'heild') { lyk = kyn.lykill; blad = kyn.blad; sena = <Bolur hlutar={KYN} valid={kyn.valid} onVelja={kyn.smella} sest={kyn.sest} /> }
+  else if (ham === 'bth') {
     const A = ATVIK.find((x) => x.id === a)!, n = a === 'ekkert' ? -1 : bthSkref(), o = ofBth(), slokkt = (i: number) => (i < 2 || a === 'standa' ? !taug : !horm)
     lyk += a + flokkar; nidri = strengur(ATVIK.map((x) => x.n), ATVIK.indexOf(A), (i) => { setA(ATVIK[i].id); nullaBth(ATVIK[i].id); setFlokkar(false) })
     sena = <BthSena a={a} skref={n} taug={taug} horm={horm} nofn={sja} />
@@ -78,7 +91,7 @@ export default function Jafnvaegi({ heim }: { heim: () => void }) {
     }
   } else { blad = <Prof spurningar={SPURN} />; sena = <KerfaSena lif={() => HVILD} lysa={['hjarta', 'nyru', 'lungu', 'heili']} nofn={false} /> }
   return (
-    <Leiksvid titill="Jafnvægið" heim={heim} ham={ham} hamir={[['bth', 'Blóðþrýstingur'], ['syra', 'Sýrustig'], ['ef', 'Hvað gerist ef?'], ['prof', 'Prófa mig']]} onHam={skipta} lykill={lyk} blad={blad} nidri={nidri}>
+    <Leiksvid titill="Jafnvægið" heim={heim} ham={ham} hamir={[['heild', 'Jafnvægið'], ['bth', 'Blóðþrýstingur'], ['syra', 'Sýrustig'], ['ef', 'Hvað gerist ef?'], ['prof', 'Prófa mig']]} onHam={skipta} lykill={lyk} blad={blad} nidri={nidri}>
       <Strigi horn={HORN[ham]} hlidrun={0.09} ljomi={0.35} min={3} max={48} lysing="Þrívíddarmynd af viðbrögðum líkamans"><Suspense fallback={null}><group key={ham}>{sena}</group></Suspense></Strigi>
     </Leiksvid>
   )
