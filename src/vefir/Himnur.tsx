@@ -17,14 +17,14 @@ function Slim() {
   useFrame(({ clock }) => { const a = g.attributes.position.array as Float32Array, t = clock.elapsedTime; for (let i = 0; i < a.length; i += 3) if (g0[i + 1] > 0.3) a[i + 1] = g0[i + 1] + 0.05 * Math.sin(g0[i] * 2.4 - t * 1.4) + 0.03 * Math.sin(g0[i + 2] * 4 + t); g.attributes.position.needsUpdate = true })
   return <group><Thekja mark={ST} /><mesh geometry={g} material={m} position={[0, 1.76, 0]} renderOrder={6} />
     <Agnir n={9} litur="#8a5cc8" f={(i, t, o) => { const u = (i / 9 + t * 0.03) % 1; o.position.set(-2.4 + u * 4.8, 1.95 + slembi(i) * 0.12, -0.1 - slembi(i, 2) * 1.8); o.scale.setScalar(0.07 * Math.min(1, u * 9, (1 - u) * 9)) }}><icosahedronGeometry args={[1, 1]} /></Agnir>
-    <Merki position={[2.6, 1.95, 0]} hlid={40} texti="Slím" /><Merki position={[2.6, 1, 0]} hlid={40} texti="Þekja" /><Merki position={[2.6, -1.1, 0]} hlid={40} texti="Laus bandvefur" /></group>
+    <Merki position={[2.6, 1.95, 0]} hlid={40} flokkur="lina" texti="Slím" /><Merki position={[2.6, 1, 0]} hlid={40} flokkur="lina" texti="Þekja" /><Merki position={[2.6, -1.1, 0]} hlid={40} flokkur="lina" texti="Laus bandvefur" /></group>
 }
 function Hala() {
   const a = useRef<THREE.Group>(null), m = useMemo(() => vatn('#9fd8ff', 0.3), [])
   useFrame(({ clock }) => { if (a.current) a.current.position.x = Math.sin(clock.elapsedTime * 0.9) * 0.45 })
   return <group scale={0.8} position={[0, -0.1, 0]}><group ref={a} position={[0, -0.75, 0]}><Thekja mark={FL} /></group><group position={[0, 0.75, 0]} rotation={[0, 0, Math.PI]}><Thekja mark={FL} /></group>
     <mesh position={[0, 0, -1.15]} material={m} renderOrder={6}><boxGeometry args={[5.2, 1, 2.26]} /></mesh><Agnir n={40} litur="#bfe8ff" ljos={0.5} f={(i, t, o) => { o.position.set((((slembi(i) + Math.sin(t * 0.9) * 0.04 * slembi(i, 4)) % 1) - 0.5) * 5, (slembi(i, 1) - 0.5) * 0.7, 0.03 - slembi(i, 2) * 2); o.scale.setScalar(0.022 + slembi(i, 3) * 0.025) }}><sphereGeometry args={[1, 10, 8]} /></Agnir>
-    <Merki position={[2.6, 1.6, 0]} hlid={40} texti="Veggblað" /><Merki position={[2.6, 0, 0]} hlid={40} texti="Hálvökvi" /><Merki position={[2.6, -1.6, 0]} hlid={40} texti="Líffærisblað" /></group>
+    <Merki position={[2.6, 1.6, 0]} hlid={40} flokkur="lina" texti="Veggblað" /><Merki position={[2.6, 0, 0]} hlid={40} flokkur="lina" texti="Hálvökvi" /><Merki position={[2.6, -1.6, 0]} hlid={40} flokkur="lina" texti="Líffærisblað" /></group>
 }
 /** Skiptir neti í efri og neðri helming svo liðurinn geti hreyfst. */
 const helft = (g: THREE.BufferGeometry, upp: boolean) => { const p = g.attributes.position, i = g.index!, u: number[] = []; for (let a = 0; a < i.count; a += 3) if (p.getY(i.getX(a)) > 0 === upp) u.push(i.getX(a), i.getX(a + 1), i.getX(a + 2)); const n = g.clone(); n.setIndex(u); return n }
@@ -34,7 +34,7 @@ function Lidur() {
   useFrame(({ clock }) => { if (u.current) u.current.rotation.z = Math.sin(clock.elapsedTime * 0.9) * 0.16 })
   return <group scale={0.82}><group position={[0, 1.18, 0]} ref={u}><group position={[0, -1.18, 0]}>{n.map((x, i) => <mesh key={i} geometry={x[0]} material={e[i]} />)}</group></group>{n.map((x, i) => <mesh key={i} geometry={x[1]} material={e[i]} />)}<mesh geometry={g.lid_hylki} material={hy} /><mesh geometry={g.lid_himna} material={hi} /><mesh geometry={g.lid_vokvi} material={vo} renderOrder={6} />
     <Agnir n={34} litur="#fff0b0" ljos={0.6} f={(i, t, o) => { const s = i % 2 ? 1 : -1, a = slembi(i) * 2 - 1; o.position.set(s * (0.95 + slembi(i, 1) * 0.42) + Math.sin(t * 0.7 + i) * 0.05, a * 0.55 + Math.cos(t * 0.6 + i * 2) * 0.05, 0.02); o.scale.setScalar(0.018 + slembi(i, 3) * 0.016) }}><sphereGeometry args={[1, 8, 6]} /></Agnir>
-    <Merki position={[1.42, 0.55, 0]} hlid={50} texti="Liðhimna" /><Merki position={[1.8, -0.4, 0]} hlid={30} texti="Liðhylki" /><Merki position={[-1.2, 0, 0]} hlid={-54} texti="Liðvökvi" /><Merki position={[-0.75, 0.42, 0]} hlid={-90} texti="Brjósk" /><Merki position={[-0.7, 2.6, 0]} hlid={-40} texti="Bein" /></group>
+    <Merki position={[1.42, 0.55, 0]} hlid={50} flokkur="lina" texti="Liðhimna" /><Merki position={[1.8, -0.4, 0]} hlid={30} flokkur="lina" texti="Liðhylki" /><Merki position={[-1.2, 0, 0]} hlid={-54} flokkur="lina" texti="Liðvökvi" /><Merki position={[-0.75, 0.42, 0]} hlid={-90} flokkur="lina" texti="Brjósk" /><Merki position={[-0.7, 2.6, 0]} hlid={-40} flokkur="lina" texti="Bein" /></group>
 }
 const KYRR = {}
 export function Himna({ i }: { i: number }) {

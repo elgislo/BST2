@@ -81,7 +81,7 @@ export const LIFF: { id: Liffaeri; n: string; x: string; b: string; v: Record<Ve
   { id: 'magi', n: 'Magi', x: 'Teygjanlegur vöðvapoki með kirtlaslímhúð og þremur vöðvalögum sem hnoða fæðuna.', b: 'Gr 311; Gu 766', v: {
     thekja: { x: 'Einföld stuðlaþekja seytir verndandi slími og kirtlar mynda saltsýru, innri þátt og pepsínógen.', b: 'Gu 777; Al 695' },
     stod: { x: 'Laus bandvefur tengir slímhúðina við vöðvalagið og ber æðar og taugar.', b: 'Al 688; 457' },
-    vodvi: { x: 'Þrjú lög af sléttum vöðva blandar fæðunni við magasafann og færir hana áfram í skeifugörn.', b: 'Gu 91, 766; 465' },
+    vodvi: { x: 'Þrjú lög af sléttum vöðva blanda fæðunni við magasafann og færa hana áfram í skeifugörn.', b: 'Gu 91, 766; 465' },
     taug: { x: 'Tauganet í veggnum og dultaugakerfið (einkum flökkutaugin) stýra bæði hreyfingum og sýruseyti.', b: 'Gu 730, 779' } } },
   { id: 'hud', n: 'Húð', x: 'Stærsta líffæri líkamans. Allir fjórir meginvefirnir vinna saman í henni.', b: 'Gr 24', v: {
     thekja: { x: 'Keratínvædd marglaga flöguþekja myndar æðalausa yfirhúðina ásamt kirtlum og hársekkjum.', b: 'Gr 24; Al 706, 707' },

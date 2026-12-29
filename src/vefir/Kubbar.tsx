@@ -175,7 +175,7 @@ export function KubbSena({ k, tog = 0, spenna = 0, valid = null, nofn = [], onVe
       {Array.from({ length: k === 'blod' ? 1 : 7 }, (_, i) => <Rek key={i} i={i} x={k === 'blod' ? 1.1 : R(i, 1, -2.1, 2.1)} y={k === 'blod' ? -0.5 : R(i, 2, -1.1, 1.1)}>{eitil(i, [0, 0, -0.25], 0.3)}</Rek>)}
     </group>}
     {tog > 0.02 && [-1, 1].map((q) => <Or key={q} h={q} ln={ln} afl={tog} />)}
-    {listi.map((m) => <Merki key={m.id} position={m.p} hlid={m.hlid ?? (m.p[0] > 0 ? 44 : -44)} texti={HEITI[m.id]} />)}
-    {yf && <Merki position={yf.p} hlid={yf.p[0] > 0 ? 44 : -44} texti={HEITI[yf.id]} />}
+    {listi.map((m) => <Merki key={m.id} position={m.p} hlid={m.hlid ?? (m.p[0] > 0 ? 44 : -44)} flokkur="lina" texti={HEITI[m.id]} />)}
+    {yf && <Merki position={yf.p} hlid={yf.p[0] > 0 ? 44 : -44} flokkur="lina" texti={HEITI[yf.id]} />}
   </group>
 }

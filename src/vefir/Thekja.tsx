@@ -164,7 +164,7 @@ export function Thekja({ mark, naering, nofn, merki = [] }: { mark: number[]; na
     <instancedMesh ref={rbk} args={[rbkg, ef.rbk, 11]} frustumCulled={false} /><mesh geometry={aedg} material={ef.aed} renderOrder={3} />
     {[[-1.7, -1.15, 0.1], [0.2, -1.5, -0.15], [1.8, -1.2, 0.2], [-0.7, -1.65, 0.1]].map(([x, y, r], i) => <mesh key={i} geometry={kjg} material={ef.kj} position={[x, y, 0.02]} rotation-z={r} scale={[0.2, 0.045, 0.035]} />)}
     <instancedMesh ref={agn} args={[kjg, ef.agn, 46]} frustumCulled={false} /><instancedMesh ref={ryk} args={[kjg, ef.kj, 7]} frustumCulled={false} />
-    {nofn && <><Merki position={[W + 0.02, Math.max(0.42, H * 0.55), 0.05]} hlid={46} texti="Þekjuvefur" /><Merki position={[W + 0.02, mark[0] * bylgjan(W, 0) - 0.02, 0.05]} hlid={46} texti="Grunnhimna" /><Merki position={[W + 0.02, -1.3, 0.05]} hlid={46} texti="Bandvefur" /><Merki position={[W - 0.1, aedY + 0.02, 0.2]} hlid={54} texti="Háræð" /></>}
-    {merki.map((m) => <Merki key={m.t} position={m.p} hlid={m.h ?? 50} texti={m.t} />)}
+    {nofn && <><Merki position={[W + 0.02, Math.max(0.42, H * 0.55), 0.05]} hlid={46} flokkur="lina" texti="Þekjuvefur" /><Merki position={[W + 0.02, mark[0] * bylgjan(W, 0) - 0.02, 0.05]} hlid={46} flokkur="lina" texti="Grunnhimna" /><Merki position={[W + 0.02, -1.3, 0.05]} hlid={46} flokkur="lina" texti="Bandvefur" /><Merki position={[W - 0.1, aedY + 0.02, 0.2]} hlid={54} flokkur="lina" texti="Háræð" /></>}
+    {merki.map((m) => <Merki key={m.t} position={m.p} hlid={m.h ?? 50} flokkur="lina" texti={m.t} />)}
   </group>
 }
