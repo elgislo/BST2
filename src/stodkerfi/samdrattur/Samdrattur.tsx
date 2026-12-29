@@ -12,16 +12,20 @@ import { Haushringur, HS, naestaSkref, nullHaus } from './Haus'
 import { Kippir, KP, nullKippir } from './Kippir'
 import { useProfa, useSvarsena } from '../sameiginlegt/profa'
 import { SPURN } from '../spurn/samdrattur'
+import { MJO, useKynning, type Hluti } from '../../liffaerin/Kynning'
+import { Takkar } from '../../lifur/efni'
 import '../stod.css'
 
 type Ham = 'inn' | 'bod' | 'haus' | 'lengd' | 'tidni'
-const STIG: { n: string; t: string; b: string }[] = [
-  { n: 'Vöðvi', t: 'Um 40% líkamans eru beinagrindarvöðvar. Bandvefur skiptir vöðvanum í knippi og rennur saman í sin sem festir hann við bein.', b: 'Gu 71' },
-  { n: 'Knippi', t: 'Í hverju knippi liggja vöðvaþræðir hlið við hlið. Einn þráður er ein fruma, 10 til 80 µm í þvermál, og nær oftast eftir endilöngum vöðvanum.', b: 'Gu 71' },
-  { n: 'Þráður', t: 'Þráðurinn er fullur af vöðvatreflum, frá nokkrum hundruðum upp í nokkur þúsund. Á milli þeirra liggja raðir af hvatberum sem framleiða ATP.', b: 'Gu 71, 73' },
-  { n: 'Trefill', t: 'Rendurnar verða til af því að þykkir og þunnir þræðir skarast. Frymisnetið vefst um hvern trefil og geymir Ca²⁺. T-píplurnar bera rafboðið inn að því.', b: 'Gu 71, 73, 87' },
-  { n: 'Sarkómer', t: 'Bilið á milli tveggja Z-lína. Þegar vöðvinn styttist renna þræðirnir hvor inn á milli annars, en enginn þeirra styttist sjálfur.', b: 'Gu 71, 74' },
+/** Hlutar vöðvans í kynningunni. Hver þeirra á sér stig í InnISarkomer þar sem myndavélin fer inn að honum. */
+const KYN: Hluti[] = [
+  { id: 'sin', n: 'Sin', x: 'Endarnir á vöðvaþráðunum renna saman við þræði í sininni. Þess vegna berst togið frá þeim öllum áfram í beinið.', b: 'Gu 71' },
+  { id: 'knippi', n: 'Knippi', x: 'Bandvefur bindur vöðvaþræðina saman í knippi. Hver þráður í því er ein fruma, 10 til 80 µm í þvermál, og nær oftast eftir endilöngum vöðvanum.', b: '174–175; Gu 71' },
+  { id: 'thradur', n: 'Vöðvaþráður', s: 'Þráður', x: 'Þetta er vöðvafruman sjálf. Hún er full af vöðvatreflum sem toga og hvatberum sem framleiða ATP. Ef ATP klárast geta treflarnir hvorki togað né sleppt takinu.', b: 'Gu 71, 73, 82' },
+  { id: 'trefill', n: 'Vöðvatrefill', s: 'Trefill', x: 'Frymisnetið vefst um trefilinn og geymir Ca²⁺. T-píplurnar bera rafboðið inn að því. Þegar Ca²⁺ losnar dregst trefillinn saman og þegar því er dælt til baka slaknar á honum.', b: 'Gu 73, 87–89' },
+  { id: 'sarkomer', n: 'Sarkómer', x: 'Minnsta einingin sem togar, bilið á milli tveggja Z-lína. Aktínþræðirnir renna inn á milli mýósínþráðanna en enginn þráður styttist sjálfur. Þess vegna styttast I-bandið og H-svæðið en A-bandið er alltaf jafn langt.', b: 'Gu 71, 74–75' },
 ]
+const STIGIN: Record<string, number> = { sin: 0, knippi: 1, thradur: 2, trefill: 3, sarkomer: 4 }
 const BILUN: [Bilun, string][] = [['heilt', 'Heilbrigt'], ['botox', 'Bótox'], ['kurare', 'Kúrare'], ['mg', 'Vöðvaslensfár'], ['mglyf', 'Vöðvaslensfár og neóstigmín']]
 const SKYR: Record<Bilun, { t: string; b: string }> = {
   heilt: { t: 'Hvert boð gefur um þrefalt sterkari endaplötuspennu en þarf. Þess vegna bregst heilbrigt taugavöðvamót nánast aldrei.', b: 'Gu 85' },
@@ -47,6 +51,8 @@ const HAUS: { h: string; t: string; b: string }[] = [
   { h: 'Tilbúinn aftur', t: 'Hausinn er spenntur og leitar að næsta festistað, nær Z-línunni en síðast.', b: 'Gu 76' },
 ]
 const L2: Horn = { fra: [2, 1.9, 17.5], a: [0.35, -0.1, 0] }, L2LANGT: Horn = { fra: [2, 2.2, 22.5], a: [0.1, -0.1, 0] }, BODH: Horn = { fra: [2.4, 1.9, 16.2], a: [0.1, 0.15, 0] }, HAUSH: Horn = { fra: [1.4, 1, 13.4], a: [0.2, 0.1, 0] }
+/** Í síma er skjárinn mjór, svo myndavélin fer aftar. */
+const innhorn = (i: number): Horn => { const h = INN_HORN[i]; if (!MJO) return h; const k = [1.42, 1.25, 1.2, 1.35, 1.55][i]; return { ...h, fra: h.fra.map((v, j) => h.a[j] + (v - h.a[j]) * k) as Horn['fra'] } }
 const tala = (x: number, n = 1) => x.toFixed(n).replace('.', ',')
 
 function lengdartexti(L: number): [string, string, string] {
@@ -66,10 +72,21 @@ export default function Samdrattur({ heim }: { heim: () => void }) {
   const PS = useProfa<Ham>('inn', SPURN), { ham, setHam } = PS, [stig, setStig] = useState(0), [stytt, setStytt] = useState(false)
   const [bilun, setBilun] = useState<Bilun>('heilt'), [L, setL] = useState(2.1), [hz, setHz] = useState(5), [ca, setCa] = useState(true), [atp, setAtp] = useState(true), [spila, setSpila] = useState(true)
   useTif(ham === 'bod' || ham === 'haus' ? 100 : 0)
+  const kynning = useKynning(KYN, { n: 'Vöðvi er búnt af löngum frumum', allt: 'Allur vöðvinn', smatt: 'Smelltu á hluta til að fara inn í vöðvann.', texti: <>
+    <Mal>Beinagrindarvöðvar hreyfa líkamann, halda honum uppréttum og mynda hita. Þeir eru um 40% líkamans. <H b="174; Gu 71" /></Mal>
+    <Mal>Vöðvinn skiptist í knippi, knippin í þræði og hver þráður í trefla. Treflarnir toga, en aðeins þegar boð berst frá taug. Ef boðið kemst ekki til skila lamast vöðvinn. <H b="Gu 71, 73, 85–86" /></Mal>
+  </> })
+  const stigid = PS.profa ? stig : STIGIN[kynning.valid ?? 'sin']
+  // Í kynningunni dregst sarkómerinn saman og slaknar af sjálfu sér.
   useEffect(() => {
-    if (ham === 'inn') { SA.mL = stig === 4 && stytt ? 1.9 : 2.6; SA.mVirkni = stig === 4 && stytt ? 1 : 0 }
+    if (ham !== 'inn') return
+    const set = (x: boolean) => { SA.mL = x ? 1.9 : 2.6; SA.mVirkni = x ? 1 : 0 }
+    if (PS.profa || stigid < 4) { set(stigid === 4 && stytt); return }
+    let x = false; set(x); const id = setInterval(() => { x = !x; set(x) }, 2600); return () => clearInterval(id)
+  }, [ham, stigid, stytt, PS.profa])
+  useEffect(() => {
     if (ham === 'lengd') { SA.mL = L; SA.mVirkni = 1 }
-  }, [ham, stig, stytt, L])
+  }, [ham, L])
   useEffect(() => { if (ham === 'bod') { EC.saga = []; nullEC(bilun) } if (ham === 'haus') { nullHaus(); setCa(true); setAtp(true); setSpila(true) } if (ham === 'tidni') nullKippir() }, [ham, PS.T])
   useEffect(() => { KP.hz = hz }, [hz])
   // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
@@ -82,20 +99,17 @@ export default function Samdrattur({ heim }: { heim: () => void }) {
     if (h === 'lengd') setL(+x)
     if (h === 'tidni') setHz(+x)
   })
-  const S = STIG[stig], e = ecSkref(), E = ECSKREF[e], stodvad = !EC.beint && !naest(bilun) && EC.t > 3.9
+  const e = ecSkref(), E = ECSKREF[e], stodvad = !EC.beint && !naest(bilun) && EC.t > 3.9
   const h = HAUS[HS.skref], rig = !atp && HS.atp < 0.3
   const blad = ham === 'inn' ? (
-    <><p className="talning">{stig + 1} af 5</p><h2>{S.n}</h2><Mal className="meginmal lagmark">{S.t} <H b={S.b} /></Mal>
-      <div className="valkostir i-rod">{STIG.map((x, i) => <button key={x.n} type="button" aria-pressed={i === stig} onClick={() => setStig(i)}>{x.n}</button>)}</div>
-      {stig < 4 ? <div className="takkar"><button type="button" className="adal" onClick={() => setStig(stig + 1)}>Lengra inn</button></div>
-        : <><div className="takkar"><button type="button" className="adal" onClick={() => setStytt(!stytt)}>{stytt ? 'Slaka á' : 'Draga saman'}</button></div>
-          <Mal>{stytt ? 'I-bandið og H-svæðið styttust. A-bandið er jafn langt og áður, því það er lengd mýósínþráðanna.' : 'Fylgstu með stikunum þegar vöðvinn dregst saman.'} <H b="Gu 71, 74, 75" /></Mal></>}
-      <Mal className="smatt">Hlutföllin eru einfölduð svo hvert lag sjáist.</Mal></>
+    <>{kynning.blad}
+      {!MJO && <Takkar merki="Hlutar" kostir={KYN.map((x): [string, string] => [x.id, x.s ?? x.n])} gildi={kynning.valid ?? ''} velja={(x) => { if (x !== kynning.valid) kynning.smella(x) }} />}
+      {kynning.valid && <Mal className="smatt">Hlutföllin eru einfölduð svo hvert lag sjáist.</Mal>}</>
   ) : ham === 'bod' ? (
-    <><div className="valkostir i-rod">{BILUN.map(([k, t]) => <button key={k} type="button" aria-pressed={k === bilun} onClick={() => { setBilun(k); nullEC(k) }}>{t}</button>)}</div>
+    <><div className="skrefid">{stodvad ? <><h2>Boðið stoppar hér</h2><Mal>Endaplötuspennan nær ekki þröskuldi. Prófaðu að erta vöðvann beint: þá sést að bilunin er í mótunum en ekki í vöðvanum. <H b="Gu 85, 86" /></Mal></> : <><h2>{E.h}</h2><Mal>{E.t} <H b={E.b} /></Mal></>}</div>
       <div className="takkar"><button type="button" className="adal" onClick={() => nullEC(bilun)}>Senda taugaboð</button><button type="button" onClick={() => nullEC(bilun, true)}>Erta vöðvann beint</button></div>
-      <Mal>{SKYR[bilun].t} <H b={SKYR[bilun].b} /></Mal>
-      <div className="skrefid">{stodvad ? <><h2>Boðið stoppar hér</h2><Mal>Endaplötuspennan nær ekki þröskuldi. Prófaðu að erta vöðvann beint: þá sést að bilunin er í mótunum en ekki í vöðvanum. <H b="Gu 85, 86" /></Mal></> : <><h2>{E.h}</h2><Mal>{E.t} <H b={E.b} /></Mal></>}</div></>
+      <div className="valkostir i-rod">{BILUN.map(([k, t]) => <button key={k} type="button" aria-pressed={k === bilun} onClick={() => { setBilun(k); nullEC(k) }}>{t}</button>)}</div>
+      <Mal>{SKYR[bilun].t} <H b={SKYR[bilun].b} /></Mal></>
   ) : ham === 'haus' ? (
     <><div className="skrefid"><h2>{!ca ? 'Festistaðirnir eru huldir' : rig ? 'Hausarnir sitja fastir' : h.h}</h2><Mal>{!ca ? <>Án Ca²⁺ liggur trópómýósín yfir festistöðunum á aktíni. Hausarnir eru spenntir en ná ekki taki. Vöðvinn er slakur. <H b="Gu 75, 76" /></> : rig ? <>Hausarnir geta ekki sleppt aktíninu án ATP. Þess vegna stirðnar líkaminn nokkrum tímum eftir dauða (rigor mortis). <H b="Gu 82" /></> : <>{h.t} <H b={h.b} /></>}</Mal></div>
       <div className="takkar"><button type="button" className="adal" disabled={!ca || !atp} onClick={() => { setSpila(false); naestaSkref() }}>Næsta skref</button><button type="button" disabled={!ca || !atp} onClick={() => { HS.spila = !spila; HS.mark = -1; setSpila(!spila) }}>{spila ? 'Stöðva' : 'Spila'}</button></div>
@@ -111,12 +125,13 @@ export default function Samdrattur({ heim }: { heim: () => void }) {
       <><h2>{a}</h2><Mal className="meginmal lagmark">{t} <H b={b} /></Mal>
         <div className="styrkur"><label>Boð frá tauginni: {hz} á sekúndu<input type="range" min={2} max={60} value={hz} onChange={(x) => setHz(+x.target.value)} /></label></div>
         <div className="valkostir i-rod">{([[4, 'Kippir'], [16, 'Samlagning'], [45, 'Stífkrampi']] as const).map(([k, n]) => <button key={k} type="button" aria-pressed={hz === k} onClick={() => setHz(k)}>{n}</button>)}</div>
+        <ul className="lykill i-rod"><li><i style={{ background: '#ff9ac8' }} />Kraftur</li><li><i style={{ background: LIT.ca }} />Ca²⁺</li></ul>
         <Mal className="smatt">Sýnt á fjórðungshraða. Kippurinn hér er um 0,1 s. Í augnvöðva tekur hann innan við 1/50 úr sekúndu en um 1/5 í sólavöðva, svo tíðnin sem þarf er misjöfn. <H b="Gu 79" /></Mal></>) })()
   return (
-    <Leiksvid titill="Vöðvasamdráttur" heim={heim} ham={PS.flipi} hamir={[['inn', 'Inn í vöðvann'], ['bod', 'Frá taug til vöðva'], ['haus', 'Mýósínhausinn'], ['lengd', 'Lengd og kraftur'], ['tidni', 'Tíðni boða'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : ham + (ham === 'inn' ? stig : '')} blad={PS.blad ?? blad}
-      nidri={ham === 'bod' ? <Sagarit key="e" nafn="Himnuspenna vöðvaþráðarins við endaplötuna" bil={[-95, 45]} rodir={[{ saga: () => EC.saga, litur: '#fdeee9' }]} linur={[{ v: -60, t: 'Þröskuldur', litur: '#ffc45a' }, { v: -85, t: 'Hvíld −85 mV', litur: '#a98e8a' }]} eining={(v) => `${v > 0 ? '+' : '−'}${Math.abs(Math.round(v))} mV`} />
+    <Leiksvid titill="Vöðvasamdráttur" heim={heim} ham={PS.flipi} hamir={[['inn', 'Vöðvinn'], ['bod', 'Frá taug til vöðva'], ['haus', 'Mýósínhausinn'], ['lengd', 'Lengd og kraftur'], ['tidni', 'Tíðni boða'], ['profa', 'Prófa mig']]} onHam={(x) => { kynning.nulla(); setHam(x) }} lykill={PS.profa ? 'profa' : ham === 'inn' ? kynning.lykill : ham} blad={PS.blad ?? blad}
+      nidri={ham === 'bod' ? <Sagarit key="e" nafn="Himnuspenna við endaplötu" bil={[-95, 45]} rodir={[{ saga: () => EC.saga, litur: '#fdeee9' }]} linur={[{ v: -60, t: 'Þröskuldur', litur: '#ffc45a' }, { v: -85, t: 'Hvíld −85 mV', litur: '#a98e8a' }]} eining={(v) => `${v > 0 ? '+' : '−'}${Math.abs(Math.round(v))} mV`} />
         : ham === 'tidni' ? <Sagarit key="k" nafn="Kraftur og kalsíum yfir tíma" bil={[-0.12, 1.08]} rodir={[{ saga: () => KP.saga, litur: '#ff9ac8' }, { saga: () => KP.sagaCa, litur: LIT.ca }]} linur={[{ v: 1, t: 'Mesti kraftur', litur: '#ffc45a' }]} eining={(v) => `${Math.round(Math.max(0, v) * 100)}%`} /> : undefined}>
-      {ham === 'inn' ? <Strigi key="i" horn={INN_HORN[stig]} hlidrun={0.1} min={0.09} max={30} ljomi={0.3} lysing="Vöðvi sem opnast inn í knippi, þráð, vöðvatrefil og sarkómer"><InnISarkomer stig={stig} /></Strigi>
+      {ham === 'inn' ? <Strigi key="i" horn={innhorn(stigid)} hlidrun={0.1} min={0.09} max={30} ljomi={0.3} lysing="Vöðvi sem opnast inn í knippi, þráð, vöðvatrefil og sarkómer"><InnISarkomer stig={stigid} smella={PS.profa ? undefined : kynning.smella} valid={kynning.valid} /></Strigi>
         : ham === 'bod' ? <Strigi key="b" horn={BODH} hlidrun={0.1} ljomi={0.35} lysing="Taugavöðvamót, T-pípla, frymisnet og vöðvatreflar í sneið"><Tenging bilun={bilun} /></Strigi>
           : ham === 'haus' ? <Strigi key="h" horn={HAUSH} hlidrun={0.12} ljomi={0.35} lysing="Mýósínhausar sem ganga eftir aktínþræði"><Haushringur /></Strigi>
             : <Strigi key="s" horn={matchMedia('(max-width: 760px)').matches ? { fra: [0, 0.5, 31], a: [0, -3.2, 0] } : ham === 'lengd' && L > 3 ? L2LANGT : L2} hlidrun={0.12} ljomi={0.3} lysing="Sarkómer með aktíni, mýósíni og títíni">{ham === 'tidni' && <Kippir />}<Sarkomer /></Strigi>}

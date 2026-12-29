@@ -19,7 +19,8 @@ export const INN_HORN: Horn[] = [
 ]
 const belg = (x: number) => 2.75 * Math.pow(Math.max(0, Math.sin(Math.PI * (0.5 + 0.5 * Math.min(1, -x / 7.2)))), 0.8) + 0.2
 
-export function InnISarkomer({ stig }: { stig: number }) {
+export function InnISarkomer({ stig, smella, valid }: { stig: number; /** Nöfnin á hlutum kynningarinnar fara þá inn að þeim. */ smella?: (id: string) => void; valid?: string | null }) {
+  const opna = (id: string) => smella && valid !== id ? () => smella(id) : undefined
   const f = useMemo(() => {
     // Belgurinn: snúningsflötur sem mjókkar í sin.
     const p: THREE.Vector2[] = []; for (let i = 0; i <= 60; i++) { const x = -9.6 + (i / 60) * 9.6; p.push(new THREE.Vector2(x < -7 ? 0.2 + 0.05 * Math.sin(x) : belg(x), x)) }
@@ -66,10 +67,10 @@ export function InnISarkomer({ stig }: { stig: number }) {
       <mesh geometry={f.treflar} material={m.trefill} raycast={() => null} /><mesh geometry={f.hvat} material={m.hvat} raycast={() => null} />
       <mesh geometry={f.trefill} material={m.trefill} position={[X2, 0, 0]} raycast={() => null} /><mesh geometry={f.net} material={m.net} raycast={() => null} /><mesh geometry={f.tp} material={m.tp} raycast={() => null} />
       <group position={[X3 + 0.025 + 0.0118 * 5.2, 0, 0]} scale={SK} visible={stig >= 2}>{stig >= 2 && <Sarkomer nofn={stig === 4} bond={stig === 4} />}</group>
-      {s(0) && <><Merki position={[-3.4, 2.5, 0.6]} texti="Vöðvi" /><Merki position={[-7.4, 0.75, 0]} texti="Sin" /><Merki position={[0.1, 2.05, 1.2]} hlid={60} flokkur="lina" texti="Knippi" /></>}
-      {s(1) && <><Merki position={[1.2, 0.58, 0.2]} texti="Vöðvaknippi" /><Merki position={[3.2, 0.1, 0.06]} texti="Vöðvaþráður, ein fruma" /><Merki position={[1.4, -0.45, 0.4]} texti="Bandvefshimna" flokkur="daufur" /></>}
-      {s(2) && <><Merki position={[3.13, 0.11, 0.06]} texti="Vöðvaþráður" /><Merki position={[3.03, -0.06, 0.105]} texti="Kjarni" flokkur="daufur" /><Merki position={[3.62, 0.03, 0]} hlid={40} flokkur="lina" texti="Vöðvatrefill" /><Merki position={[3.49, -0.075, 0.07]} hlid={40} flokkur="lina" texti="Hvatberi" /></>}
-      {s(3) && <><Merki position={[X2 + 0.12, 0.026, 0.01]} texti="Frymisnet" /><Merki position={[X2 + 0.015 + 3 * 0.052, -0.026, 0.01]} texti="T-pípla" /><Merki position={[3.71, 0.024, 0]} texti="Dökk og ljós bönd" flokkur="daufur" /></>}
+      {s(0) && <><Merki position={[-7.4, 0.2, 0]} hlid={-40} flokkur={valid === 'sin' ? 'lina fremst' : 'lina'} texti="Sin" onSmell={opna('sin')} />{valid !== 'sin' && <><Merki position={[0.1, 2.05, 1.2]} hlid={60} flokkur="lina" texti="Knippi" onSmell={opna('knippi')} /><Merki position={[2.9, 0.2, 0.3]} hlid={-70} flokkur="lina" texti="Vöðvaþráður" onSmell={opna('thradur')} /></>}</>}
+      {s(1) && <><Merki position={[1.9, 0.45, 0.35]} hlid={-60} flokkur="lina fremst" texti="Knippi" onSmell={opna('knippi')} /><Merki position={[3.2, 0.1, 0.06]} hlid={50} flokkur="lina" texti="Vöðvaþráður" onSmell={opna('thradur')} /><Merki position={[1.9, -0.45, 0.35]} hlid={-60} flokkur="lina" texti="Bandvefshimna" /></>}
+      {s(2) && <><Merki position={[3.2, 0.09, 0.08]} hlid={-60} flokkur="lina fremst" texti="Vöðvaþráður" onSmell={opna('thradur')} /><Merki position={[3.19, -0.055, 0.105]} hlid={-60} flokkur="lina" texti="Kjarni" /><Merki position={[3.62, 0.03, 0]} hlid={40} flokkur="lina" texti="Vöðvatrefill" onSmell={opna('trefill')} /><Merki position={[3.49, -0.075, 0.07]} hlid={40} flokkur="lina" texti="Hvatberi" /></>}
+      {s(3) && <><Merki position={[X2 + 0.2, 0.02, 0.012]} hlid={-40} flokkur="lina" texti="Frymisnet" /><Merki position={[X2 + 0.015 + 3 * 0.052, -0.022, 0.01]} hlid={-40} flokkur="lina" texti="T-pípla" /><Merki position={[3.71, 0.019, 0.012]} hlid={40} flokkur="lina fremst" texti="Vöðvatrefill" onSmell={opna('trefill')} /><Merki position={[3.79, -0.012, 0.01]} hlid={30} flokkur="lina" texti="Sarkómer" onSmell={opna('sarkomer')} /></>}
     </group>
   )
 }

@@ -107,7 +107,7 @@ export function Haushringur() {
       {/* ATP og kalsíum á sveimi */}
       <Agnir n={36} litur={LIT.ca} r={0.055} ljos={0.45} f={(i, t, o) => { if (slembi(i, 4) > HS.ca) return false; o.position.set((slembi(i) - 0.5) * 13 + 0.3 * Math.sin(t * 0.7 + i), 1.9 + slembi(i, 1) * 1.1 + 0.15 * Math.cos(t + i), (slembi(i, 2) - 0.4) * 2) }} />
       {[0, 1, 2, 3, 4, 5, 6].map((i) => <Laust key={i} i={i} />)}
-      <Merki position={[5.3, 1.75, 0]} texti="Z-lína þessa megin" flokkur="efni" /><Merki position={[-5.6, 1.75, 0]} texti="M-lína þessa megin" flokkur="efni" />
+      <Merki position={[4.3, 1.75, 0]} texti="Z-lína þessa megin" flokkur="efni" /><Merki position={[-2.9, 2.3, 0]} texti="M-lína þessa megin" flokkur="efni" />
     </group>
   )
 }
