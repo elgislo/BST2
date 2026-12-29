@@ -1,8 +1,7 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type ReactNode } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mjuk, slembi } from '../../svid/Leiksvid'
-import { Merki } from '../../svid/Merki'
 import { useLikanskra } from '../../svid/net'
 import { efni } from '../sameiginlegt/Eintok'
 import { grindefni, sameina } from '../sameiginlegt/grindefni'
@@ -49,7 +48,7 @@ totalEmissiveRadiance+=vec3(1.,.6,.2)*vS*spe*(.1+.22*pow(.5+.5*sin(vY*7.+uT*6.),
   }
   return m
 }
-export function Bylgjur() {
+export function Bylgjur({ children }: { children?: ReactNode }) {
   const L = useLikanskra('./models/stod-leggur.glb').nodes as Record<string, THREE.Mesh>
   const D = useMemo(() => {
     const frumur: THREE.Matrix4[] = [], o = new THREE.Object3D()
@@ -66,6 +65,6 @@ export function Bylgjur() {
   return <group scale={1.8} position={[-0.62 * 1.8, 9.1 * 1.8, -0.45 * 1.8]}>
     <mesh geometry={D.bein} material={D.mb} raycast={() => null} /><mesh geometry={D.t} material={D.m} raycast={() => null} frustumCulled={false} />
     <group position={[0, -10.3, 0]} ref={frumur}><group position={[0, 10.3, 0]}><primitive object={D.f} /></group></group>
-    <Merki position={[0.98, -8.3, 0.3]} texti="Vöðvi" hlid={70} flokkur="lina" /><Merki position={[0.7, -9.5, 0.36]} texti="Sin" hlid={70} flokkur="lina" /><Merki position={[0.5, -10.62, 0.25]} texti="Hælbein" hlid={-80} flokkur="lina" />
+    {children}
   </group>
 }

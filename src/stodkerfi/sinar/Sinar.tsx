@@ -10,12 +10,14 @@ import { MEIN } from './mein'
 import { HRADAR, orka, type Hradi } from './skref'
 import { useProfa, useSvarsena } from '../sameiginlegt/profa'
 import { SPURN } from '../spurn/sinar'
+import { MJO, useKynning, type Hluti } from '../../liffaerin/Kynning'
+import { Merki } from '../../svid/Merki'
 import '../stod.css'
 
-type Ham = 'bygging' | 'gormur' | 'grip' | 'retti' | 'mein'
+type Ham = 'heild' | 'bygging' | 'gormur' | 'grip' | 'retti' | 'mein'
 const simi = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 760px)').matches
 const HORN: Record<Exclude<Ham, 'mein'>, Horn> = {
-  bygging: { fra: [5.2, 0.3, -7.6], a: [0.1, -0.45, 0] }, gormur: { fra: [5, -1.5, -3], a: [0.1, -1.95, -0.05] }, grip: simi ? { fra: [4.1, 2.05, 1.95], a: [0.7, 1.52, 1.5] } : { fra: [3.6, 1.95, 1.7], a: [0.7, 1.4, 1.2] }, retti: { fra: [0.5, 0.5, 9.6], a: [0, -0.2, 0] },
+  heild: { fra: [5.2, 0.3, -7.6], a: [0.1, -0.45, 0] }, bygging: { fra: [5.2, 0.3, -7.6], a: [0.1, -0.45, 0] }, gormur: { fra: [5, -1.5, -3], a: [0.1, -1.95, -0.05] }, grip: simi ? { fra: [4.9, 2.0, 1.75], a: [0.55, 1.42, 1.0] } : { fra: [3.6, 1.95, 1.7], a: [0.7, 1.4, 1.2] }, retti: { fra: [0.5, 0.5, 9.6], a: [0, -0.2, 0] },
 }
 /** Á síma hylur spjaldið neðri hlutann, svo myndavélin fer aftar og myndefnið ofar. */
 function simahorn(h: Horn): Horn { if (!simi) return h; const d = h.fra.map((v, i) => v - h.a[i]), l = Math.hypot(...d), y = l * 0.13; return { a: [h.a[0], h.a[1] - y, h.a[2]], fra: [h.a[0] + d[0] * 1.45, h.a[1] - y + d[1] * 1.45, h.a[2] + d[2] * 1.45] } }
@@ -29,9 +31,21 @@ const FINGUR: { id: Fingurmein; hn: string; n: string; t: React.ReactNode }[] = 
   { id: 'svanur', hn: 'Beygisinin slitnar', n: 'Svanshálsfingur', t: <>Í iktsýki getur djúpa beygisinin slitnað. Þá ofréttist miðliðurinn og ysti liðurinn beygist. <H b="TG 117" /></> },
 ]
 
+/** Staðirnir eru í hnitum Bylgjur. */
+const KYN: Hluti[] = [
+  { id: 'vodvi', n: 'Kálfavöðvi', x: 'Styttist og togar. Hann situr uppi á fótleggnum en lyftir samt hælnum, af því að sinin ber togið alla leið niður.', b: 'TG 144–145', p: [0.98, -8.3, 0.3], hl: 70 },
+  { id: 'sin', n: 'Hásin', la: 'Tendo calcaneus', x: 'Þræðirnir eru úr kollageni og liggja allir í sömu átt og vöðvinn togar. Þess vegna þolir sinin mikið tog. Ef hún slitnar togar vöðvinn út í loftið og hællinn lyftist ekki.', b: 'TG 4, 145', p: [0.7, -9.5, 0.36], hl: 70 },
+  { id: 'fruma', n: 'Sinafrumur', x: 'Þær búa til kollagenið. Þær eru fáar, og kjarni hásinarinnar endurnýjast varla eftir að við hættum að stækka. Það skýrir líklega hvers vegna sinar gróa hægt.', b: 'TG 4', r: ['heinemeier13'], p: [0.6, -9.95, 0.36], hl: -110 },
+  { id: 'bein', n: 'Hælbein', la: 'Calcaneus', x: 'Tekur við toginu. Það nær langt aftur fyrir ökklann og gefur kálfanum gott vogarafl þegar hann lyftir líkamanum upp á tær.', b: 'TG 145', p: [0.5, -10.62, 0.25], hl: -80 },
+]
+
 export default function Sinar({ heim }: { heim: () => void }) {
-  const PS = useProfa<Ham>('bygging', SPURN), { ham, setHam } = PS, [e, setE] = useState(0), [hr, setHr] = useState<Hradi>('skokk'), [haegt, setHaegt] = useState(true), [ulnl, setUlnl] = useState(20), [kreppa, setKreppa] = useState(false), [slokkt, setSlokkt] = useState(false), [fi, setFi] = useState(0), [kr, setKr] = useState(0), [me, setMe] = useState(0), [sjuk, setSjuk] = useState(false)
-  useEffect(() => { BY.e = e }, [e]); useEffect(() => { SE.haegt = haegt }, [haegt]); useEffect(() => { SE.ulnl = ulnl }, [ulnl]); useEffect(() => { SE.kreppa = kreppa ? 1 : 0 }, [kreppa, ham]); useEffect(() => { if (ham === 'grip') slokkvaRetta(slokkt) }, [slokkt, ham])
+  const PS = useProfa<Ham>('heild', SPURN), { ham, setHam } = PS, [e, setE] = useState(0), [hr, setHr] = useState<Hradi>('skokk'), [haegt, setHaegt] = useState(true), [ulnl, setUlnl] = useState(20), [kreppa, setKreppa] = useState(false), [slokkt, setSlokkt] = useState(false), [fi, setFi] = useState(0), [kr, setKr] = useState(0), [me, setMe] = useState(0), [sjuk, setSjuk] = useState(false)
+  const kynning = useKynning(KYN, { n: 'Sin tengir vöðva við bein', allt: 'Öll sinin', texti: <>
+    <Mal>Vöðvinn nær sjálfur ekki alla leið í beinið. Á milli er sin, sterkt band sem ber togið áfram. <H b="189; TG 4" /></Mal>
+    <Mal>Þess vegna geta vöðvar verið langt frá liðnum sem þeir hreyfa. Kálfinn lyftir hælnum og vöðvar í framhandleggnum kreppa fingurna. <H b="TG 104, 145" /></Mal>
+  </> })
+  useEffect(() => { BY.e = ham === 'heild' ? (kynning.valid === 'vodvi' ? 5 : 0) : e }, [e, ham, kynning.valid]); useEffect(() => { SE.haegt = haegt }, [haegt]); useEffect(() => { SE.ulnl = ulnl }, [ulnl]); useEffect(() => { SE.kreppa = kreppa ? 1 : 0 }, [kreppa, ham]); useEffect(() => { if (ham === 'grip') slokkvaRetta(slokkt) }, [slokkt, ham])
   useEffect(() => { RE.mein = FINGUR[fi].id; RE.kreppt = kr / 100 }, [fi, kr]); useEffect(() => { SE.sjuk = sjuk }, [sjuk, me, ham])
   // Atriðin sem birtast þegar spurningu er svarað í „Prófa mig“.
   useSvarsena(PS, (h2, x) => {
@@ -50,7 +64,6 @@ export default function Sinar({ heim }: { heim: () => void }) {
     <div className="styrkur"><label>Toga í sinina<input type="range" min={0} max={6} step={0.05} value={e} onChange={(x) => setE(+x.target.value)} /></label></div>
     <LinaGraf x={[0, 6]} y={[0, 4.8]} h={150} linur={[{ p: FERILL, litur: '#ffb14a' }]} svaedi={[0, SLETT]} nu={() => [BY.e, togkraftur(BY.e)]} asar={['Lenging (%)', 'Tog']} merki={[0, 3, 6].map((x) => ({ x, t: String(x) }))} lysing="Tog í sin eftir því hve mikið hún lengist" onDrag={setE} />
     <Mal className="smatt">Bylgjurnar eru stækkaðar. Í rottusinum hverfa þær áður en sinin hefur lengst um 3%. <H r={['hansen01']} /></Mal>
-    <Mal className="smatt">Fáar frumur eru í sin, hér fjólubláar. Kjarni hásinarinnar endurnýjast varla eftir að við hættum að stækka. Það skýrir líklega hvers vegna sinar gróa hægt. <H b="TG 4" r={['heinemeier13']} /></Mal>
   </>
   const gormur = <>
     <h2>Hásinin er gormur</h2>
@@ -87,11 +100,11 @@ export default function Sinar({ heim }: { heim: () => void }) {
     {sjuk && M.smatt && <Mal className="smatt">{M.smatt}</Mal>}
     <Mal className="smatt"><a href="#/stod-lidir">Gikkfingur og sinaslíðrið</a> eru í kaflanum um liði.</Mal>
   </>
-  const LY: Record<Ham, string> = { bygging: 'Hásin séð aftan frá með bylgjóttum þráðum á milli vöðva og hælbeins', gormur: `Beinagrind á ferð með gorm utan um hásinina: ${h.n}`, grip: 'Framhandleggur og hönd sem kreppir hnefa', retti: `Vísifingur með réttisin: ${F.n}`, mein: sjuk ? M.ns : M.n }
+  const LY: Record<Ham, string> = { heild: 'Hásin séð aftan frá á milli kálfavöðva og hælbeins', bygging: 'Hásin séð aftan frá með bylgjóttum þráðum á milli vöðva og hælbeins', gormur: `Beinagrind á ferð með gorm utan um hásinina: ${h.n}`, grip: 'Framhandleggur og hönd sem kreppir hnefa', retti: `Vísifingur með réttisin: ${F.n}`, mein: sjuk ? M.ns : M.n }
   return (
-    <Leiksvid titill="Sinar" heim={heim} ham={PS.flipi} hamir={[['bygging', 'Úr vöðva í bein'], ['gormur', 'Hásinin'], ['grip', 'Gripið'], ['retti', 'Réttisinin'], ['mein', 'Þegar sin gefur sig'], ['profa', 'Prófa mig']]} onHam={(x) => { setHam(x); setSjuk(false); setKreppa(false); setSlokkt(false) }} lykill={PS.profa ? 'profa' : `${ham}${{ bygging: '', gormur: hr, grip: `${slokkt}${ulnl < -8}`, retti: F.id, mein: M.id + sjuk }[ham]}`} blad={PS.blad ?? { bygging, gormur, grip: gripblad, retti, mein }[ham]}>
-      <Strigi key={ham} horn={simahorn(ham === 'mein' ? M.horn : HORN[ham])} hlidrun={0.12} ljomi={ham === 'retti' ? 0.12 : 0.3} lysing={LY[ham]}><Suspense fallback={null}>
-        {ham === 'bygging' ? <Bylgjur /> : ham === 'gormur' ? <Hlaupasena h={hr} /> : ham === 'grip' ? <Gripsena /> : ham === 'retti' ? <Rettisin /> : <Meinsena i={me} />}
+    <Leiksvid titill="Sinar" heim={heim} ham={PS.flipi} hamir={[['heild', 'Sinin'], ['bygging', 'Úr vöðva í bein'], ['gormur', 'Hásinin'], ['grip', 'Gripið'], ['retti', 'Réttisinin'], ['mein', 'Þegar sin gefur sig'], ['profa', 'Prófa mig']]} onHam={(x) => { kynning.nulla(); setHam(x); setSjuk(false); setKreppa(false); setSlokkt(false) }} lykill={PS.profa ? 'profa' : ham === 'heild' ? kynning.lykill : `${ham}${{ bygging: '', gormur: hr, grip: `${slokkt}${ulnl < -8}`, retti: F.id, mein: M.id + sjuk }[ham]}`} blad={PS.blad ?? { heild: kynning.blad, bygging, gormur, grip: gripblad, retti, mein }[ham]}>
+      <Strigi key={ham === 'heild' ? 'bygging' : ham} horn={simahorn(ham === 'mein' ? M.horn : HORN[ham])} hlidrun={0.12} ljomi={ham === 'retti' ? 0.12 : 0.3} lysing={LY[ham]}><Suspense fallback={null}>
+        {ham === 'heild' ? <Bylgjur>{KYN.filter((x) => kynning.sest(x.id)).map((x) => <Merki key={x.id} position={x.p!} hlid={x.hl! * (MJO ? 0.5 : 1)} texti={x.n} flokkur={kynning.valid === x.id ? 'lina fremst' : 'lina'} onSmell={() => kynning.smella(x.id)} />)}</Bylgjur> : ham === 'bygging' ? <Bylgjur><Merki position={[0.98, -8.3, 0.3]} texti="Vöðvi" hlid={70} flokkur="lina" /><Merki position={[0.7, -9.5, 0.36]} texti="Sin" hlid={70} flokkur="lina" /><Merki position={[0.5, -10.62, 0.25]} texti="Hælbein" hlid={-80} flokkur="lina" /></Bylgjur> : ham === 'gormur' ? <Hlaupasena h={hr} /> : ham === 'grip' ? <Gripsena /> : ham === 'retti' ? <Rettisin /> : <Meinsena i={me} />}
       </Suspense></Strigi>
     </Leiksvid>
   )

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { Slanga, mjuk } from '../../svid/Leiksvid'
+import { Merki } from '../../svid/Merki'
 import { efni } from '../sameiginlegt/Eintok'
 import type { P3 } from '../sameiginlegt/form'
 import { RIFA, RIFI, SIN, SLIT } from '../vodvar/efni'
@@ -37,7 +38,7 @@ export function Hlaupasena({ h }: { h: Hradi }) {
     VO.hradi = 30; VO.stada.set(stelling(h, SE.u)); hreinsaVirkni()
     for (const s of [0, 1] as const) { const F = spenna(h, SE.u + s * 0.5); if (F > 0.02) for (const k of KALFAR) virkja(k, s, 's', F) }
   })
-  return <Likami><Golf /><Gormur hlid={0} h={h} /><Gormur hlid={1} h={h} /></Likami>
+  return <Likami><Golf /><Gormur hlid={0} h={h} /><Gormur hlid={1} h={h} /><Vodvamerki k="kalf_innri" texti="Kálfavöðvi" hl={90} /><Vodvamerki k="hasin" texti="Hásin" hl={90} /></Likami>
 }
 
 const FINGURBEYGJA: Vodvi[] = ['fing_grunnur', 'fing_djupur', 'thumalbeygir'], REISA: Vodvi[] = ['ulr_langi', 'ulr_stutti', 'ulr_oln']
@@ -93,6 +94,6 @@ function Meinstjorn({ m }: { m: Mein }) {
 export function Meinsena({ i }: { i: number }) {
   const m = MEIN[i]; useLikama(m.synd)
   useEffect(() => () => { SE.sjuk = false }, [])
-  return <><Meinstjorn key={m.id} m={m} /><Likami><Golf />{m.blettur && <Blettur key={m.id} b={m.blettur} />}{m.fell && STRENGIR.map((s, j) => <Strengur key={j} s={s} />)}</Likami></>
+  return <><Meinstjorn key={m.id} m={m} /><Likami><Golf />{m.blettur && <Blettur key={m.id} b={m.blettur} />}{m.fell && STRENGIR.map((s, j) => <Strengur key={j} s={s} />)}{m.merki.map(([k, t, hl]) => <Vodvamerki key={m.id + k} k={k} texti={t} hl={hl} />)}{m.fell && <Fylgja lidur={7} p={[2.54, -2.5, 1.54]}><Merki position={[0, 0, 0]} texti="Sinafell" hlid={90} flokkur="lina" /></Fylgja>}</Likami></>
 }
 export { NR }
