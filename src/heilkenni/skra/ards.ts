@@ -1,7 +1,7 @@
 import type { Heilkenni } from '../gerd'
 
 export const ards: Heilkenni = {
-  id: 'ards', n: 'ARDS, brátt andnauðarheilkenni', lina: 'Lungun fyllast af vökva úr eigin æðum', litur: '#7ac0e8', leit: 'ards brátt andnauðarheilkenni andnauð bah acute respiratory distress syndrome lungnaskaði öndunarvél grúfulega hyaline membranes covid gjörgæsla',
+  id: 'ards', n: 'ARDS, brátt andnauðarheilkenni', lina: 'Lungun fyllast af vökva úr eigin æðum', litur: '#7ac0e8', leit: 'ards brátt andnauðarheilkenni andnauð bah acute respiratory distress syndrome lungnaskaði öndunarvél grúfulega glærhimna hyaline membranes covid gjörgæsla',
   skref: [
     {
       t: 'Blaðran', h: 'Vökvi í stað lofts', x: 'Í lungnablöðrum fer súrefni úr lofti yfir í blóð. Veggurinn á milli er örþunnur og heldur vökva úti.', b: 'Gu 489; Ro 460, 461', vissa: 'stadfest', sena: 'Bladran',
@@ -23,11 +23,11 @@ export const ards: Heilkenni = {
     },
     {
       t: 'Bólgan', h: 'Varnirnar skemma vegginn', x: 'Daufkyrningar eiga að drepa sýkla. Hér losa þeir efni sem skemma líka vegg lungnablöðrunnar.', b: 'Ro 461, 462', vissa: 'stadfest', sena: 'Bolgan',
-      lykill: [['#f0a040', 'Boðefni, t.d. IL-8'], ['#b8a0e0', 'Daufkyrningar'], ['#d86a8a', 'Hyaline membranes']],
+      lykill: [['#f0a040', 'Boðefni, t.d. IL-8'], ['#b8a0e0', 'Daufkyrningar'], ['#d86a8a', 'Glærhimna']],
       kostir: [
         { n: 'Fyrsti hálftíminn', x: 'Átfrumur í lungunum senda boðefnið IL-8. Það kallar á daufkyrninga úr blóðinu.', b: 'Ro 461' },
         { n: 'Daufkyrningar', x: 'Þeir losa ensím og hvarfgjörn súrefnisefni. Æðaveggurinn og þekjan skemmast og lekinn eykst.', b: 'Ro 461' },
-        { n: 'Himnur', x: 'Fíbrín og leifar dauðra frumna klæða blöðruna að innan. Lagið heitir hyaline membranes á ensku.', b: 'Ro 461' },
+        { n: 'Himnur', x: 'Fíbrín og leifar dauðra frumna klæða blöðruna að innan. Lagið heitir glærhimna.', b: 'Ro 461' },
       ],
     },
     {
@@ -57,7 +57,7 @@ export const ards: Heilkenni = {
     },
     {
       t: 'Batinn', h: 'Lungun geta gróið', x: 'Frumur í veggnum fjölga sér og klæða blöðruna upp á nýtt. Það tekst misvel.', b: 'Ro 461', r: ['ards_fimm'], vissa: 'stadfest', sena: 'Batinn',
-      lykill: [['#d86a8a', 'Hyaline membranes'], ['#8ad0a0', 'Yfirborðsspennuefni'], ['#c8b088', 'Örvefur']],
+      lykill: [['#d86a8a', 'Glærhimna'], ['#8ad0a0', 'Yfirborðsspennuefni'], ['#c8b088', 'Örvefur']],
       kostir: [
         { n: 'Fyrstu dagarnir', x: 'Vökvi og himnur fylla blöðrurnar.', b: 'Ro 461' },
         { n: 'Gróið', x: 'Hjá flestum sem lifa af verður lungnastarfsemin aftur eðlileg á 6 til 12 mánuðum.', b: 'Ro 461' },
@@ -87,7 +87,7 @@ export const ards: Heilkenni = {
   spurn: [
     { q: 'Af hverju fyllast lungun af vökva í ARDS?', o: ['Veggur háræða og lungnablaðra skemmist og lekur', 'Vinstri slegill dælir illa', 'Of mikið er drukkið', 'Nýrun hætta að starfa'], x: 'Hjartað getur verið í góðu lagi.', b: 'Ro 460' },
     { q: 'Hvaða frumur gegna lykilhlutverki í skaðanum?', o: ['Daufkyrningar', 'Rauð blóðkorn', 'Blóðflögur', 'B-frumur'], x: 'Þeir losa ensím og hvarfgjörn súrefnisefni.', b: 'Ro 461, 462' },
-    { q: 'Úr hverju eru hyaline membranes?', o: ['Fíbríni og leifum dauðra frumna', 'Yfirborðsspennuefni', 'Brjóski', 'Bakteríum'], x: 'Þær klæða lungnablöðrurnar að innan.', b: 'Ro 461' },
+    { q: 'Úr hverju eru glærhimnur?', o: ['Fíbríni og leifum dauðra frumna', 'Yfirborðsspennuefni', 'Brjóski', 'Bakteríum'], x: 'Þær klæða lungnablöðrurnar að innan.', b: 'Ro 461' },
     { q: 'Hvað er ólíkt með ARDS og andnauð fyrirbura?', o: ['Hjá fyrirburum vantar yfirborðsspennuefni frá byrjun', 'Fyrirburar fá aldrei himnur', 'ARDS er arfgengt', 'ARDS er aðeins í öðru lunganu'], x: 'Í ARDS tapast efnið vegna þess að frumurnar sem búa það til skemmast.', b: 'Ro 461; Gu 468' },
     { q: 'Hvers vegna eru notuð lítil andartök í öndunarvél?', o: ['Til að ofþenja ekki blöðrurnar sem eru opnar', 'Til að spara súrefni', 'Til að fólk vakni fyrr', 'Til að kæla lungun'], x: 'Loftið fer aðeins í þann hluta sem er enn opinn.', r: ['ards_andartok', 'ards_yfirlit'] },
     { q: 'Hve fljótt eftir skaðann kemur ARDS oftast fram?', o: ['Innan 72 klukkustunda', 'Eftir um mánuð', 'Eftir hálft ár', 'Á fyrstu mínútunni'], x: 'Það á við um 85% tilfella.', b: 'Ro 461' },

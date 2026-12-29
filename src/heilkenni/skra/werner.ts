@@ -27,7 +27,7 @@ export const werner: Heilkenni = {
         { n: 'Með WRN', x: 'Hettan er á öllum endum. Hún styttist aðeins við hverja skiptingu.', b: 'Ro 26–27' },
         { n: 'Án WRN', x: 'Flestar hettur eru á sínum stað en stöku vantar. Fruman les beran enda sem brotið DNA og hættir að skipta sér.', b: 'Ro 27', r: ['wer_wrn'] },
       ],
-      smatt: 'Í tilraunum náðu frumurnar sér þegar þær fengu telomerase, ensím sem lengir hetturnar.',
+      smatt: 'Í tilraunum náðu frumurnar sér þegar þær fengu telómerasa, ensím sem lengir hetturnar.',
     },
     {
       t: 'Ævin', h: 'Einkennin birtast hvert af öðru', x: 'Börnin fæðast án einkenna. Fyrsta merkið er oft að vaxtarkippinn á unglingsárum vantar.', b: '64', r: ['wer_yfirlit', 'wer_wrn'], vissa: 'stadfest', sena: 'Aevin',

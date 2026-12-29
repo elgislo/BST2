@@ -164,7 +164,7 @@ export const NAMSGLOSUR: Glosublad[] = [
     p('Gu 775', '**Vangakirtill** losar þunnt munnvatn með **amýlasa**. **Kjálkabarðs-** og **tungudalskirtill** losa líka **slím**.'),
     p('Gu 775, 776', 'Gangurinn tekur **natríum** og **klóríð** til baka. Við **hratt rennsli** verður meira salt eftir.'),
     p('Gr 912, 933, 1104', '**IX** örvar vangakirtil. **VII** örvar tárakirtil og kirtlana í munnbotninum en liggur líka **í gegnum** vangakirtilinn.'),
-    p('Gr 932', 'Tárin fara um **lacrimal canaliculi**, **tárapoka** og **táragöng** niður í **nefhol**.'),
+    p('Gr 932', 'Tárin fara um **tárasmugur**, **tárapoka** og **táragöng** niður í **nefhol**.'),
     p('Gu 870, 871', '**Svitakirtlar** fá boð frá **driftaugum** sem losa **asetýlkólín**. Gangurinn tekur salt til baka og **aldósterón** eykur það.'),
     p('99, 100', '**Fráseytnir** svitakirtlar kæla. **Toppseytnir** opnast í **hársekk** og **bakteríur** búa til lyktina.'),
     p('Ro 131, 132', '**Heilkenni Sjögrens**: eitilfrumur eyða tára- og munnvatnskirtlum. Augu og munnur **þorna**.'),

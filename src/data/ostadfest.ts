@@ -2,14 +2,14 @@
  *  Hér er n úr orðaskránni, óbreytt. Finnist íslenskt heiti fer orðið af listanum. node scripts/ordaprof.mjs prófar að hvert orð hér eigi skýringu. */
 export const OSTADFEST = new Set([
   /* Heili, mæna og taugar */
-  'Purkinje cell', 'Inferior olive', 'Climbing fibers', 'Subthalamic nucleus', 'Intention tremor', 'Long-term potentiation', 'Long-term depression', 'Vermis', 'Mega cisterna magna',
+  'Inferior olive', 'Climbing fibers', 'Subthalamic nucleus', 'Intention tremor', 'Long-term potentiation', 'Long-term depression', 'Mega cisterna magna',
   'Visual word form area', 'Angular gyrus', 'Arcuate fasciculus', 'Intraparietal sulcus', 'Posterior column', 'Oculomotor nerve', 'Trochlear nerve', 'Abducens nerve', 'Hypoglossal nerve',
-  'Locus coeruleus', 'Mammillary bodies', 'Enteric nervous system', 'Hypsarrhythmia',
+  'Locus coeruleus', 'Mammillary bodies', 'Enteric nervous system', 'Hypsarrhythmia', 'Míkróglía',
   /* Skynjun */
-  'Ciliary ganglion', 'Lacrimal canaliculi', 'Tectorial membrane', 'Cupula', 'Superior olive', 'Cribriform plate', 'Nasal cycle', 'Iggo dome receptor', 'Ventrobasal complex',
+  'Ciliary ganglion', 'Tectorial membrane', 'Cupula', 'Superior olive', 'Cribriform plate', 'Nasal cycle', 'Iggo dome receptor', 'Ventrobasal complex',
   'Periaqueductal gray', 'Raphe magnus', 'Substance P', 'Hyperalgesia', 'Astereognosis',
   /* Líffæri og vefir */
-  'Hyaline membranes', 'Appendicular artery', 'Accessory pathway', 'Lipodystrophy', 'Colloid', 'Zona glomerulosa', 'Zona fasciculata', 'Zona reticularis', 'Cricothyroid', 'Periodontal ligament',
+  'Appendicular artery', 'Accessory pathway', 'Lipodystrophy', 'Colloid', 'Zona glomerulosa', 'Zona fasciculata', 'Zona reticularis', 'Cricothyroid', 'Periodontal ligament',
   'ECRB', 'Glycocalyx', 'Fasciotomy', 'Telangiectasia', 'Esophageal web', 'Port-wine stain', 'Fibrous dysplasia', 'Trichilemmoma', 'Hemangioblastoma', 'Lupus anticoagulant',
   /* Fruma og erfðir */
   'Primary cilium', 'Plasmalogen', 'Mismatch repair', 'Microsatellite', 'RASopathies', 'Mucopolysaccharide', 'Alpha-L-iduronidase', 'Iduronate sulfatase',

@@ -23,7 +23,7 @@ const SYNIR: [Syn, string][] = [['blod', 'Blóðnasir'], ['skakkt', 'Skakkt mið
 /** Slagæðar á miðsnesinu, [z, y] í mm. Þær mætast allar fremst. */
 const S = (z: number, y: number, x = 2.6): P3 => [x / 10, y / 10, z / 10], BLETT: [number, number] = [98, -18]
 const STOFNAR: [string, string, P3, number, P3[][]][] = [
-  ['Anterior ethmoidal artery', '#ff6a5a', S(84, 5), 60, [[S(80, 13), S(84, 6), S(90, -3), S(95, -11), S(99, -16)], [S(84, 6), S(80, -1), S(82, -8)], [S(90, -3), S(98, -4), S(103, -11)]]],
+  ['Fremri sáldslagæð', '#ff6a5a', S(84, 5), 60, [[S(80, 13), S(84, 6), S(90, -3), S(95, -11), S(99, -16)], [S(84, 6), S(80, -1), S(82, -8)], [S(90, -3), S(98, -4), S(103, -11)]]],
   ['Sphenopalatine artery', '#ff8a4a', S(56, -9), -90, [[S(43, -3), S(52, -8), S(66, -11), S(82, -13), S(96, -18)], [S(52, -8), S(62, -2), S(74, 0), S(84, -6)], [S(66, -11), S(74, -18), S(86, -20), S(97, -20)]]],
   ['Greater palatine artery', '#ff5a7a', S(86, -27), 35, [[S(84, -30), S(88, -26), S(94, -22), S(98, -19)], [S(88, -26), S(96, -26), S(101, -21)]]],
   ['Superior labial artery', '#ff7aa0', S(104, -29), -140, [[S(101, -34), S(104, -28), S(103, -22), S(99, -18)], [S(104, -28), S(107, -23), S(104, -17)]]],

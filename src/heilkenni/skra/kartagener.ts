@@ -1,7 +1,7 @@
 import type { Heilkenni } from '../gerd'
 
 export const kartagener: Heilkenni = {
-  id: 'kartagener', n: 'Kartagener', lina: 'Bifhárin slá ekki og líffærin geta speglast', litur: '#e0a070', leit: 'kartagener syndrome bifhár cilia primary ciliary dyskinesia PCD situs inversus dextrocardia berkjuskúlk bronchiectasis dynein DNAH5 spegluð líffæri immotile cilia',
+  id: 'kartagener', n: 'Kartagener', lina: 'Bifhárin slá ekki og líffærin geta speglast', litur: '#e0a070', leit: 'kartagener syndrome bifhár cilia primary ciliary dyskinesia PCD umhverfuset situs inversus dextrocardia berkjuskúlk bronchiectasis dynein DNAH5 spegluð líffæri immotile cilia',
   skref: [
     {
       t: 'Bifhárin', h: 'Færibandið í öndunarveginum stöðvast', x: 'Örfín bifhár þekja öndunarveginn. Þau slá í takt og ýta slími með ryki og bakteríum upp í kok. Í Kartagener slá þau illa eða alls ekki.', b: 'Al 582; Ro 471', r: ['kar_yfirlit'], vissa: 'stadfest', sena: 'Harin',
@@ -29,7 +29,7 @@ export const kartagener: Heilkenni = {
       smatt: 'Myndin sýnir fóstrið eins og það snúi að þér. Vinstri hlið þess er því hægra megin á skjánum.',
     },
     {
-      t: 'Líffærin', h: 'Hjartað getur verið hægra megin', x: 'Þegar öll líffærin eru spegluð heitir það situs inversus. Kartagener er nafnið á því þegar það fer saman við berkjuskúlk og langvinna skútabólgu.', r: ['kar_situs', 'kar_yfirlit'], vissa: 'stadfest', sena: 'Liffaerin',
+      t: 'Líffærin', h: 'Hjartað getur verið hægra megin', x: 'Þegar öll líffærin eru spegluð heitir það umhverfuset. Kartagener er nafnið á því þegar það fer saman við berkjuskúlk og langvinna skútabólgu.', r: ['kar_situs', 'kar_yfirlit'], vissa: 'stadfest', sena: 'Liffaerin',
       lykill: [['#b83c48', 'Hjarta'], ['#8a4a38', 'Lifur'], ['#d89a78', 'Magi'], ['#7a4a90', 'Milta']],
       kostir: [
         { n: 'Algengasta röðin', x: 'Hjartað vísar til vinstri. Lifrin er hægra megin og maginn vinstra megin.' },

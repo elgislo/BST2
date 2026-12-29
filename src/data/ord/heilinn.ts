@@ -1,9 +1,9 @@
 import { w } from './gerd'
 
 export default [
-  w('Purkinje cell', 'Purkinje cell, Purkinje cells', 'Stór taugafruma í berki litla heila. Boðin frá henni hemja kjarnana þar undir og hún er eina leiðin út úr berkinum.', 'Gu 683, 684'),
+  w('Purkinje-fruma', 'Purkinje-fruma, Purkinje-frumu, Purkinje-fruman, Purkinje-frumuna, Purkinje-frumunni, Purkinje-frumunnar, Purkinje-frumur, Purkinje-frumum, Purkinje-frumna, Purkinje-frumurnar, Purkinje-frumunum, Purkinje-frumnanna, Purkinje cell, Purkinje cells', 'Stór taugafruma í berki litla heila. Boðin frá henni hemja kjarnana þar undir og hún er eina leiðin út úr berkinum.', 'Gu 683, 684'),
   w('Inferior olive', 'inferior olive', 'Kjarni í mænukylfu sem sendir litla heila boð þegar hreyfing fer öðruvísi en til stóð.', 'Gu 684, 686'),
-  w('Climbing fibers', 'climbing fibers, climbing fiber', 'Símar frá inferior olive sem vefja sig um Purkinje cells í litla heila.', 'Gu 684'),
+  w('Climbing fibers', 'climbing fibers, climbing fiber', 'Símar frá inferior olive sem vefja sig um Purkinje-frumur í litla heila.', 'Gu 684'),
   w('Gráhýði', 'gráhýði, gráhýðis, gráhýðið, gráhýðinu, gráhýðisins, putamen', 'Ysti hluti djúpkjarnanna (putamen). Það vinnur með hreyfiberki að lærðum hreyfingum.', 'Gu 690'),
   w('Rófukjarni', 'rófukjarni, rófukjarna, rófukjarninn, rófukjarnann, rófukjarnanum, rófukjarnans, caudate', 'Boglaga hluti djúpkjarnanna (caudate). Hann tengist hugsun og vali, vana og endurteknum athöfnum.', 'Gu 691; Me 585'),
   w('Bleikhnöttur', 'bleikhnöttur, bleikhnött, bleikhnetti, bleikhnattar, bleikhnötturinn, bleikhnöttinn, bleikhnettinum, bleikhnattarins, globus pallidus', 'Innri hluti djúpkjarnanna (globus pallidus). Þaðan fara boð til stúku sem halda aftur af hreyfingum.', 'Gu 690; GG 612'),

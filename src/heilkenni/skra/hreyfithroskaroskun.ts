@@ -26,10 +26,10 @@ export const hreyfithroskaroskun: Heilkenni = {
     },
     {
       t: 'Æfingin', h: 'Litli heili lærir af villunni', x: 'Dragðu sleðann og fylgdu villuboðunum.', b: 'Gu 686', vissa: 'liklegt', sena: 'Aefing', sledi: 'Æfing',
-      lykill: [['#8fb4ff', 'Purkinje cell'], ['#ff8a5a', 'Climbing fiber með villuboð']],
+      lykill: [['#8fb4ff', 'Purkinje-fruma'], ['#ff8a5a', 'Climbing fiber með villuboð']],
       kostir: [
-        { n: 'Fyrst', x: 'Kastið fer annað en ætlað var. Climbing fibers bera boð um villuna til Purkinje cells í litla heila.', b: 'Gu 686' },
-        { n: 'Eftir nokkur köst', x: 'Purkinje cells breyta því hve næmar þær eru og næsta kast verður nær. Stundum duga fá köst, stundum þarf hundruð.', b: 'Gu 686' },
+        { n: 'Fyrst', x: 'Kastið fer annað en ætlað var. Climbing fibers bera boð um villuna til Purkinje-frumna í litla heila.', b: 'Gu 686' },
+        { n: 'Eftir nokkur köst', x: 'Purkinje-frumur breyta því hve næmar þær eru og næsta kast verður nær. Stundum duga fá köst, stundum þarf hundruð.', b: 'Gu 686' },
         { n: 'Eftir mikla æfingu', x: 'Villuboðin þagna og hreyfingin verður sjálfvirk. Með hreyfiþroskaröskun gerist það síður og hreyfingin krefst áfram meiri athygli.', b: 'Gu 686', r: ['hreyf_yfirlit'] },
       ],
       smatt: 'Hvernig litli heili lærir er ekki vitað í smáatriðum. Myndin sýnir helstu kenninguna.',
@@ -92,7 +92,7 @@ export const hreyfithroskaroskun: Heilkenni = {
   spurn: [
     { q: 'Hvað gerir litli heili þegar við hreyfum okkur?', o: ['Ber saman ætlaða hreyfingu og þá sem varð', 'Framleiðir orku fyrir vöðvana', 'Geymir orðaforða', 'Stýrir líkamshita'], x: 'Ef munur er á þeim sendir hann leiðréttingu.', b: '251; Gu 681' },
     { q: 'Hvers vegna þarf heilinn að spá fyrir um hreyfingar?', o: ['Boð frá líkamanum berast of seint', 'Augun sjá aðeins kyrra hluti', 'Vöðvar geta aðeins hreyfst einu sinni á sekúndu', 'Heilinn fær engin boð frá fótunum'], x: 'Boð frá fótum eru 15 til 20 millisekúndur á leiðinni og á meðan er líkaminn kominn annað.', b: 'Gu 687' },
-    { q: 'Hvað gera climbing fibers þegar við lærum nýja hreyfingu?', o: ['Bera villuboð til Purkinje cells', 'Draga saman vöðva', 'Flytja súrefni til litla heila', 'Mynda mýli'], x: 'Þegar hreyfingin er orðin nákvæm þarf ekki lengur að senda villuboð.', b: 'Gu 686' },
+    { q: 'Hvað gera climbing fibers þegar við lærum nýja hreyfingu?', o: ['Bera villuboð til Purkinje-frumna', 'Draga saman vöðva', 'Flytja súrefni til litla heila', 'Mynda mýli'], x: 'Þegar hreyfingin er orðin nákvæm þarf ekki lengur að senda villuboð.', b: 'Gu 686' },
     { q: 'Hve mörg halda áfram að eiga erfitt með hreyfingar á unglingsárum?', o: ['50 til 70%', 'Um 5%', 'Enginn', 'Allir'], x: 'Hreyfiþroskaröskun eldist oft ekki af fólki.', r: ['hreyf_leid'] },
     { q: 'Hvernig tengist fæðing fyrir tímann hreyfiþroskaröskun?', o: ['Fyrirburar eru um tvöfalt líklegri til að fá hana', 'Allir fyrirburar fá hana', 'Fyrirburar fá hana aldrei', 'Aðeins fyrirburar fá hana'], x: 'Um 21% fyrirbura voru með hreyfiþroskaröskun í safngreiningu á 32 rannsóknum.', r: ['hreyf_fyrir'] },
     { q: 'Hvað einkennir verkefnamiðaða þjálfun?', o: ['Verkið sjálft er æft', 'Aðeins vöðvastyrkur er þjálfaður', 'Barnið hvílist í stað þess að æfa', 'Lyf er tekið fyrir æfingu'], x: 'Barn sem vill læra að hjóla æfir sig á hjóli.', r: ['hreyf_medferd'] },

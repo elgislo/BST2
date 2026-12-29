@@ -46,7 +46,7 @@ export function Myndin({ v }: Senueigindi) {
       {!v && <><mesh geometry={G.vermis} raycast={() => null}><Mott c="#6aa0b8" /></mesh>{G.fellingar.map((q, i) => <mesh key={i} geometry={q} raycast={() => null}><Mott c="#3a5868" /></mesh>)}</>}
       <mesh geometry={G.stofn[v]} raycast={() => null}><meshPhysicalMaterial ref={efni} color={v ? TONN : '#b8a888'} emissive={TONN} emissiveIntensity={0.1} roughness={0.6} envMapIntensity={0.3} /></mesh>
     </group>
-    <Merki key={v} position={[0, -2.95, 0]} texti={v ? 'Lítur út eins og jaxl' : 'Vermis fyllir upp í miðjuna'} flokkur="fremst" />
+    <Merki key={v} position={[0, -2.95, 0]} texti={v ? 'Lítur út eins og jaxl' : 'Hnykilormurinn fyllir upp í miðjuna'} flokkur="fremst" />
   </Rammi>
 }
 

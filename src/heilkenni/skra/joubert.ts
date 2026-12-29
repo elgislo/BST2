@@ -1,13 +1,13 @@
 import type { Heilkenni } from '../gerd'
 
 export const joubert: Heilkenni = {
-  id: 'joubert', n: 'Joubert', lina: 'Loftnet frumunnar virka ekki', litur: '#6ab0a0', leit: 'joubert molar tooth sign vermis litli heili primary cilium ciliopathy öndun augnhreyfingar slök vöðvaspenna ataxia nýru',
+  id: 'joubert', n: 'Joubert', lina: 'Loftnet frumunnar virka ekki', litur: '#6ab0a0', leit: 'joubert molar tooth sign hnykilormur vermis litli heili primary cilium ciliopathy öndun augnhreyfingar slök vöðvaspenna ataxia nýru',
   skref: [
     {
-      t: 'Myndin', h: 'Jaxl á segulómun', x: 'Miðhluti litla heilans heitir vermis. Í Joubert er hann lítill eða vantar. Þykkir taugastrengir sitt hvorum megin líkjast rótum á jaxli.', b: 'Gu 682; Ro 823', r: ['jou_throski', 'jou_augu'], vissa: 'stadfest', sena: 'Myndin',
-      lykill: [['#e8b04a', 'Heilastofn og strengir'], ['#6aa0b8', 'Vermis'], ['#8a8898', 'Litli heili']],
+      t: 'Myndin', h: 'Jaxl á segulómun', x: 'Miðhluti litla heilans heitir hnykilormur. Í Joubert er hann lítill eða vantar. Þykkir taugastrengir sitt hvorum megin líkjast rótum á jaxli.', b: 'Gu 682; Ro 823', r: ['jou_throski', 'jou_augu'], vissa: 'stadfest', sena: 'Myndin',
+      lykill: [['#e8b04a', 'Heilastofn og strengir'], ['#6aa0b8', 'Hnykilormur'], ['#8a8898', 'Litli heili']],
       kostir: [
-        { n: 'Aðrir', x: 'Vermis tengir helminga litla heilans. Litli heilinn samhæfir hreyfingar og jafnvægi.', b: '249, 251; Gu 682' },
+        { n: 'Aðrir', x: 'Hnykilormurinn tengir helminga litla heilans. Litli heilinn samhæfir hreyfingar og jafnvægi.', b: '249, 251; Gu 682' },
         { n: 'Joubert', x: 'Þetta kallast molar tooth sign og er lykill að greiningu.', r: ['jou_throski', 'jou_erfdir'] },
       ],
       smatt: 'Myndin er einfölduð sneið í gegnum höfuðið. Ennið snýr upp.',
@@ -27,7 +27,7 @@ export const joubert: Heilkenni = {
         { n: 'Með boðum', x: 'Forverafrumurnar skipta sér ört og litli heilinn stækkar.', r: ['jou_shh'] },
         { n: 'Án boða', x: 'Frumurnar verða færri.', r: ['jou_shh'] },
       ],
-      smatt: 'Þetta skýrir ekki hvers vegna vermis verður verst úti. Þar kemur líklega fleira til.',
+      smatt: 'Þetta skýrir ekki hvers vegna hnykilormurinn verður verst úti. Þar kemur líklega fleira til.',
     },
     {
       t: 'Öndunin', h: 'Hröð öndun og hlé til skiptis', x: 'Hjá mörgum nýburum er öndunin óregluleg. Hún lagast oftast með aldrinum.', b: '446; Gu 505', r: ['jou_augu', 'jou_mynd'], vissa: 'stadfest', sena: 'Ondunin',
@@ -87,7 +87,7 @@ export const joubert: Heilkenni = {
   ],
   spurn: [
     { q: 'Hverju líkist heilastofninn á segulómun í Joubert?', o: ['Jaxli', 'Fiðrildi', 'Skeifu', 'Stjörnu'], x: 'Það heitir molar tooth sign.', r: ['jou_throski'] },
-    { q: 'Hvaða hluti litla heilans er lítill?', o: ['Vermis', 'Ennisblað', 'Stúka', 'Dreki'], x: 'Hann er í miðjunni.', b: 'Gu 682; Ro 823' },
+    { q: 'Hvaða hluti litla heilans er lítill?', o: ['Hnykilormurinn', 'Ennisblað', 'Stúka', 'Dreki'], x: 'Hann er í miðjunni.', b: 'Gu 682; Ro 823' },
     { q: 'Hvað gerir primary cilium?', o: ['Nemur boð að utan', 'Slær til að flytja slím', 'Geymir erfðaefni', 'Framleiðir orku'], x: 'Það er eins og loftnet og hreyfist ekki.', b: 'Al 583' },
     { q: 'Hvernig er öndunin oft hjá nýburum með Joubert?', o: ['Hröð með hléum', 'Alltaf mjög hæg', 'Aðeins gegnum munninn', 'Óbreytt'], x: 'Hún lagast oftast með aldrinum.', r: ['jou_kynging', 'jou_augu'] },
     { q: 'Hvers vegna er höfðinu sveiflað til hliðar?', o: ['Erfitt er að færa augun viljandi', 'Heyrnin er skert', 'Hálsinn er stuttur', 'Nefið er stíflað'], x: 'Augun koma á eftir höfðinu.', r: ['jou_augu'] },

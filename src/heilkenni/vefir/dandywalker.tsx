@@ -40,8 +40,8 @@ function Sneidin({ a, lykill, merki }: { a: Stada; lykill: string; merki: string
     <Merki key={lykill} position={[0, -2.95, 0]} texti={merki} flokkur="fremst" />
   </Rammi>
 }
-export const Myndin = ({ v }: Senueigindi) => <Sneidin a={v ? DW : HEILT} lykill={'m' + v} merki={v ? 'Vökvi fyllir upp í rýmið' : 'Vermis lokar þakinu yfir hólfinu'} />
-export const Rofid = ({ v }: Senueigindi) => <Sneidin a={[MCM, BLAKE, DW][v]} lykill={'r' + v} merki={['Vermis heill, meira pláss fyrir aftan', 'Vermis heill en ýtist upp', 'Vermis lítill og snúinn'][v]} />
+export const Myndin = ({ v }: Senueigindi) => <Sneidin a={v ? DW : HEILT} lykill={'m' + v} merki={v ? 'Vökvi fyllir upp í rýmið' : 'Hnykilormurinn lokar þakinu yfir hólfinu'} />
+export const Rofid = ({ v }: Senueigindi) => <Sneidin a={[MCM, BLAKE, DW][v]} lykill={'r' + v} merki={['Hnykilormurinn heill, meira pláss fyrir aftan', 'Hnykilormurinn heill en ýtist upp', 'Hnykilormurinn lítill og snúinn'][v]} />
 
 /* ---------- Þroskinn í fóstri, séð aftan frá ---------- */
 export function Throskinn({ v }: Senueigindi) {
@@ -49,7 +49,7 @@ export function Throskinn({ v }: Senueigindi) {
   useFrame(({ clock }) => { const a = S(u(), 0, 0.7), t = clock.elapsedTime; H.current.forEach((m, i) => { if (m) { const h = i ? 1 : -1; m.position.set(h * (2.1 - (v ? 0.55 : 0.85) * a), v ? 0.25 * a : 0, 0); m.rotation.z = h * (v ? 0.35 : 0.1) * a; m.scale.set(0.75 + 0.42 * a, 0.7 + 0.35 * a, 0.75) } }); if (bl.current) { const s = v ? S(u(), 0.3, 1) : 0; bl.current.visible = s > 0.02; bl.current.scale.set(0.9 * s + 0.01, 1.05 * s + 0.01, 0.8 * s + 0.01); bl.current.scale.multiplyScalar(1 + 0.02 * Math.sin(t * 4)) } })
   return <Rammi y={0.35} snu={[0.1, -0.16, 0]}>
     {[0, 1].map((i) => <mesh key={i} ref={(m) => { H.current[i] = m }} geometry={FRUMA} raycast={() => null}><Mott c="#a898b0" /></mesh>)}
-    {/* Vermis myndast ofan frá og niður */}
+    {/* Hnykilormurinn myndast ofan frá og niður */}
     <Agnir n={9} litur={VERM} ljos={0.05} f={(i, t, o) => { if (v && i > 2) return false; const s = S(u(), 0.3 + i * 0.07, 0.5 + i * 0.07); if (s < 0.03) return false; o.position.set(0, (v ? 1.35 : 1.0) - i * 0.25, 0.42 - 0.02 * (i - 4) ** 2); o.scale.set((0.42 + 0.12 * Math.sin(i * 0.8)) * s, 0.16 * s, 0.35 * s * (1 + 0.02 * Math.sin(t * 2 + i))) }}><sphereGeometry args={[1, 28, 18]} /></Agnir>
     <mesh ref={bl} geometry={FRUMA} position={[0, -0.55, 0.35]} renderOrder={5} raycast={() => null}><meshPhysicalMaterial color={VOKVI} transparent opacity={0.45} depthWrite={false} roughness={0.25} clearcoat={0.5} /></mesh>
     <mesh position={[0, -0.9, -0.75]} raycast={() => null}><capsuleGeometry args={[0.32, 2.2, 12, 28]} /><Mott c={STOFN} /></mesh>

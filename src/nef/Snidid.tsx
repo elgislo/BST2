@@ -33,7 +33,7 @@ export function Lofti() {
 const TEXTI: Record<Skil, React.ReactNode> = {
   burt: <>Skilrúmið á milli nasanna er tekið burt svo hliðarveggurinn sjáist. Skeljarnar þrjár skipta nefholinu í ganga og stækka flötinn sem loftið strýkst við. <H b="Gr 1070, 1071" /></>,
   slim: <>Miðsnesið skiptir nefinu í tvennt. Slímhúðin á því hitar loftið og grípur ryk, eins og á hliðarveggnum. Skekkist það mikið, til dæmis eftir högg, getur nefið stíflast. <H b="Gu 474; Gr 1077" /></>,
-  bert: <>Undir slímhúðinni er brjósk fremst (blátt) sem heldur nefinu opnu. Ofar er þunn plata úr ethmoid-beininu, og neðst og aftast er bein sem heitir vomer. <H b="Gr 1074, 1076" /></>,
+  bert: <>Undir slímhúðinni er brjósk fremst (blátt) sem heldur nefinu opnu. Ofar er þunn plata úr sáldbeininu, og neðst og aftast er bein sem heitir vomer. <H b="Gr 1074, 1076" /></>,
 }
 export default function Snidid({ ramma }: { ramma: Rammi }) {
   const [valid, setValid] = useState('allt'), [skil, setSkil] = useState<Skil>('burt'), h = HLUTAR.find((x) => x.id === valid)
@@ -54,7 +54,7 @@ export default function Snidid({ ramma }: { ramma: Rammi }) {
     <Strigi horn={HORN_HEILD} hlidrun={0.145} min={5} max={80} ljomi={0.2} lysing="Nefið skorið í miðju"><Suspense fallback={null}>
       <Nefsnid valid={valid} onVelja={skil === 'burt' ? smella : undefined} skil={skil} />
       {skil === 'burt' && <><Lofti /><Nafnasyn valid={valid} alla={!MJO} spurt={false} onSmell={smella} /></>}
-      {skil === 'bert' && <group position={MIDJA}><Merki position={[0.2, -1.2, 9.8]} hlid={-150} texti="Septal cartilage" flokkur="lina" /><Merki position={[0.2, 0.5, 6.6]} hlid={60} texti="Ethmoid" flokkur="lina" /><Merki position={[0.2, -1.6, 5.2]} hlid={40} texti="Vomer" flokkur="lina" /></group>}
+      {skil === 'bert' && <group position={MIDJA}><Merki position={[0.2, -1.2, 9.8]} hlid={-150} texti="Septal cartilage" flokkur="lina" /><Merki position={[0.2, 0.5, 6.6]} hlid={60} texti="Sáldbein" flokkur="lina" /><Merki position={[0.2, -1.6, 5.2]} hlid={40} texti="Vomer" flokkur="lina" /></group>}
     </Suspense></Strigi>
   </Leiksvid>
 }

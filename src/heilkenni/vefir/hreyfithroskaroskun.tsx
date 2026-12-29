@@ -82,7 +82,7 @@ function greinar() {
   vaxa(new THREE.Vector2(0, 0.1), Math.PI / 2, 0.42, 0.075, 0, 1); return L
 }
 const leggja = (g: Grein, o: THREE.Object3D, z: number, r: number) => { o.position.set((g.a.x + g.b.x) / 2, (g.a.y + g.b.y) / 2, z); o.rotation.z = Math.atan2(g.b.y - g.a.y, g.b.x - g.a.x) - Math.PI / 2; o.scale.set(r, g.a.distanceTo(g.b) * 1.04, r) }
-/** Purkinje cell með climbing fiber. villa er 0 til 1. */
+/** Purkinje-fruma með climbing fiber. villa er 0 til 1. */
 function Purkinje({ villa, p, s }: { villa: number; p: P3; s: number }) {
   const G = useMemo(greinar, []), K = useMemo(() => G.filter((g) => g.d < 5), [G]), V = useMjukt(villa, 1.4), e = useMemo(() => ({ s: lysa(PURK, 0.16), k: lysa(VILLA, 0.2) }), []), sima = useMemo(() => new THREE.TubeGeometry(kurva([[0, 0, 0], [0.02, -0.5, 0], [-0.05, -1, 0], [0.05, -1.5, 0]]), 30, 0.035, 10), []), kl = useMemo(() => kurva([[1.1, -1.5, 0.15], [0.7, -0.9, 0.2], [0.28, -0.35, 0.2], [0.13, 0.12, 0.14], [0.06, 0.45, 0.12]]), []), klg = useMemo(() => new THREE.TubeGeometry(kl, 40, 0.03, 10), [kl])
   const slag = (t: number) => Math.max(0, Math.sin(((t % 1.8) / 0.7) * Math.PI)) * (t % 1.8 < 0.7 ? 1 : 0)
@@ -103,7 +103,7 @@ export function Aefing({ v }: Senueigindi) {
   useFrame((_, dt) => { T.current += Math.min(dt, 0.05); const m = k.current; if (!m) return; const t = T.current % 1.8, u = Math.min(1, Math.max(0, (t - 0.25) / 0.85)); flug(u, q, UR, lend(Math.floor(T.current / 1.8)), 1); m.position.copy(q); m.scale.setScalar(Math.max(0.001, Math.min(1, t * 8))) })
   return <Svid y={0.1}>
     <Purkinje villa={[1, 0.5, 0][v]} p={[0, 0.65, -0.2]} s={0.88} />
-    {!sima && <><Merki position={[-1.1, 1.7, 0]} hlid={-40} texti="Purkinje cell" flokkur="lina daufur" /><Merki position={[0.85, -0.45, 0]} hlid={40} texti={v === 2 ? 'Climbing fiber' : 'Villuboð'} flokkur={`lina ${v === 2 ? 'daufur' : ''}`} /></>}
+    {!sima && <><Merki position={[-1.1, 1.7, 0]} hlid={-40} texti="Purkinje-fruma" flokkur="lina daufur" /><Merki position={[0.85, -0.45, 0]} hlid={40} texti={v === 2 ? 'Climbing fiber' : 'Villuboð'} flokkur={`lina ${v === 2 ? 'daufur' : ''}`} /></>}
     <Barn s={1.55} p={[-2.7, -2.4, 0]} snun={[0, Math.PI / 2, 0]} bolur={LIT} stelling={() => { const t = T.current % 1.8; return { armarF: 0.3 + 1.7 * mjuk(t, 0.05, 0.32) * (1 - mjuk(t, 0.6, 1.3)), armarU: 0.02 } }} />
     {[0.62, 0.3].map((r, i) => <mesh key={r} position={MARK} rotation={[-Math.PI / 2, 0, 0]} material={e[1]} raycast={ekki}><torusGeometry args={[r, i ? 0.045 : 0.06, 18, 64]} /></mesh>)}
     <mesh ref={k} material={e[0]} raycast={ekki}><sphereGeometry args={[0.14, 32, 22]} /></mesh>

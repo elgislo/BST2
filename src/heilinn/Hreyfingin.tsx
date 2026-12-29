@@ -27,8 +27,8 @@ const TEXTI: Record<Heili, { h: string; x: ReactNode; s?: ReactNode; kafa: [stri
     x: <>Hreyfibörkurinn sendir vöðvunum skipun og litli heili fær afrit af henni. Hann reiknar út hvert höndin er að fara og lætur vöðvana hemla í tæka tíð. <H b="Gu 686, 687" /></>,
     kafa: [
       ['Af hverju þarf heilinn að spá?', <>Boð frá hendinni er alltaf svolítið gamalt þegar það kemst til heilans. Í hraðri hreyfingu er höndin þá komin lengra. Heilinn notar því afrit af eigin skipun til að reikna út hvar höndin er núna. <H b="Gu 687, 688" r={['shadmehr10']} /></>],
-      ['Hvernig hemlar litli heili?', <>Boð sem berast til litla heila örva fyrst kjarnana djúpt í honum. Þeir styrkja skipunina. Örstuttu síðar hemja Purkinje cells í berkinum sömu kjarna. Þannig kviknar fyrst á hreyfingunni og svo slokknar á henni. <H b="Gu 684, 685, 686" /></>],
-      ['Hve margar tengingar þarf í þetta?', <>Hver Purkinje cell fær boð frá 80.000 til 200.000 grönnum símum. Litli heili er byggður úr um 30 milljón næstum eins einingum með einni slíkri frumu hver. <H b="Gu 684, 685" /></>],
+      ['Hvernig hemlar litli heili?', <>Boð sem berast til litla heila örva fyrst kjarnana djúpt í honum. Þeir styrkja skipunina. Örstuttu síðar hemja Purkinje-frumur í berkinum sömu kjarna. Þannig kviknar fyrst á hreyfingunni og svo slokknar á henni. <H b="Gu 684, 685, 686" /></>],
+      ['Hve margar tengingar þarf í þetta?', <>Hver Purkinje-fruma fær boð frá 80.000 til 200.000 grönnum símum. Litli heili er byggður úr um 30 milljón næstum eins einingum með einni slíkri frumu hver. <H b="Gu 684, 685" /></>],
       ['Af hverju lýsir önnur hlið í hvorum?', <>Vinstri höndin hreyfist. Skipunin kemur úr hægra heilahveli því brautin fer yfir miðjuna neðst í mænukylfu. Litli heili stýrir hins vegar sömu hlið líkamans, svo þar vinnur vinstri hliðin. <H b="Gu 669, 683" /></>],
     ] },
   litli: { h: 'Höndin fer of langt',
@@ -147,7 +147,7 @@ export default function Hreyfingin({ ramma }: { ramma: Rammi }) {
       {sidast && !ganga && <p className="domur" role="status">{sidast}</p>}
       {skot.length > 0 && <button type="button" disabled={ganga} onClick={() => { setSkot([]); leidr.current = 0 }}>Byrja upp á nýtt</button>}
       <Kafa sp={[
-        ['Hvernig fær litli heili að vita af villunni?', <>Boð um villuna koma frá inferior olive í mænukylfunni eftir climbing fibers. Hver þeirra vefur sig um 5 til 10 Purkinje cells. Þegar þeir senda boð breytist hve næmar frumurnar eru fyrir hinum boðunum sem berast um leið. <H b="Gu 684, 685, 686" /></>],
+        ['Hvernig fær litli heili að vita af villunni?', <>Boð um villuna koma frá inferior olive í mænukylfunni eftir climbing fibers. Hver þeirra vefur sig um 5 til 10 Purkinje-frumur. Þegar þeir senda boð breytist hve næmar frumurnar eru fyrir hinum boðunum sem berast um leið. <H b="Gu 684, 685, 686" /></>],
         ['Er þetta sama kunnáttan og að hitta?', <>Ekki alveg. Sumir með skaða neðst í litla heila gátu ekki lært á gleraugun en hreyfðu sig samt eðlilega. Aðrir með skaða ofar skulfu en lærðu. Þetta eru því ólíkir hlutar litla heila. <H r={['martin96']} /></>],
         ['Hvar nýtist þetta í daglegu lífi?', <>Líkaminn breytist stöðugt. Vöðvar þreytast, hendur stækka og hlutir eru misþungir. Heilinn þarf því sífellt að stilla skipanirnar eftir því hvernig síðasta hreyfing tókst. <H r={['shadmehr10']} /></>],
       ]} />

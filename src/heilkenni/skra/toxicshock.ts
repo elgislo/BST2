@@ -1,11 +1,11 @@
 import type { Heilkenni } from '../gerd'
 
 export const toxicshock: Heilkenni = {
-  id: 'toxicshock', n: 'Toxic shock syndrome', lina: 'Eitur sem vekur of margar T-frumur', litur: '#f07048', leit: 'toxic shock syndrome tss tsst-1 superantigen staphylococcus aureus streptókokkar túrtappar tíðabikar lost eitrun klindamýsín',
+  id: 'toxicshock', n: 'Toxic shock syndrome', lina: 'Eitur sem vekur of margar T-frumur', litur: '#f07048', leit: 'toxic shock syndrome tss tsst-1 ofurvaki superantigen staphylococcus aureus streptókokkar túrtappar tíðabikar lost eitrun klindamýsín',
   skref: [
     {
-      t: 'Gripið', h: 'Eitur sem fer fram hjá prófinu', x: 'T-fruma á aðeins að vakna þegar hún hittir peptíð sem passar við hana. Superantigen kveikir á henni án þess.', b: 'Ja 240, 241', vissa: 'stadfest', sena: 'Gripid',
-      lykill: [['#f07048', 'Superantigen'], ['#7a8ae0', 'T-frumuviðtaki'], ['#6aa890', 'MHC II'], ['#f0c850', 'Peptíð']],
+      t: 'Gripið', h: 'Eitur sem fer fram hjá prófinu', x: 'T-fruma á aðeins að vakna þegar hún hittir peptíð sem passar við hana. Ofurvaki kveikir á henni án þess.', b: 'Ja 240, 241', vissa: 'stadfest', sena: 'Gripid',
+      lykill: [['#f07048', 'Ofurvaki'], ['#7a8ae0', 'T-frumuviðtaki'], ['#6aa890', 'MHC II'], ['#f0c850', 'Peptíð']],
       kostir: [
         { n: 'Venjulega', x: 'Átfruma sýnir peptíð í MHC II. Viðtaki T-frumunnar þreifar á því og bregst aðeins við ef það passar.', b: 'Ja 240' },
         { n: 'Með eitrinu', x: 'Eitrið sest utan á báðar sameindirnar og heldur þeim saman. Þá skiptir engu hvaða peptíð er í raufinni.', b: 'Ja 240, 241' },
@@ -16,7 +16,7 @@ export const toxicshock: Heilkenni = {
       t: 'T-frumurnar', h: 'Allt að fimmta hver vaknar', x: 'Vaknaðar T-frumur senda frá sér frumuboð. Þegar svona margar gera það í einu bregst allur líkaminn við.', b: 'Ja 241; Ro 321', vissa: 'stadfest', sena: 'Vakning',
       kostir: [
         { n: 'Venjuleg sýking', x: 'Aðeins örfáar T-frumur þekkja hvert peptíð. Hinar sofa áfram.', b: 'Ja 240' },
-        { n: 'Með superantigen', x: 'Eitt eitur getur vakið 2 til 20% allra T-frumna.', b: 'Ja 241' },
+        { n: 'Með ofurvaka', x: 'Eitt eitur getur vakið 2 til 20% allra T-frumna.', b: 'Ja 241' },
       ],
       smatt: 'Svarið beinist ekki að bakteríunni sjálfri. Það gagnast henni frekar en líkamanum (Janeway 240, 241).',
     },
@@ -44,7 +44,7 @@ export const toxicshock: Heilkenni = {
         { n: 'Ótengt blæðingum', x: 'Um 59 af hverjum 100. Bakterían var þá til dæmis í skurðsári, brunasári eða öðru sári.', r: ['tss_uk', 'tss_yfirlit'] },
         { n: 'Tengt tíðablæðingum', x: 'Um 39 af hverjum 100. Hin tilfellin var ekki hægt að flokka.', r: ['tss_uk'] },
       ],
-      smatt: 'Streptókokkar geta líka búið til superantigen og valdið sama heilkenni (Robbins 321).',
+      smatt: 'Streptókokkar geta líka búið til ofurvaka og valdið sama heilkenni (Robbins 321).',
     },
     {
       t: 'Mótefnin', h: 'Flestir eru varðir', x: 'Bakterían lifir á mörgum án þess að gera neitt af sér. Flestir fullorðnir hafa mótefni gegn TSST-1.', r: ['tss_yfirlit', 'tss_motefni'], vissa: 'stadfest', sena: 'Motefnin',
@@ -85,8 +85,8 @@ export const toxicshock: Heilkenni = {
     { n: 'Bakterían í blóðinu', adur: 'Halda mætti að bakterían væri komin um allan líkamann.', nu: 'Oftast er hún á einum stað og aðeins eitrið berst út í blóðið. Þess vegna finnst hún sjaldan í blóðprufu.', vissa: 'stadfest', b: 'Ja 241', r: ['tss_yfirlit'] },
   ],
   spurn: [
-    { q: 'Hvað gerir superantigen?', o: ['Klemmir T-frumu og átfrumu saman utan við raufina', 'Eyðir öllum T-frumum strax', 'Gatar rauð blóðkorn', 'Lokar viðtökum á B-frumum'], x: 'Þá skiptir ekki máli hvaða peptíð er í MHC II.', b: 'Ja 240' },
-    { q: 'Hve stór hluti T-frumna getur vaknað af einu superantigen?', o: ['2 til 20%', 'Um 0,001%', 'Nákvæmlega 50%', 'Allar'], x: 'Eitrið passar við ákveðna gerð af viðtaka sem margar T-frumur hafa.', b: 'Ja 241' },
+    { q: 'Hvað gerir ofurvaki?', o: ['Klemmir T-frumu og átfrumu saman utan við raufina', 'Eyðir öllum T-frumum strax', 'Gatar rauð blóðkorn', 'Lokar viðtökum á B-frumum'], x: 'Þá skiptir ekki máli hvaða peptíð er í MHC II.', b: 'Ja 240' },
+    { q: 'Hve stór hluti T-frumna getur vaknað af einum ofurvaka?', o: ['2 til 20%', 'Um 0,001%', 'Nákvæmlega 50%', 'Allar'], x: 'Eitrið passar við ákveðna gerð af viðtaka sem margar T-frumur hafa.', b: 'Ja 241' },
     { q: 'Hvers vegna fellur blóðþrýstingurinn?', o: ['Æðar víkka og vökvi lekur út', 'Hjartað stækkar', 'Nýrun mynda of mikið þvag', 'Blóðið storknar allt'], x: 'Frumuboð úr T-frumum valda því.', b: 'Ro 96, 321' },
     { q: 'Hvað kemur einni til tveimur vikum síðar?', o: ['Húð flagnar í lófum og á iljum', 'Hárið gránar', 'Neglur blána', 'Tennur losna'], x: 'Það hjálpar við að staðfesta greininguna eftir á.', r: ['tss_yfirlit'] },
     { q: 'Hvers vegna fá fáir heilkennið þótt margir beri bakteríuna?', o: ['Flestir hafa mótefni gegn eitrinu', 'Bakterían lifir aðeins í einn dag', 'Eitrið er óvirkt við líkamshita', 'Húðin eyðir eitrinu'], x: 'Þau sem veikjast hafa oftast lítið af þessum mótefnum.', r: ['tss_yfirlit', 'tss_motefni'] },

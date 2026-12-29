@@ -15,7 +15,7 @@ import { FRUMA } from './wiskottaldrich'
 
 const EITUR = '#f07048', TFR = '#7a8ae0', ATFR = '#6aa890', PEP = '#f0c850', BAKT = '#d0a040', MOT = '#8a7ae0', RAUTT = '#b03440'
 
-/* ---------- Gripið: peptíð eða superantigen ---------- */
+/* ---------- Gripið: peptíð eða ofurvaki ---------- */
 /** Hvert prótein er sett saman úr hnöttóttum hlutum: [x, y, stærð]. */
 const TCR: [number, number, P3, string][] = [[-0.36, 1.42, [0.36, 0.42, 0.36], '#6a7ad8'], [0.36, 1.42, [0.36, 0.42, 0.36], '#8f9cf0'], [-0.36, 0.72, [0.38, 0.4, 0.38], '#6a7ad8'], [0.36, 0.72, [0.38, 0.4, 0.38], '#8f9cf0']]
 const MHC: [number, number, P3, string][] = [[-0.34, -1.35, [0.34, 0.38, 0.34], '#4f8a76'], [0.34, -1.35, [0.34, 0.38, 0.34], '#76b8a0'], [-0.4, -0.68, [0.36, 0.34, 0.5], '#4f8a76'], [0.4, -0.68, [0.36, 0.34, 0.5], '#76b8a0']]

@@ -1,23 +1,23 @@
 import type { Heilkenni } from '../gerd'
 
 export const dandywalker: Heilkenni = {
-  id: 'dandywalker', n: 'Dandy-Walker', lina: 'Miðja litla heilans þroskast ekki öll', litur: '#4a90c8', leit: 'dandy walker syndrome malformation vermis litli heili hydrocephalus vatnshöfuð heilahólf cisterna magna blake pouch shunt',
+  id: 'dandywalker', n: 'Dandy-Walker', lina: 'Miðja litla heilans þroskast ekki öll', litur: '#4a90c8', leit: 'dandy walker syndrome malformation hnykilormur vermis litli heili hydrocephalus vatnshöfuð heilahólf cisterna magna blake pouch shunt',
   skref: [
     {
-      t: 'Myndin', h: 'Vökvi þar sem litli heilinn ætti að vera', x: 'Miðhluti litla heilans heitir vermis. Í Dandy-Walker er hann lítill eða vantar að hluta. Fjórða heilahólfið þenst út í staðinn og fyllir rýmið aftast í höfuðkúpunni.', b: 'Ro 823', r: ['dan_yfirlit'], vissa: 'stadfest', sena: 'Myndin',
-      lykill: [['#e0a070', 'Vermis'], ['#4a90c8', 'Heila- og mænuvökvi'], ['#c8b090', 'Heilastofn'], ['#9a8a98', 'Hjarni']],
+      t: 'Myndin', h: 'Vökvi þar sem litli heilinn ætti að vera', x: 'Miðhluti litla heilans heitir hnykilormur. Í Dandy-Walker er hann lítill eða vantar að hluta. Fjórða heilahólfið þenst út í staðinn og fyllir rýmið aftast í höfuðkúpunni.', b: 'Ro 823', r: ['dan_yfirlit'], vissa: 'stadfest', sena: 'Myndin',
+      lykill: [['#e0a070', 'Hnykilormur'], ['#4a90c8', 'Heila- og mænuvökvi'], ['#c8b090', 'Heilastofn'], ['#9a8a98', 'Hjarni']],
       kostir: [
-        { n: 'Flestir', x: 'Vermis liggur þétt að heilastofninum. Aðeins mjó glufa er á milli.' },
-        { n: 'Dandy-Walker', x: 'Vermis er lítill, snúinn og ýttur upp á við.', r: ['dan_yfirlit'] },
+        { n: 'Flestir', x: 'Hnykilormurinn liggur þétt að heilastofninum. Aðeins mjó glufa er á milli.' },
+        { n: 'Dandy-Walker', x: 'Hnykilormurinn er lítill, snúinn og ýttur upp á við.', r: ['dan_yfirlit'] },
       ],
       smatt: 'Einfölduð sneið eftir miðju höfuðsins. Andlitið snýr til vinstri.',
     },
     {
       t: 'Þroskinn', h: 'Helmingarnir ná ekki saman', x: 'Litli heilinn verður til úr tveimur helmingum sem byrja að vaxa saman um níundu viku meðgöngu, ofan frá og niður. Í Dandy-Walker þrýstir vökvi himnu út á milli þeirra og neðri hlutinn myndast ekki.', r: ['dan_yfirlit'], vissa: 'liklegt', sena: 'Throskinn',
-      lykill: [['#e0a070', 'Vermis'], ['#a898b0', 'Helmingar litla heilans'], ['#4a90c8', 'Vökvi']],
+      lykill: [['#e0a070', 'Hnykilormur'], ['#a898b0', 'Helmingar litla heilans'], ['#4a90c8', 'Vökvi']],
       kostir: [
-        { n: 'Vaxa saman', x: 'Vermis er fullmyndaður um 17. til 18. viku.', r: ['dan_yfirlit'] },
-        { n: 'Bil á milli', x: 'Aðeins efri hluti vermis verður til.', r: ['dan_yfirlit'] },
+        { n: 'Vaxa saman', x: 'Hnykilormurinn er fullmyndaður um 17. til 18. viku.', r: ['dan_yfirlit'] },
+        { n: 'Bil á milli', x: 'Aðeins efri hluti hnykilormsins verður til.', r: ['dan_yfirlit'] },
       ],
       smatt: 'Séð aftan frá. Þess vegna er ekki hægt að greina þetta með vissu fyrr en eftir 18. viku.',
     },
@@ -38,7 +38,7 @@ export const dandywalker: Heilkenni = {
         { id: 'vodvar', n: 'Vöðvar', p: [-1.65, 3, 0.1], hl: -90, sv: 'blettur', d: 8, m: 'Slakir', med: { h: 'Vöðvar', x: 'Ungbörn geta verið slök. Síðar geta hreyfingar verið óstöðugar eða stífar.', r: ['dan_yfirlit', 'dan_ryni'] } },
         { id: 'nyru', n: 'Nýru', p: [0.5, 1.95, 0.1], hl: 90, lif: ['nyru'], d: 7, m: 'Stundum samvaxin', med: { h: 'Nýru', x: 'Nýrun geta verið samvaxin að neðan eins og skeifa.', r: ['dan_yfirlit'] } },
       ],
-      smatt: 'Mörg einkennanna stafa af hydrocephalus en ekki af vermis sjálfum.',
+      smatt: 'Mörg einkennanna stafa af hydrocephalus en ekki af hnykilorminum sjálfum.',
     },
     {
       t: 'Tölurnar', h: 'Hydrocephalus er algengasti fylgifiskurinn', x: 'Hydrocephalus fylgir oft en er ekki hluti af gallanum sjálfum.', r: ['dan_yfirlit'], vissa: 'stadfest', sena: 'Tolur',
@@ -52,14 +52,14 @@ export const dandywalker: Heilkenni = {
     {
       t: 'Rófið', h: 'Þrjár myndir sem líkjast hver annarri', x: 'Aftast í höfuðkúpunni getur verið meiri vökvi en venjulega án þess að það sé Dandy-Walker. Það skiptir miklu fyrir horfurnar að greina á milli.', r: ['dan_yfirlit'], vissa: 'stadfest', sena: 'Rofid',
       kostir: [
-        { n: 'Mega cisterna magna', x: 'Vermis er heill en rýmið fyrir aftan hann stærra. Þetta veldur oftast engum einkennum.', r: ['dan_yfirlit'] },
-        { n: 'Blake’s pouch', x: 'Vermis er heill en poki með vökva ýtir honum aðeins upp. Hydrocephalus getur fylgt.', r: ['dan_yfirlit'] },
-        { n: 'Dandy-Walker malformation', x: 'Hluta af vermis vantar og hann er mikið snúinn.', r: ['dan_yfirlit'] },
+        { n: 'Mega cisterna magna', x: 'Hnykilormurinn er heill en rýmið fyrir aftan hann stærra. Þetta veldur oftast engum einkennum.', r: ['dan_yfirlit'] },
+        { n: 'Blake’s pouch', x: 'Hnykilormurinn er heill en poki með vökva ýtir honum aðeins upp. Hydrocephalus getur fylgt.', r: ['dan_yfirlit'] },
+        { n: 'Dandy-Walker malformation', x: 'Hluta af hnykilorminum vantar og hann er mikið snúinn.', r: ['dan_yfirlit'] },
       ],
-      hlekkir: [['#/heilkenni/joubert', 'Joubert: vermis lítill af annarri orsök']],
+      hlekkir: [['#/heilkenni/joubert', 'Joubert: hnykilormurinn lítill af annarri orsök']],
     },
     {
-      t: 'Meðferðin', h: 'Vökvanum er veitt burt', x: 'Aðgerðir breyta ekki vermis. Þær lækka þrýstinginn í höfðinu.', r: ['dan_yfirlit'], vissa: 'stadfest', sena: 'Medferdin',
+      t: 'Meðferðin', h: 'Vökvanum er veitt burt', x: 'Aðgerðir breyta ekki hnykilorminum. Þær lækka þrýstinginn í höfðinu.', r: ['dan_yfirlit'], vissa: 'stadfest', sena: 'Medferdin',
       kostir: [
         { n: 'Slanga niður í kvið', x: 'Slanga undir húðinni leiðir vökvann niður í kviðarhol. Þar sogast hann upp.', r: ['dan_yfirlit', 'dan_ryni'] },
         { n: 'Nýtt op', x: 'Lítið gat er gert í botn þriðja heilahólfs með holsjá. Þá þarf enga slöngu en það hentar ekki öllum.', r: ['dan_yfirlit'] },
@@ -77,20 +77,20 @@ export const dandywalker: Heilkenni = {
     },
     {
       t: 'Fjöldinn', h: 'Einn af 10.000 til 35.000', x: 'Heimildum ber ekki alveg saman um tíðnina. Heldur fleiri stelpur en strákar eru með Dandy-Walker.', r: ['dan_yfirlit', 'dan_ryni'], vissa: 'liklegt', sena: 'Fjoldinn', horn: { fra: [1.4, 5.6, 13], a: [0.45, 0, 0] },
-      smatt: 'Þegar aðeins hluta af vermis vantar og heilinn er annars heill lifa margir lífi sem er líkt og hjá öðrum.',
+      smatt: 'Þegar aðeins hluta af hnykilorminum vantar og heilinn er annars heill lifa margir lífi sem er líkt og hjá öðrum.',
     },
   ],
   breytt: [
     { n: 'Heitin', adur: 'Vægari myndir voru kallaðar Dandy-Walker variant.', nu: 'Mælt er gegn því heiti af því að það náði yfir of ólíka hluti. Nú er hverri mynd lýst fyrir sig.', vissa: 'stadfest', r: ['dan_yfirlit'] },
     { n: 'Aðgerðin', adur: 'Himnurnar utan um vökvann voru skornar burt. Allt að 75 af hverjum 100 þurftu samt slöngu síðar.', nu: 'Nú er oftast lögð slanga eða gert op með holsjá.', vissa: 'stadfest', r: ['dan_yfirlit'] },
-    { n: 'Greiningin', adur: 'Stórt rými aftast í höfuðkúpunni var talið skilyrði.', nu: 'Nú er fremur horft á lögun vermis og hve mikið hann er snúinn. Stærð rýmisins fer eftir því hve vel vökvinn kemst út.', vissa: 'stadfest', r: ['dan_yfirlit'] },
+    { n: 'Greiningin', adur: 'Stórt rými aftast í höfuðkúpunni var talið skilyrði.', nu: 'Nú er fremur horft á lögun hnykilormsins og hve mikið hann er snúinn. Stærð rýmisins fer eftir því hve vel vökvinn kemst út.', vissa: 'stadfest', r: ['dan_yfirlit'] },
   ],
   spurn: [
-    { q: 'Hvaða hluti heilans þroskast ekki að fullu?', o: ['Vermis í litla heila', 'Ennisblað', 'Hvelatengsl eingöngu', 'Sjóntaug'], x: 'Hann er í miðju litla heilans.', b: 'Ro 823' },
-    { q: 'Hvaða heilahólf þenst út aftast í höfuðkúpunni?', o: ['Það fjórða', 'Það þriðja', 'Bara það hægra', 'Ekkert'], x: 'Það fyllir rýmið þar sem vermis ætti að vera.', r: ['dan_yfirlit'] },
+    { q: 'Hvaða hluti heilans þroskast ekki að fullu?', o: ['Hnykilormurinn í litla heila', 'Ennisblað', 'Hvelatengsl eingöngu', 'Sjóntaug'], x: 'Hann er í miðju litla heilans.', b: 'Ro 823' },
+    { q: 'Hvaða heilahólf þenst út aftast í höfuðkúpunni?', o: ['Það fjórða', 'Það þriðja', 'Bara það hægra', 'Ekkert'], x: 'Það fyllir rýmið þar sem hnykilormurinn ætti að vera.', r: ['dan_yfirlit'] },
     { q: 'Hvað er hydrocephalus?', o: ['Vökvi safnast fyrir í heilahólfunum', 'Blæðing undir húð', 'Bólga í heilahimnum', 'Of lítið höfuð'], x: 'Það fylgir um 80 af hverjum 100.', r: ['dan_yfirlit'] },
     { q: 'Hvers vegna stækkar höfuðið hjá ungbörnum?', o: ['Höfuðbeinin eru ekki gróin saman', 'Hárið vex hraðar', 'Heilinn vex of hratt', 'Húðin þykknar'], x: 'Þrýstingurinn getur þá ýtt beinunum í sundur.', r: ['dan_yfirlit'] },
-    { q: 'Hvers vegna er ekki greint með vissu fyrir 18. viku meðgöngu?', o: ['Vermis er þá enn að myndast', 'Ómun er bönnuð', 'Höfuðið sést ekki', 'Hjartað slær of hratt'], x: 'Hann er fullmyndaður um 17. til 18. viku.', r: ['dan_yfirlit'] },
-    { q: 'Að hverju miðar aðgerðin?', o: ['Að lækka þrýsting af vökva', 'Að búa til nýjan vermis', 'Að minnka höfuðkúpuna', 'Að fjarlægja litla heilann'], x: 'Vökvinn er leiddur burt með slöngu eða nýju opi.', r: ['dan_yfirlit'] },
+    { q: 'Hvers vegna er ekki greint með vissu fyrir 18. viku meðgöngu?', o: ['Hnykilormurinn er þá enn að myndast', 'Ómun er bönnuð', 'Höfuðið sést ekki', 'Hjartað slær of hratt'], x: 'Hann er fullmyndaður um 17. til 18. viku.', r: ['dan_yfirlit'] },
+    { q: 'Að hverju miðar aðgerðin?', o: ['Að lækka þrýsting af vökva', 'Að búa til nýjan hnykilorm', 'Að minnka höfuðkúpuna', 'Að fjarlægja litla heilann'], x: 'Vökvinn er leiddur burt með slöngu eða nýju opi.', r: ['dan_yfirlit'] },
   ],
 }
