@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { mjuk } from '../../svid/Leiksvid'
@@ -55,9 +55,9 @@ function Hlutur({ g }: { g: NonNullable<Hreyfing['hlutur']> }) {
 }
 function Golf() { const m = useMemo(() => new THREE.MeshBasicMaterial({ color: '#2b2036', transparent: true, opacity: 0.75, depthWrite: false }), []); return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, GOLF - 0.03, 0]} material={m} raycast={() => null}><circleGeometry args={[6.4, 64]} /></mesh> }
 
-export function Hreyfisena({ i, bilun, allir, onFasi, sledi, merki }: { i: number; bilun: number; allir: boolean; onFasi: (f: number) => void; sledi: RefObject<HTMLInputElement | null>; merki: [Vodvi, 0 | 1, string, number][] }) {
+export function Hreyfisena({ i, bilun, onFasi, sledi, merki }: { i: number; bilun: number; onFasi: (f: number) => void; sledi: RefObject<HTMLInputElement | null>; merki: [Vodvi, 0 | 1, string, number][] }) {
   const h = HREYFINGAR[i]
-  useEffect(() => { HR.i = i; HR.bil = bilun; HR.t = 0; VO.valinn = -1; VO.fest = null; VO.anda = 0; const n = notadir(h), B = bilun >= 0 ? h.bilanir[bilun] : null, ut = new Set(B?.burt ?? []); if (B?.breyta) (['tvihofdi_langi', 'halfsin', 'halfhimna'] as Vodvi[]).forEach((k) => n.add(k)); sya((k) => (allir || n.has(k) ? 1 : 0)); deyfa((k) => (ut.has(k) ? 1 : 0)) }, [i, bilun, allir, h])
+  useEffect(() => { HR.i = i; HR.bil = bilun; HR.t = 0; VO.valinn = -1; VO.fest = null; VO.anda = 0; const n = notadir(h), B = bilun >= 0 ? h.bilanir[bilun] : null, ut = new Set(B?.burt ?? []); if (B?.breyta) (['tvihofdi_langi', 'halfsin', 'halfhimna'] as Vodvi[]).forEach((k) => n.add(k)); sya((k) => (n.has(k) ? 1 : 0)); deyfa((k) => (ut.has(k) ? 1 : 0)) }, [i, bilun, h])
   return <><Spilari key={i} onFasi={onFasi} sledi={sledi} /><Likami><Golf />{h.hlutur && !(h.hlutur === 'bolli' && bilun >= 0) && <Hlutur key={h.id} g={h.hlutur} />}{merki.map(([k, s, t, hl]) => <Vodvamerki key={k + s} k={k} hlid={s} texti={t} hl={hl} />)}</Likami></>
 }
 /** Hvíld, hreyfing og aftur hvíld. Þegar taugin er klippt reynir líkaminn áfram en fer í lömuðu stöðuna. */
@@ -73,16 +73,16 @@ function Atridastjorn({ a, slitin }: { a: Atridi; slitin: boolean }) {
   })
   return null
 }
-export function Atridasena({ a, slitin }: { a: Atridi; slitin: boolean }) {
+export function Atridasena({ a, slitin, merki }: { a: Atridi; slitin: boolean; merki: [Vodvi, 0 | 1, string, number][] }) {
   useEffect(() => { VO.valinn = -1; VO.fest = null; const n = new Set(a.synd); sya((k) => (n.has(k) ? 1 : 0)) }, [a])
   useEffect(() => { deyfa((k) => (slitin && a.togar.some((x) => x[0].includes(k)) ? 0.75 : 0)) }, [a, slitin])
-  return <><Atridastjorn key={a.id} a={a} slitin={slitin} /><Likami><Golf />{a.greinar && <Taugaleid key={a.id} greinar={a.greinar} slitin={slitin} />}</Likami></>
+  return <><Atridastjorn key={a.id} a={a} slitin={slitin} /><Likami><Golf />{a.greinar && <Taugaleid key={a.id} greinar={a.greinar} slitin={slitin} />}{merki.map(([k, s, t, hl]) => <Vodvamerki key={k + s} k={k} hlid={s} texti={t} hl={hl} />)}</Likami></>
 }
 const KYRR = stada({ v: { oz: 14, velta: 6, fi: 10, kj: 14, olnb: 8 }, h: { oz: 14, velta: 6, fi: 10, kj: 14, olnb: 8 } })
 /** Líkaminn stendur kyrr og vöðvunum er flett af honum. */
-export function Skodun({ merki }: { merki: Vodvi | null }) {
+export function Skodun({ merki, children }: { merki: Vodvi | null; children?: ReactNode }) {
   useEffect(() => { VO.stada.set(KYRR); VO.hradi = 8; VO.anda = 0; hreinsaVirkni(); return () => { VO.valinn = -1; VO.fest = null } }, [])
-  return <Likami><Golf />{merki && <Vodvamerki k={merki} texti={merkiNafn(merki)} hl={70} />}</Likami>
+  return <Likami><Golf />{merki && <Vodvamerki k={merki} texti={merkiNafn(merki)} hl={70} />}{children}</Likami>
 }
 /** Leikurinn: einn fasi í lykkju, ljóminn falinn þar til svarað er. */
 export function Leiksena({ i, bil, synt, onSmella }: { i: number; bil: [number, number]; synt: boolean; onSmella: (k: Vodvi, hlid: 0 | 1) => void }) {

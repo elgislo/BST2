@@ -44,9 +44,9 @@ export function vodvastadur(k: Vodvi, hlid: 0 | 1, ut: THREE.Vector3) {
   if (hlid) { const p = g.attributes.position.array; const J = g.attributes.skinIndex.array, W = g.attributes.skinWeight.array; let x = 0, y = 0, z = 0; for (let e = 0; e < 4; e++) { const w = W[i * 4 + e]; if (w) { a.set(-p[i * 3], p[i * 3 + 1], p[i * 3 + 2]).applyMatrix4(VO.F[1][J[i * 4 + e]]); x += a.x * w; y += a.y * w; z += a.z * w } } ut.set(x, y, z) }
   return ut
 }
-export function Vodvamerki({ k, hlid = 0, texti, hl = 0, flokkur }: { k: Vodvi; hlid?: 0 | 1; texti: string; hl?: number; flokkur?: string }) {
+export function Vodvamerki({ k, hlid = 0, texti, hl = 0, flokkur, onSmell }: { k: Vodvi; hlid?: 0 | 1; texti: string; hl?: number; flokkur?: string; onSmell?: () => void }) {
   const r = useRef<THREE.Group>(null); useFrame(() => { if (r.current) vodvastadur(k, hlid, r.current.position) })
-  return <group ref={r}><Merki position={[0, 0, 0]} texti={texti} hlid={hl} flokkur={flokkur ?? (hl ? 'lina' : '')} /></group>
+  return <group ref={r}><Merki position={[0, 0, 0]} texti={texti} hlid={hl} flokkur={flokkur ?? (hl ? 'lina' : '')} onSmell={onSmell} /></group>
 }
 /** Hlutur sem fylgir lið, til dæmis bolli í hendi. */
 export function Fylgja({ lidur, hlid = 0, p, children }: { lidur: number; hlid?: 0 | 1; p: P3; children: ReactNode }) {
