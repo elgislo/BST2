@@ -77,7 +77,7 @@ export function Brot() {
     <Eintok n={12} geo={F.brj} efni={mB} f={(i, o, s) => { const v = mjuk(85, 130, d.current) * (1 - mjuk(480, 700, d.current)) * (1 - GR.hreyfing); if (v < 0.02) return false; const y = (i / 11 - 0.5) * 1.5 + 0.06 * Math.sin(s * 0.5 + i), k = i % 3, q = 0.4 * (1 - 0.9 * mjuk(75, 640, d.current)) * Math.exp((-y * y) / 0.86), x = k === 0 ? 0.36 * Math.sin(i * 3) : (k === 1 ? 1 : -1) * (0.68 + q); o.position.set(x, y, k ? -0.02 : 0.03); o.rotation.set(0, 0, i + Math.sin(s + i) * 0.2); o.scale.setScalar(v * 0.95) }} />
     <mesh ref={or} geometry={F.or} material={mOr} raycast={() => null} />
     <Merki position={[0.25, 0.1, 0]} texti="Blóðkökkur" hlid={44} flokkur="lina" breyta={syna((x) => x < 5)} /><Merki position={[0.72, 0.2, 0]} texti="Mjúkur hnúður úr brjóski" hlid={44} flokkur="lina" breyta={syna((x) => x > 9 && x < 25)} /><Merki position={[0.72, 0.2, 0]} texti="Harður hnúður" hlid={44} flokkur="lina" breyta={syna((x) => x >= 25 && x < 95)} /><Merki position={[0.72, 0.62, 0]} texti="Nýtt bein" hlid={44} flokkur="lina" breyta={syna((x) => x >= 95 && x < 180)} />
-    <Merki position={[-0.52, 1.7, 0]} texti="Þétt bein" /><Merki position={[0, 2.05, 0]} texti="Mergur" hlid={44} flokkur="lina" /><Merki position={[-0.7, -0.35, 0]} texti="Beinbrjótar" breyta={syna((x) => x > 130 && x < 560 && !GR.hreyfing)} />
+    <Merki position={[-0.52, 1.7, 0]} texti="Þétt bein" hlid={-44} flokkur="lina" /><Merki position={[0, 2.05, 0]} texti="Mergur" hlid={44} flokkur="lina" /><Merki position={[-0.7, -0.35, 0]} texti="Beinbrjótar" hlid={-44} flokkur="lina" breyta={syna((x) => x > 130 && x < 560 && !GR.hreyfing)} />
   </group>
 }
 const u0 = (m: THREE.Material) => m.userData.u.gB.value as number

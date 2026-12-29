@@ -56,7 +56,7 @@ export function Banki() {
   const NF = 15, NR = 5
   return <group position={[0.95, -0.55, 0]} rotation={[0.16, -0.3, 0]} scale={0.84}>
     <Bein />
-    {EIN.map((_, i) => <group key={i} ref={(g) => { G.current[i] = g }}><mesh geometry={F.br} material={mB} renderOrder={1} raycast={() => null} /><mesh geometry={F.tr} material={mT} raycast={() => null} /><mesh geometry={F.kj} material={mK} raycast={() => null} />{i === 0 && <Merki position={[0, 0.72, 0]} texti="Beinbrjótur" />}</group>)}
+    {EIN.map((_, i) => <group key={i} ref={(g) => { G.current[i] = g }}><mesh geometry={F.br} material={mB} renderOrder={1} raycast={() => null} /><mesh geometry={F.tr} material={mT} raycast={() => null} /><mesh geometry={F.kj} material={mK} raycast={() => null} />{i === 0 && <Merki position={[0, 0.72, 0]} texti="Beinbrjótur" hlid={44} flokkur="lina" />}</group>)}
     {/* Frumur á yfirborðinu: flatar í hvíld, háar þar sem byggt er, engar í gryfjunni */}
     <Eintok n={NF * NR} geo={F.tening} efni={mO} f={(i, o) => { const x = -X + 0.25 + ((i % NF) + 0.5 * (Math.floor(i / NF) % 2)) * 0.455, z = -Z + 0.28 + Math.floor(i / NF) * 0.52, q = gryfja(x, z), hv = q.u < -0.6 ? 1 : 0, by = q.u > 1.15 ? mjuk(1.15, 1.5, q.u) : 0, v = Math.min(1.25, 0.45 + 0.55 * BA.OB); if (!hv && !by) return false; const e = by * (1 - mjuk(3, 3.4, q.u)); o.position.set(x, -q.d + 0.04 + 0.13 * e * v, z); o.scale.set(1.35 - 0.35 * e, 0.22 + 0.95 * e * v, 1.35 - 0.35 * e) }} lita={(i, c) => { const x = -X + 0.25 + ((i % NF) + 0.5 * (Math.floor(i / NF) % 2)) * 0.455, u = gryfja(x, -Z + 0.28 + Math.floor(i / NF) * 0.52).u; c.copy(fa).lerp(fb, mjuk(1.15, 1.5, u) * (1 - mjuk(3, 3.4, u))) }} />
     {/* Forverar beinbrjóta */}

@@ -2,6 +2,8 @@ import { Suspense, useEffect, useState } from 'react'
 import { H } from '../../components/Smatt'
 import { Mal } from '../../components/Mal'
 import { Leiksvid, Strigi, type Horn } from '../../svid/Leiksvid'
+import { MJO, useKynning, type Hluti } from '../../liffaerin/Kynning'
+import { Merki } from '../../svid/Merki'
 import { Sagarit } from '../sameiginlegt/Sagarit'
 import { useTif } from '../sameiginlegt/tif'
 import { BA, nullBanki } from './bankalikan'
@@ -15,7 +17,7 @@ import { useProfa, useSvarsena } from '../sameiginlegt/profa'
 import { SPURN } from '../spurn/beinvoxtur'
 import '../stod.css'
 
-type Ham = 'vaxa' | 'kupa' | 'mergur' | 'banki' | 'brot'
+type Ham = 'heild' | 'vaxa' | 'kupa' | 'mergur' | 'banki' | 'brot'
 const simi = matchMedia('(max-width: 760px)').matches
 const VAX: Horn = simi ? { fra: [0.8, 0.6, 27], a: [0.75, -1.7, 0] } : { fra: [0.4, 0.5, 12.4], a: [0, 0, 0] }
 const PLA: Horn = simi ? { fra: [1, 1.2, 27], a: [0.95, -2.0, 0] } : { fra: [0.5, 0.9, 12.6], a: [0.1, -0.35, 0] }
@@ -23,6 +25,12 @@ const KUP: Horn = simi ? { fra: [0.8, 0.8, 18], a: [0.75, -1.5, 0] } : { fra: [0
 const MER: Horn = simi ? { fra: [0.8, 0.6, 30], a: [0.75, -1.9, 0] } : { fra: [0.4, 0.3, 15.5], a: [0, -0.1, 0] }
 const BAN: Horn = simi ? { fra: [0.95, 2.4, 25], a: [0.95, -1.3, 0] } : { fra: [0.5, 1.7, 14], a: [-0.2, 0.15, 0] }
 const BRO: Horn = simi ? { fra: [0.9, 0.6, 26], a: [0.85, -1.8, 0] } : { fra: [0.4, 0.5, 12.2], a: [0, 0, 0] }
+const KYN: Hluti[] = [
+  { id: 'kjarni', n: 'Beinkjarni', x: 'Um fæðingu kviknar bein inni í brjóskinu á endunum. Það breiðist út þar til brjósk er aðeins eftir á liðfletinum og í vaxtarplötunni.', b: '118', p: [-0.55, 2.18, 0], hl: -70 },
+  { id: 'himna', n: 'Beinhimna', x: 'Seig himna utan um beinið. Frumur innst í henni bæta beini utan á svo það gildnar, og þær byrja að græða það ef það brotnar.', b: '112; Gu 900; Ro 772', p: [0.0, 0.75, 0.1], hl: -80 },
+  { id: 'hol', n: 'Mergholur', x: 'Beinbrjótar éta innan úr skaftinu á meðan bein bætist við að utan. Þess vegna gildnar beinið án þess að verða gegnheilt.', b: '118; Gu 900', p: [0.05, 0, 0], hl: 80 },
+  { id: 'plata', n: 'Vaxtarplata', x: 'Hér lengist beinið. Nýtt brjósk verður til og breytist svo í bein. Þegar brjóskið er uppurið í lok unglingsáranna gróa endarnir við skaftið og þú hættir að hækka.', b: 'Gu 900', p: [0.3, -1.93, 0], hl: 70 },
+]
 const tala = (x: number, n = 1) => x.toFixed(n).replace('.', ',')
 const aldur = (a: number) => (a < 30 ? `Fóstur, ${Math.round(8 + (a / 30) * 32)} vikur` : a < 34 ? 'Nýfætt barn' : a < 60 ? `${Math.max(1, Math.round(((a - 34) / 26) * 6))} ára` : a < 82 ? `${Math.round(6 + ((a - 60) / 22) * 9)} ára` : `${Math.round(15 + ((a - 82) / 18) * 10)} ára`)
 const kupuAldur = (a: number) => (a < 28 ? 'Fóstur' : a < 34 ? 'Nýfætt barn' : a < 58 ? `${Math.max(1, Math.round(((a - 34) / 24) * 14))} mánaða` : a < 72 ? 'Um 2 ára' : a < 92 ? `${Math.round(3 + ((a - 72) / 20) * 13)} ára` : 'Fullorðinn')
@@ -30,13 +38,15 @@ const timi = (d: number) => (d < 1 ? 'Rétt eftir brotið' : d < 14 ? `${Math.ro
 const Stika = ({ n, v, l }: { n: string; v: number; l: string }) => <div className="fordi"><span>{n}</span><i><b style={{ width: `${Math.min(100, v * 100)}%`, background: l }} /></i></div>
 
 export default function Beinvoxtur({ heim }: { heim: () => void }) {
-  const PS = useProfa<Ham>('vaxa', SPURN), { ham, setHam } = PS, [a, setA] = useState(45), [plata, setPlata] = useState(false), [gh, setGh] = useState(50), [kyn, setKyn] = useState(false), [fgfr, setFgfr] = useState(false)
+  const PS = useProfa<Ham>('heild', SPURN), { ham, setHam } = PS, [a, setA] = useState(45), [plata, setPlata] = useState(false), [gh, setGh] = useState(50), [kyn, setKyn] = useState(false), [fgfr, setFgfr] = useState(false)
   const [ka, setKa] = useState(31), [mot, setMot] = useState(false), [ar, setAr] = useState(25), [st, setSt] = useState({ kalk: 100, dvit: true, est: true, kirtlar: true })
   const [t, setT] = useState(0), [hreyf, setHreyf] = useState(false), [stig, setStig] = useState(false), [spilar, setSpilar] = useState(false)
+  const kynning = useKynning(KYN, { n: 'Bein endurnýjast alla ævi', allt: 'Allt beinið', texti: <><Mal>Beinbrjótar éta gamalt bein og beinmyndunarfrumur leggja nýtt í staðinn. Gamalt bein verður stökkt og veikt, svo endurnýjunin heldur því sterku. <H b="111; Gu 959, 960" /></Mal>
+    <Mal>Sömu frumur láta beinið vaxa, þykkna undan álagi og gróa eftir brot. Ef niðurbrotið verður meira en uppbyggingin þynnist beinið og brotnar frekar. <H b="Gu 959, 960; Ro 769, 772" /></Mal></> })
   useTif(ham === 'banki' || (ham === 'vaxa' && plata) ? 300 : 0)
   const nyP = () => { nyPlata(); setKyn(false) }, nyB = () => { nullBanki(); setSt({ kalk: 100, dvit: true, est: true, kirtlar: true }) }
   useEffect(() => { nyP(); setPlata(false); setGh(50); setFgfr(false); setMot(false); nyB(); setT(0); setHreyf(false); setStig(false); setSpilar(false) }, [ham, PS.T]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { VX.a = a / 100 }, [a]); useEffect(() => { PL.gh = gh / 100; PL.kyn = kyn ? 1 : 0; PL.fgfr = fgfr ? 1 : 0 }, [gh, kyn, fgfr])
+  useEffect(() => { VX.a = ham === 'heild' ? 0.5 : a / 100 }, [a, ham]); useEffect(() => { PL.gh = gh / 100; PL.kyn = kyn ? 1 : 0; PL.fgfr = fgfr ? 1 : 0 }, [gh, kyn, fgfr])
   useEffect(() => { KU.a = ka / 100; KU.mot = mot ? 1 : 0 }, [ka, mot]); useEffect(() => { ME.ar = ar }, [ar])
   useEffect(() => { Object.assign(BA, { kalk: st.kalk / 100, dvit: st.dvit ? 1 : 0.15, est: st.est ? 1 : 0, kirtlar: st.kirtlar ? 1 : 0 }) }, [st])
   useEffect(() => { GR.d = dagar(t); GR.hreyfing = hreyf ? 1 : 0; GR.stig = stig ? 1 : 0 }, [t, hreyf, stig])
@@ -127,9 +137,10 @@ export default function Beinvoxtur({ heim }: { heim: () => void }) {
     <Mal className="smatt">Tímarnir og styrkurinn eru einfölduð. Brot gróa mishratt og hægar í gömlu eða veiku beini. Hjá börnum brotnar skaftið oft bara öðrum megin, eins og grænn kvistur. <H b="Ro 773; Gr 16" /></Mal>
   </>
   return (
-    <Leiksvid titill="Vöxtur og viðgerð" heim={heim} ham={PS.flipi} hamir={[['vaxa', 'Brjósk verður bein'], ['kupa', 'Höfuð nýbura'], ['mergur', 'Rauði mergurinn'], ['banki', 'Kalkbankinn'], ['brot', 'Beinbrot'], ['profa', 'Prófa mig']]} onHam={setHam} lykill={PS.profa ? 'profa' : `${ham}${plata ? 'p' : ''}`} blad={PS.blad ?? { vaxa, kupa, mergur, banki, brot }[ham]}
-      nidri={ham === 'banki' ? <Sagarit rodir={[{ saga: () => BA.saga, litur: '#e8fbff' }]} bil={[1.1, 3]} linur={[{ v: 2.4, t: 'Eðlilegt, 2,4 mmól/L', litur: '#8fd08a' }, { v: 1.5, t: 'Krampar byrja', litur: '#ff7a4a' }]} eining={(v) => tala(v, 2)} nafn="Kalk í blóði" /> : undefined}>
-      {ham === 'vaxa' ? (plata ? <Strigi key="p" horn={PLA} hlidrun={0.12} ljomi={0.3} lysing="Vaxtarplata í nærmynd með súlum af brjóskfrumum"><Plata /></Strigi> : <Strigi key="v" horn={VAX} hlidrun={0.12} ljomi={0.3} lysing="Lærleggur sem breytist úr brjóski í bein"><Suspense fallback={null}><Vaxa /></Suspense></Strigi>)
+    <Leiksvid titill="Vöxtur og viðgerð" heim={heim} ham={PS.flipi} hamir={[['heild', 'Beinið'], ['vaxa', 'Brjósk verður bein'], ['kupa', 'Höfuð nýbura'], ['mergur', 'Rauði mergurinn'], ['banki', 'Kalkbankinn'], ['brot', 'Beinbrot'], ['profa', 'Prófa mig']]} onHam={(x) => { kynning.nulla(); setHam(x) }} lykill={PS.profa ? 'profa' : ham === 'heild' ? kynning.lykill : `${ham}${plata ? 'p' : ''}`} blad={PS.blad ?? { heild: kynning.blad, vaxa, kupa, mergur, banki, brot }[ham]}
+      nidri={ham === 'banki' ? <Sagarit rodir={[{ saga: () => BA.saga, litur: '#e8fbff' }]} bil={[1.1, 3]} linur={[{ v: 2.4, t: 'Eðlilegt, 2,4', litur: '#8fd08a' }, { v: 1.5, t: 'Krampar byrja', litur: '#ff7a4a' }]} eining={(v) => tala(v, 2)} nafn="Kalk í blóði, mmól/L" /> : undefined}>
+      {ham === 'heild' ? <Strigi key="h" horn={VAX} hlidrun={0.12} ljomi={0.3} lysing="Lærleggur barns, skorinn svo sést inn í hann"><Suspense fallback={null}><Vaxa>{KYN.filter((x) => kynning.sest(x.id)).map((x) => <Merki key={x.id} position={x.p!} hlid={x.hl! * (MJO ? 0.5 : 1)} texti={x.n} flokkur={kynning.valid === x.id ? 'lina fremst' : 'lina'} onSmell={() => kynning.smella(x.id)} />)}</Vaxa></Suspense></Strigi>
+        : ham === 'vaxa' ? (plata ? <Strigi key="p" horn={PLA} hlidrun={0.12} ljomi={0.3} lysing="Vaxtarplata í nærmynd með súlum af brjóskfrumum"><Plata /></Strigi> : <Strigi key="v" horn={VAX} hlidrun={0.12} ljomi={0.3} lysing="Lærleggur sem breytist úr brjóski í bein"><Suspense fallback={null}><Vaxa /></Suspense></Strigi>)
         : ham === 'kupa' ? <Strigi key="k" horn={KUP} hlidrun={0.12} ljomi={0.3} lysing="Höfuðkúpa sem vex frá fóstri til fullorðins með höfuðmótum og saumum"><Suspense fallback={null}><Kupa /></Suspense></Strigi>
           : ham === 'mergur' ? <Strigi key="m" horn={MER} hlidrun={0.12} ljomi={0.35} lysing="Gegnsæ beinagrind með rauðum og gulum merg"><Suspense fallback={null}><Mergur /></Suspense></Strigi>
             : ham === 'banki' ? <Strigi key="b" horn={BAN} hlidrun={0.12} ljomi={0.35} lysing="Beinbrjótar og beinmyndunarfrumur að verki undir æð"><Banki /></Strigi>
