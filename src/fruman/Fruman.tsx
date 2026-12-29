@@ -12,7 +12,7 @@ import Hvatberi, { HHORN, HV, type HSkref } from './Hvatberi'
 import Pokkun, { PHORN, type Stopp } from './Pokkun'
 import { Snid, VERK0, type Verk } from './Snid'
 
-type Ham = Hopur | 'protein' | 'nofn' | 'prof'
+type Ham = 'heild' | Hopur | 'protein' | 'prof'
 const VITT: Horn = { fra: [1.5, 1.1, 27], a: [-0.75, -1.1, 0] }, SIMI: Horn = { fra: [1.6, 0.7, 31], a: [-0.1, -0.5, 0] }, OLL: Horn = { fra: [2.4, 1.2, 20], a: [-0.1, -0.6, 0] }, HORN: Record<string, Horn> = {
   umritun: { fra: [1.4, 0.6, 14], a: [0.5, 0.2, 0] }, thyding: { fra: [1.4, 0.6, 16.5], a: [0.5, 0, 0] },
 }
@@ -20,7 +20,7 @@ const LEID = ['Umritun', 'Þýðing', 'Kornótta netið', 'Flutningsbóla', 'Inn
 type Hopur = 'mork' | 'kjarni' | 'smidja' | 'orka' | 'nidurbrot' | 'hreyfing'
 /** Hver hópur frumulíffæra er síða. Smellur á frumuna opnar síðu hlutarins. */
 const HOPAR: [Hopur, string, Hluti[]][] = [['mork', 'Himna og umfrymi', ['himna', 'umfrymi']], ['kjarni', 'Kjarninn', ['kjarni', 'kjarnakorn', 'litni']], ['smidja', 'Framleiðslan', ['netkorn', 'kornott', 'slett', 'golgi']], ['orka', 'Hvatberinn', ['hvatberi']], ['nidurbrot', 'Niðurbrotið', ['leysikorn', 'peroxikorn', 'proteasom']], ['hreyfing', 'Lögun og hreyfing', ['grind', 'geislaskaut', 'bifhar', 'ortotur']]]
-const HAMIR: [Ham, string][] = [...HOPAR.map(([h, n]) => [h, n] as [Ham, string]), ['protein', 'Leið próteinsins'], ['nofn', 'Nafnaleikur'], ['prof', 'Prófa mig']]
+const HAMIR: [Ham, string][] = [['heild', 'Fruman'], ...HOPAR.map(([h, n]) => [h, n] as [Ham, string]), ['protein', 'Leið próteinsins'], ['prof', 'Prófa mig']]
 const HLEID: [HSkref, string][] = [['himnur', 'Tvær himnur'], ['eldsneyti', 'Eldsneytið'], ['rafeindir', 'Rafeindirnar'], ['atp', 'ATP verður til']]
 const HTEXTI: Record<HSkref, { h: string; x: string; b: string; r?: string[]; s: string; sb: string; sr?: string[] }> = {
   himnur: { h: 'Tvær himnur, eitt orkuver', x: 'Ytri himnan er slétt en sú innri leggst í djúpar fellingar (kamba) sem skaga inn í kvikuna. Þar inni eru ensím, eigið DNA og netkorn.', b: 'Al 16, 18, 453', s: 'Kambarnir þrefalda yfirborðið enn frekar í hjartavöðvafrumum miðað við lifrarfrumur svo rými sé fyrir mikla ATP-framleiðslu.', sb: 'Al 453' },
@@ -36,27 +36,26 @@ const ADAL: Hluti[] = ['kjarni', 'kornott', 'slett', 'golgi', 'hvatberi', 'leysi
 const NOFN: Hluti[] = HLUTAR.map((x) => x.id).filter((x) => x !== 'umfrymi'), heiti = (id: Hluti) => HLUTAR.find((x) => x.id === id)!.n
 const slodin = (id: Hluti) => { const [h, , l] = HOPAR.find((x) => x[2].includes(id))!; return `/fruman/${h}${l.length > 1 ? `/${id}` : ''}` }
 /** Slóðin geymir hvar notandinn er: #/fruman/hópur/hluti, #/fruman/orka/skref eða #/fruman/protein/númer. Engin síða er forsíðan með allri frumunni. */
-const lesa = () => { const [k, u, w] = location.hash.replace(/^#\/?/, '').split('/'); return k !== 'fruman' ? null : { ham: HAMIR.find(([h]) => h === u)?.[0] ?? null, w: w ?? '' } }
+const lesa = () => { const [k, u, w] = location.hash.replace(/^#\/?/, '').split('/'); return k !== 'fruman' ? null : { ham: u === 'nofn' ? 'prof' as Ham : HAMIR.find(([h]) => h === u)?.[0] ?? null, w: w ?? '' } }
 
 export default function Fruman({ heim }: { heim: () => void }) {
   const [st, setSt] = useState(() => lesa() ?? { ham: null, w: '' }), [verk, setVerk] = useState<Verk>(VERK0), [n, setN] = useState(0), [k, setK] = useState(0), [villa, setVilla] = useState<string | null>(null), [laus, setLaus] = useState(false), [endir, setEndir] = useState<'ut' | 'himna' | 'leysi'>('ut'), [o2, setO2] = useState(true), [oll, setOll] = useState(false)
-  const ham = st.ham ?? 'mork', hopur = HOPAR.find(([h]) => h === ham), valid = !st.ham || !hopur ? null : hopur[2].find((x) => x === st.w) ?? hopur[2][0]
+  const ham = st.ham ?? 'heild', hopur = HOPAR.find(([h]) => h === ham), valid = !st.ham || !hopur ? null : hopur[2].find((x) => x === st.w) ?? hopur[2][0]
   const i = Math.max(0, Math.min(7, Number(st.w) - 1 || 0)), hs = HLEID.findIndex(([s]) => s === st.w)
   HV.o2 = o2
-  const leikur = useNafnaleikur(HLUTAR.filter((x) => x.id !== 'umfrymi').map((x) => ({ ...x, x: x.x || x.s, b: x.x ? x.b : x.sb })), { fjoldi: 12 })
+  const leikur = useNafnaleikur(HLUTAR.filter((x) => x.id !== 'umfrymi').map((x) => ({ ...x, x: x.x || x.s, b: x.x ? x.b : x.sb })), { fjoldi: 12, lokatexti: 'Spurningar' })
   useEffect(() => { const f = () => { const s = lesa(); if (!s) return; setSt(s); setVerk(VERK0); setVilla(null); if (s.ham !== 'orka') setO2(true); if (s.ham !== 'protein') setOll(false) }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f) }, [])
-  useEffect(() => { if (ham === 'nofn') leikur.byrja(); else leikur.haetta() }, [ham])
+  useEffect(() => leikur.haetta(), [ham])
   const breyta = (v: Partial<Verk>) => setVerk({ ...verk, ...v }), fara = (x: number) => { location.hash = `/fruman/protein/${x + 1}` }, skref = (x: number) => { const s = `/fruman/orka${x < 0 ? '' : `/${HLEID[x][0]}`}`; if (hs < 0 && x >= 0) stokkva(s); else location.hash = s }
   /** Smellt á hluta í myndinni. Sé hann á annarri síðu man til baka hvaðan var farið. */
   const velja = (id: Hluti) => { const s = slodin(id); if (id === valid) return; if (!st.ham || hopur?.[2].includes(id)) location.hash = s; else stokkva(s) }
   const simi = useMemo<Horn>(() => { const x = 0.9 + (n - 5.5) * 0.62; return { fra: [x + 0.6, 0.6, 9.6], a: [x, 0.2, 0] } }, [n])
   let blad: ReactNode, sena: ReactNode, horn = OLL, nidri: ReactNode = null, lyk: string = ham, sk = 'fruma', min = 1.4, stadur: string | undefined
   if (ham === 'orka') nidri = <ol className="leidarkort">{['Í frumunni', ...HLEID.map(([, t]) => t)].map((t, m) => <li key={t} className={m <= hs ? 'rautt' : 'skipti'}><button type="button" aria-pressed={m === hs + 1} onClick={() => skref(m - 1)}>{t}</button></li>)}</ol>
-  if (!st.ham) { lyk = 'oll'; const v = innerWidth; horn = v < 760 ? SIMI : v < 1250 ? { ...VITT, fra: [VITT.fra[0], VITT.fra[1], VITT.fra[2] * 1250 / v] } : VITT; sena = <Snid nofn={v < 760 ? ADAL : v < 1000 ? [] : NOFN} onVelja={velja} /> }
-  else if (ham === 'nofn') {
-    lyk = leikur.lykill || 'nofn'; blad = leikur.virkt ? leikur.blad : <><h2>Nafnaleikur</h2><Mal>Finndu frumulíffærin eða segðu hvað þau heita.</Mal><div className="takkar"><button type="button" className="adal" onClick={leikur.byrja}>Byrja</button></div></>
-    sena = <Snid valid={leikur.lyst as Hluti | null} nofn={leikur.nofn && leikur.nu ? [leikur.nu as Hluti] : []} onVelja={leikur.smella} />
-  } else if (valid && (ham !== 'orka' || hs < 0)) {
+  if (ham === 'heild') { lyk = 'oll'; const v = innerWidth; horn = v < 760 ? SIMI : v < 1250 ? { ...VITT, fra: [VITT.fra[0], VITT.fra[1], VITT.fra[2] * 1250 / v] } : VITT; sena = <Snid nofn={v < 760 ? ADAL : v < 1000 ? [] : NOFN} onVelja={velja} />
+    blad = <><h2>Hver fruma er lifandi</h2><Mal>Öll líffæri eru gerð úr frumum sem vinna saman, og hver gerð er sniðin að sínu verki. Himnan heldur innihaldinu saman, kjarninn geymir erfðaefnið og frumulíffærin smíða, brenna eldsneyti og taka til. <H b="Gu 3, 12, 14–18" /></Mal>
+      <Mal>Allt þetta gengur fyrir orku. Klárist hún stöðvast dælurnar í himnunni, vatn streymir inn og fruman bólgnar. Vari það of lengi deyr hún. <H b="Ro 8, 12, 13" /></Mal><Mal className="smatt">Smelltu á hluta til að sjá hvað hann gerir.</Mal></> }
+  else if (valid && (ham !== 'orka' || hs < 0)) {
     const s = HLUTAR.find((x) => x.id === valid)!, l = hopur![2], naest = l[l.indexOf(valid) + 1], sida = HAMIR[HAMIR.findIndex(([h]) => h === ham) + 1]
     horn = s.horn; lyk = `s${valid}${verk.slett}${verk.grind}`; stadur = s.n
     sena = <Snid sveima valid={valid} verk={verk} onVelja={velja} />
@@ -103,7 +102,11 @@ export default function Fruman({ heim }: { heim: () => void }) {
       {s === 'rafeindir' && <ul className="lykill i-rod"><li><i style={{ background: '#ffe95a' }} />Rafeindir</li><li><i style={{ background: '#ff5a55' }} />H⁺</li></ul>}{s === 'atp' && <ul className="lykill i-rod"><li><i style={{ background: '#ff5a55' }} />H⁺</li><li><i style={{ background: '#ffe24a' }} />ATP</li></ul>}
       {s === 'eldsneyti' && <ul className="lykill i-rod"><li><i style={{ background: '#ffb03a' }} />Glúkósi og pýrúvat</li><li><i style={{ background: '#b0b6c4' }} />CO₂</li><li><i style={{ background: '#6fe0ff' }} />NADH</li></ul>}
       <Mal className="smatt">{x.s} <H b={x.sb} r={x.sr} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { if (hs < 3) skref(hs + 1); else location.hash = '/fruman/nidurbrot' }}>{hs < 3 ? 'Áfram' : 'Áfram: Niðurbrotið'}</button></div></>
-  } else { blad = <Prof spurningar={SPURN} />; sena = <Snid /> }
+  } else {
+    lyk = `prof${leikur.lykill}`
+    blad = <><Takkar merki="Próf" kostir={[['spurningar', 'Spurningar'], ['nofn', 'Nafnaleikur']]} gildi={leikur.virkt ? 'nofn' : 'spurningar'} velja={(x) => { if (x === 'spurningar') leikur.haetta(); else if (!leikur.virkt) leikur.byrja() }} />{leikur.blad ?? <Prof spurningar={SPURN} />}</>
+    sena = leikur.virkt ? <Snid valid={leikur.lyst as Hluti | null} nofn={leikur.nofn && leikur.nu ? [leikur.nu as Hluti] : []} onVelja={leikur.smella} /> : <Snid />
+  }
   return (
     <Leiksvid titill="Fruman" heim={heim} ham={ham} hamir={HAMIR} onHam={(x) => { location.hash = `/fruman/${x}` }} lykill={lyk} blad={blad} nidri={nidri} stadur={stadur}
       samantekt={<Mal>Fruman er minnsta sjálfstæða eining lífs. Í henni vinna himna, umfrymi, frumulíffæri og kjarni saman eins og skipulögð verksmiðja. Smelltu á hluta til að skoða hann. <H b="Gu 12, 18; Al 16" /></Mal>}>
