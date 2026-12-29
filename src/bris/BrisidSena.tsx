@@ -42,13 +42,13 @@ export const SYN: Record<Sjonarhorn, Record<string, number>> = {
 }
 /** Í yfirlitinu fá aðeins líffærin og stóru æðarnar nafn. Hinar æðarnar hafa sín sjónarhorn. */
 const HELSTU = ['bris', 'skeifugorn', 'gallbladra', 'milta', 'nyru', 'osaed', 'portaed', 'miltisslagaed']
-export function Nagrannar({ syn, valid, onVelja, nofn, merki }: { merki: boolean; syn: Sjonarhorn; valid: string; onVelja: (id: string) => void; nofn: boolean }) {
+export function Nagrannar({ syn, valid, onVelja, nofn, merki }: { merki: boolean; syn: Sjonarhorn; valid: string | null; onVelja: (id: string) => void; nofn: boolean }) {
   const g = useBris(), S = SYN[syn]
   const mid = useMemo(() => Object.fromEntries(Object.entries(g).map(([n, x]) => { const p = x.attributes.position, m = new THREE.Vector3(), v = new THREE.Vector3(), b = new THREE.Vector3(); for (let i = 0; i < p.count; i++) m.add(v.fromBufferAttribute(p, i)); m.divideScalar(p.count); let d = 9; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const e = v.distanceToSquared(m) - v.z * 0.02; if (e < d) { d = e; b.copy(v) } } return [n, b.toArray() as P3] })), [g])
   useEffect(() => () => { document.body.style.cursor = '' }, [])
   return <group>
     {Object.entries(g).map(([n, x]) => <Hlutur key={n} id={n} geo={x} birta={n === valid ? Math.max(0.35, S[n] ?? 0) : S[n] ?? 0} valid={n === valid} onVelja={onVelja} />)}
-    {nofn ? <Nofn listi={Object.keys(S).filter((n) => S[n] > 0.2 && mid[n] && (syn !== 'allt' || HELSTU.includes(n))).map((n) => ({ id: n, p: mid[n], texti: BRISHLUTAR.find((h) => h.id === n)!.nafn }))} onSmell={onVelja} /> : merki && <Merki position={mid[valid]} hlid={40} texti={BRISHLUTAR.find((h) => h.id === valid)!.nafn} flokkur="lina fremst" />}
+    {nofn ? <Nofn listi={Object.keys(S).filter((n) => S[n] > 0.2 && mid[n] && (syn !== 'allt' || HELSTU.includes(n))).map((n) => ({ id: n, p: mid[n], texti: BRISHLUTAR.find((h) => h.id === n)!.nafn }))} onSmell={onVelja} /> : merki && valid && <Merki position={mid[valid]} hlid={40} texti={BRISHLUTAR.find((h) => h.id === valid)!.nafn} flokkur="lina fremst" />}
   </group>
 }
 /* ---------- Safar og bilanir ---------- */

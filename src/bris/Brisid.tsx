@@ -11,7 +11,7 @@ import { EFRI, NEDRI, nulla, S, type Madur } from './likan'
 import { SPURN } from './spurnbris'
 
 type Ham = 'hlutar' | 'safi' | 'stjorn' | 'leikur' | 'eyja' | 'bilun' | 'prof'
-const HAMIR: [Ham, string][] = [['hlutar', 'Nágrannar'], ['safi', 'Safarnir'], ['stjorn', 'Blóðsykur'], ['leikur', 'Vertu brisið'], ['eyja', 'Briseyja og beta-fruma'], ['bilun', 'Þegar það bregst'], ['prof', 'Prófa mig']]
+const HAMIR: [Ham, string][] = [['hlutar', 'Líffærið'], ['safi', 'Safarnir'], ['stjorn', 'Blóðsykur'], ['leikur', 'Vertu brisið'], ['eyja', 'Briseyja og beta-fruma'], ['bilun', 'Þegar það bregst'], ['prof', 'Prófa mig']]
 const MJO = innerWidth < 760
 const HORN: Record<'hlutar' | 'safi' | 'krabbi', Horn> = MJO
   ? { hlutar: { fra: [0.3, 0.8, 5.2], a: [0.02, -0.4, 0] }, safi: { fra: [0.1, 0.6, 4.1], a: [-0.14, -0.32, 0] }, krabbi: { fra: [0.2, 0.8, 5.2], a: [-0.1, -0.2, 0] } }
@@ -20,7 +20,7 @@ const HORN_STJORN: Horn = { fra: [0.6, 0.1, 21], a: [0, -1.3, 0] }
 const HORN_BETA: Horn = { fra: [0.8, 0.8, 16.5], a: [0, -0.3, 0] }
 const HORN_EYJA: Horn = { fra: [1, 1.5, 13.5], a: [0, 0, 0] }
 
-const FYRST: Record<Sjonarhorn, string> = { allt: 'bris', gangar: 'brisras', slag: 'miltisslagaed', blaa: 'portaed' }
+const FYRST: Record<Sjonarhorn, string | null> = { allt: null, gangar: 'brisras', slag: 'miltisslagaed', blaa: 'portaed' }
 const BIL: Record<Bilun, { n: string; x: string; b?: string; r?: string[]; y: string; yb?: string; yr?: string[] }> = {
   steinn: { n: 'Gallsteinn', x: 'Kólesteról getur fallið út í gallblöðrunni og myndað steina. Stífli steinn sameiginlega opið við skeifugörn kemst hvorki gall né brissafi niður.', b: 'Gu 786, 801', y: 'Gallsteinar (38%) og áfengi (36%) eru algengustu orsakir bráðrar brisbólgu í þróuðum löndum.', yr: ['walk'] },
   bolga: { n: 'Brisbólga', x: 'Trypsínógen safnast upp og yfirbugar trypsínhemilinn inni í brisinu svo ensímin fara að melta sjálfan kirtilinn.', b: 'Gu 781, 801', r: ['walk'], y: 'Greining krefst tveggja af þremur: dæmigerðra kviðverkja, lípasa eða amýlasa yfir þreföldum efri mörkum, eða einkennandi myndar.', yr: ['wang19'] },
@@ -132,7 +132,7 @@ export default function Brisid({ heim }: { heim: () => void }) {
   const upphaf = lesaSlod()
   const [ham, setHam] = useState<Ham>(upphaf.ham)
   const [frumaSyn, setFrumaSyn] = useState<'eyja' | 'beta'>(upphaf.fruma)
-  const [syn, setSyn] = useState<Sjonarhorn>('allt'), [valid, setValid] = useState('bris'), [nofn, setNofn] = useState(!MJO), [bordar, setBordar] = useState(false), [bilun, setBilun] = useState<Bilun>('steinn')
+  const [syn, setSyn] = useState<Sjonarhorn>('allt'), [valid, setValid] = useState<string | null>(null), [nofn, setNofn] = useState(!MJO), [bordar, setBordar] = useState(false), [bilun, setBilun] = useState<Bilun>('steinn')
   const [hver, setHver] = useState<Madur>('heill'), [hlaup, setHlaup] = useState(false)
   const [skref, setSkref] = useState(0), [g, setG] = useState(0.2)
   const [teg, setTeg] = useState<'madur' | 'mus'>('madur'), [valin, setValin] = useState<Teg | null>(null), [sneid, setSneid] = useState(0)
@@ -150,13 +150,14 @@ export default function Brisid({ heim }: { heim: () => void }) {
   }, [])
 
   const velja = (m: Madur) => { setHver(m); setHlaup(false); nulla(m) }
-  const v = BRISHLUTAR.find((h) => h.id === valid)!, B = BIL[bilun]
+  const v = BRISHLUTAR.find((h) => h.id === valid), B = BIL[bilun]
   const f = FOLK.find((x) => x[0] === hver)!, sk = SKREF[skref]
   const hl: [Teg, string][] = teg === 'madur' ? [['b', '57,1%'], ['a', '32,6%'], ['d', '10,2%']] : [['b', '77%'], ['a', '18%'], ['x', 'um 5%']]
   const fr = valin ? FRUMUR[valin] : null
 
   const blad = ham === 'hlutar' ? (
-    <><h2>{v.nafn}</h2><p className="latina">{v.latina}</p><Mal>{v.texti} <H b={v.bls} r={v.refs} /></Mal>
+    <>{v ? <><h2>{v.nafn}</h2><p className="latina">{v.latina}</p><Mal>{v.texti} <H b={v.bls} r={v.refs} /></Mal></>
+      : <><h2>Brisið hefur tvö verk</h2><Mal>Það sendir brissafa í skeifugörnina svo maturinn brotni niður, og losar insúlín og glúkagon beint í blóðið svo blóðsykurinn haldist jafn. <H b="Gu 781, 939" /></Mal><Mal>Komist safinn ekki í þarmana nýtist allt að 60% fitunnar ekki, og stór hluti próteina og kolvetna fer líka til spillis. Vanti insúlín hækkar blóðsykurinn af því að sykurinn kemst illa inn í frumurnar. <H b="Gu 801, 950" /></Mal><Mal>Það liggur þvert aftan við magann, með höfuðið í boga skeifugarnarinnar og halann við miltað. <H b="Gr 335" /></Mal></>}
       <div className="takkar">{([['allt', 'Yfirlit'], ['gangar', 'Gangar'], ['slag', 'Slagæðar'], ['blaa', 'Bláæðar']] as [Sjonarhorn, string][]).map(([k, t]) => <button key={k} type="button" aria-pressed={k === syn} onClick={() => { setSyn(k); setValid(FYRST[k]) }}>{t}</button>)}</div>
       <div className="takkar"><button type="button" aria-pressed={nofn} onClick={() => setNofn(!nofn)}>Sýna nöfn</button></div></>
   ) : ham === 'safi' ? (
