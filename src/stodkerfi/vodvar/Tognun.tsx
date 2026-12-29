@@ -68,7 +68,7 @@ function Band({ b }: { b: (typeof BOND)[number] }) {
 function Bandmerki({ i, texti, hl }: { i: number; texti: string; hl: number }) {
   const r = useRef<THREE.Group>(null), a = useMemo(() => new THREE.Vector3(), [])
   useFrame(() => { const [l, p] = BOND[i].p[1], [m, q] = BOND[i].p[2], g = r.current!; faera(VO.F, 0, l, p, g.position); g.position.lerp(faera(VO.F, 0, m, q, a), 0.5) })
-  return <group ref={r}><Merki position={[0, 0, 0]} texti={texti} hlid={hl} /></group>
+  return <group ref={r}><Merki position={[0, 0, 0]} texti={texti} hlid={hl} flokkur="lina" /></group>
 }
 const stigid = (il: number, l: number): Drog => ({ rot: [2, 0, -l * 0.05], laust: 1, upp: l * 0.0085, v: { mx: -9, hne: 14, okkli: 3 - l * 0.22, il, mz: l * 0.06, ox: 14, oz: 12, olnb: 40, velta: 84 }, h: { mx: 4, hne: 62, okkli: 20, ox: -24, oz: 14, olnb: 48, velta: 84 } })
 /** Fyrstu 160 millisekúndurnar eftir að fóturinn lendir á ójöfnu. */

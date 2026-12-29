@@ -46,7 +46,7 @@ export function vodvastadur(k: Vodvi, hlid: 0 | 1, ut: THREE.Vector3) {
 }
 export function Vodvamerki({ k, hlid = 0, texti, hl = 0, flokkur }: { k: Vodvi; hlid?: 0 | 1; texti: string; hl?: number; flokkur?: string }) {
   const r = useRef<THREE.Group>(null); useFrame(() => { if (r.current) vodvastadur(k, hlid, r.current.position) })
-  return <group ref={r}><Merki position={[0, 0, 0]} texti={texti} hlid={hl} flokkur={flokkur} /></group>
+  return <group ref={r}><Merki position={[0, 0, 0]} texti={texti} hlid={hl} flokkur={flokkur ?? (hl ? 'lina' : '')} /></group>
 }
 /** Hlutur sem fylgir lið, til dæmis bolli í hendi. */
 export function Fylgja({ lidur, hlid = 0, p, children }: { lidur: number; hlid?: 0 | 1; p: P3; children: ReactNode }) {
