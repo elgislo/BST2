@@ -24,9 +24,9 @@ export function Vaxa() {
   })
   const syna = (f: (x: number) => boolean) => (e: HTMLElement) => { e.style.opacity = f(a.current) ? '1' : '0' }
   return <group ref={g} position={[0.75, 0, 0]} rotation={[0, -0.12, 0]}><mesh geometry={nodes.laerleggur.geometry} material={m} raycast={() => null} />
-    <Merki position={[0.42, -2.02, 0]} texti="Brjósk" hlid={1} breyta={syna((x) => x < 0.4)} /><Merki position={[0, -2.1, 0]} texti="Beinkjarni" breyta={syna((x) => x > 0.36 && x < 0.55)} />
-    <Merki position={[0.3, -1.93, 0]} texti="Vaxtarplata" hlid={1} breyta={syna((x) => x >= 0.4 && x < 0.89)} /><Merki position={[-0.27, 2.09, 0]} texti="Vaxtarplata" breyta={syna((x) => x >= 0.55 && x < 0.89)} />
-    <Merki position={[0.3, -1.93, 0]} texti="Vaxtarlína" hlid={1} breyta={syna((x) => x >= 0.89)} /><Merki position={[0.05, 0, 0]} texti={'Mergholur'} hlid={1} breyta={syna((x) => x > 0.42)} />
-    <Merki position={[0, 0, 0]} texti="Fyrsti beinkjarninn" hlid={1} breyta={syna((x) => x > 0.07 && x < 0.26)} />
+    <Merki position={[0.42, -2.02, 0]} texti="Brjósk" hlid={44} flokkur="lina" breyta={syna((x) => x < 0.4)} /><Merki position={[0, -2.1, 0]} texti="Beinkjarni" hlid={-60} flokkur="lina" breyta={syna((x) => x > 0.36 && x < 0.55)} />
+    <Merki position={[0.3, -1.93, 0]} texti="Vaxtarplata" hlid={44} flokkur="lina" breyta={syna((x) => x >= 0.4 && x < 0.89)} /><Merki position={[-0.27, 2.09, 0]} texti="Vaxtarplata" hlid={-44} flokkur="lina" breyta={syna((x) => x >= 0.55 && x < 0.89)} />
+    <Merki position={[0.3, -1.93, 0]} texti="Vaxtarlína" hlid={44} flokkur="lina" breyta={syna((x) => x >= 0.89)} /><Merki position={[0.05, 0, 0]} texti={'Mergholur'} hlid={44} flokkur="lina" breyta={syna((x) => x > 0.42)} />
+    <Merki position={[0, 0, 0]} texti="Fyrsti beinkjarninn" hlid={44} flokkur="lina" breyta={syna((x) => x > 0.07 && x < 0.26)} />
   </group>
 }

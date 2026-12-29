@@ -36,6 +36,6 @@ export function Mergur() {
   return <group ref={skali} position={[0.75, 0.25, 0]} rotation={[0, -0.32, 0]}>
     {M.map(({ n, g }) => <group key={n}><mesh geometry={g} material={mM} raycast={() => null} /><mesh geometry={G[n]} material={gler} raycast={() => null} renderOrder={2} /></group>)}
     <Eintok n={pk.length} geo={korn} efni={mK} f={(i, o, t) => { const q = pk[i], r = rautt(q.n, q.p.y, ar.current); if (slembi(i, 9) > r * r) return false; const u = (t * 0.22 + slembi(i)) % 1, w = slembi(i, 2) * 6.28; o.position.set(q.p.x + Math.cos(w) * u * 0.55, q.p.y + u * 0.75, q.p.z + 0.1 + Math.sin(w) * u * 0.4 + u * 0.5); o.rotation.set(t * 1.5 + i, i, t + i); o.scale.setScalar(0.085 * Math.sin(u * Math.PI)) }} />
-    <Merki position={[1.1, 0.95, 0]} texti="Mjaðmakambur" hlid={60} breyta={(e) => { e.style.opacity = ar.current > 21 ? '1' : '0' }} /><Merki position={[-1.2, -2.6, 0]} hlid={-40} texti="Gulur mergur" breyta={(e) => { e.style.opacity = ar.current > 19 ? '1' : '0' }} /><Merki position={[1.35, 3.0, 0.4]} hlid={40} texti="Rauður mergur" />
+    <Merki position={[1.1, 0.95, 0]} texti="Mjaðmakambur" hlid={60} flokkur="lina" breyta={(e) => { e.style.opacity = ar.current > 21 ? '1' : '0' }} /><Merki position={[-1.2, -2.6, 0]} hlid={-40} flokkur="lina" texti="Gulur mergur" breyta={(e) => { e.style.opacity = ar.current > 19 ? '1' : '0' }} /><Merki position={[1.35, 3.0, 0.4]} hlid={40} flokkur="lina" texti="Rauður mergur" />
   </group>
 }

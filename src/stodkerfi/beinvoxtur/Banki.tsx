@@ -68,10 +68,10 @@ export function Banki() {
     <mesh geometry={F.aed} material={mA} renderOrder={3} raycast={() => null} />
     <Eintok n={46} geo={F.rk} efni={mRk} f={(i, o, s) => { const x = ((slembi(i) * 12 + s * 0.75) % 12) - 6, w = slembi(i, 1) * 6.28, q = 0.27 * Math.sqrt(slembi(i, 2)); o.position.set(x, YV + 0.05 + q * Math.cos(w), -0.25 + q * Math.sin(w)); o.rotation.set(s + i, i, s * 0.7); o.scale.set(0.13, 0.05, 0.13) }} />
     <Eintok n={120} geo={F.sameind} efni={mC} f={(i, o, s) => { if (i > 60 * BA.C ** 2.2) return false; const x = ((slembi(i, 7) * 12 + s * 0.75) % 12) - 6, w = slembi(i, 8) * 6.28, q = 0.38 * Math.sqrt(slembi(i, 9)); o.position.set(x, YV + 0.05 + q * Math.cos(w), -0.25 + q * Math.sin(w)); o.scale.setScalar(0.042) }} />
-    <Merki position={[-2.6, YV + 0.5, 0]} texti="Blóð" /><Merki position={[3.4, -1.2, Z]} texti="Bein" hlid={1} /><ByggjaMerki />
+    <Merki position={[-2.6, YV + 0.5, 0]} texti="Blóð" /><Merki position={[3.4, -1.2, Z]} texti="Bein" hlid={44} flokkur="lina" /><ByggjaMerki />
   </group>
 }
-function ByggjaMerki() { const r = useRef<THREE.Group>(null); useFrame(() => { const x = BA.x - 2.2; r.current!.position.set(x, 0.25, 0.75); r.current!.userData.s = Math.abs(x) < X - 0.4 }); return <group ref={r}><Merki position={[0, 0, 0]} texti="Beinmyndunarfrumur" hlid={-1} breyta={(e) => { e.style.opacity = r.current?.userData.s ? '1' : '0' }} /></group> }
+function ByggjaMerki() { const r = useRef<THREE.Group>(null); useFrame(() => { const x = BA.x - 2.2; r.current!.position.set(x, 0.25, 0.75); r.current!.userData.s = Math.abs(x) < X - 0.4 }); return <group ref={r}><Merki position={[0, 0, 0]} texti="Beinmyndunarfrumur" hlid={-44} flokkur="lina" breyta={(e) => { e.style.opacity = r.current?.userData.s ? '1' : '0' }} /></group> }
 const forveri = (i: number, s: number): [number, number, number] => [-2.3 + i * 1.15 + 0.16 * Math.sin(s * 0.5 + i * 2), 1.45 + 0.28 * (i % 2) + 0.1 * Math.sin(s * 0.8 + i), 0.1 + 0.4 * Math.cos(i * 2.3)]
 /** RANKL á leið frá yfirborðsfrumum að forverum. OPG grípur hluta þess á miðri leið. */
 function RL(i: number, s: number): { p: [number, number, number]; s: number; gripid: number } | null {

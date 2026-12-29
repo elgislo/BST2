@@ -62,7 +62,7 @@ export function Kupa({ merki = true }: { merki?: boolean } = {}) {
   const n = (p: number[], k = 1.02) => new THREE.Vector3(p[0], p[1], p[2]).multiplyScalar(k)
   return <group ref={g} position={[0.75, -0.2, 0]} rotation={[0.42, -0.62, 0]}>
     {HLUTAR.map((h, i) => <mesh key={h} ref={i === 9 ? tU : i === 10 ? tN : undefined} geometry={G[i]} material={M[i]} raycast={() => null} frustumCulled={false} />)}
-    {merki && <><Merki position={n(MOT.framan)} texti="Fremri höfuðmót" breyta={syna((x) => x > 0.2 && x < 0.58)} /><Merki position={n(MOT.fleygV)} texti="Fremri hliðarmót" hlid={1} breyta={syna((x) => x > 0.2 && x < 0.37)} />
-    <Merki position={[0.44, 0.7, 0.1]} texti="Beinkjarni hvirfilbeins" hlid={1} breyta={syna((x) => x < 0.17)} /><Merki position={[0.3, 0.82, 0.32]} texti="Saumur" hlid={1} breyta={syna((x) => x > 0.75)} /></>}
+    {merki && <><Merki position={n(MOT.framan)} texti="Fremri höfuðmót" breyta={syna((x) => x > 0.2 && x < 0.58)} /><Merki position={n(MOT.fleygV)} texti="Fremri hliðarmót" hlid={44} flokkur="lina" breyta={syna((x) => x > 0.2 && x < 0.37)} />
+    <Merki position={[0.44, 0.7, 0.1]} texti="Beinkjarni hvirfilbeins" hlid={44} flokkur="lina" breyta={syna((x) => x < 0.17)} /><Merki position={[0.3, 0.82, 0.32]} texti="Saumur" hlid={44} flokkur="lina" breyta={syna((x) => x > 0.75)} /></>}
   </group>
 }
