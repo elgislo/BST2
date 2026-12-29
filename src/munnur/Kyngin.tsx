@@ -65,12 +65,12 @@ export default function Kyngin({ ramma }: { ramma: Rammi }) {
   const [skref, setSkref] = useState(0), [vandi, setV] = useState<Vandi>('ekkert'), s = useRef(nyStada()), g = useRef<Gangur>({ t: 0, mark: 0 }), S = SKREF[skref]
   const fara = (n: number) => { if (MARK[n] < g.current.t || n === 0) g.current.t = Math.max(0, MARK[n] - 0.7); g.current.mark = MARK[n] }
   const haetta = vandi !== 'ekkert' && skref >= (vandi === 'gomur' ? 2 : 3), m = S.m!
-  return <Leiksvid {...ramma} lykill={`${skref}${vandi}`} blad={<><p className="talning">{skref} / 5</p>
-    <h2>{haetta ? vandi === 'gomur' ? 'Maturinn fer upp í nef' : 'Maturinn fer ofan í barka' : S.h}</h2>
+  return <Leiksvid {...ramma} lykill={`${skref}${vandi}`} blad={<>{vandi === 'ekkert' && <Mal className="smatt">Matur og loft fara um sama kokið. Á innan við tveimur sekúndum þarf að loka upp í nef og niður í barka, svo bitinn eigi aðeins eina leið. <H b="Gu 763, 764" /></Mal>}<p className="talning">{skref} / 5</p>
+    <h2>{vandi === 'gomur' ? 'Hvað ef gómurinn lokast ekki?' : vandi === 'bond' ? 'Hvað ef barkinn lokast ekki?' : S.h}</h2>
     <Mal>{haetta ? vandi === 'gomur' ? <>Ef taugarnar í góminn bila lokast ekki á milli koks og nefs. Þá kemur matur og drykkur upp í nefið. <H b="Gu 799" /></> : <>Ef raddböndin lokast ekki eða barkakýlið lyftist ekki lendir matur í barkanum og jafnvel lungunum. Þetta getur gerst við lömun eða djúpa svæfingu. <H b="Gu 764, 799" /></> : S.x}</Mal>
-    <div className="takkar"><button type="button" className="adal" onClick={() => { g.current = { t: 0, mark: 7 } }}>Kyngja</button><button type="button" onClick={() => fara((skref + 1) % 6)}>{skref === 5 ? 'Byrja aftur' : 'Næsta skref'}</button></div>
-    <Takkar merki="Hvað ef" kostir={[['ekkert', 'Allt virkar'], ['gomur', 'Gómurinn lokast ekki'], ['bond', 'Barkinn lokast ekki']]} gildi={vandi} velja={(x) => { setV(x); g.current = { t: 0, mark: 7 } }} />
-    <Mal className="smatt">Ferðin um kokið tekur innan við tvær sekúndur. Hér er hægt á henni. Fjórar heilataugar bera boðin til vöðvanna: V, IX, X og XII. <H b="Gu 764" /></Mal></>}>
+    <div className="takkar">{vandi === 'ekkert' ? <button type="button" className="adal" onClick={() => fara((skref + 1) % 6)}>{skref === 5 ? 'Byrja aftur' : 'Næsta skref'}</button> : <button type="button" className="adal" onClick={() => { setV('ekkert'); setSkref(0); g.current = { t: 0, mark: 0 } }}>Til baka í skrefin</button>}<button type="button" onClick={() => { g.current = { t: 0, mark: 7 } }}>{vandi === 'ekkert' ? 'Kyngja í einu' : 'Kyngja aftur'}</button></div>
+    <div className="takkar">{([['gomur', 'Hvað ef gómurinn lokast ekki?'], ['bond', 'Hvað ef barkinn lokast ekki?']] as const).filter(([x]) => x !== vandi).map(([x, t]) => <button key={x} type="button" onClick={() => { setV(x); g.current = { t: 0, mark: 7 } }}>{t}</button>)}</div>
+    <Mal className="smatt">Hér er hægt á ferðinni. Fjórar heilataugar bera boðin til vöðvanna: V, IX, X og XII. <H b="Gu 764" /></Mal></>}>
     <Strigi horn={HORN} hlidrun={0.145} min={7} max={90} ljomi={0.2} lysing="Biti fer úr munni gegnum kok niður í vélinda"><Suspense fallback={null}>
       <Stjorn g={g} s={s} vandi={vandi} setSkref={setSkref} /><Snid s={s} />
       <Bitinn g={g} vandi={vandi} />

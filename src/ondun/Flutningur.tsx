@@ -81,7 +81,7 @@ export default function Flutningur({ ramma }: { ramma: Rammi }) {
       <Mal className="smatt">Um 0,6 mmHg geta verið banvæn. Meðferðin er hreint súrefni, sem ýtir gasinu hraðar af blóðrauðanum. Hringdu í 112 ef grunur er um eitrun. <H b="Gu 501" /></Mal></>,
   }
   const hem = syn === 'ferill' || syn === 'co'
-  return <Leiksvid {...ramma} lykill={syn + (syn === 'ferill' ? hl.join() : syn === 'co2' ? lunga : '')} blad={<><Takkar merki="Sýn" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{T[syn]}</>}>
+  return <Leiksvid {...ramma} lykill={syn + (syn === 'ferill' ? hl.join() : syn === 'co2' ? lunga : '')} blad={<><Takkar merki="Sýn" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{syn === 'ferill' && <Mal className="smatt">Súrefni leysist illa í blóði. Blóðrauðinn ber því nær allt, en hann þarf líka að sleppa því á réttum stað. Veldu stað og sjáðu hve mikið hann lætur frá sér. <H b="Gu 495, 496" /></Mal>}{T[syn]}</>}>
     <Strigi key={hem ? 'hem' : syn} horn={hem ? HHB : syn === 'vefur' ? HV : HK} hlidrun={0.13} min={3} max={34} ljomi={0.25} lysing={SYNIR.find((x) => x[0] === syn)![1]}><Suspense fallback={null}>
       {hem ? <><Elta r={pr} til={syn === 'co' ? 100 : p} hradi={3} /><Elta r={hr} til={h} hradi={3} /><Elta r={sr} til={syn === 'co' ? 0.97 : S} /><Elta r={cp} til={co} hradi={3} /><Elta r={cr} til={syn === 'co' ? coHl(co) : 0} /><group scale={1.18}><Blodraudi o2={sr} co={cr} /></group><Laust p={pr} co={cr} />{!MJO && <Merki position={[HEM[0][0] * 1.18, HEM[0][1] * 1.18, 1]} hlid={190} texti="Hem með járni" flokkur="lina" />}</>
         : syn === 'vefur' ? <Vefur vinna={vinna} /> : <Korn lunga={lunga} />}

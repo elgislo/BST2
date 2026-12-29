@@ -60,7 +60,7 @@ export default function Stjorn({ ramma }: { ramma: Rammi }) {
       <div className="maelistikur"><div><span>CO₂ í blóði</span><i><u style={{ width: `${(ss ? S.co2 : S.halda ? 0.75 : 0.5) * 100}%` }} /></i></div></div></>,
   }
   const utl = Math.min(1, Math.max(0, (fO2(o) - 1) / 3)), mid = Math.min(1, Math.max(0, (c - 38) / 25))
-  return <Leiksvid {...ramma} lykill={syn + (syn === 'prufa' ? st : '')} nidri={<Ondunarrit />} blad={<><Takkar merki="Sýn" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{T[syn]}</>}>
+  return <Leiksvid {...ramma} lykill={syn + (syn === 'prufa' ? st : '')} nidri={<Ondunarrit />} blad={<><Takkar merki="Sýn" kostir={SYNIR as unknown as [Syn, string][]} gildi={syn} velja={setSyn} />{syn === 'nemar' && <Mal className="smatt">Þú andar án þess að hugsa um það, líka í svefni. Heilastofninn mælir blóðið stöðugt og stillir öndunina svo súrefni og koltvísýringur haldist nær óbreytt. <H b="Gu 505, 507" /></Mal>}{T[syn]}</>}>
     <Strigi horn={syn === 'nemar' ? HN : ST} hlidrun={0.1} ljomi={0.3} lysing="Heilastofn, taugar og brjóstkassi sem andar"><Suspense fallback={null}><Brjost rif={syn === 'nemar' ? 0.12 : 0.34} lunga={syn === 'nemar' ? 0.35 : 0.9} taugar={syn !== 'nemar' || MJO} stofn={syn === 'nemar'} skinn />
       {syn === 'nemar' && <><Nemar utl={utl} mid={mid} />{!MJO && <><Merki position={[0.09, 6.4, -0.05]} hlid={150} texti="Efnanæmt svæði í mænukylfu" flokkur="lina" /><Merki position={[0.24, 5.82, 0.05]} hlid={150} texti="Nemar í hálsslagæðum" flokkur="lina" /><Merki position={[0.12, 4.62, 0.15]} hlid={190} texti="Nemar í ósæðarboga" flokkur="lina" /></>}</>}</Suspense></Strigi>
   </Leiksvid>

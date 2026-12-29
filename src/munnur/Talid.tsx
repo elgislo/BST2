@@ -44,7 +44,7 @@ export default function Talid({ ramma }: { ramma: Rammi }) {
   const [k, setK] = useState<Hljod>('a'), [f0, setF] = useState(130), [hljod, setHljod] = useState(false), s = useRef(nyStada()), r = useRef<Rodd | null>(null), virkt = useRef(1), O = HLJOD[k]
   useEffect(() => { if (hljod) { r.current ??= new Rodd(f0, O.f, 0.5); r.current.formantar(O.f); r.current.tidni(f0) } else { r.current?.haetta(); r.current = null } }, [hljod, k, f0])
   useEffect(() => () => r.current?.haetta(), [])
-  return <Leiksvid {...ramma} lykill={k} blad={<><Takkar merki="Hljóð" kostir={(Object.keys(HLJOD) as Hljod[]).map((x) => [x, x])} gildi={k} velja={setK} /><h2>{O.h}</h2><Mal>{O.x}</Mal>
+  return <Leiksvid {...ramma} lykill={k} blad={<><Mal className="smatt">Raddböndin búa til suð. Munnurinn, tungan og kokið móta það svo í hljóð sem aðrir skilja. Veldu hljóð og fylgstu með tungunni. <H b="Gu 474, 475" /></Mal><Takkar merki="Hljóð" kostir={(Object.keys(HLJOD) as Hljod[]).map((x) => [x, x])} gildi={k} velja={setK} /><h2>{O.h}</h2><Mal>{O.x}</Mal>
     <Rof f0={f0} f={O.f} />
     <Sledi n="Tónhæð raddbandanna" v={f0} min={85} max={320} step={1} set={setF} gildi={`${f0} á sekúndu`} />
     <div className="takkar"><button type="button" className="adal" aria-pressed={hljod} onClick={() => setHljod(!hljod)}>{hljod ? 'Slökkva á hljóðinu' : 'Heyra'}</button></div>
