@@ -78,7 +78,7 @@ export function Hringrasin({ v }: Senueigindi) {
   return <Svid y={0.3}>
     <Malheili ljos={{ djupkjarnar: [BOD, v ? 0.35 : 0.8], stuka: ['#c9a8ff', 0.25] }} stadir={{ broca: [LJOMI, v ? 0.5 : 0.9], wernicke: ['#ffb45a', 0.5] }}
       leidir={[{ k: [M.broca, [0.36, 7.25, 0.36], CAUD], litur: LJOMI, magn: v ? 0.3 : 0.7 }, { k: [CAUD, STUKA, [0.3, 7.32, 0], [0.45, 7.3, 0.25], M.broca], litur: BOD, magn: v ? 0.25 : 0.7 }]}
-      merki={[{ p: CAUD, t: 'Caudate', hlid: 150, f: v ? 'fremst' : 'daufur', sima: true }, { p: M.broca, t: 'Broca-svæði', hlid: -90 }]} />
+      merki={[{ p: CAUD, t: 'Rófukjarni', hlid: 150, f: v ? 'fremst' : 'daufur', sima: true }, { p: M.broca, t: 'Broca-svæði', hlid: -90 }]} />
     <group position={[0, -2.2, 0.6]}>
       <mesh rotation={[0, 0, Math.PI / 2]} material={simi} raycast={ekki}><capsuleGeometry args={[0.1, 7, 10, 24]} /></mesh>
       {[-2.7, -1.35, 0, 1.35, 2.7].map((x, i) => <mesh key={x} ref={(m) => { S.current[i] = m }} position={[x, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={myli} raycast={ekki}><capsuleGeometry args={[0.3, 0.5, 14, 32]} /></mesh>)}

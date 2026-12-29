@@ -30,7 +30,7 @@ export function Kassinn(e: Senueigindi) {
     m.p.emissiveIntensity = vann ? 0.55 + 0.35 * Math.sin(T.current * 14) : 0.08; if (arm.current) arm.current.rotation.x = u < 0.14 && a.lota ? Math.sin((u / 0.14) * Math.PI) * 0.9 : 0
   })
   return <Svid>
-    <Heili p={[-2.35, 1.2, 0]} s={1.75} ljos={{ djupkjarnar: ['#ffb347', a.da], ennisblad: ['#8fd0ff', a.br] }} leidir={[{ k: [[0.04, 6.7, -0.08], [0.1, 6.9, 0.08], [0.15, 7.03, 0.2]], litur: '#ffb347', magn: a.da, hradi: 0.4 }]} merki={[{ p: [0.15, 7.05, 0.15], t: 'Striatum', hlid: -70 }]} />
+    <Heili p={[-2.35, 1.2, 0]} s={1.75} ljos={{ djupkjarnar: ['#ffb347', a.da], ennisblad: ['#8fd0ff', a.br] }} leidir={[{ k: [[0.04, 6.7, -0.08], [0.1, 6.9, 0.08], [0.15, 7.03, 0.2]], litur: '#ffb347', magn: a.da, hradi: 0.4 }]} merki={[{ p: [0.15, 7.05, 0.15], t: 'Rákakjarni', hlid: -70 }]} />
     <group position={[2.15, 0.85, 0]} rotation={[0, -0.16, 0]}>
       <RoundedBox args={[3.1, 0.75, 1.3]} radius={0.16} smoothness={5} position={[0, 1.3, 0]} material={m.k} raycast={ekki} /><RoundedBox args={[3.1, 0.95, 1.5]} radius={0.16} smoothness={5} position={[0, -1.35, 0.05]} material={m.k} raycast={ekki} />
       {[-1.42, 1.42].map((x) => <RoundedBox key={x} args={[0.3, 2.2, 1.3]} radius={0.1} smoothness={4} position={[x, 0, 0]} material={m.k} raycast={ekki} />)}<RoundedBox args={[2.7, 2, 0.2]} radius={0.06} position={[0, 0, -0.55]} material={m.k} raycast={ekki} />

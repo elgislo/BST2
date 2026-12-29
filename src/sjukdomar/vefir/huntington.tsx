@@ -11,16 +11,16 @@ import { useMjukt, useVef } from '../Senur'
 import type { Senueigindi } from '../sena'
 import { Gluggi, hreint, mjoslanga } from './sameiginlegt/gluggi'
 
-/** ry: rýrnun heilans. am: styrkur rykkjanna. bh: styrkur ætlaðra hreyfinga. he: hömlun frá striatum. ag: huntingtin í kekkjum. da: hlutfall frumna sem er dáið. le: lengd CAG-kaflans. dp: dópamín. aso og gen: meðferð. */
+/** ry: rýrnun heilans. am: styrkur rykkjanna. bh: styrkur ætlaðra hreyfinga. he: hömlun frá rákakjarna. ag: huntingtin í kekkjum. da: hlutfall frumna sem er dáið. le: lengd CAG-kaflans. dp: dópamín. aso og gen: meðferð. */
 const STIG = [
-  { ry: 0, am: 0, bh: 1, he: 1, ag: 0, da: 0, le: 0.22, dp: 1, aso: 0, gen: 0, merki: 'Striatum hamlar', nar: 'Heilbrigð fruma' },
+  { ry: 0, am: 0, bh: 1, he: 1, ag: 0, da: 0, le: 0.22, dp: 1, aso: 0, gen: 0, merki: 'Rákakjarninn hamlar', nar: 'Heilbrigð fruma' },
   { ry: 0.07, am: 0, bh: 1, he: 0.95, ag: 0.12, da: 0, le: 0.45, dp: 1, aso: 0, gen: 0, merki: 'Hömlunin heldur', nar: 'Lengri CAG-kafli' },
-  { ry: 0.3, am: 0.35, bh: 0.9, he: 0.65, ag: 0.5, da: 0.25, le: 0.65, dp: 1, aso: 0, gen: 0, merki: 'Striatum byrjar að rýrna', nar: 'Kekkir í kjarnanum' },
+  { ry: 0.3, am: 0.35, bh: 0.9, he: 0.65, ag: 0.5, da: 0.25, le: 0.65, dp: 1, aso: 0, gen: 0, merki: 'Rákakjarninn byrjar að rýrna', nar: 'Kekkir í kjarnanum' },
   { ry: 0.64, am: 1, bh: 0.75, he: 0.3, ag: 0.8, da: 0.55, le: 0.85, dp: 1, aso: 0, gen: 0, merki: 'Hömlunin dofnar', nar: 'Frumur deyja' },
-  { ry: 1, am: 0.45, bh: 0.35, he: 0.08, ag: 1, da: 0.85, le: 1, dp: 1, aso: 0, gen: 0, merki: 'Caudate er þunn rönd', nar: 'Fáar frumur eftir' },
+  { ry: 1, am: 0.45, bh: 0.35, he: 0.08, ag: 1, da: 0.85, le: 1, dp: 1, aso: 0, gen: 0, merki: 'Rófukjarninn er þunn rönd', nar: 'Fáar frumur eftir' },
   { ry: 0.64, am: 0.42, bh: 0.75, he: 0.3, ag: 0.8, da: 0.55, le: 0.85, dp: 0.2, aso: 0, gen: 0, merki: 'Færri rykkir, sama rýrnun', nar: 'Minna dópamín' },
   { ry: 0.64, am: 1, bh: 0.75, he: 0.3, ag: 0.45, da: 0.55, le: 0.85, dp: 1, aso: 1, gen: 0, merki: 'Rýrnunin er enn til staðar', nar: 'Minna huntingtin' },
-  { ry: 0.64, am: 1, bh: 0.75, he: 0.3, ag: 0.45, da: 0.55, le: 0.85, dp: 1, aso: 0, gen: 1, merki: 'Veiran fer í striatum', nar: 'Minna huntingtin' },
+  { ry: 0.64, am: 1, bh: 0.75, he: 0.3, ag: 0.45, da: 0.55, le: 0.85, dp: 1, aso: 0, gen: 1, merki: 'Veiran fer í rákakjarna', nar: 'Minna huntingtin' },
   { ry: 0.64, am: 1, bh: 1.1, he: 0.3, ag: 0.8, da: 0.55, le: 0.85, dp: 1, aso: 0, gen: 0, merki: 'Sama rýrnun', nar: 'Frumurnar breytast ekki' },
 ]
 type P2 = [number, number]
@@ -82,7 +82,7 @@ const L1 = [leid([[0.76, 0.42, 0.3], [0.86, 0.12, 0.34], [1.02, -0.18, 0.28]]), 
 /** Taugafrumur í glugganum: x, y, stærð, hvenær hún deyr. Sú fyrsta lifir lengst. */
 const FR = [[0, 0.16, 1, 2], [-0.58, 0.42, 0.62, 0.7], [0.6, 0.4, 0.6, 0.35], [-0.6, -0.16, 0.58, 0.2], [0.62, -0.18, 0.62, 0.8], [0.02, 0.74, 0.52, 0.5]] as const, KEK = 9, PER = 34, NP = 170
 
-/** Heilinn skorinn þvert um djúpkjarnana, frumur úr striatum stækkaðar og mæling á hreyfingum. */
+/** Heilinn skorinn þvert um djúpkjarnana, frumur úr rákakjarna stækkaðar og mæling á hreyfingum. */
 export function Djupkjarnasneid({ s, stig }: Senueigindi) {
   const n = s === 1 && stig === 1 ? 3 : stig, a = STIG[n], sima = useThree((q) => q.size.width < q.size.height), virk = stig || s
   const RY = useMjukt(a.ry, 0.8), AM = useMjukt(a.am, 0.8), BH = useMjukt(a.bh, 0.8), HE = useMjukt(a.he, 0.8), AG = useMjukt(a.ag, 0.7), DA = useMjukt(a.da, 0.6), LE = useMjukt(a.le, 0.9), DP = useMjukt(a.dp, 0.7), AS = useMjukt(a.aso, 0.8), GE = useMjukt(a.gen, 0.8)
@@ -119,13 +119,13 @@ export function Djupkjarnasneid({ s, stig }: Senueigindi) {
       {[1, -1].map((m) => <group key={m} scale={[m, 1, 1]}><Kjarni a={HOL[0]} b={HOL[1]} haed={-0.3} A={RY} efni={M.hol} rod={1} /><Kjarni a={CAUD[0]} b={CAUD[1]} haed={0.13} A={RY} efni={str} /><Kjarni a={PUT[0]} b={PUT[1]} haed={0.13} A={RY} efni={str} /><Kjarni a={GP[0]} b={GP[1]} haed={0.09} A={RY} efni={gp} /><Kjarni a={STUKA[0]} b={STUKA[1]} haed={0.09} A={RY} efni={st} /></group>)}
       <Kjarni a={HOL3[0]} b={HOL3[1]} haed={-0.2} A={RY} efni={M.hol} rod={1} />
       <group renderOrder={3}>
-        {/* Hamlandi boð úr striatum og boð úr stúku upp í heilabörk */}
+        {/* Hamlandi boð úr rákakjarna og boð úr stúku upp í heilabörk */}
         <Agnir n={48} litur={HOML} ljos={0.45} f={(i, t, o) => { if (slembi(i, 4) > HE.current) return false; const m = i % 2 ? 1 : -1, j = (i >> 1) % 2, u = (slembi(i, 5) + t * 0.32) % 1; L1[j].getPointAt(u, o.position); if (j === 0) o.position.x += (cx() - 0.75) * (1 - u); o.position.x *= m; o.position.y += 0.05 * (slembi(i, 6) - 0.5); o.scale.setScalar(0.042 * blot(u)) }}><octahedronGeometry args={[1, 0]} /></Agnir>
         <Agnir n={80} litur={BOD} ljos={0.45} f={(i, t, o) => { if (slembi(i, 7) > 0.1 + 0.9 * Math.min(1, q.current.k * 1.5)) return false; const m = i % 2 ? 1 : -1, u = (slembi(i, 8) + t * 0.42) % 1; L2.getPointAt(u, o.position); o.position.x = m * (o.position.x + 0.12 * (slembi(i, 9) - 0.5) * u); o.position.z += 0.05; o.scale.setScalar(0.04 * blot(u)) }}><sphereGeometry args={[1, 12, 9]} /></Agnir>
         <Agnir n={56} litur="#e8ecf4" ljos={0.25} f={(i, t, o) => { if (slembi(i, 10) > GE.current) return false; const m = i % 2 ? 1 : -1, j = (i >> 1) % 2, h = slembi(i, 11) * TAU, r = Math.sqrt(slembi(i, 12)); o.position.set(m * (j ? 1.5 + 0.1 * r * Math.cos(h) : cx() + 0.06 + 0.09 * r * Math.cos(h)), (j ? 0 : 0.42) + 0.26 * r * Math.sin(h), 0.24); o.rotation.set(t * 0.5 + i, i, 0); o.scale.setScalar(0.036) }}><icosahedronGeometry args={[1, 0]} /></Agnir>
       </group>
       <Merki position={[0, 2.3, 0.2]} texti={a.merki} flokkur={virk ? 'fremst' : ''} />
-      {!sima && <><Merki position={[-lerp(0.8, 1.06, a.ry), 0.45, 0.2]} hlid={-70} texti="Caudate" flokkur="lina daufur" /><Merki position={[-1.52, 0.02, 0.2]} hlid={-36} texti="Putamen" flokkur="lina daufur" /><Merki position={[-1.1, -0.68, 0.2]} texti="Globus pallidus" flokkur="daufur" /></>}
+      {!sima && <><Merki position={[-lerp(0.8, 1.06, a.ry), 0.45, 0.2]} hlid={-70} texti="Rófukjarni" flokkur="lina daufur" /><Merki position={[-1.52, 0.02, 0.2]} hlid={-36} texti="Gráhýði" flokkur="lina daufur" /><Merki position={[-1.1, -0.68, 0.2]} texti="Bleikhnöttur" flokkur="daufur" /></>}
       <Merki position={sima ? [0, 1.02, 0.1] : [0.35, 0.62, 0.1]} hlid={sima ? 0 : 150} texti="Heilahol" flokkur={sima ? 'daufur' : 'lina daufur'} />
     </group>
     <Gluggi p={IP} k={IK} sima={sima} botn="#2a2438">

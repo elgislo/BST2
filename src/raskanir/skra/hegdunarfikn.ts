@@ -8,7 +8,7 @@ export const hegdunarfikn: Roskun = {
   hvar: {
     h: 'Fíkn án vímuefnis', x: 'Sama umbunarbraut og svarar vímuefnum svarar líka óvæntum vinningi. Smelltu á stað.', r: ['rask_heg_yfir'],
     stadir: [
-      stad('umbun', 'Óvissan kveikir', { h: 'Ber saman von og útkomu', x: 'Dópamínfrumur svara mest þegar útkoman er betri en búist var við.', r: ['rask_heg_ovissa'] }, { h: 'Næstum því telur', x: 'Þegar litlu munar svarar striatum líkt og við vinning þótt ekkert hafi unnist.', r: ['rask_heg_naest'], vissa: 'liklegt' }, undefined, 110),
+      stad('umbun', 'Óvissan kveikir', { h: 'Ber saman von og útkomu', x: 'Dópamínfrumur svara mest þegar útkoman er betri en búist var við.', r: ['rask_heg_ovissa'] }, { h: 'Næstum því telur', x: 'Þegar litlu munar svarar rákakjarninn líkt og við vinning þótt ekkert hafi unnist.', r: ['rask_heg_naest'], vissa: 'liklegt' }, undefined, 110),
       stad('eyja', 'Spennan í líkamanum', { h: 'Skynjar hjartslátt og spennu', x: 'Eyjarbörkurinn les líkamann.', b: 'Me 295' }, { h: 'Virkjast við næstum-vinning', x: 'Virknin fylgdi því hve mikið fólk langaði að spila áfram.', r: ['rask_heg_naest'], vissa: 'liklegt' }, undefined, 55),
       stad('framheili', 'Erfitt að stoppa', { h: 'Vegur líkur og tap', x: 'Framheilinn stöðvar hvatir og hugsar fram í tímann.', b: 'Me 294' }, { h: 'Nær síður að stöðva', x: 'Mat á áhættu og tapi raskast og tap verður ástæða til að halda áfram.', r: ['rask_heg_yfir'], vissa: 'liklegt' }),
     ],

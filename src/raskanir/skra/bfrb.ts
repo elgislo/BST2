@@ -8,7 +8,7 @@ export const bfrb: Roskun = {
   hvar: {
     h: 'Snyrting sem festist í vana', x: 'Hreyfingin losar spennu eða fer af stað án þess að tekið sé eftir henni. Smelltu á stað.', r: ['rask_bfr_yf', 'rask_bfr_hud'],
     stadir: [
-      stad('djupkjarnar', 'Vaninn keyrir sjálfur', { h: 'Geyma vana', x: 'Striatum sér um hreyfingar sem við gerum án þess að hugsa.', b: 'Me 302' }, { h: 'Stoppar ekki', x: 'Talið er að lykkjur vana og hömlunar vinni öðruvísi en það er lítið rannsakað.', r: ['rask_bfr_yf'], vissa: 'ovist' }),
+      stad('djupkjarnar', 'Vaninn keyrir sjálfur', { h: 'Geyma vana', x: 'Rákakjarninn sér um hreyfingar sem við gerum án þess að hugsa.', b: 'Me 302' }, { h: 'Stoppar ekki', x: 'Talið er að lykkjur vana og hömlunar vinni öðruvísi en það er lítið rannsakað.', r: ['rask_bfr_yf'], vissa: 'ovist' }),
       stad('hond', 'Leitar sjálf', { h: 'Snertir hár og húð', x: 'Allir laga hár og kroppa stundum í húð.', r: ['rask_bfr_hud'] }, { h: 'Tekur ekki eftir', x: 'Oft er hreyfingin ómeðvituð, til dæmis yfir lestri. Stundum er löngunin mjög sterk.', r: ['rask_bfr_yf'], vissa: 'stadfest' }),
       stad('andlit', 'Hár og húð', { h: 'Hárið endurnýjast', x: 'Hársekkir framleiða ný hár.', r: ['rask_bfr_yf'] }, { h: 'Skallablettir og sár', x: 'Oftast er reytt úr hársverði, augabrúnum eða augnhárum.', r: ['rask_bfr_yf'], vissa: 'stadfest' }),
       stad('magi', 'Hár getur safnast hér', { h: 'Leysir upp mat', x: 'Magasýra og ensím brjóta niður fæðu en ekki hár.', b: 'Gu 777' }, { h: 'Hárbolti í maga', x: 'Meira en fimmtungur borðar hárið. Það getur í sjaldgæfum tilvikum stíflað meltingarveginn.', r: ['rask_bfr_yf'], vissa: 'stadfest' }),

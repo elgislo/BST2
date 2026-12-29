@@ -32,7 +32,7 @@ export const malthroskaroskun: Heilkenni = {
       lykill: [['#7fe0a0', 'Frá Broca-svæði'], ['#8fa4ff', 'Um djúpkjarna og til baka']],
       kostir: [
         { n: 'Aðrir', x: 'Mýli einangrar taugasímana og boðin berast hratt um hringrásina.', b: '228; Gu 67, 68' },
-        { n: 'Með málþroskaröskun', x: 'Safngreining á 22 rannsóknum fann mun á djúpkjörnum í öllum hópum þar sem þeir voru skoðaðir. Nákvæmari myndir af 33 börnum bentu til að minna væri af mýli í caudate.', r: ['malt_safn', 'malt_myli'] },
+        { n: 'Með málþroskaröskun', x: 'Safngreining á 22 rannsóknum fann mun á djúpkjörnum í öllum hópum þar sem þeir voru skoðaðir. Nákvæmari myndir af 33 börnum bentu til að minna væri af mýli í rófukjarna.', r: ['malt_safn', 'malt_myli'] },
       ],
       smatt: 'Þykktin og hraðinn eru ýkt til skýringar. Munurinn er meðaltal og sést ekki hjá öllum.',
     },

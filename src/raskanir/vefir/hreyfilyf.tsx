@@ -28,7 +28,7 @@ const SAETI = Array.from({ length: 15 }, (_, i) => ({ x: -2.94 + i * 0.42, nyr: 
 /** Peysan felur hvar hálsinn endar. */
 const PEYSA: P2[] = [[6.6, -7.7], [7.2, -7.6], [7.4, -8.2], [8.6, -9], [11.6, -10], [13.6, -11.6], [14, -13.6], [13, -15], [0, -15.4]]
 
-/** Taugamót í striatum: dópamín, viðtakar og lyfið sem situr á þeim. */
+/** Taugamót í rákakjarna: dópamín, viðtakar og lyfið sem situr á þeim. */
 function Mot({ a, sima }: { a: (typeof STIG)[number]; sima: boolean }) {
   const DA = useMjukt(a.da, 0.9), BL = useMjukt(a.bl, 0.9), NY = useMjukt(a.ny, 0.7), FY = useMjukt(a.blada, 0.8)
   const nemi = useVef({ a: '#8fb6e8', b: '#3a5488', tid: 3, hryf: 0.02, gljai: 0.5 }), nyr = useVef({ a: '#ffb066', b: '#a85a28', tid: 3, hryf: 0.02, gljai: 0.5 }), bl = useVef({ a: '#e88ad0', b: '#7a3468', tid: 3, hryf: 0.02, gljai: 0.5 }), R = useRef<(THREE.Group | null)[]>([])
