@@ -32,7 +32,8 @@ const HOND: P3[] = [[2.32, 1.76, 0.09], [2.35, 1.56, 0.14], [2.42, 1, 0.2], [2.5
 const ARMUR: P3[] = [[0.05, 5.1, -0.42], [0.22, 5.04, -0.36], [0.7, 4.83, -0.15], [1.35, 4.56, -0.11], [1.84, 4.12, 0.13], [2.01, 3.66, -0.14], [2.2, 3.14, -0.18], [2.28, 2.45, -0.1], ...HOND.map(([x, y, z]) => [x, y, z - 0.08] as P3)]
 const SETT: P3[] = [[0, 1.1, -0.26], [0.3, 0.2, -0.75], [0.72, -0.5, -0.75], [0.86, -1.8, -0.62], [0.88, -3.4, -0.5], [0.86, -4.8, -0.42], [0.92, -6.2, -0.4], [0.96, -7.6, -0.34], [0.98, -8.5, -0.15], [1.08, -8.95, 0.5]]
 const spegill = (p: P3[]) => p.map(([x, y, z]) => [-x, y, z] as P3)
-function Vidbot({ v }: { v: string | null }) {
+/** Taugarnar niður í fingurna, sem vantar á líkamann sjálfan, og stóru taugarnar tvær þegar þær eru valdar. */
+export function Vidbot({ v }: { v: string | null }) {
   const g = useMemo(() => ({
     hond: [0, 1, 2, 3, 4].flatMap((i) => { const p = HOND.map(([x, y, z], j) => [x - 0.05 * (i - 2) * (1 + j * 0.12), y, z - 0.08 + 0.05 * (i - 2)] as P3); return [ror(p, 0.022, 40, 8), ror(spegill(p), 0.022, 40, 8)] }),
     arm: [ror(ARMUR, 0.07, 120, 12), ror(spegill(ARMUR), 0.07, 120, 12)], sett: [ror(SETT, 0.08, 140, 12), ror(spegill(SETT), 0.08, 140, 12)],

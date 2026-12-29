@@ -147,7 +147,7 @@ function sef(E: Efling): { f: Leid; e: Leid; h: P3 } | null {
 }
 export const LIT_T = { heili: '#ffb3a0', maena: '#ffe08a', heilat: '#7fe0b0', maenut: '#ffb347', driftF: '#ff5a4a', driftE: '#ffa07a', sefF: '#4aa8ff', sefE: '#9ad6ff', ens: '#c98cff' }
 export type Taugahopur = 'heili' | 'maena' | 'heilat' | 'maenut' | 'drift' | 'sef' | 'ens'
-export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja, hopur, merki = true }: { /** Ósatt þegar kaflinn setur sín eigin nöfn á líkanið. */ merki?: boolean; hud?: number; synd: Partial<Record<Taugahopur, number>>; valid: string | null; stada: 'drif' | 'sef' | null; svar: boolean; onVelja?: (n: string) => void; /** Mörg líffæri í einu, til dæmis þau sem bera sama viðtaka. */ hopur?: string[] }) {
+export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja, hopur, merki = true, litir }: { /** Aðrir litir en venjulega, til dæmis þegar tvö kerfi eru borin saman. */ litir?: Partial<Record<Taugahopur, string>>; /** Ósatt þegar kaflinn setur sín eigin nöfn á líkanið. */ merki?: boolean; hud?: number; synd: Partial<Record<Taugahopur, number>>; valid: string | null; stada: 'drif' | 'sef' | null; svar: boolean; onVelja?: (n: string) => void; /** Mörg líffæri í einu, til dæmis þau sem bera sama viðtaka. */ hopur?: string[] }) {
   const G = useMemo(() => {
     const D = Object.entries(LIFF).map(([k, e]) => ({ k, ...drift(e) })), S = Object.entries(LIFF).flatMap(([k, e]) => { const x = sef(e); return x ? [{ k, ...x }] : [] })
     const stofn: Leid[] = [1, -1].map((h) => ({ p: Array.from({ length: 24 }, (_, i) => kedja(5.6 - i * 0.2, h)), r: 0.018, f: 0 }))
@@ -174,9 +174,9 @@ export function Taugalikami({ synd, valid, stada, svar, hud = 1, onVelja, hopur,
   return (
     <group>
       <Kroppur s={s} />
-      <Taugar g={G.maena} litur={LIT_T.maena} s={synd.maena ?? (stada ? 0.55 : 0.12)} hradi={0.5} /><Taugar g={G.heilat} litur={LIT_T.heilat} s={synd.heilat ?? 0} /><Taugar g={G.maenut} litur={LIT_T.maenut} s={synd.maenut ?? 0} />
-      <Taugar g={G.stofn} litur={LIT_T.driftF} s={dD ? Math.max(0.45, dD) : 0} hradi={0} /><Taugar g={G.driftF} litur={LIT_T.driftF} s={dD} /><Taugar g={G.driftE} litur={LIT_T.driftE} s={dD} /><Taugar g={G.sefF} litur={LIT_T.sefF} s={dS} /><Taugar g={G.sefE} litur={LIT_T.sefE} s={dS} /><Taugar g={G.ens} litur={LIT_T.ens} s={synd.ens ?? 0} hradi={0.7} />
-      <Agnir n={G.hnod.length} litur="#ff8a6a" r={0.042} ljos={0.5} f={(i, _t, o) => { if (!dD) return false; o.position.set(...G.hnod[i]) }} />
+      <Taugar g={G.maena} litur={litir?.maena ?? LIT_T.maena} s={synd.maena ?? (stada ? 0.55 : 0.12)} hradi={0.5} /><Taugar g={G.heilat} litur={litir?.heilat ?? LIT_T.heilat} s={synd.heilat ?? 0} /><Taugar g={G.maenut} litur={litir?.maenut ?? LIT_T.maenut} s={synd.maenut ?? 0} />
+      <Taugar g={G.stofn} litur={litir?.drift ?? LIT_T.driftF} s={dD ? Math.max(0.45, dD) : 0} hradi={0} /><Taugar g={G.driftF} litur={litir?.drift ?? LIT_T.driftF} s={dD} /><Taugar g={G.driftE} litur={litir?.drift ?? LIT_T.driftE} s={dD} /><Taugar g={G.sefF} litur={litir?.sef ?? LIT_T.sefF} s={dS} /><Taugar g={G.sefE} litur={litir?.sef ?? LIT_T.sefE} s={dS} /><Taugar g={G.ens} litur={litir?.ens ?? LIT_T.ens} s={synd.ens ?? 0} hradi={0.7} />
+      <Agnir n={G.hnod.length} litur={litir?.drift ?? '#ff8a6a'} r={0.042} ljos={0.5} f={(i, _t, o) => { if (!dD) return false; o.position.set(...G.hnod[i]) }} />
       {par?.[0] && <Taugar key={`${valid}${stada}f`} g={par[0]} litur={stada === 'drif' ? LIT_T.driftF : LIT_T.sefF} s={1} hradi={1.4} />}{par?.[1] && <Taugar key={`${valid}${stada}e`} g={par[1]} litur={stada === 'drif' ? LIT_T.driftE : LIT_T.sefE} s={1} hradi={1.4} />}
       {hn && !(stada === 'drif' && E?.beint) && <><mesh position={hn.h}><sphereGeometry args={[0.075, 20, 14]} /><meshPhysicalMaterial color="#fff2c9" emissive="#ffc45a" emissiveIntensity={0.9} /></mesh>{merki && <Merki position={hn.h} hlid={E!.hl * 34} flokkur="lina" texti="Taugahnoð" />}</>}
       {E && <Lysa stad={E.o} litur={stada === 'drif' ? LIT_T.driftE : LIT_T.sefE} a={svar} />}

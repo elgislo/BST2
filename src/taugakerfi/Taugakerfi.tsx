@@ -5,13 +5,13 @@ import Dulkerfi from './Dulkerfi'
 import Mtk from './Mtk'
 import Profa from './Profa'
 import Sefkerfi from './Sefkerfi'
-import Skipulagid from './Skipulagid'
 import Tharmakerfi from './Tharmakerfi'
 import Utk from './Utk'
+import Yfirlit from './Yfirlit'
 import '../lifur/lifur.css'
 
 /** Taugakerfið raðast eftir kerfum og hvert þeirra fær sína kafla. Nýr flipi: ein skrá hér. */
-const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['kerfi', 'Skipulagið', Skipulagid], ['mtk', 'Miðtaugakerfið', Mtk], ['utk', 'Úttaugakerfið', Utk], ['drif', 'Drif', Drifkerfi], ['sef', 'Sef', Sefkerfi], ['dul', 'Dul', Dulkerfi], ['tharmar', 'Þarmarnir', Tharmakerfi], ['prof', 'Prófa mig', Profa]]
+const FLIPAR: [string, string, ComponentType<{ ramma: Rammi }>][] = [['kerfi', 'Yfirlit', Yfirlit], ['mtk', 'Miðtaugakerfið', Mtk], ['utk', 'Úttaugakerfið', Utk], ['drif', 'Drif', Drifkerfi], ['sef', 'Sef', Sefkerfi], ['dul', 'Dul', Dulkerfi], ['tharmar', 'Þarmarnir', Tharmakerfi], ['prof', 'Prófa mig', Profa]]
 const HAMIR = FLIPAR.map(([h, t]) => [h, t] as [string, string])
 const lesa = () => { const u = location.hash.split('/')[2]; return HAMIR.some(([h]) => h === u) ? u : FLIPAR[0][0] }
 
