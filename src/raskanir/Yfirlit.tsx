@@ -37,6 +37,10 @@ const syn0 = <T extends string>(synir: T[]) => undirslod(synir, synir[0])
 /** Sýnirnar og skrefin sem þær sýna. */
 const SYNIR = { rofid: 0, ordin: 1, vissan: 2, tankurinn: 3 } as const
 const LISTI = 'Raskanirnar'
+/** Kosturinn sem er valinn fyrst í sýninni. Í Þrjú orð er það orð kaflans, Röskun. */
+const FYRST: Partial<Record<keyof typeof SYNIR, number>> = { ordin: 1 }
+/** Þrjú orð: sjúkdómur, röskun og heilkenni. Kynning hvers kafla sýnir hana með orð kaflans valið. 0 sjúkdómur, 1 röskun, 2 heilkenni. */
+export const THRJU_ORD = { ...SKREF[1], horn: HORN }
 /** Röðin neðst á síðunni með öllum röskununum: sömu sýnir og í kynningunni, og listinn valinn. */
 export const RodListans = () => <Takkar merki="Sýn" kostir={[['rofid', SKREF[0].t], ['ordin', SKREF[1].t], ['listi', LISTI]]} gildi="listi" velja={(x) => { if (x !== 'listi') location.hash = `/raskanir/roskunin/${x}` }} />
 /** Kynningin opnast á þessu: hvað röskun er, til hvers viðbrögðin eru og hvar þau eiga sér stað. */
@@ -46,9 +50,9 @@ const HEILD = { h: 'Gagnleg viðbrögð sem fara að hamla',
   smatt: 'Veldu stað á rófinu og sjáðu hvar mörkin liggja. Skýringarmynd, dreifingin er ekki mæling á einni ákveðinni röskun.' }
 /** Eitt efni í kynningunni. Sýnirnar eru í röðinni neðst og kostirnir koma á eftir textanum, eins og í Auganu. */
 function Flipi({ synir, lysing, heild, ...R }: Aukaeigindi & { synir: (keyof typeof SYNIR)[]; lysing: string; /** Spjaldið áður en kostur er valinn, í fyrstu sýninni. */ heild?: { h: string; x: ReactNode; smatt: string } }) {
-  const [syn, setSyn] = useState(() => undirslod(synir, synir[0])), [v, setV] = useState(() => heild && syn0(synir) === synir[0] ? -1 : 0), s = SKREF[SYNIR[syn]], k = v < 0 ? undefined : s.k[Math.min(v, s.k.length - 1)]
+  const [syn, setSyn] = useState(() => undirslod(synir, synir[0])), [v, setV] = useState(() => heild && syn0(synir) === synir[0] ? -1 : FYRST[syn0(synir)] ?? 0), s = SKREF[SYNIR[syn]], k = v < 0 ? undefined : s.k[Math.min(v, s.k.length - 1)]
   return <Leiksvid {...R} lykill={`${syn}${v}`} blad={<>
-    {synir.length > 1 && <Takkar merki="Sýn" kostir={[...synir.map((n) => [n, SKREF[SYNIR[n]].t] as [string, string]), ...(heild ? [['listi', LISTI] as [string, string]] : [])]} gildi={syn} velja={(x) => { if (x === 'listi') { R.onHam('listi'); return } setSyn(x as typeof syn); setV(heild && x === synir[0] ? -1 : 0) }} />}
+    {synir.length > 1 && <Takkar merki="Sýn" kostir={[...synir.map((n) => [n, SKREF[SYNIR[n]].t] as [string, string]), ...(heild ? [['listi', LISTI] as [string, string]] : [])]} gildi={syn} velja={(x) => { if (x === 'listi') { R.onHam('listi'); return } setSyn(x as typeof syn); setV(heild && x === synir[0] ? -1 : FYRST[x as typeof syn] ?? 0) }} />}
     <div aria-live="polite">{k ? <>{k.vissa && <Vissumerki v={k.vissa} />}<h2>{k.h}</h2><Mal>{k.x} <H b={k.b} r={k.r} /></Mal></> : <><h2>{heild!.h}</h2>{heild!.x}</>}</div>
     <Takkar merki={s.t} kostir={s.k.map((x, n) => [String(n), x.n] as [string, string])} gildi={v < 0 ? null : String(v)} velja={(x) => setV(+x === v && heild && syn === synir[0] ? -1 : +x)} />
     {k && heild && syn === synir[0] && <div className="takkar"><button type="button" onClick={() => setV(-1)}>Hvað er röskun?</button></div>}
