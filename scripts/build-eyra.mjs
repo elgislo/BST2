@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: hlustin, hljóðhimnan, heyrnarbeinin, völundarhúsið og beinið í kring er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 // Hægra eyrað. Ytra eyrað er úr BodyParts3D (CC BY 4.0), mýkt og þéttara möskvanet en í frumritinu.
 // Hlust, hljóðhimna, heyrnarbein, völundarhús og beinið í kring eru eigin líkön, reiknuð úr málunum í src/eyra/snid.ts.
 // node scripts/build-eyra.mjs <mappa með isa/ og po/>  ->  likon/eyra.glb (1 eining = 10 mm). Svo: node scripts/thjappa.mjs eyra

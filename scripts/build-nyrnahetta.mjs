@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: nyrnahetta er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 // Nýrnahettan í þversniði, eigið líkan reiknað úr málunum hér að neðan. Hvert lag er sérstakur hlutur.
 // node scripts/build-nyrnahetta.mjs  ->  likon/nyrnahetta.glb
 import fs from 'node:fs'

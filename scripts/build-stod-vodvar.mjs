@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: vöðvarnir fimm sem eru smíðaðir hér er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 // Vöðvar vinstri hliðar úr BodyParts3D, eitt net á vöðva, með hnútavogum á liðina, trefjastefnu og sinum.
 // Breiði bakvöðvinn, langi kviðvöðvinn, innri skávöðvinn, þvervöðvinn og ferhyrndi lendavöðvinn eru ekki til í BodyParts3D og eru smíðaðir hér utan á beinin.
 // Notkun: node scripts/build-stod-vodvar.mjs <BodyParts3D-mappa>, svo node scripts/thjappa.mjs stod-vodvar

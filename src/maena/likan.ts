@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: mænan, taugarnar, himnurnar og húðgeirarnir er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 import * as THREE from 'three'
 import type { P3 } from '../sjukdomar/Senur'
 import GONG from './gongin.json'

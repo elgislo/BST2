@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: svitakirtill er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 // Fráseytinn svitakirtill, eigið líkan reiknað úr miðlínunni í src/utkirtlar/svitaleid.ts. Rörið er holt og opnað eftir endilöngu að framan.
 // node scripts/build-svitakirtill.mjs  ->  likon/svitakirtill.glb, síðan node scripts/thjappa.mjs svitakirtill
 import { Document, NodeIO } from '@gltf-transform/core'

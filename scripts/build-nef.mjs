@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: nefholið, nefskeljarnar, slímhúðin, skútarnir og miðsnesið er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 // Nefið: sneið í miðju, þversnið og skútarnir. Húð, bein og táragöng eru úr BodyParts3D (CC BY 4.0), mýkt og skorin.
 // Holið, nefskeljarnar, slímhúðin, skútarnir og miðsnesið eru eigin líkön, reiknuð úr málum sem voru lesin af sneiðum í gegnum höfuðkúpuna í sama safni.
 // Hnitakerfið er það sama og í hofud.glb og munnsnid.glb: x út til hliðar, y upp og z fram, í mm frá hægri hljóðhimnu.

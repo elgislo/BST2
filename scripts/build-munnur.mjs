@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: tonn, raddop og hlutirnir í munnsnid sem eru reiknaðir hér (holið, slímhúðin, gómfillan, eitlurnar) er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 // Munnur, kok og barkakýli. Húð, bein, tennur, tunga og brjósk eru úr BodyParts3D (CC BY 4.0), mýkt, skorin og einfölduð.
 // Holið, slímhúðin, gómfillan, eitlurnar og sneiðin sjálf eru eigin líkön, reiknuð úr málunum hér að neðan. tonn og raddop eru að öllu leyti eigin smíð, ekkert úr BodyParts3D. Hnitakerfið er það sama og í hofud.glb.
 // node scripts/build-munnur.mjs <mappa með isa/ og po/> [snid tennur barkakyli]  ->  likon/*.glb (1 eining = 10 mm)

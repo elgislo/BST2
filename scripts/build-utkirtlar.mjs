@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: brjost, vangakirtillinn og tyggjavöðvinn er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 // Útkirtlarnir. Bein, tunga, kjálka-, tungudals- og tárakirtill og táraleiðin eru úr BodyParts3D (CC BY 4.0), mýkt og einfölduð.
 // Vangakirtill, tyggjavöðvi og brjóstið eru eigin líkön, reiknuð úr málunum hér að neðan. Hnitakerfi höfuðsins er það sama og í hofud.glb.
 // node scripts/build-utkirtlar.mjs <mappa með isa/ og po/>  ->  likon/utkirtlar.glb og likon/brjost.glb (1 eining = 10 mm)

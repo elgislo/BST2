@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: lungnablodra, ondunarhimna og lungun og geirarnir sem eru reiknaðir hér er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 // Lungun. Berkjur og æðar eru úr BodyParts3D (CC BY 4.0), sameinaðar og einfaldaðar. Lungun sjálf eru reiknuð úr rýminu á milli rifja, þindar og hjarta í sama safni.
 // Lungnageirarnir eru reiknaðir: hver hluti blaðsins fylgir þeirri geiraberkju sem er næst.
 // Lungnablaðran og öndunarhimnan eru eigin líkön, reiknuð úr málunum hér að neðan.

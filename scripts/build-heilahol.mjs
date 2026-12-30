@@ -1,3 +1,4 @@
+// BRÁÐABIRGÐA: heilahol er reiknað í kóða og á að smíða í Blender síðar, í sömu hnitum og með sömu nöfnum.
 // Heilaholin fjögur, leiðin á milli þeirra og æðaflækjan sem gerir vökvann.
 // Hnitin eru þau sömu og í heili.glb: 1 eining = 10 cm, hægri hlið líkamans við −x, framhliðin við +z.
 // Formin eru dregin eftir legu holanna hjá Gray's og eru skýringarmynd, ekki mæling.
