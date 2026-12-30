@@ -36,13 +36,13 @@ const LYSING: Lysing[] = [
     ['Nýrun', ['nyrun'], { id: 'nyru-og-thvag', lif: ['nyru', 'thvagleidarar', 'thvagbladra'], rammi: [0.9, 3.6, 2] }],
     ['Kirtlar', ['innkirtlar', 'utkirtlar'], { id: 'kirtlarnir', lif: ['undirstuka', 'heiladingull', 'heilakongull', 'munnvatn', 'skjaldkirtill', 'hostarkirtill', 'nyrnahettur', 'bris'], rammi: [4.3, 6.2, 2] }],
     ['Æxlun', ['aexlun', 'brjostid'], { id: 'aexlunarfaeri', lif: ['eggjastokkar', 'eggjaleidarar', 'leg', 'leggong'], karl: ['sadras', 'sadblodrur', 'blodruhals', 'thvagras', 'eistu', 'lyppur'], rammi: [-0.65, 2.3, 1.7] }],
-    ['Varnir', ['sogaedar', 'varnir', 'ofnaemi'], { id: 'varnirnar', lif: ['eitlar', 'sogaedar', 'hostarkirtill', 'milta', 'beinmergur'], rammi: [2.7, 8, 3.2] }],
+    ['Ofnæmi og varnir', ['sogaedar', 'varnir', 'ofnaemi'], { id: 'varnirnar', lif: ['eitlar', 'sogaedar', 'hostarkirtill', 'milta', 'beinmergur'], rammi: [2.7, 8, 3.2] }],
   ] },
   { id: 'stodkerfi', nafn: 'Stoðkerfi', heiti: 'Stoðkerfið', x: 'Bein, liðir, vöðvar og sinar', hopar: [] },
 ]
 /** Bánkinn neðst: það sem á við um allan líkamann. Stutt nöfn svo hann komist fyrir í síma. */
 const BANKI: [string, string][][] = [
-  [['sjukdomar', 'Sjúkdómar'], ['raskanir', 'Raskanir'], ['heilkenni', 'Heilkenni']],
+  [['sjukdomar', 'Sjúkdómar'], ['ofnaemi', 'Ofnæmi'], ['raskanir', 'Raskanir'], ['heilkenni', 'Heilkenni']],
   [['lyf', 'Lyf'], ['vimuefni', 'Vímuefni'], ['kirtlar', 'Hormón'], ['ensim', 'Ensím']],
 ]
 /** Er í efstu röðinni hjá leitinni. */
@@ -79,7 +79,7 @@ export const einfalt = (x: string) => x.toLowerCase().normalize('NFD').replace(/
 export const FLOKKAR = rada()
 export const BANKINN = BANKI.map((h) => h.filter(([s]) => ALLT.has(s)).map(([slod, nafn]) => ({ slod, nafn })))
 const FLOKKUR_KAFLA = new Map(FLOKKAR.flatMap((f) => f.hopar.flatMap((h) => h.k.map((k) => [k.slod, f.id] as const))))
-/** Flokkurinn sem kafli á heima í. Kaflar í bánkanum eiga engan, nema þeir sem eru líka í flokki (Hormónin). */
+/** Flokkurinn sem kafli á heima í. Kaflar í bánkanum eiga engan, nema þeir sem eru líka í flokki (Hormónin og Ofnæmið). */
 export const flokkurKafla = (slod: string) => FLOKKUR_KAFLA.get(slod)
 /** Kafli í bánkanum neðst. Smellur á líffæri hans (undirstúku, heiladingul) opnar flokkinn sem líffærið sést í en ekki flokk kaflans. */
 export const erIBanka = (slod: string) => BANKASLODIR.has(slod)
@@ -114,6 +114,6 @@ export const hlutar = (k: Kaflaheiti) => { const u = Object.keys(LIFFAERI).filte
 /** Allir kaflar í sömu röð og á forsíðunni, fyrir skúffuna og leitina. */
 export const YFIRLIT: { nafn: string; k: Kaflaheiti[]; flokkur?: FlokkurId }[] = [
   ...FLOKKAR.map((f) => ({ nafn: f.heiti, k: f.hopar.flatMap((h) => h.k), flokkur: f.id })),
-  { nafn: 'Sjúkdómar, raskanir og heilkenni', k: BANKINN[0].map((b) => ALLT.get(b.slod)!) }, { nafn: 'Lyf, vímuefni, hormón og ensím', k: BANKINN[1].map((b) => ALLT.get(b.slod)!) },
+  { nafn: 'Sjúkdómar, ofnæmi, raskanir og heilkenni', k: BANKINN[0].map((b) => ALLT.get(b.slod)!) }, { nafn: 'Lyf, vímuefni, hormón og ensím', k: BANKINN[1].map((b) => ALLT.get(b.slod)!) },
   { nafn: 'Próf og upprifjun', k: [ALLT.get(PROF)!] },
 ]
