@@ -1,9 +1,11 @@
-import { lazy, type ComponentType } from 'react'
+import { lazy, Suspense, useState, type ComponentType, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
 import { Vissumerki } from '../components/Vissumerki'
 import type { Vissa } from '../heilkenni/gerd'
-import type { Syn, Stada } from '../sjukdomar/Syn'
+import { Takkar } from '../lifur/efni'
+import type { Aukaeigindi } from '../sjukdomar/Skrarkafli'
+import { Leiksvid, Strigi } from '../svid/Leiksvid'
 import { HORN } from './horn'
 
 const vefur = (n: 'Rofid' | 'Ordin' | 'Vissan' | 'Tankurinn') => lazy(async () => ({ default: (await import('./vefir/yfirlit'))[n] as ComponentType<{ v: number }> }))
@@ -30,9 +32,27 @@ const SKREF: { t: string; S: ComponentType<{ v: number }>; k: Kostur[]; smatt?: 
     { n: 'Lækkar aftur', h: 'Hægt er að lækka í tanknum', x: 'Svefn, stuðningur og meðferð lækka álagið þótt erfðirnar séu þær sömu. Ein röskun eykur líkur á annarri og því er oft hugað að fleiru en einu í einu.', r: ['rask_yf_como'] },
   ] },
 ]
-export const yfirlit = { n: 'Hvað er röskun?', skref: SKREF.map((s) => s.t), syn: ({ i, stig, breyta }: Omit<Stada, 's'>): Syn => {
-  const s = SKREF[i], v = Math.min(stig, s.k.length - 1), k = s.k[v]
-  return { horn: HORN, sena: <s.S key={s.t} v={v} />, blad: <>
-    <div className="valkostir i-rod">{s.k.map((x, n) => <button key={x.n} type="button" aria-pressed={n === v} onClick={() => breyta({ stig: n })}>{x.n}</button>)}</div>
-    <div aria-live="polite">{k.vissa && <Vissumerki v={k.vissa} />}<h2>{k.h}</h2><Mal>{k.x} <H b={k.b} r={k.r} /></Mal></div>{s.smatt && <Mal className="smatt">{s.smatt}</Mal>}</> }
-} }
+/** Kynningin opnast á þessu: hvað röskun er, til hvers viðbrögðin eru og hvar þau eiga sér stað. */
+const HEILD = { h: 'Gagnleg viðbrögð sem fara að hamla',
+  x: <><Mal>Ótti, sorg og vani hjálpa okkur dags daglega. Þegar slík einkenni valda verulegri vanlíðan eða skerða nám, vinnu eða tengsl er talað um röskun. <H b="Me 560, 603" r={['rask_yf_def']} /></Mal>
+    <Mal>Einkennin eiga upptök í heilanum, en hvað gerist þar er enn að miklu leyti óljóst. Engin blóðprufa eða mynd sker úr, svo röskun er greind út frá einkennunum. <H b="Me 120, 641" /></Mal></>,
+  smatt: 'Veldu stað á rófinu og sjáðu hvar mörkin liggja. Skýringarmynd, dreifingin er ekki mæling á einni ákveðinni röskun.' }
+/** Eitt efni í kynningunni. Sýnirnar eru í röðinni neðst og kostirnir koma á eftir textanum, eins og í Auganu. */
+function Flipi({ synir, lysing, heild, ...R }: Aukaeigindi & { synir: number[]; lysing: string; /** Spjaldið áður en kostur er valinn, í fyrstu sýninni. */ heild?: { h: string; x: ReactNode; smatt: string } }) {
+  const [syn, setSyn] = useState(synir[0]), [v, setV] = useState(heild ? -1 : 0), s = SKREF[syn], k = v < 0 ? undefined : s.k[Math.min(v, s.k.length - 1)]
+  return <Leiksvid {...R} lykill={`${syn}${v}`} blad={<>
+    {synir.length > 1 && <Takkar merki="Sýn" kostir={synir.map((n) => [String(n), SKREF[n].t] as [string, string])} gildi={String(syn)} velja={(x) => { setSyn(+x); setV(heild && +x === synir[0] ? -1 : 0) }} />}
+    <div aria-live="polite">{k ? <>{k.vissa && <Vissumerki v={k.vissa} />}<h2>{k.h}</h2><Mal>{k.x} <H b={k.b} r={k.r} /></Mal></> : <><h2>{heild!.h}</h2>{heild!.x}</>}</div>
+    <Takkar merki={s.t} kostir={s.k.map((x, n) => [String(n), x.n] as [string, string])} gildi={v < 0 ? null : String(v)} velja={(x) => setV(+x === v && heild && syn === synir[0] ? -1 : +x)} />
+    {k && heild && syn === synir[0] && <div className="takkar"><button type="button" onClick={() => setV(-1)}>Hvað er röskun?</button></div>}
+    {k ? s.smatt && <Mal className="smatt">{s.smatt}</Mal> : <Mal className="smatt">{heild!.smatt}</Mal>}</>}>
+    <Strigi horn={HORN} hlidrun={0.1} ljomi={0.35} lysing={`${lysing}: ${s.t.toLowerCase()}${k ? `, ${k.n.toLowerCase()}` : ''}`}><Suspense fallback={null}><s.S key={s.t} v={Math.max(v, 0)} /></Suspense></Strigi>
+    <p className="heimildarlina">Fræðsla, ekki greining.</p>
+  </Leiksvid>
+}
+/** Flipar fremst í kaflanum, á undan listanum. Fyrsti flipinn er kynningin. */
+export const KYNNING = [
+  { id: 'roskunin', n: 'Röskunin', Sida: (R: Aukaeigindi) => <Flipi {...R} synir={[0, 1]} lysing="Hvað er röskun" heild={HEILD} /> },
+  { id: 'orsakir', n: 'Margt kemur saman', Sida: (R: Aukaeigindi) => <Flipi {...R} synir={[3]} lysing="Hvers vegna verður röskun" /> },
+  { id: 'vissan', n: 'Vissumerkin', Sida: (R: Aukaeigindi) => <Flipi {...R} synir={[2]} lysing="Hve víst er það sem við vitum" /> },
+]
