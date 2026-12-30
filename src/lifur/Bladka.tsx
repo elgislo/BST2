@@ -8,6 +8,7 @@ import { useMjukt, useNet, useTimi, useVef, type P3 } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { Leiksvid, mjuk, slembi, Strigi, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
+import { lifrarvefur, type Lifrarvefur } from './lifrarvefur'
 import { Aed, LITIR, MJO, ror, Sledi, smellur, Takkar, undirslod, type Rammi } from './efni'
 
 type Syn = 'bladka' | 'frumur' | 'gestir' | 'bruni'
@@ -17,23 +18,6 @@ const lerp = THREE.MathUtils.lerp
 const RH = 5, AP = RH * Math.cos(Math.PI / 6), LOG = MJO ? 3 : 5, TR = RH * 1.09, HORNIN: P3[] = Array.from({ length: 6 }, (_, i) => { const w = (i * Math.PI) / 3; return [Math.cos(w) * TR, Math.sin(w) * TR, 0] })
 const NORM = Array.from({ length: 6 }, (_, i) => { const w = Math.PI / 6 + (i * Math.PI) / 3; return [Math.cos(w), Math.sin(w)] })
 const adBrun = (x: number, y: number) => AP - Math.max(...NORM.map(([a, b]) => a * x + b * y))
-interface Reitur { x: number; y: number; z: number; w: number; r: number; lag: number; d: number }
-/** Lifrarfrumur í geislóttum plötum. Plöturnar kvíslast út á við svo bilið á milli þeirra haldist svipað. */
-const REITIR: Reitur[] = (() => {
-  const u: Reitur[] = []
-  for (let lag = 0; lag < LOG; lag++) for (let r = 0.86; r < RH; r += 0.355) {
-    const n = r < 1.85 ? 18 : r < 3.6 ? 36 : 72
-    for (let i = 0; i < n; i++) {
-      const w = ((i + 0.5) / n) * 2 * Math.PI + 0.05 * Math.sin(r * 3 + i) + lag * 0.02, x = Math.cos(w) * r, y = Math.sin(w) * r, d = adBrun(x, y)
-      if (d < 0.18 || HORNIN.some((h) => Math.hypot(h[0] - x, h[1] - y) < 0.82)) continue
-      u.push({ x, y, z: (lag - (LOG - 1) / 2) * 0.46, w: ((w % 6.2832) + 6.2832) % 6.2832, r, lag, d: d / AP })
-    }
-  }
-  return u
-})()
-/** Svæði 1, 2 eða 3. d er 0 við portæðargreinarnar og 1 við miðbláæðina. */
-const svaedi = (d: number) => (d < 0.34 ? 1 : d < 0.64 ? 2 : 3)
-const SLIT = ['', '#ff6a5c', '#f2b45c', '#5c86e6']
 type Efni = 'surefni' | 'afengi' | 'para' | 'allyl'
 const BRUNI: Record<Efni, { n: string; s: 1 | 3; x: string; b: string }> = {
   surefni: { n: 'Súrefnisskortur', s: 3, x: 'Frumurnar næst miðbláæðinni fá blóðið síðast, þegar mest af súrefninu er búið. Þær deyja fyrst þegar hjartað bilar eða blóðrásin hrynur.', b: 'Ro 633; Go 328' },
@@ -41,24 +25,18 @@ const BRUNI: Record<Efni, { n: string; s: 1 | 3; x: string; b: string }> = {
   para: { n: 'Parasetamól í ofskammti', s: 3, x: 'Hér er mest af CYP2E1, sem býr til skaðlega milliefnið NAPQI, og minna af glútaþíoni til að gera það óvirkt.', b: 'Go 328, 330, 473' },
   allyl: { n: 'Allýlalkóhól', s: 1, x: 'Þetta iðnaðarefni skemmir frumur með súrefnisstakeindum. Skaðinn verður því þar sem súrefnið er mest, næst portæðargreinunum.', b: 'Go 328, 330' },
 }
-const veg = (k: number): THREE.Vector3[] => { const h = HORNIN[k % 6], g = HORNIN[(k + 1) % 6], u = 0.12 + 0.76 * slembi(k, 1), a = new THREE.Vector3(lerp(h[0], g[0], u) * 0.985, lerp(h[1], g[1], u) * 0.985, 0); return [new THREE.Vector3(h[0], h[1], 0), a, a.clone().multiplyScalar(0.12)] }
+/** Blóðið rennur frá horni eftir brúninni og svo inn eftir einum af 12 aðalsínusunum, þar sem engin plata er. */
+const veg = (k: number): THREE.Vector3[] => { const j = k % 12, w = (j / 12) * 2 * Math.PI, s = Math.floor(w / (Math.PI / 3) + 1e-6) % 6, h = HORNIN[s], n = NORM[s], rr = (AP / (Math.cos(w) * n[0] + Math.sin(w) * n[1])) * 0.985, a = new THREE.Vector3(Math.cos(w) * rr, Math.sin(w) * rr, 0); return [new THREE.Vector3(h[0], h[1], 0), a, a.clone().multiplyScalar(0.12)] }
 const VEGIR = Array.from({ length: 48 }, (_, k) => veg(k))
 function Bladkan({ syn, svoth, sneid, efni, blod, gall }: { syn: Syn; svoth: 'bladka' | 'blodbera'; sneid: number; efni: Efni | null; blod: boolean; gall: boolean }) {
-  const F = useNet('lifrarfrumur'), T = useTimi(efni), c = useMemo(() => ({ a: new THREE.Color(), heil: new THREE.Color('#b0503e'), heil2: new THREE.Color('#8c3a30'), dautt: new THREE.Color('#2a1a24'), s: SLIT.map((x) => new THREE.Color(x || '#000')), r: new THREE.Color('#e0302c'), b: new THREE.Color('#4a3fa0') }), []), syna = useMjukt(svoth === 'blodbera' ? 1 : 0, 3), B = efni ? BRUNI[efni] : null
-  const G = useMemo(() => { const z = LOG * 0.34; return {
-    cv: ror([[0, 0, -z - 0.7], [0, 0, 0], [0, 0, z + 0.25]], 0.55, 30, 32),
-    pv: HORNIN.map(([x, y]) => ror([[x * 1.02, y * 1.02, -z - 0.7], [x * 1.02, y * 1.02, z + 0.3]], 0.33, 16, 22)), sa: HORNIN.map(([x, y], i) => { const w = (i * Math.PI) / 3 + 1.9; return ror([[x + Math.cos(w) * 0.52, y + Math.sin(w) * 0.52, -z - 0.7], [x + Math.cos(w) * 0.52, y + Math.sin(w) * 0.52, z + 0.4]], 0.13, 16, 14) }),
-    ga: HORNIN.map(([x, y], i) => { const w = (i * Math.PI) / 3 - 1.9; return ror([[x + Math.cos(w) * 0.54, y + Math.sin(w) * 0.54, -z - 0.7], [x + Math.cos(w) * 0.54, y + Math.sin(w) * 0.54, z + 0.35]], 0.17, 16, 14) }),
-    br: HORNIN.map((h, i) => { const g = HORNIN[(i + 1) % 6]; return ror([[h[0], h[1], 0], [lerp(h[0], g[0], 0.5), lerp(h[1], g[1], 0.5), 0.05], [g[0], g[1], 0]], 0.09, 30, 10) }),
-  } }, [])
-  // Fleygur opnast framan á blöðkunni, í tröppum svo sjáist niður í lögin.
-  const falid = (q: Reitur) => { const w = Math.abs(((q.w - 4.9 + 9.4248) % 6.2832) - 3.1416); return sneid > 0.01 && w < sneid * 1.35 - (LOG - 1 - q.lag) * 0.13 }
-  const skadi = (q: Reitur) => { if (!B || syn !== 'bruni') return 0; const u = B.s === 3 ? 1 - q.d : q.d; return mjuk(u - 0.12, u + 0.12, Math.min(0.42, (T.current - 0.5) * 0.12)) }
+  const LB = useNet('lifrarbledill'), LV = useMemo(lifrarvefur, []), T = useTimi(efni), c = useMemo(() => ({ r: new THREE.Color('#e0302c'), b: new THREE.Color('#4a3fa0') }), []), syna = useMjukt(svoth === 'blodbera' ? 1 : 0, 3), B = efni ? BRUNI[efni] : null
+  // Fleygurinn, svæðin og skaðinn eru reiknuð í efninu sjálfu (lifrarvefur.ts).
+  const sn = useMjukt(sneid, 3), sk = useMjukt(0, 1)
+  useFrame(() => { const u = LV.userData.u as Lifrarvefur; u.lSn.value = sn.current; u.lSy.value = syna.current; u.lSs.value = B?.s === 1 ? 0 : 1; sk.current = B && syn === 'bruni' ? Math.min(0.42, Math.max(0, (T.current - 0.5) * 0.12)) : 0; u.lSk.value = sk.current })
   return <group rotation={[-0.55, 0.16, 0.06]}>
-    <Agnir n={REITIR.length} litur="#fff" lita={(i, o) => { const q = REITIR[i]; o.copy(c.heil).lerp(c.heil2, slembi(i, 2)); if (syna.current > 0.02) { const s = svoth === 'blodbera' ? svaedi(q.d) : 0; if (s) o.lerp(c.s[s], 0.72 * syna.current) } const k = skadi(q); if (k) o.lerp(c.dautt, k * 0.92) }}
-      f={(i, _t, o) => { const q = REITIR[i]; if (falid(q)) return false; const k = skadi(q); o.position.set(q.x, q.y, q.z); o.rotation.set(0, 0, q.w); o.scale.set(0.168, 0.135 + 0.012 * q.r, 0.2).multiplyScalar((1 - 0.32 * k) * (0.94 + 0.1 * slembi(i, 4))) }}><primitive object={F.hepatsma} attach="geometry" /></Agnir>
-    <Aed geo={G.cv} litur={LITIR.blaaed} dokk="#22407a" puls={0.6} />
-    {HORNIN.map((_, i) => <group key={i}><Aed geo={G.pv[i]} litur={LITIR.port} puls={0.5} /><Aed geo={G.sa[i]} litur={LITIR.slag} puls={0.7} /><Aed geo={G.ga[i]} litur={LITIR.gall} puls={0.5} att={-1} /><Aed geo={G.br[i]} litur={LITIR.port} puls={0.5} birta={0.85} /></group>)}
+    <mesh geometry={LB.plotur} material={LV} raycast={() => null} />
+    <Aed geo={LB.midblaaed} litur="#1f3a73" dokk="#0f1c3c" ljos="#33508c" puls={0.6} />
+    <Aed geo={LB.port} litur="#332c78" dokk="#19153f" ljos="#4a429a" puls={0.5} /><Aed geo={LB.slag} litur="#7c1a1e" dokk="#420a0d" ljos="#a02a2e" puls={0.7} /><Aed geo={LB.gall} litur="#4c6418" dokk="#26340a" ljos="#68862a" puls={0.5} att={-1} /><Aed geo={LB.grein} litur="#332c78" dokk="#19153f" ljos="#4a429a" puls={0.5} birta={0.85} />
     {/* Blóðið rennur inn eftir sínusunum og dökknar á leiðinni. */}
     <Agnir n={blod ? 190 : 0} key={`b${blod}`} litur="#fff" lita={(i, o) => { o.copy(c.r).lerp(c.b, mjuk(0.35, 0.95, (slembi(i, 0) + TI.t * 0.075) % 1)) }} f={(i, t, o) => { TI.t = t; const u = (slembi(i, 0) + t * 0.075) % 1, [h, a, m] = VEGIR[i % 48], z = (slembi(i, 3) - 0.35) * LOG * 0.42; if (u < 0.28) o.position.lerpVectors(h, a, u / 0.28); else o.position.lerpVectors(a, m, (u - 0.28) / 0.72); o.position.z = z; o.rotation.set(t + i, i, 0); o.scale.setScalar(0.3 * Math.min(1, u * 14, (1 - u) * 14)) }}><primitive object={KORN} attach="geometry" /></Agnir>
     <Agnir n={gall ? 110 : 0} key={`g${gall}`} litur="#b4e045" r={0.062} ljos={0.75} f={(i, t, o) => { const u = (slembi(i, 6) + t * 0.05) % 1, k = (i * 5) % 48, [h, a, m] = VEGIR[k]; if (u < 0.75) o.position.lerpVectors(m, a, 0.2 + (u / 0.75) * 0.8); else o.position.lerpVectors(a, h, (u - 0.75) / 0.25); o.position.z = LOG * 0.23 + 0.12; o.scale.setScalar(Math.min(1, u * 10, (1 - u) * 10)) }} />

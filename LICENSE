@@ -27,7 +27,7 @@ the licence texts apply.
    Covers the study text, questions and study notes, also where they sit inside
    code files, the images in public/myndir, and these models:
      aexlun, blodfrumur, blodrur, lungnablodra, ondunarhimna, eitill, fruma, hud, kirtlar, kona, kven, nyra, nyrnahetta,
-     raddop, sjuk, taug, tonn, lifrarfrumur, vefjakubbar (nema hjartavöðvinn / except the heart muscle),
+     raddop, sjuk, taug, tonn, lifrarfrumur, lifrarbledill, vefjakubbar (nema hjartavöðvinn / except the heart muscle),
      ofnaemi (nema próteinin / except the proteins),
      brjost, heilahol, saga-folk, saga-hjalp, svitakirtill
    Mænan, taugarnar, himnurnar og húðgeirarnir í src/maena eru reiknuð í kóða.
