@@ -15,10 +15,12 @@ import { HEILK, HEILKENNI } from './skra'
 
 const HORN: Horn = { fra: [1, 0.8, 14], a: [0.45, 0, 0] }, SPURNINGAR = HEILKENNI.flatMap((s) => s.spurn), TOMT: Record<string, number> = {}
 /** Flipar kynningarinnar og skrefið í skra/yfirlit.ts sem hver sýnir. yfirlit er kynningin sjálf. */
-const FLIPAR: Record<string, [string, number]> = { yfirlit: ['Heilkennið', 0], ekki: ['Ekki sjúkdómar', 1], vissa: ['Hve víst er það?', 2] }
-/** #/heilkenni er kynningin (#/heilkenni/yfirlit/ordin opnar Þrjú orð), #/heilkenni/listi öll heilkennin, #/heilkenni/ekki og /vissa hinir flipar kynningarinnar, #/heilkenni/<id> eitt heilkenni og #/heilkenni/prof. null: ekki í þessum kafla. */
+const FLIPAR: Record<string, [string, number]> = { yfirlit: ['Heilkennið', 0] }
+/** Sýnir kynningarinnar í röðinni neðst og skrefið í skra/yfirlit.ts sem hver sýnir. ordin er Þrjú orð. */
+const SYNIR = { heilar: 0, ordin: -1, ekki: 1, vissa: 2 } as const
+/** #/heilkenni er kynningin (#/heilkenni/yfirlit/ordin opnar Þrjú orð), #/heilkenni/listi öll heilkennin, #/heilkenni/yfirlit/ekki og /vissa hinar sýnirnar, #/heilkenni/<id> eitt heilkenni og #/heilkenni/prof. null: ekki í þessum kafla. */
 const lesaSlod = () => { const [k, id = ''] = location.hash.replace(/^#\/?/, '').split('/'); return k !== 'heilkenni' ? null : id === 'prof' || id === 'listi' || Object.hasOwn(FLIPAR, id) || Object.hasOwn(HEILK, id) ? id : 'yfirlit' }
-type Syn = 'heilar' | 'ordin'
+type Syn = keyof typeof SYNIR
 /** Taugaþroskaraskanirnar eru sér í listanum, eins og kynningin flokkar þær. */
 const LISTI = 'Heilkennin', TAUGATHROSKI = ['adhd', 'einhverfa', 'hreyfithroskaroskun', 'lesroskun', 'malthroskaroskun', 'stam', 'talnablinda', 'tourette']
 const HILLUR = HEILKENNI.filter((x) => x.id !== 'yfirlit').map(({ id, n, lina, litur, leit }) => ({ id, n, lina, litur, leit, flokkur: TAUGATHROSKI.includes(id) ? 'taug' : 'heilk' }))
@@ -26,10 +28,10 @@ const FLOKKAR = [['taug', 'Taugaþroskaraskanir'], ['heilk', 'Heilkenni']] as co
 /** Hve vel er þetta staðfest? Fjöldi fylltra punkta segir það sama og liturinn. */
 export const Vissumerki = ({ v }: { v: Vissa }) => <p className={`vissa ${v}`}><span aria-hidden="true">{[0, 1, 2].map((i) => <i key={i} className={i < VISSA[v].k ? 'fullt' : ''} />)}</span>{VISSA[v].n}</p>
 const BREYTT = 'Hvað breyttist?'
-const syn0 = (): Syn => undirslod(['heilar', 'ordin'] as const, 'heilar')
+const syn0 = (): Syn => undirslod(Object.keys(SYNIR) as Syn[], 'heilar')
 
 export default function Heilkenni({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState(() => lesaSlod() ?? 'yfirlit'), [syn, setSyn] = useState<Syn>(() => undirslod(['heilar', 'ordin'] as const, 'heilar')), [i, setI] = useState(0), [v, setV] = useState(() => syn0() === 'ordin' ? 2 : 0), [l, setL] = useState<number[]>([]), [st, setSt] = useState<string | null>(null), [nu, setNu] = useState(false), nuna = useRef(lesaSlod() ?? 'yfirlit')
+  const [ham, setHam] = useState(() => lesaSlod() ?? 'yfirlit'), [syn, setSyn] = useState<Syn>(syn0), [i, setI] = useState(0), [v, setV] = useState(() => syn0() === 'ordin' ? 2 : 0), [l, setL] = useState<number[]>([]), [st, setSt] = useState<string | null>(null), [nu, setNu] = useState(false), nuna = useRef(lesaSlod() ?? 'yfirlit')
   const fara = (n: number) => { setI(n); setV(0); setL([]); setSt(null); setNu(false) }
   const byrja = (id: string) => { nuna.current = id; setHam(id); fara(0); if (id === 'yfirlit') { const x = syn0(); setSyn(x); if (x === 'ordin') setV(2) } }
   const velSyn = (x: string) => { if (x === 'listi') { opna('listi'); return } if (ham !== 'yfirlit') { location.hash = `/heilkenni/yfirlit/${x}`; return } setSyn(x as Syn); fara(0); if (x === 'ordin') setV(2) }
@@ -41,7 +43,7 @@ export default function Heilkenni({ heim }: { heim: () => void }) {
   useEffect(() => forhlada(ham), [ham])
   const iSkra = ham === 'listi', F = FLIPAR[ham], iKynningu = ham === 'yfirlit' || iSkra, ord = ham === 'yfirlit' && syn === 'ordin'
   /** Í flipum kynningarinnar er eitt skref og engin keðja. */
-  const s = F || iSkra ? HEILK.yfirlit : HEILK[ham], SK: (Skref | null)[] = F ? [s.skref[F[1]]] : iSkra ? [] : s ? [...s.skref, ...(s.breytt?.length ? [null] : [])] : [], q = SK[i], heiti = (n: number) => SK[n]?.t ?? BREYTT
+  const s = F || iSkra ? HEILK.yfirlit : HEILK[ham], SK: (Skref | null)[] = F ? [s.skref[ham === 'yfirlit' && SYNIR[syn] >= 0 ? SYNIR[syn] : F[1]]] : iSkra ? [] : s ? [...s.skref, ...(s.breytt?.length ? [null] : [])] : [], q = SK[i], heiti = (n: number) => SK[n]?.t ?? BREYTT
   const val = (K: { n: string }[], nr: number, velja: (n: number) => void) => <div className="valkostir i-rod">{K.map((x, n) => <button key={x.n} type="button" aria-pressed={n === nr} onClick={() => velja(n)}>{x.n}</button>)}</div>
   let blad: ReactNode, sena: ReactNode, horn = q?.horn ?? HORN
   if (!s) { blad = <Prof spurningar={SPURNINGAR} />; sena = <Heilar v={1} l={[]} p={TOMT} /> }
@@ -71,14 +73,14 @@ export default function Heilkenni({ heim }: { heim: () => void }) {
       {q.lykill && <ul className="lykill i-rod">{q.lykill.map(([c, n]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul>}
       {q.hlekkir && <p className="smatt">{q.hlekkir.map(([til, n], j) => <span key={til}>{j > 0 && ' · '}<a href={til}>{n}</a></span>)}</p>}{q.smatt && <Mal className="smatt">{q.smatt}</Mal>}</>
   }
-  if (iKynningu) blad = <>{blad}<Takkar merki="Sýn" kostir={[['heilar', s.skref[0].t], ['ordin', THRJU_ORD.t], ['listi', LISTI]]} gildi={iSkra ? 'listi' : syn} velja={velSyn} /></>
+  if (iKynningu) blad = <>{blad}<Takkar merki="Sýn" kostir={[...(Object.keys(SYNIR) as Syn[]).map((x): [string, string] => [x, x === 'ordin' ? THRJU_ORD.t : s.skref[SYNIR[x]].t]), ['listi', LISTI]]} gildi={iSkra ? 'listi' : syn} velja={velSyn} /></>
   else if (s && !F) blad = <>{blad}<div className="takkar afram">{i > 0 && <button type="button" onClick={() => fara(i - 1)}>Til baka</button>}{iSkra ? null : i < SK.length - 1 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {heiti(i + 1)}</button> : <button type="button" className="adal" onClick={() => opna('listi')}>Velja næsta</button>}</div></>
   return (
     <Leiksvid titill="Heilkenni" heim={heim} ham={iSkra ? 'yfirlit' : ham} hamir={[...Object.entries(FLIPAR).map(([id, [n]]): [string, string] => [id, n]), ...(s && s.id !== 'yfirlit' ? [[s.id, s.n] as [string, string]] : []), ['prof', 'Prófa mig']]} onHam={opna} lykill={`${ham}${syn}${i}${v}${st}${nu}`} blad={blad}
       nidri={s && s.id !== 'yfirlit' && <ol className="leidarkort">{SK.map((_, n) => <li key={n} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{heiti(n)}</button></li>)}</ol>}>
       <Strigi horn={horn} hlidrun={0.1} ljomi={0.35} lysing={ord ? `Þrívíddarmynd: ${THRJU_ORD.t.toLowerCase()}` : s && q !== undefined ? `Þrívíddarmynd: ${s.n}, ${heiti(i).toLowerCase()}` : s ? `Þrívíddarmynd: ${s.n}` : 'Þrívíddarmynd af mörgum heilum'}><Suspense fallback={null}>{sena}</Suspense></Strigi>
       <p className="heimildarlina">Fræðsla, ekki greining.</p>
-      {iSkra && <Skapur titill={LISTI} listi={HILLUR} flokkar={FLOKKAR} nu={nuna.current} velja={opna} forhlada={forhlada} />}
+      {iSkra && <Skapur titill={LISTI} listi={HILLUR} flokkar={FLOKKAR} nu={nuna.current} velja={opna} forhlada={forhlada} efst={<button type="button" onClick={() => opna('prof')}>Prófa mig</button>} />}
     </Leiksvid>
   )
 }

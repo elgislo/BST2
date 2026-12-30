@@ -42,7 +42,8 @@ const FYRST: Partial<Record<keyof typeof SYNIR, number>> = { ordin: 1 }
 /** Þrjú orð: sjúkdómur, röskun og heilkenni. Kynning hvers kafla sýnir hana með orð kaflans valið. 0 sjúkdómur, 1 röskun, 2 heilkenni. */
 export const THRJU_ORD = { ...SKREF[1], horn: HORN }
 /** Röðin neðst á síðunni með öllum röskununum: sömu sýnir og í kynningunni, og listinn valinn. */
-export const RodListans = () => <Takkar merki="Sýn" kostir={[['rofid', SKREF[0].t], ['ordin', SKREF[1].t], ['listi', LISTI]]} gildi="listi" velja={(x) => { if (x !== 'listi') location.hash = `/raskanir/roskunin/${x}` }} />
+const ROD = ['rofid', 'ordin', 'tankurinn', 'vissan'] as const
+export const RodListans = () => <Takkar merki="Sýn" kostir={[...ROD.map((n) => [n, SKREF[SYNIR[n]].t] as [string, string]), ['listi', LISTI]]} gildi="listi" velja={(x) => { if (x !== 'listi') location.hash = `/raskanir/roskunin/${x}` }} />
 /** Kynningin opnast á þessu: hvað röskun er, til hvers viðbrögðin eru og hvar þau eiga sér stað. */
 const HEILD = { h: 'Gagnleg viðbrögð sem fara að hamla',
   x: <><Mal>Ótti, sorg og vani hjálpa okkur dags daglega. Þegar slík einkenni valda verulegri vanlíðan eða skerða nám, vinnu eða tengsl er talað um röskun. <H b="Me 560, 603" r={['rask_yf_def']} /></Mal>
@@ -61,9 +62,7 @@ function Flipi({ synir, lysing, heild, ...R }: Aukaeigindi & { synir: (keyof typ
     <p className="heimildarlina">Fræðsla, ekki greining.</p>
   </Leiksvid>
 }
-/** Flipar fremst í kaflanum, á undan listanum. Fyrsti flipinn er kynningin. */
+/** Kynningin fremst í kaflanum. Allar sýnir hennar og listinn eru í röðinni neðst. */
 export const KYNNING = [
-  { id: 'roskunin', n: 'Röskunin', Sida: (R: Aukaeigindi) => <Flipi {...R} synir={['rofid', 'ordin']} lysing="Hvað er röskun" heild={HEILD} /> },
-  { id: 'orsakir', n: 'Margt kemur saman', Sida: (R: Aukaeigindi) => <Flipi {...R} synir={['tankurinn']} lysing="Hvers vegna verður röskun" /> },
-  { id: 'vissan', n: 'Vissumerkin', Sida: (R: Aukaeigindi) => <Flipi {...R} synir={['vissan']} lysing="Hve víst er það sem við vitum" /> },
+  { id: 'roskunin', n: 'Röskunin', Sida: (R: Aukaeigindi) => <Flipi {...R} synir={[...ROD]} lysing="Hvað er röskun" heild={HEILD} /> },
 ]
