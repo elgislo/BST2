@@ -2,7 +2,7 @@ import { ALLIR_KAFLAR } from '../heim/kaflar'
 import { heimaKafla, heitiStadar } from '../forsida/skipan'
 
 /** Staður sem notandinn stökk frá, svo til baka skili honum þangað aftur. */
-interface Upphaf { hash: string; heiti: string; /** Síðan sem var opin, fyrir kafla sem hafa hana ekki í slóðinni. */ ham?: string; /** Byrjun slóðarinnar sem stokkið var á. Fari notandinn þaðan sjálfur gleymist staðurinn. */ til: string }
+interface Upphaf { hash: string; heiti: string; /** Síðan sem var opin, fyrir kafla sem hafa hana ekki í slóðinni. */ ham?: string; /** Byrjun slóðarinnar sem stokkið var á. Fari notandinn þaðan sjálfur gleymist staðurinn. */ til: string; /** Opnað beint af forsíðunni. Gildir á öllum síðum kaflans þar til yfirlit hans er opnað. */ forsida?: true }
 const STAFLI: Upphaf[] = []
 let endurkoma: Upphaf | null = null
 /** Staðurinn á forsíðunni sem kaflinn var opnaður úr, t.d. liffaeri/meltingarfaeri. */
@@ -27,9 +27,9 @@ addEventListener('hashchange', (e) => {
   else if (!k && fra[0] !== 'heimildir') forstadur = fra.join('/')
   if (!kafli(nu[0])) STAFLI.length = 0
   else if (k && fra[0] !== nu[0]) { const { heiti, ham } = stadur(); STAFLI.push({ hash: `#/${fra.join('/')}`, heiti: heiti ?? k.nafn, ham, til: nu[0] }) }
-  // Síða sem var opnuð beint af forsíðunni, t.d. nýrnahettan úr Kirtlum, skilar beint þangað en ekki á yfirlit kaflans.
-  else if (!k && forstadur !== null && nu[1]) STAFLI.push({ hash: `#/${forstadur}`, heiti: heitiStadar(forstadur), til: nu.slice(0, 2).join('/') })
-  else while (STAFLI.length && !passar(STAFLI.at(-1)!)) STAFLI.pop()
+  // Síða sem var opnuð beint af forsíðunni, t.d. nýrnahettan úr Kirtlum, skilar beint þangað en ekki á yfirlit kaflans, líka eftir að skipt er um síðu.
+  else if (!k && forstadur !== null && nu[1]) STAFLI.push({ hash: `#/${forstadur}`, heiti: heitiStadar(forstadur), til: nu[0], forsida: true })
+  else while (STAFLI.length && (!passar(STAFLI.at(-1)!) || (STAFLI.at(-1)!.forsida && !nu[1]))) STAFLI.pop()
 })
 /** Síðan sem var opin þegar farið var úr kaflanum, ef notandinn er að koma þangað aftur. */
 export const komidAftur = (slod: string) => (endurkoma && hlutar(endurkoma.hash)[0] === slod ? endurkoma.ham : undefined)

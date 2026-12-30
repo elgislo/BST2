@@ -84,7 +84,8 @@ const buid = new Set<string>()
 export const forsaekjaStod = () => saekja('stod-heim')
 export const forsaekjaHeila = () => { saekja('heilamaena'); saekja('hofud') }
 /** Byrjar að sækja kafla um leið og músin fer yfir hann eða fingur snertir hann. */
-export function forsaekja(slod: string) {
+export function forsaekja(sida: string) {
+  const slod = sida.split('/')[0]
   if (buid.has(slod) || !SAEKJA[slod]) return
   buid.add(slod); SAEKJA[slod]().catch(() => buid.delete(slod)); LIKON[slod]?.forEach(saekja)
 }

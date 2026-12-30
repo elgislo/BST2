@@ -13,6 +13,7 @@ export const SIDUR: Sida[] = [
   { nafn: 'Svitakirtlarnir', slod: 'utkirtlar/svitinn', lif: [], x: 'Hvað kemur svitanum af stað og hvernig hann kælir', leit: 'svitakirtlar svitakirtill sviti svitna svitalykt eccrine apocrine' },
   { nafn: 'Tennurnar', slod: 'munnur/tennur', lif: ['tennur'], x: 'Tennurnar, glerungurinn og tannáta', leit: 'tönn tennur' },
   { nafn: 'Tungan', slod: 'munnur/bragd', lif: ['tunga'], x: 'Bragðlaukarnir og brögðin fimm', leit: 'tunga bragð' },
+  { nafn: 'Lyktin', slod: 'nef/lyktin', lif: [], x: 'Lyktarslímhúðin og hvernig lykt verður að boði', leit: 'lykt lyktarskyn lyktarfruma ilmur' },
   { nafn: 'Vélindað', slod: 'munnur/kyngin', lif: ['velinda'], x: 'Bitinn fer úr koki niður í vélinda', leit: 'vélinda kynging' },
   { nafn: 'Barkakýlið', slod: 'rodd/barkakyli', lif: ['barkakyli'], x: 'Brjóskin, vöðvarnir og lokið', leit: 'barkakýli' },
   { nafn: 'Raddböndin', slod: 'rodd/roddin', lif: [], x: 'Láttu þau titra og heyrðu tóninn', leit: 'raddbönd' },

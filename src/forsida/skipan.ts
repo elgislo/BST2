@@ -8,7 +8,8 @@ import { KAFLAR, SLOD_LIFFAERIS, SLOD_SVAEDIS, STODKAFLAR, type Kaflaheiti } fro
  * - Kafli í Líffærum sem þarf ekki eigin mynd, eins og Húðin: hópur með einum kafla og engu Kerfi. Hann opnast beint úr listanum.
  * - Stoðkerfið raðast sjálft eftir STODKAFLAR.
  * - Nýtt líffæri í Kroppur.tsx: ein lína í SLOD_LIFFAERIS í kaflar.ts.
- * - Líffæri úr öðru líkani, eins og lungun: ein lína í AUKA hér fyrir neðan. */
+ * - Líffæri úr öðru líkani, eins og lungun: ein lína í AUKA hér fyrir neðan.
+ * - Efni sem er líka leitað að í öðrum flokki, eins og lyktin í Nefinu: ein lína í DYR og slóðin í hópinn. */
 export type FlokkurId = 'grunnurinn' | 'frumur' | 'taugakerfi' | 'liffaeri' | 'stodkerfi'
 /** Lokaður flokkur í listanum. Þegar hann er opinn sýnir líkaminn aðeins líffæri hans og myndavélin fer þangað. */
 export interface Kerfi { id: string; /** Líffærin: nöfn úr Kroppur eða LIFFAERI, sjá Kerfamynd.tsx. */ lif: string[]; /** Karl eða kona, þegar líffærin eru ekki þau sömu. */ karl?: string[]; aedar?: boolean; /** Miðja, hæð og breidd þess sem á að sjást, í hnitum líkansins. Tómt sýnir allan líkamann. */ rammi?: [number, number, number] }
@@ -23,8 +24,8 @@ const LYSING: Lysing[] = [
   { id: 'taugakerfi', nafn: 'Heilinn', heiti: 'Heilinn, taugar og hormón', x: 'Stjórnstöðin: heili, taugar, hormón og skynfæri', hopar: [
     ['Heilinn', ['heilinn']],
     ['Taugarnar', ['heili', 'taugar', 'maena'], undefined, 'taugarnar'],
-    ['Hormónin', ['kirtlar']],
-    ['Skynfæri', ['auga', 'eyra', 'snertiskyn'], undefined, 'skynfaeri'],
+    ['Hormónin', ['kirtlar', 'innkirtlar/liffaerin/hals', 'innkirtlar/nyrnahettan'], { id: 'hormonin', lif: [] }],
+    ['Skynfæri', ['auga', 'eyra', 'snertiskyn', 'nef/lyktin', 'munnur/bragd'], undefined, 'skynfaeri'],
   ] },
   { id: 'liffaeri', nafn: 'Líffæri', heiti: 'Líffærin', x: 'Húð, fita, hjarta, lungu, melting, nýru, kirtlar og varnir', hopar: [
     ['Húðin', ['hudin']],
@@ -45,6 +46,14 @@ const BANKI: [string, string][][] = [
   [['sjukdomar', 'Sjúkdómar'], ['ofnaemi', 'Ofnæmi'], ['raskanir', 'Raskanir'], ['heilkenni', 'Heilkenni']],
   [['lyf', 'Lyf'], ['vimuefni', 'Vímuefni'], ['kirtlar', 'Hormón'], ['ensim', 'Ensím']],
 ]
+/** Dyr: síða inni í kafla sem á heima í öðrum flokki. Kaflinn sjálfur er á sínum stað og til baka skilar í flokkinn sem dyrnar voru í. */
+const DYR: Kaflaheiti[] = [
+  { slod: 'nef/lyktin', nafn: 'Lyktin', x: 'Láttu sameind úr loftinu verða að boði sem heilinn skilur', hluti: [] },
+  { slod: 'munnur/bragd', nafn: 'Bragðið', x: 'Skoðaðu bragðlaukana og sjáðu hvernig tungan greinir brögðin fimm', hluti: [] },
+  { slod: 'innkirtlar/liffaerin/hals', nafn: 'Skjaldkirtillinn', x: 'Sjáðu kirtilinn á hálsinum og hvernig hormónin hans verða til', hluti: [] },
+  { slod: 'innkirtlar/nyrnahettan', nafn: 'Nýrnahetturnar', x: 'Skerðu þær í lög og finndu kortisól, aldósterón og adrenalín', hluti: [] },
+]
+const erDyr = (k: Kaflaheiti) => DYR.includes(k)
 /** Er í efstu röðinni hjá leitinni. */
 export const PROF = 'upprifjun'
 
@@ -56,7 +65,7 @@ export const AUKA: Auka[] = [
 
 export interface Hopur { /** Aftasti hluti slóðarinnar, t.d. #/liffaeri/meltingarfaeri. Tómt ef hópurinn lokast ekki. */ id?: string; /** Sér síða fyrir hópinn, t.d. #/taugarnar eða #/skynfaeri, sem opnast beint í stað fellilista. */ sida?: string; nafn: string; k: Kaflaheiti[]; kerfi?: Kerfi }
 export interface Flokkur { id: FlokkurId; nafn: string; heiti: string; x: string; hopar: Hopur[]; fjoldi: number }
-const ALLT = new Map(KAFLAR.flatMap((h) => h.k).map((k) => [k.slod, k])), BANKASLODIR = new Set(BANKI.flat().map(([s]) => s)), SER = new Set([PROF, ...BANKASLODIR])
+const ALLT = new Map([...KAFLAR.flatMap((h) => h.k), ...DYR].map((k) => [k.slod, k])), BANKASLODIR = new Set(BANKI.flat().map(([s]) => s)), SER = new Set([PROF, ...BANKASLODIR])
 
 /** Raðar köflum í flokka. Enginn kafli getur týnst. */
 function rada(): Flokkur[] {
@@ -111,9 +120,9 @@ export const kafliFyrir = (n: string): string | undefined => LIFFAERI[n] ?? SLOD
 /** Það sem lýsist upp á líkamanum þegar bent er á kafla. */
 export const hlutar = (k: Kaflaheiti) => { const u = Object.keys(LIFFAERI).filter((n) => LIFFAERI[n] === k.slod); return u.length ? u : k.hluti }
 
-/** Allir kaflar í sömu röð og á forsíðunni, fyrir skúffuna og leitina. */
+/** Allir kaflar í sömu röð og á forsíðunni, fyrir skúffuna og leitina. Dyrnar eru ekki með, síðurnar sem þær opna eru í SIDUR. */
 export const YFIRLIT: { nafn: string; k: Kaflaheiti[]; flokkur?: FlokkurId }[] = [
-  ...FLOKKAR.map((f) => ({ nafn: f.heiti, k: f.hopar.flatMap((h) => h.k), flokkur: f.id })),
+  ...FLOKKAR.map((f) => ({ nafn: f.heiti, k: f.hopar.flatMap((h) => h.k).filter((k) => !erDyr(k)), flokkur: f.id })),
   { nafn: 'Sjúkdómar, ofnæmi, raskanir og heilkenni', k: BANKINN[0].map((b) => ALLT.get(b.slod)!) }, { nafn: 'Lyf, vímuefni, hormón og ensím', k: BANKINN[1].map((b) => ALLT.get(b.slod)!) },
   { nafn: 'Próf og upprifjun', k: [ALLT.get(PROF)!] },
 ]

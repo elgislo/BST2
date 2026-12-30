@@ -12,6 +12,9 @@ import '../svid/kaflaforsida.css'
 const HORN_TAUGAR: Horn = { fra: [0, 0.4, 42], a: [0, -0.8, 0] }
 const HORN_SKYN: Horn = { fra: [22, 2.2, 42], a: [0, 0.4, 0.4] }
 
+/** Síðan sem var farin úr með listann opinn í síma, svo hann sé enn opinn þegar notandinn kemur til baka. */
+let opinSida = ''
+
 function HopSida({ slod, lysing, heim, horn, min, max, ljomi, sena }: {
   slod: 'taugarnar' | 'skynfaeri'
   lysing: string
@@ -24,7 +27,7 @@ function HopSida({ slod, lysing, heim, horn, min, max, ljomi, sena }: {
 }) {
   const [inn, setInn] = useState(false)
   const [bent, setBent] = useState<string | undefined>()
-  const [opin, setOpin] = useState(false)
+  const [opin, setOpin] = useState(() => opinSida === slod)
   const rot = useRef<HTMLDivElement>(null)
   const ny = useNytt()
   const gogn = hopurSidu(slod)
@@ -40,7 +43,7 @@ function HopSida({ slod, lysing, heim, horn, min, max, ljomi, sena }: {
     return () => { clearTimeout(id); removeEventListener('keydown', f) }
   }, [heim])
 
-  const opna = (s: string) => { forsaekja(s); location.hash = `/${s}` }
+  const opna = (s: string) => { opinSida = opin ? slod : ''; forsaekja(s); location.hash = `/${s}` }
 
   const listi = (
     <ol className="k-sidur t-kaflar">
@@ -113,7 +116,7 @@ export function SkynfaeriSida({ heim }: { heim: () => void }) {
   return (
     <HopSida
       slod="skynfaeri"
-      lysing="Skynfærin breyta ljósi, hljóði og snertingu í taugaboð sem heilinn túlkar. Veldu skynfæri til að skoða."
+      lysing="Skynfærin breyta ljósi, hljóði, snertingu, lykt og bragði í taugaboð sem heilinn túlkar."
       heim={heim}
       horn={HORN_SKYN}
       min={14}

@@ -30,10 +30,14 @@ const VIRKT_KAFLI: Record<string, Hluti[]> = {
   auga: ['skyn'],
   eyra: ['skyn', 'heilastofn'],
   snertiskyn: ['maenutaugar', 'taugahnod', 'maena'],
+  // Heiladingullinn stýrir báðum kirtlunum.
+  'innkirtlar/liffaerin/hals': ['heiladingull'],
+  'innkirtlar/nyrnahettan': ['heiladingull'],
 }
 const VIRKT_HOPUR: Record<string, Hluti[]> = {
   taugarnar: ['heilastofn', 'maena', 'maenutaugar', 'taugahnod'],
   skynfaeri: ['skyn'],
+  hormonin: ['heiladingull'],
 }
 
 const GLSL = /* glsl */ `
@@ -183,17 +187,21 @@ export function TaugarSena({ bent, ljost = false, topp, nedst, opna }: { ljost?:
   )
 }
 
-/* ---------- Skynfæri: höfuðið (hofud.glb) með augum, eyrum og snertiskyni ---------- */
+/* ---------- Skynfæri: höfuðið (hofud.glb) með augum, eyrum, snertiskyni, nefi og munni ---------- */
 const SKYN_NOFN: [string, [number, number, number], string][] = [
   ['Augað', [-3.1, 1.05, 7.6], 'auga'],
   ['Eyrað', [7.8, 0.2, 0.2], 'eyra'],
-  ['Snertiskynið', [-5.1, -2.5, 6.2], 'snertiskyn'],
+  ['Snertiskynið', [3.2, 5.6, 8.9], 'snertiskyn'],
+  ['Lyktin', [0, -2, 12.4], 'nef/lyktin'],
+  ['Bragðið', [0, -5.6, 10.6], 'munnur/bragd'],
 ]
+/** Nefið og munnurinn eru hluti af húðinni í líkaninu. Smellur nálægt þeim opnar lyktina og bragðið. */
+const A_HUD: [string, THREE.Vector3, number][] = [['nef/lyktin', new THREE.Vector3(0, -1.6, 11.4), 1.9], ['munnur/bragd', new THREE.Vector3(0, -5.6, 10.4), 1.9]]
 
 export function SkynSena({ bent, topp, nedst, opna }: { bent?: string; topp: number; nedst: number; opna: (slod: string) => void }) {
   const { scene } = useLikanskra('./models/hofud.glb')
   const g = useRef<THREE.Group>(null), [ro] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const [yfir, setYfir] = useState<'auga' | 'eyra' | 'snertiskyn' | null>(null)
+  const [yfir, setYfir] = useState<string | null>(null)
 
   const net = useMemo(() => {
     const m: Record<string, THREE.BufferGeometry> = {}
@@ -206,7 +214,7 @@ export function SkynSena({ bent, topp, nedst, opna }: { bent?: string; topp: num
   const lokEfni = useMemo(() => vefjaefni({ a: '#b48270', b: '#9c6c5c', tid: 0.12, hryf: 0, gljai: 0.08 }), [])
   useEffect(() => () => { hudEfni.dispose(); eyraEfni.dispose(); lokEfni.dispose(); document.body.style.cursor = '' }, [hudEfni, eyraEfni, lokEfni])
 
-  const virkt = yfir ?? (bent === 'auga' || bent === 'eyra' || bent === 'snertiskyn' ? bent : null)
+  const virkt = yfir ?? bent ?? null
 
   useFrame(({ clock }, dt) => {
     if (g.current && !ro) g.current.rotation.y = 0.18 * Math.sin(clock.elapsedTime * 0.26)
@@ -217,7 +225,8 @@ export function SkynSena({ bent, topp, nedst, opna }: { bent?: string; topp: num
   })
 
   const listi = useMemo(() => SKYN_NOFN.map(([texti, p, s]) => ({ id: s, texti, p, bent: s === virkt })), [virkt])
-  const smell = (id: 'auga' | 'eyra' | 'snertiskyn') => ({
+  const hud = (e: ThreeEvent<MouseEvent>) => { const p = g.current!.worldToLocal(e.point.clone()); return A_HUD.find(([, m, r]) => p.distanceTo(m) < r)?.[0] ?? 'snertiskyn' }
+  const smell = (id: 'auga' | 'eyra') => ({
     onClick: (e: ThreeEvent<MouseEvent>) => { if (e.delta > 6) return; e.stopPropagation(); opna(id) },
     onPointerOver: (e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); setYfir(id); document.body.style.cursor = 'pointer' },
     onPointerOut: () => { setYfir((x) => (x === id ? null : x)); document.body.style.cursor = '' },
@@ -225,7 +234,10 @@ export function SkynSena({ bent, topp, nedst, opna }: { bent?: string; topp: num
 
   return (
     <group ref={g}>
-      {net.hud && <mesh geometry={net.hud} material={hudEfni} {...smell('snertiskyn')} />}
+      {net.hud && <mesh geometry={net.hud} material={hudEfni}
+        onClick={(e) => { if (e.delta > 6) return; e.stopPropagation(); opna(hud(e)) }}
+        onPointerMove={(e) => { e.stopPropagation(); setYfir(hud(e)); document.body.style.cursor = 'pointer' }}
+        onPointerOut={() => { setYfir((x) => (x === 'auga' || x === 'eyra' ? x : null)); document.body.style.cursor = '' }} />}
       {net.eyru && <mesh geometry={net.eyru} material={eyraEfni} {...smell('eyra')} />}
       {/* Lokuð augnlok í sama stíl og höfuðstyttan — engin óeðlileg augnkúlulíkön */}
       {[-3.1, 3.1].map((x) => (
