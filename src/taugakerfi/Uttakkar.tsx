@@ -19,20 +19,22 @@ export function naesti(x: number, y: number, tol: number): { id: Id; u: number }
 }
 
 export function Takkar({ G, skaer, setSkaer, virkt }: { G: RefObject<Leikur>; skaer: boolean; setSkaer: (f: boolean) => void; virkt: boolean }) {
-  const e = useRef<Partial<Record<Id, HTMLButtonElement | null>>>({}), skaerRef = useRef(skaer), merkt = useRef(new Map<number | string, Id>()), byrjad = useRef(new Map<number, number>())
+  const e = useRef<Partial<Record<Id, HTMLButtonElement | null>>>({}), skaerRef = useRef(skaer), merkt = useRef(new Map<number | string, Id>()), byrjad = useRef(new Map<number, number>()), sidast = useRef('')
   skaerRef.current = skaer
-  /** Mús heldur aðeins einu í einu. Í verkum með tveimur strengjum helst smelltur strengur því uppi þar til smellt er aftur á hann. */
-  const tveir = (L: Leikur) => L.fasi === 'spil' && L.tafir <= 0 && !skaerRef.current && verk(L).rett.length > 1
+  /** Stuttur smellur heldur strengnum uppi þar til smellt er aftur á hann. Sé honum haldið lengur sleppur hann með fingrinum.
+   *  Þegar verk tekst helst staðan, svo hægt sé að skoða hana. */
+  const helst = (L: Leikur, id: Id, stutt: boolean) => !skaerRef.current && (stutt || (L.fasi === 'spil' && L.buid && verk(L).rett.includes(id)))
   const losa = (lykill: string) => { const id = merkt.current.get(lykill); if (!id) return; merkt.current.delete(lykill); halda(G.current, id, -1); if (![...merkt.current.values()].includes(id)) e.current[id]?.classList.remove('nidri') }
   const nidur = (id: Id, pid: number, bendill = false) => {
     const L = G.current; if (HR.stopp) return
     if (skaerRef.current) { const k = nr(id); if (L.klippt[k]) tengja(L, id); else { klippa(L, id, 0.5); skilabod(L, id) } return }
     if (merkt.current.has(pid)) return
-    if (bendill) { if (merkt.current.has('f' + id)) { losa('f' + id); return } byrjad.current.set(pid, L.i) }
+    if (merkt.current.has('f' + id)) { losa('f' + id); return }
+    if (bendill) byrjad.current.set(pid, performance.now())
     merkt.current.set(pid, id); halda(L, id, 1); e.current[id]?.classList.add('nidri')
   }
   const upp = (pid: number) => { const id = merkt.current.get(pid); if (!id) return; merkt.current.delete(pid)
-    const L = G.current, i = byrjad.current.get(pid); byrjad.current.delete(pid); if (i === L.i && tveir(L)) { merkt.current.set('f' + id, id); return }
+    const L = G.current, t0 = byrjad.current.get(pid); byrjad.current.delete(pid); if (helst(L, id, t0 !== undefined && performance.now() - t0 < 400)) { merkt.current.set('f' + id, id); return }
     halda(L, id, -1); if (![...merkt.current.values()].includes(id)) e.current[id]?.classList.remove('nidri') }
   useEffect(() => {
     const lykla = new Set<string>(), L = G.current
@@ -63,7 +65,8 @@ export function Takkar({ G, skaer, setSkaer, virkt }: { G: RefObject<Leikur>; sk
     let id = 0
     const f = () => {
       id = requestAnimationFrame(f); const L = G.current
-      if (!tveir(L)) for (const k of [...merkt.current.keys()]) if (typeof k === 'string') losa(k)
+      const umf = `${L.fasi}|${L.umf}|${skaerRef.current}`
+      if (umf !== sidast.current) { sidast.current = umf; for (const k of [...merkt.current.keys()]) if (typeof k === 'string') losa(k) }
       STRENGIR.forEach((s, i) => { const b = e.current[s.id]; if (!b) return; b.style.setProperty('--e', Math.max(0, Math.min(1, L.a[i])).toFixed(3)); b.classList.toggle('kalla', L.kall.includes(s.id) && !L.klippt[i]); b.classList.toggle('klippt', L.klippt[i]) })
     }
     f(); return () => cancelAnimationFrame(id)

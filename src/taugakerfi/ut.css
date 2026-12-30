@@ -1,3 +1,4 @@
+.leiksvid .ut-verkin { gap: 6px; } .leiksvid .ut-verkin button { padding: 7px 12px; font-size: 14px; }
 /* Út: strengjabrúðan. Takkarnir eru perlur á strengjum. --e er hve mikið er togað og --c er litur taugarinnar. */
 .ut .svidsmynd::after { background: linear-gradient(90deg, rgba(10,6,18,.82) 0, rgba(10,6,18,.55) 24%, transparent 42%), linear-gradient(0deg, rgba(10,6,18,.68) 0, transparent 24%); }
 .ut .blad { pointer-events: none; } .ut .blad :is(button, a, .meginmal, .smatt, .ordhlekkur, .ut-yfirlit, .bilimagn, .maelar) { pointer-events: auto; }

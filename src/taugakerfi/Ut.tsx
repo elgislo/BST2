@@ -38,7 +38,7 @@ function Simaspjald({ tomt, children }: { tomt: boolean; children: ReactNode }) 
 /** Verkefnið, framvindan og tíminn efst. */
 function Hud({ G }: { G: React.RefObject<Leikur> }) {
   const t = useRef<HTMLSpanElement>(null), p = useRef<HTMLSpanElement>(null)
-  useEffect(() => { let id = 0; const f = () => { id = requestAnimationFrame(f); const L = G.current; if (t.current) t.current.textContent = `${sek(L.t)} s`; if (p.current) p.current.style.setProperty('--p', String(L.p)) }; f(); return () => cancelAnimationFrame(id) }, [G])
+  useEffect(() => { let id = 0; const f = () => { id = requestAnimationFrame(f); const L = G.current; if (t.current) t.current.textContent = `${sek(L.tVerk)} s`; if (p.current) p.current.style.setProperty('--p', String(L.p)) }; f(); return () => cancelAnimationFrame(id) }, [G])
   const L = G.current, V = verk(L)
   return <div className="ut-hud" aria-live="polite">
     <div className="ut-punktar" role="img" aria-label={`Verkefni ${L.i + 1} af ${VERK.length}`}>{VERK.map((v, i) => <i key={v.id} className={i < L.i || L.lokid[i] != null ? 'lokid' : i === L.i ? 'nu' : ''} />)}<span ref={t}>0,0 s</span></div>
@@ -52,7 +52,7 @@ export default function Ut({ ramma }: { ramma: Rammi }) {
   const [, ra] = useState(0), [skaer, setSkaer] = useState(false), ny = useNytt(), sig = useRef('')
   useEffect(() => {
     const L = G.current, m = matchMedia('(prefers-reduced-motion: reduce)'), f = () => { L.roleg = m.matches }; f(); m.addEventListener('change', f)
-    const id = setInterval(() => { const s = `${L.fasi}|${L.i}|${L.klippt.join()}|${L.ath}|${L.tafir > 0}|${L.lokid.length}`; if (s !== sig.current) { sig.current = s; ra((n) => n + 1) } }, 90)
+    const id = setInterval(() => { const s = `${L.fasi}|${L.i}|${L.klippt.join()}|${L.ath}|${L.buid}|${L.umf}`; if (s !== sig.current) { sig.current = s; ra((n) => n + 1) } }, 90)
     return () => { clearInterval(id); m.removeEventListener('change', f) }
   }, [])
   const hefja = useCallback(() => { byrja(G.current); ra((n) => n + 1) }, [])
@@ -68,7 +68,7 @@ export default function Ut({ ramma }: { ramma: Rammi }) {
     <div className="takkar"><button type="button" className="adal ut-byrja" onClick={hefja}>Byrja</button></div>
     {!ny && <Mal className="smatt">Þú getur líka haldið niðri tölunum 1 til 7.</Mal>}</div>
     : fasi === 'spil' ? null
-    : <div className="ut-lok"><p className="talning">{`${VERK.length} verkefni á ${sek(L.t)} sekúndum`}</p><h2>Þú hélst í alla þræði</h2>
+    : <div className="ut-lok"><p className="talning">{`${VERK.length} verkefni`}</p><h2>Þú hélst í alla þræði</h2>
       <Mal>Í hverri taug eru símar margra hreyfitaugafrumna. Hver þeirra nær frá mænunni alla leið út í vöðvann og losar þar asetýlkólín. Hún sendir vöðvanum aðeins boð um að dragast saman. Hann slaknar þegar boðin hætta. <H b="Gr 34; Gu 83, 85" /></Mal>
       <ul className="ut-yfirlit">{STRENGIR.map((s) => <li key={s.id} style={{ '--c': s.litur } as React.CSSProperties}><b>{s.n}</b> {s.hreyfir.charAt(0).toLowerCase() + s.hreyfir.slice(1)}</li>)}</ul>
       <div className="takkar"><button type="button" className="adal" onClick={hefja}>Aftur</button><button type="button" onClick={() => setSkaer(true)}>Skærin</button></div>

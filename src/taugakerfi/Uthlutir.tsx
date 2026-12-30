@@ -25,7 +25,7 @@ const efni = {
   gull: new THREE.MeshStandardMaterial({ color: '#f0b93a', metalness: 0.8, roughness: 0.28, emissive: '#6a4300', emissiveIntensity: 0.35 }),
   tre: new THREE.MeshStandardMaterial({ color: '#8a5a34', roughness: 0.7 }), stal: new THREE.MeshStandardMaterial({ color: '#98a0b2', metalness: 0.75, roughness: 0.32 }),
   hvitt: new THREE.MeshStandardMaterial({ color: '#f4efe6', roughness: 0.4 }), postur: new THREE.MeshStandardMaterial({ color: '#f4f0ea', roughness: 0.35 }),
-  bolli: new THREE.MeshStandardMaterial({ color: '#f1e9dc', roughness: 0.35, side: THREE.DoubleSide }), kaffi: new THREE.MeshStandardMaterial({ color: '#4a2a14', roughness: 0.25 }),
+  bolli: new THREE.MeshStandardMaterial({ color: '#4f8792', roughness: 0.45, side: THREE.DoubleSide }), kaffi: new THREE.MeshStandardMaterial({ color: '#4a2a14', roughness: 0.25 }),
   epli: new THREE.MeshStandardMaterial({ color: '#d9322b', roughness: 0.4 }), lauf: new THREE.MeshStandardMaterial({ color: '#4fa14a', roughness: 0.6 }), brum: new THREE.MeshStandardMaterial({ color: '#6b4a2b', roughness: 0.8 }),
   gul: new THREE.MeshStandardMaterial({ color: '#ffd23a', roughness: 0.35 }), appels: new THREE.MeshStandardMaterial({ color: '#ff8a1e', roughness: 0.4 }), svart: new THREE.MeshStandardMaterial({ color: '#15101a', roughness: 0.3 }),
   stjarna: new THREE.MeshStandardMaterial({ color: '#ffd85a', emissive: '#ffb41e', emissiveIntensity: 0.9, metalness: 0.3, roughness: 0.3 }),
@@ -80,21 +80,22 @@ function Bjalla({ G }: { G: RefObject<Leikur> }) {
 
 // ---- 2. Bollinn
 function Bolli({ G }: { G: RefObject<Leikur> }) {
-  const mark = useMemo(() => stadur({ vodvahud: 1, geisla: 1 }, 7, [2.62, -2.55, 1.85]), []), bolli = useRef<THREE.Group>(null), kaffi = useRef<THREE.Mesh>(null), hringur = useRef<THREE.Mesh>(null), dropar = useRef<{ p: THREE.Vector3; v: THREE.Vector3; l: number }[]>([])
+  const mark = useMemo(() => stadur({ vodvahud: 1, geisla: 1 }, 7, [2.62, -2.65, 1.85]), []), bolli = useRef<THREE.Group>(null), kaffi = useRef<THREE.Mesh>(null), hringur = useRef<THREE.Mesh>(null), sopi = useRef(0), dropar = useRef<{ p: THREE.Vector3; v: THREE.Vector3; l: number }[]>([])
   const dr = useRef<THREE.InstancedMesh>(null), o = useMemo(() => new THREE.Object3D(), []), v1 = useMemo(() => new THREE.Vector3(), [])
   useAtburd((a) => { if (a === 'verk') spraut(mark, '#8dffa0', 22) })
   useFrame((st, dt) => {
     dt = Math.min(dt, 0.05); const L = G.current, b = bolli.current; if (!b) return
-    faera(VO.F, 0, 7, [2.62, -2.65, 1.85], b.position); const hl = Math.min(80, Math.max(0, ((L.v.olnb - 18) * 0.5 - Math.max(0, L.v.ux + 12) * 0.9))); b.rotation.set(0, 0, -gr(hl))
+    faera(VO.F, 0, 7, [2.62, -2.65, 1.85], b.position); const hl = Math.min(80, Math.max(0, ((L.v.olnb - 18) * 0.5 - Math.max(0, L.v.ux + 12) * 0.9))); sopi.current += ((L.buid ? 1 : 0) - sopi.current) * Math.min(1, dt * 3); b.rotation.set(-gr(28) * sopi.current, 0, -gr(hl))
+    if (L.buid) L.kaffi = Math.max(0.35, L.kaffi - dt * 0.25)
     if (kaffi.current) { kaffi.current.scale.y = Math.max(0.001, L.kaffi); kaffi.current.position.y = -0.52 + 0.5 * L.kaffi; kaffi.current.visible = L.kaffi > 0.02 }
     if (hl > 26 && L.kaffi > 0.02) for (let i = 0; i < 2; i++) if (dropar.current.length < 40) { const q = v1.set(0.45, 0.55, 0); b.localToWorld(q); b.parent!.worldToLocal(q); dropar.current.push({ p: q.clone(), v: new THREE.Vector3(2 + Math.random() * 3, 1 + Math.random() * 2, (Math.random() - 0.5) * 2), l: 1.2 }) }
     const D = dropar.current; for (const d of D) { d.l -= dt; d.v.y -= 30 * dt; d.p.addScaledVector(d.v, dt); if (d.p.y < GOLF) d.l = 0 }
     dropar.current = D.filter((d) => d.l > 0); const m = dr.current; if (m) { m.count = dropar.current.length; dropar.current.forEach((d, i) => { o.position.copy(d.p); o.scale.setScalar(0.5); o.updateMatrix(); m.setMatrixAt(i, o.matrix) }); m.instanceMatrix.needsUpdate = true }
-    const h = hringur.current; if (h) { const pp = 1 + 0.08 * Math.sin(st.clock.elapsedTime * 4); h.scale.setScalar(pp); (h.material as THREE.MeshBasicMaterial).color.set(L.p > 0.2 ? '#8dffa0' : '#ffd24a') }
+    const h = hringur.current; if (h) { h.visible = !L.buid; const pp = 1 + 0.08 * Math.sin(st.clock.elapsedTime * 4); h.scale.setScalar(pp); (h.material as THREE.MeshBasicMaterial).color.set(L.p > 0.2 ? '#8dffa0' : '#ffd24a') }
   })
   return <>
     <group ref={bolli}><mesh material={efni.bolli}><cylinderGeometry args={[0.52, 0.42, 1.1, 24, 1, true]} /></mesh><mesh material={efni.bolli} position={[0, -0.55, 0]}><cylinderGeometry args={[0.42, 0.42, 0.05, 24]} /></mesh>
-      <mesh material={efni.kaffi} ref={kaffi} position={[0, 0, 0]}><cylinderGeometry args={[0.5, 0.43, 1, 24]} /></mesh>
+      <mesh material={efni.kaffi} ref={kaffi} position={[0, 0, 0]}><cylinderGeometry args={[0.45, 0.37, 1, 24]} /></mesh>
       <mesh material={efni.bolli} position={[0.62, 0, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.3, 0.07, 8, 16, Math.PI]} /></mesh></group>
     <mesh ref={hringur} position={mark} rotation={[0, 0.5, 0]} raycast={() => null}><torusGeometry args={[1.05, 0.06, 8, 40]} /><meshBasicMaterial color="#ffd24a" transparent opacity={0.8} toneMapped={false} depthWrite={false} /></mesh>
     <instancedMesh ref={dr} args={[undefined, undefined, 40]} frustumCulled={false}><sphereGeometry args={[0.2, 6, 5]} /><meshStandardMaterial color="#4a2a14" /></instancedMesh>
@@ -188,10 +189,10 @@ function Stjarna({ G }: { G: RefObject<Leikur> }) {
 }
 
 export function Hlutir({ G }: { G: RefObject<Leikur> }) {
-  const [id, setId] = useState('')
-  useFrame(() => { const L = G.current, n = L.fasi === 'spil' ? verk(L).id : ''; if (n !== id) setId(n) })
+  const [lykill, setLykill] = useState(''), id = lykill.split('|')[0]
+  useFrame(() => { const L = G.current, n = L.fasi === 'spil' ? `${verk(L).id}|${L.umf}` : ''; if (n !== lykill) setLykill(n) })
   return <>
-    {id === 'bjalla' && <Bjalla G={G} />}{id === 'bolli' && <Bolli G={G} />}{id === 'bolti' && <Bolti G={G} />}{id === 'epli' && <Epli G={G} />}{id === 'ond' && <Ond G={G} />}{id === 'stjarna' && <Stjarna G={G} />}
+    {id === 'bjalla' && <Bjalla key={lykill} G={G} />}{id === 'bolli' && <Bolli key={lykill} G={G} />}{id === 'bolti' && <Bolti key={lykill} G={G} />}{id === 'epli' && <Epli key={lykill} G={G} />}{id === 'ond' && <Ond key={lykill} G={G} />}{id === 'stjarna' && <Stjarna key={lykill} G={G} />}
     <Agnir G={G} />
   </>
 }

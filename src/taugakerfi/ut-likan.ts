@@ -24,7 +24,7 @@ export const STRENGIR: Strengur[] = [
     virkt: { v: { oz: 98 } }, klippt: { v: { hl: 12 } },
     hreyfir: 'Lyftir handleggnum út til hliðar.', klippaFyrirsogn: 'Handleggurinn lyftist varla', klippaTexti: 'Axlarvöðvinn fær engin boð. Þetta getur gerst þegar upphandleggurinn brotnar efst eða öxlin fer úr lið.', b: 'Gr 699, 705, 712, 714' },
   { id: 'vodvahud', n: 'Vöðva- og húðtaug', la: 'n. musculocutaneus', tauga: ['vodvahud'], vodvar: ['tvi_langi', 'armbeygir', 'krummi'], lykill: '2', litur: '#ff7a8a', hlidar: [0],
-    virkt: { v: { ox: -40, oy: -24, olnb: 146, velta: 20 } }, klippt: { v: { velta: 78 } },
+    virkt: { v: { ox: -79, oz: 36, oy: -62, olnb: 136, velta: 2 } }, klippt: { v: { velta: 78 } },
     hreyfir: 'Beygir olnbogann og ber höndina upp.', klippaFyrirsogn: 'Olnboginn beygist varla', klippaTexti: 'Vöðvarnir framan á upphandleggnum fá engin boð. Vöðvar sem geislabeinstaugin stýrir hjálpa örlítið.', b: 'Gr 698, 699, 733' },
   { id: 'geisla', n: 'Geislabeinstaug', la: 'n. radialis', tauga: ['geisla'], vodvar: ['thri_langi', 'ulr_langi', 'fingrettir'], lykill: '3', litur: '#6ec6ff', hlidar: [0],
     virkt: { v: { olnb: 0, ux: 40, fi: 0, kj: 4, th: 0 } }, klippt: { v: { ux: -64, fi: 34, kj: 46 } },
@@ -47,19 +47,19 @@ export const nr = (id: Id) => ID.indexOf(id)
 
 // ---- Verkefnin
 export type VerkId = 'bjalla' | 'bolli' | 'bolti' | 'epli' | 'ond' | 'stjarna'
-export interface Verk { id: VerkId; texti: string; /** Taugarnar sem leysa verkið. */ rett: Id[]; halda: number; /** Það sem gerist ef önnur taug er toguð. */ rangt: Partial<Record<Id, string>> }
+export interface Verk { id: VerkId; /** Heitið á takkanum. */ n: string; texti: string; /** Taugarnar sem leysa verkið. */ rett: Id[]; halda: number; /** Það sem gerist ef önnur taug er toguð. */ rangt: Partial<Record<Id, string>> }
 export const VERK: Verk[] = [
-  { id: 'bjalla', texti: 'Hringdu bjöllunni. Strengur 1, holhandartaug, lyftir handleggnum.', rett: ['holhond'], halda: 0.3,
+  { id: 'bjalla', n: 'Bjallan', texti: 'Hringdu bjöllunni. Strengur 1, holhandartaug, lyftir handleggnum.', rett: ['holhond'], halda: 0.3,
     rangt: { vodvahud: 'Brúðan heilsar sjálfri sér.', mid: 'Brúðan steytir hnefann að bjöllunni en nær ekki til hennar.', geisla: 'Höndin réttist en handleggurinn helst niðri.' } },
-  { id: 'bolli', texti: 'Berðu kaffið að munninum án þess að hella.', rett: ['vodvahud', 'geisla'], halda: 0.7,
+  { id: 'bolli', n: 'Kaffið', texti: 'Berðu kaffið að munninum án þess að hella.', rett: ['vodvahud', 'geisla'], halda: 0.7,
     rangt: { vodvahud: 'Kaffið hellist. Úlnliðurinn lafir og bollinn hallast.', geisla: 'Úlnliðurinn réttist en bollinn fer ekki upp.', holhond: 'Brúðan vinkar bollanum.' } },
-  { id: 'bolti', texti: 'Sparkaðu boltanum í markið.', rett: ['laer'], halda: 0,
+  { id: 'bolti', n: 'Boltinn', texti: 'Sparkaðu boltanum í markið.', rett: ['laer'], halda: 0,
     rangt: { holhond: 'Brúðan vinkar boltanum og hann haggast ekki.', dalks: 'Táin bendir upp en boltinn stendur kyrr.', skoflungs: 'Brúðan stendur á tám við hliðina á boltanum.', vodvahud: 'Brúðan heilsar boltanum.' } },
-  { id: 'epli', texti: 'Teygðu þig í eplið.', rett: ['holhond', 'skoflungs'], halda: 0.4,
+  { id: 'epli', n: 'Eplið', texti: 'Teygðu þig í eplið.', rett: ['holhond', 'skoflungs'], halda: 0.4,
     rangt: { holhond: 'Höndin nær ekki upp í eplið.', skoflungs: 'Brúðan stendur á tám en réttir ekki upp höndina.', vodvahud: 'Brúðan klórar sér í hökunni.' } },
-  { id: 'ond', texti: 'Kreistu öndina svo hún kvaki.', rett: ['mid'], halda: 0.3,
+  { id: 'ond', n: 'Öndin', texti: 'Kreistu öndina svo hún kvaki.', rett: ['mid'], halda: 0.3,
     rangt: { geisla: 'Höndin opnast og öndin dettur.', holhond: 'Brúðan veifar öndinni.', vodvahud: 'Brúðan býður öndinni góðan daginn.' } },
-  { id: 'stjarna', texti: 'Snertu stjörnuna með tánni.', rett: ['laer', 'dalks'], halda: 0.4,
+  { id: 'stjarna', n: 'Stjarnan', texti: 'Snertu stjörnuna með tánni.', rett: ['laer', 'dalks'], halda: 0.4,
     rangt: { laer: 'Táin hangir niður og nær ekki upp í stjörnuna.', dalks: 'Táin bendir upp en fóturinn lyftist ekki.', skoflungs: 'Brúðan teygir tána niður í gólfið.' } },
 ]
 
@@ -70,29 +70,33 @@ export const BOLTI0: [number, number, number] = [0.8, GOLF + BOLTI_R, 4.3]
 export const MARK = { z: 26, x: 0.8, breidd: 12, haed: 8.6 }
 /** Hvar tá vinstri fótar er fram og aftur (z) eftir mjaðmabeygju og hnébeygju, línulegt nær af mælingum á líkaninu. */
 export const taZ = (mx: number, hne: number) => -1.36 + 0.145 * (-mx - 9) + 0.081 * (52 - hne)
-export type Atburdur = 'hringt' | 'hellist' | 'sparkad' | 'mark' | 'framhja' | 'bolti_aftur' | 'eplid_fellur' | 'ond_kvak' | 'ond_dettur' | 'ond_aftur' | 'stjarna' | 'verk' | 'lok' | 'klippt' | 'tengt'
+export type Atburdur = 'hringt' | 'hellist' | 'sparkad' | 'mark' | 'framhja' | 'bolti_aftur' | 'eplid_fellur' | 'ond_kvak' | 'ond_dettur' | 'ond_aftur' | 'stjarna' | 'verk' | 'klippt' | 'tengt'
 export interface Bolti { x: number; y: number; z: number; vx: number; vy: number; vz: number; st: 'bida' | 'flygur' | 'mark' | 'ut'; t: number; snuningur: number }
 
 export interface Leikur {
-  fasi: 'byrjun' | 'spil' | 'lok'; i: number; /** Framvinda núverandi verks 0–1. */ p: number; t: number; tVerk: number; tilraunir: number; tafir: number
+  fasi: 'byrjun' | 'spil' | 'lok'; i: number; /** Framvinda núverandi verks 0–1. */ p: number; tVerk: number; tilraunir: number; /** Verkið tókst. Brúðan heldur stöðunni þar til annað verk er valið. */ buid: boolean; /** Hækkar í hvert sinn sem verk byrjar. */ umf: number
   /** Staða strengjanna (fjöður: a er staðan, va hraðinn) og hverjir halda í þá. */
   a: number[]; va: number[]; nidri: number[]; klippt: boolean[]; /** Hvar á fyrstu grein er klippt, 0–1. */ klippStad: number[]
   v: Limir; h: Limir; /** Búkurinn: hve mikið hann sígur fram. */ bak: number; hofud: number; upp: number
   kaffi: number; bolti: Bolti; ond: { heldur: boolean; t: number }
-  ath: string | null; athT: number; /** Strengirnir sem ábendingin lýsir. */ kall: Id[]; atb: Atburdur[]; lokid: number[]; sidastHnei: number; roleg: boolean
+  ath: string | null; athT: number; /** Strengirnir sem ábendingin lýsir. */ kall: Id[]; atb: Atburdur[]; /** Verkin sem hafa tekist. */ lokid: boolean[]; sidastHnei: number; roleg: boolean
   skrefa: number; stad: number[]; /** Tíminn stendur í stað á meðan skærin eru uppi. */ hle: boolean; /** Hve lengi aðeins einn strengur af tveimur hefur verið togaður. */ einn: number
 }
 
 export function nyttLeikur(): Leikur {
-  return { fasi: 'byrjun', i: 0, p: 0, t: 0, tVerk: 0, tilraunir: 0, tafir: 0, a: ID.map(() => 0), va: ID.map(() => 0), nidri: ID.map(() => 0), klippt: ID.map(() => false), klippStad: ID.map(() => 0.5),
-    v: { ...SLOK_V }, h: { ...SLOK_H }, bak: 8, hofud: 14, upp: 0, kaffi: 1, bolti: nyrBolti(), ond: { heldur: true, t: 0 }, ath: null, athT: 0, kall: [], atb: [], lokid: [], sidastHnei: SLOK_V.hne, roleg: false, skrefa: 0, stad: ID.map(() => 0), hle: false, einn: 0 }
+  return { fasi: 'byrjun', i: 0, p: 0, tVerk: 0, tilraunir: 0, buid: false, umf: 0, a: ID.map(() => 0), va: ID.map(() => 0), nidri: ID.map(() => 0), klippt: ID.map(() => false), klippStad: ID.map(() => 0.5),
+    v: { ...SLOK_V }, h: { ...SLOK_H }, bak: 8, hofud: 14, upp: 0, kaffi: 1, bolti: nyrBolti(), ond: { heldur: true, t: 0 }, ath: null, athT: 0, kall: [], atb: [], lokid: VERK.map(() => false), sidastHnei: SLOK_V.hne, roleg: false, skrefa: 0, stad: ID.map(() => 0), hle: false, einn: 0 }
 }
 export function nyrBolti(): Bolti { return { x: BOLTI0[0], y: BOLTI0[1], z: BOLTI0[2], vx: 0, vy: 0, vz: 0, st: 'bida', t: 0, snuningur: 0 } }
 const lata = (L: Leikur, a: Atburdur) => { if (L.atb.length < 40) L.atb.push(a) }
 
 /** Byrjar leikinn upp á nýtt, með allar taugar heilar svo hægt sé að leysa öll verkin. */
-export function byrja(L: Leikur) { L.fasi = 'spil'; L.i = 0; L.p = 0; L.t = 0; L.tVerk = 0; L.tilraunir = 0; L.lokid = []; L.tafir = 0; L.klippt.fill(false); verkUpphaf(L) }
-function verkUpphaf(L: Leikur) { L.p = 0; L.tVerk = 0; L.kaffi = 1; L.bolti = nyrBolti(); L.ond = { heldur: true, t: 0 }; L.ath = null; L.tafir = 0; L.einn = 0; L.stad = ID.map(() => 0) }
+export function byrja(L: Leikur) { L.fasi = 'spil'; L.i = 0; L.tilraunir = 0; L.lokid.fill(false); L.klippt.fill(false); verkUpphaf(L) }
+/** Fer beint í hvaða verk sem er, líka það sem er búið. */
+export function fara(L: Leikur, i: number) { L.fasi = 'spil'; L.i = i; verkUpphaf(L) }
+/** Næsta verk sem er eftir, eða yfirlitið þegar öll hafa tekist. */
+export function naesta(L: Leikur) { for (let k = 1; k <= VERK.length; k++) { const i = (L.i + k) % VERK.length; if (!L.lokid[i]) return fara(L, i) } L.fasi = 'lok' }
+function verkUpphaf(L: Leikur) { L.p = 0; L.tVerk = 0; L.kaffi = 1; L.bolti = nyrBolti(); L.ond = { heldur: true, t: 0 }; L.ath = null; L.buid = false; L.umf++; L.einn = 0; L.stad = ID.map(() => 0) }
 export const verk = (L: Leikur) => VERK[Math.min(L.i, VERK.length - 1)]
 
 /** Einn fingur eða ein tala á takka heldur í streng (d = 1) eða sleppir honum (d = −1). */
@@ -100,7 +104,7 @@ export function halda(L: Leikur, id: Id, d: 1 | -1) {
   const k = nr(id), fyrr = L.nidri[k]; L.nidri[k] = Math.max(0, fyrr + d)
   if (d === 1 && fyrr === 0 && L.klippt[k] && L.fasi === 'spil') { L.ath = `${STRENGIR[k].n} er klippt, svo vöðvinn fær engin boð.`; L.athT = 4 }
   if (d === 1 && fyrr === 0 && !L.klippt[k]) {
-    if (L.fasi === 'spil' && !verk(L).rett.includes(id)) { L.tilraunir++; const t = verk(L).rangt[id]; if (t) { L.ath = t; L.athT = 3.2 } }
+    if (L.fasi === 'spil' && !L.buid && !verk(L).rett.includes(id)) { L.tilraunir++; const t = verk(L).rangt[id]; if (t) { L.ath = t; L.athT = 3.2 } }
   }
 }
 export function sleppaAllt(L: Leikur) { L.nidri.fill(0) }
@@ -119,11 +123,15 @@ export function stadan(L: Leikur, t = L.skrefa) {
     STRENGIR.forEach((x, i) => {
       const m = x.virkt[s], a = L.klippt[i] ? 0 : L.a[i]; if (m) for (const k of Object.keys(m) as Lidur[]) ut[k] += (m[k]! - slok[k]) * a
     })
+    // Fingurnir halda um bollann þótt geislabeinstaugin rétti úr úlnliðnum.
+    if (s === 'v' && L.fasi === 'spil' && verk(L).id === 'bolli') { ut.fi = 45; ut.kj = 40; ut.th = 12 }
     ut.hne = Math.max(0, ut.hne); ut.olnb = Math.max(0, ut.olnb)
-    if (!L.roleg) { const f = s === 'v' ? 0 : 2.1; ut.ox += 1.4 * Math.sin(t * 1.25 + f); ut.oz += 1.1 * Math.sin(t * 0.95 + f + 1); ut.ux += 3 * Math.sin(t * 1.6 + f); ut.fi += 1.5 * Math.sin(t * 1.1 + f) }
+    if (!L.roleg) { const f = s === 'v' ? 0 : 2.1, ro = s === 'v' ? 1 - 0.85 * Math.min(1, Math.max(0, ...L.a)) : 1; ut.ox += ro * 1.4 * Math.sin(t * 1.25 + f); ut.oz += ro * 1.1 * Math.sin(t * 0.95 + f + 1); ut.ux += ro * 3 * Math.sin(t * 1.6 + f); ut.fi += 1.5 * Math.sin(t * 1.1 + f) }
   }
   gerd('v', SLOK_V); gerd('h', SLOK_H)
   L.bak = 8 + (L.roleg ? 0 : 1.2 * Math.sin(t * 0.8)); L.hofud = 14 + (L.roleg ? 0 : 1.6 * Math.sin(t * 0.7 + 1))
+  // Höfuðið lyftist á móti bollanum svo munnurinn mæti honum.
+  if (L.fasi === 'spil' && verk(L).id === 'bolli') L.hofud -= 18 * Math.min(1, Math.max(0, L.klippt[1] ? 0 : L.a[1]))
   const tå = L.h.okkli - SLOK_H.okkli; L.upp = Math.max(0, tå) * 0.03
 }
 
@@ -138,12 +146,12 @@ export function skref(L: Leikur, dt: number) {
   const n = Math.max(1, Math.ceil(dt / (1 / 120))), h = dt / n, w = 22, z = L.roleg ? 1 : 0.6
   for (let s = 0; s < n; s++) ID.forEach((_, i) => { const mark = L.nidri[i] > 0 && !L.klippt[i] ? 1 : 0, acc = w * w * (mark - L.a[i]) - 2 * z * w * L.va[i]; L.va[i] += acc * h; L.a[i] += L.va[i] * h; if (L.a[i] < -0.1) { L.a[i] = -0.1; L.va[i] = 0 } else if (L.a[i] > 1.1) { L.a[i] = 1.1; L.va[i] = 0 } })
   const fyrriTa = taZ(L.v.mx, L.v.hne); stadan(L); const vta = (taZ(L.v.mx, L.v.hne) - fyrriTa) / Math.max(dt, 1e-4)
-    L.kall = L.fasi === 'spil' && L.tafir <= 0 && ((L.i === 0 && L.tVerk > 1.2) || L.tVerk > 12) ? verk(L).rett : []
+    L.kall = L.fasi === 'spil' && !L.buid && ((L.i === 0 && L.tVerk > 1.2) || L.tVerk > 12) ? verk(L).rett : []
   if (L.athT > 0) { L.athT -= dt; if (L.athT <= 0) L.ath = null }
-  if (L.fasi === 'spil' && !L.hle) { L.t += dt; L.tVerk += dt }
+  if (L.fasi === 'spil' && !L.hle) L.tVerk += dt
   const V = verk(L), live = L.fasi === 'spil'
   // Tveggja strengja verk: segir hvað vantar þegar aðeins annar er togaður.
-  if (live && L.tafir <= 0 && V.rett.length > 1) {
+  if (live && !L.buid && V.rett.length > 1) {
     const tog = V.rett.filter((id) => L.a[nr(id)] > 0.85)
     L.einn = tog.length === 1 ? L.einn + dt : 0
     if (L.einn > 0.7 && !L.ath) { L.ath = V.rangt[tog[0]] ?? null; L.athT = 2.5 }
@@ -162,8 +170,8 @@ export function skref(L: Leikur, dt: number) {
   // Boltinn
   if (V.id === 'bolti') skrefBolti(L, dt, vta)
   if (live) {
-    if (L.tafir > 0) { L.tafir -= dt; if (L.tafir <= 0) { if (L.i + 1 >= VERK.length) { L.fasi = 'lok'; lata(L, 'lok') } else { L.i++; verkUpphaf(L) } } }
-    else if (verkUppfyllt(L, V)) { L.p = Math.min(1, L.p + dt / Math.max(V.halda, 0.05)); if (L.p >= 1) { L.lokid[L.i] = L.tVerk; L.tafir = 1.1; lata(L, 'verk'); if (V.id === 'epli') lata(L, 'eplid_fellur'); if (V.id === 'ond') lata(L, 'ond_kvak'); if (V.id === 'stjarna') lata(L, 'stjarna') } }
+    if (L.buid) L.p = 1
+    else if (verkUppfyllt(L, V)) { L.p = Math.min(1, L.p + dt / Math.max(V.halda, 0.05)); if (L.p >= 1) { L.lokid[L.i] = true; L.buid = true; L.ath = null; L.athT = 0; lata(L, 'verk'); if (V.id === 'epli') lata(L, 'eplid_fellur'); if (V.id === 'ond') lata(L, 'ond_kvak'); if (V.id === 'stjarna') lata(L, 'stjarna') } }
     else L.p = Math.max(0, L.p - dt * 1.6)
     if (V.id === 'bjalla' && L.v.oz >= 78 && !L.stad[1]) { L.stad[1] = 1; lata(L, 'hringt') } else if (V.id === 'bjalla' && L.v.oz < 40) L.stad[1] = 0
   }
@@ -173,7 +181,7 @@ function verkUppfyllt(L: Leikur, V: Verk): boolean {
   const v = L.v
   switch (V.id) {
     case 'bjalla': return v.oz >= 82
-    case 'bolli': return v.olnb >= 98 && v.ox <= -26 && halli(v) < HALLI_MORK && L.kaffi >= 0.3
+    case 'bolli': return v.olnb >= 108 && v.ox <= -70 && halli(v) < HALLI_MORK && L.kaffi >= 0.3
     case 'bolti': return L.bolti.st === 'mark'
     case 'epli': return v.oz >= 78 && L.h.okkli >= SLOK_H.okkli + 18
     case 'ond': return L.ond.heldur && v.fi >= 48
