@@ -27,6 +27,8 @@ export interface Kaflagerd {
   kynning?: { id: string; n: string; Sida: ComponentType<Aukaeigindi> }[]
   /** Síður með eigin ramma, á #/<slod>/<id>. */
   aukasidur?: { id: string; n: string; Sida: ComponentType<Aukaeigindi> }[]
+  /** Röðin neðst á síðunni með listanum, ef listinn er ein af sýnum kynningarinnar. Þá er listinn ekki sér í Efni. */
+  rodListans?: ReactNode
   /** Texti neðst í skránni. */
   nedst: ReactNode
 }
@@ -61,7 +63,7 @@ export function Skrarkafli({ K, heim }: { K: Kaflagerd; heim: () => void }) {
   }, [])
   useEffect(() => forhlada(ham), [ham])
   const fyrst = erFyrstu(ham), iSkra = ham === 'listi'
-  const hamir: [string, string][] = [...(K.kynning ?? []).map((x): [string, string] => [x.id, x.n]), ['listi', K.skra], ...(s || fyrst ? [[ham, (s ?? fyrst)!.n] as [string, string]] : []), ...(K.aukasidur ?? []).map((x): [string, string] => [x.id, x.n]), ['hvad', K.leikur], ['prof', 'Prófa mig']]
+  const hamir: [string, string][] = [...(K.kynning ?? []).map((x): [string, string] => [x.id, x.n]), ...(K.rodListans ? [] : [['listi', K.skra] as [string, string]]), ...(s || fyrst ? [[ham, (s ?? fyrst)!.n] as [string, string]] : []), ...(K.aukasidur ?? []).map((x): [string, string] => [x.id, x.n]), ['hvad', K.leikur], ['prof', 'Prófa mig']]
   const onHam = (h: string) => opna(h)
   if (fyrst) return <Fyrstu key={ham} ham={fyrst.id} hamir={hamir} onHam={onHam} heim={heim} skapur={null} />
   const A = erAuka(ham)?.Sida
@@ -73,13 +75,13 @@ export function Skrarkafli({ K, heim }: { K: Kaflagerd; heim: () => void }) {
     efst={<><button type="button" className="adal" onClick={() => opna('hvad')}>Leikur: {K.leikur}</button>{K.aukasidur?.map((x) => <button key={x.id} type="button" onClick={() => opna(x.id)}>{x.n}</button>)}</>} />
   const takkar = <div className="takkar afram">{i > 0 && <button type="button" onClick={() => fara(i - 1)}>Til baka</button>}{i < R.length - 1 ? <button type="button" className="adal" onClick={() => fara(i + 1)}>Áfram: {R[i + 1]}</button> : <button type="button" className="adal" onClick={() => opna('listi')}>Velja næsta</button>}</div>
   if (S) blad = <>{blad}{s?.tenglar && (i === 0 || i === R.length - 1) && <Mal className="smatt">Tengt efni: {s.tenglar.map(([n, a], k) => <span key={a}>{k > 0 && ', '}<a href={a}>{n}</a></span>)}</Mal>}{s?.hjalp && (i === 0 || i === R.length - 1) && <Mal className="smatt">{HJALP[s.hjalp]}</Mal>}{takkar}</>
-  else if (iSkra) { sena = <Likami lysa={[]} />; blad = null }
+  else if (iSkra) { sena = <Likami lysa={[]} />; blad = K.rodListans }
   else {
     if (svar) { horn = hornAhrifa(svar.id, null); sena = <Ahrifakort key={svar.id} lyf={svar.id} medLyfi kyrrt={!svar.iBlodi} valid={null} onVelja={() => {}} /> } else sena = <Likami lysa={[]} />
     blad = ham === 'hvad' ? <Leikur listi={K.listi} heiti={K.leikur} onSvar={setSvar} opna={opna} /> : <Prof spurningar={spurningar} />
   }
   return (
-    <Leiksvid titill={K.titill} heim={heim} ham={ham} hamir={hamir} onHam={onHam} lykill={`${ham}${i}${st.sjuk}${st.val}${S && i === 2 ? st.stig : ''}`} blad={blad}
+    <Leiksvid titill={K.titill} heim={heim} ham={iSkra && K.rodListans ? fremst : ham} hamir={hamir} onHam={onHam} lykill={`${ham}${i}${st.sjuk}${st.val}${S && i === 2 ? st.stig : ''}`} blad={blad}
       nidri={R.length > 1 && <ol className="leidarkort">{R.map((t, n) => <li key={t} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{t}</button></li>)}</ol>}>
       <Strigi horn={horn} hlidrun={0.1} ljomi={0.35} lysing={S ? `Þrívíddarmynd: ${s!.n}, ${R[i].toLowerCase()}` : 'Þrívíddarmynd af líkamanum'}><Suspense fallback={null}>{sena}</Suspense></Strigi>
       <p className="heimildarlina">Fræðsla, ekki læknisráð.</p>
