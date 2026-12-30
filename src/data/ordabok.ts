@@ -56,7 +56,7 @@ const RADIR: Rod[] = [
   ['Verkjanemi|Verkjanemi, fá boð|Verkjanemi sendir boð', 'Taugaendi sem svarar vefjaskemmd. Prostaglandín örva hann.', '277, 280'],
 
   /* Hormón */
-  ['Framhluti heiladinguls|framhluti', 'Hann myndar sjö hormón. Undirstúkan stýrir honum með losunar- og hömluhormónum.', '309'],
+  ['Framhluti heiladinguls|framhluti', 'Hann myndar sex helstu hormónin. Tortora telur sjö. Undirstúkan stýrir honum með losunar- og hömluhormónum.', 'Gu 895; 309'],
   ['Kirtilfrumur', 'Frumur sem mynda efni og losa það, til dæmis hormón út í blóðið.', '306, 307'],
   ['Markfruma', 'Fruma með viðtaka fyrir hormónið. Aðrar frumur svara því ekki.', '307'],
   ['Mjólkurgangur|Gangur að geirvörtu', 'Gangur sem ber mjólkina frá mjólkurblöðrunum að geirvörtunni.', '550'],
@@ -107,7 +107,7 @@ const RADIR: Rod[] = [
   ['Sáðstofnfruma', 'Upphafsfruma sáðfrumna, yst í vegg sáðpíplunnar. Hún hefur 46 litninga.', '537'],
   ['Sáðmóðurfruma', 'Fruman sem fer í gegnum meiósu. Úr henni verða fjórar sáðfrumur.', '537, 538'],
   ['Sáðfrumuvísir', 'Afurð meiósu með 23 litninga. Hann þroskast í sáðfrumu.', '537, 538'],
-  ['Sáðfrumur|Sáðfruma', 'Kynfruma karla með 23 litninga. Um 300 milljónir þroskast á dag.', '537, 539'],
+  ['Sáðfrumur|Sáðfruma', 'Kynfruma karla með 23 litninga. Allt að 120 milljónir myndast á dag. Tortora segir um 300 milljónir.', 'Gu 975; 537, 539'],
 
   /* Húð, vefir og liðir */
   ['Húð', 'Ysta vörn líkamans, úr yfirhúð og leðurhúð.', '94, 411'],
@@ -159,7 +159,7 @@ const RADIR: Rod[] = [
   ['Skemmt mýelín', 'Í MS-sjúkdómi skemmist mýelínið. Þá hægir á taugaboðum eða þau stöðvast.', '235'],
   ['Endurupptaka|Endurupptakan er hindruð', 'Taugafruman sækir boðefnið aftur í taugamótabilið. Þannig endar boðið.', '233'],
   ['Slagæðarendi', 'Hér er blóðþrýstingurinn hærri og vökvi þrýstist út í vefinn.', '372, 406'],
-  ['Bláæðarendi', 'Hér er þrýstingurinn lægri og blóðprótein draga mestan vökvann aftur inn.', '372, 406'],
+  ['Bláæðarendi', 'Hér er þrýstingurinn lægri, svo minni vökvi síast út en fremst í háræðinni.', 'Gu 184', ['woodcock12', 'michel04']],
   ['Slagæð', 'Æð sem ber blóð frá hjartanu. Veggurinn er þykkur og teygjanlegur.', '367, 370'],
   ['Laus bandvefur', 'Mjúkur bandvefur með mörgum gerðum fruma og þráða. Hann fyllir upp á milli líffæra og vefja.', '80, 81'],
   ['Lungun', 'Þegar þú andar frá þér CO₂ minnkar sýran í blóðinu.', '531'],
@@ -174,9 +174,9 @@ const KORT = new Map<string, Skyring>()
 const setja = (nafn: string, s: Skyring) => { const l = lykill(nafn); if (!KORT.has(l)) KORT.set(l, s) }
 for (const o of TEXTAORD) for (const m of [o.n, ...(o.merki ?? [])]) setja(m, o)
 for (const [nofn, x, b, r] of RADIR) { const [n, ...onnur] = nofn.split('|'), s = { n, x, b, r }; for (const m of [n, ...onnur]) setja(m, s) }
-for (const h of FRUMAN) if (h.x) setja(h.n, { n: h.n, x: h.x, b: h.b })
+for (const h of FRUMAN) if (h.x) setja(h.n, { n: h.n, x: h.x, b: h.b, r: h.r })
 for (const h of Object.values(HJARTA)) if (h.x) setja(h.nafn, { n: h.nafn, x: h.x, b: h.b })
-for (const l of LIFFAERI) setja(l.n, { n: l.n, x: l.x, b: l.b })
+for (const l of LIFFAERI) setja(l.n, { n: l.n, x: l.x, b: l.b, r: l.r })
 for (const o of ORD) setja(o.i, { n: o.i, x: o.x, b: o.b })
 
 /** Leitar fyrst að öllu nafninu og svo að því sem stendur fyrir framan fyrstu kommuna. */

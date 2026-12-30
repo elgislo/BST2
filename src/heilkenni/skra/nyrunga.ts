@@ -27,7 +27,7 @@ export const nyrunga: Heilkenni = {
       t: 'Bjúgurinn', h: 'Hvers vegna safnast vatn?', x: 'Albúmín dregur vatn að sér og heldur því í æðunum. Þegar það vantar lekur vatnið út.', b: 'Gu 298, 377; Ro 77', vissa: 'stadfest', sena: 'Bjugurinn',
       lykill: [['#e08aa8', 'Albúmín'], ['#6ab8f0', 'Vatn']],
       kostir: [
-        { n: 'Nóg albúmín', x: 'Vatnið fer út úr háræðinni en mest af því kemur aftur.', b: 'Gu 377' },
+        { n: 'Nóg albúmín', x: 'Albúmínið heldur í vatnið, svo lítið síast út og sogæðarnar ráða við að skila því í blóðið.', b: 'Gu 377', r: ['woodcock12'] },
         { n: 'Lítið albúmín', x: 'Meira vatn verður eftir á milli frumnanna og vefurinn bólgnar.', b: 'Gu 377' },
         { n: 'Nýrun', x: 'Líkaminn heldur að blóðið sé of lítið. Nýrun halda því í salt og vatn og bjúgurinn eykst enn.', b: 'Gu 377; Ro 524' },
       ],

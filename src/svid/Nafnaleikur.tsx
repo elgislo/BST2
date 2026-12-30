@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 
-export interface Hlutur { id: string; n: string; x: string; b: string }
+export interface Hlutur { id: string; n: string; x: string; b: string; r?: string[] }
 const stokka = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
 /** Nafnaleikur: annað hvort lýsist hluti upp og þú velur nafnið, eða þú færð nafnið og smellir á hlutann. */
 export function useNafnaleikur(hlutir: Hlutur[], { fjoldi = 10, adeinsNafn = false, lokatexti = 'Skoða' }: { fjoldi?: number; adeinsNafn?: boolean; /** Takkinn sem fer úr leiknum þegar hann er búinn. */ lokatexti?: string } = {}) {

@@ -32,10 +32,10 @@ export const haprystingur: Sjukdomur = {
     { id: 'slag', n: 'Skyndileg lömun', p: [0.4, 7.2, 0.4], x: 'Getur verið heilaslag. Það þarf hjálp strax.', kedja: ['Hluti heilans fær ekki blóð eða þar blæðir.', 'Æð stíflast eða brestur.', 'Þrýstingurinn hefur skemmt æðavegginn og flýtt fyrir æðakölkun.'], b: 'Ro 332, 333' },
   ],
   maeling: {
-    h: 'Blóðþrýstingur', x: 'Efri talan er þrýstingurinn þegar hjartað dregst saman. Dragðu sleðann og fylgstu með æðinni. Flokkarnir eru úr Tortora.', b: '399', heiti: 'Efri tala blóðþrýstings', eining: 'mmHg', min: 90, max: 200, skref: 1, byrjun: 115,
+    h: 'Blóðþrýstingur', x: 'Efri talan er þrýstingurinn þegar hjartað dregst saman. Dragðu sleðann og fylgstu með æðinni. Mörkin eru úr evrópskum leiðbeiningum frá 2024 og stigin tvö úr Tortora. Tortora setur forstig við 80 í neðri tölu, ekki 70.', b: '399', r: ['mccarthy25'], heiti: 'Efri tala blóðþrýstings', eining: 'mmHg', min: 90, max: 200, skref: 1, byrjun: 115,
     bil: [
-      { til: 120, n: 'Eðlilegt', litur: '#7fe0b0', x: 'Undir 120 og neðri talan undir 80.', s: 0 },
-      { til: 140, n: 'Forstig', litur: '#ffe27a', x: 'Frá 120 til 139, eða neðri tala frá 80 til 89.', s: 0.34 },
+      { til: 120, n: 'Eðlilegt', litur: '#7fe0b0', x: 'Undir 120 og neðri talan undir 70.', s: 0 },
+      { til: 140, n: 'Forstig', litur: '#ffe27a', x: 'Frá 120 til 139, eða neðri tala frá 70 til 89.', s: 0.34 },
       { til: 160, n: 'Háþrýstingur, 1. stig', litur: '#ffb14a', x: 'Frá 140 til 159, eða neðri tala frá 90 til 99.', s: 0.67 },
       { til: 999, n: 'Háþrýstingur, 2. stig', litur: '#ff6a5a', x: 'Frá 160, eða neðri tala frá 100.', s: 1 },
     ],

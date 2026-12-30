@@ -5,6 +5,8 @@ import { glerefni, mjuk, slembi, useVigra } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 
 const L = 9, R = 1.05
+/** Miðlína sogháræðarinnar og hornið sem snýr að henni frá háræðinni. */
+const SOG = new THREE.CatmullRomCurve3([[1.2, 2.5, -1.2], [3.5, 2.7, -1.4], [6, 3.4, -1.7], [9.5, 4.6, -2.4]].map((p) => new THREE.Vector3(p[0], p[1], p[2]))), HORN_SOG = -0.45, PUNKTUR = new THREE.Vector3()
 export type HaraedSyn = 'allt' | 'loft' | 'vokvi'
 const boga = (x: number) => 0.35 * Math.sin(x * 0.45)
 /** Fallhlífarlögun rauðs blóðkorns sem treðst um háræð. */
@@ -26,7 +28,7 @@ export default function Haraed({ syn }: { syn: HaraedSyn }) {
     const c = new THREE.CatmullRomCurve3(Array.from({ length: 13 }, (_, i) => { const x = -L - 1 + (i / 12) * (2 * L + 2); return new THREE.Vector3(x, boga(x), 0) }))
     return new THREE.TubeGeometry(c, 90, R, 40, false)
   }, [])
-  const vessi = useMemo(() => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[1.2, 2.5, -1.2], [3.5, 2.7, -1.4], [6, 3.4, -1.7], [9.5, 4.6, -2.4]].map((p) => new THREE.Vector3(p[0], p[1], p[2]))), 40, 0.55, 24, false), [])
+  const vessi = useMemo(() => new THREE.TubeGeometry(SOG, 40, 0.55, 24, false), [])
   const gler = useMemo(() => glerefni('#ff9c93', 0.95), []), vesgler = useMemo(() => glerefni('#7fe0b0', 0.9), [])
   const korn = useMemo(korngeo, [])
   const rK = useRef<THREE.InstancedMesh>(null), rP = useRef<THREE.InstancedMesh>(null)
@@ -53,17 +55,15 @@ export default function Haraed({ syn }: { syn: HaraedSyn }) {
       const synd = syn === 'allt' || (syn === 'vokvi') === (e.g === 'vatn')
       let x = e.x, y: number, z: number, st = 0.075, li = LIT[e.g]
       if (e.g === 'vatn') {
-        // Síun í fyrri hluta háræðar, endurupptaka í þeim seinni. Um 10% fara í sogháræð.
-        x = -L * 0.85 + ((e.x / L + 0.92) / 1.84) * L * 0.8
-        if (e.s > 0.9) {
-          const k = e.f, a = mjuk(0.25, 0.6, k), b = mjuk(0.6, 1, k), r = R + 1.2 * Math.min(1, k * 3)
-          st = 0.09; li = LIT.vessi
-          y = boga(x) + r; y += (2.6 - y) * a + b * 1.8; z = -1.25 * a - 0.9 * b; x += (2 - x) * a + 7 * b
-        } else {
-          const r = 0.35 + (R + 0.5 + e.s * 1.5) * Math.sin(e.f * Math.PI)
-          x += (0.9 + (-x + 0.5) * 1.35) * mjuk(0.15, 0.85, e.f)
-          y = boga(x) + Math.cos(e.a) * r; z = Math.sin(e.a) * r
-        }
+        // Síun eftir allri háræðinni, þéttust fremst þar sem þrýstingurinn er hæstur. Vökvinn fer um vefinn og í sogháræðina.
+        const k = e.f, ut = mjuk(0, 0.35, k), sn = mjuk(0.2, 0.55, k), inn = mjuk(0.45, 0.68, k), afram = mjuk(0.6, 1, k)
+        const h = HORN_SOG + (((e.a - HORN_SOG + 3 * Math.PI) % (2 * Math.PI)) - Math.PI) * (1 - sn), r = 0.5 + (R + 0.1 + 1.1 * e.s) * ut
+        x = -L * 0.9 + ((e.x / L + 0.92) / 1.84) ** 1.7 * L * 1.7
+        y = boga(x) + Math.cos(h) * r; z = Math.sin(h) * r
+        const u0 = 0.04 + 0.5 * e.s
+        SOG.getPoint(u0 + (1 - u0) * afram, PUNKTUR)
+        x += (PUNKTUR.x - x) * inn; y += (PUNKTUR.y + 0.3 * Math.cos(e.a) - y) * inn; z += (PUNKTUR.z + 0.3 * Math.sin(e.a) - z) * inn
+        if (k > 0.62) { li = LIT.vessi; st = 0.085 }
       } else {
         const leid = R + 1 + 2.5 * e.s - 0.4, r = 0.4 + leid * (e.g === 'o2' ? e.f : 1 - e.f)
         y = boga(x) + Math.cos(e.a) * r; z = Math.sin(e.a) * r

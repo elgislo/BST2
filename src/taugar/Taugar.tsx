@@ -97,7 +97,7 @@ export default function Taugar({ heim }: { heim: () => void }) {
   useEffect(() => { HI.t = HI_BIL[0] }, [ham])
   // Í kynningunni fer boð af stað öðru hverju, svo leiðin sjáist.
   useEffect(() => { if (ham !== 'heild') return; orva(24); const h = tifa(() => orva(24), 7000); return () => { h(); TF.ferd = { heilt: 0, ekkert: 0 } } }, [ham])
-  const kyn = useKynning(KYN, { n: 'Taugafruman ber boð á milli staða', texti: <><Mal>Hún tekur við boðum frá öðrum frumum og sendir þau áfram eftir símanum ef þau eru nógu sterk. Þannig fréttir heilinn af því sem þú snertir, og þannig segir hann vöðva að dragast saman. <H b="Gu 543; Me 48, 50" /></Mal><Mal>Í miðtaugakerfinu eru yfir 100 milljarðar taugafrumna. Boðið fer bara í eina átt um taugamótin, svo það ratar á réttan stað. <H b="Gu 543" /></Mal></>, smatt: 'Fylgdu ljósinu frá griplum að símaendum, eða smelltu á hluta til að sjá hvað hann gerir.' })
+  const kyn = useKynning(KYN, { n: 'Taugafruman ber boð á milli staða', texti: <><Mal>Hún tekur við boðum frá öðrum frumum og sendir þau áfram eftir símanum ef þau eru nógu sterk. Þannig fréttir heilinn af því sem þú snertir, og þannig segir hann vöðva að dragast saman. <H b="Gu 543; Me 48, 50" /></Mal><Mal>Í heilanum eru um 86 milljarðar taugafrumna. Boðið fer bara í eina átt um taugamótin, svo það ratar á réttan stað. <H b="Gu 543" r={['azevedo09', 'goriely24']} /></Mal></>, smatt: 'Fylgdu ljósinu frá griplum að símaendum, eða smelltu á hluta til að sjá hvað hann gerir.' })
   const A = ATVIK[TF.atvik]
   const bBlad = (
     <><h2>{A.h}</h2><Mal className="meginmal lagmark">{A.t} <H b={A.b} /></Mal>

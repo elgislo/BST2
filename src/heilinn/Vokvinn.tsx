@@ -43,7 +43,7 @@ const HOLFATEXTI: Record<Holf, ReactNode> = {
 }
 
 const HOLFAKAFA: [string, ReactNode][] = [
-  ['Af hverju flýtur heilinn?', <>Af því að vökvinn og heilinn hafa næstum sömu eðlisþyngd, munurinn er um 4%. Þess vegna hreyfist heilinn með höfuðkúpunni þegar höggið kemur í stað þess að kremjast undan eigin þunga. Alls eru um 150 ml af vökva í kerfinu. <H b="Gu 746" /></>],
+  ['Af hverju flýtur heilinn?', <>Af því að vökvinn og heilinn hafa næstum sömu eðlisþyngd, munurinn er um 4%. Þess vegna hreyfist heilinn með höfuðkúpunni þegar höggið kemur í stað þess að kremjast undan eigin þunga. Oft er sagt að um 150 ml séu í öllu kerfinu, en ný segulómun mælir um 200 ml í höfuðkúpunni einni. <H b="Gu 746" r={['wu21vokvi']} /></>],
   ['Hvað er hnykkur á hina hliðina?', <>Við mjög harðan skell ýtir vökvinn heilanum með kúpunni þeim megin sem höggið kemur, en hinum megin dregst kúpan frá heilanum andartak og hann skellur svo á innra borðið. Marblettir verða því oft á öfugum enda, einkum framan og neðan á ennis- og gagnaugablöðum. <H b="Gu 746" /></>],
   ['Hvernig verður vökvinn til?', <>Æðaflækjan flytur natríum virkt út í hólfið. Klóríðið fylgir hleðslunni og vatnið kemur á eftir með osmósu. Niðurstaðan er vökvi með svipaðan styrk natríums og blóðvökvinn, um 15% meira klóríð, um 40% minna kalíum og um 30% minni sykur. <H b="Gu 747" /></>],
   ['Hvað er vatnshöfuð?', <>Vökvinn kemst ekki leiðar sinnar og safnast fyrir. Lokist vatnsleiðslan þenjast hliðarhólfin og það þriðja út en fjórða hólfið ekki. Stíflist frásogið undir skúminu eða í kornunum safnast vökvi bæði utan á heilanum og inni í hólfunum. Hjá ungbörnum stækkar höfuðið sjálft af því að saumarnir í kúpunni eru ekki grónir. <H b="Gu 748; Gr 877" /></>],
@@ -63,7 +63,7 @@ function useHolfin() {
     <h2>{valid ? HOLFIN[valid].n : stifla === 'engin' ? 'Heilinn flýtur í eigin vökva' : th.t > 0.5 ? 'Hólfin þenjast út' : 'Leiðin er lokuð'}</h2>
     <Mal>{valid ? HOLFATEXTI[valid]
       : stifla === 'engin'
-        ? <>Æðaflækjan í hólfunum gerir um 500 ml af heila- og mænuvökva á sólarhring, þrefalt til fjórfalt það sem kerfið rúmar. Vökvinn rennur úr hliðarhólfunum gegnum þriðja hólfið og vatnsleiðsluna í það fjórða, út í bilið undir skúminu og loks í bláæðastokkinn um skúmkornin. Smelltu á hólf til að lesa um það. <H b="Gu 746, 747" /></>
+        ? <>Æðaflækjan í hólfunum gerir um 500 ml af heila- og mænuvökva á sólarhring, margfalt það sem kerfið rúmar. Vökvinn rennur úr hliðarhólfunum gegnum þriðja hólfið og vatnsleiðsluna í það fjórða, út í bilið undir skúminu og loks í bláæðastokkinn um skúmkornin. Smelltu á hólf til að lesa um það. <H b="Gu 746, 747" /></>
         : stifla === 'leidsla'
           ? <>Vatnsleiðslan er lokuð. Vökvinn heldur áfram að myndast fyrir ofan hana, svo hliðarhólfin og það þriðja þenjast út meðan fjórða hólfið helst eins. Þetta er algengasta gerð vatnshöfuðs og orsökin er oftast lokun fyrir fæðingu eða æxli síðar. <H b="Gu 748; Gr 877, 878" /></>
           : <>Kornin taka ekki við. Blóð eða sýking í vökvanum getur stíflað þessar örsmáu totur, og þá safnast vökvi bæði utan á heilanum og inni í öllum hólfunum fjórum. Þrýstingurinn hækkar af því að myndunin heldur áfram óbreytt. <H b="Gu 748" /></>}</Mal>

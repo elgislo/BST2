@@ -16,10 +16,10 @@ import Haraed, { type HaraedSyn } from './Haraed'
 type Ham = 'heild' | 'ferd' | 'aedar' | 'haraed' | 'prof'
 const HEILL: Horn = { fra: [0, 0.6, 32.5], a: [0, -0.7, 0] }, BYRJUN: Horn = { fra: [1.6, 4.3, 7.5], a: [0.42, 3.5, 0.4] }
 const HH: Horn = { fra: [-2.5, 2.2, 21], a: [0, 0.2, 0] }
-const HARAED: [HaraedSyn, string, string, string][] = [
+const HARAED: [HaraedSyn, string, string, string, string[]?][] = [
   ['loft', 'Súrefni og koltvísýringur', 'Háræðar eru aðeins 4 til 9 míkrómetrar að þvermáli, svo rauð blóðkorn þurfa að treðast í gegn í einfaldri röð. Veggurinn er örþunnur og súrefni og koltvísýringur eru fituleysanleg og smjúga beint gegnum frumuhimnurnar, hvert í sína áttina eftir styrkfallandanum.', 'Gu 177, 179, 180'],
-  ['vokvi', 'Vökvinn síast út og inn', 'Fremst í háræðinni er blóðþrýstingurinn hærri en dráttarkraftur próteinanna í blóðvökvanum, svo vökvi þrýstist út um glufur á milli frumna í veggnum. Eftir því sem líður á háræðina fellur blóðþrýstingurinn, en próteinin verða eftir inni og draga vökvann aftur inn.', 'Gu 177, 184, 185'],
-  ['allt', 'Allt í einu', 'Blóðið er aðeins eina til þrjár sekúndur í háræðinni, en á þeim tíma skilar nær níu tíundu af vökvanum sem síaðist út sér aftur inn. Sá tíundi sem verður eftir fer í sogháræðar ásamt þeim próteinum sem sluppu út, og heitir þar vessi.', 'Gu 158, 185, 187'],
+  ['vokvi', 'Vökvinn síast út og fer í sogæðarnar', 'Blóðþrýstingurinn ýtir vökva út um glufur á milli frumna í veggnum. Það gerist eftir allri háræðinni en mest fremst, því þar er þrýstingurinn hæstur. Próteinin í blóðinu hægja á vökvanum en draga hann yfirleitt ekki aftur inn. Sogæðarnar skila honum í blóðið. Geri þær það ekki safnast hann fyrir í vefnum og hann bólgnar.', 'Gu 177, 184, 187', ['woodcock12', 'michel04']],
+  ['allt', 'Allt í einu', 'Blóðið er aðeins eina til þrjár sekúndur í háræðinni, en á þeim tíma skiptir það um lofttegundir og missir dálítinn vökva. Vökvinn fer í sogháræðar ásamt þeim próteinum sem sluppu út, og heitir þar vessi.', 'Gu 158, 187', ['woodcock12', 'michel04']],
 ]
 const GERDIR: { id: Gerd; n: string; t: string; x: string; b: string; mm: string; horn: Horn }[] = [
   { id: 'slag', n: 'Slagæð', t: 'Slagæð', x: 'Flytur blóð frá hjartanu undir háum þrýstingi. Sterkur og teygjanlegur veggurinn þenst út við hvert slag og jafnar flæðið á milli slaga. Þessi þrýstibylgja er púlsinn, en viðnám og teygjanleiki deyfa hana þar til hún hverfur í háræðunum.', b: 'Gu 157, 167, 170; Gr 27', mm: 'um 120/80 mm Hg', horn: { fra: [-9.6, 2.6, 12.5], a: [-11, -0.75, 0] } },
@@ -76,7 +76,7 @@ export default function Blodras({ heim }: { heim: () => void }) {
       {G.id === 'har' && <div className="takkar"><button type="button" onClick={() => setHam('haraed')}>Fara inn í háræð</button></div>}</>
   )
   const haraed = (
-    <>{h === 0 && <Mal className="smatt">Allt hitt í blóðrásinni er til þess gert að koma blóðinu hingað. Aðeins í háræðum skilar það súrefni og næringu og tekur við úrgangi. <H b="Gu 157, 177" /></Mal>}<p className="talning">{h + 1} / {HARAED.length}</p><h2>{hh[1]}</h2><Mal>{hh[2]} <H b={hh[3]} /></Mal>
+    <>{h === 0 && <Mal className="smatt">Allt hitt í blóðrásinni er til þess gert að koma blóðinu hingað. Aðeins í háræðum skilar það súrefni og næringu og tekur við úrgangi. <H b="Gu 157, 177" /></Mal>}<p className="talning">{h + 1} / {HARAED.length}</p><h2>{hh[1]}</h2><Mal>{hh[2]} <H b={hh[3]} r={hh[4]} /></Mal>{hh[0] === 'vokvi' && <Mal className="smatt">Eldri skýring er að blóðið dragi mest af vökvanum aftur inn aftast í háræðinni. Tortora segir að það séu um 85%. <H b="372" /></Mal>}
       <ul className="lykill">
         {hh[0] !== 'vokvi' && <><li><i style={{ background: '#ff4038' }} />Súrefni</li><li><i style={{ background: '#8ea2c9' }} />Koltvísýringur</li></>}
         {hh[0] !== 'loft' && <><li><i style={{ background: '#49c6ff' }} />Vökvi</li><li><i style={{ background: '#7fe0b0' }} />Vessi</li></>}

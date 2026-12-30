@@ -86,7 +86,7 @@ const NOFN: Record<string, string> = {
 /* ---------- Hvelin tvö ---------- */
 const HVELAKAFA: [string, ReactNode][] = [
   ['Af hverju víxlast sjónsviðin?', <>Það er ekki augað sem víxlast heldur sjónsviðið. Það sem er vinstra megin við það sem þú horfir á lendir á hægri helmingi beggja sjónhimna, og þeir taugaþræðir fara saman aftur í hægra hvelið. Þess vegna fer vinstra sjónsviðið í hægra hvelið, hvort sem þú notar annað augað eða bæði. <H b="Gu 621, 622" /></>],
-  ['Af hverju eru málstöðvarnar bara öðrum megin?', <>Hjá um 95% fólks eru þær í vinstra hveli. Broca-svæðið í ennisblaði skipuleggur hreyfingar munns og barkakýlis til að mynda orð, og Wernicke-svæðið aftar í gagnaugablaðinu tengir hljóð og merkingu. <H b="Gu 700, 704" /></>],
+  ['Af hverju eru málstöðvarnar bara öðrum megin?', <>Hjá flestum eru þær í vinstra hveli. Broca-svæðið í ennisblaði skipuleggur hreyfingar munns og barkakýlis til að mynda orð, og Wernicke-svæðið aftar í gagnaugablaðinu tengir hljóð og merkingu. <H b="Gu 700, 704" r={['mazoyer14']} /></>],
   ['Hvað gerist í raun þegar tengslin eru skorin?', <>Aðgerðin var gerð við illvíga flogaveiki. Guyton lýsir unglingi þar sem aðeins vinstri helmingurinn skildi bæði ritað og talað mál; sá hægri skildi ritað mál en gat ekki talað. Hann gat brugðist við skipun sem aðeins hægra hvelið sá, án þess að það vinstra vissi hvers vegna. <H b="Gu 705" r={['gazzaniga05']} /></>],
   ['Eru þá tvær meðvitundir í hausnum?', <>Um það er deilt. Guyton lýsir tveimur aðskildum meðvitundum. Nýrri rannsókn á tveimur sjúklingum fann hins vegar að þeir gátu gert grein fyrir áreiti alls staðar í sjónsviðinu, hvort sem þeir svöruðu með vinstri hendi, hægri hendi eða með orðum, og höfundarnir telja að um sé að ræða eina meðvitund með klofna skynjun. <H b="Gu 705" r={['pinto17', 'pinto17b']} /></>],
   ['Hvað fer yfir þótt tengslin séu farin?', <>Fremri tengslin eru eftir, miklu minni brú framar á miðlínunni. Guyton lýsir því að tilfinningaviðbrögð héldust samstillt milli hvelanna þótt hvelatengslin væru skorin, af því að fremri tengslin voru heil. <H b="Gu 705" /></>],
@@ -107,7 +107,7 @@ function useHvelin() {
     <h2>{skorid ? 'Hvelatengslin skorin' : 'Hvelin tala saman'}</h2>
     <Mal>{skorid
       ? <>Nú kemst ekkert yfir miðlínuna. Það sem birtist í vinstra sjónsviðinu fer í hægra hvelið og stöðvast þar: málstöðvarnar í vinstra hveli fá það aldrei. Hægra hvelið getur samt látið vinstri höndina benda á hlutinn. <H b="Gu 705" r={['gazzaniga05']} /></>
-      : <>Það sem birtist vinstra megin í sjónsviðinu fer í hægra hvelið og öfugt. Málstöðvarnar eru í vinstra hveli hjá um 95% fólks, svo boð úr hægra hveli þurfa að fara yfir hvelatengslin til að komast í orð. Þau eru breiðasta símabrúin í heilanum. <H b="Gu 621, 700, 704" /></>}</Mal>
+      : <>Það sem birtist vinstra megin í sjónsviðinu fer í hægra hvelið og öfugt. Málstöðvarnar eru í vinstra hveli hjá flestum, svo boð úr hægra hveli þurfa að fara yfir hvelatengslin til að komast í orð. Þau eru breiðasta símabrúin í heilanum. <H b="Gu 621, 700, 704" /></>}</Mal>
     <Takkar merki="Spjaldið birtist" kostir={[['vinstra', 'Vinstra megin'], ['haegra', 'Hægra megin']]} gildi={svid} velja={setSvid} />
     <Takkar merki="Hvelatengslin" kostir={[['heil', 'Heil'], ['skorin', 'Skorin']]} gildi={skorid ? 'skorin' : 'heil'} velja={(v) => setSkorid(v === 'skorin')} />
     <div className="takkar"><button type="button" className="adal" onClick={() => setKeyrsla((n) => n + 1)}>Sýna spjaldið</button></div>

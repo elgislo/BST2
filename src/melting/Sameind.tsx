@@ -52,7 +52,7 @@ function Fita({ stod, gert }: { stod: Stod; gert: boolean }) {
 }
 export interface Skref { ur: string; ens?: string; ph?: string; hormon?: string; timi?: string }
 const TIMI: Partial<Record<Stod, string>> = { magi: '2 til 4 klst.', tharmar: '3 til 5 klst. í smáþörmum', ristill: '3 til 10 klst.' }
-const PH: Partial<Record<Stod, string>> = { magi: 'um 2', skeifa: 'brissafi 7,1 til 8,2' }
+const PH: Partial<Record<Stod, string>> = { magi: 'um 2', skeifa: 'brissafi um 8' }
 const SKREF: Record<Efni, Record<Exclude<Stod, 'ristill'>, Skref>> = {
   kolvetni: { munnur: { ur: 'Sterkja verður maltósi, maltótríósi og dextrín', ens: 'Munnvatnsamýlasi' }, velinda: { ur: 'Amýlasinn heldur áfram í tuggunni' }, magi: { ur: 'Amýlasinn virkar í um klukkustund, þar til sýran stöðvar hann' }, skeifa: { ur: 'Það sem eftir er af sterkju verður maltósi', ens: 'Brisamýlasi', hormon: 'Sekretín' }, tharmar: { ur: 'Maltósi verður tveir glúkósar', ens: 'Maltasi, súkrasi, laktasi' }, frasog: { ur: 'Glúkósi fer í blóðið' } },
   protein: { munnur: { ur: 'Próteinið er óbreytt, aðeins tuggið' }, velinda: { ur: 'Próteinið er óbreytt' }, magi: { ur: 'Próteinið afmyndast og klofnar í peptíð', ens: 'Pepsín', hormon: 'Gastrín' }, skeifa: { ur: 'Styttri peptíð', ens: 'Trypsín, kýmótrypsín, karboxýpeptíðasi', hormon: 'CCK og sekretín' }, tharmar: { ur: 'Amínósýrur, tvípeptíð og þrípeptíð', ens: 'Peptíðasar' }, frasog: { ur: 'Amínósýrur fara í blóðið' } },

@@ -77,7 +77,7 @@ export const SPURN: Spurn[] = [
   { q: 'Hvað myndar gulbúið?', o: ['Prógesterón og estrógen', 'FSH og LH', 'Aðeins GnRH', 'hCG'], x: 'Einnig inhibín, sem heldur FSH niðri í seinni hluta hringsins.', b: 'Gu 991, 998' },
   { q: 'Hvers vegna hefjast blæðingar ef eggið frjóvgast ekki?', o: ['Gulbúið rýrnar og prógesterón og estrógen falla', 'LH rýkur upp', 'Legið missir vöðvakraft', 'Eggið springur í leginu'], x: 'Án hCG hrörnar gulbúið um tveimur vikum eftir egglos og hormónafallið veldur því að legslíman losnar.', b: 'Gu 991, 993, 998' },
   { q: 'Hvað verður um líkamshitann eftir egglos?', o: ['Hann hækkar um 0,3 til 0,6 °C', 'Hann lækkar um 1 °C', 'Hann breytist ekki', 'Hann hækkar um 3 °C'], x: 'Það er prógesterón frá gulbúinu sem veldur því.', r: ['sharkey', 'baker'] },
-  { q: 'Hve mörg egg ná venjulega fullum þroska og losna á ævi konu?', o: ['Um 400 til 500', 'Um 40.000', 'Um 2 milljónir', 'Um 4 milljónir'], x: 'Mikill meirihluti eggbúa hrörnar með aldrinum og aðeins 400 til 500 egg losna.', b: 'Gu 987' },
+  { q: 'Hve mörg egg ná venjulega fullum þroska og losna á ævi konu?', o: ['Um 300 til 500', 'Um 40.000', 'Um 2 milljónir', 'Um 4 milljónir'], x: 'Mikill meirihluti eggbúa hrörnar með aldrinum og aðeins 300 til 500 egg losna.', b: 'Gu 987', r: ['trabert20'] },
   { q: 'Hvenær lýkur eggið meiósu II?', o: ['Þegar sáðfruma kemst inn', 'Við fæðingu', 'Við kynþroska', 'Rétt fyrir egglos'], x: 'Meiósu I lýkur rétt fyrir egglos (fyrsta skautfruma), en meiósu II aðeins við frjóvgun.', b: 'Gu 1003; 546' },
   { q: 'Hvar verður frjóvgun oftast?', o: ['Í bungu eggjaleiðarans', 'Í legi', 'Í eggjastokki', 'Í leghálsi'], x: 'Eggið berst inn í eggjaleiðarann og frjóvgast yfirleitt í víðari hluta hans (ampulla).', b: 'Gr 478, 479; Gu 1003' },
   { q: 'Hvað verður úr næringarhýði kímblöðrunnar (trophoblast)?', o: ['Fósturhluti fylgjunnar', 'Fósturvísirinn sjálfur', 'Legslíman', 'Gulbúið'], x: 'Næringarhýðið grefur sig inn í legslímuna, nærir fósturvísinn og myndar hCG og fylgju.', b: 'Gu 1005, 1006, 1008' },
@@ -98,7 +98,7 @@ export function aevitexti(a: number): [string, string, string, string[]?] {
   if (a < 1) return ['Við fæðingu', 'Öll eggbúin eru til staðar við fæðingu, hvert með eggmóðurfrumu sem bíður í prófasa I meiósu. Engar nýjar bætast við síðar.', 'Gu 987, 989']
   if (a < 12) return ['Bernskan', 'Granulósufrumur halda eggmóðurfrumunum í biðstöðu í prófasa I á meðan stór hluti eggbúa hrörnar.', 'Gu 989']
   if (a < 16) return ['Kynþroski', 'Heiladingullinn byrjar að losa meira FSH og LH og vekur 6 til 12 eggbú í hverjum mánuði.', 'Gu 989']
-  if (a < 40) return ['Frjósemisárin', 'Aðeins um 400 til 500 egg ná fullum þroska og losna á ævinni. Úr hverri eggmóðurfrumu verður ein eggfruma og litlar skautfrumur.', 'Gu 987, 1003']
+  if (a < 40) return ['Frjósemisárin', 'Aðeins um 300 til 500 egg ná fullum þroska og losna á ævinni, færri hjá þeim sem ganga með börn eða taka pilluna, því þá stöðvast egglosið. Úr hverri eggmóðurfrumu verður ein eggfruma og litlar skautfrumur.', 'Gu 987, 1003', ['trabert20']]
   if (a < 51) return ['Eggbúin klárast', 'Milli fertugs og fimmtugs þverra eggbúin. Estrógen fellur nær núlli þótt FSH og LH hækki mikið vegna skorts á neikvæðri afturvirkni.', 'Gu 999']
   return ['Tíðahvörf', 'Blæðingar hætta fyrir fullt og allt þegar eggjastokkarnir hætta að mynda estrógen og prógesterón.', 'Gu 999', ['harlow']]
 }

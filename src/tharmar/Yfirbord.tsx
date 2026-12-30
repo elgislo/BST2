@@ -111,6 +111,6 @@ export default function Yfirbord({ ramma }: { ramma: Rammi }) {
   const [stig, setStig] = useState<Stig>(() => undirslod(STIG, 'slett')), t = T[stig]
   const blad = <><h2>{t.h}</h2><Takkar merki="Hve nálægt?" kostir={[['slett', 'Slétt'], ['fell', 'Fellingar'], ['totur', 'Totur'], ['ortotur', 'Örtotur']]} gildi={stig} velja={setStig} />
     <p className="talning" style={{ fontSize: 30, fontWeight: 700, margin: 0 }} aria-live="polite">{t.tala}</p><Mal>{t.x} <H b={t.b} /></Mal>
-    {stig === 'ortotur' && <Mal className="smatt">Kennslubækur tala um 250 fermetra eða meira, á við tennisvöll. Nýrri útreikningar gefa mun minna, um 30 fermetra í smáþörmunum. <H b="Gu 794" r={['helander2014']} /></Mal>}</>
+    {stig === 'ortotur' && <Mal className="smatt">Saman gera fellingar, totur og örtotur yfirborð smáþarmanna að um 30 fermetrum, á við hálfan badmintonvöll. <H r={['helander2014']} /></Mal>}</>
   return <Leiksvid {...ramma} lykill={stig} blad={blad}><Strigi horn={HORN[stig]} hlidrun={0.12} min={1.5} lysing="Innra borð smáþarmanna í vaxandi stækkun"><Suspense fallback={null}><Sena key={stig === 'ortotur' ? 'f' : 'r'} stig={stig} /></Suspense></Strigi></Leiksvid>
 }

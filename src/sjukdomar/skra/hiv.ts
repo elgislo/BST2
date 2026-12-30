@@ -32,7 +32,7 @@ export const hiv: Sjukdomur = {
     smatt: 'Fjöldi veira og frumna er aðeins til að sýna muninn. Veiran er í raun margfalt minni en fruman.',
   },
   einkenni: [
-    { id: 'flensa', n: 'Flensulík einkenni í byrjun', p: [0.1, 7.5, 0.75], x: 'Hiti, hálsbólga, útbrot og verkir koma hjá 50–70%, oftast 3 til 6 vikum eftir smit. Þau ganga yfir.', kedja: ['Ónæmiskerfið svarar sýkingunni.', 'Mikið er af veiru í blóðinu.', 'Veiran fjölgar sér hratt áður en mótefni myndast.'], b: '424; Ro 150' },
+    { id: 'flensa', n: 'Flensulík einkenni í byrjun', p: [0.1, 7.5, 0.75], x: 'Hiti, hálsbólga, útbrot og verkir koma hjá 50–70%, oftast 2 til 4 vikum eftir smit. Þau ganga yfir.', kedja: ['Ónæmiskerfið svarar sýkingunni.', 'Mikið er af veiru í blóðinu.', 'Veiran fjölgar sér hratt áður en mótefni myndast.'], b: '424; Ro 150', r: ['moschese24'] },
     { id: 'thyngd', n: 'Þyngdartap og langvinnur hiti', p: [0.6, 2.5, 0.8], x: 'Oft með þreytu, nætursvita og niðurgangi.', kedja: ['Sýkingar ná sér á strik.', 'Hjálpar-T-frumurnar eru orðnar fáar.', 'Veiran drepur þær hraðar en nýjar myndast.'], b: '424; Ro 150' },
     { id: 'munnur', n: 'Sveppasýking í munni', p: [0.05, 6.05, 0.75], x: 'Hún kallast þruska.', kedja: ['Gersveppurinn Candida fjölgar sér í slímhúðinni.', 'T-frumur halda honum ekki lengur niðri.'], b: '424; Ro 150, 151' },
     { id: 'maedi', n: 'Mæði og hósti', p: [-0.95, 3.9, 0.6], x: 'Lungnabólga af völdum svepps er oft fyrsta alvarlega sýkingin.', kedja: ['Sveppurinn fjölgar sér í lungunum.', 'Hann hefur legið þar í dvala.', 'T-frumurnar eru orðnar færri en 200.'], b: 'Ro 151' },

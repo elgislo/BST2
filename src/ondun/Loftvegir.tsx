@@ -6,14 +6,14 @@ import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { Brjost, Klasi, nullstilla } from './Senur'
 import { Endinn, Tred, VEGIR, Veggur, VHORN } from './Vegir'
 
-const FERD: { t: string; q: string; o: string[]; x: string; b: string; horn: Horn }[] = [
+const FERD: { t: string; q: string; o: string[]; x: string; b: string; r?: string[]; horn: Horn }[] = [
   { t: 'Nef', q: 'Hvað gerir nefið við loftið?', o: ['Hitar það, rakar og síar', 'Bætir í það súrefni', 'Fjarlægir koltvísýring'], x: 'Hár við nasirnar grípa stórar agnir, en loftið þyrlast um nefskeljarnar og skilur smærra ryk eftir í slíminu. Á leiðinni hitnar það nær líkamshita og mettar sig af raka áður en það nær í barkann.', b: 'Gu 474', horn: { fra: [3.2, 6.6, 3.4], a: [0, 6.2, 0.6] } },
   { t: 'Kok', q: 'Hvaða hluti koksins er aðeins fyrir loft?', o: ['Nefkok', 'Munnkok', 'Barkakýliskok'], x: 'Úr nefholinu fer loftið beint inn í nefkokið, sem gómfillan getur lokað af þegar þú kyngir. Neðar, í munnkoki og barkakýliskoki, deila loft og matur sömu leið.', b: 'Gr 1040, 1041', horn: { fra: [3, 6.1, 2.2], a: [0, 5.9, 0.3] } },
   { t: 'Barkakýli', q: 'Hvað lokar barkakýlinu þegar þú kyngir?', o: ['Speldið', 'Raddböndin', 'Þindin'], x: 'Inngangur barkakýlisins lokast þegar speldið leggst niður yfir hann við kyngingu. Neðar í rýminu liggja raddböndin, sem eru opin í rólegri öndun en dragast saman og titra þegar þú talar.', b: 'Gu 474; Gr 1059', horn: { fra: [1.4, 5.9, 2.4], a: [0, 5.55, 0.15] } },
   { t: 'Barki', q: 'Hvað kemur í veg fyrir að barkinn falli saman?', o: ['C-laga brjóskskeifur', 'Beinhringir', 'Undirþrýstingur'], x: 'Brjóskskeifurnar ná nær allan hringinn en eru opnar að aftan, þar sem sléttur vöðvi snýr að vélindanu. Bifhár í slímhúðinni sópa slími og föngnum ögnum stöðugt upp á við í kok.', b: 'Gu 472, 473; Gr 172', horn: { fra: [1.6, 5.1, 3], a: [0.05, 4.8, 0] } },
   { t: 'Berkjur', q: 'Hve margar blaðberkjur fara í hægra lungað?', o: ['Þrjár', 'Tvær', 'Fimm'], x: 'Barkinn klofnar í tvær aðalberkjur og síðan fer ein blaðberkja í hvert lungnablað: þrjár til hægri en tvær til vinstri, því hjartað tekur pláss vinstra megin og vinstra lungað er minna.', b: 'Gr 167, 170, 171, 173', horn: { fra: [-0.4, 4.3, 4.2], a: [-0.25, 3.9, 0] } },
   { t: 'Berklingar', q: 'Hvers vegna geta berklingar lokast í astmakasti?', o: ['Þeir hafa sléttan vöðva en ekkert brjósk', 'Þeir fyllast af blóði', 'Brjóskið bólgnar'], x: 'Í berklingunum er brjóskið alveg horfið og veggurinn er nær eingöngu sléttur vöðvi. Þegar bólga, slím og vöðvakrampi koma saman þrengist loftvegurinn skarpt, sérstaklega við útöndun.', b: 'Gu 472, 473, 520; Gr 173', horn: { fra: [-1.6, 3.3, 3], a: [-0.95, 3.15, -0.15] } },
-  { t: 'Lungnablöðrur', q: 'Hvers vegna gengur loftskiptunum svona vel hér?', o: ['Yfirborðið er mikið og veggurinn örþunnur', 'Veggurinn er þykkur og sterkur', 'Bifhárin dæla súrefni'], x: 'Um 300 milljónir lungnablaðra breiða úr sér á um 70 fermetrum, en öndunarhimnan á milli lofts og blóðs er að meðaltali aðeins 0,6 míkrómetrar að þykkt.', b: 'Gu 489, 490', horn: { fra: [0, 0.6, 13], a: [0, 0.4, 0] } },
+  { t: 'Lungnablöðrur', q: 'Hvers vegna gengur loftskiptunum svona vel hér?', o: ['Yfirborðið er mikið og veggurinn örþunnur', 'Veggurinn er þykkur og sterkur', 'Bifhárin dæla súrefni'], x: 'Um 480 milljónir lungnablaðra breiða úr sér á um 70 fermetrum. Þar sem loftið fer í gegn er öndunarhimnan aðeins um 0,6 míkrómetrar að þykkt.', b: 'Gu 489, 490', r: ['ochs04', 'weibel16'], horn: { fra: [0, 0.6, 13], a: [0, 0.4, 0] } },
 ]
 const KL: Horn = { fra: [0, 0.6, 13], a: [0, 0.4, 0] }
 type Syn = 'vegir' | 'ferd'
@@ -25,11 +25,11 @@ export default function Loftvegir({ ramma }: { ramma: Rammi }) {
   const F = FERD[i], fRett = !!F && svar === F.o[0], fk = useMemo(() => (F ? [...F.o].map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]) : []), [i])
   const fBlad = !F ? <><h2>Súrefnið er komið í blóðið</h2><Mal>Leiðin er: nef, kok, barkakýli, barki, berkjur, berklingar og lungnablöðrur.</Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setI(0); setSvar(''); setRangt([]) }}>Aftur</button><button type="button" onClick={() => ramma.onHam('skipti')}>Skoða loftskiptin</button></div></> : (
     <><p className="talning">{F.t}, {i + 1} / {FERD.length}</p><h2>{F.q}</h2><div className="valkostir">{fk.map((x) => <button key={x} type="button" disabled={rangt.includes(x)} className={fRett && x === F.o[0] ? 'svar-rett' : rangt.includes(x) ? 'svar-rangt' : ''} onClick={() => { if (fRett) return; setSvar(x); if (x !== F.o[0]) setRangt([...rangt, x]) }}>{x}</button>)}</div>
-      {svar && !fRett && <p className="domur rangt">Ekki þetta. Reyndu aftur.</p>}{fRett && <><Mal>{F.x} <H b={F.b} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setI(i + 1); setSvar(''); setRangt([]) }}>Áfram</button></div></>}</>
+      {svar && !fRett && <p className="domur rangt">Ekki þetta. Reyndu aftur.</p>}{fRett && <><Mal>{F.x} <H b={F.b} r={F.r} /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => { setI(i + 1); setSvar(''); setRangt([]) }}>Áfram</button></div></>}</>
   )
   const V = VEGIR.find((x) => x.id === vg) ?? VEGIR[0], vi = VEGIR.indexOf(V)
   const vBlad = (
-    <><h2>{V.n}</h2><Mal>{V.x} <H b={V.b} /></Mal>
+    <><h2>{V.n}</h2><Mal>{V.x} <H b={V.b} r={V.r} /></Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => setVg(VEGIR[(vi + 1) % VEGIR.length].id)}>Dýpra</button></div>
       <ol className="skrefalisti">{VEGIR.map((x, k) => <li key={x.id}>{(k === 0 || x.hluti !== VEGIR[k - 1].hluti) && <div className="fyrirsogn">{x.hluti}{k ? ', loftskipti' : ', engin loftskipti'}</div>}<button type="button" aria-current={x.id === V.id} onClick={() => { setVg(x.id); setAllir(false) }}>{x.n}</button></li>)}</ol></>
   )

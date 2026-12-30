@@ -24,7 +24,7 @@ export default function Liffaerin({ heim }: { heim: () => void }) {
   useEffect(() => { history.replaceState(history.state, '', kerfi === 'allt' && !valid ? '#/liffaerin' : `#/liffaerin/${kerfi}${valid ? `/${valid}` : ''}`) }, [kerfi, valid])
   const listi = useMemo(() => LIFFAERI.filter((l) => (kerfi === 'allt' ? l.k[0] !== 'karl' && l.id !== 'tennur' && l.id !== 'augu' : l.k.includes(kerfi))), [kerfi]), leikur = useNafnaleikur(listi, { fjoldi: 12 }), l = LIFFAERI.find((x) => x.id === valid)
   const blad = leikur.virkt ? leikur.blad : l ? (
-    <><button type="button" className="til-baka" onClick={() => setValid(null)}>{kerfi === 'allt' ? 'Allur líkaminn' : KERFI[kerfi]}</button><h2>{l.n}</h2><p className="undirtitill">{l.k.map((k) => KERFI[k]).join(', ')}</p><Mal>{l.x} <H b={l.b} /></Mal>
+    <><button type="button" className="til-baka" onClick={() => setValid(null)}>{kerfi === 'allt' ? 'Allur líkaminn' : KERFI[kerfi]}</button><h2>{l.n}</h2><p className="undirtitill">{l.k.map((k) => KERFI[k]).join(', ')}</p><Mal>{l.x} <H b={l.b} r={l.r} /></Mal>
       <div className="takkar"><button type="button" className="adal" onClick={() => setValid(listi[(listi.indexOf(l) + 1) % listi.length].id)}>Næsta líffæri</button>{l.slod && <button type="button" onClick={() => { location.hash = `/${sidaFyrir(l.id) ?? l.slod}` }}>Kaflinn {ALLIR_KAFLAR.find((k) => k.slod === l.slod)?.nafn}</button>}</div></>
   ) : (
     <><h2>{kerfi === 'allt' ? 'Veldu kerfi eða smelltu á líffæri' : KERFI[kerfi]}</h2>

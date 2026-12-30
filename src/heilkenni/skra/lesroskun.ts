@@ -8,7 +8,7 @@ export const lesroskun: Heilkenni = {
       stadir: [
         { id: 'augu', n: 'Augu', p: [0.3, 6.75, 0.72], hl: 90, sv: 'blettur', d: 7, m: 'Stafirnir sjást', med: { h: 'Stafirnir sjást', x: 'Lestur byrjar í augunum. Þaðan fara boð aftur í sjónbörk í hnakkablaði.', b: '254; Gu 704' } },
         { id: 'wernicke', n: 'Wernicke-svæði', p: [0.5, 7.35, -0.3], hl: 90, sv: 'blettur', d: 7, m: 'Orðin fá merkingu', med: { h: 'Orðin fá merkingu', x: 'Hér er mál túlkað, hvort sem það er heyrt eða lesið. Svæðið er oftast vinstra megin.', b: '255; Gu 699, 701' } },
-        { id: 'broca', n: 'Broca-svæði', p: [0.5, 7.1, 0.45], hl: -90, sv: 'blettur', d: 7, m: 'Orðin mótuð', med: { h: 'Orðin mótuð', x: 'Hér verður til áætlun um hvernig á að segja orðið. Hjá um 95% fólks er svæðið í vinstra hveli.', b: '255; Gu 700, 704' } },
+        { id: 'broca', n: 'Broca-svæði', p: [0.5, 7.1, 0.45], hl: -90, sv: 'blettur', d: 7, m: 'Orðin mótuð', med: { h: 'Orðin mótuð', x: 'Hér verður til áætlun um hvernig á að segja orðið. Hjá flestum er svæðið í vinstra hveli.', b: '255; Gu 700, 704', r: ['mazoyer14'] } },
       ],
     },
     {

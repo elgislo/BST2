@@ -1,7 +1,7 @@
 import type { Spurn } from '../svid/Prof'
 
 export const SPURN: Spurn[] = [
-  { q: 'Hve mikill vökvi fer í sogæðarnar á dag?', o: ['Um 2 til 3 lítrar', 'Um 17 lítrar', 'Um 20 lítrar', 'Um 300 ml'], x: 'Um níu tíundu af vökvanum sem síast út úr háræðum fara beint til baka, en afgangurinn — 2 til 3 lítrar á dag — fer með sogæðum.', b: 'Gu 185, 187' },
+  { q: 'Hve mikill vökvi fer í sogæðarnar á dag?', o: ['Um 2 til 3 lítrar', 'Um 17 lítrar', 'Um 20 lítrar', 'Um 300 ml'], x: 'Vökvi síast út eftir allri háræðinni og fer yfirleitt ekki aftur inn í hana. Sogæðarnar skila honum í blóðið, annars bólgnar vefurinn.', b: 'Gu 187', r: ['woodcock12', 'michel04'] },
   { q: 'Hvað heitir vökvinn þegar hann er kominn inn í sogæð?', o: ['Vessi', 'Millifrumuvökvi', 'Blóðvökvi', 'Sermi'], x: 'Vessi verður til úr millifrumuvökva þegar hann rennur inn í sogæðaháræðar, með sama innihaldi í upphafi.', b: 'Gu 187; Gr 29' },
   { q: 'Hvers vegna lekur vessi ekki aftur út úr sogæðaháræð?', o: ['Þelfrumurnar skarast og lokast innan frá', 'Þar eru vöðvar', 'Veggurinn er þykkur', 'Þrýstingurinn er alltaf núll'], x: 'Skarandi brúnir þelfrumnanna mynda smáar einstefnulokur sem opnast inn á við en lokast þegar þrýstingur hækkar innan frá.', b: 'Gu 187, 188' },
   { q: 'Hvaðan tekur hægri sogæðarásin við vessa?', o: ['Frá efri hluta líkamans hægra megin', 'Frá báðum fótleggjum', 'Frá öllum hægri helmingnum', 'Frá þörmunum'], x: 'Brjóstrásin tekur við öllum neðri hluta líkamans og vinstri efri helmingnum.', b: 'Gu 186; Gr 30' },

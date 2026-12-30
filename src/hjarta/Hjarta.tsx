@@ -88,7 +88,7 @@ function Hringurinn({ tif, setTif }: { tif: boolean; setTif: (t: boolean) => voi
   return (
     <>
       <h2 style={tif ? undefined : { color: LITIR[s.fasi] }}>{tif ? 'Hvað ef gáttirnar titra?' : f.t}</h2>
-      {tif ? <Mal>Rafboðin hringsóla um gáttirnar svo þær titra í stað þess að dragast saman. Blóðið rennur þá aðeins sjálft niður og hjartað dælir 20 til 30% minna. <H b="Gu 152" /></Mal> : <Mal>{f.x} <H b={f.b} /></Mal>}
+      {tif ? <Mal>Rafboðin hringsóla um gáttirnar svo þær titra í stað þess að dragast saman. Blóðið rennur þá aðeins sjálft niður og hjartað dælir 20 til 30% minna. <H b="Gu 152" /></Mal> : <Mal>{f.x} <H b={f.b} r={f.r} /></Mal>}
       <div className="maelar">
         <div className="blodmaelir"><span>Blóð í hvoru hvolfi</span><b>{Math.round(s.ml)} mL</b><i><u style={{ width: `${(s.ml / 130) * 100}%` }} /></i></div>
       </div>

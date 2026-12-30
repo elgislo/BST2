@@ -34,30 +34,28 @@ export function Haraedarveggur({ opid, gluggi = true, lit = ['#9fd8a8', '#4f9a70
 export type Orsok = 'engin' | 'stifla' | 'thrystingur' | 'hreyfing'
 const FR: P3[] = []
 for (let i = 0; i < 900 && FR.length < 34; i++) { const p: P3 = [(slembi(i, 1) - 0.5) * 11.4, -1.15 + slembi(i, 2) * 2.5, (slembi(i, 3) - 0.72) * 3]; if (FR.every((q) => Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]) > 1.02)) FR.push(p) }
-/** Háræð, vefur og sogæðaháræð. 20 lítrar út, 17 til baka, 3 í sogæð. */
+/** Háræð, vefur og sogæðaháræð. Vökvinn síast út eftir allri háræðinni, mest fremst, og fer í sogæðina. Þegar eitthvað bilar verður hluti hans eftir í vefnum. */
 export function Vefur({ orsok = 'engin', nofn = true }: { orsok?: Orsok; nofn?: boolean }) {
   const g = useNet('sjuk'), b = useMjukt(orsok === 'engin' ? 0 : 1, 0.45), stif = useMjukt(orsok === 'stifla' ? 1 : 0, 1.5), rennsli = useMjukt(orsok === 'stifla' ? 0.02 : orsok === 'hreyfing' ? 0.25 : 1, 1), thr = useMjukt(orsok === 'thrystingur' ? 1 : 0, 1), tappi = useRef<THREE.Group>(null), hop = useRef<THREE.Group>(null), haed = useRef<THREE.Group>(null)
-  const te = useVef({ a: '#8a5aa8', b: '#4e2a66', tid: 3, hryf: 0.03 }), F = useMemo(() => new Float32Array(260), []), y0 = 2.05
+  const te = useVef({ a: '#8a5aa8', b: '#4e2a66', tid: 3, hryf: 0.03 }), F = useMemo(() => Float32Array.from({ length: 260 }, (_, i) => slembi(i, 11)), []), y0 = 2.05
   useFrame(() => { if (tappi.current) { tappi.current.visible = stif.current > 0.04; tappi.current.scale.setScalar(stif.current) } if (haed.current) haed.current.position.y = y0 + b.current * 0.35; if (hop.current) hop.current.position.y = -1.9 - b.current * 0.45 })
   return <group position={[0.8, 0.35, 0]}>
     <group ref={haed} position={[0, y0, 0]}><Aedabutur y={0} r={0.62} l={13.5} korn={16} /></group>
     <group ref={hop} position={[0, -1.9, 0]}><Haraedarveggur opid={() => 0.25 + 0.75 * rennsli.current} /><group ref={tappi} position={[3.75, 0, 0]} visible={false}><mesh geometry={g.krabbi1} material={te} scale={0.82} /></group>
       {nofn && <Merki position={[0.4, -0.72, 0.4]} hlid={50} texti="Sogæðaháræð, lokuð í annan endann" flokkur="lina" />}{orsok === 'stifla' && <Merki position={[3.75, 0.7, 0.4]} hlid={50} texti="Stífla" flokkur="lina fremst" />}</group>
     <Agnir n={FR.length} litur="#e8a596" ljos={0.05} f={(i, t, o) => { const [x, y, z] = FR[i], k = 1 + 0.16 * b.current; o.position.set(x * k, y * (1 + 0.24 * b.current) + 0.03 * Math.sin(t + i), z * k); o.rotation.set(i, i * 2.3, 0.1 * Math.sin(t * 0.4 + i)); o.scale.setScalar(0.5 + 0.09 * slembi(i, 7)) }}><primitive object={g.tfruma_sma} attach="geometry" /></Agnir>
-    <Agnir n={260} litur="#fff" lita={(i, c) => { c.set(i % 5 === 0 && i < 130 && F[i] > 0.62 ? VESSI : VATN) }} f={(i, t, o, dt) => {
-      const auka = i >= 130, sog = !auka && i % 5 === 0, B = b.current
-      F[i] += dt * (0.1 + 0.05 * slembi(i, 1)) * (sog && F[i] > 0.55 ? Math.max(0.05, rennsli.current) : 1) * (auka ? 0.4 : 1)
-      if (F[i] > 1) F[i] = 0
-      const u = F[i], v = 1 + 0.24 * B, x0 = -5.6 + slembi(i, 2) * 3.6, z = -0.2 + slembi(i, 3) * 1.1, ht = y0 + 0.35 * B
+    <Agnir n={260} litur="#fff" lita={(i, c) => { c.set(i < 130 && F[i] > 0.62 ? VESSI : VATN) }} f={(i, t, o, dt) => {
+      const auka = i >= 130, eftir = orsok !== 'engin' && i % 3 !== 0, B = b.current
+      F[i] += dt * (0.1 + 0.05 * slembi(i, 1)) * (!auka && F[i] > 0.55 ? Math.max(0.05, rennsli.current) : 1) * (auka ? 0.4 : 1)
+      if (F[i] > 1 || (eftir && !auka && F[i] > 0.55)) F[i] = 0
+      const u = F[i], v = 1 + 0.24 * B, s0 = slembi(i, 2) ** 1.7, x0 = -5.6 + s0 * 10.6, z = -0.2 + slembi(i, 3) * 1.1, ht = y0 + 0.35 * B
       if (auka) { if (slembi(i, 5) > B * (0.75 + 0.25 * thr.current)) return false; o.position.set(-5.4 + slembi(i, 2) * 10.8 + 0.2 * Math.sin(t * 0.7 + i), (-1.1 + slembi(i, 6) * 2.3) * v + 0.15 * Math.sin(t * 0.9 + i * 3), z + 0.5 * slembi(i, 9)); o.scale.setScalar(0.9 * mjuk(0, 0.1, B)); return }
-      if (sog) { // í gegnum vefinn og inn í sogæðaháræð
-        const xs = -3 + slembi(i, 4) * 5.4, a = mjuk(0, 0.55, u), c = mjuk(0.55, 1, u); if (orsok === 'stifla' && u > 0.72) { o.position.set(lerp(xs, 3, 0.4 + 0.5 * slembi(i, 8)), -1.9 - 0.45 * B + (slembi(i, 6) - 0.5) * 0.8, 0.1); return }
-        o.position.set(lerp(lerp(x0, xs, a), 6.6, c), u < 0.62 ? lerp(ht - 0.45, -1.7 - 0.45 * B, a) : -1.9 - 0.45 * B + (slembi(i, 6) - 0.5) * 0.7, lerp(z + 0.4, 0.1, a)); o.scale.setScalar(Math.min(1, u * 14, (1 - u) * 10) * 1.15); return
+      { // í gegnum vefinn og inn í sogæðaháræð
+        const xs = -3 + (0.6 * s0 + 0.4 * slembi(i, 4)) * 5.4, a = mjuk(0, 0.55, u), c = mjuk(0.55, 1, u); if (orsok === 'stifla' && u > 0.72) { o.position.set(lerp(xs, 3, 0.4 + 0.5 * slembi(i, 8)), -1.9 - 0.45 * B + (slembi(i, 6) - 0.5) * 0.8, 0.1); return }
+        o.position.set(lerp(lerp(x0, xs, a), 6.6, c), u < 0.62 ? lerp(ht - 0.45, -1.7 - 0.45 * B, a) : -1.9 - 0.45 * B + (slembi(i, 6) - 0.5) * 0.7, lerp(z + 0.4 + 0.75 * mjuk(0.05, 0.25, u), 0.1, mjuk(0.42, 0.6, u))); o.scale.setScalar(Math.min(1, u * 14, (1 - u) * 10, eftir ? Math.max(0, 0.55 - u) * 9 : 1) * 1.15)
       }
-      const x1 = 1.2 + slembi(i, 4) * 4.2, y1 = -0.9 + slembi(i, 6) * 1.7
-      o.position.set(lerp(x0, x1, mjuk(0.1, 0.9, u)), lerp(ht - 0.45, y1 * v, Math.sin(Math.min(1, Math.max(0, u)) * Math.PI) ** 0.7), z + 0.5 * Math.sin(u * Math.PI)); o.scale.setScalar(Math.min(1, u * 14, (1 - u) * 10))
     }}><sphereGeometry args={[0.085, 12, 9]} /></Agnir>
-    {nofn && <><Merki position={[-4.6, y0 + 0.62, 0.3]} hlid={40} texti="Slagæðarendi: út" flokkur="lina" /><Merki position={[4.2, y0 + 0.62, 0.3]} hlid={30} texti="Bláæðarendi: inn" flokkur="lina" /><Merki position={[4.6, -0.1, 1]} hlid={40} texti="Vefjafruma" flokkur="lina daufur" /></>}
+    {nofn && <><Merki position={[-4.6, y0 + 0.62, 0.3]} hlid={40} texti="Slagæðarendi, mest út" flokkur="lina" /><Merki position={[4.2, y0 + 0.62, 0.3]} hlid={30} texti="Bláæðarendi, minna út" flokkur="lina" /><Merki position={[4.6, -0.1, 1]} hlid={40} texti="Vefjafruma" flokkur="lina daufur" /></>}
   </group>
 }
 /** Nærmynd: frumurnar gliðna eða leggjast saman eftir þrýstingi. */

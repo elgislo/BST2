@@ -50,11 +50,11 @@ export const RAFBOD: Skref[] = [
   { t: 'His-knippi og greinar', x: 'Bandvefur einangrar gáttirnar frá hvolfunum og His-knippið er eina leiðin í gegn. Það klofnar svo í hægri og vinstri grein sem liggja niður hvolfaskilin í átt að hjartabroddi.', b: 'Gu 118; Gr 197, 198', valid: 'greinar', horn: horn([0.15, -0.15, 0.1], 2.5, [0.35, 0.05, 1]) },
   { t: 'Purkinje-þræðir', x: 'Nú liggur á. Þræðirnir leiða boðið um sex sinnum hraðar en vöðvinn sjálfur og ná um öll hvolfin á 0,03 sekúndum. Þess vegna dragast hvolfin saman nánast í einu og kreista af fullum krafti.', b: 'Gu 115, 117, 118', valid: 'purkinje', horn: horn([0.15, -0.15, 0.1], 2.9, [0.6, -0.35, 0.8]) },
 ]
-export const FASAR = {
+export const FASAR: Record<'slokun' | 'gattir' | 'hvolf', { t: string; x: string; b: string; r?: string[] }> = {
   slokun: { t: 'Slökun', x: 'Hvolfin slakna og þrýstingurinn í þeim fellur. Blóðið sem beið í gáttunum ýtir AV-lokunum opnum og rennur niður. Um 80% af fyllingunni koma svona, án þess að gáttirnar hjálpi til.', b: 'Gu 105, 106' },
-  gattir: { t: 'Gáttaslag', x: 'Gáttirnar dragast saman og bæta við síðustu 20 prósentunum. Nú er hvolfið fullt, með um 130 mL, og tilbúið í slagið.', b: 'Gu 105, 106; 362' },
+  gattir: { t: 'Gáttaslag', x: 'Gáttirnar dragast saman og bæta við síðustu 20 prósentunum. Hlutur þeirra vex með aldri, úr um 10 í 40%. Nú er hvolfið fullt, með um 130 mL, og tilbúið í slagið.', b: 'Gu 105, 106; 362', r: ['alhogbani12'] },
   hvolf: { t: 'Hvolfaslag', x: 'Þrýstingurinn rýkur upp og AV-lokurnar skellast aftur. Örstutta stund eru allar lokur lokaðar. Svo opnast hálfmánalokurnar og um 70 mL fara út. Afgangurinn verður eftir í hvolfinu.', b: 'Gu 106' },
-} as const
+}
 export const PROFHLUTAR = ['hgatt', 'vgatt', 'hslegill', 'vslegill', 'thriblodka', 'miturloka', 'lungnaloka', 'osaedarloka', 'osaed', 'efriholaed', 'nedriholaed', 'lungnastofn']
 
 /** Öll leiðin í réttri röð, notuð í spurningunum „hvert næst“. */

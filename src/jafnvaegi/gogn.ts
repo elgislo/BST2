@@ -17,7 +17,7 @@ export const ATVIK: { id: Atvik; n: string; h: string; x: string; b: string; s: 
   { id: 'salt', n: 'Saltmáltíð', h: 'Blóðmagnið eykst', x: 'Aukið salt dregur vatn inn í utanfrumuvökvann og hækkar blóðmagn og þrýsting. Þrýstinemar draga úr driftaugaboðum, gáttir hjartans teygjast og losa ANP, og nýrun auka útskilnað salts og vatns.', b: 'Gu 205, 218, 339', s: ['Þrýstinemar senda fleiri boð', 'Flökkutaug hægir á hjartanu', 'Gáttir teygjast og losa ANP', 'Meira salt og vatn í þvagi'] },
   { id: 'standa', n: 'Standa upp', h: 'Blóðið sígur niður', x: 'Þyngdaraflið togar blóðið niður í bláæðar fótleggjanna og þrýstingurinn í höfðinu fellur. Þrýstinemarnir grípa strax inn í og þrengja æðar á örfáum sekúndum, annars svimar mann eða líður yfir mann.', b: 'Gu 173, 205', s: ['Þrýstinemar senda færri boð', 'Mænukylfan bregst við', 'Púls hækkar og æðar þrengjast'] },
 ]
-export const HATH: [string, string][] = [['Eðlilegt', 'undir 120 og undir 80'], ['Forstig', '120 til 139 eða 80 til 89'], ['1. stig', '140 til 159 eða 90 til 99'], ['2. stig', '160 eða meira, eða 100 eða meira']]
+export const HATH: [string, string][] = [['Eðlilegt', 'undir 120 og undir 70'], ['Forstig', '120 til 139 eða 70 til 89'], ['1. stig', '140 til 159 eða 90 til 99'], ['2. stig', '160 eða meira, eða 100 eða meira']]
 /* ---------- Hvað gerist ef ---------- */
 export type Straumteg = 'taug' | 'hormon' | 'vatn' | 'blod' | 'loft'
 export interface Skref { h: string; x: string; b: string; lysa: string[]; str?: [string, string, Straumteg][]; p: { puls?: number; ond?: number; thr?: number; vod?: number; mag?: number } }

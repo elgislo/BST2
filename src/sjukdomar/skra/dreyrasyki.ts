@@ -37,7 +37,7 @@ export const dreyrasyki: Sjukdomur = {
     h: 'Hvernig finnst dreyrasýki?', x: 'Blóðprufa sýnir hvar í keðjunni bilunin er.', b: 'Ro 455',
     lidir: [
       { id: 'ptt', n: 'Storkutími, PTT', heil: 'Eðlilegur tími.', x: 'Innri leið storknunar er of hæg. Tíminn lagast ef eðlilegu plasma er blandað við sýnið.', b: 'Ro 455', s: 0.25 },
-      { id: 'flogur', n: 'Blóðflögur', heil: '150.000 til 300.000 í míkrólítra.', x: 'Fjöldinn er eðlilegur. Þess vegna sjást ekki örsmáar punktblæðingar í húð.', b: 'Gu 451; Ro 455', s: 0.25 },
+      { id: 'flogur', n: 'Blóðflögur', heil: '150.000 til 400.000 í míkrólítra.', x: 'Fjöldinn er eðlilegur. Þess vegna sjást ekki örsmáar punktblæðingar í húð.', b: 'Ro 455; 340', r: ['mounce24'], s: 0.25 },
       { id: 'virkni', n: 'Virkni þáttar VIII', heil: 'Allt að 100%.', x: 'Undir 1% telst svæsin dreyrasýki. Með meira en það blæðir helst eftir högg eða aðgerð.', b: 'Ro 455', s: 0.75 },
     ],
   },

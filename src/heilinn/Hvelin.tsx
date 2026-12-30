@@ -1,6 +1,6 @@
 /** Hvelin tvö, hvelatengslin á milli og leiðin frá sjónsviði inn í hvelið hinum megin.
  * Sama hnitakerfi og í Heilamynd.tsx: 1 eining = 10 cm, hægri hlið líkamans við −x, framhliðin við +z.
- * Málstöðvarnar eru í vinstra hveli (+x) hjá um 95% fólks. */
+ * Málstöðvarnar eru í vinstra hveli (+x) hjá flestum. */
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
