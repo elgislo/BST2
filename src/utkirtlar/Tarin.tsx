@@ -18,11 +18,11 @@ import { Maelar } from './Maelar'
 type Hamur = 'venju' | 'ryk' | 'gratur' | 'stifla' | 'thurrt'
 /** p er framleiðsla og op er hve opin leiðin niður í nef er. */
 const HAMIR: Record<Hamur, { n: string; h: string; x: string; b: string; p: number; op: number }> = {
-  venju: { n: 'Venjulegt', h: 'Hvert blikk dreifir tárum', x: 'Tárakirtillinn seytlar stöðugt. Augnlokin draga tárin yfir augað frá gagnauga að nefi, þar sem þau safnast í krókinn og sogast burt.', b: 'Gr 932; 286', p: 0.24, op: 1 },
+  venju: { n: 'Venjulegt', h: 'Hvert blikk dreifir tárum', x: 'Tárin hreinsa augað og halda því röku. Tárakirtillinn seytlar stöðugt. Augnlokin draga tárin yfir augað frá gagnauga að nefi, þar sem þau safnast í krókinn og sogast burt.', b: 'Gr 932; 286', p: 0.24, op: 1 },
   ryk: { n: 'Ryk í auga', h: 'Tárin skola rykinu burt', x: 'Ertingin fær kirtilinn til að losa miklu meira en venjulega. Tárin þynna og skola burt því sem ertir.', b: '286', p: 1.1, op: 1 },
   gratur: { n: 'Grátur', h: 'Leiðin niður í nef yfirfyllist', x: 'Kirtillinn losar meira en gangurinn ræður við. Hluti fer niður í nef, svo það rennur úr því, og hluti niður kinnina.', b: '286', p: 1.5, op: 1 },
-  stifla: { n: 'Stíflaður gangur', h: 'Tárin komast ekki niður', x: 'Kirtillinn losar ekki meira en venjulega. Tárin komast bara ekki niður í nefið og renna því út af hvarminum.', b: 'Gr 932', p: 0.34, op: 0 },
-  thurrt: { n: 'Þurr augu', h: 'Tárafilman slitnar', x: 'Þegar kirtillinn losar of lítið þornar þekjan á hornhimnunni. Hún getur þá bólgnað og fengið sár.', b: 'Ro 132', p: 0.03, op: 1 },
+  stifla: { n: 'Hvað ef gangurinn stíflast?', h: 'Tárin komast ekki niður', x: 'Kirtillinn losar ekki meira en venjulega. Tárin komast bara ekki niður í nefið og renna því út af hvarminum.', b: 'Gr 932', p: 0.34, op: 0 },
+  thurrt: { n: 'Hvað ef tárin vantar?', h: 'Tárafilman slitnar', x: 'Þegar kirtillinn losar of lítið þornar þekjan á hornhimnunni. Hún getur þá bólgnað og fengið sár.', b: 'Ro 132', p: 0.03, op: 1 },
 }
 interface Vokvi { /** magn á auga */ v: number; nef: number; kinn: number; blikk: number; rod: number }
 const MID: P3 = [-3.1, 1.05, 6.8], GR = Math.PI / 180

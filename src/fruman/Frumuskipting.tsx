@@ -86,7 +86,8 @@ const lesaHam = (): Ham => {
 }
 
 export default function Frumuskipting({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>(lesaHam)
+  const [ham, setHam] = useState<Ham>(lesaHam), hamur = useRef(ham)
+  hamur.current = ham
   const [pm, setPm] = useState(0), [spilarM, setSpilarM] = useState(true)
   const [p, setP] = useState(0), [spilar, setSpilar] = useState(true), [egg, setEgg] = useState(false)
   const [profGerd, setProfGerd] = useState<'meiosa' | 'mitosa'>('meiosa')
@@ -95,8 +96,10 @@ export default function Frumuskipting({ heim }: { heim: () => void }) {
 
   const kyn = useKynning(KYN, { n: 'Líkaminn er alltaf að skipta um frumur', allt: 'Báðar', smatt: 'Smelltu á aðra skiptinguna til að sjá til hvers hún er.', texti: <><Mal>Frumur slitna og deyja alla ævi. Nýjar verða til þegar fruma afritar erfðaefnið sitt og skiptir sér í tvennt. Yfirhúðin endurnýjast þannig á um tveimur mánuðum. <H b="59; Al 705" /></Mal>
     <Mal>Stöðvist skiptingarnar, eins og við mikla geislun, verður slímhúð þarmanna ber á nokkrum dögum og líkaminn tapar miklum vökva. Skipti frumur sér þegar þær eiga ekki að gera það getur orðið til æxli. <H b="Al 705, 713" /></Mal></> })
-  const spilaM = (v: boolean) => { if (v && timi.p >= 0.999) timi.p = 0; timi.spilar = v; setSpilarM(v) }
-  const spila = (v: boolean) => { if (v && mei.p >= 0.999) mei.p = 0; mei.spilar = v; setSpilar(v) }
+  /** Hreyfingin stoppar í lok hvers fasa. Spili hún aftur þaðan heldur hún áfram inn í næsta fasa. */
+  const fasi = useRef({ mit: 0, mei: 0 }), inn = (p: number, f: { fra: number }[]) => (p >= 0.999 ? 0 : f.find((x) => x.fra > p && x.fra - p < 0.002)?.fra ?? p)
+  const spilaM = (v: boolean) => { if (v) { timi.p = inn(timi.p, MIT_FASAR); fasi.current.mit = mitFasi(timi.p) } timi.spilar = v; setSpilarM(v) }
+  const spila = (v: boolean) => { if (v) { mei.p = mei.hand ? (mei.p >= 0.999 ? 0 : mei.p) : inn(mei.p, MEI_FASAR); fasi.current.mei = meiFasi(mei.p) } mei.spilar = v; setSpilar(v) }
   const nyKyn = (v = val) => { Object.assign(mei, { p: VIDMID, spilar: false, hand: true, egg: false, snua: [...v.snua], vixl: [...v.vixl], radad: [1, 1, 1, 1].map(() => (Math.random() < 0.5 ? -1 : 1)) }); setVal(v); setValin(null); setOk(null); setP(VIDMID) }
 
   const stillaHam = (h: Ham) => {
@@ -111,7 +114,11 @@ export default function Frumuskipting({ heim }: { heim: () => void }) {
   useEffect(() => {
     timi.p = 0; timi.spilar = true
     mei.hand = false; mei.egg = false; mei.snua = [0, 0]; mei.vixl = [true, true]; mei.radad = [1, 1, 1, 1]; mei.p = 0; mei.spilar = true
-    const id = setInterval(() => { setPm(timi.p); setSpilarM(timi.spilar); setP(mei.p); setSpilar(mei.spilar) }, 60)
+    const id = setInterval(() => {
+      const h = hamur.current, a = mitFasi(timi.p), b = meiFasi(mei.p)
+      if (h === 'mitosa' && timi.spilar && a > fasi.current.mit) { timi.p = MIT_FASAR[a].fra - 0.001; timi.spilar = false }
+      if (h === 'meiosa' && mei.spilar && b > fasi.current.mei) { mei.p = MEI_FASAR[b].fra - 0.001; mei.spilar = false }
+      setPm(timi.p); setSpilarM(timi.spilar); setP(mei.p); setSpilar(mei.spilar) }, 60)
     return () => { clearInterval(id); mei.hand = false }
   }, [])
   useEffect(() => {
@@ -140,11 +147,13 @@ export default function Frumuskipting({ heim }: { heim: () => void }) {
 
   const svarad = q.svar >= 0
   const blad = ham === 'heild' ? kyn.blad : ham === 'mitosa' ? (
-    <><h2>{fm.t}</h2><Mal>{fm.x} <H b="Al 620–625" /></Mal>{im === 3 && <Mal>{BREGST.mit} <H b="Al 619, 780" /></Mal>}
+    <><h2>{fm.t}</h2>{im === 0 && <Mal className="smatt">Markmiðið er tvær frumur með nákvæmlega sama erfðaefni. Fylgdu litningunum skref fyrir skref. <H b="Al 622" /></Mal>}<Mal>{fm.x} <H b="Al 620–625" /></Mal>{im === 3 && <Mal>{BREGST.mit} <H b="Al 619, 780" /></Mal>}
+      <div className="takkar"><button type="button" className="adal" onClick={() => { if (spilarM) timi.p = MIT_FASAR[im + 1]?.fra ?? 0; spilaM(true) }}>{im < MIT_FASAR.length - 1 ? 'Næsta skref' : 'Byrja aftur'}</button></div>
       <Mal className="smatt">Hér eru teiknaðir fjórir litningar svo hægt sé að fylgja þeim. Líkamsfrumur manna hafa 46. <H b="Al 180" /></Mal></>
   ) : ham === 'meiosa' ? (
     <><div className="valkostir i-rod" role="group" aria-label="Kynfrumur"><button type="button" aria-pressed={!egg} onClick={() => { mei.egg = false; setEgg(false) }}>Sáðfrumur</button><button type="button" aria-pressed={egg} onClick={() => { mei.egg = true; setEgg(true) }}>Eggfruma</button></div>
-      <h2>{f.t}</h2><Mal>{f.x} <H b={f.b} /></Mal>{i === 3 && <Mal>{BREGST.mei} <H b="Al 656; Ro 237" /></Mal>}{egg && EGG[i] && <Mal>{EGG[i]} <H b="Gu 989, 1003" /></Mal>}
+      <h2>{f.t}</h2>{i === 0 && <Mal className="smatt">Markmiðið er kynfrumur með helmingi litninganna. Þá fær barnið jafn marga litninga og foreldrarnir. <H b="Al 646, 647" /></Mal>}<Mal>{f.x} <H b={f.b} /></Mal>{i === 3 && <Mal>{BREGST.mei} <H b="Al 656; Ro 237" /></Mal>}{egg && EGG[i] && <Mal>{EGG[i]} <H b="Gu 989, 1003" /></Mal>}
+      <div className="takkar"><button type="button" className="adal" onClick={() => { if (spilar) mei.p = MEI_FASAR[i + 1]?.fra ?? 0; spila(true) }}>{i < MEI_FASAR.length - 1 ? 'Næsta skref' : 'Byrja aftur'}</button></div>
       <Mal className="smatt">Rautt og appelsínugult er frá móður, blátt og grænt frá föður. Fjórir litningar eru teiknaðir í stað 46.</Mal></>
   ) : ham === 'kyn' ? (
     p <= VIDMID + 0.005 ? (

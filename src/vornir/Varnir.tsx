@@ -95,7 +95,7 @@ function MinniBlad() {
 
 export default function Varnir({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('heild'), [leid, setLeid] = useState<Leid>('hud'), [k, setK] = useState(0)
-  const [kl, setKl] = useState(() => ({ vaki: 3, rod: stokka([0, 1, 2, 3, 4, 5, 6, 7, 8]), stig: 'leita' as KlonStig, rangt: null as number | null, fundin: 0 })), [hiv, setHiv] = useState(false)
+  const [kl, setKl] = useState(() => ({ vaki: 3, rod: stokka([0, 1, 2, 3, 4, 5, 6, 7, 8]), stig: 'leita' as KlonStig, rangt: null as number | null, fundin: 0 }))
   const [fl, setFl] = useState(0), [hl, setHl] = useState<'heild' | 'endar' | 'stofn' | 'bundid'>('endar')
   const kyn = useKynning(KYN, { n: 'Varnirnar finna það sem á ekki heima hér', texti: <><Mal>Hvítu blóðkornin þekkja eigin frumur líkamans frá bakteríum, veirum og öðru framandi. Þau gleypa það eða mynda mótefni sem gera það óvirkt. <H b="Gu 6" /></Mal><Mal>Húðin og átfrumurnar taka á öllum sýklum eins. Eitilfrumurnar læra aftur á móti að þekkja hvern sýkil, og það tekur tíma. Barn sem fæðist án þeirra deyr úr sýkingu á fyrstu dögunum nema það fái mikla meðferð. <H b="Gu 433, 434" /></Mal></> })
   const L = LEIDIR[leid], s = L.s[k], node = ['syna', 'hjalp', 'plasma', 'tdrap', 'minni', 'muna'].includes(s.id)
@@ -106,7 +106,7 @@ export default function Varnir({ heim }: { heim: () => void }) {
     bundin: ['Rétt fruma fundin', 'Mótefnavakinn er bundinn við viðtakann. Til að mynda öflugt mótefnasvar þarf B-fruman nú hjálp frá T-hjálparfrumu.', 'Gu 436, 441; Ja 18, 20'],
     fjolgun: ['Klónval', 'Virkjaða B-fruman skiptir sér aftur og aftur í um 1000 eins afkomendur sem þekkja allir sama vakann. Þeir verða plasmafrumur eða minnisfrumur.', 'Gu 435, 437; Ja 16, 23'],
     motefni: ['Mótefnin eru komin', 'Plasmafrumurnar losa mótefni með sömu bindisérhæfni og viðtakinn hafði. Minnisfrumurnar bíða næstu heimsóknar.', 'Gu 437; Ja 23, 419'],
-    bilud: ['Ekkert gerist', 'Án CD4 T-hjálparfrumna vantar örvunarboðin sem B-fruman þarf. HIV ræðst einmitt á T-hjálparfrumur og lamar bæði frumubundið og mótefnabundið ónæmi.', 'Gu 440, 441; Ja 576'],
+    bilud: ['Hvað ef T-hjálparfrumurnar vantar?', 'Þá gerist ekkert. Án CD4 T-hjálparfrumna vantar örvunarboðin sem B-fruman þarf. HIV ræðst einmitt á T-hjálparfrumur og lamar bæði frumubundið og mótefnabundið ónæmi.', 'Gu 440, 441; Ja 576'],
   }
   const f = FLOKKAR[fl]
   const blad = ham === 'heild' ? kyn.blad : ham === 'syking' ? (
@@ -115,8 +115,8 @@ export default function Varnir({ heim }: { heim: () => void }) {
       <div className="takkar"><button type="button" disabled={!k} onClick={() => setK(k - 1)}>Til baka</button><button type="button" className="adal" onClick={() => { if (k < L.s.length - 1) setK(k + 1); else { setLeid(leid === 'hud' ? 'aftur' : leid === 'aftur' ? 'veira' : 'hud'); setK(0) } }}>{k < L.s.length - 1 ? 'Áfram' : leid === 'hud' ? 'Sami sýkill aftur' : leid === 'aftur' ? 'Prófa veiru' : 'Byrja aftur'}</button></div></>
   ) : ham === 'klon' ? (
     <><p className="talning">{kl.fundin} {kl.fundin === 1 ? 'sýkli' : 'sýklum'} eytt</p><h2>{KT[kl.stig][0]}</h2><Mal>{KT[kl.stig][1]} <H b={KT[kl.stig][2]} /></Mal>
-      <div className="takkar">{kl.stig === 'bundin' && <button type="button" className="adal" onClick={() => setKl({ ...kl, stig: hiv ? 'bilud' : 'fjolgun', fundin: kl.fundin + (hiv ? 0 : 1) })}>Kalla á T-hjálparfrumu</button>}{(kl.stig === 'motefni' || kl.stig === 'bilud') && <button type="button" className="adal" onClick={nyrVaki}>Næsti sýkill</button>}
-        <button type="button" aria-pressed={hiv} onClick={() => { setHiv(!hiv); if (kl.stig === 'bilud') setKl({ ...kl, stig: 'bundin' }) }}>Engar T-hjálparfrumur</button></div></>
+      <div className="takkar">{kl.stig === 'bundin' && <button type="button" className="adal" onClick={() => setKl({ ...kl, stig: 'fjolgun', fundin: kl.fundin + 1 })}>Kalla á T-hjálparfrumu</button>}{(kl.stig === 'motefni' || kl.stig === 'bilud') && <button type="button" className="adal" onClick={nyrVaki}>Næsti sýkill</button>}
+        {(kl.stig === 'bundin' || kl.stig === 'bilud') && <button type="button" onClick={() => setKl({ ...kl, stig: kl.stig === 'bilud' ? 'bundin' : 'bilud' })}>{kl.stig === 'bilud' ? 'Fá T-hjálparfrumurnar aftur' : 'Hvað ef T-hjálparfrumurnar vantar?'}</button>}</div></>
   ) : ham === 'minni' ? <MinniBlad /> : ham === 'motefni' ? (
     <><h2>Mótefni</h2><Mal>{hl === 'stofn' ? 'Fasti hlutinn í stofninum (Fc) ræður flokknum og hvaða verkefni mótefnið sinnir, til dæmis hvort átfruma tekur við því eða hvort það ræsir þáttakerfið.' : hl === 'bundid' ? 'Liðamótin leyfa örmunum að hreyfast, svo eitt mótefni getur bundist tveimur sýklum samtímis og kekkt þá saman.' : 'Dæmigert IgG-mótefni er úr fjórum keðjum: tveimur þungum og tveimur léttum. Breytilegir endar armanna mynda tvo eins bindistaði fyrir mótefnavaka.'} <H b={hl === 'bundid' ? 'Gu 438; Ja 141' : hl === 'stofn' ? 'Gu 438; Ja 27, 141' : 'Gu 437; Ja 141'} /></Mal>
       <div className="valkostir i-rod"><button type="button" aria-pressed={hl === 'endar'} onClick={() => setHl('endar')}>Bindistaðir</button><button type="button" aria-pressed={hl === 'bundid'} onClick={() => setHl('bundid')}>Tveir sýklar í einu</button></div>

@@ -51,11 +51,11 @@ function Senan({ s, lokad }: { s: Skref; lokad: boolean }) {
   </group>
 }
 export default function Kirtilfruman({ ramma }: { ramma: Rammi }) {
-  const [s, setS] = useState<Skref>(4), [lokad, setL] = useState(false), S = SKREF[s], stopp = lokad && s > 0
-  return <Leiksvid {...ramma} lykill={`${s}${lokad}`} blad={<><p className="talning">{s + 1} / 5</p><h2>{stopp ? 'Boðið kemst ekki inn' : S.h}</h2>
-    <Mal>{stopp ? <>Lyf sem loka múskarínviðtökum sitja á M3-viðtakanum. Kalsíum hækkar ekki, klóríðgöngin haldast lokuð og munnurinn þornar. <H b="Ro 555; RD 184" /></> : <>{S.x} <H b={S.b} r={S.r} /></>}</Mal>
+  const [s, setS] = useState<Skref>(0), [lokad, setL] = useState(false), S = SKREF[s], stopp = lokad && s > 0
+  return <Leiksvid {...ramma} lykill={`${s}${lokad}`} blad={<><p className="talning">{s + 1} / 5</p><h2>{stopp ? 'Hvað ef viðtakinn lokast?' : S.h}</h2>{s === 0 && <Mal className="smatt">Munnvatnið skolar burt bakteríum og ver tennurnar. Hér sérðu hvernig ein kirtilfruma býr það til, skref fyrir skref. <H b="Gu 776" /></Mal>}
+    <Mal>{stopp ? <>Þá kemst boðið ekki inn. Þetta gera lyf sem loka múskarínviðtökum. Kalsíum hækkar ekki, klóríðgöngin haldast lokuð og munnurinn þornar. <H b="Ro 555; RD 184" /></> : <>{S.x} <H b={S.b} r={S.r} /></>}</Mal>
     <div className="valkostir i-rod" role="group" aria-label="Skref">{SKREF.map((x, i) => <button key={x.t} type="button" aria-pressed={i === s} onClick={() => setS(i as Skref)}>{x.t}</button>)}</div>
-    <div className="takkar"><button type="button" className="adal" onClick={() => setS(((s + 1) % 5) as Skref)}>{s === 4 ? 'Byrja aftur' : 'Næsta skref'}</button><button type="button" aria-pressed={lokad} onClick={() => { setL(!lokad); if (!s) setS(4) }}>{lokad ? 'Opna viðtakann' : 'Loka viðtakanum'}</button></div>
+    <div className="takkar"><button type="button" className="adal" onClick={() => setS(((s + 1) % 5) as Skref)}>{s === 4 ? 'Byrja aftur' : 'Næsta skref'}</button><button type="button" aria-pressed={lokad} onClick={() => { setL(!lokad); if (!s) setS(4) }}>{lokad ? 'Opna viðtakann' : 'Hvað ef viðtakinn lokast?'}</button></div>
     <ul className="lykill i-rod">{([['Klóríð', CL], ['Natríum', NA], ['Vatn', VATN], ['Kalsíum', CA]] as const).map(([n, c]) => <li key={n}><i style={{ background: c }} />{n}</li>)}</ul></>}>
     <Strigi horn={{ fra: MJO ? [-2, 2, 31] : [-3.2, 1.6, 25], a: [0, MJO ? -3.4 : -1.7, 0] }} hlidrun={0.12} min={4} max={60} ljomi={0.24} lysing="Kirtilfruma í munnvatnskirtli, skorin eftir endilöngu"><Suspense fallback={null}><Senan s={s} lokad={lokad} /></Suspense></Strigi>
   </Leiksvid>

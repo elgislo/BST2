@@ -20,8 +20,7 @@ const KYN: Hluti[] = [
   { id: 'daela', n: 'Na⁺-K⁺ dælan', x: 'Dælir natríum út og kalíum inn á móti straumnum. Það kostar ATP. Stöðvist hún safnast natríum fyrir inni, vatnið eltir og fruman bólgnar.', b: 'Gu 53, 54', p: [BILID, 1.4, 0.8], hl: 60 },
 ]
 const DAELA: [number, string][] = [[0, 'Þrjár Na⁺ í umfrymi bindast dælunni.'], [0.24, 'ATP klofnar. Fosfat festist við dæluna, hún breytir um lögun og Na⁺ fara út.'], [0.48, 'Tvær K⁺ utan frumu bindast dælunni.'], [0.68, 'Fosfatið losnar, dælan fær fyrri lögun og K⁺ fara inn.']]
-const VIDT: ['med' | 'an', string][] = [['med', 'Viðtakinn virkar'], ['an', 'Viðtakann vantar']], EITUR: ['med' | 'an', string][] = [['med', 'Eðlilegt'], ['an', 'Með bótúlíneitri']]
-const LAUSNIR = [[0, 'Jafnseltin'], [-1, 'Undirseltin'], [1, 'Yfirseltin']] as const
+const LAUSNIR = [[0, 'Jafnseltin lausn'], [-1, 'Hvað ef vökvinn er of þunnur?'], [1, 'Hvað ef vökvinn er of saltur?']] as const
 
 function Daeluskref() {
   const [i, setI] = useState(0)
@@ -58,30 +57,30 @@ export default function Himna({ heim }: { heim: () => void }) {
         <Lykill a={[[L.glu, 'Glúkósi']]} />
         <div className="takkar"><button type="button" className="adal" onClick={() => velja({ insulin: !s.insulin })}>{s.insulin ? 'Taka insúlín' : 'Bæta við insúlíni'}</button></div></>),
     osmosa: (
-      <><h2>{s.lausn === 0 ? 'Jafnseltin lausn' : s.lausn === -1 ? 'Undirseltin lausn' : 'Yfirseltin lausn'}</h2>
-        <Mal>{s.lausn === 0 ? 'Í jafnseltinni lausn (0,9% NaCl) er vatnsstyrkurinn jafn beggja vegna himnunnar og rauða blóðkornið hvorki bólgnar né skreppur saman.' : s.lausn === -1 ? 'Í undirseltinni lausn (<0,9% NaCl) er lægri styrkur ógegndræpra efna úti. Vatn streymir inn í kornið svo það þenst út og getur sprungið (blóðrof).' : 'Í yfirseltinni lausn (>0,9% NaCl) er hærri styrkur uppleystra efna úti. Vatn streymir út úr korninu svo það skreppur saman og krumpast.'} <H b="Gu 292" /></Mal>
+      <><h2>{s.lausn === 0 ? 'Vatnið eltir saltið' : s.lausn === -1 ? 'Hvað ef vökvinn er of þunnur?' : 'Hvað ef vökvinn er of saltur?'}</h2>
+        <Mal>{s.lausn === 0 ? 'Vatn fer þangað sem meira er af uppleystum efnum. Þess vegna þarf saltið í blóðinu að haldast jafnt. Í jafnseltinni lausn (0,9% NaCl) er jafn mikið beggja vegna himnunnar, svo rauða blóðkornið hvorki bólgnar né skreppur saman.' : s.lausn === -1 ? 'Lausnin er undirseltin (<0,9% NaCl): minna er af uppleystum efnum úti en inni. Vatn streymir inn í kornið svo það þenst út og getur sprungið (blóðrof). Falli natríum í blóði hratt bólgna líka frumur í heilanum, og það getur valdið krömpum og dái.' : 'Lausnin er yfirseltin (>0,9% NaCl): meira er af uppleystum efnum úti en inni. Vatn streymir út úr korninu svo það skreppur saman og krumpast.'} <H b={s.lausn === -1 ? 'Gu 292, 295' : 'Gu 292'} /></Mal>
         <Lykill a={[[L.vatn, 'Vatn']]} />
-        <div className="takkar">{LAUSNIR.map(([v, t]) => <button key={v} type="button" aria-pressed={s.lausn === v} onClick={() => velja({ lausn: v })}>{t}</button>)}</div></>),
+        <div className="takkar">{LAUSNIR.filter(([v]) => v !== s.lausn).map(([v, t]) => <button key={v} type="button" onClick={() => velja({ lausn: v })}>{t}</button>)}</div></>),
     daela: (
       <><h2>Dælt á móti straumnum</h2>
         <Mal>Na⁺-K⁺ dælan færir jónir á móti styrkfallandanum og notar til þess um 30% af öllu ATP í frumunni. Klárist það safnast natríum fyrir inni, vatnið eltir og fruman bólgnar. <H b="Al 391, 392; Gu 53, 54; Ro 12" /></Mal>
         <Daeluskref /><Lykill a={[[L.na, 'Natríumjónir, Na⁺'], [L.k, 'Kalíumjónir, K⁺'], [L.pi, 'Fosfat']]} />
         <Mal className="smatt">Fruman er neikvæð að innan, mest af því að K⁺ lekur út um lekagöng. Dælan heldur við styrkmuninum sem knýr lekann en á sjálf lítinn beinan þátt í spennunni. <H b="Al 398, 399, 416" /></Mal></>),
     inn: s.stopp ? (
-      <><h2>Ekkert grípur kólesterólið</h2>
-        <Mal>Sumir fæðast með gallaðan viðtaka. Himnan leggst þá ekki utan um kólesterólið og það verður eftir í blóðinu. Þar sest það í æðaveggina og eykur hættu á æðakölkun. <H b="Al 517; Ro 223" /></Mal>
-        <Takkar merki="Viðtakar" kostir={VIDT} gildi="an" velja={(x) => velja({ stopp: x === 'an' })} /><Lykill a={[[L.vatn, 'Kólesteról í próteinhjúp']]} /></>) : (
+      <><h2>Hvað ef viðtakann vantar?</h2>
+        <Mal>Sumir fæðast með gallaðan viðtaka og þá grípur ekkert kólesterólið. Himnan leggst ekki utan um kólesterólið og það verður eftir í blóðinu. Þar sest það í æðaveggina og eykur hættu á æðakölkun. <H b="Al 517; Ro 223" /></Mal>
+        <div className="takkar"><button type="button" className="adal" onClick={() => velja({ stopp: false })}>Láta viðtakann virka</button></div><Lykill a={[[L.vatn, 'Kólesteról í próteinhjúp']]} /></>) : (
       <><h2>Himnan gleypir</h2>
         <Mal>Himnan leggst inn á við og klemmir af blöðru með því sem fruman vill ná í. Þannig sækja frumur kólesteról í blóðið: viðtakar á himnunni grípa það og fara með það inn. <H b="Al 516, 517" /></Mal>
-        <Takkar merki="Viðtakar" kostir={VIDT} gildi="med" velja={(x) => velja({ stopp: x === 'an' })} /><Lykill a={[[L.vatn, 'Kólesteról í próteinhjúp']]} />
+        <div className="takkar"><button type="button" onClick={() => velja({ stopp: true })}>Hvað ef viðtakann vantar?</button></div><Lykill a={[[L.vatn, 'Kólesteról í próteinhjúp']]} />
         <Mal className="smatt">Í frumudrykkju (pinocytosis) eru bólurnar örsmáar og fullar af vökva. Í agnaáti (phagocytosis) gleypir fruman stórar agnir eins og bakteríur. <H b="Gu 18, 19; Al 516" /></Mal></>),
     ut: s.stopp ? (
-      <><h2>Bólan kemst ekki út</h2>
-        <Mal>Bótúlíneitur skemmir próteinin sem festa bóluna við himnuna. Boðefnið situr þá fast inni í tauginni, vöðvinn fær engin boð og lamast. <H b="GG 186, 266" /></Mal>
-        <Takkar merki="Bólan" kostir={EITUR} gildi="an" velja={(x) => velja({ stopp: x === 'an' })} /><Lykill a={[[L.bodefni, 'Boðefni í bólu']]} /></>) : (
+      <><h2>Hvað ef bótúlíneitur kemst í taugina?</h2>
+        <Mal>Eitrið skemmir próteinin sem festa bóluna við himnuna. Boðefnið situr þá fast inni í tauginni, vöðvinn fær engin boð og lamast. <H b="GG 186, 266" /></Mal>
+        <div className="takkar"><button type="button" className="adal" onClick={() => velja({ stopp: false })}>Taka eitrið burt</button></div><Lykill a={[[L.bodefni, 'Boðefni í bólu']]} /></>) : (
       <><h2>Fruman seytir</h2>
         <Mal>Seytibóla rennur saman við frumuhimnuna og losar innihaldið út í utanfrumuvökvann. Þannig seytir fruman hormónum, meltingarensímum og taugaboðefnum, og bætir um leið nýrri himnu við yfirborðið. <H b="Al 21, 515" /></Mal>
-        <Takkar merki="Bólan" kostir={EITUR} gildi="med" velja={(x) => velja({ stopp: x === 'an' })} /><Lykill a={[[L.bodefni, 'Efni sem er seytt']]} /></>),
+        <div className="takkar"><button type="button" onClick={() => velja({ stopp: true })}>Hvað ef bótúlíneitur kemst í taugina?</button></div><Lykill a={[[L.bodefni, 'Efni sem er seytt']]} /></>),
   }
   return (
     <Leiksvid titill="Frumuhimnan" heim={heim} ham={prof ? 'prof' : s.leid} hamir={HAMIR} onHam={(h) => { daelan.t = 0; kyn.nulla(); setProf(h === 'prof'); velja({ leid: h === 'prof' ? 'einfalt' : h, hlid: true, insulin: false, lausn: 0, stopp: false }) }} lykill={prof ? 'prof' : s.leid === 'heild' ? kyn.lykill : `${s.leid}${s.lausn}${!!s.stopp}`}
