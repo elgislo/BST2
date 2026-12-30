@@ -9,6 +9,10 @@ let endurkoma: Upphaf | null = null
 let forstadur: string | null = null
 const hlutar = (h: string) => h.replace(/^[^#]*#?\/?/, '').split('/'), kafli = (s: string) => ALLIR_KAFLAR.find((k) => k.slod === s)
 const passar = (u: Upphaf) => `${hlutar(location.hash).join('/')}/`.startsWith(`${u.til}/`)
+/** Leiðin geymist í vafraflipanum svo til baka skili á sama stað þótt síðan sé endurhlaðin. Hún gildir aðeins ef flipinn er enn á slóðinni sem hún var skráð á. */
+const LEID = 'leid'
+try { const g = JSON.parse(sessionStorage.getItem(LEID) ?? 'null') as { nu: string; stafli: Upphaf[]; forstadur: string | null } | null; if (g?.nu === location.hash) { STAFLI.push(...g.stafli); forstadur = g.forstadur } } catch { /* geymsla lokuð */ }
+const muna = () => { try { sessionStorage.setItem(LEID, JSON.stringify({ nu: location.hash, stafli: STAFLI, forstadur })) } catch { /* geymsla lokuð */ } }
 /** Leiksvid merkir staðinn á rammann: heiti hlutarins sem er skoðaður og síðuna sem er opin. */
 const stadur = () => { const e = document.querySelector<HTMLElement>('.leiksvid'); return { heiti: e?.dataset.stadur, ham: e?.dataset.ham } }
 
@@ -19,6 +23,8 @@ export function stokkva(til: string) {
   location.hash = til
 }
 addEventListener('hashchange', (e) => {
+  // Beðið er þar til aðrir hafa brugðist við, því gömul slóð getur vísað á nýja.
+  setTimeout(muna)
   const fra = hlutar(e.oldURL.includes('#') ? e.oldURL : ''), nu = hlutar(location.hash), efst = STAFLI.at(-1)
   endurkoma = null
   if (efst?.hash === location.hash) { endurkoma = STAFLI.pop()!; if (!kafli(nu[0])) forstadur = null; return }

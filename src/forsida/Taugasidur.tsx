@@ -12,8 +12,10 @@ import '../svid/kaflaforsida.css'
 const HORN_TAUGAR: Horn = { fra: [0, 0.4, 42], a: [0, -0.8, 0] }
 const HORN_SKYN: Horn = { fra: [22, 2.2, 42], a: [0, 0.4, 0.4] }
 
-/** Síðan sem var farin úr með listann opinn í síma, svo hann sé enn opinn þegar notandinn kemur til baka. */
-let opinSida = ''
+/** Síðan sem var farin úr með listann opinn í síma, svo hann sé enn opinn þegar notandinn kemur til baka, líka eftir endurhleðslu. */
+const OPIN = 'opinn-listi'
+const lesaOpinn = () => { try { return sessionStorage.getItem(OPIN) } catch { return null } }
+const munaOpinn = (s: string) => { try { sessionStorage.setItem(OPIN, s) } catch { /* geymsla lokuð */ } }
 
 function HopSida({ slod, lysing, heim, horn, min, max, ljomi, sena }: {
   slod: 'taugarnar' | 'skynfaeri'
@@ -27,7 +29,7 @@ function HopSida({ slod, lysing, heim, horn, min, max, ljomi, sena }: {
 }) {
   const [inn, setInn] = useState(false)
   const [bent, setBent] = useState<string | undefined>()
-  const [opin, setOpin] = useState(() => opinSida === slod)
+  const [opin, setOpin] = useState(() => lesaOpinn() === slod)
   const rot = useRef<HTMLDivElement>(null)
   const ny = useNytt()
   const gogn = hopurSidu(slod)
@@ -43,7 +45,7 @@ function HopSida({ slod, lysing, heim, horn, min, max, ljomi, sena }: {
     return () => { clearTimeout(id); removeEventListener('keydown', f) }
   }, [heim])
 
-  const opna = (s: string) => { opinSida = opin ? slod : ''; forsaekja(s); location.hash = `/${s}` }
+  const opna = (s: string) => { munaOpinn(opin ? slod : ''); forsaekja(s); location.hash = `/${s}` }
 
   const listi = (
     <ol className="k-sidur t-kaflar">
