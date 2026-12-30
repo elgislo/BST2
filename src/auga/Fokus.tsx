@@ -79,6 +79,7 @@ export default function Fokus({ ramma }: { ramma: Rammi }) {
   const naerst = hamark > 0.17 ? 1 / hamark : 99
   const blad = <><Takkar merki="Sýn" kostir={[['stilla', 'Að stilla'], ['gler', 'Nærsýni og fjarsýni']]} gildi={syn} velja={setSyn} />
     {st ? <><h2>{!a.v ? 'Langt í burtu er augað slakt' : oskyr < 0.3 ? 'Augasteinninn kýtist saman' : 'Of nálægt til að ná fókus'}</h2>
+      {!a.v && <Mal className="smatt">Mynd er aðeins skörp ef geislarnir mætast á sjónhimnunni. Dragðu túlípanann nær og sjáðu hvernig augað nær því. <H b="Gu 600, 601" /></Mal>}
       <Sjonin fjall={Math.abs(fjall)} blom={oskyr} staerd={0.42 + 0.9 * nal} />
       <Sledi n="Túlípaninn er" v={nal} set={setNal} gildi={metrar(m)} /><Sledi n="Aldur" min={8} max={75} step={1} v={aldur} set={setAldur} gildi={`${aldur} ára`} />
       {!a.v ? <Mal>Beltisþræðirnir halda augasteininum strekktum og flötum. Hornhimnan sér um tvo þriðju af öllu ljósbrotinu, því munurinn á lofti og hornhimnu er svo mikill. <H b="Gu 600, 601" /></Mal>
@@ -86,13 +87,14 @@ export default function Fokus({ ramma }: { ramma: Rammi }) {
           : <Mal>Hér þyrfti {D(r.tharf)} en augasteinninn nær {hamark < 0.05 ? 'engu' : D(hamark)}. {naerst < 5 ? `Við ${aldur} ára aldur er styst hægt að sjá skýrt í um ${metrar(naerst)} fjarlægð.` : 'Hann er orðinn stífur og fókusinn situr fastur.'} <H b="Gu 601" /></Mal>}
       <Mal className="smatt">{aldur < 40 ? 'Barn getur bætt við um 14 D. Færðu aldurinn til og sjáðu hvað verður eftir.' : 'Þetta er ellifjarsýni. Próteinin í augasteininum breytast, hann stækkar og missir teygjanleikann. Um 45 til 50 ára er minna en 2 D eftir og ekkert við sjötugt.'} <H b="Gu 601" /></Mal></>
       : <><h2>{Math.abs(e) < 0.25 ? 'Rétt sjónlag' : e < 0 ? 'Nærsýni' : 'Fjarsýni'}{gler && Math.abs(e) >= 0.25 ? ' með gleri' : ''}</h2>
+        {!gler && !vinnur && !naer && <Mal className="smatt">Lengd augans ræður hvar geislarnir mætast. Breyttu henni, sjáðu myndina verða óskýra og lagaðu hana með gleraugum. <H b="Gu 602, 603" /></Mal>}
         <Sjonin fjall={Math.abs(fjall)} blom={oskyr} staerd={naer ? 0.95 : 0.42} />
         <Sledi n="Augað er" min={-6} max={5} step={0.5} v={e} set={setE} gildi={Math.abs(e) < 0.25 ? 'hæfilega langt' : `${e < 0 ? 'of langt' : 'of stutt'}, ${D(e)}`} />
         <div className="takkar"><button type="button" className="adal" aria-pressed={gler} onClick={() => setGler(!gler)}>{gler ? 'Taka gleraugun af' : 'Setja upp gleraugu'}</button><button type="button" aria-pressed={vinnur} onClick={() => setVinnur(!vinnur)}>{vinnur ? 'Slaka á brárvöðvanum' : 'Láta brárvöðvann vinna'}</button><button type="button" aria-pressed={naer} onClick={() => setNaer(!naer)}>{naer ? 'Horfa langt' : 'Horfa í 25 cm'}</button></div>
         {Math.abs(e) < 0.25 ? <Mal>Geislar úr fjarska mætast nákvæmlega á sjónhimnunni þótt brárvöðvinn sé alveg slakur. <H b="Gu 602" /></Mal>
           : e < 0 ? <Mal>{gler ? 'Dreifilinsa er þynnst í miðjunni. Hún dreifir geislunum örlítið svo þeir mætast aftar.' : 'Oftast er augnknötturinn of langur og geislarnir mætast áður en þeir ná alla leið. Augað getur ekki dregið úr ljósbrotinu, en það sem er nógu nálægt sést skýrt.'} <H b="Gu 602, 603" /></Mal>
             : <Mal>{gler ? 'Safnlinsa er þykkust í miðjunni. Hún hjálpar til við að safna geislunum svo þeir mætast framar.' : 'Oftast er augnknötturinn of stuttur og geislarnir ná ekki að mætast í tæka tíð. Ungt auga bjargar sér með því að láta brárvöðvann vinna, líka þegar horft er langt.'} <H b="Gu 602, 603" /></Mal>}
-        <Mal className="smatt">Sjónskekkja er annað: þá er hornhimnan kúptari í eina átt en aðra og geislarnir mætast ekki í einum punkti. Glerið þarf þá líka að vera sveigt misjafnlega. <H b="Gu 603" /></Mal></>}</>
+        {(gler || vinnur || naer) && <Mal className="smatt">Sjónskekkja er annað: þá er hornhimnan kúptari í eina átt en aðra og geislarnir mætast ekki í einum punkti. Glerið þarf þá líka að vera sveigt misjafnlega. <H b="Gu 603" /></Mal>}</>}</>
   return <Leiksvid {...ramma} lykill={`${syn}${gler}`} blad={blad}>
     <Strigi horn={HORN[syn]} hlidrun={0.13} min={4} max={40} lysing="Augað í þverskurði og ljósgeislar frá túlípana"><Sena a={a} gler={gler} syna={syn} />
       <Merki position={[-2.0, 1.55, 0.05]} hlid={-46} texti="Brárvöðvi" flokkur="lina" /><Merki position={[-1.95, -0.7, 0.1]} hlid={-60} texti="Augasteinn" flokkur="lina" /><Merki position={[2.55, 0.05, 0]} hlid={70} texti="Sjónhimna" flokkur="lina" />{!st && gler && Math.abs(e) > 0.2 && <Merki position={[-4.9, 2.25, 0]} texti={e < 0 ? 'Dreifilinsa' : 'Safnlinsa'} />}

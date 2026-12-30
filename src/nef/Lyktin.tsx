@@ -48,16 +48,17 @@ function Himnan({ s }: { s: number }) {
   </group>
 }
 export default function Lyktin({ ramma }: { ramma: Rammi }) {
-  const [syn, setSyn] = useState<Syn>(() => undirslod(['vefur', 'himna'] as const, 'vefur')), [lykt, setLykt] = useState<Lykt>('a'), [s, setS] = useState(1), B = useRef<Bod>(nyBod()), k = SKREF[s]
+  const [syn, setSyn] = useState<Syn>(() => undirslod(['vefur', 'himna'] as const, 'vefur')), [lykt, setLykt] = useState<Lykt>('a'), [s, setS] = useState(0), B = useRef<Bod>(nyBod()), k = SKREF[s]
   return <Leiksvid {...ramma} lykill={`${syn}${syn === 'vefur' ? lykt : s}`} blad={<><Takkar merki="Sýn" kostir={[['vefur', 'Frá slími að heila'], ['himna', 'Í himnunni']]} gildi={syn} velja={setSyn} />
     {syn === 'vefur' ? <><h2>{lykt ? 'Hver lykt á sitt mynstur' : 'Lyktarslímhúðin'}</h2><p className="latina">Olfactory epithelium</p>
-      <Mal>{lykt ? <>Hver nemi er af einni gerð. Þessi lykt passar við {MS[lykt]} nemana og heilinn þekkir hana af mynstrinu. Nemar af sömu gerð senda þræðina allir á sama stað í lyktarklumbunni. <H b="Gu 650" r={['demarch20']} /></> : <>Lyktarnemar eru taugafrumur. Þeir teygja bifhár niður í slímið og senda þráð upp um göt á beininu. <H b="Gu 648, 650" /></>}</Mal>
+      <Mal>{lykt ? <>Hver nemi er af einni gerð. Þessi lykt passar við {MS[lykt]} nemana og heilinn þekkir hana af mynstrinu. Nemar af sömu gerð senda þræðina allir á sama stað í lyktarklumbunni. Veldu aðra lykt og berðu saman. <H b="Gu 650" r={['demarch20']} /></> : <>Lyktarnemar eru taugafrumur. Þeir teygja bifhár niður í slímið og senda þráð upp um göt á beininu. <H b="Gu 648, 650" /></>}</Mal>
       <Takkar merki="Lykt" kostir={LYKTIR} gildi={lykt} velja={(l) => { B.current = nyBod(); setLykt(l === lykt ? null : l) }} />
       <Maelar merki={[['Boð frá nefinu', '#ffb24a'], ['Lyktin sem þú finnur', '#ff9ab0']]} f={() => [[B.current.taug, B.current.t < 0.1 ? ' ' : `${Math.floor(B.current.t)} sek.`], [B.current.skynjun, B.current.t > 40 ? 'næstum horfin' : ' ']]} />
       <Mal className="smatt">Nemarnir dofna um helming á fyrstu sekúndunni. Eftir um það bil mínútu finnurðu lyktina varla lengur og það gerist að mestu í heilanum. <H b="Gu 650" /></Mal>
       <Mal className="smatt">Fólk hefur um 400 gerðir af nemum en hér eru þær fjórar. Lyktirnar þrjár eru tilbúin dæmi. Grunnfrumur búa til nýja nema alla ævi. <H b="281" r={['niimura03', 'trimmer19']} /></Mal></>
-      : <><Takkar merki="Skref" kostir={SKREF.map(([n], i) => [String(i), n] as [string, string])} gildi={String(s)} velja={(v) => setS(+v)} /><h2>{k[1]}</h2><Mal>{k[2]} <H b={s === 0 || s === 4 ? 'Gu 649, 650' : 'Gu 649'} /></Mal>
-        {s === 1 && <Mal className="smatt">Efnið þarf að geta gufað upp og leyst aðeins upp í vatni. Annars nær það ekki í gegnum slímið. <H b="Gu 650" /></Mal>}</>}</>}>
+      : <><Takkar merki="Skref" kostir={SKREF.map(([n], i) => [String(i), n] as [string, string])} gildi={String(s)} velja={(v) => setS(+v)} /><h2>{k[1]}</h2>{s === 0 && <Mal className="smatt">Heilinn finnur ekki sameindir, aðeins taugaboð. Hér verður ein sameind úr loftinu að boði. Fylgdu henni skref fyrir skref. <H b="Gu 649" /></Mal>}<Mal>{k[2]} <H b={s === 0 || s === 4 ? 'Gu 649, 650' : 'Gu 649'} /></Mal>
+        {s === 1 && <Mal className="smatt">Efnið þarf að geta gufað upp og leyst aðeins upp í vatni. Annars nær það ekki í gegnum slímið. <H b="Gu 650" /></Mal>}
+        <div className="takkar"><button type="button" className="adal" onClick={() => setS((s + 1) % SKREF.length)}>{s < SKREF.length - 1 ? 'Næsta skref' : 'Byrja aftur'}</button></div></>}</>}>
     <Strigi key={syn} horn={syn === 'vefur' ? { fra: MJO ? [0.5, -0.6, 33] : [2, -1.2, 25], a: [MJO ? 0 : 0.3, MJO ? -3 : 0.1, 0] } : { fra: MJO ? [0, 1, 31] : [1.4, 1.6, 20], a: [MJO ? 0 : 0.4, MJO ? -2.6 : 0, 0] }} hlidrun={0.13} min={4} max={80} ljomi={0.28} lysing={syn === 'vefur' ? 'Lyktarslímhúðin, beinið með götunum og lyktarklumban' : 'Himna lyktarnema með viðtaka, ensími og göngum'}><Suspense fallback={null}>
       {syn === 'vefur' ? <Lyktarvefur lykt={lykt} B={B} /> : <Himnan s={s} />}
     </Suspense></Strigi>

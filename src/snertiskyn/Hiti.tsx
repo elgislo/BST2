@@ -113,6 +113,7 @@ export default function Hiti({ ramma }: { ramma: Rammi }) {
   const blad = (
     <>
       <h2>{sk.titill}</h2>
+      {hiti === 24 && <Mal className="smatt">Kuldanemar, hitanemar og verkjanemar skipta hitastiginu á milli sín. Dragðu hitann til og sjáðu hverjir svara. <H b="Gu 592" /></Mal>}
       <Mal>{sk.lysing} <H b="Gu 592" /></Mal>
 
       <Sledi n={`Húðhiti: ${hiti} °C`} min={5} max={55} step={1} v={hiti} set={setHiti} />

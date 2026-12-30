@@ -177,7 +177,7 @@ export default function Stoduskyn({ ramma }: { ramma: Rammi }) {
 
       <div className="takkar">
         <button type="button" aria-pressed={hreyfa} onClick={() => setHreyfa(!hreyfa)}>{hreyfa ? 'Stöðva hreyfingu' : 'Hreyfa sjálfkrafa'}</button>
-        <button type="button" aria-pressed={thungi} onClick={() => setThungi(!thungi)}>{thungi ? 'Taka lóð af' : 'Setja lóð í hönd'}</button>
+        <button type="button" aria-pressed={thungi} onClick={() => setThungi(!thungi)}>{thungi ? 'Taka lóð af' : 'Hvað ef þú heldur á lóði?'}</button>
       </div>
       <Sledi n={`Olnbogahorn: ${Math.round(horn)}°`} min={0} max={135} step={1} v={horn} set={(v) => { setHreyfa(false); setHorn(v) }} />
 
@@ -185,9 +185,9 @@ export default function Stoduskyn({ ramma }: { ramma: Rammi }) {
         <button type="button" onClick={() => stokkva('/stod-kraftur')}>Meira um vöðvaspólur og Golgi</button>
       </div>
 
-      <Mal className="smatt">
+      {hreyfa ? <Mal className="smatt">Beygðu olnbogann og sjáðu hvaða nemi svarar.</Mal> : <Mal className="smatt">
         Í fingrunum, þar sem húðnemar eru mjög þéttir, kemur allt að helmingur stöðuskynsins frá húðnemunum sjálfum, en í stærri liðum ráða djúpir nemar mestu. <H b="Gu 580" />
-      </Mal>
+      </Mal>}
     </>
   )
 

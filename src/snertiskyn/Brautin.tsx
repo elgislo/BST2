@@ -192,8 +192,8 @@ export default function Brautin({ ramma }: { ramma: Rammi }) {
 
   const titill = {
     engin: 'Tvær þjóðbrautir upp í heilann',
-    halfur: 'Brown-Séquard: hálf mænan skemmd',
-    borkur: 'Vinstri skynbörkur skemmdur',
+    halfur: 'Hvað ef hægri helmingur mænunnar skemmist?',
+    borkur: 'Hvað ef vinstri skynbörkurinn skemmist?',
   }[sk]
 
   const blad = (
@@ -203,22 +203,25 @@ export default function Brautin({ ramma }: { ramma: Rammi }) {
       <Mal>
         {sk === 'engin' && (
           <>
-            Snertiboð úr líkamanum fara tvær ólíkar leiðir upp í heilann. <b>Posterior column</b> ber fína snertingu, tveggja punkta aðgreiningu, titring og stöðuskyn hratt (30–110 m/s) upp sömu megin og víxlast fyrst í mænukylfunni. <b>Anterolateral</b> (spinothalamic tract) ber sársauka, hita, kulda, kláða og grófa snertingu hægar (8–40 m/s) og víxlast strax í mænunni. <H b="Gu 573, 574, 580, 581" />
+            Snertiboð úr líkamanum fara tvær ólíkar leiðir upp í heilann. <b>Posterior column</b> ber fína snertingu, tveggja punkta aðgreiningu, titring og stöðuskyn hratt (30–110 m/s) upp sömu megin og víxlast fyrst í mænukylfunni. <b>Anterolateral</b> (spinothalamic tract) ber sársauka, hita, kulda, kláða og grófa snertingu hægar (8–40 m/s) og víxlast strax í mænunni. Þess vegna sést á því sem tapast hvar skemmdin er. <H b="Gu 573, 574, 580, 581" />
           </>
         )}
         {sk === 'halfur' && (
           <>
-            Sé hægri helmingur mænunnar skemmdur tapast fín snerting, titringur og stöðuskyn <b>hægra megin</b> (því þau höfðu ekki víxlast enn), en sársauki og hitaskyn tapast <b>vinstra megin</b> fyrir neðan skaðann (því þau höfðu þegar farið yfir miðlínuna í mænunni). <H b="Gu 590" />
+            Þetta heitir Brown-Séquard-heilkenni. Fín snerting, titringur og stöðuskyn tapast <b>hægra megin</b> (því þau höfðu ekki víxlast enn), en sársauki og hitaskyn tapast <b>vinstra megin</b> fyrir neðan skaðann (því þau höfðu þegar farið yfir miðlínuna í mænunni). <H b="Gu 590" />
           </>
         )}
         {sk === 'borkur' && (
           <>
-            Skemmist vinstri skynbörkur (skynsvæði I) tapast nákvæm staðsetning snertingar, mat á áferð, þyngd og lögun hluta í hægri hendi og fæti (astereognosis). Sársauki og hitaskyn haldast hins vegar að miklu leyti, því stúkan og heilastofninn skynja þau þótt staðsetningin verði grófari. <H b="Gu 577, 581" />
+            Þá tapast nákvæm staðsetning snertingar, mat á áferð, þyngd og lögun hluta í hægri hendi og fæti (astereognosis). Sársauki og hitaskyn haldast hins vegar að miklu leyti, því stúkan og heilastofninn skynja þau þótt staðsetningin verði grófari. <H b="Gu 577, 581" />
           </>
         )}
       </Mal>
 
-      <Takkar merki="Skemmd" kostir={[['engin', 'Heil braut'], ['halfur', 'Hægri mæna'], ['borkur', 'Vinstri börkur']]} gildi={sk} velja={setSk} />
+      <div className="takkar">{sk !== 'engin' && <button type="button" onClick={() => setSk('engin')}>Laga brautina</button>}
+        {([['halfur', 'Hvað ef hálf mænan skemmist?'], ['borkur', 'Hvað ef skynbörkurinn skemmist?']] as [Skemmd, string][]).filter(([k]) => k !== sk).map(([k, n]) => <button key={k} type="button" onClick={() => setSk(k)}>{n}</button>)}
+        
+      </div>
 
       <div className="maelar">
         <div><span>Fín snerting (hægri fótur)</span><b className={sk === 'engin' ? 'opin' : 'rangt'}>{sk === 'engin' ? 'Eðlileg' : 'Töpuð'}</b></div>
@@ -231,9 +234,9 @@ export default function Brautin({ ramma }: { ramma: Rammi }) {
         <button type="button" onClick={() => stokkva('/maena/brautir')}>Fleiri mænubrautir</button>
       </div>
 
-      <Mal className="smatt">
+      {sk === 'engin' && syna === 'fin' && <Mal className="smatt">
         Á fingurgómum finnur fólk tvo odda í 1 til 2 millimetra fjarlægð í tveggja punkta prófi en á bakinu þurfa þeir að vera 30 til 70 millimetra í sundur. Hliðarhömlun í mænukylfu, stúku og berki skerpir mörkin. <H b="Gu 578" />
-      </Mal>
+      </Mal>}
     </>
   )
 

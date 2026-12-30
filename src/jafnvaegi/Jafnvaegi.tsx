@@ -35,6 +35,27 @@ function Ferill({ saga, as, bil, nafn }: { saga: () => number[]; as: [number, nu
 }
 const TEG = { taug: 'Taugaboð', hormon: 'Hormón', vatn: 'Vatn', blod: 'Blóð', loft: 'Koltvísýringur' }
 
+type Svar = [string, string]
+const AN_TAUGA: Record<Atvik, Svar> = {
+  ekkert: ['', ''],
+  blaeding: ['Æðarnar þrengjast ekki og hjartað herðir ekki á sér, svo þrýstingurinn fellur lengra. Án taugaviðbragðsins þolir fólk aðeins um helming af því blóðtapi sem það þolir annars.', 'Gu 274'],
+  salt: ['Ekkert hægir á hjartanu og æðarnar víkka ekki. Þrýstingurinn hækkar því meira og helst hár þar til nýrun hafa skilað saltinu og vatninu.', 'Gu 205, 206, 218'],
+  standa: ['Æðarnar í fótleggjunum þrengjast ekki, blóðið situr þar eftir og of lítið berst upp í heilann. Þá svimar fólk eða það líður yfir það.', 'Gu 173, 205'],
+}
+const AN_HORMONA: Record<Atvik, Svar> = {
+  ekkert: ['', ''], standa: ['', ''],
+  blaeding: ['Taugarnar ná þrýstingnum upp til að byrja með. En án aldósteróns og ADH spara nýrun ekki salt og vatn, svo blóðmagnið kemur hægt aftur.', 'Gu 227, 274, 275'],
+  salt: ['Þá verður þrýstingurinn mjög næmur fyrir salti. Nýrun skila því hægar og blóðmagnið helst lengur hátt.', 'Gu 228, 339'],
+}
+const AN_LUNGNA: Partial<Record<Syra, Svar>> = {
+  hlaup: ['Vöðvarnir mynda áfram mikinn koltvísýring en öndunin eykst ekki. Hann safnast upp í blóðinu, myndar sýru og sýrustigið fellur.', 'Gu 384, 385'],
+  uppkost: ['Venjulega hægir á önduninni svo koltvísýringur safnist upp og vegi á móti. Án þess hækkar sýrustigið meira á meðan nýrun eru að taka við sér.', 'Gu 385, 392'],
+  keton: ['Djúp öndun losar koltvísýring og leiðréttir venjulega helminginn eða meira á nokkrum mínútum. Án hennar fellur sýrustigið lengra.', 'Gu 385'],
+}
+const AN_NYRNA: Partial<Record<Syra, Svar>> = {
+  uppkost: ['Lungun halda aftur af breytingunni en geta ekki losað líkamann við bíkarbónatið. Það er verk nýrnanna, á klukkustundum eða dögum. Lýtingin situr því eftir.', 'Gu 380, 392'],
+  keton: ['Lungun halda aftur af breytingunni en geta ekki losað líkamann við sýruna sjálfa. Það er verk nýrnanna, á klukkustundum eða dögum. Súrnunin versnar því.', 'Gu 380, 392'],
+}
 export default function Jafnvaegi({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('heild'), [a, setA] = useState<Atvik>('ekkert'), [s, setS] = useState<Syra>('edl'), [sja, setSja] = useState(!MJO)
   const [taug, setTaug] = useState(true), [horm, setHorm] = useState(true), [lungu, setLungu] = useState(true), [nyru, setNyru] = useState(true), [flokkar, setFlokkar] = useState(false)
@@ -53,22 +74,24 @@ export default function Jafnvaegi({ heim }: { heim: () => void }) {
   if (ham === 'heild') { lyk = kyn.lykill; blad = kyn.blad; sena = <Bolur hlutar={KYN} valid={kyn.valid} onVelja={kyn.smella} sest={kyn.sest} /> }
   else if (ham === 'bth') {
     const A = ATVIK.find((x) => x.id === a)!, n = a === 'ekkert' ? -1 : bthSkref(), o = ofBth(), slokkt = (i: number) => (i < 2 || a === 'standa' ? !taug : !horm)
-    lyk += a + flokkar; nidri = strengur(ATVIK.map((x) => x.n), ATVIK.indexOf(A), (i) => { setA(ATVIK[i].id); nullaBth(ATVIK[i].id); setFlokkar(false) })
+    const ef = a === 'ekkert' ? null : !taug ? AN_TAUGA[a] : !horm ? AN_HORMONA[a] : null
+    lyk += a + flokkar + taug + horm; nidri = strengur(ATVIK.map((x) => x.n), ATVIK.indexOf(A), (i) => { setA(ATVIK[i].id); nullaBth(ATVIK[i].id); setFlokkar(false); setTaug(true); setHorm(true) })
     sena = <BthSena a={a} skref={n} taug={taug} horm={horm} nofn={sja} />
-    blad = <><h2>{A.n}</h2>{a === 'ekkert' && <p className="undirtitill">{A.h}</p>}{!flokkar && <Mal>{A.x} <H b={A.b} /></Mal>}
+    blad = <><h2>{ef ? (!taug ? 'Hvað ef taugarnar svara ekki?' : 'Hvað ef hormónin vantar?') : A.n}</h2>{a === 'ekkert' && <p className="undirtitill">{A.h}</p>}{!flokkar && <Mal>{ef ? ef[0] : A.x} <H b={ef ? ef[1] : A.b} /></Mal>}
       <div className="maelar thett"><div><span>Þrýstingur</span><b>{o.slag}/{o.than}</b></div><div><span>Púls</span><b>{Math.round(BTH.hr)}</b></div><div><span>Blóð</span><b>{komma(5 * BTH.V)} L</b></div></div>
-      <div className="takkar">{a === 'ekkert' ? <button type="button" aria-pressed={flokkar} onClick={() => setFlokkar(!flokkar)}>Háþrýstingur</button> : <><button type="button" aria-pressed={taug} onClick={() => setTaug(!taug)}>Taugaviðbragð</button>{a !== 'standa' && <button type="button" aria-pressed={horm} onClick={() => setHorm(!horm)}>Hormón</button>}<button type="button" className="adal" onClick={() => nullaBth(a)}>Aftur</button></>}{a === 'ekkert' && nafnTakki}</div>
+      <div className="takkar">{a === 'ekkert' ? <button type="button" aria-pressed={flokkar} onClick={() => setFlokkar(!flokkar)}>Háþrýstingur</button> : <><button type="button" className="adal" onClick={() => nullaBth(a)}>Aftur</button>{horm && <button type="button" onClick={() => { setTaug(!taug); nullaBth(a) }}>{taug ? 'Hvað ef taugarnar svara ekki?' : 'Láta taugarnar svara'}</button>}{a !== 'standa' && taug && <button type="button" onClick={() => { setHorm(!horm); nullaBth(a) }}>{horm ? 'Hvað ef hormónin vantar?' : 'Fá hormónin aftur'}</button>}</>}{a === 'ekkert' && nafnTakki}</div>
       {!flokkar && <Ferill nafn="Slagbilsþrýstingur" saga={() => BTH.saga} as={[60, 145]} bil={[95, 120]} />}
       {A.s.length > 0 ? <ol className="radir">{A.s.map((x, i) => <li key={x} style={slokkt(i) ? { opacity: 0.35, textDecoration: 'line-through' } : undefined} className={slokkt(i) ? '' : n === i ? 'nu' : n === -1 || i < n ? 'buid' : ''}>{x}</li>)}</ol> : flokkar && <><div className="maelar blodmaelir">{HATH.map(([x, y]) => <div key={x}><span>{x}</span><b>{y}</b></div>)}</div><Mal className="smatt">Langvinnur háþrýstingur veldur ofálagi á hjartað og skemmir æðar í heila og nýrum löngu áður en einkenni koma fram. <H b="Gu 218; 399" /></Mal></>}
       {a === 'ekkert' && !flokkar && <Mal className="smatt">Veldu röskun hér fyrir neðan. Þetta er einfölduð hermun og tíminn er þjappaður.</Mal>}</>
   } else if (ham === 'syra') {
     const A = SYRA.find((x) => x.id === s)!, ph = SY.ph, st = ph < 7.35 ? 'Súrnun. Hún slævir taugakerfið.' : ph > 7.45 ? 'Lýting. Hún oförvar taugar og getur valdið krömpum.' : 'Sýrustigið er innan eðlilegra marka.'
-    lyk += s; nidri = strengur(SYRA.map((x) => x.n), SYRA.indexOf(A), (i) => { setS(SYRA[i].id); nullaSyra(SYRA[i].id) }); sena = <SyruSena />
-    blad = <><h2>{A.n}</h2><p className="undirtitill">{A.h}</p><Mal>{A.x} <H b={A.b} /></Mal>
+    const ef = !lungu ? AN_LUNGNA[s] : !nyru ? AN_NYRNA[s] : undefined
+    lyk += `${s}${lungu}${nyru}`; nidri = strengur(SYRA.map((x) => x.n), SYRA.indexOf(A), (i) => { setS(SYRA[i].id); nullaSyra(SYRA[i].id); setLungu(true); setNyru(true) }); sena = <SyruSena />
+    blad = <><h2>{ef ? (!lungu ? 'Hvað ef öndunin svarar ekki?' : 'Hvað ef nýrun svara ekki?') : A.n}</h2>{!ef && <p className="undirtitill">{A.h}</p>}<Mal>{ef ? ef[0] : A.x} <H b={ef ? ef[1] : A.b} /></Mal>
       <div className="maelar thett"><div><span>pH</span><b>{komma(ph, 2)}</b></div><div><span>Öndun</span><b>{Math.round(SY.vent * 100)}%</b></div><div><span>CO₂</span><b>{Math.round(SY.co2 * 2.5)}%</b></div><div><span>HCO₃⁻</span><b>{Math.round((SY.hco3 / 24) * 100)}%</b></div></div>
       <Ferill nafn="pH" saga={() => SY.saga} as={[7, 7.8]} bil={[7.35, 7.45]} />
       <p className={`domur ${ph >= 7.35 && ph <= 7.45 ? 'rett' : 'rangt'}`}>{s === 'halda' && SY.sprakk ? 'Öndunarstöðin tók völdin og þú andaðir.' : st}</p>
-      <div className="takkar">{(s === 'hlaup' || s === 'uppkost' || s === 'keton') && <button type="button" aria-pressed={lungu} onClick={() => setLungu(!lungu)}>Lungun svara</button>}{(s === 'uppkost' || s === 'keton') && <button type="button" aria-pressed={nyru} onClick={() => setNyru(!nyru)}>Nýrun svara</button>}{s !== 'edl' && <button type="button" className="adal" onClick={() => nullaSyra(s)}>Aftur</button>}</div>
+      <div className="takkar">{s !== 'edl' && <button type="button" className="adal" onClick={() => nullaSyra(s)}>Aftur</button>}{AN_LUNGNA[s] && nyru && <button type="button" onClick={() => { setLungu(!lungu); nullaSyra(s) }}>{lungu ? 'Hvað ef öndunin svarar ekki?' : 'Láta öndunina svara'}</button>}{AN_NYRNA[s] && lungu && <button type="button" onClick={() => { setNyru(!nyru); nullaSyra(s) }}>{nyru ? 'Hvað ef nýrun svara ekki?' : 'Láta nýrun svara'}</button>}</div>
       {(s === 'halda' || s === 'hlaup' || s === 'keton') && <Mal className="smatt">Súrt umhverfi dregur úr virkni örvandi viðtaka og jónaganga á taugafrumum. Fari pH niður fyrir 7,0 fellur fólk yfirleitt í dá. <H b="Gu 557" r={['ziemann08']} /></Mal>}
       {(s === 'ofondun' || s === 'uppkost') && <Mal className="smatt">Í lýtingu binst meira af kalsíum próteinum í blóðinu og minna er laust. Þá hleypa taugarnar natríum of auðveldlega inn, senda boð af minnsta tilefni og vöðvarnir geta krampað. <H b="Gu 367, 956" /></Mal>}
       {s === 'edl' && <Mal className="smatt">Veldu röskun hér fyrir neðan. Þetta er einfölduð hermun og tíminn er þjappaður.</Mal>}</>

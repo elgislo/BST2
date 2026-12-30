@@ -188,6 +188,7 @@ export default function Sarsauki({ ramma }: { ramma: Rammi }) {
     kladi: 'Kláði og hvers vegna klór virkar',
     utleiddur: 'Hvers vegna hjartaverkur finnst í handlegg',
   }[hamur]
+  const efH2 = hamur === 'kladi' && nudd ? 'Hvað ef þú klórar?' : hamur === 'deyfing' && nudd !== heiliDeyf ? (nudd ? 'Hvað ef þú nuddar húðina?' : 'Hvað ef heilinn hemur verkinn?') : null
 
   const blad = (
     <>
@@ -202,7 +203,8 @@ export default function Sarsauki({ ramma }: { ramma: Rammi }) {
         gildi={hamur}
         velja={(h) => { setHamur(h); setNudd(false); setHeiliDeyf(false); if (h === 'tvofaldur') setStingT(performance.now()) }}
       />
-      <h2>{titill}</h2>
+      <h2>{efH2 ?? titill}</h2>
+      {hamur === 'tvofaldur' && <Mal className="smatt">Sársauki er vörn. Hann fær þig til að hætta því sem skemmir vefinn. Sá sem hefur misst sársaukaskynið situr of lengi í sömu stellingu án þess að færa sig og fær sár. <H b="Gu 583" /></Mal>}
       <Mal>
         {hamur === 'tvofaldur' && (
           <>Allir sársaukanemar eru lausir taugaendar sem aðlagast nánast ekkert. Skyndilegur skaði sendir tvær bylgjur: hvassan sting eftir Aδ-þráðum (6–30 m/s, finnst á um 0,1 sekúndu, glútamat) og brennandi seiðing sekúndu síðar eftir ómyeluðum C-þráðum (0,5–2 m/s, glútamat og substance P). <H b="Gu 583–586" /></>
@@ -228,8 +230,8 @@ export default function Sarsauki({ ramma }: { ramma: Rammi }) {
       {hamur === 'deyfing' && (
         <>
           <div className="takkar">
-            <button type="button" aria-pressed={nudd} onClick={() => setNudd(!nudd)}>Nudda húðina (Aβ)</button>
-            <button type="button" aria-pressed={heiliDeyf} onClick={() => setHeiliDeyf(!heiliDeyf)}>Verkjastilling heilans</button>
+            <button type="button" aria-pressed={nudd} onClick={() => setNudd(!nudd)}>{nudd ? 'Hætta að nudda' : 'Hvað ef þú nuddar húðina?'}</button>
+            <button type="button" aria-pressed={heiliDeyf} onClick={() => setHeiliDeyf(!heiliDeyf)}>{heiliDeyf ? 'Slökkva á hömlun heilans' : 'Hvað ef heilinn hemur verkinn?'}</button>
           </div>
           <div className="maelar">
             <div>
@@ -242,7 +244,7 @@ export default function Sarsauki({ ramma }: { ramma: Rammi }) {
 
       {hamur === 'kladi' && (
         <div className="takkar">
-          <button type="button" aria-pressed={nudd} onClick={() => setNudd(!nudd)}>{nudd ? 'Hætta að klóra' : 'Klóra (hliðarhömlun)'}</button>
+          <button type="button" aria-pressed={nudd} onClick={() => setNudd(!nudd)}>{nudd ? 'Hætta að klóra' : 'Hvað ef þú klórar?'}</button>
         </div>
       )}
 

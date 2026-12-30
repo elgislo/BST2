@@ -158,7 +158,7 @@ function PaciniSena({ hylki, stutt, gildi }: { hylki: boolean; stutt: boolean; g
       <Natrium A={A} />
 
       <Merki position={[-0.55, 2.35, 0]} hlid={-70} texti="Þrýstingur" flokkur="lina" />
-      {hylki && <Merki position={[-1.4, 1.05, 0.6]} hlid={-85} texti="Lagskipt hylki" flokkur="lina" />}
+      {hylki && <Merki position={[0.7, 1.15, 0.6]} hlid={90} texti="Lagskipt hylki" flokkur="lina" />}
       <Merki position={[-0.75, -0.25, 0.2]} hlid={-85} texti="Ómyelaður endi (Na⁺ inn)" flokkur="lina" />
       <Merki position={[1.35, 0.32, 0]} hlid={60} texti="Fyrsti Ranvier-hnútur" flokkur="lina" />
       <Merki position={[2.45, -0.35, 0]} hlid={85} texti="Mýelínslíður (Aβ)" flokkur="lina" />
@@ -211,12 +211,11 @@ export default function Pacini({ ramma }: { ramma: Rammi }) {
   const a = hylki === 'a'
   const blad = (
     <>
-      <Takkar merki="Hylki" kostir={[['a', 'Hylki á'], ['af', 'Hylki tekið af']]} gildi={hylki} velja={setHylki} />
-      <h2>{a ? 'Hvernig þrýstingur verður að rafboði' : 'Án hylkis þagnar neminn hægar'}</h2>
+      <h2>{a ? 'Hvernig þrýstingur verður að rafboði' : 'Hvað ef hylkið vantar?'}</h2>
       <Mal>
         {a
-          ? <>Þegar þrýst er á Pacini-kornið aflögar krafturinn miðþráðinn. Jónagöng opnast, natríum (Na⁺) streymir inn og myndar viðtakaspennu. Fari hún yfir þröskuld kvikna boðspennur við fyrsta Ranvier-hnútinn inni í korninu. <H b="Gu 561" /></>
-          : <>Ef lögin utan um miðþráðinn eru fjarlægð jafnar vökvinn ekki lengur út kyrran þrýsting. Viðtakaspennan helst þá mun lengur áður en natríumgöngin sjálf dofna smám saman. <H b="Gu 561, 562" /></>}
+          ? <>Kornið nemur snögga snertingu og titring. Þegar þrýst er á Pacini-kornið aflögar krafturinn miðþráðinn. Jónagöng opnast, natríum (Na⁺) streymir inn og myndar viðtakaspennu. Fari hún yfir þröskuld kvikna boðspennur við fyrsta Ranvier-hnútinn inni í korninu. <H b="Gu 561, 572" /></>
+          : <>Þá er enginn vökvi til að jafna út kyrran þrýsting. Neminn heldur áfram að senda boð þótt ekkert breytist, og viðtakaspennan helst mun lengur áður en natríumgöngin sjálf dofna smám saman. <H b="Gu 561, 562" /></>}
       </Mal>
 
       <div className="lifrarmaelar">
@@ -243,6 +242,7 @@ export default function Pacini({ ramma }: { ramma: Rammi }) {
         >
           {stutt ? 'Haldið niðri…' : 'Þrýsta og halda'}
         </button>
+        <button type="button" onClick={() => setHylki(a ? 'af' : 'a')}>{a ? 'Hvað ef hylkið vantar?' : 'Setja hylkið aftur á'}</button>
       </div>
       <Sledi n="Þrýstingur" min={0} max={1} v={stutt ? 0.92 : gildi} set={(v) => { setStutt(false); setGildi(v) }} />
 

@@ -55,7 +55,7 @@ export default function Heyrnarbrautin({ ramma }: { ramma: Rammi }) {
     <Mal>{s ? <>{s.x} <H b={s.b} /></> : <>Boðin fara um kjarna í heilastofninum og þar færast flestir þræðir yfir á hina hliðina. Sumir halda sig sömu megin, svo báðar hliðar heilans heyra í báðum eyrum. <H b="Gu 639" /></>}</Mal>
     <div className="lifrarmaelar">{(['Hægra eyra', 'Vinstra eyra', 'Finna áttina', 'Skilja orð'] as const).map((n, i) => <div key={n}><span>{n} <b style={{ color: ORD[A[i]][1] }}>{ORD[A[i]][0]}</b></span><i><u style={{ left: `calc(${[94, 66, 26, 0][A[i]]}%)`, background: ORD[A[i]][1] }} /></i></div>)}</div>
     <div className="valkostir" role="group" aria-label="Skemmd">{(Object.keys(SK) as Skemmd[]).map((k) => <button key={k} type="button" aria-pressed={k === sk} onClick={() => { setSk(sk === k ? null : k); setE('baedi') }}>{SK[k].n}</button>)}</div>
-    <Mal className="smatt">{s ? 'Smelltu aftur á skemmdina til að laga hana. Mælarnir eru einfaldaðir.' : <>Veldu skemmd og sjáðu hvað breytist. Í berkinum eiga djúpir tónar oftast sinn stað framar en háir. <H b="Gu 640" /></>}</Mal></>}>
+    <Mal className="smatt">{s ? 'Smelltu aftur á skemmdina til að laga hana. Mælarnir eru einfaldaðir.' : <>Hvað ef brautin skemmist? Veldu stað og sjáðu hvað breytist. Í berkinum eiga djúpir tónar oftast sinn stað framar en háir. <H b="Gu 640" /></>}</Mal></>}>
     <Strigi horn={{ fra: MJO ? [0, 8, -37] : [-9, 8.5, -26], a: [0, MJO ? -2.4 : 0.9, 0] }} hlidrun={0.12} min={6} max={100} ljomi={0.26} lysing="Heyrnarbrautin frá kuðungi að heyrnarberki, séð aftan frá"><Suspense fallback={null}><Senan eyra={eyra} sk={sk} /></Suspense></Strigi>
   </Leiksvid>
 }
