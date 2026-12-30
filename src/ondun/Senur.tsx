@@ -9,6 +9,8 @@ import { smellur } from '../lifur/efni'
 import { Agnir } from '../svid/Agnir'
 import { glerefni, mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
+import { vefjaefni, type Vefjagerd } from '../svid/vefur'
+import { useNet } from '../sjukdomar/Senur'
 
 type P3 = [number, number, number]
 const v3 = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2])
@@ -117,35 +119,50 @@ export type Astand = 'heil' | 'astmi' | 'berkjubolga' | 'themba' | 'bolga' | 'fj
 const AST: Record<Astand, { r: number; slim: number; vegg: number; vokvi: number; po2: number; blod: number }> = {
   heil: { r: 1, slim: 0, vegg: 1, vokvi: 0, po2: 1, blod: 1 }, astmi: { r: 0.32, slim: 0.35, vegg: 1, vokvi: 0, po2: 0.55, blod: 0.6 }, berkjubolga: { r: 0.62, slim: 1, vegg: 1, vokvi: 0, po2: 0.65, blod: 0.65 }, themba: { r: 0.85, slim: 0.15, vegg: 0, vokvi: 0, po2: 0.8, blod: 0.45 }, bolga: { r: 0.9, slim: 0.2, vegg: 1, vokvi: 1, po2: 0.5, blod: 0.35 }, fjall: { r: 1, slim: 0, vegg: 1, vokvi: 0, po2: 0.45, blod: 0.45 }, vefur: { r: 1, slim: 0, vegg: 1, vokvi: 0, po2: 1, blod: 1 },
 }
-const BL: [P3, number][] = [[[0, -0.6, 0], 1.02], [[-1.25, -0.25, 0.1], 0.86], [[1.25, -0.2, 0.05], 0.88], [[-0.75, -1.7, 0.2], 0.86], [[0.8, -1.7, 0.1], 0.9], [[0.05, -1.5, -0.95], 0.8], [[-0.7, -0.7, -1], 0.75], [[0.8, -0.6, -0.95], 0.78], [[0, -2.55, 0], 0.78]]
-/** Berklingur sem endar í klasa af lungnablöðrum með háræðaneti. */
+/** Þrengir berklinginn um ásinn sinn ofan við greinarnar. uR er 1 þegar hann er opinn. */
+function threngja(m: THREE.MeshPhysicalMaterial, uR: { value: number }) {
+  const f = m.onBeforeCompile, k = m.customProgramCacheKey
+  m.onBeforeCompile = (s, r) => { f.call(m, s, r); s.uniforms.uR = uR; s.vertexShader = 'uniform float uR;\n' + s.vertexShader.replace('vO=position;', 'vO=position;{float w=smoothstep(2.2,3.,transformed.y);vec2 c=vec2(-.165*max(transformed.y-3.,0.),0.);transformed.xz=c+(transformed.xz-c)*mix(1.,uR,w);}') }
+  m.customProgramCacheKey = () => k.call(m) + 'thr'; return m
+}
+const KL: Record<string, Vefjagerd> = {
+  berklingur: { a: '#d99a86', b: '#a86454', tid: 3, hryf: 0.05, gegn: 0.99 }, vodvi: { a: '#b8383a', b: '#7c1f26', tid: 6, hryf: 0.03, gegn: 0.99 }, ondunarblodrur: { a: '#eaa79a', b: '#c4736c', tid: 3, hryf: 0.04, gegn: 0.99 },
+  blodrur: { a: '#efaca2', b: '#c9766f', tid: 2.4, hryf: 0.05, brun: 0.4, gegn: 0.99 }, opinn: { a: '#d98a80', b: '#a95a58', tid: 3, hryf: 0.04, brun: 0.15, gljai: 0.25, gegn: 0.99, tvihlida: true },
+  slagaedlingur: { a: '#3f63d8', b: '#24389a', tid: 5, hryf: 0.02 }, blaaedlingur: { a: '#d8323a', b: '#921c26', tid: 5, hryf: 0.02 }, haraedar: { a: '#a33a86', b: '#c02a48', tid: 0.7, hryf: 0.01, gegn: 0.99 },
+}
+/** Miðjur blöðruklasanna tveggja og stærð stóru blaðranna þegar veggirnir eyðast. */
+const KLASAR: [P3, P3][] = [[[-2.46, 0.54, 0.02], [2.1, 2.2, 1.6]], [[2.02, 0.4, -0.3], [1.9, 1.9, 1.5]]]
+const ASS = (y: number) => -0.165 * Math.max(y - 3, 0)
+/** Endaberklingur með sléttum vöðva sem endar í lungnablöðrum með háræðaneti (blodrur.glb). */
 export function Klasi({ a }: { a: Astand }) {
-  const A = useRef({ ...AST.heil }), hop = useRef<(THREE.Mesh | null)[]>([]), vod = useRef<(THREE.Mesh | null)[]>([]), slim = useRef<THREE.Group>(null), stor = useRef<THREE.Mesh>(null), vatn = useRef<(THREE.Mesh | null)[]>([]), pipa = useRef<THREE.Mesh>(null)
-  const gl = useGler('#ffb9a8', 1), gl2 = useGler('#ffb9a8', 1), pg = useGler('#ffd7b0', 0.9), t0 = useRef(0)
-  const net = useMemo(() => BL.slice(0, 5).flatMap(([c, r], b) => Array.from({ length: 3 }, (_, k) => { const n = new THREE.Vector3(Math.sin(b * 2 + k * 2.1), Math.cos(b + k * 1.7) * 0.7, 1.1).normalize(), u = new THREE.Vector3(1, 0, 0).cross(n).normalize(), w = n.clone().cross(u), p = Array.from({ length: 25 }, (_, i) => { const an = (i / 24) * Math.PI * 1.25 - 0.6 + k; return u.clone().multiplyScalar(Math.cos(an)).add(w.clone().multiplyScalar(Math.sin(an))).add(n.clone().multiplyScalar(0.35)).normalize().multiplyScalar(r * 1.04).add(v3(c)) }); return new THREE.CatmullRomCurve3(p) })), [])
-  const ng = useMemo(() => net.map((c) => new THREE.TubeGeometry(c, 40, 0.075, 10)), [net]), c1 = useMemo(() => new THREE.Color('#5b6fd8'), []), c2 = useMemo(() => new THREE.Color('#ff3b34'), [])
-  useFrame((_, dt) => {
-    const k = Math.min(1, dt * 1.6); t0.current += dt; for (const n in AST.heil) A.current[n as 'r'] += (AST[a][n as 'r'] - A.current[n as 'r']) * k
-    const s = 1 + 0.045 * Math.sin(t0.current * 1.5), x = A.current
-    hop.current.forEach((m, i) => { if (!m) return; m.scale.setScalar(BL[i][1] * s * (i < 5 || x.vegg > 0.5 ? 1 : 1)); m.visible = x.vegg > 0.12; }); gl.uniforms.s.value = x.vegg
-    if (stor.current) { stor.current.visible = x.vegg < 0.95; stor.current.scale.set(2 * s, 1.85 * s, 1.5 * s) } gl2.uniforms.s.value = 1 - x.vegg
-    vod.current.forEach((m) => m?.scale.set(0.42 + 0.58 * x.r, 0.42 + 0.58 * x.r, 1.35 - 0.35 * x.r)); if (pipa.current) pipa.current.scale.set(0.3 + 0.7 * x.r, 1, 0.3 + 0.7 * x.r)
-    if (slim.current) { slim.current.visible = x.slim > 0.05; slim.current.scale.set(0.3 + 0.7 * x.r, 1, 0.3 + 0.7 * x.r); slim.current.children.forEach((m, i) => m.scale.setScalar(Math.max(0.01, x.slim * (0.6 + slembi(i, 7) * 0.6)))) }
-    vatn.current.forEach((m, i) => { if (m) { m.visible = x.vokvi > 0.03; m.scale.setScalar(BL[i][1] * 0.94 * Math.max(0.01, x.vokvi)) } })
+  const A = useRef({ ...AST.heil }), g = useNet('blodrur'), uR = useMemo(() => ({ value: 1 }), []), slim = useRef<THREE.Group>(null), stor = useRef<(THREE.Mesh | null)[]>([]), hop = useRef<THREE.Group>(null), gl2 = useGler('#ffb9a8', 1)
+  const e = useMemo(() => Object.fromEntries(Object.entries(KL).map(([n, x]) => { const m = vefjaefni(x); return [n, n === 'berklingur' || n === 'vodvi' ? threngja(m, uR) : m] })) as Record<string, THREE.MeshPhysicalMaterial>, [uR])
+  const L = useMemo(() => ({ bl: new THREE.Color(KL.blodrur.a), op: new THREE.Color(KL.opinn.a), vokvi: new THREE.Color('#d9cf7a'), bla: new THREE.Color('#5b6fd8'), rau: new THREE.Color(KL.haraedar.a) }), [])
+  // Endastöðvar loftsins: punktar á innra borði blaðranna.
+  const MARK = useMemo(() => { const p = g.blodrur.attributes.position, n = g.blodrur.attributes.normal; return Array.from({ length: 64 }, (_, i) => { const j = Math.floor(slembi(i, 11) * p.count); return new THREE.Vector3(p.getX(j) - n.getX(j) * 0.25, p.getY(j) - n.getY(j) * 0.25, p.getZ(j) - n.getZ(j) * 0.25) }) }, [g])
+  const leid = (i: number, u: number, o: THREE.Object3D) => {
+    const r = A.current.r, m = MARK[i % 64]
+    if (u < 0.45) { const y = 6.3 - (u / 0.45) * 3.9; o.position.set(ASS(y) + (slembi(i, 1) - 0.5) * 0.5 * r, y, (slembi(i, 2) - 0.5) * 0.5 * r) }
+    else { const w = mjuk(0.45, 0.85, u); o.position.set(0.1 + (m.x - 0.1) * w, 2.4 + (m.y - 2.4) * w + 0.9 * w * (1 - w), m.z * w) }
+  }
+  useFrame(({ clock }, dt) => {
+    const k = Math.min(1, dt * 1.6); for (const n in AST.heil) A.current[n as 'r'] += (AST[a][n as 'r'] - A.current[n as 'r']) * k
+    const x = A.current; uR.value = 0.3 + 0.7 * x.r; e.berklingur.opacity = 1 - 0.5 * Math.min(1, x.slim * 2.5); e.berklingur.depthWrite = e.berklingur.opacity > 0.7
+    if (hop.current) hop.current.scale.setScalar(0.78 * (1 + 0.012 * Math.sin(clock.elapsedTime * 1.5)))
+    for (const n of ['blodrur', 'haraedar', 'opinn']) { const m = e[n]; m.opacity = (0.12 + 0.87 * x.vegg) * (n === 'blodrur' ? 0.8 : 1); m.depthWrite = m.opacity > 0.5 }
+    e.blodrur.color.copy(L.bl).lerp(L.vokvi, 0.75 * x.vokvi); e.opinn.color.copy(L.op).lerp(L.vokvi, 0.75 * x.vokvi); e.haraedar.color.copy(L.bla).lerp(L.rau, x.blod)
+    stor.current.forEach((m, i) => { if (!m) return; m.visible = x.vegg < 0.95; const s = KLASAR[i][1], q = 1 - x.vegg; m.scale.set(s[0] * (0.6 + 0.4 * q), s[1] * (0.6 + 0.4 * q), s[2] * (0.6 + 0.4 * q)) }); gl2.uniforms.s.value = 1 - x.vegg
+    if (slim.current) { slim.current.visible = x.slim > 0.05; slim.current.children.forEach((m, i) => { const y = 3.1 + slembi(i, 2) * 3, an = slembi(i) * 6.28, rr = 0.22 * uR.value; m.position.set(ASS(y) + Math.cos(an) * rr, y, Math.sin(an) * rr); m.scale.setScalar(Math.max(0.01, x.slim * (0.6 + slembi(i, 7) * 0.6))) }) }
   })
   return (
-    <group position={[0, 0.5, 0]}>
-      <mesh ref={pipa} position={[0, 2.1, 0]} material={pg} renderOrder={3}><cylinderGeometry args={[0.62, 0.5, 3.6, 40, 1, true]} /></mesh>
-      {Array.from({ length: 9 }, (_, i) => <mesh key={i} ref={(m) => { vod.current[i] = m }} position={[0, 0.75 + i * 0.36, 0]} rotation={[Math.PI / 2 + 0.22, 0.1, 0]}><torusGeometry args={[0.7, 0.075, 12, 48]} /><meshPhysicalMaterial color="#c8473f" roughness={0.45} clearcoat={0.4} envMapIntensity={0.3} /></mesh>)}
-      <group ref={slim} position={[0, 2.1, 0]}>{Array.from({ length: 26 }, (_, i) => { const an = slembi(i) * 6.28; return <mesh key={i} position={[Math.cos(an) * 0.42, slembi(i, 2) * 3.2 - 1.6, Math.sin(an) * 0.42]}><sphereGeometry args={[0.22, 16, 12]} /><meshPhysicalMaterial color="#c9d06a" roughness={0.15} clearcoat={1} transparent opacity={0.85} /></mesh> })}</group>
-      {BL.map(([p], i) => <mesh key={i} ref={(m) => { hop.current[i] = m }} position={p} material={gl} renderOrder={4}><sphereGeometry args={[1, 40, 28]} /></mesh>)}<mesh ref={stor} position={[0, -1.15, -0.1]} material={gl2} renderOrder={4}><sphereGeometry args={[1, 48, 32]} /></mesh>
-      {BL.map(([p, r], i) => <mesh key={i} ref={(m) => { vatn.current[i] = m }} position={[p[0], p[1] - r * 0.08, p[2]]}><sphereGeometry args={[1, 32, 20, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58]} /><meshPhysicalMaterial color="#d9d28a" roughness={0.2} transparent opacity={0.55} depthWrite={false} side={THREE.DoubleSide} /></mesh>)}
-      {ng.map((x, i) => <mesh key={i} geometry={x}><meshPhysicalMaterial color="#a0303c" transparent opacity={0.4} depthWrite={false} roughness={0.4} /></mesh>)}
-      <Agnir n={150} litur="#fff" lita={(i, c) => { const u = (slembi(i) + nu() * 0.07) % 1; c.copy(c1).lerp(c2, mjuk(0.15, 0.6, u) * A.current.blod) }} f={(i, _, o) => { const u = (slembi(i) + (performance.now() / 1000) * 0.07) % 1; if (A.current.vegg < 0.4 && i % 15 > 6) return false; net[i % 15].getPoint(u, o.position); o.rotation.set(i, u * 5, 0); o.scale.setScalar(Math.min(1, u / 0.05, (1 - u) / 0.05)) }}><sphereGeometry args={[0.062, 12, 8]} /></Agnir>
-      <Agnir n={70} litur="#ff7a6a" ljos={0.6} r={0.05} f={(i, t, o) => { if (i / 70 > A.current.po2) return false; const u = (slembi(i) + t * 0.13) % 1, b = BL[i % 5], n = net[(i % 5) * 3 + (i % 3)]; if (u < 0.4) o.position.set((slembi(i, 1) - 0.5) * 0.5 * A.current.r, 3.9 - u * 9, (slembi(i, 2) - 0.5) * 0.5 * A.current.r); else { n.getPoint(0.2 + slembi(i, 3) * 0.6, o.position); const e = o.position.clone(); o.position.set(b[0][0] * mjuk(0.35, 0.55, u), 0.3 + (b[0][1] - 0.3) * mjuk(0.4, 0.62, u), b[0][2]).lerp(e, mjuk(0.66, 0.96, u)) } o.scale.setScalar(Math.min(1, u / 0.05, (1 - u) / 0.05)) }} />
-      <Agnir n={48} litur="#7fb4ff" ljos={0.6} r={0.05} f={(i, t, o) => { if (i / 48 > 0.35 + 0.65 * A.current.blod) return false; const u = 1 - ((slembi(i, 9) + t * 0.12) % 1), b = BL[i % 5], n = net[(i % 5) * 3 + (i % 3)]; if (u < 0.4) o.position.set((slembi(i, 1) - 0.5) * 0.6 * A.current.r, 3.9 - u * 9, (slembi(i, 2) - 0.5) * 0.6 * A.current.r); else { n.getPoint(0.1 + slembi(i, 3) * 0.3, o.position); const e = o.position.clone(); o.position.set(b[0][0] * mjuk(0.35, 0.55, u), 0.3 + (b[0][1] - 0.3) * mjuk(0.4, 0.62, u), b[0][2]).lerp(e, mjuk(0.66, 0.96, u)) } o.scale.setScalar(Math.min(1, u / 0.05, (1 - u) / 0.05)) }} />
-      <Merki position={[0.7, 2.4, 0]} hlid={60} texti="Berklingur með sléttum vöðva" flokkur="lina" /><Merki position={[1.9, -0.4, 0.4]} hlid={50} texti="Lungnablaðra" flokkur="lina" /><Merki position={[-1.2, -2, 0.9]} hlid={-50} texti="Háræð" flokkur="lina" />
-    </group>
+    <group position={[0, -1.35, 0]}><group ref={hop} scale={0.78}>
+      {Object.keys(KL).map((n) => <mesh key={n} geometry={g[n]} material={e[n]} renderOrder={n === 'haraedar' ? 2 : 1} raycast={() => null} />)}
+      <group ref={slim}>{Array.from({ length: 22 }, (_, i) => <mesh key={i}><sphereGeometry args={[0.2, 16, 12]} /><meshPhysicalMaterial color="#c9d06a" roughness={0.15} clearcoat={1} transparent opacity={0.85} /></mesh>)}</group>
+      {KLASAR.map(([p], i) => <mesh key={i} ref={(m) => { stor.current[i] = m }} position={p} material={gl2} renderOrder={4} raycast={() => null}><sphereGeometry args={[1, 48, 32]} /></mesh>)}
+      <Agnir n={70} litur="#ff7a6a" ljos={0.6} r={0.09} f={(i, t, o) => { if (i / 70 > A.current.po2) return false; const u = (slembi(i) + t * 0.13) % 1; leid(i, u, o); o.scale.setScalar(Math.min(1, u / 0.05, (1 - u) / 0.12)) }} />
+      <Agnir n={48} litur="#7fb4ff" ljos={0.6} r={0.09} f={(i, t, o) => { if (i / 48 > 0.35 + 0.65 * A.current.blod) return false; const u = 1 - ((slembi(i, 9) + t * 0.12) % 1); leid(i + 31, u, o); o.scale.setScalar(Math.min(1, u / 0.05, (1 - u) / 0.12)) }} />
+      <Merki position={[0.15, 4.6, 0.5]} hlid={60} texti="Berklingur með sléttum vöðva" flokkur="lina" /><Merki position={[3.4, 1.6, 0.6]} hlid={50} texti="Lungnablaðra" flokkur="lina" /><Merki position={[-3.3, -0.9, 1.2]} hlid={-50} texti="Háræð" flokkur="lina" />
+    </group></group>
   )
 }
 

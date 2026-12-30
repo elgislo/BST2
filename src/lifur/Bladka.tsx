@@ -18,13 +18,14 @@ const RH = 5, AP = RH * Math.cos(Math.PI / 6), LOG = MJO ? 3 : 5, TR = RH * 1.09
 const NORM = Array.from({ length: 6 }, (_, i) => { const w = Math.PI / 6 + (i * Math.PI) / 3; return [Math.cos(w), Math.sin(w)] })
 const adBrun = (x: number, y: number) => AP - Math.max(...NORM.map(([a, b]) => a * x + b * y))
 interface Reitur { x: number; y: number; z: number; w: number; r: number; lag: number; d: number }
-/** Lifrarfrumur í geislóttum plötum. Plöturnar kvíslast út á við svo bilið á milli þeirra haldist svipað. */
+/** Lifrarfrumur í geislóttum plötum, einni frumu á þykkt, með sínus á milli. Plöturnar kvíslast út á við svo bilið haldist svipað. */
+const PLOTUR = (r: number) => (r < 1.75 ? 12 : r < 3.45 ? 24 : 48)
 const REITIR: Reitur[] = (() => {
   const u: Reitur[] = []
   for (let lag = 0; lag < LOG; lag++) for (let r = 0.86; r < RH; r += 0.355) {
-    const n = r < 1.85 ? 18 : r < 3.6 ? 36 : 72
+    const n = PLOTUR(r)
     for (let i = 0; i < n; i++) {
-      const w = ((i + 0.5) / n) * 2 * Math.PI + 0.05 * Math.sin(r * 3 + i) + lag * 0.02, x = Math.cos(w) * r, y = Math.sin(w) * r, d = adBrun(x, y)
+      const w = ((i + 0.5) / n) * 2 * Math.PI + 0.035 * Math.sin(r * 2.2 + i * 1.7) / Math.max(1, r * 0.5), x = Math.cos(w) * r, y = Math.sin(w) * r, d = adBrun(x, y)
       if (d < 0.18 || HORNIN.some((h) => Math.hypot(h[0] - x, h[1] - y) < 0.82)) continue
       u.push({ x, y, z: (lag - (LOG - 1) / 2) * 0.46, w: ((w % 6.2832) + 6.2832) % 6.2832, r, lag, d: d / AP })
     }
@@ -41,7 +42,8 @@ const BRUNI: Record<Efni, { n: string; s: 1 | 3; x: string; b: string }> = {
   para: { n: 'Parasetamól í ofskammti', s: 3, x: 'Hér er mest af CYP2E1, sem býr til skaðlega milliefnið NAPQI, og minna af glútaþíoni til að gera það óvirkt.', b: 'Go 328, 330, 473' },
   allyl: { n: 'Allýlalkóhól', s: 1, x: 'Þetta iðnaðarefni skemmir frumur með súrefnisstakeindum. Skaðinn verður því þar sem súrefnið er mest, næst portæðargreinunum.', b: 'Go 328, 330' },
 }
-const veg = (k: number): THREE.Vector3[] => { const h = HORNIN[k % 6], g = HORNIN[(k + 1) % 6], u = 0.12 + 0.76 * slembi(k, 1), a = new THREE.Vector3(lerp(h[0], g[0], u) * 0.985, lerp(h[1], g[1], u) * 0.985, 0); return [new THREE.Vector3(h[0], h[1], 0), a, a.clone().multiplyScalar(0.12)] }
+/** Blóðið rennur frá horni eftir brúninni og svo inn eftir einum af 12 aðalsínusunum, þar sem engin plata er. */
+const veg = (k: number): THREE.Vector3[] => { const j = k % 12, w = (j / 12) * 2 * Math.PI, s = Math.floor(w / (Math.PI / 3) + 1e-6) % 6, h = HORNIN[s % 6], n = NORM[s % 6], rr = (AP / (Math.cos(w) * n[0] + Math.sin(w) * n[1])) * 0.985, a = new THREE.Vector3(Math.cos(w) * rr, Math.sin(w) * rr, 0); return [new THREE.Vector3(h[0], h[1], 0), a, a.clone().multiplyScalar(0.12)] }
 const VEGIR = Array.from({ length: 48 }, (_, k) => veg(k))
 function Bladkan({ syn, svoth, sneid, efni, blod, gall }: { syn: Syn; svoth: 'bladka' | 'blodbera'; sneid: number; efni: Efni | null; blod: boolean; gall: boolean }) {
   const F = useNet('lifrarfrumur'), T = useTimi(efni), c = useMemo(() => ({ a: new THREE.Color(), heil: new THREE.Color('#b0503e'), heil2: new THREE.Color('#8c3a30'), dautt: new THREE.Color('#2a1a24'), s: SLIT.map((x) => new THREE.Color(x || '#000')), r: new THREE.Color('#e0302c'), b: new THREE.Color('#4a3fa0') }), []), syna = useMjukt(svoth === 'blodbera' ? 1 : 0, 3), B = efni ? BRUNI[efni] : null
@@ -56,7 +58,7 @@ function Bladkan({ syn, svoth, sneid, efni, blod, gall }: { syn: Syn; svoth: 'bl
   const skadi = (q: Reitur) => { if (!B || syn !== 'bruni') return 0; const u = B.s === 3 ? 1 - q.d : q.d; return mjuk(u - 0.12, u + 0.12, Math.min(0.42, (T.current - 0.5) * 0.12)) }
   return <group rotation={[-0.55, 0.16, 0.06]}>
     <Agnir n={REITIR.length} litur="#fff" lita={(i, o) => { const q = REITIR[i]; o.copy(c.heil).lerp(c.heil2, slembi(i, 2)); if (syna.current > 0.02) { const s = svoth === 'blodbera' ? svaedi(q.d) : 0; if (s) o.lerp(c.s[s], 0.72 * syna.current) } const k = skadi(q); if (k) o.lerp(c.dautt, k * 0.92) }}
-      f={(i, _t, o) => { const q = REITIR[i]; if (falid(q)) return false; const k = skadi(q); o.position.set(q.x, q.y, q.z); o.rotation.set(0, 0, q.w); o.scale.set(0.168, 0.135 + 0.012 * q.r, 0.2).multiplyScalar((1 - 0.32 * k) * (0.94 + 0.1 * slembi(i, 4))) }}><primitive object={F.hepatsma} attach="geometry" /></Agnir>
+      f={(i, _t, o) => { const q = REITIR[i]; if (falid(q)) return false; const k = skadi(q); o.position.set(q.x, q.y, q.z); o.rotation.set(0, 0, q.w); o.scale.set(0.182, 0.13 + 0.01 * q.r, 0.238).multiplyScalar((1 - 0.32 * k) * (0.94 + 0.1 * slembi(i, 4))) }}><primitive object={F.hepatsma} attach="geometry" /></Agnir>
     <Aed geo={G.cv} litur={LITIR.blaaed} dokk="#22407a" puls={0.6} />
     {HORNIN.map((_, i) => <group key={i}><Aed geo={G.pv[i]} litur={LITIR.port} puls={0.5} /><Aed geo={G.sa[i]} litur={LITIR.slag} puls={0.7} /><Aed geo={G.ga[i]} litur={LITIR.gall} puls={0.5} att={-1} /><Aed geo={G.br[i]} litur={LITIR.port} puls={0.5} birta={0.85} /></group>)}
     {/* Blóðið rennur inn eftir sínusunum og dökknar á leiðinni. */}
