@@ -90,17 +90,19 @@ function Gatt({ y, opid, bent }: { y: number; opid: boolean; bent: boolean }) {
 }
 const HORN: Record<'losun' | 'smidi', Horn> = { losun: { fra: MJO ? [-1, 1.5, 24] : [-2, 1.4, 17], a: [0, MJO ? -2.6 : -0.3, 0] }, smidi: { fra: MJO ? [-1, 0, 34] : [-2, 0.4, 29], a: [0, MJO ? -4.4 : -0.9, 0] } }
 export default function Mergurinn({ ramma }: { ramma: Rammi }) {
-  const [syn, setSyn] = useState<'losun' | 'smidi'>(() => undirslod(['losun', 'smidi'] as const, 'losun')), [n, setN] = useState(0), [i, setI] = useState(4), [kort, setK] = useState(true), s = useRef<Merg>(nyr()), S = SMIDI[i]
+  const [syn, setSyn] = useState<'losun' | 'smidi'>(() => undirslod(['losun', 'smidi'] as const, 'losun')), [n, setN] = useState(0), [i, setI] = useState(0), [kort, setK] = useState(true), s = useRef<Merg>(nyr()), S = SMIDI[i]
   return <Leiksvid {...ramma} lykill={`${syn}${n}${i}${kort}`} blad={<><Takkar merki="Sýn" kostir={[['losun', 'Losunin'], ['smidi', 'Smíðin']]} gildi={syn} velja={setSyn} />
     {syn === 'losun' ? <><h2>{n ? 'Adrenalínið streymir út í blóðið' : 'Mergfruman bíður eftir boði'}</h2>
       <Mal>{n ? <>Taugin losar asetýlkólín og kalsíum streymir inn í frumuna. Kornin renna saman við himnuna og tæmast. Um 80% er adrenalín og 20% noradrenalín. <H b="Gu 736; GG 177, 196" /></> : <>Mergfruman er í raun taugafruma án síma. Driftaugin kemur beint frá mænunni og boðin fara síðan með blóðinu. <H b="Gu 730" /></>}</Mal>
+      {!n && <Mal className="smatt">Við hættu þarf allur líkaminn boð á sama augabragði. Mergurinn sendir þau með blóðinu. Smelltu á „Hræða“ og fylgstu með. <H b="Gu 736, 738" /></Mal>}
       <div className="takkar"><button type="button" className="adal" onClick={() => { s.current.timi = 0; setN(n + 1) }}>{n ? 'Hræða aftur' : 'Hræða'}</button><button type="button" onClick={() => stokkva('/heili/drif')}>Drifkerfið</button></div>
       <Maelar merki={[['Adrenalín', ADR], ['Noradrenalín', NOR], ['Hjartsláttur', '#ff7a8a']]} f={() => [[s.current.adr], [s.current.nor], [s.current.puls, s.current.timi < 24 && n ? `eftir ${Math.floor((s.current.timi * 15) / 60)}:${String(Math.floor((s.current.timi * 15) % 60)).padStart(2, '0')} mín.` : '']]} />
       <Mal className="smatt">Hormónin hverfa hægt úr blóðinu. Áhrifin vara því í 2 til 4 mínútur, 5 til 10 sinnum lengur en bein taugaboð. Tíminn hér er 15-falt hraðari. <H b="Gu 736" /></Mal></>
-      : <><p className="talning">{i + 1} / 5</p><h2>{!kort && i === 4 ? 'Án kortisóls stoppar smíðin fyrr' : S.h}</h2>
-      <Mal>{!kort && i === 4 ? <>Kortisól úr berkinum kveikir á PNMT. Án þess verður minna adrenalín til og noradrenalín situr eftir. <H b="RD 200" /></> : <>{S.x} <H b={S.b} /></>}</Mal>
-      <Takkar merki="Efni" kostir={SMIDI.map((x, k) => [`${k}`, x.n] as [string, string])} gildi={`${i}`} velja={(x) => setI(+x)} />
-      <div className="takkar"><button type="button" className="adal" onClick={() => setI((i + 1) % 5)}>{i === 4 ? 'Byrja aftur' : 'Næsta skref'}</button><button type="button" aria-pressed={!kort} onClick={() => { setK(!kort); setI(4) }}>{kort ? 'Taka kortisólið burt' : 'Setja kortisól aftur'}</button></div>
+      : <><p className="talning">{i + 1} / 5</p><h2>{!kort ? 'Hvað ef kortisólið vantar?' : S.h}</h2>
+      <Mal>{!kort ? <>Þá stoppar smíðin fyrr. Kortisól úr berkinum kveikir á PNMT, ensíminu í síðasta skrefinu. Án þess verður minna adrenalín til og noradrenalín situr eftir. <H b="RD 200" /></> : <>{S.x} <H b={S.b} /></>}</Mal>
+      {i === 0 && kort && <Mal className="smatt">Mergurinn og driftaugarnar nota sömu smíðaleið úr týrósíni. Aðeins mergurinn fer alla leið að adrenalíni. <H b="Gu 732; GG 196" /></Mal>}
+      <Takkar merki="Efni" kostir={SMIDI.map((x, k) => [`${k}`, x.n] as [string, string])} gildi={`${i}`} velja={(x) => { setI(+x); setK(true) }} />
+      <div className="takkar">{kort ? <><button type="button" className="adal" onClick={() => setI((i + 1) % 5)}>{i === 4 ? 'Byrja aftur' : 'Næsta skref'}</button><button type="button" onClick={() => { setK(false); setI(4) }}>Hvað ef kortisólið vantar?</button></> : <button type="button" className="adal" onClick={() => setK(true)}>Til baka í skrefin</button>}</div>
       <ul className="lykill i-rod">{([['Súrefni', '#ff5a4a'], ['Nitur', '#5a9aff'], ['Nýi hópurinn', '#ffe27a']] as const).map(([a, c]) => <li key={a}><i style={{ background: c }} />{a}</li>)}</ul></>}</>}>
     <Strigi key={syn} horn={HORN[syn]} hlidrun={0.12} min={4} max={70} ljomi={0.22} lysing={syn === 'losun' ? 'Fruma í nýrnahettumerg með taug og háræð' : 'Smíði adrenalíns úr týrósíni skref fyrir skref'}><Suspense fallback={null}>{syn === 'losun' ? <Losun s={s} /> : <Smidin i={i} velja={setI} kort={kort} />}</Suspense></Strigi>
   </Leiksvid>

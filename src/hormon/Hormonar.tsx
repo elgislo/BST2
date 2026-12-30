@@ -21,8 +21,8 @@ const STREITA: { t: string; x: string; b: string; k: string; h: string; mork: Ma
   { t: '3. Örmögnun', x: 'Langvarandi hátt kortisól brýtur niður vöðvaprótein, bælir ónæmiskerfið og sáragræðslu, hækkar blóðþrýsting og dregur úr insúlínnæmi vefjanna.', b: 'Gu 928, 931, 935; Me 76', k: 'borkur', h: 'kortisol', mork: ['vodvar', 'hostarkirtill', 'magi', 'bris'] },
 ]
 const INNGRIP: Record<As, [Inngrip, string, string, string][]> = {
-  skjald: [['edlilegt', 'Eðlilegt', 'TRH örvar TSH og TSH örvar skjaldkirtilinn. T3 og T4 bremsa sjálf framleiðsluna með neikvæðri afturvirkni á heiladingul og undirstúku.', 'Gu 914, 915'], ['pilla', 'Gefa T4', 'Aukið T4 í blóði hemur TSH beint, svo eigin framleiðsla skjaldkirtilsins hægir á sér.', 'Gu 915'], ['skemmd', 'Skemma skjaldkirtilinn', 'T3 og T4 falla og neikvæða afturvirknin hverfur. TSH rýkur upp en skemmdur kirtill getur ekki svarað (vanstarfsemi).', 'Gu 915, 917, 918'], ['graves', 'Graves-sjúkdómur', 'Sjálfsmótefni (TSI) bindast TSH-viðtökum og örva kirtilinn stanslaust. T3 og T4 eru há en TSH fellur næstum í núll.', 'Gu 916']],
-  kortisol: [['edlilegt', 'Eðlilegt', 'CRH frá undirstúku örvar ACTH úr heiladingli, sem örvar nýrnahettubörkinn. Kortisól hemur svo bæði CRH og ACTH.', 'Gu 932, 933'], ['alag', 'Álag', 'Líkamlegt og andlegt álag brýst í gegnum hömlunina og keyrir upp CRH, ACTH og kortisól á mínútum.', 'Gu 929, 932, 933'], ['pilla', 'Sterameðferð', 'Sykursterar hemja CRH og ACTH, svo börkurinn framleiðir minna sjálfur. Langvarandi háir skammtar valda Cushing-heilkenni.', 'Gu 933, 935'], ['skemmd', 'Addison-sjúkdómur', 'Börkurinn bregst og kortisól fellur. Hömlunin hverfur svo ACTH rýkur upp (og getur jafnvel dökkt húðina).', 'Gu 934']],
+  skjald: [['edlilegt', 'Eðlilegt', 'TRH örvar TSH og TSH örvar skjaldkirtilinn. T3 og T4 bremsa svo heiladingul og undirstúku með neikvæðri afturvirkni. Þannig helst styrkurinn í blóðinu næstum jafn.', 'Gu 914, 915'], ['pilla', 'Hvað ef T4 er gefið?', 'Aukið T4 í blóði hemur TSH beint, svo eigin framleiðsla skjaldkirtilsins hægir á sér. T4 er gefið þegar kirtillinn er vanvirkur og kemur þá í stað þess sem vantar.', 'Gu 915, 918; RD 453'], ['skemmd', 'Hvað ef kirtillinn skemmist?', 'T3 og T4 falla og neikvæða afturvirknin hverfur. TSH rýkur upp en skemmdur kirtill getur ekki svarað. Oft er það ónæmiskerfið sem ræðst á hann.', 'Gu 915, 917, 918'], ['graves', 'Hvað ef mótefni örva kirtilinn?', 'Þetta er Graves-sjúkdómur. Sjálfsmótefni (TSI) bindast TSH-viðtökum og örva kirtilinn stanslaust. T3 og T4 eru há en TSH fellur næstum í núll.', 'Gu 916']],
+  kortisol: [['edlilegt', 'Eðlilegt', 'CRH frá undirstúku örvar ACTH úr heiladingli, sem örvar nýrnahettubörkinn. Kortisól hemur svo bæði CRH og ACTH svo ekki verði of mikið af því.', 'Gu 932, 933'], ['alag', 'Hvað ef álagið eykst?', 'Líkamlegt og andlegt álag brýst í gegnum hömlunina og keyrir upp CRH, ACTH og kortisól á mínútum.', 'Gu 929, 932, 933'], ['pilla', 'Hvað ef sterar eru gefnir?', 'Sykursterar hemja CRH og ACTH, svo börkurinn framleiðir minna sjálfur. Langvarandi háir skammtar valda Cushing-heilkenni.', 'Gu 933, 935'], ['skemmd', 'Hvað ef börkurinn eyðist?', 'Þetta er Addison-sjúkdómur. Kortisól fellur. Hömlunin hverfur svo ACTH rýkur upp (og getur jafnvel dökkt húðina).', 'Gu 934']],
 }
 
 function Stika({ merki, onBreyta, gildi }: { merki: string; gildi: number; onBreyta: (v: number) => void }) {
@@ -141,9 +141,10 @@ export default function Hormonar({ heim }: { heim: () => void }) {
       </>}</>
   )
   const asinn = (
-    <><h2>{ASAR[as].n}</h2>
+    <><h2>{inngrip === 'edlilegt' ? ASAR[as].n : INNGRIP[as].find((x) => x[0] === inngrip)?.[1]}</h2>
+      {inngrip === 'edlilegt' && <Mal className="smatt">Of mikið eða of lítið hormón raskar öllum líkamanum. Þess vegna bremsar hormónið sína eigin losun. Veldu spurningu til að sjá það. <H b="Gu 885, 915" /></Mal>}
       <div className="valkostir">{INNGRIP[as].map(([id, t]) => <button key={id} type="button" aria-pressed={inngrip === id} onClick={() => setInngrip(id)}>{t}</button>)}</div>
-      {INNGRIP[as].filter((x) => x[0] === inngrip).map(([id, , x, b]) => <p key={id} className="meginmal">{x} <H b={b} /></p>)}
+      {INNGRIP[as].filter((x) => x[0] === inngrip).map(([id, , x, b]) => <Mal key={id}>{x} <H b={b} /></Mal>)}
       <Graf as={as} />
       <div className="takkar"><button type="button" onClick={() => { nullstilla(); setInngrip('edlilegt'); setAs(as === 'skjald' ? 'kortisol' : 'skjald') }}>{as === 'skjald' ? 'Skoða kortisól' : 'Skoða skjaldkirtil'}</button></div>
       <Mal className="smatt">Einfaldað líkan sem sýnir hvert gildin stefna.</Mal></>
@@ -151,6 +152,7 @@ export default function Hormonar({ heim }: { heim: () => void }) {
   const st = STREITA[str]
   const streitan = (
     <><p className="talning">{str + 1} / 3</p><h2>{st.t}</h2><Mal>{st.x} <H b={st.b} /></Mal>
+      {str === 0 && <Mal className="smatt">Fyrst koma taugaboðin og svo hormónin. Þau hjálpa líkamanum að þola álagið, en vari það of lengi fer hjálpin að skaða. <H b="Gu 929, 932; Me 76" /></Mal>}
       {str === 0 && <div className="takkar"><button type="button" onClick={() => stokkva('/heili/drif')}>Drifkerfið</button></div>}
       <div className="takkar"><button type="button" disabled={!str} onClick={() => { setStr(str - 1); byrja() }}>Til baka</button><button type="button" className="adal" onClick={() => { setStr((str + 1) % 3); byrja() }}>{str === 2 ? 'Byrja aftur' : 'Næsta stig'}</button></div></>
   )
