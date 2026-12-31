@@ -1269,3 +1269,11 @@ if vill('flumazenil'):
     # GABA-A-viðtaki úr mönnum (alfa1, beta2, gamma2) með flúmazeníli (FYP) milli alfa- og gamma-einingar og GABA (ABU), 6D6U. Lega í himnu: OPM. Sykrum og mótefnabútum er sleppt.
     A = [a for a in upp(lesa('opm_6d6u.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('FYP', 'ABU'))]; print({c: sum(1 for a in A if a[2] == c) for c in 'ABCDE'})
     er = lambda a: a[1] == 'FYP'; gera('flumazenil', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'gaba': [a for a in A if a[1] == 'ABU']})
+if vill('elvansevmat'):
+    # VMAT2 úr mönnum með dexamfetamíni (1WE), 9W8F (óbirt færsla). OPM hefur hana ekki, svo legan er reiknuð með belti(). nut=True snýr umfryminu upp, svo flutningurinn sést ofan frá og niður í blöðruna.
+    A = [a for a in lesa('9W8F.cif') if a[5] or a[1] == '1WE']; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
+    gera('elvansevmat', A, lambda a: a[1] == '1WE', hyrn=24000, fram=0.4, auka=-30)
+if vill('elvansetaar'):
+    # TAAR1 úr mönnum (R) með dexamfetamíni (1WE) og Gs-próteini (A, B og Y), 8JSO. scFv (S) er ekki sýnt. OPM hefur hana ekki, svo legan er reiknuð með belti() á viðtakanum og sama færsla sett á allt.
+    A = lesa('8JSO.cif'); R0 = [a for a in A if a[2] == 'R' and a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
+    gera('elvansetaar', [a for a in A if (a[2] == 'R' and a[5]) or a[1] == '1WE'], lambda a: a[1] == '1WE', fylgja=gprot(A, 'A', 'BY'))

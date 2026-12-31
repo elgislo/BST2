@@ -32,6 +32,8 @@ export interface Skref {
   /** Litaskýringar. medLyfi: sést aðeins með lyfinu. tigull: tígull í stað hrings. */
   lykill?: [string, string, { medLyfi?: boolean; tigull?: boolean }?][]
   smatt?: Butar
+  /** Annað próteinlíkan en mark lyfsins, þegar síðan sýnir fleiri en eitt mark. */
+  mark?: MarkStill
   /** Heiti á tökkunum í stað „Án lyfs“ og „Með lyfi“. */
   rofi?: [string, string]
   /** Takki sem sendir boð aftur um taugamótin. */

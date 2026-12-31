@@ -50,7 +50,7 @@ function vefur(st: Stada, s: Skref): Syn {
     {s.smatt && <Mal className="smatt">{texti({ x: s.smatt })}</Mal>}
     {!s.leikur && st.lyfjaval}
   </>
-  if (s.g === 'mark') return { blad, horn: HORN_FERJA, sena: <Mark key={l.id} m={l.mark!} lyf={lyf} /> }
+  if (s.g === 'mark') return { blad, horn: HORN_FERJA, sena: <Mark key={`${l.id}-${s.mark?.skra ?? ''}`} m={s.mark ?? l.mark!} lyf={lyf} /> }
   if (s.g === 'verkur') return { blad, horn: HORN_VERKUR, sena: <Verkjaleid lyf={lyf} /> }
   if (s.g === 'hiti') return { blad, horn: HORN_HOFUD, sena: <Likami lysa={[{ id: 'undirstuka', texti: lyf ? 'Hitastillir á 37 °C' : 'Hitastillir á 39 °C', hlid: 110 }, { id: 'heili', texti: 'Heili', hlid: -90 }]} /> }
   if (bil) return { blad, horn: s.horn ?? HORN_LIKAMI, sena: <Likami lysa={bil.lysa} /> }
