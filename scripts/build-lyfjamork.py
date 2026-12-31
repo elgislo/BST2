@@ -1352,6 +1352,11 @@ if vill('polio'):
     A = [a for a in lesa('8E8L.cif') if a[5]]; B = [a for a in A if a[2] in ('1', '2', '3', '4')]; P = X(B)
     Fb = [a for a in A if a[2] in ('H', 'L')]; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert), len(B))
     gera('polio', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=30000, fram=3, fylgja={'fab': Fb})
+if vill('meningo'):
+    # Factor H-bindiprótein (fHbp) meningókokka (keðja D) með Fab-hluta mótefnisins 4B3 úr bólusettum manni (keðjur H og L), 6XZW.
+    A = [a for a in lesa('6XZW.pdb') if a[5]]; B = [a for a in A if a[2] == 'D']; P = X(B)
+    Fb = [a for a in A if a[2] in 'HL']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('meningo', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=30000, fram=3, fylgja={'fab': Fb})
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
