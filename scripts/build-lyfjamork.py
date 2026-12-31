@@ -1127,3 +1127,6 @@ if vill('karbimazol'):
 if vill('oxytosin'):
     # Oxýtósínviðtaki úr mönnum með oxýtósíni (keðja L, peptíð) og Gq-próteini, 7RYC. Lega í himnu úr OPM.
     A = upp(lesa('opm_7ryc.pdb')); gera('oxytosin', [a for a in A if a[2] in 'OL'], lambda a: a[2] == 'L', fylgja=gprot(A, 'D', 'C'))
+if vill('desmopressin'):
+    # V2-vasópressínviðtaki úr mönnum með vasópressíni (keðja C, peptíð) og Gs-próteini, 7DW9. Engin bygging er til með desmópressíni, sem er breytt vasópressín. Lega í himnu úr OPM.
+    A = upp(lesa('opm_7dw9.pdb')); gera('desmopressin', [a for a in A if a[2] in 'RC' and a[5]], lambda a: a[2] == 'C', fylgja=gprot(A, 'A', 'BY'))
