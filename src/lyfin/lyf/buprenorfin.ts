@@ -13,10 +13,10 @@ export const buprenorfin: Lyfjagogn = {
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },
-    { t: 'Viðtakinn', g: 'mark', h: 'Kveikir aðeins að hluta', x: 'Búprenorfín er hlutaörvi: það sest á μ-viðtakann en kveikir ekki á honum að fullu. Verkunin á verki er sterk, en öndunarbælingin nær þaki. Það situr líka svo fast að naloxón á erfitt með að ýta því burt.', b: 'RD 558', r: ['nalfen'], an: ['Fullur örvi', 'Morfín kveikir á viðtakanum að fullu. Því meira morfín, því sterkari áhrif, líka á öndunina.', 'RD 551, 552'], smatt: [['Engin bygging er til af búprenorfíni á μ-viðtakanum. Hér er viðtakinn úr mönnum með morfíni og G-próteini.', ['nalfen']]] },
+    { t: 'Viðtakinn', g: 'mark', h: 'Kveikir aðeins að hluta', x: 'Búprenorfín er hlutaörvi: það sest á μ-viðtakann en kveikir ekki á honum að fullu. Verkunin á verki er sterk, en öndunarbælingin nær þaki. Það situr líka svo fast að naloxón á erfitt með að ýta því burt.', b: 'RD 558', r: ['nalfen'], an: ['Fullur örvi', 'Morfín kveikir á viðtakanum að fullu. Því meira morfín, því sterkari áhrif, líka á öndunina.', 'RD 551, 552'], smatt: [['Myndin sýnir morfín, ekki búprenorfín. Engin bygging er til af búprenorfíni á μ-viðtakanum, svo hér er viðtakinn úr mönnum með morfíni og G-próteini.', ['nalfen']]] },
     { t: 'Áhrifin', g: 'ahrif' },
   ],
-  mark: { skra: 'morfin', teg: 'orvi', deyfir: true, skali: 0.72, x: 0.3, y: 0.8, himna: 1.5, litir: ['#d88fb8', '#6e2f58', '#f4d0e4'], n: ['μ-viðtaki', [1.2, 0.9, 0.3], 60], inn: ['#ffe27a', 'cAMP'], lyf: ['Morfín, systurlyf', 130], uti: 'Utan frumu', inni: 'Inni í taugafrumu' },
+  mark: { skra: 'morfin', teg: 'orvi', deyfir: true, skali: 0.72, x: 0.3, y: 0.8, himna: 1.5, litir: ['#d88fb8', '#6e2f58', '#f4d0e4'], n: ['μ-viðtaki', [1.2, 0.9, 0.3], 60], inn: ['#ffe27a', 'cAMP'], lyf: ['Morfín, ekki búprenorfín', 130], uti: 'Utan frumu', inni: 'Inni í taugafrumu' },
   ahrif: [
     { id: 'verkir', n: 'Verkir', p: HOFUD, hl: 90, lif: ['heili'], d: 8, m: 'Sársaukinn dofnar', med: { h: 'Bráðir og langvinnir verkir', x: 'Lyfið veitir sterka verkjastillingu.', b: 'RD 555, 558' } },
     { id: 'fikn', n: 'Fíkn', p: HOFUD, hl: -90, lif: ['heili'], m: 'Viðhaldsmeðferð', med: { h: 'Við ópíóíðafíkn', x: 'Það er notað í stað heróíns eða annarra ópíóíða, eins og metadón. Það veldur síður líkamlegri fíkn en morfín.', b: 'RD 554, 558' } },

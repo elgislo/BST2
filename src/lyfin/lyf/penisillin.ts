@@ -13,10 +13,10 @@ export const penisillin: Lyfjagogn = {
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },
-    { t: 'Ensímið', g: 'mark', h: 'Lyfið festist í ensíminu', x: 'Penisillín líkist enda þráðanna sem PBP-ensímið tengir saman. Ensímið grípur það í misgripum og getur ekki sleppt. Veggurinn fær engin krosstengi og bakterían springur.', r: ['tipper', 'pbpbygg'], an: ['Ensímið saumar vegginn saman', 'PBP-ensím tengja sykurþræði frumuveggjarins saman með stuttum krosstengjum. Frumur okkar hafa engan slíkan vegg.', undefined, ['murein', 'pbpbygg']], lykill: [['#ff9f5a', 'Lausir þræðir'], ['#4fd0e0', 'Krosstengi'], ['#ffd24a', 'Amoxicillín, systurlyf']], smatt: 'Raunveruleg bygging PBP3 úr Pseudomonas aeruginosa með amoxicillíni, systurlyfi. Penisillín V sest á sama serín.' },
+    { t: 'Ensímið', g: 'mark', h: 'Lyfið festist í ensíminu', x: 'Penisillín líkist enda þráðanna sem PBP-ensímið tengir saman. Ensímið grípur það í misgripum og getur ekki sleppt. Veggurinn fær engin krosstengi og bakterían springur.', r: ['tipper', 'pbpbygg'], an: ['Ensímið saumar vegginn saman', 'PBP-ensím tengja sykurþræði frumuveggjarins saman með stuttum krosstengjum. Frumur okkar hafa engan slíkan vegg.', undefined, ['murein', 'pbpbygg']], lykill: [['#ff9f5a', 'Lausir þræðir'], ['#4fd0e0', 'Krosstengi'], ['#ffd24a', 'Amoxicillín, ekki penisillín V']], smatt: 'Myndin sýnir amoxicillín, ekki penisillín V. Hér er raunveruleg bygging PBP3 úr Pseudomonas aeruginosa með amoxicillíni, systurlyfi. Penisillín V sest á sama serín.' },
     { t: 'Áhrifin', g: 'ahrif' },
   ],
-  mark: { skra: 'amoxicillin', teg: 'ensim', skali: 0.95, litir: ['#7fae6a', '#34582c', '#c8e0b0'], n: ['PBP3', [0.8, 1.55, 0.4], 50], inn: ['#ff9f5a', 'Lausir þræðir'], ut: ['#4fd0e0', 'Krosstengi'], lyf: ['Amoxicillín, systurlyf', -120], fra: [-2.9, 1.9, 0.8], til: [3.2, 0.2, 0.9] },
+  mark: { skra: 'amoxicillin', teg: 'ensim', skali: 0.95, litir: ['#7fae6a', '#34582c', '#c8e0b0'], n: ['PBP3', [0.8, 1.55, 0.4], 50], inn: ['#ff9f5a', 'Lausir þræðir'], ut: ['#4fd0e0', 'Krosstengi'], lyf: ['Amoxicillín, ekki penisillín V', -120], fra: [-2.9, 1.9, 0.8], til: [3.2, 0.2, 0.9] },
   ahrif: [
     { id: 'hals', n: 'Háls', p: [0, 6.0, 0.6], hl: 90, m: 'Keðjukokkum fækkar', an: { h: 'Bakteríur í kokinu', x: 'Keðjukokkar valda bólgu og verk í hálsi og hálskirtlum.', b: 'GG 1489' }, med: { h: 'Veggur kokkanna brestur', x: 'Penisillín G og V eru mjög virk gegn gram-jákvæðum kokkum sem eru næmir.', b: 'GG 1482' } },
   ],

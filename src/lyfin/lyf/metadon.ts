@@ -14,10 +14,10 @@ export const metadon: Lyfjagogn = {
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },
-    { t: 'Viðtakinn', g: 'mark', h: 'Kveikir á μ-viðtakanum, hægt og lengi', x: 'Metadón sest á μ-viðtakann eins og morfín. Það lokar líka NMDA-viðtökum, kalíumgöngum og serótónínviðtökum, sem getur skýrt sumar aukaverkanir.', b: 'RD 557', r: ['nalfen'], an: ['Morfín kveikir á viðtakanum', 'Ópíóíðar virkja Gi-prótein á μ-viðtakanum. Taugafruman losar þá minna boðefni.', 'RD 551'], smatt: [['Engin bygging er til af metadóni á μ-viðtakanum. Hér er viðtakinn úr mönnum með morfíni og G-próteini.', ['nalfen']]] },
+    { t: 'Viðtakinn', g: 'mark', h: 'Kveikir á μ-viðtakanum, hægt og lengi', x: 'Metadón sest á μ-viðtakann eins og morfín. Það lokar líka NMDA-viðtökum, kalíumgöngum og serótónínviðtökum, sem getur skýrt sumar aukaverkanir.', b: 'RD 557', r: ['nalfen'], an: ['Morfín kveikir á viðtakanum', 'Ópíóíðar virkja Gi-prótein á μ-viðtakanum. Taugafruman losar þá minna boðefni.', 'RD 551'], smatt: [['Myndin sýnir morfín, ekki metadón. Engin bygging er til af metadóni á μ-viðtakanum, svo hér er viðtakinn úr mönnum með morfíni og G-próteini.', ['nalfen']]] },
     { t: 'Áhrifin', g: 'ahrif' },
   ],
-  mark: { skra: 'morfin', teg: 'orvi', deyfir: true, skali: 0.72, x: 0.3, y: 0.8, himna: 1.5, litir: ['#d88fb8', '#6e2f58', '#f4d0e4'], n: ['μ-viðtaki', [1.2, 0.9, 0.3], 60], inn: ['#ffe27a', 'cAMP'], lyf: ['Morfín, systurlyf', 130], uti: 'Utan frumu', inni: 'Inni í taugafrumu' },
+  mark: { skra: 'morfin', teg: 'orvi', deyfir: true, skali: 0.72, x: 0.3, y: 0.8, himna: 1.5, litir: ['#d88fb8', '#6e2f58', '#f4d0e4'], n: ['μ-viðtaki', [1.2, 0.9, 0.3], 60], inn: ['#ffe27a', 'cAMP'], lyf: ['Morfín, ekki metadón', 130], uti: 'Utan frumu', inni: 'Inni í taugafrumu' },
   ahrif: [
     { id: 'fikn', n: 'Fíkn', p: HOFUD, hl: 90, lif: ['heili'], d: 8, m: 'Viðhaldsmeðferð', med: { h: 'Í stað heróíns', x: 'Lyfið er gefið reglulega um munn í stað heróíns. Þar sem það verkar lengi er fráhvarfið vægara en af morfíni, þótt sálræna fíknin sé jafn mikil.', b: 'RD 557' } },
     { id: 'verkir', n: 'Verkir', p: HOFUD, hl: -90, lif: ['heili'], m: 'Sársaukinn dofnar', med: { h: 'Langvinnir verkir', x: 'Það er líka notað við langvinnum verkjum.', b: 'RD 555' } },

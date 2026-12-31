@@ -14,10 +14,10 @@ export const olanzapin: Lyfjagogn = {
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },
-    { t: 'Viðtakinn', g: 'mark', h: 'Dópamín kemst ekki að', x: 'Ólanzapín stíflar D2-viðtakann, en lokar líka mörgum öðrum viðtökum: serótónín-, histamín- og múskarínviðtökum. Histamínviðtakinn H1 skýrir að hluta syfjuna og aukna matarlyst.', b: 'GG 427, 429, 440', r: ['quebygg'], an: ['Of mikið dópamínboð', 'Í geðrofi er dópamínboð of sterkt í ákveðnum brautum heilans.', 'GG 429'], smatt: [['Engin opin bygging fannst með ólanzapíni. Hér er D2-viðtaki úr mönnum með risperidóni, skyldu lyfi.', ['quebygg']]] },
+    { t: 'Viðtakinn', g: 'mark', h: 'Dópamín kemst ekki að', x: 'Ólanzapín stíflar D2-viðtakann, en lokar líka mörgum öðrum viðtökum: serótónín-, histamín- og múskarínviðtökum. Histamínviðtakinn H1 skýrir að hluta syfjuna og aukna matarlyst.', b: 'GG 427, 429, 440', r: ['quebygg'], an: ['Of mikið dópamínboð', 'Í geðrofi er dópamínboð of sterkt í ákveðnum brautum heilans.', 'GG 429'], smatt: [['Myndin sýnir risperidón, ekki ólanzapín. Engin opin bygging fannst með ólanzapíni, svo hér er D2-viðtaki úr mönnum með risperidóni, skyldu lyfi.', ['quebygg']]] },
     { t: 'Áhrifin', g: 'ahrif' },
   ],
-  mark: { skra: 'quetiapin', teg: 'blokki', skali: 0.95, y: 0.5, himna: 1.5, litir: ['#8f8ad8', '#3a3478', '#cfccf4'], n: ['D2-viðtaki', [1.2, 0.2, 0.4], 60], inn: ['#ff7ad0', 'Dópamín'], ut: ['#ffe27a', 'Boð'], lyf: ['Risperidón, skylt lyf', -120], uti: 'Taugamótabil', inni: 'Inni í taugafrumu' },
+  mark: { skra: 'quetiapin', teg: 'blokki', skali: 0.95, y: 0.5, himna: 1.5, litir: ['#8f8ad8', '#3a3478', '#cfccf4'], n: ['D2-viðtaki', [1.2, 0.2, 0.4], 60], inn: ['#ff7ad0', 'Dópamín'], ut: ['#ffe27a', 'Boð'], lyf: ['Risperidón, ekki ólanzapín', -120], uti: 'Taugamótabil', inni: 'Inni í taugafrumu' },
   ahrif: [
     { id: 'gedrof', n: 'Heili', p: HOFUD, hl: 80, lif: ['heili'], d: 8, m: 'Minna geðrof', med: { h: 'Geðklofi og geðhvörf', x: 'Lyfið virkar vel við geðrofi og oflæti. Vegna efnaskiptanna er það þó oft ekki notað fyrr en önnur lyf hafa verið reynd.', b: 'GG 420, 423' } },
   ],

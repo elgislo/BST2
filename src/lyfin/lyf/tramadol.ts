@@ -14,10 +14,10 @@ export const tramadol: Lyfjagogn = {
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },
-    { t: 'Viðtakinn', g: 'mark', h: 'Þrjár leiðir gegn verkjum', x: 'Önnur spegilmyndin hamlar endurupptöku serótóníns og hin noradrenalíns. Niðurbrotsefnið O-desmetýltramadól virkjar μ-viðtakann, eins og morfín en veikar.', b: 'RD 556, 558', r: ['nalfen'], an: ['Morfín kveikir á viðtakanum', 'Ópíóíðar virkja Gi-prótein á μ-viðtakanum. Taugafruman losar þá minna boðefni.', 'RD 551'], smatt: [['Engin bygging er til af tramadóli á μ-viðtakanum. Hér er viðtakinn úr mönnum með morfíni og G-próteini.', ['nalfen']]] },
+    { t: 'Viðtakinn', g: 'mark', h: 'Þrjár leiðir gegn verkjum', x: 'Önnur spegilmyndin hamlar endurupptöku serótóníns og hin noradrenalíns. Niðurbrotsefnið O-desmetýltramadól virkjar μ-viðtakann, eins og morfín en veikar.', b: 'RD 556, 558', r: ['nalfen'], an: ['Morfín kveikir á viðtakanum', 'Ópíóíðar virkja Gi-prótein á μ-viðtakanum. Taugafruman losar þá minna boðefni.', 'RD 551'], smatt: [['Myndin sýnir morfín, ekki tramadól. Engin bygging er til af tramadóli á μ-viðtakanum, svo hér er viðtakinn úr mönnum með morfíni og G-próteini.', ['nalfen']]] },
     { t: 'Áhrifin', g: 'ahrif' },
   ],
-  mark: { skra: 'morfin', teg: 'orvi', deyfir: true, skali: 0.72, x: 0.3, y: 0.8, himna: 1.5, litir: ['#d88fb8', '#6e2f58', '#f4d0e4'], n: ['μ-viðtaki', [1.2, 0.9, 0.3], 60], inn: ['#ffe27a', 'cAMP'], lyf: ['Morfín, systurlyf', 130], uti: 'Utan frumu', inni: 'Inni í taugafrumu' },
+  mark: { skra: 'morfin', teg: 'orvi', deyfir: true, skali: 0.72, x: 0.3, y: 0.8, himna: 1.5, litir: ['#d88fb8', '#6e2f58', '#f4d0e4'], n: ['μ-viðtaki', [1.2, 0.9, 0.3], 60], inn: ['#ffe27a', 'cAMP'], lyf: ['Morfín, ekki tramadól', 130], uti: 'Utan frumu', inni: 'Inni í taugafrumu' },
   ahrif: [
     { id: 'verkir', n: 'Verkir', p: HOFUD, hl: 90, lif: ['heili'], d: 8, m: 'Sársaukinn dofnar', med: { h: 'Eftir aðgerðir og langvinnir verkir', x: 'Lyfið er mikið notað eftir aðgerðir. Það veldur síður fíkn en morfín.', b: 'RD 554, 556, 558' } },
   ],

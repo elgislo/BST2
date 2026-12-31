@@ -14,10 +14,10 @@ export const pregabalin: Lyfjagogn = {
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },
-    { t: 'α2δ', g: 'mark', h: 'Sama vasa og gabapentín', x: 'Pregabalín sest í sama vasa á hjálparpróteininu α2δ-1 og gabapentín. Þá berast færri kalsíumgöng út í taugaendana, minna kalsíum kemst inn og minna boðefni losnar. Í músum með breytt α2δ-1 hvarf verkjastillandi verkun pregabalíns.', b: 'GG 599; RD 586', r: ['gabaendi'], an: ['α2δ fylgir göngunum út', 'Kalsíumgöng í taugaendum bera hjálparprótein sem heitir α2δ. Í taugaverk berst meira af því út í endana og boðin verða sterkari.', undefined, ['gabaendi']], smatt: [['Engin bygging er til af pregabalíni á α2δ. Hér er α2δ-1 úr mönnum með gabapentíni í vasanum, sem pregabalín deilir.', ['gabbygg']]] },
+    { t: 'α2δ', g: 'mark', h: 'Sama vasa og gabapentín', x: 'Pregabalín sest í sama vasa á hjálparpróteininu α2δ-1 og gabapentín. Þá berast færri kalsíumgöng út í taugaendana, minna kalsíum kemst inn og minna boðefni losnar. Í músum með breytt α2δ-1 hvarf verkjastillandi verkun pregabalíns.', b: 'GG 599; RD 586', r: ['gabaendi'], an: ['α2δ fylgir göngunum út', 'Kalsíumgöng í taugaendum bera hjálparprótein sem heitir α2δ. Í taugaverk berst meira af því út í endana og boðin verða sterkari.', undefined, ['gabaendi']], smatt: [['Myndin sýnir gabapentín, ekki pregabalín. Engin bygging er til af pregabalíni á α2δ, svo hér er α2δ-1 úr mönnum með gabapentíni í vasanum, sem pregabalín deilir.', ['gabbygg']]] },
     { t: 'Áhrifin', g: 'ahrif' },
   ],
-  mark: { skra: 'pregabalin', teg: 'kyrr', skali: 0.9, y: 0, litir: ['#9a7fd0', '#3a2a70', '#d4c8f0'], n: ['α2δ-1', [-1.3, 1.6, 0.4], -60], inn: ['#ffd24a', 'Kalsíum'], lyf: ['Gabapentín, systurlyf', 40] },
+  mark: { skra: 'pregabalin', teg: 'kyrr', skali: 0.9, y: 0, litir: ['#9a7fd0', '#3a2a70', '#d4c8f0'], n: ['α2δ-1', [-1.3, 1.6, 0.4], -60], inn: ['#ffd24a', 'Kalsíum'], lyf: ['Gabapentín, ekki pregabalín', 40] },
   ahrif: [
     { id: 'taugar', n: 'Taugaverkir', p: [0.3, 2.6, -0.2], hl: 80, lif: [], d: 8, m: 'Minni taugaverkir', med: { h: 'Meira notað við verkjum en flogum', x: 'Pregabalín og gabapentín eru nú meira notuð við taugaverkjum en við flogaveiki.', b: 'RD 559, 560' } },
     { id: 'kvidi', n: 'Kvíði', p: HOFUD, hl: -80, lif: ['heili'], m: 'Minni kvíði', med: { h: 'Almenn kvíðaröskun', x: 'Lyfið er líka notað við almennri kvíðaröskun.', b: 'RD 571, 572' } },
