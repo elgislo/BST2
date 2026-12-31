@@ -1043,3 +1043,6 @@ if vill('tirzepatid'):
 if vill('sitagliptin'):
     # DPP-4 úr mönnum með sítagliptíni (715) í virka setinu, 1X70. Keðja A af tveimur eins í kristallinum. Þetta er utanfrumuhluti ensímsins; stilkurinn gegnum himnuna er ekki í byggingunni.
     A = [a for a in lesa('1X70.pdb') if a[2] == 'A' and (a[5] or a[1] == '715')]; gera('sitagliptin', A, lambda a: a[1] == '715', himna=False, hyrn=24000, fram=0.4, auka=0)
+if vill('amiodaron'):
+    # Kalsíumgöng CaV1.3 úr mönnum með amíódaróni, 8E59. Aðeins alfa-einingin. Lega í himnu eftir náskyldum göngum, 7JPX í OPM.
+    B = [a for a in upp(lesa('opm_7jpx.pdb')) if a[2] == 'A']; A = [a for a in lesa('8E59.cif') if a[2] == 'A' and (a[5] or a[1] == 'BBI')]; gera('amiodaron', leggja(A, B), lambda a: a[1] == 'BBI', hyrn=24000, fram=0.4, auka=-60)
