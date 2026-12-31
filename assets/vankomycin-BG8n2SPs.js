@@ -1,1 +1,0 @@
-export{Veggur}from"./amoxicillin-ChWNh6p_.js";
