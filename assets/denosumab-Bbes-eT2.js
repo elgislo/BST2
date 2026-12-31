@@ -1,1 +1,0 @@
-export{Beinid}from"./alendronat-BLQIC_gv.js";
