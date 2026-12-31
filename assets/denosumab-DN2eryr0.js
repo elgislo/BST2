@@ -1,1 +1,0 @@
-export{Beinid}from"./alendronat-DpBO55v1.js";
