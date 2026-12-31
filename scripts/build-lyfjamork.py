@@ -1112,3 +1112,7 @@ if vill('propofol'):
 if vill('ketamin'):
     # NMDA-viðtaki úr mönnum (GluN1 og GluN2A) með S-ketamíni (JC9) í gangi gangsins, 7EU7. Skorið eins og memantín: aðeins hlutinn undir 30 Å. Lega í himnu úr OPM.
     A = [a for a in upp(lesa('opm_7eu7.pdb')) if (a[5] and a[6][1] < 30) or a[1] == 'JC9']; gera('ketamin', A, lambda a: a[1] == 'JC9', hyrn=32000, fram=0, auka=90)
+if vill('morfin'):
+    # μ-ópíóíðviðtaki úr mönnum með morfíni (MOI) og Gi-próteini, 8EF6. Lega í himnu úr OPM. Viðtakinn sem situr á G-próteininu (keðja A) er valinn.
+    A = upp(lesa('opm_8ef6.pdb')); ga = X([a for a in A if a[2] == 'A' and a[5]]); vk = min('RM', key=lambda c: np.linalg.norm(X([a for a in A if a[2] == c and a[5] and a[0] == 'CA'])[:, None] - ga[None, ::20], axis=2).min()); print('VIDTAKI', vk)
+    gera('morfin', [a for a in A if a[2] == vk and (a[5] or a[1] == 'MOI')], lambda a: a[1] == 'MOI', fylgja=gprot(A, 'A', 'BC'))
