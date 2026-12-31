@@ -1136,6 +1136,9 @@ if vill('trimetoprim'):
 if vill('nitrofurantoin'):
     # NfsA, nítróredúktasi úr E. coli, með nítrófúrantóíni (U6Z) og FMN, 7NB9. Ensímið virkjar lyfið. FMN er sýnt sem fylgihlutur.
     A = [a for a in lesa('7NB9.pdb') if a[2] == 'A']; gera('nitrofurantoin', [a for a in A if a[5] or a[1] == 'U6Z'], lambda a: a[1] == 'U6Z', himna=False, hyrn=18000, fram=0.4, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'FMN']})
+if vill('b12'):
+    # Innri þáttur (intrinsic factor) úr mönnum með B12-vítamíni (2PMV). Keðjur A og B eru tveir hlutar sama próteins og B12 situr á milli þeirra.
+    A = [a for a in lesa('2PMV.pdb') if a[2] in 'AB' and (a[5] or a[1] == 'B12')]; gera('b12', A, lambda a: a[1] == 'B12', himna=False, hyrn=24000, fram=0.4)
 if vill('folinsyra'):
     # Díhýdrófólatredúktasi úr mönnum (1DHF) með fólínsýru í virka setinu, sama sæti og metótrexat situr í (1U72).
     A = [a for a in lesa('1DHF.pdb') if a[2] == 'A' and (a[5] or a[1] == 'FOL')]; gera('folinsyra', A, lambda a: a[1] == 'FOL', himna=False, skali=1.45, fram=0.5, auka=-20)

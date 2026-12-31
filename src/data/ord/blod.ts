@@ -21,5 +21,6 @@ export default [
   w('Próþrombín', 'próþrombín:hk, prótrombín:hk', 'Óvirkt form þrombíns, ensímsins sem lætur blóðið storkna. Lifrin býr það til.', 'Gu 453'),
   w('Plasmín', 'plasmín:hk', 'Ensím sem leysir upp storku þegar sárið hefur gróið.', 'Gu 457'),
   w('Storkuþáttur', 'storkuþáttur, storkuþátt, storkuþætti, storkuþættir, storkuþáttum, storkuþátta, storkuþáttanna, storkuþættina, storkuþættirnir', 'Prótein í blóðinu sem virkja hvert annað í röð þar til blóðið storknar.', 'Gu 453, 455'),
+  w('Blóðkornafár', 'blóðkornafár:hk', 'Sjálfsofnæmi sem eyðir frumum í magaslímhúðinni. Þá vantar innri þátt og B12 nýtist ekki úr fæðunni.', 'RD 338; Gu 417'),
   w('Rh-flokkur', 'Rh, Rh-neikvæður, Rh-jákvæður, D-vak:ki', 'Prótein á rauðum blóðkornum. Hafir þú D-próteinið ertu Rh-jákvæð manneskja, annars Rh-neikvæð.', 'Gu 447'),
 ]
