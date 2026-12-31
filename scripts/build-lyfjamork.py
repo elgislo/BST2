@@ -1255,6 +1255,10 @@ if vill('leuprorelin'):
     # GnRH-viðtaki úr svíni (R) með náttúrulegu GnRH (keðja F) og Gq, 9U4W. Ekki leuprórelín sjálft, sem er breytt GnRH. Legan í himnu er reiknuð með belti().
     A = lesa('9U4W.cif'); R0 = [a for a in A if a[2] == 'R' and a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
     gera('leuprorelin', [a for a in A if (a[2] == 'R' and a[5]) or a[2] == 'F'], lambda a: a[2] == 'F', fylgja=gprot(A, 'A', 'BG'))
+if vill('teriparatid'):
+    # PTH1-viðtaki úr mönnum (R) með PTH(1-34), sem er teriparatíð sjálft (P), og Gs, 8FLQ. Legan í himnu er reiknuð með belti().
+    A = lesa('8FLQ.cif'); R0 = [a for a in A if a[2] == 'R' and a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
+    gera('teriparatid', [a for a in A if (a[2] == 'R' and a[5]) or (a[2] == 'P' and a[5])], lambda a: a[2] == 'P', fylgja=gprot(A, 'A', 'BG'))
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
