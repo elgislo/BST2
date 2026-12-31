@@ -43,7 +43,7 @@ export default function Snidid({ ramma }: { ramma: Rammi }) {
   const blad = <>
     <Takkar merki="Miðsnesi" kostir={[['burt', 'Án miðsnesis'], ['slim', 'Með miðsnesi'], ['bert', 'Brjósk og bein']]} gildi={skil} velja={skipta} />
     {skil !== 'burt' ? <><h2>Miðsnesi</h2><p className="latina">Septum nasi</p><Mal>{TEXTI[skil]}</Mal></>
-      : h ? <><h2>{h.n}</h2><p className="latina">{h.l}</p><Mal>{h.x} <H b={h.b} /></Mal></>
+      : h ? <><h2>{h.n}</h2><p className="latina">{h.l}</p><Mal>{h.x} <H b={h.b} r={h.r} /></Mal></>
         : <><h2>Nefið hitar loftið, hreinsar það og finnur lykt</h2>
           <Mal>Loftið fer hér um á leiðinni niður í lungun. Nefið hitar það, gerir það rakt og síar úr því ryk. Það skiptir máli, því ef loftið fer beint niður í barkann um slöngu þorna lungun og geta sýkst. <H b="430, 431; Gu 474" /></Mal>
           <Mal>Nefholið er á milli munnsins og heilans og opnast aftur í kok. Efst í því er lyktarsvæðið. Lyktin hjálpar þér að velja mat og varar þig við gasleka. Nefið gefur röddinni líka hljóm, og þess vegna breytist hún þegar þú ert með stíflað nef. <H b="430; Gu 475, 648, 650" /></Mal></>}

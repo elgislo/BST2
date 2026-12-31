@@ -28,7 +28,7 @@ const Lesa = ({ leid }: { leid: string }) => <div className="takkar"><button typ
 /* ---------- Kynning ---------- */
 const HLUTAR: Partur[] = [
   { id: 'heili', n: 'Heilinn', l: 'encephalon', p: [0.25, 7.5, 0.35], hl: 1, synd: { heili: 1, maena: 0.25 }, leid: '/heili/mtk/heilinn',
-    x: <>Hann vinnur úr því sem þú skynjar, man og ákveður hvað þú gerir næst. Heilinn þarf stöðugt súrefni. Stöðvist blóðið til hans líður yfir þig á 5 til 10 sekúndum. <H b="Gu 544, 545, 743" /></> },
+    x: <>Hann vinnur úr því sem þú skynjar, man og ákveður hvað þú gerir næst. Heilinn þarf stöðugt súrefni. Stöðvist blóðið til hans líður yfir þig á 5 til 10 sekúndum. <H b="Gu 544, 545, 743" r={['whinnery13', 'anoxia24']} /></> },
   { id: 'maena', n: 'Mænan', l: 'medulla spinalis', p: [0, 3.9, -0.4], hl: -1, synd: { maena: 1 }, leid: '/heili/mtk/maenan',
     x: <>Hún flytur boð á milli heilans og líkamans og stýrir sjálf einföldum viðbrögðum. Slitni hún í sundur ná skipanir heilans ekki lengur til vöðvanna sem fá taugar fyrir neðan. <H b="Gu 545, 665" /></> },
   { id: 'taugar', n: 'Taugarnar', l: 'nervi', p: [1.9, 4, 0.1], hl: 1, synd: { maenut: 1, heilat: 1, maena: 0.25 }, leid: '/heili/utk',

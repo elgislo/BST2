@@ -5,7 +5,7 @@ const HORN: Sjukdomur['bilun']['horn'] = { fra: [0.6, 0.6, 14], a: [0.4, 0, 0] }
 export const hvekkkrabbi: Sjukdomur = {
   id: 'hvekkkrabbi', n: 'Krabbamein í blöðruhálskirtli', flokkur: 'krabbi', lina: 'Vex oftast hægt og án einkenna', litur: '#a878d8', leit: 'prostate cancer psa blöðruhálskirtilskrabbamein hvekkur gleason testósterón andrógen karlar',
   hvar: {
-    h: 'Í kirtlinum undir þvagblöðrunni', x: 'Algengasta krabbamein karla í Bandaríkjunum en veldur um 9% dauðsfalla úr krabbameini þar. Flestir sem greinast eru 65–75 ára. Smelltu á stað.', b: 'Ro 665, 668',
+    h: 'Í kirtlinum undir þvagblöðrunni', x: 'Algengasta krabbamein karla í Bandaríkjunum en veldur um 6% dauðsfalla úr krabbameini þar. Flestir sem greinast eru 65–75 ára. Smelltu á stað.', b: 'Ro 665, 668', r: ['hvekktol25', 'krabbtol25'],
     stadir: [
       { id: 'kirtill', n: 'Blöðruhálskirtill', p: [0.05, -0.75, 0.4], hl: 90, sv: 'blettur', d: 8, m: 'Upptökin', an: { h: 'Kirtill sem býr til sáðvökva', x: 'Hann umlykur þvagrásina. PSA er ensím úr honum sem gerir sæðið þynnra.', b: '542; Ro 667' }, med: { h: 'Oftast í ytri hlutanum', x: 'Um 70–80% meina byrja þar, fjarri þvagrásinni.', b: 'Ro 667; Gr 474' } },
       { id: 'hryggur', n: 'Hryggur', p: [0.02, 1.3, -0.3], hl: -90, sv: 'blettur', d: 9, m: 'Meinvörp', med: { h: 'Frumur setjast oft að í beini', x: 'Þar örva þær beinmyndun svo beinið verður þéttara á blettum.', b: 'Ro 667' } },

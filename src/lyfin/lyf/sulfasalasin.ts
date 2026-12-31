@@ -27,7 +27,7 @@ export const sulfasalasin: Lyfjagogn = {
   ],
   ahrif: [
     { id: 'hendur', n: 'Liðir', p: [2.3, -0.75, 0.3], hl: 80, sv: 'blettur', d: 9, m: 'Minni bólga', an: { h: 'Bólgnir og aumir liðir', x: 'Á lyfleysu fækkaði aumum liðum um 4,3 og bólgnum um 3,4 að meðaltali.', r: ['sszsmolen'] }, med: { h: 'Um tvöfalt meiri bati', x: 'Aumum liðum fækkaði um 8,1 og bólgnum um 6,2 að meðaltali.', r: ['sszsmolen'] } },
-    { id: 'ristill', n: 'Ristill', p: [-0.98, 1.1, 0.5], hl: -80, lif: DIGUR, m: 'Slímhúðin grær', an: { h: 'Sáraristilbólga', x: 'Slímhúðin í ristlinum er bólgin og sár. Bólgan kemur í köstum.', b: 'GG 1351' }, med: { h: '5-ASA vinnur á staðnum', x: 'Um 60 til 80% þeirra sem eru með væga eða miðlungs bólgu svara lyfinu. Það fækkar líka köstum.', b: 'GG 1355' } },
+    { id: 'ristill', n: 'Ristill', p: [-0.98, 1.1, 0.5], hl: -80, lif: DIGUR, m: 'Slímhúðin grær', an: { h: 'Sáraristilbólga', x: 'Slímhúðin í ristlinum er bólgin og sár. Bólgan kemur í köstum.', b: 'GG 1351' }, med: { h: '5-ASA vinnur á staðnum', x: 'Í átta rannsóknum hurfu einkennin hjá um 4 af hverjum 10 sem fengu lyfið. Það fækkar líka köstum.', b: 'GG 1355', r: ['mesind'] } },
     { id: 'hryggur', n: 'Hryggur', p: [0.05, 2.2, -0.2], hl: 80, m: 'Óvíst gagn', an: { h: 'Hryggikt', x: 'Í hryggikt er bólga í liðum hryggjarins.', r: ['sszhrygg'] }, med: { h: 'Lítil merki um gagn', x: 'Samantekt rannsókna fann ekki nægar vísbendingar um að lyfið minnki verki eða stirðleika í hryggikt svo máli skipti.', r: ['sszhrygg'] } },
   ],
   auka: [

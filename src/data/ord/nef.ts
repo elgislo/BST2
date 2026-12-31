@@ -3,7 +3,7 @@ import { w } from './gerd'
 export default [
   w('Lyktarnemi', 'lyktarnem:ki', 'Taugafruma efst í nefholinu sem nemur lykt. Hún teygir bifhár niður í slímið og sendir þráð upp í heila.', 'Gu 648, 650'),
   w('Lyktarklumba', 'lyktarklumb:va', 'Fyrsti viðkomustaður lyktarinnar í heilanum. Hún liggur á beininu beint fyrir ofan nefið.', 'Gu 650', undefined, ['Lyktarklumba']),
-  w('Lyktarsvæði', 'lyktarsvæði, lyktarsvæðið, lyktarsvæðinu, lyktarsvæðisins', 'Blettur efst í nefholinu með um 100 milljón lyktarnemum.', 'Gu 648; Gr 1071'),
+  w('Lyktarsvæði', 'lyktarsvæði, lyktarsvæðið, lyktarsvæðinu, lyktarsvæðisins', 'Blettur efst í nefholinu með milljónum lyktarnema.', 'Gu 648; Gr 1071'),
   w('Lyktarslímhúð', 'lyktarslímhúð:kv', 'Slímhúðin efst í nefinu þar sem lyktarnemarnir sitja.', 'Gu 648'),
   w('Miðsnesi', 'miðsnesi, miðsnesið, miðsnesinu, miðsnesis, miðsnesisins', 'Veggurinn á milli nasanna. Hann er úr brjóski að framan og beini að aftan.', 'Gr 1077'),
   w('Ennishola', 'ennishola, ennisholu, ennisholan, ennisholuna, ennisholunni, ennisholur, ennisholum, ennisholurnar', 'Loftfyllt hol í enninu, fóðrað slímhúð. Það tæmist niður í nefið.', 'Gr 1074'),

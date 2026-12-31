@@ -56,7 +56,7 @@ export default function Mjolkin({ ramma }: { ramma: Rammi }) {
     <Mal>{t === 'medganga' ? <>Prógesterón heldur aftur af frumunni og þéttitengin leka enn. Í músum lokast þau um hálfum sólarhring eftir að prógesterón hverfur. <H b="Gu 1014; 578" r={['nguyen01']} /></> : L ? <>{L.x} <H b={L.b} r={L.r} /></> : <>Sama fruman losar fitu, prótein, mjólkursykur og mótefni, hvert eftir sinni leið. Tvær þeirra eru fyrir smáar sameindir. <H b="" r={['monks16']} /></>}</Mal>
     <div className="valkostir i-rod" role="group" aria-label="Leið">{(['allt', 'protein', 'fita', 'motefni', 'smatt'] as Leid[]).map((k) => <button key={k} type="button" aria-pressed={k === l && t === 'gjof'} onClick={() => { setL(k); setT('gjof') }}>{k === 'allt' ? 'Allar' : LEIDIR[k].n}</button>)}</div>
     <div className="lifrarmaelar">{SAMAN.map(([n, m, k, c]) => <div key={n}><span>{n} <b style={{ color: c }}>{tala(m)}%</b></span><i><em style={{ width: `${(m / 7) * 100}%`, background: c, opacity: 0.65 }} /><u style={{ left: `${(k / 7) * 100 - 1}%`, width: 4, background: '#ff8a6a' }} /></i></div>)}</div>
-    <Mal className="smatt">Lituðu stikurnar sýna brjóstamjólk og rauða strikið kúamjólk. Lítri af brjóstamjólk gefur 650 til 750 hitaeiningar. <H b="Gu 1016" /></Mal></>}>
+    <Mal className="smatt">Lituðu stikurnar sýna brjóstamjólk og rauða strikið kúamjólk. Lítri af brjóstamjólk gefur um 600 til 700 hitaeiningar. <H r={['mjolknz', 'mjolkkina']} /></Mal></>}>
     <Strigi horn={{ fra: MJO ? [-2, 2, 31] : [-3.2, 1.8, 25], a: [0, MJO ? -3.4 : -1.6, 0] }} hlidrun={0.12} min={4} max={60} ljomi={0.2} lysing="Mjólkurfruma skorin eftir endilöngu, með háræð neðan við og mjólkurholi ofan við"><Suspense fallback={null}><Senan l={l} t={t} /></Suspense></Strigi>
   </Leiksvid>
 }

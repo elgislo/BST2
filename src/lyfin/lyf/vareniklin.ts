@@ -12,7 +12,7 @@ export const vareniklin: Lyfjagogn = {
     { id: 'lifur', n: 'Lifur', h: 'Lifrin lætur það að mestu vera', x: 'Mörg lyf brotna niður hér en vareniklín fer nær óbreytt í gegn. CYP-ensímin koma ekki við sögu og því truflar það fá önnur lyf.', b: 'GG 1987', r: ['varyfir'], vegur: 'lifur', fra: 'virkt', til: 'virkt', lif: ['lifur'] },
     hjarta(' Í mesta lagi 20% þess eru bundin próteinum í blóðinu.', ['varyfir']),
     { id: 'heili', n: 'Heili', h: 'Sest þar sem nikótín sest', x: 'Viðtakarnir sem nikótín kveikir á eru meðal annars á dópamínfrumum í miðheila. Í heilamyndatöku fyllti einn lítill skammtur nær alla þessa viðtaka.', b: 'Me 436, 437', r: ['varset'], vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
-    { id: 'nyru', n: 'Út aftur', h: 'Nýrun sjá um nær allt', x: 'Um 86% fara óbreytt út í þvagi. Hluta af því dælir flutningspróteinið OCT2 úr blóðinu. Helmingur er enn eftir um sólarhring síðar eða rúmlega það. Ef nýrun starfa illa safnast lyfið upp.', b: 'GG 1987', r: ['varyfir', 'varoct'], vegur: 'nyru', fra: 'virkt', til: 'virkt', lif: THVAG },
+    { id: 'nyru', n: 'Út aftur', h: 'Nýrun sjá um nær allt', x: 'Um 81% fara óbreytt út í þvagi. Hluta af því dælir flutningspróteinið OCT2 úr blóðinu. Helmingur er enn eftir um sólarhring síðar eða rúmlega það. Ef nýrun starfa illa safnast lyfið upp.', r: ['obach06', 'varyfir', 'varoct'], vegur: 'nyru', fra: 'virkt', til: 'virkt', lif: THVAG },
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },

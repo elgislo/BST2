@@ -31,7 +31,7 @@ export const berklar: Sjukdomur = {
   },
   einkenni: [
     { id: 'hosti', n: 'Langvinnur hósti', p: [0.05, 4.9, 0.5], x: 'Honum fylgir uppgangur sem eykst með tímanum.', kedja: ['Drep og gröftur berast upp í loftveginn.', 'Hnúður hefur opnast.', 'Bakteríunum fjölgar aftur.'], b: 'Ro 497, 498' },
-    { id: 'blod', n: 'Blóð í hráka', p: [0.05, 6.05, 0.75], x: 'Um helmingur fólks með lungnaberkla fær einhvern tíma blóð í hráka.', kedja: ['Æð í lungnavefnum rofnar.', 'Holrýmið étur sig inn í vefinn.'], b: 'Ro 497, 498' },
+    { id: 'blod', n: 'Blóð í hráka', p: [0.05, 6.05, 0.75], x: 'Um þriðjungur fólks með smitandi lungnaberkla var með blóð í hráka við greiningu í rannsókn í Víetnam.', kedja: ['Æð í lungnavefnum rofnar.', 'Holrýmið étur sig inn í vefinn.'], b: 'Ro 497, 498', r: ['long02'] },
     { id: 'sviti', n: 'Nætursviti og hiti', p: [0.1, 7.5, 0.75], x: 'Hitinn er oft vægur, kemur síðdegis og hjaðnar svo.', kedja: ['Boðefni hækka líkamshitann.', 'Stórætur eru stöðugt virkar.', 'Bakterían lifir áfram í vefnum.'], b: 'Ro 498' },
     { id: 'thyngd', n: 'Lystarleysi og þyngdartap', p: [0.6, 2.5, 0.8], x: 'Oft með þreytu og slappleika.', kedja: ['Boðefnin TNF og IL-1 berast með blóðinu.', 'Virkar stórætur losa þau.'], b: 'Ro 498' },
   ],

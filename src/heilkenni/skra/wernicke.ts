@@ -65,7 +65,7 @@ export const wernicke: Heilkenni = {
       kostir: [
         { n: 'Tengist áfengi', x: 'Hjá um 92 af hverjum 100 tengist Wernicke-Korsakoff mikilli áfengisneyslu.', r: ['wk_yfir'] },
         { n: 'Ruglingur við komu', x: 'Um 80 af hverjum 100 voru áttavillt þegar þau komu á sjúkrahús.', r: ['wk_yfir'] },
-        { n: 'Deyja án meðferðar', x: 'Um 20 af hverjum 100 deyja ef ekkert B1 er gefið.', b: 'Me 318' },
+        { n: 'Deyja án meðferðar', x: 'Um 20 af hverjum 100 deyja ef ekkert B1 er gefið. Í samantekt nýrri rannsókna á sjúklingum létust um 5 af hverjum 100.', b: 'Me 318', r: ['wk_dauds'] },
       ],
       smatt: 'Tölurnar koma úr ólíkum rannsóknum. Þær eru óvissar því mörg greinast aldrei.',
     },
