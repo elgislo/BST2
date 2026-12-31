@@ -1,1 +1,0 @@
-export{Taugamot}from"./quetiapin-crd3env7.js";
