@@ -1,0 +1,1 @@
+export{Taugamot}from"./quetiapin-DUTVhP2j.js";
