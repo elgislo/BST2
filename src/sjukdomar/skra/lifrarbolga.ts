@@ -23,7 +23,7 @@ export const lifrarbolga: Sjukdomur = {
       { n: 'Heilbrigt', h: 'Engar veirur', x: 'Næringarríkt blóð frá þörmunum fer hjá frumunum.', b: 'Gu 837' },
       { n: 'Smit', h: 'Veiran fjölgar sér', x: 'Ekkert finnst fyrstu vikurnar. Meðgöngutíminn er 2 til 6 vikur fyrir A, 4 til 26 fyrir B og 2 til 26 fyrir C.', b: 'Ro 614, 619' },
       { n: 'Bráð bólga', h: 'T-frumur ráðast á', x: 'Þreyta og ógleði koma fyrst og svo stundum gula. Flestir jafna sig af A og B á nokkrum vikum eða mánuðum.', b: 'Ro 614, 619' },
-      { n: 'Langvinn bólga', h: 'Veiran situr eftir', x: 'Þetta gerist hjá um 80% þeirra sem smitast af C og um 10% af B. A verður aldrei langvinn.', b: 'Ro 614' },
+      { n: 'Langvinn bólga', h: 'Veiran situr eftir', x: 'Þetta gerist hjá um 75% þeirra sem smitast af C og um 10% af B. A verður aldrei langvinn.', b: 'Ro 614', r: ['micallef06'] },
       { n: 'Skorpulifur', h: 'Ör í stað frumna', x: 'Eftir ár eða áratugi geta örin lokað lifrarvefinn inni í hnútum. Hætta á krabbameini í lifur eykst líka.', b: 'Ro 613, 615, 618' },
     ],
     smatt: 'Margir vita ekki að þeir séu með langvinna lifrarbólgu. Aðeins blóðpróf sker úr um það.',
@@ -51,7 +51,7 @@ export const lifrarbolga: Sjukdomur = {
   ],
   spurn: [
     { q: 'Hvað skemmir lifrarfrumurnar mest í lifrarbólgu B?', o: ['T-drápsfrumur líkamans', 'Veiran étur þær', 'Gallið', 'Of mikill sykur'], x: 'Þær þekkja veirubúta á yfirborði sýktra frumna og drepa þær.', b: 'Ro 616' },
-    { q: 'Hver þeirra verður oftast langvinn?', o: ['Lifrarbólga C', 'Lifrarbólga A', 'Lifrarbólga B hjá fullorðnum', 'Engin þeirra'], x: 'Um 80% þeirra sem smitast af C fá langvinna sýkingu.', b: 'Ro 614' },
+    { q: 'Hver þeirra verður oftast langvinn?', o: ['Lifrarbólga C', 'Lifrarbólga A', 'Lifrarbólga B hjá fullorðnum', 'Engin þeirra'], x: 'Um 75% þeirra sem smitast af C fá langvinna sýkingu.', r: ['micallef06'] },
     { q: 'Hvernig smitast lifrarbólga A?', o: ['Með menguðum mat eða vatni', 'Með moskítóflugum', 'Aðeins með blóðgjöf', 'Með geislun'], x: 'Veiran fer út með hægðum og berst í munn.', b: 'Ro 614' },
     { q: 'Af hverju verður húðin gul?', o: ['Gallrauði safnast í blóðið', 'Of mikið karótín í fæðu', 'Rauðkorn verða gul', 'Fita sest í húðina'], x: 'Skemmd lifur nær ekki að losa hann út með gallinu.', b: 'Ro 605, 619' },
   ],

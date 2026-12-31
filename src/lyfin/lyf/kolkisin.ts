@@ -23,7 +23,7 @@ export const kolkisin: Lyfjagogn = {
       { fra: 0, x: 'Taflan er tekin klukkan 8. Lyfið fer að sjást í blóðinu eftir um stundarfjórðung.', r: ['koltaka'], lysa: [{ id: 'skeifugorn', texti: 'Lyfið kemst inn', hlid: 120 }] },
       { fra: 1, x: 'Mest er í blóðinu eftir um klukkustund. Svo fellur styrkurinn hratt því lyfið fer inn í vefina.', r: ['koltaka'], lysa: [{ id: 'beinmergur', texti: 'Sest í hvít blóðkorn', hlid: 120 }] },
       { fra: 4, x: 'Lítið er eftir í blóðinu en lyfið situr enn í frumunum. Afgangurinn helmingast á um 30 tímum.', b: 'GG 995', r: ['koltaka'], lysa: [{ id: 'lifur', texti: 'Út með galli', hlid: -120 }] },
-      { fra: 11, x: 'Verkur og bólga minnka oft innan 12 tíma hjá þeim sem svara lyfinu. Um tveir af hverjum þremur gera það ef lyfið er tekið innan sólarhrings frá upphafi kastsins.', b: 'GG 995', lysa: [{ id: 'beinmergur', texti: 'Færri daufkyrningar í liðinn', hlid: 120 }] },
+      { fra: 11, x: 'Verkur og bólga minnka oft innan 12 tíma hjá þeim sem svara lyfinu. Í rannsókn hafði verkurinn minnkað um helming eftir sólarhring hjá 38 af 100 á lyfinu og 16 af 100 á lyfleysu.', b: 'GG 995', r: ['kolagree'], lysa: [{ id: 'beinmergur', texti: 'Færri daufkyrningar í liðinn', hlid: 120 }] },
     ] }, smatt: [['Lögun ferilsins er einfölduð.', ['koltaka']]] },
     { t: 'Áhrifin', g: 'ahrif' },
   ],
