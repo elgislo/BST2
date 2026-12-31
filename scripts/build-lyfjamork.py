@@ -1136,6 +1136,9 @@ if vill('trimetoprim'):
 if vill('nitrofurantoin'):
     # NfsA, nítróredúktasi úr E. coli, með nítrófúrantóíni (U6Z) og FMN, 7NB9. Ensímið virkjar lyfið. FMN er sýnt sem fylgihlutur.
     A = [a for a in lesa('7NB9.pdb') if a[2] == 'A']; gera('nitrofurantoin', [a for a in A if a[5] or a[1] == 'U6Z'], lambda a: a[1] == 'U6Z', himna=False, hyrn=18000, fram=0.4, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'FMN']})
+if vill('hydrokortison'):
+    # Hormónabindihluti sykursteraviðtakans úr mönnum með kortisóli (4P6X). Hýdrókortisón er sama efni og kortisól.
+    A = [a for a in lesa('4P6X.pdb') if a[2] == 'A' and (a[5] or a[1] == 'HCY')]; gera('hydrokortison', A, lambda a: a[1] == 'HCY', himna=False, skali=1.5, fram=0.4)
 if vill('dvitamin'):
     # D-vítamínviðtaki úr mönnum (1DB1) með virka hormóninu kalsítríóli (VDX) í vasanum.
     A = [a for a in lesa('1DB1.pdb') if a[2] == 'A' and (a[5] or a[1] == 'VDX')]; gera('dvitamin', A, lambda a: a[1] == 'VDX', himna=False, skali=1.45, fram=0.5, auka=-20)
