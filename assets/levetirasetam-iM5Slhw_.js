@@ -1,1 +1,0 @@
-export{Stormur}from"./lamotrigin-0DmtyqTR.js";
