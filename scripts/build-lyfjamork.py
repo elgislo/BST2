@@ -1148,3 +1148,7 @@ if vill('omalizumab'):
 if vill('teofyllin'):
     # A2A-adenósínviðtaki úr mönnum (stöðgaður, StaR2) með þeófýllíni (TEP), 5MZJ. Lega í himnu úr OPM, þar sem bRIL-hlutinn er ekki með.
     gera('teofyllin', [a for a in upp(lesa('opm_5mzj.pdb')) if a[5] or a[1] == 'TEP'], lambda a: a[1] == 'TEP', hyrn=22000, fram=0.4)
+if vill('laktasi'):
+    # Beta-galaktósíðasi (laktasi) úr myglusveppnum Aspergillus oryzae með galaktósa (GAL) í virka setinu, 4IUG. Þetta ensím er notað í laktasatöflur. Sykrur á yfirborðinu (NAG, BMA, MAN, M6D) eru sýndar sem hluti próteinsins.
+    A = [a for a in lesa('4IUG.pdb') if a[1] not in ('HOH', 'CD')]; gal = sorted({(a[2], a[3]) for a in A if a[1] == 'GAL'})[0]; er = lambda a: a[1] == 'GAL' and (a[2], a[3]) == gal
+    gera('laktasi', [a for a in A if a[2] == gal[0] and (a[5] or er(a) or a[1] in ('NAG', 'BMA', 'MAN', 'M6D', 'SEP'))], er, himna=False, hyrn=24000, fram=0.4, skali=0.75)
