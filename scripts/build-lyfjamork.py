@@ -1124,3 +1124,6 @@ if vill('karbimazol'):
     A = [a for a in lesa('5FF1.pdb') if a[2] == 'A']; fe = [np.array(a[6]) for a in A if a[1] == 'HEM' and a[0] == 'FE'][0]
     k = min({a[3] for a in A if a[1] == 'MMZ'}, key=lambda r: min(np.linalg.norm(np.array(a[6]) - fe) for a in A if a[1] == 'MMZ' and a[3] == r)); print('MMZ', k)
     er = lambda a: a[1] == 'MMZ' and a[3] == k; gera('karbimazol', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=24000, fram=0.4, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'HEM']})
+if vill('oxytosin'):
+    # Oxýtósínviðtaki úr mönnum með oxýtósíni (keðja L, peptíð) og Gq-próteini, 7RYC. Lega í himnu úr OPM.
+    A = upp(lesa('opm_7ryc.pdb')); gera('oxytosin', [a for a in A if a[2] in 'OL'], lambda a: a[2] == 'L', fylgja=gprot(A, 'D', 'C'))
