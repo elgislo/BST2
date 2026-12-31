@@ -1241,3 +1241,6 @@ if vill('mebendazol'):
     # Túbúlín-tvíliða (alfa og beta) úr nautgripum með mebendazóli (V95) á beta-túbúlíni, 7ODN. DARPin-próteinið sem hélt tvíliðunni í kristallinum er tekið burt.
     A = [a for a in lesa('7ODN.cif') if a[1] not in ('HOH', 'GOL', 'SO4', 'CL', 'MG')]; print(sorted({(a[2], a[1]) for a in A if not a[5]}), {c: sum(1 for a in A if a[2] == c and a[5]) for c in sorted({a[2] for a in A})})
     er = lambda a: a[1] == 'V95'; gera('mebendazol', [a for a in A if (a[5] and a[2] in 'AB') or er(a)], er, himna=False, hyrn=24000, fram=0.4, skali=0.9)
+if vill('formoterol'):
+    # Beta-2-viðtaki úr mönnum (R) með formóteróli (H98) og Gs-próteini (A, B og G), 7BZ2. Lega í himnu: OPM. Nanóbody (N) er ekki sýnt.
+    A = upp(lesa('opm_7bz2.pdb')); gera('formoterol', [a for a in A if (a[2] == 'R' and a[5]) or a[1] == 'H98'], lambda a: a[1] == 'H98', fylgja=gprot(A, 'A', 'BG'))
