@@ -6,6 +6,12 @@ import { amfetamin } from './efni/amfetamin'
 import { ghb } from './efni/ghb'
 import { kannabis } from './efni/kannabis'
 import { ketamin } from './efni/ketamin'
+import { kava } from './efni/kava'
+import { betel, khat } from './efni/khat'
+import { koffin } from './efni/koffin'
+import { kratom } from './efni/kratom'
+import { phenibut } from './efni/phenibut'
+import { tianepin } from './efni/tianepin'
 import { kokain } from './efni/kokain'
 import { mdma } from './efni/mdma'
 import { nikotin } from './efni/nikotin'
@@ -14,7 +20,7 @@ import { opioidar } from './efni/opioidar'
 import { roandi } from './efni/roandi'
 import { sterar } from './efni/sterar'
 
-export const EFNI: Efni[] = [nikotin, afengi, ghb, roandi, kokain, amfetamin, mdma, opioidar, kannabis, ofskynjun, ketamin, sterar]
+export const EFNI: Efni[] = [nikotin, koffin, khat, betel, afengi, ghb, roandi, phenibut, kava, kokain, amfetamin, mdma, opioidar, kratom, tianepin, kannabis, ofskynjun, ketamin, sterar]
 export const FLOKKAR: Record<Flokkur, string> = { orvandi: 'Örvandi', roandi: 'Róandi', opioidar: 'Ópíóíðar', kannabis: 'Kannabis', skynjun: 'Breyta skynjun', frammistada: 'Vöðvar og frammistaða' }
 export const lykill = (e: Efni, v: number, hluti = '') => `vima-${e.id}-${e.vorur[v].id}${hluti}`
 /** Heiti allra skrefa efnisins í réttri röð, líka þeirra sem aðeins ein vara á. */

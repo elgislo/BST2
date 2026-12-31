@@ -74,8 +74,31 @@ const BRAD = [BARN, GEDROF, BRJOST, SPICE, UPPKOST]
 const reykt: Vara = { id: 'reykt', n: 'Reykt', ferd: REYKT, skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKI, BREMSAN, HRADINN, BIFHARIN, FITAN, ...LOK], ahrif: AHRIF, langt: langt(true), brad: BRAD, tolur: TOLUR }
 const bordad: Vara = { id: 'bordad', n: 'Borðað', ferd: BORDAD, skref: [{ t: 'Ferðin', g: 'ferd' }, VIDTAKI, BREMSAN, HRADINN, FITAN, ...LOK], ahrif: AHRIF, langt: langt(false), brad: BRAD, tolur: TOLUR }
 
+/* ---------- CBD og HHC ---------- */
+const CBD_FERD: Stod[] = [
+  { id: 'magi', n: 'Magi', h: 'Olía, hylki eða gúmmí', x: 'CBD, kannabídíól, er unnið úr kannabisplöntunni. Það er selt sem olía og í ýmsum vörum. Í Bandaríkjunum er það líka skráð lyf við tveimur sjaldgæfum gerðum flogaveiki.', b: '467', r: ['bkanrd2'], vegur: 'magi', fra: 'tafla', til: 'virkt', lif: ['magi'] },
+  { id: 'tharmar', n: 'Smáþarmar', h: 'Út í blóðið', x: 'CBD fer úr meltingarveginum út í blóðið. Það leysist illa í vatni, eins og THC.', b: '470', r: ['bkanrd'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: ['skeifugorn', 'asgorn', 'dausgorn'] },
+  { id: 'lifur', n: 'Lifur', h: 'Hefur áhrif á lifrarensímin', x: 'CBD breytir virkni ensíma í lifrinni sem brjóta niður lyf. Önnur lyf geta þá virkað meira eða minna en til stóð.', b: '488', r: ['bkanrd'], vegur: 'lifur', fra: 'virkt', til: 'virkt', lif: ['lifur'] },
+  { ...hjarta(), x: 'CBD berst með blóðinu um allan líkamann.', b: '367' },
+  { id: 'heili', n: 'Heili', h: 'Engin víma', x: 'CBD veldur ekki vímu eins og THC. Það binst CB1- og CB2-viðtökum illa og ekki er vitað nákvæmlega hvernig það virkar.', r: ['bkanrd', 'bkanrd2'], vegur: 'heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
+  { ...UT, h: 'Út aftur', x: 'Niðurbrotsefnin fara út með hægðum og þvagi.', r: ['bkanrd'] },
+]
+const CBD_A: Ahrif[] = [
+  { id: 'heili', n: 'Heili', p: HOFUD, hl: 90, lif: ['heili'], m: 'Engin víma', an: { h: 'Taugafrumurnar í jafnvægi', x: 'Í heila sem starfar eðlilega senda taugafrumurnar ekki allar boð í einu.', b: '234' }, med: { h: 'Færri flog, engin víma', x: 'CBD hefur áhrif gegn flogum. Í slembirannsókn á börnum með Dravet-heilkenni fækkaði flogum meira á CBD en lyfleysu, en aukaverkanir voru líka algengari.', r: ['bkanrd', 'cbddrav'] } },
+  { id: 'lifur', n: 'Lifur', p: [-0.8, 2.75, 0.6], hl: -90, lif: ['lifur'], m: 'Breytir áhrifum lyfja', med: { h: 'Milliverkanir við lyf', x: 'CBD hefur áhrif á lifrarensímin sem brjóta niður lyf. Sá sem tekur lyf ætti að segja lækni frá CBD.', r: ['bkanrd'] } },
+]
+const cbd: Vara = { id: 'cbd', n: 'CBD', ferd: CBD_FERD, skref: [{ t: 'Ferðin', g: 'ferd' }, { t: 'Líkaminn', g: 'likami' }], ahrif: CBD_A, langt: [CBD_A[1]], brad: [], tolur: [] }
+
+const HHC_VIDTAKI: Skref = { ...VIDTAKI, lykill: [['#ffd24a', 'THC'], ['#7fd0ff', 'cAMP']], smatt: 'Raunveruleg bygging CB1-viðtaka úr mönnum, skorin í tvennt. Engin mæld bygging er til með HHC, svo myndin sýnir THC á staðnum þar sem náskylt efni mældist.', st: [
+  VIDTAKI.st![0],
+  { n: VIMA, h: 'HHC kveikir á sama viðtaka', x: 'HHC er búið til úr CBD með efnahvörfum. Í frumutilraunum kveikti það að hluta á CB1-viðtakanum, eins og THC. HHC er til í tveimur gerðum sem eru ólíkar á einum stað í sameindinni. Önnur þeirra er miklu virkari.', r: ['hhcvirk', 'hhcsmid'] }] }
+const hhc: Vara = {
+  id: 'hhc', n: 'HHC', ferd: [{ ...REYKT[0], h: 'Selt sem löglegt kannabis', x: 'HHC er selt í veipum, gúmmíi og kannabisblómum með litlu THC. Í byrjun árs 2024 hafði það fundist í 24 Evrópulöndum.', b: undefined, r: ['hhcvirk'] }, ...REYKT.slice(1)],
+  skref: [{ t: 'Ferðin', g: 'ferd' }, HHC_VIDTAKI, { t: 'Líkaminn', g: 'likami' }, { t: 'Bráð hætta', g: 'brad' }], ahrif: AHRIF, langt: langt(false), brad: BRAD, tolur: [],
+}
+
 export const kannabis: Efni = {
-  id: 'kannabis', n: 'Kannabis', virkt: 'THC', flokkur: 'kannabis', lina: 'Reykt og borðað', leit: 'gras hass maríjúana hampur edibles spice', litur: '#a6e05a', stadir: [AN, VIMA, LANGT], vorur: [reykt, bordad],
+  id: 'kannabis', n: 'Kannabis', virkt: 'THC', flokkur: 'kannabis', lina: 'Reykt, borðað, CBD og HHC', leit: 'gras hass maríjúana hampur edibles spice cbd kannabídíól cannabidiol cbd-olía hhc hexahýdrókannabínól', litur: '#a6e05a', stadir: [AN, VIMA, LANGT], vorur: [reykt, bordad, cbd, hhc],
   mark: { skra: 'kannabis', teg: 'orvi', deyfir: true, skali: 0.72, y: 0.8, himna: 1.6, litir: ['#9a86d8', '#43306e', '#d9cff4'], n: ['CB1-viðtaki', [1.1, 1.3, 0.3], 60], inn: ['#7fd0ff', 'cAMP'], lyf: ['THC', -120], uti: 'Utan frumu', inni: 'Inni í taugaenda' },
   spurn: [
     { q: 'Á hvaða viðtaka sest THC í heilanum?', o: ['CB1', 'GABA-A', 'μ-viðtaka', 'Nikótínviðtaka'], x: 'CB1-viðtakar eru aðallega á taugaendum og draga úr losun boðefna.', r: ['kanidur'] },

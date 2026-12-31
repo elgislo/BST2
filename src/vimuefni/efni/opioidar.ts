@@ -1,5 +1,5 @@
 /** Ópíóíðar: heróín og fentanýl. Verkunin er sú sama og er skrifuð einu sinni. Engir skammtar og engar notkunaraðferðir. */
-import { hjarta, THVAG, type Ahrif, type Stod } from '../../lyfin/gogn'
+import { hjarta, SMA, THVAG, type Ahrif, type Stod } from '../../lyfin/gogn'
 import { AN, LANGT, VIMA, type Efni, type Skref, type Vara } from '../gerd'
 
 type P3 = [number, number, number]
@@ -86,9 +86,21 @@ const fentanyl: Vara = {
   tolur: TOLUR,
 }
 
+const valmua: Vara = {
+  id: 'valmua', n: 'Valmúafræ', tolur: [], langt: [], brad: [],
+  ferd: [
+    { id: 'magi', n: 'Magi', h: 'Fræ á brauði og kökum', x: 'Valmúafræ koma af valmúanum, sömu plöntu og ópíum. Í þeim er bæði morfín og kódín.', b: '467', r: ['bvalgf'], vegur: 'magi', fra: 'tafla', til: 'virkt', lif: ['magi'] },
+    { id: 'tharmar', n: 'Smáþarmar', h: 'Örlítið kemst í blóðið', x: 'Eftir eitt brauð með valmúafræjum mælist stundum morfín og kódín í blóði. Það gerist þó sjaldan.', b: '470', r: ['bvalgf'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
+    { ...hjarta(), x: 'Örlítið morfín berst með blóðinu.' },
+    { id: 'nyru', n: 'Þvagprófið', h: 'Prófið getur orðið jákvætt', x: 'Morfínið fer út með þvagi. Venjulegt próf getur þá sýnt morfín, þótt manneskjan hafi aðeins borðað brauð. Það getur haft alvarlegar afleiðingar, því morfín á prófi bendir til heróínneyslu. Þess vegna eru mörkin á sumum prófum höfð hærri og jákvætt próf er staðfest með öðru prófi.', r: ['bvalgf'], vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
+  ],
+  skref: [{ t: 'Ferðin', g: 'ferd' }, { t: 'Líkaminn', g: 'likami' }],
+  ahrif: [{ id: 'prof', n: 'Þvagpróf', p: [-0.75, 1.8, 0], hl: -90, lif: ['nyru'], m: 'Getur sýnt morfín', an: { h: 'Nýrun hreinsa blóðið', x: 'Nýrun sía blóðið og efni úr því fara út með þvagi.', b: '505' }, med: { h: 'Jákvætt próf eftir brauð', x: 'Morfínið úr fræjunum getur dugað til að þvagpróf sýni morfín, þótt engin ópíóíðar hafi verið teknir.', r: ['bvalgf'] } }],
+}
+
 export const opioidar: Efni = {
-  id: 'opioidar', n: 'Ópíóíðar', virkt: 'Ópíóíði', flokkur: 'opioidar', lina: 'Heróín og fentanýl', leit: 'morfín', litur: '#ffc23d', stadir: [AN, VIMA, LANGT],
-  vorur: [heroin, fentanyl],
+  id: 'opioidar', n: 'Ópíóíðar', virkt: 'Ópíóíði', flokkur: 'opioidar', lina: 'Heróín, fentanýl og valmúafræ', leit: 'morfín valmúi poppy seed ópíum', litur: '#ffc23d', stadir: [AN, VIMA, LANGT],
+  vorur: [heroin, fentanyl, valmua],
   mark: { skra: 'fentanyl', teg: 'orvi', deyfir: true, skali: 0.72, y: 0.8, himna: 1.6, litir: ['#6f8fd6', '#2c3a72', '#cdd8f6'], n: ['μ-viðtaki', [1.1, 1.3, 0.3], 60], inn: ['#ffe27a', 'cAMP'], lyf: ['Fentanýl', -120], uti: 'Utan frumu', inni: 'Inni í taugafrumu' },
   spurn: [
     { q: 'Gegn hverju myndast nær ekkert þol þótt ópíóíðar séu notaðir lengi?', o: ['Þröngum sjáöldrum og hægðatregðu', 'Vímu', 'Verkjastillingu', 'Ógleði'], x: 'Þess vegna eru sjáöldrin þröng líka hjá þeim sem hafa notað lengi.', r: ['boprd'] },
