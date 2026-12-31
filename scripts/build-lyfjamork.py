@@ -1366,6 +1366,8 @@ if vill('nikotin'):
     A = upp(lesa('opm_5kxi.pdb')); l = sorted({(a[2], a[3]) for a in A if a[1] == 'NCT'}); print('NCT', l); er = lambda a: a[1] == 'NCT' and (a[2], a[3]) == l[0]
     gera('nikotin', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'mitt': [a for a in A if a[5] and a[0] == 'CA' and abs(a[6][2]) < 8]})
     v = np.array([v.co for v in D.objects['mitt'].data.vertices]); print('MITT', np.round(v.mean(0), 2).tolist()); D.objects.remove(D.objects['mitt'])
+if vill('glukagon'):
+    A = upp(lesa('opm_6lmk.pdb')); gera('glukagon', [a for a in A if a[2] in 'RE' and a[5]], lambda a: a[2] == 'E', fylgja=gprot(A, 'A', 'BC'))
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
