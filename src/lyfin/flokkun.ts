@@ -31,6 +31,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Verkir og bólga í liðum', ['selekoxib', 'ibufen', 'diklofenak']],
     ['Þvagsýrugigt', ['allopurinol', 'kolkisin']],
     ['Beinþynning', ['alendronat', 'denosumab']],
+    ['D-vítamínskortur', ['dvitamin']],
     ['Líffæraígræðsla', ['ciklosporin', 'mykofenolat']],
   ],
   hjarta: [
