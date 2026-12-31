@@ -1372,6 +1372,9 @@ if vill('fusidin'):
     # Netkorn úr Staphylococcus aureus með lengingarþætti G (EF-G) sem fúsidínsýra (FUA) læsir á netkorninu, 8P2H. Aðeins það sem er innan 34 Å frá lyfinu er tekið með.
     A = [a for a in lesa('8P2H.cif') if a[1] not in ('HOH', 'MG', 'MN', 'K', 'NA', 'ZN', 'SPD', 'GDP', 'GNP')]; er = lambda a: a[1] == 'FUA'; m = X([a for a in A if er(a)]).mean(0)
     gera('fusidin', [a for a in A if er(a) or (a[1] != 'FUA' and np.linalg.norm(np.array(a[6]) - m) < 34)], er, himna=False, hyrn=24000, fram=0.4, skali=0.75)
+if vill('kalsipotriol'):
+    # Bindihluti D-vítamínviðtakans með kalsípótríóli (MC9), 1S19.
+    A = [a for a in lesa('1S19.pdb') if a[2] == 'A' and (a[5] or a[1] == 'MC9')]; gera('kalsipotriol', A, lambda a: a[1] == 'MC9', himna=False, skali=1.45, fram=0.5, auka=-20)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
