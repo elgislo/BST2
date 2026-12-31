@@ -52,7 +52,7 @@ export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
     {m.teg !== 'nemi' && <group ref={w}><mesh geometry={g.mark} material={e} raycast={() => null} /><mesh geometry={g.mark_flotur} raycast={() => null}><Flotur c={c} /></mesh></group>}
     <group ref={s}>{m.teg === 'asetyl' ? <Asetyl m={D.lyf} T={T} lyf={lyf} /> : g.fab ? <mesh geometry={g.fab} material={fe} raycast={() => null} /> : <Lyfjasameind m={D.lyf} r={0.075} kol={m.kol} />}</group>
     {m.himna && <Himna r={5.4 / m.skali} gat={m.himna} h={0.9} />}
-    {m.teg === 'asetyl' && g.heme && <mesh geometry={g.heme} raycast={() => null}><meshPhysicalMaterial color="#e2483a" roughness={0.35} clearcoat={0.6} emissive="#e2483a" emissiveIntensity={0.2} /></mesh>}
+    {g.heme && <mesh geometry={g.heme} raycast={() => null}><meshPhysicalMaterial color="#e2483a" roughness={0.35} clearcoat={0.6} emissive="#e2483a" emissiveIntensity={0.2} /></mesh>}
     {(m.teg === 'ensim' || m.teg === 'asetyl') && <Hvarf m={m} V={V} L={L} />}
     {m.teg === 'nemi' && <Nemi g={g} m={m} L={L} T={T} lyf={lyf} />}
     {m.teg === 'gong' && <Gong m={m} V={V} L={L} />}

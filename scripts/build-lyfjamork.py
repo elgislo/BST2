@@ -1119,3 +1119,8 @@ if vill('morfin'):
 if vill('testosteron'):
     # Hormónabindihluti andrógenviðtaka úr mönnum með testósteróni (TES), 2AM9. Sama staða og prógesterónviðtakinn.
     A = [a for a in lesa('2AM9.pdb') if a[2] == 'A' and (a[5] or a[1] == 'TES')]; gera('testosteron', A, lambda a: a[1] == 'TES', himna=False, skali=1.5, fram=0.4, auka=-40)
+if vill('karbimazol'):
+    # Laktóperoxíðasi úr kú með metímazóli (MMZ), 5FF1. Ensímið er náskylt peroxíðasa skjaldkirtilsins, sem engin bygging er til af með lyfinu. Metímazólið næst hemjárninu er valið.
+    A = [a for a in lesa('5FF1.pdb') if a[2] == 'A']; fe = [np.array(a[6]) for a in A if a[1] == 'HEM' and a[0] == 'FE'][0]
+    k = min({a[3] for a in A if a[1] == 'MMZ'}, key=lambda r: min(np.linalg.norm(np.array(a[6]) - fe) for a in A if a[1] == 'MMZ' and a[3] == r)); print('MMZ', k)
+    er = lambda a: a[1] == 'MMZ' and a[3] == k; gera('karbimazol', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=24000, fram=0.4, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'HEM']})
