@@ -1105,3 +1105,7 @@ if vill('botulin'):
     snert = [a for a in Bt if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     A = upp(S2b + [(*a[:5], False, *a[6:]) for a in snert] + Bt); n = len(S2b) + len(snert)
     gera('botulin', A[:n], lambda a: not a[5], hyrn=24000, fram=3, auka=90, fylgja={'fab': A[n:]})
+if vill('propofol'):
+    # GABA-A-viðtaki úr mönnum með GABA og própófóli (PFL), 6X3T, lega úr OPM. Própófól situr í himnunni milli beta- og alfa-einingar, í tveimur sætum. Annað er valið. Mótefnabútum er sleppt.
+    A = [a for a in upp(lesa('opm_6x3t.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('PFL', 'ABU'))]
+    er = lambda a: a[1] == 'PFL' and a[2] == 'B'; gera('propofol', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'gaba': [a for a in A if a[1] == 'ABU']})
