@@ -1237,3 +1237,7 @@ if vill('terbinafin'):
     # Skvalenepoxíðasi úr mönnum (hvatahlutinn) með FAD og NB-598 (EMV), allýlamíni skyldu terbínafíni, 6C6P. Engin bygging er til með terbínafíni.
     A = [a for a in lesa('6C6P.cif') if a[1] not in ('HOH', 'CPS')]; print(sorted({(a[2], a[1]) for a in A if not a[5]})); k = [a[2] for a in A if a[1] == 'EMV'][0]; er = lambda a: a[1] == 'EMV'
     gera('terbinafin', [a for a in A if a[2] == k and (a[5] or er(a))], er, himna=False, hyrn=24000, fram=0.4, auka=30, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'FAD' and a[2] == k]})
+if vill('mebendazol'):
+    # Túbúlín-tvíliða (alfa og beta) úr nautgripum með mebendazóli (V95) á beta-túbúlíni, 7ODN. DARPin-próteinið sem hélt tvíliðunni í kristallinum er tekið burt.
+    A = [a for a in lesa('7ODN.cif') if a[1] not in ('HOH', 'GOL', 'SO4', 'CL', 'MG')]; print(sorted({(a[2], a[1]) for a in A if not a[5]}), {c: sum(1 for a in A if a[2] == c and a[5]) for c in sorted({a[2] for a in A})})
+    er = lambda a: a[1] == 'V95'; gera('mebendazol', [a for a in A if (a[5] and a[2] in 'AB') or er(a)], er, himna=False, hyrn=24000, fram=0.4, skali=0.9)
