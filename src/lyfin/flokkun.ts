@@ -64,6 +64,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Skortur á brisensímum', ['brisensim']],
   ],
   hormon: [
+    ['Offita', ['orlistat', 'semaglutid', 'tirzepatid']],
     ['Sykursýki', ['insulin', 'metformin', 'semaglutid', 'tirzepatid', 'sitagliptin', 'empagliflozin', 'glimepirid', 'pioglitazon']],
     ['Skjaldkirtill', ['levotyroxin', 'karbimazol']],
     ['Getnaðarvörn', ['pillan', 'levonorgestrel']],
