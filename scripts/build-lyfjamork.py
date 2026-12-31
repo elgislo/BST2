@@ -1297,6 +1297,10 @@ if vill('brisensim'):
     # Lípasi úr brisi manna (keðja B) með kólípasa úr svíni (keðja A) og fitulíku hemilsefni (MUP) í virka setinu, 1LPB. Lokið á ensíminu er opið eins og þegar það vinnur á fitu.
     A = [a for a in lesa('1LPB.pdb') if a[1] not in ('HOH', 'BOG', 'CA')]
     gera('brisensim', [a for a in A if a[5] or a[1] == 'MUP'], lambda a: a[1] == 'MUP', himna=False, hyrn=24000, fram=0.4, skali=0.75)
+if vill('minoxidil'):
+    # SUR2B, stýrihluti kalíumganga (K-ATP) í sléttum vöðvum æða, úr mönnum, með P1075 (ESV), opnara skyldum pínasidíli, 7VLS. Ekki mínoxídíl: bygging með mínoxídílsúlfati er ekki til. Lega í himnu úr OPM.
+    A = upp([a for a in lesa('opm_7vls.pdb') if a[5] or a[1] == 'ESV'])
+    gera('minoxidil', A, lambda a: a[1] == 'ESV', hyrn=30000, fram=0.4, auka=-90, skali=0.7)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))

@@ -36,7 +36,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Líffæraígræðsla', ['ciklosporin', 'mykofenolat', 'azatioprin']],
   ],
   hjarta: [
-    ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol', 'propranolol', 'hydroklortiazid', 'spironolakton', 'verapamil', 'klonidin', 'hydralasin']],
+    ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol', 'propranolol', 'hydroklortiazid', 'spironolakton', 'verapamil', 'klonidin', 'hydralasin', 'minoxidil']],
     ['Hjartaöng', ['nitroglyserin', 'metoprolol', 'propranolol', 'amlodipin', 'verapamil', 'ivabradin']],
     ['Hjartsláttartruflanir', ['propranolol', 'verapamil', 'digoxin', 'amiodaron', 'atropin', 'flekainid']],
     ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'sakubitril', 'metoprolol', 'empagliflozin', 'spironolakton', 'ivabradin', 'dobutamin', 'hydralasin']],
@@ -76,7 +76,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
   thvag: [['Stækkaður blöðruhálskirtill', ['tamsulosin', 'finasterid']], ['Ofvirk þvagblaðra', ['solifenacin', 'mirabegron']], ['Næturvæta', ['desmopressin']]],
   ondun: [['Astmi', ['salbutamol', 'formoterol', 'budesonid', 'montelukast', 'tiotropium', 'omalizumab', 'dupilumab', 'teofyllin']], ['Langvinn lungnateppa', ['tiotropium', 'formoterol', 'budesonid', 'salbutamol', 'teofyllin', 'asetylsystein']], ['Ofnæmi', ['loratadin', 'cetirizin', 'adrenalin', 'prednisolon', 'montelukast', 'omalizumab']], ['Kvef', ['guaifenesin', 'xylometazolin', 'nyquil']], ['Slímseigjusjúkdómur', ['elexakaftor']]],
   syking: [['Bakteríur', ['amoxicillin', 'penisillin', 'cefalexin', 'doxycyklin', 'azitromycin', 'ciprofloxacin', 'trimetoprim', 'nitrofurantoin', 'gentamicin', 'vankomycin', 'metronidazol', 'linezolid', 'meropenem', 'klindamycin', 'berklalyf']], ['Veirur', ['aciclovir', 'oseltamivir', 'dolutegravir', 'tenofovir', 'sofosbuvir', 'nirmatrelvir']], ['Sveppir og sníkjudýr', ['flukonazol', 'amfoterisin', 'terbinafin', 'ivermektin', 'mebendazol', 'artemeter']]],
-  hud: [['Exem', ['hydrokortison', 'dupilumab']], ['Sóri', ['sekukinumab']], ['Þrymlabólur', ['isotretinoin', 'tretinoin', 'bensoylperoxid', 'doxycyklin', 'klindamycin']], ['Skalli', ['finasterid']], ['Gláka í auga', ['latanoprost', 'timolol']], ['Sýking í auga', ['kloramfenikol']]],
+  hud: [['Exem', ['hydrokortison', 'dupilumab']], ['Sóri', ['sekukinumab']], ['Þrymlabólur', ['isotretinoin', 'tretinoin', 'bensoylperoxid', 'doxycyklin', 'klindamycin']], ['Skalli', ['finasterid', 'minoxidil']], ['Gláka í auga', ['latanoprost', 'timolol']], ['Sýking í auga', ['kloramfenikol']]],
   krabbi: [['Hormónalyf', ['tamoxifen', 'letrozol', 'leuprorelin']], ['Markviss lyf', ['imatinib', 'osimertinib', 'palbociklib', 'olaparib']], ['Frumudrepandi lyf', ['krabbalyf', 'fluorouracil']], ['Mótefni', ['rituximab', 'trastuzumab', 'pembrolizumab', 'bevacizumab']], ['Mergæxli', ['bortesomib', 'lenalidomid']]],
 }
 
