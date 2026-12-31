@@ -15,7 +15,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Flog', ['lamotrigin', 'karbamazepin', 'gabapentin', 'pregabalin', 'diazepam', 'valproat', 'levetirasetam']],
     ['Að hætta að reykja', ['vareniklin', 'bupropion']],
     ['Svefn', ['zolpidem', 'melatonin', 'suvorexant']],
-    ['Svæfing', ['propofol', 'ketamin']],
+    ['Svæfing', ['propofol', 'ketamin', 'neostigmin']],
     ['Sterkir verkir', ['morfin', 'fentanyl', 'metadon', 'buprenorfin', 'tramadol', 'ketamin']], ['Ópíóíðafíkn', ['metadon', 'buprenorfin']],
     ['Mígreni', ['sumatriptan', 'propranolol', 'amitriptylin', 'erenumab', 'botulin']],
     ['Vöðvaspennutruflun', ['botulin']],
@@ -23,7 +23,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Alzheimer', ['donepezil', 'memantin']],
     ['MS', ['dimetylfumarat', 'fingolimod', 'interferonbeta', 'okrelizumab', 'natalizumab']],
   ],
-  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'diklofenak', 'parkodin']], ['Taugaverkir', ['gabapentin', 'pregabalin', 'amitriptylin', 'duloxetin', 'karbamazepin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon', 'atropin', 'flumazenil']]],
+  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'diklofenak', 'parkodin']], ['Taugaverkir', ['gabapentin', 'pregabalin', 'amitriptylin', 'duloxetin', 'karbamazepin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon', 'atropin', 'flumazenil', 'neostigmin']]],
   gigt: [
     ['Liðagigt: hefðbundin lyf', ['metotrexat', 'sulfasalasin', 'leflunomid', 'hydroxyklorokin']],
     ['Liðagigt: mótefni', ['adalimumab', 'infliximab', 'tosilizumab', 'rituximab']],
