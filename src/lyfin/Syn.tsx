@@ -96,7 +96,7 @@ function auka(st: Stada): Syn {
   const mest = Math.max(a.lyf ?? 0, a.ley ?? 0), kvardi = a.af === 1000 ? Math.max(20, mest) : mest <= 25 ? 25 : mest <= 50 ? 50 : 100, stadurinn = a.kort ? undefined : stadur(l.id, a), id = a.kort ?? stadurinn?.id ?? null
   return {
     horn: medTolu ? HORN_FOLK : hornAhrifa(l.id, id),
-    sena: medTolu ? <Folk key={l.id} a={a} lyf={lyf} litur={l.litur!} merki={lyf && a.tala ? a.tala : tala(a, lyf ? a.lyf! : a.ley!)} /> : <Ahrifakort key={l.id + 'k'} lyf={l.id} medLyfi valid={id} auka={stadurinn} merki={a.n} onVelja={() => {}} />,
+    sena: medTolu ? <Folk key={l.id} a={a} lyf={lyf} litur={l.litur!} merki={lyf && a.tala ? a.tala : tala(a, lyf ? a.lyf! : a.ley!)} /> : <Ahrifakort key={l.id + 'k'} lyf={l.id} medLyfi kyrrt={l.ekkiBlod} valid={id} auka={stadurinn} merki={a.n} onVelja={() => {}} />,
     blad: <>
       <h2>{a.h ?? K?.h}</h2>
       {medTolu ? <><div className="aukastikur" role="group" aria-label="Hve margir">

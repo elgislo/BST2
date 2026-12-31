@@ -48,6 +48,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Magasýra og magasár', ['omeprazol', 'famotidin']],
     ['Brjóstsviði', ['gaviscon', 'famotidin', 'omeprazol']],
     ['Niðurgangur', ['loperamid', 'pepto']],
+    ['Hægðatregða', ['makrogol']],
     ['Ógleði', ['ondansetron', 'metoklopramid']],
     ['Bólga í þörmum', ['sulfasalasin', 'mesalasin', 'adalimumab', 'infliximab', 'tofasitinib', 'natalizumab']],
     ['Laktósaóþol', ['laktasi']],
