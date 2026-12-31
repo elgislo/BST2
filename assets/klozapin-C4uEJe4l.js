@@ -1,1 +1,0 @@
-export{Taugamot}from"./quetiapin-DrEq518p.js";
