@@ -1165,3 +1165,6 @@ if vill('ciklosporin'):
     # Kalsíneurín úr mönnum (A og B) með cýklófílíni A (C) og cíklósporíni (D, hringpeptíð með breyttum amínósýrum), 1M63. Cíklósporín er lyfið, cýklófílínið er sýnt sem hluti próteinsins.
     A = [a for a in lesa('1M63.pdb') if a[2] in 'ABCD' and a[1] not in ('HOH',)]; er = lambda a: a[2] == 'D'
     gera('ciklosporin', [a for a in A if a[5] or er(a) or a[1] in ('ZN', 'FE')], er, himna=False, hyrn=24000, fram=0.4, skali=0.7)
+if vill('mykofenolat'):
+    # IMP-dehýdrógenasi af gerð II úr hamstri með mýkófenólsýru (MOA), keðja A úr 1JR1. IMP í sama seti er ekki sýnt.
+    A = [a for a in lesa('1JR1.pdb') if a[2] == 'A']; gera('mykofenolat', [a for a in A if a[5] or a[1] == 'MOA'], lambda a: a[1] == 'MOA', himna=False, hyrn=18000, fram=0.4, skali=1.0)
