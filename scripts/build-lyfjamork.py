@@ -1136,6 +1136,9 @@ if vill('trimetoprim'):
 if vill('nitrofurantoin'):
     # NfsA, nítróredúktasi úr E. coli, með nítrófúrantóíni (U6Z) og FMN, 7NB9. Ensímið virkjar lyfið. FMN er sýnt sem fylgihlutur.
     A = [a for a in lesa('7NB9.pdb') if a[2] == 'A']; gera('nitrofurantoin', [a for a in A if a[5] or a[1] == 'U6Z'], lambda a: a[1] == 'U6Z', himna=False, hyrn=18000, fram=0.4, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'FMN']})
+if vill('metronidazol'):
+    # NimA úr Deinococcus radiodurans með metrónídazóli (2MN) og pýrúvati, 1W3R. Prótein sem veldur ónæmi fyrir nítróímídasólum. Ein keðja.
+    A = [a for a in lesa('1W3R.pdb') if a[2] == 'A']; gera('metronidazol', [a for a in A if a[5] or a[1] == '2MN'], lambda a: a[1] == '2MN', himna=False, hyrn=18000, fram=0.4, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'PYR']})
 if vill('gentamicin'):
     # Litla eining netkorns úr E. coli með gentamícíni (LLL), 8CGU. Gentamícínið í A-sætinu, um 9 Å frá A1408 í 16S-RNA, er valið. Aðeins það sem er innan 32 Å frá lyfinu er tekið með, breyttir kirnisgrunnar líka.
     A = [a for a in lesa('8CGU.cif') if a[1] not in ('HOH', 'MG', 'K')]; er = lambda a: a[1] == 'LLL' and a[2] == 'A' and a[3] == 1603; m = X([a for a in A if er(a)]).mean(0)
