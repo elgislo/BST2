@@ -1,0 +1,1 @@
+export{Taugamot}from"./quetiapin-BNWA_SZB.js";
