@@ -1257,3 +1257,7 @@ if vill('infliximab'):
 if vill('tretinoin'):
     # Bindihluti RAR-gamma úr mönnum með all-trans retínósýru, sem er tretínóín (REA), 2LBD.
     A = [a for a in lesa('2LBD.cif') if a[1] != 'HOH']; gera('tretinoin', A, lambda a: a[1] == 'REA', himna=False, skali=1.5, fram=0.4, auka=-40)
+if vill('fluorouracil'):
+    # Týmidýlatsyntasi úr mönnum með FdUMP (UFP), virka formi flúoróúrasíls, 6QXG. Ein keðja af tveimur í tvíliðunni.
+    A = [a for a in lesa('6QXG.cif') if a[1] not in ('HOH', 'SO4')]; print(sorted({(a[2], a[1]) for a in A if not a[5]})); k = [a[2] for a in A if a[1] == 'UFP'][0]; er = lambda a: a[1] == 'UFP'
+    gera('fluorouracil', [a for a in A if a[2] == k and (a[5] or er(a))], er, himna=False, fram=0.4, auka=30, skali=1.2)
