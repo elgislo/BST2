@@ -9,9 +9,9 @@ import { Flotur, Himna, Lyfjasameind, type Sameind } from './Senur'
 
 type P3 = [number, number, number]
 type Nafn = [texti: string, hlid: number]
-/** Stillingar fyrir próteinið sem lyfið binst. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
+/** Stillingar fyrir próteinið sem lyfið binst. teg 'kyrr' sýnir aðeins próteinið og lyfið, þegar ekki er vitað hvað próteinið flytur. Hnit eru í hnitakerfi líkansins (17 Å í einingu, himnan í y = 0). */
 export interface MarkStill {
-  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid' | 'asetyl' | 'samferja' | 'nemi' | 'innlimun' | 'bodgong'; skali: number; litir: [string, string, string]
+  skra: string; teg: 'ensim' | 'gong' | 'blokki' | 'orvi' | 'daela' | 'kjarni' | 'ferja' | 'sog' | 'stera' | 'klorid' | 'asetyl' | 'samferja' | 'nemi' | 'innlimun' | 'bodgong' | 'kyrr'; skali: number; litir: [string, string, string]
   n: [string, P3, number]; lyf: Nafn; himna?: number
   /** Litur og nafn á því sem fer inn og því sem kemur út. */
   inn: [string, string]; ut?: [string, string]; fra?: P3; til?: P3
