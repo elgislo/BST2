@@ -5,6 +5,7 @@ const LYF = '#c9a0ff'
 
 export const leuprorelin: Lyfjagogn = {
   id: 'leuprorelin', n: 'Leuprórelín', efni: 'Leuprórelín', serheiti: ['Lupron', 'Eligard'], flokkur: 'hormon', lina: 'GnRH-örvar', litur: LYF,
+  systur: [['Góserelín', 'Tríptórelín'], 'RD 433'],
   ferd: [
     { id: 'hud', n: 'Húð eða vöðvi', h: 'Forðasprauta', x: 'Lyfið er stutt peptíð sem meltingin myndi brjóta niður. Það er gefið sem forðasprauta undir húð eða í vöðva sem losar lyfið hægt í einn til sex mánuði.', b: 'GG 1119, 1764', vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Lyfið berst til heiladingulsins.'),

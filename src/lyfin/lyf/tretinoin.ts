@@ -2,6 +2,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const tretinoin: Lyfjagogn = {
   id: 'tretinoin', n: 'Tretínóín', efni: 'Tretínóín (all-trans retínósýra)', flokkur: 'hud', lina: 'Þrymlabólur', litur: '#ffc85a', stadbundid: 'Krem verkar þar sem það er borið á', form: { virkt: 'Tretínóín', ovirkt: 'Brotið af ljósi' },
+  systur: [['Adapalen'], 'RD 363'],
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Borið á húðina að kvöldi', x: 'Lyfið brotnar niður í ljósi og er því borið á fyrir svefn. Bensóýlperoxíð eyðir því líka, svo þau eru ekki borin á samtímis.', b: 'GG 1810', vegur: 'hud', merki: 'Húð', fra: 'virkt', til: 'virkt', lif: [] },
     { id: 'kjarni', n: 'Húðfrumurnar', h: 'Lítið fer út í blóðið', x: 'Lyfið smýgur inn í frumur húðarinnar og sest á viðtaka í kjarnanum. Svo lítið fer í blóðið að A-vítamín í blóði breytist ekki.', b: 'GG 1809, 1810', vegur: 'hud', merki: 'Húðfrumurnar', fra: 'virkt', til: 'virkt', lif: [] },

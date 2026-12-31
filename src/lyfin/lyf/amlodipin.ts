@@ -4,6 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const amlodipin: Lyfjagogn = {
   id: 'amlodipin', n: 'Amlódipín', efni: 'Amlódipín', serheiti: ['Norvasc'], flokkur: 'hjarta', lina: 'Háþrýstingur', litur: '#ffb14a',
+  systur: [['Felódípín', 'Nífedípín'], 'RD 287; GG 755'],
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Hæg upptaka', x: 'Amlódipín skilar sér hægt í blóðið. Mest er af því 6 til 8 tímum eftir inntöku.', r: ['meredith'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

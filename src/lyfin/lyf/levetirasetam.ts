@@ -4,6 +4,7 @@ import { hjarta, munnur, SMA, THVAG } from '../gogn'
 
 export const levetirasetam: Lyfjagogn = {
   id: 'levetirasetam', n: 'Levetírasetam', efni: 'Levetírasetam', serheiti: ['Keppra'], flokkur: 'heili', lina: 'Flogaveiki', litur: '#9fd0ff',
+  systur: [['Brívarasetam'], 'RD 585'],
   ferd: [
     { ...munnur('Tafla eða mixtúra', 'Lyfið var smíðað sem afbrigði af öðru lyfi sem átti að bæta hugsun. Fyrir tilviljun kom í ljós að það stöðvaði flog í dýrum.'), b: 'RD 589' },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast hratt og nær allt', x: 'Nær allt lyfið í töflunni kemst inn í blóðið.', b: 'GG 600', r: ['levetkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

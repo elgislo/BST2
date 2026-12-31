@@ -5,6 +5,7 @@ const LYF = '#5fdcb0', ACH = '#ffd24a', JON = '#7fb8ff'
 
 export const rokuronium: Lyfjagogn = {
   id: 'rokuronium', n: 'Rókúróníum', efni: 'Rókúróníum', serheiti: ['Esmeron', 'Zemuron'], flokkur: 'heili', lina: 'Vöðvalömun í svæfingu', litur: LYF,
+  systur: [['Vekúróníum', 'Atrakúríum'], 'RD 188'],
   ferd: [
     { id: 'handleggur', n: 'Æð', h: 'Sprautað í æð', x: 'Lyfið er gefið í svæfingu. Það svæfir ekki og deyfir ekki sársauka, svo það er alltaf gefið með svæfingarlyfi.', b: 'GG 265', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Lyfið berst að mótum tauga og vöðva um allan líkamann.'),

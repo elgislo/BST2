@@ -6,6 +6,7 @@ const LYF = '#ffc0a0'
 
 export const tramadol: Lyfjagogn = {
   id: 'tramadol', n: 'Tramadól', efni: 'Tramadól', serheiti: ['Tradolan'], flokkur: 'heili', lina: 'Verkir', litur: LYF,
+  systur: [['Tapentadól'], 'RD 556'],
   ferd: [
     { ...munnur('Hylki eða tafla', 'Tramadól er blanda tveggja spegilmynda sem gera sitt hvort.'), b: 'RD 556, 558' },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast vel', x: 'Lyfið kemst vel úr görninni.', b: 'RD 556', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

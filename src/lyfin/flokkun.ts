@@ -97,4 +97,4 @@ const MEDHEITUM: Lyfjagogn[] = [...LYFIN, ...LYFIN.flatMap((l) => (l.serheiti ??
 export const STAFROF: Hilla[] = [...new Set(MEDHEITUM.map((l) => stafur(l.n)))].map((s) => ({ n: s, lyf: MEDHEITUM.filter((l) => stafur(l.n) === s) }))
 
 /** Allt sem leitin finnur lyf eftir: nafn, efni, notkun og hilla. Heiti flokksins er ekki með, annars fyndist astmalyf undir „ofnæmi“. */
-export const LEITARORD: Record<string, string> = Object.fromEntries(LYFIN.map((l) => [l.id, [l.n, l.efni, ...(l.serheiti ?? []), l.lina, ...SKAPURINN.flatMap((f) => f.hillur.filter((h) => h.lyf.includes(l)).map((h) => h.n))].join(' ')]))
+export const LEITARORD: Record<string, string> = Object.fromEntries(LYFIN.map((l) => [l.id, [l.n, l.efni, ...(l.serheiti ?? []), ...(l.systur?.[0] ?? []), l.lina, ...SKAPURINN.flatMap((f) => f.hillur.filter((h) => h.lyf.includes(l)).map((h) => h.n))].join(' ')]))

@@ -7,6 +7,7 @@ const HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] a
 
 export const naltrexon: Lyfjagogn = {
   id: 'naltrexon', n: 'Naltrexón', efni: 'Naltrexón', flokkur: 'heili', lina: 'Áfengis- og ópíóíðafíkn', litur: LYF,
+  systur: [['Nalmefen'], 'RD 558'],
   ferd: [
     { ...munnur('Tafla', 'Ólíkt naloxóni heldur naltrexón virkni sinni þegar það er gleypt.'), b: 'GG 512' },
     { id: 'lifur', n: 'Lifur', h: 'Breytist í annað mótlyf', x: 'Lifrin breytir hluta lyfsins í naltrexól. Það er líka mótlyf og endist lengur en naltrexón.', b: 'GG 512', vegur: 'lifur', fra: 'virkt', til: 'virkt', lif: ['lifur'] },

@@ -8,6 +8,7 @@ const HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] a
 
 export const imatinib: Lyfjagogn = {
   id: 'imatinib', n: 'Ímatíníb', efni: 'Ímatíníb', serheiti: ['Glivec'], flokkur: 'krabbi', lina: 'Langvinnt mergfrumuhvítblæði (CML)', litur: LYF,
+  systur: [['Dasatiníb', 'Nílótiníb'], 'RD 161, 721'],
   ferd: [
     munnur('Tafla á hverjum degi', 'Lyfið er oftast tekið árum saman.', ['imlangt', 'imeln']),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt fer inn', x: '98% af lyfinu komast í blóðið, með mat eða án.', b: 'GG 1733', r: ['imlyfjahvorf'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

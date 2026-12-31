@@ -6,6 +6,7 @@ const DOP = '#ff7ad0'
 
 export const metoklopramid: Lyfjagogn = {
   id: 'metoklopramid', n: 'Metóklópramíð', efni: 'Metóklópramíð', serheiti: [], flokkur: 'melting', lina: 'Ógleði og hægar magahreyfingar', litur: '#8fd0ff',
+  systur: [['Domperidón'], 'RD 401'],
   ferd: [
     { ...munnur('Taflan er gleypt', 'Lyfið er líka til í æð og vöðva.'), b: '462; GG 1326' },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast hratt', x: 'Mest er af lyfinu í blóði innan klukkutíma.', b: 'GG 1325', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

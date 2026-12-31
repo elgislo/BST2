@@ -5,6 +5,7 @@ const LYF = '#ffe15a'
 
 export const vankomycin: Lyfjagogn = {
   id: 'vankomycin', n: 'Vankómýcín', efni: 'Vankómýcín', serheiti: ['Vancocin'], flokkur: 'syking', lina: 'Ónæmir klasakokkar (MÓSA) og C. difficile', litur: LYF,
+  systur: [['Teikóplanín'], 'RD 665'],
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Gefið hægt í æð', x: 'Lyfið frásogast varla úr þörmunum. Við sýkingu í blóði eða vefjum er það því gefið í æð. Sé það gleypt verður það eftir í þörmunum, og þannig er það notað gegn C. difficile.', b: 'GG 1541; RD 126, 666', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Það berst í flesta líkamsvökva, en lítið í lungun.'),

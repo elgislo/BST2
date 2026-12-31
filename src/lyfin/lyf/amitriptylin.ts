@@ -4,6 +4,7 @@ import { hjarta, HJ, munnur, SMA, THVAG } from '../gogn'
 
 export const amitriptylin: Lyfjagogn = {
   id: 'amitriptylin', n: 'Amitriptýlín', efni: 'Amitriptýlín', serheiti: ['Elavil'], flokkur: 'heili', lina: 'Þunglyndi og taugaverkir', litur: '#8ee06a',
+  systur: [['Nortriptýlín', 'Klómipramín', 'Ímipramín'], 'RD 559, 606'],
   ferd: [
     { ...munnur('Tafla sem er kyngt', 'Amitriptýlín er þríhringlaga þunglyndislyf. Þessi lyf voru upphaflega smíðuð sem andhistamín, róandi lyf og verkjalyf.'), b: 'GG 404, 408' },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast vel', x: 'Lyfið kemst vel inn í blóðið úr þörmunum.', b: 'RD 206', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

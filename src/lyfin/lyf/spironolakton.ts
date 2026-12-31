@@ -7,6 +7,7 @@ const TOP = 'Fólk með hjartabilun, fylgt í um 3 ár. 1.722 fengu lyfið og 1.
 
 export const spironolakton: Lyfjagogn = {
   id: 'spironolakton', n: 'Spírónólaktón', efni: 'Spírónólaktón', serheiti: ['Aldactone'], flokkur: 'hjarta', lina: 'Hjartabilun, bjúgur og háþrýstingur', litur: LYF,
+  systur: [['Eplerenón'], 'RD 299'],
   ferd: [
     munnur('Taflan er gleypt', 'Lyfið er forlyf að hluta. Lifrin býr til fleiri virk efni úr því.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Um 65% komast áfram', x: 'Lyfið frásogast aðeins að hluta.', b: 'GG 694', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -7,6 +7,7 @@ const UDI = '51 maður með hjartaöng sem fékk bæði lyfleysu og einn úða a
 
 export const nitroglyserin: Lyfjagogn = {
   id: 'nitroglyserin', n: 'Nítróglýserín', efni: 'Nítróglýserín', serheiti: ['Nitrolingual', 'Nitrostat'], flokkur: 'hjarta', lina: 'Hjartaöng', litur: LYF, form: { ovirkt: 'Niðurbrotsefni' },
+  systur: [['Ísósorbíðmónónítrat'], 'RD 285'],
   ferd: [
     { id: 'tunga', n: 'Undir tungu', h: 'Beint í blóðið', x: 'Taflan leysist upp undir tungunni eða lyfinu er úðað þangað. Það fer gegnum slímhúðina og í bláæðar hálsins.', b: 'GG 750, 753; RD 286', vegur: 'tunga', fra: 'virkt', til: 'virkt', lif: ['tunga'] },
     hjarta(' Þrýstingurinn í hjartanu byrjar að lækka eftir um eina og hálfa til tvær mínútur.', ['nittimi']),

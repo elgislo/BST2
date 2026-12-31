@@ -7,6 +7,7 @@ const BORN = 'Börn á aldrinum 6 til 11 ára með frjókornaofnæmi, í 14 daga
 
 export const cetirizin: Lyfjagogn = {
   id: 'cetirizin', n: 'Cetírizín', efni: 'Cetírizín', serheiti: ['Zyrtec'], flokkur: 'ondun', lina: 'Frjókornaofnæmi og ofsakláði', litur: LYF,
+  systur: [['Levócetirisín', 'Fexófenadín'], 'RD 358'],
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Mest af því fer í blóðið', x: 'Meira en 70% af skammtinum nýtast. Mest er af lyfinu í blóði eftir um klukkutíma.', b: 'GG 1913', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

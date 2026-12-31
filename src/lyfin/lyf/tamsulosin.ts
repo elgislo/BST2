@@ -5,6 +5,7 @@ const THV = '#f0cc3a', LYF = '#3fe0c8', NA = '#ff8fb0', HORN = { fra: [0.8, 0.8,
 
 export const tamsulosin: Lyfjagogn = {
   id: 'tamsulosin', n: 'Tamsúlósín', efni: 'Tamsúlósín', serheiti: ['Flomax'], flokkur: 'thvag', lina: 'Þvagtregða vegna stækkaðs blöðruhálskirtils', litur: LYF,
+  systur: [['Alfúsósín', 'Doxasósín'], 'RD 205; GG 304'],
   ferd: [
     munnur('Hylki sem losar lyfið hægt', 'Kornin í hylkinu gefa frá sér lyfið smám saman.', ['tamskin']),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst í blóðið', x: 'Sé hylkið tekið á fastandi maga nýtist nær allur skammturinn. Matur breytir upptökunni.', b: 'GG 1981', r: ['tamskin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -7,6 +7,7 @@ const LANGT = 'Fólk með ýmsa langvinna kvilla sem tók lyfið í að minnsta 
 
 export const doxycyklin: Lyfjagogn = {
   id: 'doxycyklin', n: 'Doxýcýklín', efni: 'Doxýcýklín', serheiti: ['Vibramycin'], flokkur: 'syking', lina: 'Klamydía, Lyme-sjúkdómur og lungnabólga', litur: LYF,
+  systur: [['Tetrasýklín', 'Lýmesýklín', 'Mínósýklín'], 'RD 666'],
   ferd: [
     munnur('Lyfið er gleypt', 'Vélindað ýtir því niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt fer í blóðið', x: 'Um 95% frásogast í maga og efst í smáþörmum. Járn og sýrubindandi lyf geta þó haldið því eftir í þarminum.', b: 'GG 1523', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

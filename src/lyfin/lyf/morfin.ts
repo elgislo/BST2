@@ -4,6 +4,7 @@ import { hjarta, munnur, SMA, THVAG } from '../gogn'
 
 export const morfin: Lyfjagogn = {
   id: 'morfin', n: 'Morfín', efni: 'Morfín', serheiti: [], flokkur: 'heili', lina: 'Sterkir verkir', litur: '#ff9ad0',
+  systur: [['Oxýkódon', 'Hýdrómorfón'], 'RD 549, 555'],
   ferd: [
     { ...munnur('Tafla, mixtúra eða sprauta', 'Morfín er efnið í ópíumi, safa úr valmúa. Það er fyrirmynd allra ópíóíða.'), b: 'RD 548, 555' },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast vel', x: 'Lyfið kemst greiðlega úr þörmunum, en blóðið fer fyrst með það til lifrar.', b: 'GG 499', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

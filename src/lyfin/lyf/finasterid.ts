@@ -6,6 +6,7 @@ const PCPT = 'Um 18.900 karlar, 55 ára og eldri, í sjö ár. Þeir tóku stær
 
 export const finasterid: Lyfjagogn = {
   id: 'finasterid', n: 'Fínasteríð', efni: 'Fínasteríð', serheiti: ['Proscar', 'Propecia'], flokkur: 'hormon', lina: 'Stækkaður blöðruhálskirtill og skalli', litur: LYF,
+  systur: [['Dútasteríð'], 'GG 308'],
   ferd: [
     munnur('Tafla einu sinni á dag', 'Við skalla er skammturinn fimmtungur af því sem er notað við stækkuðum blöðruhálskirtli.', ['finhar', 'finblo']),
     { id: 'tharmar', n: 'Þarmar', h: 'Fer vel inn í blóðið', x: 'Um 63% af lyfinu nýtast. Mest er af því í blóðinu 1 til 2 klukkustundum eftir töku.', b: 'GG 1932', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

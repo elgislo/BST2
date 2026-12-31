@@ -6,6 +6,7 @@ const LYF = '#c0a0ff'
 
 export const risperidon: Lyfjagogn = {
   id: 'risperidon', n: 'Risperidón', efni: 'Risperidón', serheiti: ['Risperdal'], flokkur: 'heili', lina: 'Geðklofi og geðhvörf', litur: LYF,
+  systur: [['Palíperídón'], 'RD 597'],
   ferd: [
     { ...munnur('Tafla, mixtúra eða forðasprauta', 'Risperidón er sefandi lyf af nýrri gerð. Það er líka til sem forðasprauta í vöðva á tveggja vikna fresti.'), b: '462; GG 426, 428' },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast vel', x: 'Flest sefandi lyf frásogast vel úr görninni.', b: 'GG 436', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

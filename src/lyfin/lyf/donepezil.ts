@@ -13,6 +13,7 @@ const MINNI: Braut = {
 
 export const donepezil: Lyfjagogn = {
   id: 'donepezil', n: 'Dónepezíl', efni: 'Dónepezíl', serheiti: ['Aricept'], flokkur: 'heili', lina: 'Alzheimer-sjúkdómur', litur: '#ffb454',
+  systur: [['Rívastigmín', 'Galantamín'], 'RD 484'],
   ferd: [
     munnur('Ein tafla á dag', 'Lyfið endist svo lengi að ein tafla dugar allan sólarhringinn.', ['donkin']),
     { id: 'tharmar', n: 'Þarmar', h: 'Fer hægt inn í blóðið', x: 'Mest er af lyfinu í blóði um 4 klukkustundum eftir töflu.', r: ['donkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -6,6 +6,7 @@ const LYF = '#ff8fb0', KAL = '#ffc24a'
 
 export const glimepirid: Lyfjagogn = {
   id: 'glimepirid', n: 'Glímepíríð', efni: 'Glímepíríð', serheiti: ['Amaryl'], flokkur: 'hormon', lina: 'Sykursýki 2', litur: LYF,
+  systur: [['Glíklasíð', 'Glípísíð'], 'GG 1255, 1256'],
   ferd: [
     munnur('Ein tafla á dag', 'Glímepíríð er súlfónýlúrealyf af annarri kynslóð. Það er tekið einu sinni á dag.', undefined),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst inn', x: 'Nánast allt lyfið frásogast. Það nær hámarki í blóði eftir 2 til 3 tíma. Matur og mjög hár blóðsykur geta tafið upptökuna.', b: 'GG 1256, 1936; RD 417', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

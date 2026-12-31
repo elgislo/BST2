@@ -5,6 +5,7 @@ const LYF = '#6fc4ff', TNF = '#ff5f7e'
 
 export const adalimumab: Lyfjagogn = {
   id: 'adalimumab', n: 'Adalímúmab', efni: 'Adalímúmab', serheiti: ['Yuflyma', 'Humira'], flokkur: 'gigt', lina: 'Liðagigt, sóri og Crohns', litur: LYF,
+  systur: [['Etanersept', 'Golímúmab', 'Sertólízúmab'], 'RD 355'],
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Sprautað undir húðina', x: 'Lyfið er mótefni, stórt prótein. Maginn myndi melta það. Þess vegna er það gefið með sprautu, oftast á tveggja vikna fresti.', b: 'RD 73, 74', r: ['adaarm'], vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Mótefnið síast hægt úr fitunni. Mest er af því í blóði eftir 5 til 6 daga og um 64% skammtsins skila sér.', ['rangdale']),

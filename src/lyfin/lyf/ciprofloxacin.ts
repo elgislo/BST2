@@ -6,6 +6,7 @@ const LYF = '#ff8ad0', DNA = '#ffc46a', DNB = '#7fe3ff', HASIN: [number, number,
 
 export const ciprofloxacin: Lyfjagogn = {
   id: 'ciprofloxacin', n: 'Cíprófloxacín', efni: 'Cíprófloxacín', serheiti: ['Cipro'], flokkur: 'syking', lina: 'Þvagfærasýkingar og sýkingar í kvið', litur: LYF,
+  systur: [['Levófloxacín', 'Moxífloxacín'], 'RD 669'],
   ferd: [
     munnur('Lyfið er gleypt', 'Vélindað ýtir því niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Rúmur helmingur fer í blóðið', x: 'Kalk í mjólk og jógúrt heldur í lyfið. Þá fer um þriðjungi minna af því í blóðið.', b: 'GG 1472, 1915', r: ['cipmjolk'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

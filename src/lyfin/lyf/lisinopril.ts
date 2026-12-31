@@ -4,6 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const lisinopril: Lyfjagogn = {
   id: 'lisinopril', n: 'Lísínópríl', efni: 'Lísínópríl', serheiti: ['Zestril'], flokkur: 'hjarta', lina: 'Háþrýstingur og hjartabilun', litur: '#58d0ff',
+  systur: [['Ramipríl', 'Enalapríl', 'Kaptópríl', 'Perindópríl'], 'RD 299'],
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Aðeins um fjórðungur kemst inn', x: 'Lyfið er vatnssækið og á erfitt með að komast gegnum þarmavegginn. Mest af skammtinum fer út með hægðum án þess að gera neitt.', r: ['lisferd'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -8,6 +8,7 @@ const CURE = '12.562 með bráðan kransæðasjúkdóm. Allir tóku líka magný
 
 export const klopidogrel: Lyfjagogn = {
   id: 'klopidogrel', n: 'Klópídógrel', efni: 'Klópídógrel', serheiti: ['Plavix'], flokkur: 'hjarta', lina: 'Varnar blóðtappa í slagæðum', litur: LYF,
+  systur: [['Prasúgrel'], 'RD 229'],
   form: { forlyf: 'Klópídógrel', virkt: 'Virka umbrotsefnið' },
   ferd: [
     munnur('Tafla einu sinni á dag', 'Taflan geymir forlyf. Það gerir ekkert fyrr en lifrin hefur breytt því.', ['klokes']),

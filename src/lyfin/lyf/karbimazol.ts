@@ -6,6 +6,7 @@ const LYF = '#b8e07a'
 
 export const karbimazol: Lyfjagogn = {
   id: 'karbimazol', n: 'Karbímazól', efni: 'Karbímazól', serheiti: ['Neo-Mercazole'], flokkur: 'hormon', lina: 'Ofvirkur skjaldkirtill', litur: LYF,
+  systur: [['Própýlþíóúrasíl', 'Tíamazól'], 'RD 453; GG 1147'],
   ferd: [
     { ...munnur('Tafla sem er kyngt', 'Karbímazól gerir ekkert sjálft. Líkaminn breytir því í metímazól, virka efnið.'), b: 'GG 1148' },
     { id: 'tharmar', n: 'Þarmar', h: 'Verður að metímazóli', x: 'Strax eftir frásog breytist karbímazól í metímazól.', b: 'GG 1148, 1149', vegur: 'tharmar', fra: 'tafla', til: 'virkt', lif: SMA },

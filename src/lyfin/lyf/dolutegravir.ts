@@ -6,6 +6,7 @@ const SPRING = '411 manns sem byrjuðu á HIV-meðferð, í 48 vikur. Enginn hó
 
 export const dolutegravir: Lyfjagogn = {
   id: 'dolutegravir', n: 'Dólútegravír', efni: 'Dólútegravír', serheiti: ['Tivicay'], flokkur: 'syking', lina: 'HIV', litur: '#c8f04a',
+  systur: [['Raltegravír'], 'RD 684'],
   ferd: [
     munnur('Taflan er gleypt', 'Lyfið er tekið með öðrum HIV-lyfjum svo veiran verði síður ónæm.', ['dolonaemi']),
     { id: 'tharmar', n: 'Þarmar', h: 'Kalk og járn geta bundið lyfið', x: 'Lyfið grípur málmjónir. Ef kalk er tekið um leið á fastandi maga nær um 39% minna af lyfinu í blóðið og með járni 54% minna. Með mat hverfur munurinn.', r: ['dolsteinefni'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -6,6 +6,7 @@ const LUNGU: [number, number, number] = [0, 4.6, 0.7], VODVI: [number, number, n
 
 export const sevofluran: Lyfjagogn = {
   id: 'sevofluran', n: 'Sevóflúran', efni: 'Sevóflúran', serheiti: [], flokkur: 'heili', lina: 'Svæfing', litur: '#bfe8ff',
+  systur: [['Desflúran', 'Ísóflúran'], 'RD 536'],
   ferd: [
     { id: 'loft', n: 'Öndunarvegur', h: 'Andað að sér', x: 'Sevóflúran er vökvi sem gufar upp. Gufunni er blandað í loftið sem andað er að sér. Hún ertir ekki öndunarveginn, svo hægt er að svæfa með grímu, til dæmis börn.', b: 'GG 546; RD 539', vegur: 'loft', fra: 'virkt', til: 'virkt', lif: ['barki', 'lungu'] },
     { id: 'lungu', n: 'Lungu', h: 'Blóðið mettast fljótt', x: 'Lyfið leysist illa í blóði. Blóðið mettast því fljótt og magnið í heilanum hækkar hratt.', b: 'GG 546; RD 537, 538', vegur: 'lungu', fra: 'virkt', til: 'virkt', lif: ['lungu'] },

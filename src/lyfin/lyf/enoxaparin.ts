@@ -6,6 +6,7 @@ const LYF = '#6fe08a', AND = '#7d9be8', THR = '#ff8a3c', XA = '#a77cf5'
 
 export const enoxaparin: Lyfjagogn = {
   id: 'enoxaparin', n: 'Enoxaparín', efni: 'Enoxaparín', heiti: 'Enoxaparín', serheiti: ['Klexane', 'Clexane', 'Lovenox', 'Inhixa'], flokkur: 'hjarta', lina: 'Blóðþynning', litur: LYF,
+  systur: [['Dalteparín', 'Tinzaparín'], 'RD 324; GG 854'],
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Sprauta undir húð', x: 'Enoxaparín er búið til úr heparíni með því að brjóta löngu keðjurnar í stutta búta. Þeir komast ekki heldur í gegnum þarmavegginn. Nær allt lyfið berst þó í blóðið úr húðinni, og mest er af því eftir um þrjár klukkustundir.', b: 'GG 854, 1926; RD 324', vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Lyfið verkar í blóðinu sjálfu.', ['gghep']),

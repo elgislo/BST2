@@ -7,6 +7,7 @@ const TECOS = '14.671 manns með sykursýki 2 og æðasjúkdóm, fylgt eftir í 
 
 export const sitagliptin: Lyfjagogn = {
   id: 'sitagliptin', n: 'Januvia', efni: 'Sítagliptín', serheiti: ['Januvia'], flokkur: 'hormon', lina: 'Sykursýki 2', litur: LYF,
+  systur: [['Vildagliptín', 'Linagliptín', 'Saxagliptín'], 'RD 418'],
   ferd: [
     munnur('Taflan er gleypt', 'Matur breytir litlu um hvernig lyfið virkar. Þetta er lítil sameind, ekki peptíð, svo hún þolir magasýruna og meltingarensímin.', ['sitmega']),
     { id: 'tharmar', n: 'Smáþarmar', h: 'Frásogast nánast allt', x: 'Um 87% af töflunni kemst óbreytt í blóðið. Hámarkið í blóði er eftir eina til fjórar klukkustundir.', r: ['sitmega'], vegur: 'tharmar', fra: 'tafla', til: 'virkt', lif: SMA },

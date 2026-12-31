@@ -6,6 +6,7 @@ const LYF = '#4aa8ff'
 
 export const letrozol: Lyfjagogn = {
   id: 'letrozol', n: 'Letrózól', efni: 'Letrózól', serheiti: ['Femar'], flokkur: 'krabbi', lina: 'Brjóstakrabbamein með estrógenviðtaka', litur: LYF, form: { virkt: 'Letrózól', ovirkt: 'Óvirkt niðurbrotsefni' },
+  systur: [['Anastrózól', 'Exemestan'], 'RD 721, 727'],
   ferd: [
     { ...munnur('Tafla einu sinni á dag', 'Notað eftir tíðahvörf, oft í mörg ár eftir að meinið hefur verið fjarlægt.', undefined), b: '462; GG 1760, 1762' },
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst í blóðið', x: 'Lyfið frásogast hratt og nær hæstu þéttni eftir um klukkustund. Aðgengið er nær 100%.', b: 'GG 1762', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -6,6 +6,7 @@ const LYF = '#ffb38f'
 
 export const karbamazepin: Lyfjagogn = {
   id: 'karbamazepin', n: 'Karbamazepín', efni: 'Karbamazepín', serheiti: ['Tegretol'], flokkur: 'heili', lina: 'Flogaveiki og þrenndartaugarverkur', litur: LYF,
+  systur: [['Oxkarbazepín'], 'RD 560'],
   ferd: [
     { ...munnur('Tafla', 'Karbamazepín er skylt þríhringlaga þunglyndislyfjum að byggingu. Það leysist illa í vatni.'), b: '462; GG 594, 595' },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast hægt og ójafnt', x: 'Mest er af lyfinu í blóðinu 4 til 8 tímum eftir töfluna, stundum ekki fyrr en eftir sólarhring.', b: 'GG 595', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

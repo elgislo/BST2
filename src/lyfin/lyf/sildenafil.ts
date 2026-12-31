@@ -7,6 +7,7 @@ const ALLIR = 'Karlar með ristruflun í 67 rannsóknum. 6.207 á algengasta upp
 
 export const sildenafil: Lyfjagogn = {
   id: 'sildenafil', n: 'Síldenafíl', efni: 'Síldenafíl', serheiti: ['Viagra', 'Revatio'], flokkur: 'hjarta', lina: 'Ristruflun og háþrýstingur í lungnaslagæðum', litur: LYF,
+  systur: [['Tadalafíl', 'Vardenafíl'], 'RD 263, 467'],
   ferd: [
     munnur('Taflan er gleypt', 'Virka efnið er tilbúið. Líkaminn þarf ekki að breyta því fyrst.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Matur tefur fyrir', x: 'Eftir máltíð kemur hámarkið um klukkutíma síðar og er þriðjungi lægra.', r: ['silkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

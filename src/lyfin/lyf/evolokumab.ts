@@ -5,6 +5,7 @@ const LYF = '#ff9ad0'
 
 export const evolokumab: Lyfjagogn = {
   id: 'evolokumab', n: 'Evólókúmab', efni: 'Evólókúmab', serheiti: ['Repatha'], flokkur: 'hjarta', lina: 'Hátt kólesteról', litur: LYF,
+  systur: [['Alírókúmab'], 'RD 312'],
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Sprautað undir húðina', x: 'Lyfið er mótefni, stórt prótein sem meltingin myndi brjóta niður. Því er það gefið með sprautu.', b: 'RD 315', vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Mótefnið grípur PCSK9 í blóðinu.'),

@@ -3,6 +3,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const losartan: Lyfjagogn = {
   id: 'losartan', n: 'Losartan', efni: 'Losartan', serheiti: ['Cozaar'], flokkur: 'hjarta', lina: 'Háþrýstingur', litur: '#7ce08a',
+  systur: [['Valsartan', 'Kandesartan', 'Irbesartan', 'Telmisartan'], 'RD 299; GG 736'],
   form: { forlyf: 'Losartan', virkt: 'E-3174, sterkara efnið' },
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),

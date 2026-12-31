@@ -5,6 +5,7 @@ const LYF = '#7ad8ff', ACH = '#ffd24a', THVAG = '#f0cc3a', BOD = '#ff7a9a', HORN
 
 export const solifenacin: Lyfjagogn = {
   id: 'solifenacin', n: 'Sólífenacín', efni: 'Sólífenacín', serheiti: ['Vesicare'], flokkur: 'thvag', lina: 'Ofvirk þvagblaðra', litur: LYF,
+  systur: [['Tolteródín', 'Oxýbútýnín'], 'RD 184'],
   ferd: [
     munnur('Tafla sem er tekin einu sinni á dag', 'Lyfið helst lengi í líkamanum svo einn skammtur dugar sólarhringinn.', ['soliyfir']),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst í blóðið', x: 'Um 90% af skammtinum komast inn og matur breytir því ekki.', b: 'GG 1978', r: ['soliyfir'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

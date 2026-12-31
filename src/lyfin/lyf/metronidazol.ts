@@ -6,6 +6,7 @@ const LYF = '#ffd25a'
 
 export const metronidazol: Lyfjagogn = {
   id: 'metronidazol', n: 'Metrónídazól', efni: 'Metrónídazól', serheiti: ['Flagyl'], flokkur: 'syking', lina: 'Loftfælnar bakteríur og frumdýr', litur: LYF,
+  systur: [['Tínídazól'], 'RD 669'],
   ferd: [
     munnur('Tafla, eða í æð og í leggöng', 'Lyfið er líka til í æð, sem hlaup og sem stíll í leggöng.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast nær allt', x: 'Mest er í blóðinu innan fjögurra tíma frá inntöku.', b: 'GG 1429', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -4,6 +4,7 @@ const LYF = '#f4e6a8', ANDLIT: [number, number, number] = [0.3, 6.35, 0.95], KIN
 
 export const hydrokortison: Lyfjagogn = {
   id: 'hydrokortison', n: 'Hýdrókortisónkrem', efni: 'Hýdrókortisón', flokkur: 'hud', lina: 'Exem og kláði', litur: LYF, stadbundid: 'Kremið verkar þar sem það er borið á', ekkiBlod: true,
+  systur: [['Betametasón', 'Klóbetasól'], 'RD 363'],
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Borið á húðina', x: 'Kremið er borið þunnt á bólgnu húðina. Húðin er misþykk eftir líkamshlutum og hleypir sterunum misvel í gegn.', b: 'RD 366, 367', vegur: 'hud', merki: 'Húð', fra: 'virkt', til: 'virkt', lif: [] },
     { id: 'inni', n: 'Í húðinni', h: 'Inn í frumurnar', x: 'Hýdrókortisón er sama efni og kortisól úr nýrnahettunum. Það smýgur gegnum frumuhimnur í húðinni. Lítið fer út í blóðið og það skiptir sjaldan máli.', b: 'RD 367; 308', vegur: 'hud', merki: 'Í húðinni', fra: 'virkt', til: 'virkt', lif: [] },

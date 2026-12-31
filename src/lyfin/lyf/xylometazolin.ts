@@ -3,6 +3,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const xylometazolin: Lyfjagogn = {
   id: 'xylometazolin', n: 'Otrivin', efni: 'Xýlómetazólín', flokkur: 'ondun', lina: 'Stíflað nef', litur: '#ffe15a', stadbundid: 'Lyfið virkar í nefinu',
+  systur: [['Oxýmetazólín'], 'RD 209'],
   ferd: [
     { id: 'nef', n: 'Nef', h: 'Úðinn lendir á slímhúðinni', x: 'Lyfið er komið á áfangastað um leið og því er úðað. Það þarf ekki að fara í gegnum maga og lifur til að virka.', b: '431', vegur: 'nef', fra: 'virkt', til: 'virkt', lif: [] },
     { id: 'kok', n: 'Kok', h: 'Hluti rennur aftur í kok', x: 'Bifhár í nefinu ýta slíminu aftur í kok. Lyf sem lendir í slíminu fer sömu leið og er svo kyngt.', b: '431, 435', vegur: 'kok', fra: 'virkt', til: 'virkt', lif: ['velinda'] },

@@ -6,6 +6,7 @@ const BAK = '269 manns með brjósklos og verk niður í fót. Tveir af hverjum 
 
 export const prednisolon: Lyfjagogn = {
   id: 'prednisolon', n: 'Prednisólón', efni: 'Prednisólón', flokkur: 'hormon', lina: 'Bólga og ofnæmi', litur: '#d6a8ff',
+  systur: [['Prednisón', 'Metýlprednisólon', 'Dexametasón'], 'RD 439'],
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Kemst vel inn í blóðið', x: 'Prednisólón er steri, skylt kortisóli. Sterar eru fituleysanlegir og smjúga gegnum frumuhimnur í þarmaveggnum.', b: '32, 307', r: ['sterapk'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

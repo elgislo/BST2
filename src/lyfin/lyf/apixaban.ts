@@ -4,6 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const apixaban: Lyfjagogn = {
   id: 'apixaban', n: 'Apixaban', efni: 'Apixaban', serheiti: ['Eliquis'], flokkur: 'hjarta', lina: 'Blóðþynning', litur: '#ffd24a', form: { ovirkt: 'Niðurbrotsefni' },
+  systur: [['Edoxaban'], 'GG 866'],
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Smáþarmar', h: 'Um helmingur nýtist', x: 'Lyfið frásogast mest úr smáþörmunum, en ekki allt. Mest er af því í blóðinu eftir 3 til 4 tíma.', r: ['apikin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

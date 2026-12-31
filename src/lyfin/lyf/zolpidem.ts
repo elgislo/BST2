@@ -4,6 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const zolpidem: Lyfjagogn = {
   id: 'zolpidem', n: 'Zolpidem', efni: 'Zolpidem', serheiti: ['Stilnoct', 'Ambien'], flokkur: 'heili', lina: 'Svefnlyf', litur: '#ffd24a',
+  systur: [['Zópíklón', 'Eszópíklón'], 'RD 571, 577'],
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Fljótt inn í blóðið', x: 'Hjá flestum er mest af lyfinu í blóðinu innan við klukkustund eftir töku.', r: ['zolkyn'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -6,6 +6,7 @@ const LYF = '#b088ff', KALK = '#7fd4ff'
 
 export const verapamil: Lyfjagogn = {
   id: 'verapamil', n: 'Verapamíl', efni: 'Verapamíl', serheiti: ['Isoptin', 'Calan', 'Verelan', 'Securon', 'Cordilox'], flokkur: 'hjarta', lina: 'Hraður hjartsláttur og háþrýstingur', litur: LYF,
+  systur: [['Diltíazem'], 'RD 53'],
   ferd: [
     munnur('Taflan er gleypt', 'Lyfið er líka til sem forðatafla sem leysist hægt upp, og sem stungulyf í æð þegar hjartað slær of hratt.', ['ggvera']),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt frásogast', x: 'Lyfið kemst nánast allt úr þörmunum og fer með portæðinni til lifrar.', b: 'GG 759', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

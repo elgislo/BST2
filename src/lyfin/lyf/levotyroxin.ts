@@ -3,6 +3,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const levotyroxin: Lyfjagogn = {
   id: 'levotyroxin', n: 'Levótýroxín', efni: 'Levótýroxín', serheiti: ['Synthroid'], flokkur: 'hormon', lina: 'Vanvirkur skjaldkirtill', litur: '#c6ee5a',
+  systur: [['Líótýrónín'], 'RD 453'],
   form: { forlyf: 'T4, lyfið sjálft', virkt: 'T3, virkara formið', ovirkt: 'Óvirkt niðurbrotsefni' },
   ferd: [
     munnur('Hormón í töflu', 'Levótýroxín er sama sameind og hormónið T4 sem skjaldkirtillinn myndar. Það bætir upp hormón sem líkaminn býr ekki lengur til nóg af.', ['kahaly']),

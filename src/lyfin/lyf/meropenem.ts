@@ -4,6 +4,7 @@ import { HOFUD } from '../aukaverkanir'
 
 export const meropenem: Lyfjagogn = {
   id: 'meropenem', n: 'Merópenem', efni: 'Merópenem', serheiti: ['Meronem'], flokkur: 'syking', lina: 'Bakteríusýkingar', litur: '#ffd27a',
+  systur: [['Ímípenem', 'Ertapenem'], 'RD 665'],
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Aðeins gefið í æð', x: 'Lyfið frásogast ekki úr þörmunum og er því gefið í æð. Það er notað við alvarlegar sýkingar, oftast á sjúkrahúsi.', b: 'GG 1500; RD 665', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Þannig nær það til sýkinga víða í líkamanum.'),

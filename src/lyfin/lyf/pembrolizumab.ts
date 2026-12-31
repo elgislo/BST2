@@ -7,6 +7,7 @@ const HOP = '969 manns eftir skurðaðgerð á sortuæxli. Helmingurinn fékk ly
 
 export const pembrolizumab: Lyfjagogn = {
   id: 'pembrolizumab', n: 'Pembrólízúmab', efni: 'Pembrólízúmab', serheiti: ['Keytruda'], flokkur: 'krabbi', lina: 'Sortuæxli, lungnakrabbamein og fleiri krabbamein', litur: LYF,
+  systur: [['Nívólúmab'], 'RD 721'],
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Gefið hægt í æð', x: 'Lyfið er mótefni, stórt prótein sem maginn myndi melta. Í rannsóknum var það oftast gefið á þriggja vikna fresti.', b: 'RD 72', r: ['pemauk'], vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Mótefnið er lengi í blóðinu og síast hægt út í vefina.', ['pempk']),
