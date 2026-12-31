@@ -1133,3 +1133,6 @@ if vill('desmopressin'):
 if vill('trimetoprim'):
     # Díhýdrófólatredúktasi úr E. coli með trímetóprími (TOP) og NADPH, keðja A úr 7MYM. NADPH er sýnt sem fylgihlutur.
     A = [a for a in lesa('7MYM.pdb') if a[2] == 'A']; gera('trimetoprim', [a for a in A if a[5] or a[1] == 'TOP'], lambda a: a[1] == 'TOP', himna=False, hyrn=16000, fram=0.4, skali=1.35, fylgja={'heme': [a for a in A if a[1] == 'NAP']})
+if vill('nitrofurantoin'):
+    # NfsA, nítróredúktasi úr E. coli, með nítrófúrantóíni (U6Z) og FMN, 7NB9. Ensímið virkjar lyfið. FMN er sýnt sem fylgihlutur.
+    A = [a for a in lesa('7NB9.pdb') if a[2] == 'A']; gera('nitrofurantoin', [a for a in A if a[5] or a[1] == 'U6Z'], lambda a: a[1] == 'U6Z', himna=False, hyrn=18000, fram=0.4, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'FMN']})
