@@ -23,7 +23,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Alzheimer', ['donepezil', 'memantin']],
     ['MS', ['dimetylfumarat', 'fingolimod', 'interferonbeta', 'okrelizumab']],
   ],
-  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'parkodin']], ['Taugaverkir', ['gabapentin', 'amitriptylin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon']]],
+  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'parkodin']], ['Taugaverkir', ['gabapentin', 'amitriptylin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon', 'atropin']]],
   gigt: [
     ['Liðagigt: hefðbundin lyf', ['metotrexat', 'sulfasalasin', 'leflunomid', 'hydroxyklorokin']],
     ['Liðagigt: mótefni', ['adalimumab', 'tosilizumab', 'rituximab']],
@@ -36,7 +36,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
   hjarta: [
     ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol', 'propranolol', 'hydroklortiazid', 'spironolakton', 'verapamil']],
     ['Hjartaöng', ['nitroglyserin', 'metoprolol', 'propranolol', 'amlodipin', 'verapamil']],
-    ['Hjartsláttartruflanir', ['propranolol', 'verapamil', 'digoxin', 'amiodaron']],
+    ['Hjartsláttartruflanir', ['propranolol', 'verapamil', 'digoxin', 'amiodaron', 'atropin']],
     ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'sakubitril', 'metoprolol', 'empagliflozin', 'spironolakton']],
     ['Blóðtappar', ['magnyl', 'klopidogrel', 'tikagrelor', 'warfarin', 'apixaban', 'rivaroxaban', 'heparin']],
     ['Kólesteról', ['atorvastatin', 'ezetimib']],

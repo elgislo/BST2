@@ -1182,3 +1182,7 @@ if vill('lenalidomid'):
     # Cereblon úr mönnum (keðja B) með lenalídómíði (LVY) og CK1-alfa (keðja C) sem lyfið dregur að, 5FQD. DDB1 (keðja A) er ekki sýnt. CK1-alfa er sýnt sem hluti próteinsins.
     A = [a for a in lesa('5FQD.pdb') if a[2] in 'BC' and a[1] not in ('HOH',)]; er = lambda a: a[1] == 'LVY'
     gera('lenalidomid', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=22000, fram=0.4, skali=0.85)
+if vill('atropin'):
+    # M1-múskarínviðtaki úr mönnum með atrópíni (A1EBT), 9UAZ. Í stað innri lykkju 3 er hannað prótein (leifar 216 til 366); það er tekið út. Legan í himnu er reiknuð með belti().
+    A = [a for a in lesa('9UAZ.cif') if a[2] == 'B' and (not a[5] or not 216 <= a[3] <= 366)]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
+    gera('atropin', A, lambda a: not a[5], hyrn=22000, fram=0.4)
