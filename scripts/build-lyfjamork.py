@@ -1083,3 +1083,6 @@ if vill('klozapin'):
 if vill('memantin'):
     # NMDA-viðtaki úr mönnum (GluN1a og GluN2B) með memantíni (377) í gangi gangsins, 7SAD. Aðeins hlutinn í himnunni og rétt ofan hennar (undir 30 Å) er hafður, svo gangurinn sjáist. Lega í himnu úr OPM.
     A = [a for a in upp(lesa('opm_7sad.pdb')) if (a[5] and a[6][1] < 30) or a[1] == '377']; gera('memantin', A, lambda a: a[1] == '377', hyrn=32000, fram=0, auka=90)
+if vill('melatonin'):
+    # Melatónínviðtakinn MT1 úr mönnum með 2-joðmelatóníni (ML2) og Gi-próteini, 7VGY. Engin bygging er til með melatóníni sjálfu í MT1; 2-joðmelatónín er melatónín með einu joðatómi. Lega í himnu úr OPM.
+    A = upp(lesa('opm_7vgy.pdb')); gera('melatonin', [a for a in A if a[2] == 'A' and (a[5] or a[1] == 'ML2')], lambda a: a[1] == 'ML2', fylgja=gprot(A, 'B', 'CD'))
