@@ -1098,3 +1098,10 @@ if vill('erenumab'):
     Fb = [a for a in F if a[2] in 'HL']; Fb = med(Fb, X(Fb) @ R + t); P = X(B)
     snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     gera('erenumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], hyrn=24000, fram=3, auka=90, fylgja={'fab': Fb})
+if vill('botulin'):
+    # SV2A úr mönnum með bindihluta bótúlín eiturs A2 (keðja B) á holrýmishlutanum, 8JLC. Legan í himnu er reiknuð með belti() á SV2A einu og sama færsla sett á eitrið.
+    A = [a for a in lesa('8JLC.cif') if a[5]]; S2 = [a for a in A if a[2] == 'A']; Bt = [a for a in A if a[2] == 'B']; S2b = belti(S2)
+    R, t = kabsch(X(S2), X(S2b)); Bt = med(Bt, X(Bt) @ R + t); P = X(S2b); print('KEDJUR', len(S2), len(Bt))
+    snert = [a for a in Bt if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    A = upp(S2b + [(*a[:5], False, *a[6:]) for a in snert] + Bt); n = len(S2b) + len(snert)
+    gera('botulin', A[:n], lambda a: not a[5], hyrn=24000, fram=3, auka=90, fylgja={'fab': A[n:]})
