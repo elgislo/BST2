@@ -48,9 +48,12 @@ export function Garnataug({ lyf }: Senueigindi) {
 const NX = 150, NT = 34, NKED = 22, R0 = 1.32, LENGD = 13.4, BIL = 4.6
 /** Þrengingin á stað x þegar bylgjan er komin í fasa s. */
 const threnging = (x: number, s: number) => { const d = ((((x - s) % BIL) + BIL * 1.5) % BIL) - BIL / 2; return Math.exp(-d * d * 1.9) }
-/** peg: makrógól fær senuna. Þá er tregðan án lyfs og keðjur lyfsins halda vatninu í þarminum. */
-export function Thrystibylgja({ lyf, peg }: Senueigindi & { peg?: boolean }) {
-  const sima = useThree((q) => q.size.width < q.size.height), L = useMjukt((peg ? !lyf : lyf) ? 1 : 0, 0.7), P = useMjukt(peg && lyf ? 1 : 0, 0.7), fasi = useRef(0), taug = useRef(0)
+/**
+ * peg: makrógól fær senuna. Þá er tregðan án lyfs og keðjur lyfsins halda vatninu í þarminum.
+ * orv: örvandi hægðalyf fá hana. Tregðan er án lyfs, en með því seytir slímhúðin vatni inn og taugarnar herða bylgjurnar.
+ */
+export function Thrystibylgja({ lyf, peg, orv }: Senueigindi & { peg?: boolean; orv?: boolean }) {
+  const sima = useThree((q) => q.size.width < q.size.height), L = useMjukt((peg || orv ? !lyf : lyf) ? 1 : 0, 0.7), P = useMjukt((peg || orv) && lyf ? 1 : 0, 0.7), fasi = useRef(0), taug = useRef(0)
   const innan = useVef({ a: '#c9786f', b: '#7a343c', tid: 1.8, hryf: 0.05, gljai: 0.55 }), utan = useVef({ a: '#b86058', b: '#64262e', tid: 3, hryf: 0.05, gljai: 0.3 })
   const net = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#a8842e', emissive: '#ffcf4a', emissiveIntensity: 0.12, roughness: 0.5 }), []), maukefni = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#8a6a34', roughness: 0.55, clearcoat: 0.4 }), [])
   const g = useMemo(() => {
@@ -77,11 +80,15 @@ export function Thrystibylgja({ lyf, peg }: Senueigindi & { peg?: boolean }) {
     {/* Vatn í holinu */}
     <Agnir n={4 * 60} litur="#5fb8ff" ljos={0.3} r={0.075} f={(i, t, o) => { if (slembi(i, 747) < L.current * 0.72) return false; const k = i % 4, x = poki(k, fasi.current) + BIL / 2 + (slembi(i, 748) - 0.5) * 3.9, a = slembi(i, 749) * 6.283, q = Math.sqrt(slembi(i, 750)); if (Math.abs(x) > 6.5) return false; const r = radi(x) * 0.8; o.position.set(x + 0.08 * Math.sin(t * 2 + i), Math.sin(a) * q * r, Math.cos(a) * q * r + 0.1); o.scale.setScalar(0.8 + 0.5 * slembi(i, 751)) }} />
     {/* Vatn sem fer í gegnum vegginn og út í blóðið */}
-    <Agnir n={70} litur="#8fd0ff" ljos={0.7} r={0.065} f={(i, t, o) => { if (slembi(i, 752) > lerp(0.16, 1, L.current)) return false; const w = (slembi(i, 753) + t * 0.2) % 1, x = (slembi(i, 754) - 0.5) * 11.6; o.position.set(x + 0.4 * w, lerp(-0.55, -2.75, w), lerp(0.7, 0.5, w) + 0.35); o.scale.setScalar(Math.min(1, w * 7, (1 - w) * 6)) }} />
+    <Agnir n={70} litur="#8fd0ff" ljos={0.7} r={0.065} f={(i, t, o) => { if (slembi(i, 752) > lerp(0.16, 1, orv ? Math.max(L.current, P.current) : L.current)) return false; const w0 = (slembi(i, 753) + t * 0.2) % 1, w = orv && P.current > 0.5 ? 1 - w0 : w0, x = (slembi(i, 754) - 0.5) * 11.6; o.position.set(x + 0.4 * w, lerp(-0.55, -2.75, w), lerp(0.7, 0.5, w) + 0.35); o.scale.setScalar(Math.min(1, w * 7, (1 - w) * 6)) }} />
     {/* Makrógól: langar keðjur í holinu sem binda vatn */}
-    {peg && <Agnir n={NKED * 16} litur="#f2f0e6" ljos={0.35} r={0.05} f={(i, t, o) => { if (P.current < 0.03) return false; const c = Math.floor(i / 16), j = i % 16, x0 = poki(c % 4, fasi.current) + BIL / 2 + (slembi(c, 760) - 0.5) * 3, a = slembi(c, 761) * 6.283, q = 0.75 * Math.sqrt(slembi(c, 762)), x = x0 + (j - 7.5) * 0.11 * Math.cos(a); if (Math.abs(x) > 6.4) return false; const r = radi(x) * 0.7; o.position.set(x, Math.sin(a) * q * r + 0.14 * Math.sin(j * 1.3 + t * 1.5 + c), Math.cos(a) * q * r + 0.14 * Math.cos(j * 1.1 + t + c)); o.scale.setScalar(P.current) }} />}
+    {peg && !orv && <Agnir n={NKED * 16} litur="#f2f0e6" ljos={0.35} r={0.05} f={(i, t, o) => { if (P.current < 0.03) return false; const c = Math.floor(i / 16), j = i % 16, x0 = poki(c % 4, fasi.current) + BIL / 2 + (slembi(c, 760) - 0.5) * 3, a = slembi(c, 761) * 6.283, q = 0.75 * Math.sqrt(slembi(c, 762)), x = x0 + (j - 7.5) * 0.11 * Math.cos(a); if (Math.abs(x) > 6.4) return false; const r = radi(x) * 0.7; o.position.set(x, Math.sin(a) * q * r + 0.14 * Math.sin(j * 1.3 + t * 1.5 + c), Math.cos(a) * q * r + 0.14 * Math.cos(j * 1.1 + t + c)); o.scale.setScalar(P.current) }} />}
     <group position={[0, -2.75, 0]}><Aedabutur y={0} r={0.42} l={15} korn={26} /></group>
-    {peg ? <>
+    {orv ? <>
+      <Merki position={[-3.2, 2.15, 0.2]} texti={lyf ? 'Taugarnar herða bylgjurnar' : 'Hægðirnar mjakast hægt'} flokkur={lyf ? 'fremst' : ''} />
+      <Merki position={[2.3, 0.25, 1.1]} texti={lyf ? 'Hægðirnar mýkjast' : 'Harðar hægðir'} flokkur={lyf ? 'fremst' : ''} />
+      <Merki position={[-1.2, -2.05, 1.1]} texti={lyf ? 'Vatn og sölt streyma inn' : 'Vatnið fer í blóðið'} flokkur="" />
+    </> : peg ? <>
       <Merki position={[-3.2, 2.15, 0.2]} texti={lyf ? 'Bylgjurnar ýta hægðunum áfram' : 'Hægðirnar mjakast hægt'} flokkur={lyf ? 'fremst' : ''} />
       <Merki position={[2.3, 0.25, 1.1]} texti={lyf ? 'Lyfið heldur vatninu' : 'Harðar hægðir'} flokkur={lyf ? 'fremst' : ''} />
       <Merki position={[-1.2, -2.05, 1.1]} texti={lyf ? 'Minna vatn fer í blóðið' : 'Vatnið fer í blóðið'} flokkur="" />

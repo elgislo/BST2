@@ -6,6 +6,7 @@ const LYF = '#f2f0e6', DIGUR = ['botnristill', 'risristill', 'thverristill', 'fa
 
 export const makrogol: Lyfjagogn = {
   id: 'makrogol', n: 'Makrógól', efni: 'Makrógól (pólýetýlen glýkól)', serheiti: ['Movicol', 'Laxoberal'], flokkur: 'melting', lina: 'Hægðatregða og tæming ristils', litur: LYF, stadbundid: 'Lyfið verkar inni í þörmunum', ekkiBlod: true,
+  systur: [['Laktúlósi'], 'RD 404; GG 1332'],
   ferd: [
     { ...munnur('Duftið er leyst upp í vatni', 'Makrógól er löng keðja úr sömu einingunni, endurtekinni aftur og aftur. Sameindin er svo stór að nær ekkert af henni frásogast.'), b: '462; GG 1332; RD 404' },
     { id: 'tharmar', n: 'Smágirni', h: 'Fer í gegn óbreytt', x: 'Keðjan hvarfast ekki við neitt í þörmunum. Hún heldur í vatnið sem hún var gleypt með.', b: 'GG 1332; RD 404', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
