@@ -1,1 +1,0 @@
-export{Veggur}from"./amoxicillin-kSCd-Ui6.js";
