@@ -1197,3 +1197,7 @@ if vill('pregabalin'):
 if vill('duloxetin'):
     # LeuBAT (sjá fluoxetin) með (S)-dúloxetíni (29E), 4MM6. Lega í himnu: OPM.
     gera('duloxetin', [a for a in upp(lesa('opm_4mm6.pdb')) if a[2] == 'A' and (a[5] or a[1] == '29E')], lambda a: a[1] == '29E', hyrn=24000, fram=0.4, auka=-30)
+if vill('pramipexol'):
+    # D3-dópamínviðtaki úr mönnum (keðja R) með pramipexóli (G6L) og Gi-próteini (A, B og C), 7CMU. Lega í himnu: OPM. scFv-mótefnið (E) er ekki sýnt.
+    A = upp(lesa('opm_7cmu.pdb'))
+    gera('pramipexol', [a for a in A if (a[2] == 'R' and a[5]) or a[1] == 'G6L'], lambda a: a[1] == 'G6L', fylgja=gprot(A, 'A', 'BC'))
