@@ -26,6 +26,8 @@ export interface MarkStill {
   farmur?: string[]
   /** Hve oft göngin opnast með lyfinu í sætinu, 0 til 1, ef það er hlutaörvi (bodgong). */
   halft?: number
+  /** Jónirnar fara út úr frumunni um göngin (kalíum), ekki inn. */
+  utur?: boolean
   /** Litur kolefnis í lyfinu ef sá venjulegi er of líkur öðru á myndinni. */
   kol?: string
 }
@@ -101,9 +103,10 @@ function Gong({ m, V, L }: Hluti) {
   const x0 = m.gangur ?? 0, z = V[2] + 0.34
   return <><Agnir n={54} litur={m.inn[0]} ljos={0.7} r={0.105} f={(i, t, o) => {
     const u = (slembi(i) + t * 0.13) % 1, fer = i < 34 && slembi(i, 7) > L.current * (1 - (m.leki ?? 0.15)), a = slembi(i, 1) - 0.5
-    if (!fer) { o.position.set(x0 + a * 6 + 0.12 * Math.sin(t + i), 1.9 + slembi(i, 2) * 1.5 + 0.12 * Math.cos(t * 1.3 + i), z + slembi(i, 3) * 1.2); return }
-    const y = lerp(3.3, -3.6, u), b = mjuk(0.9, 2.6, Math.abs(y + 0.1)); o.position.set(x0 + a * 4 * b + 0.06 * Math.sin(t * 5 + i), y, z + b * slembi(i, 3) * 0.9); o.scale.setScalar(Math.min(1, u * 9, (1 - u) * 9))
-  }} /><Merki position={[x0 + 2.3, 2.75, z]} texti={m.inn[1]} flokkur="daufur" /></>
+    const sn = m.utur ? -1 : 1
+    if (!fer) { o.position.set(x0 + a * 6 + 0.12 * Math.sin(t + i), sn * (1.9 + slembi(i, 2) * 1.5) + 0.12 * Math.cos(t * 1.3 + i), z + slembi(i, 3) * 1.2); return }
+    const y = m.utur ? lerp(-3.6, 3.3, u) : lerp(3.3, -3.6, u), b = mjuk(0.9, 2.6, Math.abs(y + 0.1)); o.position.set(x0 + a * 4 * b + 0.06 * Math.sin(t * 5 + i), y, z + b * slembi(i, 3) * 0.9); o.scale.setScalar(Math.min(1, u * 9, (1 - u) * 9))
+  }} /><Merki position={[x0 + 2.3, m.utur ? -2.75 : 2.75, z]} texti={m.inn[1]} flokkur="daufur" /></>
 }
 /** Dælan flytur eina jón út og aðra inn. */
 function Daela({ m, V, L }: Hluti) {

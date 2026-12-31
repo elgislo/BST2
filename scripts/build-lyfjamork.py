@@ -1046,3 +1046,6 @@ if vill('sitagliptin'):
 if vill('amiodaron'):
     # Kalsíumgöng CaV1.3 úr mönnum með amíódaróni, 8E59. Aðeins alfa-einingin. Lega í himnu eftir náskyldum göngum, 7JPX í OPM.
     B = [a for a in upp(lesa('opm_7jpx.pdb')) if a[2] == 'A']; A = [a for a in lesa('8E59.cif') if a[2] == 'A' and (a[5] or a[1] == 'BBI')]; gera('amiodaron', leggja(A, B), lambda a: a[1] == 'BBI', hyrn=24000, fram=0.4, auka=-60)
+if vill('glimepirid'):
+    # KATP-göng úr músum/hömstrum, 6BAA: fjögur Kir6.2 (A til D) og fjögur SUR1 (E til H), með glíbenklamíði (GBM) og ATP. Glímepíríð sjálft hefur ekki verið leyst í byggingu; glíbenklamíð er náskylt súlfónýlúrealyf í sama sæti. Aðeins lyfið í SUR1 E er sýnt. Lega í himnu úr OPM. 90 gráður setja lyfið á hlið svo gangurinn í miðjunni sést í skurðinum.
+    A = [a for a in upp(lesa('opm_6baa.pdb')) if a[5] or (a[1] == 'GBM' and a[2] == 'E')]; gera('glimepirid', A, lambda a: a[1] == 'GBM', hyrn=32000, fram=0, auka=90)
