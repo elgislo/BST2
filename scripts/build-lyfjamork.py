@@ -1214,3 +1214,7 @@ if vill('fentanyl'):
     # μ-ópíóíðviðtaki úr mönnum með fentanýli (7V7) og Gi-próteini, 8EF5. Lega í himnu úr OPM. Viðtakinn sem situr á G-próteininu (keðja A) er valinn, eins og hjá morfíni.
     A = upp(lesa('opm_8ef5.pdb')); ga = X([a for a in A if a[2] == 'A' and a[5]]); vk = min('RM', key=lambda c: np.linalg.norm(X([a for a in A if a[2] == c and a[5] and a[0] == 'CA'])[:, None] - ga[None, ::20], axis=2).min()); print('VIDTAKI', vk)
     gera('fentanyl', [a for a in A if a[2] == vk and (a[5] or a[1] == '7V7')], lambda a: a[1] == '7V7', fylgja=gprot(A, 'A', 'BC'))
+if vill('diklofenak'):
+    # COX-2 (mús) með díklófenaki (DIF), keðja A úr 1PXX, í sömu stöðu og selekoxíb. Hem er sýnt sem fylgihlutur.
+    A = [a for a in lesa('1PXX.pdb') if a[2] == 'A']; er = lambda a: a[1] == 'DIF'
+    gera('diklofenak', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=24000, fram=0.4, auka=30, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'HEM']})
