@@ -1074,3 +1074,6 @@ if vill('amitriptylin'):
     vk = min(set(a[2] for a in A if a[5]), key=lambda c: np.linalg.norm(X([a for a in A if a[2] == c and a[5]]) - k, axis=1).min()); print('keðja', vk, sorted({(a[2], a[3]) for a in l}))
     A = [a for a in A if (a[2] == vk and a[5]) or (a[1] == 'TP0' and np.linalg.norm(np.array(a[6]) - k) < 12)]
     gera('amitriptylin', leggja(A, B), lambda a: a[1] == 'TP0', hyrn=24000, fram=0.4)
+if vill('haloperidol'):
+    # D2-viðtaki úr mönnum með halóperídóli (GMJ), 6LUQ. Lega í himnu úr OPM.
+    A = [a for a in upp(lesa('opm_6luq.pdb')) if a[5] or a[1] == 'GMJ']; gera('haloperidol', A, lambda a: a[1] == 'GMJ', hyrn=24000, fram=0.4, auka=0)
