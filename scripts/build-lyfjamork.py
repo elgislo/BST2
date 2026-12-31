@@ -1222,6 +1222,10 @@ if vill('kvitamin'):
     # VKOR úr mönnum með K1-vítamínepoxíði (UAV), 6WV5. GFP sem var skeytt við próteinið er sleppt eins og í warfarínlíkaninu. Lagt ofan á 6WV3 í OPM.
     B = [a for a in upp(lesa('opm_6wv3.pdb')) if a[5] and 146 <= int(a[3]) <= 299]; A = [a for a in lesa('6WV5.cif') if (a[5] and 146 <= int(a[3]) <= 299) or a[1] == 'UAV']
     gera('kvitamin', leggja(A, B), lambda a: a[1] == 'UAV', fram=0.4, skali=1.5, auka=45)
+if vill('flekainid'):
+    # Natríumgöng hjartans (NaV1.5) úr rottu með flekaíníði (K4D) í göngunum, 6UZ0. Aðeins alfa-einingin. Lögð ofan á 8THH eins og lídókaín.
+    O = [a for a in lesa('8THH.pdb') if a[2] == 'A' and a[5]]; O = upp(med(O, X(O) - np.array([0, 0, 132]))); A = leggja([a for a in lesa('6UZ0.cif') if a[2] == 'A' and (a[5] or a[1] == 'K4D')], O)
+    gera('flekainid', A, lambda a: a[1] == 'K4D', hyrn=24000, fram=0.4, auka=0)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
