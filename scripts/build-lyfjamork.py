@@ -1375,6 +1375,12 @@ if vill('fusidin'):
 if vill('kalsipotriol'):
     # Bindihluti D-vítamínviðtakans með kalsípótríóli (MC9), 1S19.
     A = [a for a in lesa('1S19.pdb') if a[2] == 'A' and (a[5] or a[1] == 'MC9')]; gera('kalsipotriol', A, lambda a: a[1] == 'MC9', himna=False, skali=1.45, fram=0.5, auka=-20)
+if vill('filgrastim'):
+    # G-CSF úr mönnum (A) á utanfrumuhluta G-CSF-viðtakans (B), 2D9Q. Hitt parið í 2:2 flókinu er búið til með BIOMT-samhverfunni úr skránni (x, -y, -z + 35,156). G-CSF er teiknað sem yfirborð, viðtakarnir sem próteinið.
+    A = [a for a in lesa('2D9Q.pdb') if a[5] and a[2] in 'AB']; S = [(*a[:2], {'A': 'C', 'B': 'D'}[a[2]], *a[3:6], (a[6][0], -a[6][1], -a[6][2] + 35.156)) for a in A]; A = A + S
+    B = [a for a in A if a[2] in 'BD']; E = [a for a in A if a[2] in 'AC']; P = X(B)
+    snert = [a for a in E if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('filgrastim', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': E})
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
