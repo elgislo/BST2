@@ -58,6 +58,8 @@ export interface Lyfjagogn extends Kafli {
   heiti?: string
   /** Fyrirsögn á Áhrifunum ef lyfið verkar aðeins á einum stað. */
   stadbundid?: string
+  /** Lyfið fer ekki í blóðið. Þá sýna Áhrifin engar agnir í æðunum. */
+  ekkiBlod?: boolean
   /** Nafn á formi lyfsins ef almenna heitið á ekki við. */
   form?: Partial<Record<Form, string>>
   /** Fleiri en eitt lyf undir sama nafni. Hvert hefur þá sína ferð, skref og áhrif. */

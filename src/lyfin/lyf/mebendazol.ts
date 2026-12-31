@@ -5,7 +5,7 @@ import type { Lyfjagogn } from '../gerd'
 const LYF = '#7ad8ff'
 
 export const mebendazol: Lyfjagogn = {
-  id: 'mebendazol', n: 'Mebendazól', efni: 'Mebendazól', serheiti: ['Vermox'], flokkur: 'syking', lina: 'Njálgur og aðrir ormar í þörmum', litur: LYF, form: { virkt: 'Mebendazól', ovirkt: 'Niðurbrotsefni' },
+  id: 'mebendazol', n: 'Mebendazól', efni: 'Mebendazól', serheiti: ['Vermox'], flokkur: 'syking', lina: 'Njálgur og aðrir ormar í þörmum', litur: LYF, stadbundid: 'Lyfið verkar á ormana í þörmunum', form: { virkt: 'Mebendazól', ovirkt: 'Niðurbrotsefni' },
   ferd: [
     { ...munnur('Tafla sem er tuggin eða gleypt', 'Lyfið leysist illa upp í vatni. Mest af því verður eftir í þörmunum, þar sem ormarnir eru.', undefined), b: '462; GG 1450' },
     { id: 'tharmar', n: 'Þarmar', h: 'Verkar þar sem það er', x: 'Ormarnir búa í holi þarmanna. Lyfið þarf ekki að komast í blóðið til að ná til þeirra.', b: 'GG 1444, 1450', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

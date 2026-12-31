@@ -4,7 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 
 const LITUR = '#bcd4ff', HORN = { fra: [0.8, 0.8, 14] as [number, number, number], a: [0.4, 0, 0] as [number, number, number] }
 export const gaviscon: Lyfjagogn = {
-  id: 'gaviscon', n: 'Gaviscon', efni: 'Natríumalgínat', flokkur: 'melting', lina: 'Brjóstsviði og bakflæði', litur: LITUR, stadbundid: 'Algínatið verkar í maganum og fer ekki í blóðið',
+  id: 'gaviscon', n: 'Gaviscon', efni: 'Natríumalgínat', flokkur: 'melting', lina: 'Brjóstsviði og bakflæði', litur: LITUR, stadbundid: 'Algínatið verkar í maganum og fer ekki í blóðið', ekkiBlod: true,
   ferd: [
     { ...munnur('Mixtúra eða tuggutafla', 'Virka efnið er algínat, löng sykurkeðja úr brúnþörungum. Með því eru matarsódi og oft kalk.', ['gavvasi']) },
     { id: 'magi', n: 'Magi', h: 'Hér á lyfið að verka', x: 'Í sýrunni verður það að hlaupi á nokkrum sekúndum til mínútum. Hlaupið flýtur og getur setið í maganum í nokkra tíma.', r: ['gavyfir', 'gavvasi'], vegur: 'magi', fra: 'virkt', til: 'virkt', lif: ['magi'] },

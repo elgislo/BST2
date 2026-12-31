@@ -4,7 +4,7 @@ const LYF = '#c8a0ff'
 const AUGA: [number, number, number] = [0.2, 6.85, 0.75]
 
 export const latanoprost: Lyfjagogn = {
-  id: 'latanoprost', n: 'Latanóprost', efni: 'Latanóprost', serheiti: ['Xalatan'], flokkur: 'hud', lina: 'Gláka', litur: LYF,
+  id: 'latanoprost', n: 'Latanóprost', efni: 'Latanóprost', serheiti: ['Xalatan'], flokkur: 'hud', lina: 'Gláka', litur: LYF, stadbundid: 'Lyfið verkar í auganu',
   ferd: [
     { id: 'auga', n: 'Augað', h: 'Dropi í augað', x: 'Latanóprost er forlyf. Það kemst vel gegnum hornhimnuna, og þar breyta ensím því í virka efnið, latanóprostsýru.', b: 'GG 1780, 1787', vegur: 'nef', merki: 'Augað', fra: 'tafla', til: 'virkt', lif: [] },
     { id: 'lithimna', n: 'Brárvöðvinn', h: 'Sest á FP-viðtaka', x: 'Virka efnið berst að brárvöðvanum og frumum sem augnvökvinn rennur um. Þar eru FP-viðtakarnir sem lyfið á að virkja.', b: 'GG 1787', vegur: 'nef', merki: 'Augað', fra: 'virkt', til: 'virkt', lif: [] },

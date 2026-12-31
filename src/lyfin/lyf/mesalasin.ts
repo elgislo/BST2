@@ -5,7 +5,7 @@ import type { Lyfjagogn } from '../gerd'
 const LYF = '#ffae3a', DIGUR = ['botnristill', 'risristill', 'thverristill', 'fallristill']
 
 export const mesalasin: Lyfjagogn = {
-  id: 'mesalasin', n: 'Mesalasín', efni: 'Mesalasín (5-ASA)', serheiti: ['Asacol', 'Pentasa'], flokkur: 'melting', lina: 'Sáraristilbólga', litur: LYF,
+  id: 'mesalasin', n: 'Mesalasín', efni: 'Mesalasín (5-ASA)', serheiti: ['Asacol', 'Pentasa'], flokkur: 'melting', lina: 'Sáraristilbólga', litur: LYF, stadbundid: 'Lyfið verkar á slímhúð ristilsins',
   ferd: [
     { ...munnur('Taflan er með húð sem þolir sýru', 'Lyfið er virki helmingur súlfasalasíns, án súlfahlutans. Án húðarinnar myndi það frásogast ofarlega í þörmunum og ná aldrei niður í ristil.'), b: '462; GG 1354, 1355' },
     { id: 'tharmar', n: 'Smágirni', h: 'Húðin leysist neðst í smágirni', x: 'Ein gerð losnar þegar sýrustigið hækkar neðst í smágirninu. Önnur gerð losar lyfið jafnt og þétt alla leiðina og þá frásogast meira af því.', b: 'GG 21, 1355, 1356; RD 126', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: ['asgorn', 'dausgorn'] },

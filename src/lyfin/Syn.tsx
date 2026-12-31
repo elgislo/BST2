@@ -80,7 +80,7 @@ function heili(st: Stada): Syn {
 /** Áhrif á líffærin, eitt merki í einu. */
 function ahrif(st: Stada): Syn {
   const { l, lyf } = st, A = l.ahrif!, a = A.find((y) => y.id === st.val), t = a && (lyf ? a.med : a.an ?? { h: a.n, x: 'Hér er allt eins og það á að sér án lyfsins. Kveiktu á lyfinu til að sjá muninn.' })
-  return { horn: hornAhrifa(l.id, a?.id ?? null), sena: <Ahrifakort key={l.id} lyf={l.id} medLyfi={lyf} valid={a?.id ?? null} onVelja={st.setVal} />, blad: <>
+  return { horn: hornAhrifa(l.id, a?.id ?? null), sena: <Ahrifakort key={l.id} lyf={l.id} medLyfi={lyf} kyrrt={l.ekkiBlod} valid={a?.id ?? null} onVelja={st.setVal} />, blad: <>
     <h2>{t ? t.h : lyf ? l.stadbundid ?? 'Lyfið fer víða' : 'Líkaminn án lyfsins'}</h2><Rofi st={st} /><Mal>{t ? texti(t) : lyf ? 'Merkin sýna hvað getur breyst. Smelltu á stað til að sjá af hverju.' : 'Smelltu á stað eða kveiktu á lyfinu.'}</Mal>
     <Valkostir v={A} nu={a?.id} velja={(id) => st.setVal(id === a?.id ? null : id)} />{st.lyfjaval}<Mal className="smatt">Aukaverkanir koma ekki fram hjá öllum.</Mal></> }
 }

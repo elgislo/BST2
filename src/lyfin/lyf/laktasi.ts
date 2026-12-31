@@ -4,7 +4,7 @@ import { munnur, SMA } from '../gogn'
 const LYF = '#f4e0a0'
 
 export const laktasi: Lyfjagogn = {
-  id: 'laktasi', n: 'Laktasi', efni: 'Laktasi (beta-galaktósíðasi)', serheiti: ['Lactaid'], flokkur: 'melting', lina: 'Laktósaóþol', litur: LYF,
+  id: 'laktasi', n: 'Laktasi', efni: 'Laktasi (beta-galaktósíðasi)', serheiti: ['Lactaid'], flokkur: 'melting', lina: 'Laktósaóþol', litur: LYF, stadbundid: 'Ensímið verkar í þörmunum og fer ekki í blóðið', ekkiBlod: true,
   ferd: [
     { ...munnur('Tafla með fyrsta sopanum', 'Taflan er ensím úr örverum. Hún kemur í stað ensíms sem vantar í þarmana. Hún er tekin með mjólkinni svo ensímið hitti sykurinn.'), b: '462', r: ['laktskammt'] },
     { id: 'tharmar', n: 'Smáþarmar', h: 'Klýfur mjólkursykurinn', x: 'Venjulega klýfur laktasi á yfirborði þarmafrumanna mjólkursykur í glúkósa og galaktósa, sem fara inn í blóðið. Ensímið úr töflunni vinnur sama verk inni í þörmunum. Það fer sjálft ekki inn í blóðið.', b: 'Gu 787, 790', r: ['laktskammt'], vegur: 'tharmar', fra: 'tafla', til: 'virkt', lif: SMA },
