@@ -1201,3 +1201,7 @@ if vill('pramipexol'):
     # D3-dópamínviðtaki úr mönnum (keðja R) með pramipexóli (G6L) og Gi-próteini (A, B og C), 7CMU. Lega í himnu: OPM. scFv-mótefnið (E) er ekki sýnt.
     A = upp(lesa('opm_7cmu.pdb'))
     gera('pramipexol', [a for a in A if (a[2] == 'R' and a[5]) or a[1] == 'G6L'], lambda a: a[1] == 'G6L', fylgja=gprot(A, 'A', 'BC'))
+if vill('atomoxetin'):
+    # Noradrenalínferja (NET) úr mönnum með atómoxetíni (A1LX4), 8Z1L. OPM hefur ekki færsluna, svo legan í himnu er reiknuð með belti().
+    A = [a for a in lesa('8Z1L.cif') if a[5] or a[1] == 'A1LX4']; R0 = [a for a in A if a[5]]; Rb = belti(R0); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
+    gera('atomoxetin', A, lambda a: a[1] == 'A1LX4', hyrn=24000, fram=0.4, auka=-30)
