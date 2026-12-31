@@ -37,9 +37,9 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
   ],
   hjarta: [
     ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol', 'propranolol', 'hydroklortiazid', 'spironolakton', 'verapamil', 'klonidin']],
-    ['Hjartaöng', ['nitroglyserin', 'metoprolol', 'propranolol', 'amlodipin', 'verapamil']],
+    ['Hjartaöng', ['nitroglyserin', 'metoprolol', 'propranolol', 'amlodipin', 'verapamil', 'ivabradin']],
     ['Hjartsláttartruflanir', ['propranolol', 'verapamil', 'digoxin', 'amiodaron', 'atropin', 'flekainid']],
-    ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'sakubitril', 'metoprolol', 'empagliflozin', 'spironolakton']],
+    ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'sakubitril', 'metoprolol', 'empagliflozin', 'spironolakton', 'ivabradin']],
     ['Blóðtappar', ['magnyl', 'klopidogrel', 'tikagrelor', 'warfarin', 'apixaban', 'rivaroxaban', 'heparin', 'alteplasi']],
     ['Blæðingar', ['tranexamsyra', 'kvitamin']],
     ['Kólesteról', ['atorvastatin', 'ezetimib', 'evolokumab']],

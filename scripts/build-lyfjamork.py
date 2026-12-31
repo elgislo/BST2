@@ -1231,6 +1231,10 @@ if vill('evolokumab'):
     A = [a for a in lesa('3H42.pdb') if a[5]]; B = [a for a in A if a[2] in 'AB']; P = X(B)
     Fb = [a for a in A if a[2] in 'LH']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     gera('evolokumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
+if vill('ivabradin'):
+    # HCN4-göng (fjórar keðjur A til D) með ívabradíni (VNZ) í göngunum, 8OFI. Legan í himnu er reiknuð með belti().
+    A = [a for a in lesa('8OFI.cif') if (a[2] in 'ABCD' and a[5]) or a[1] == 'VNZ']; R0 = [a for a in A if a[5]]; Rb = belti(R0); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
+    gera('ivabradin', A, lambda a: a[1] == 'VNZ', hyrn=24000, fram=0.4, auka=0)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
