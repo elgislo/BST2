@@ -1186,3 +1186,7 @@ if vill('atropin'):
     # M1-múskarínviðtaki úr mönnum með atrópíni (A1EBT), 9UAZ. Í stað innri lykkju 3 er hannað prótein (leifar 216 til 366); það er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('9UAZ.cif') if a[2] == 'B' and (not a[5] or not 216 <= a[3] <= 366)]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
     gera('atropin', A, lambda a: not a[5], hyrn=22000, fram=0.4)
+if vill('karbamazepin'):
+    # Natríumgöng (NaV1.7) úr mönnum með karbamazepíni (N6W) undir innra hliðinu, 8S9C. Aðeins alfa-einingin. Legan í himnu er reiknuð með belti().
+    A = [a for a in lesa('8S9C.cif') if a[2] == 'A' and (a[5] or a[1] == 'N6W')]; R0 = [a for a in A if a[5]]; Rb = belti(R0); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
+    gera('karbamazepin', A, lambda a: a[1] == 'N6W', hyrn=24000, fram=0.4, auka=0)
