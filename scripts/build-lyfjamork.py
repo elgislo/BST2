@@ -1210,3 +1210,7 @@ if vill('natalizumab'):
     A = [a for a in lesa('4IRZ.pdb') if a[5]]; B = [a for a in A if a[2] == 'A']; P = X(B)
     Fb = [a for a in A if a[2] in 'LH']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     gera('natalizumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
+if vill('fentanyl'):
+    # μ-ópíóíðviðtaki úr mönnum með fentanýli (7V7) og Gi-próteini, 8EF5. Lega í himnu úr OPM. Viðtakinn sem situr á G-próteininu (keðja A) er valinn, eins og hjá morfíni.
+    A = upp(lesa('opm_8ef5.pdb')); ga = X([a for a in A if a[2] == 'A' and a[5]]); vk = min('RM', key=lambda c: np.linalg.norm(X([a for a in A if a[2] == c and a[5] and a[0] == 'CA'])[:, None] - ga[None, ::20], axis=2).min()); print('VIDTAKI', vk)
+    gera('fentanyl', [a for a in A if a[2] == vk and (a[5] or a[1] == '7V7')], lambda a: a[1] == '7V7', fylgja=gprot(A, 'A', 'BC'))
