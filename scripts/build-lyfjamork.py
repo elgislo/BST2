@@ -1190,3 +1190,7 @@ if vill('karbamazepin'):
     # Natríumgöng (NaV1.7) úr mönnum með karbamazepíni (N6W) undir innra hliðinu, 8S9C. Aðeins alfa-einingin. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('8S9C.cif') if a[2] == 'A' and (a[5] or a[1] == 'N6W')]; R0 = [a for a in A if a[5]]; Rb = belti(R0); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
     gera('karbamazepin', A, lambda a: a[1] == 'N6W', hyrn=24000, fram=0.4, auka=0)
+if vill('pregabalin'):
+    # Engin bygging er til af pregabalíni á α2δ. Sýnd er α2δ-1-einingin (keðja D) úr 8FD7 með gabapentíni (GBN) í vasanum, sem pregabalín deilir.
+    A = [a for a in lesa('8FD7.cif') if a[2] == 'D' and (a[5] or a[1] == 'GBN')]
+    gera('pregabalin', A, lambda a: a[1] == 'GBN', himna=False, hyrn=22000, fram=0.4, skali=0.8)

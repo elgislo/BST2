@@ -8,11 +8,11 @@ import { LYF, LYFIN } from './skra'
 const HILLUR: Record<Flokkur, [string, string[]][]> = {
   heili: [
     ['Þunglyndi', ['zoloft', 'escitalopram', 'fluoxetin', 'venlafaxin', 'mirtazapin', 'bupropion', 'aripiprasol', 'amitriptylin', 'ketamin']],
-    ['Kvíði', ['zoloft', 'escitalopram', 'venlafaxin', 'diazepam']],
+    ['Kvíði', ['zoloft', 'escitalopram', 'venlafaxin', 'diazepam', 'pregabalin']],
     ['ADHD', ['concerta', 'elvanse']],
     ['Geðklofi', ['quetiapin', 'aripiprasol', 'haloperidol', 'klozapin']],
     ['Geðhvörf', ['litium', 'lamotrigin', 'quetiapin', 'aripiprasol', 'valproat']],
-    ['Flog', ['lamotrigin', 'karbamazepin', 'gabapentin', 'diazepam', 'valproat', 'levetirasetam']],
+    ['Flog', ['lamotrigin', 'karbamazepin', 'gabapentin', 'pregabalin', 'diazepam', 'valproat', 'levetirasetam']],
     ['Að hætta að reykja', ['vareniklin', 'bupropion']],
     ['Svefn', ['zolpidem', 'melatonin', 'suvorexant']],
     ['Svæfing', ['propofol', 'ketamin']],
@@ -23,7 +23,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Alzheimer', ['donepezil', 'memantin']],
     ['MS', ['dimetylfumarat', 'fingolimod', 'interferonbeta', 'okrelizumab']],
   ],
-  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'parkodin']], ['Taugaverkir', ['gabapentin', 'amitriptylin', 'karbamazepin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon', 'atropin']]],
+  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'parkodin']], ['Taugaverkir', ['gabapentin', 'pregabalin', 'amitriptylin', 'karbamazepin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon', 'atropin']]],
   gigt: [
     ['Liðagigt: hefðbundin lyf', ['metotrexat', 'sulfasalasin', 'leflunomid', 'hydroxyklorokin']],
     ['Liðagigt: mótefni', ['adalimumab', 'tosilizumab', 'rituximab']],
