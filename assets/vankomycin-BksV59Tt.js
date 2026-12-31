@@ -1,1 +1,0 @@
-export{Veggur}from"./amoxicillin-CHoEb4pp.js";
