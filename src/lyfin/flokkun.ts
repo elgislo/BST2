@@ -7,7 +7,7 @@ import { LYF, LYFIN } from './skra'
 
 const HILLUR: Record<Flokkur, [string, string[]][]> = {
   heili: [
-    ['Þunglyndi', ['zoloft', 'escitalopram', 'fluoxetin', 'venlafaxin', 'mirtazapin', 'bupropion', 'aripiprasol']],
+    ['Þunglyndi', ['zoloft', 'escitalopram', 'fluoxetin', 'venlafaxin', 'mirtazapin', 'bupropion', 'aripiprasol', 'amitriptylin']],
     ['Kvíði', ['zoloft', 'escitalopram', 'venlafaxin', 'diazepam']],
     ['ADHD', ['concerta', 'elvanse']],
     ['Geðklofi', ['quetiapin', 'aripiprasol']],
@@ -15,12 +15,12 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Flog', ['lamotrigin', 'gabapentin', 'diazepam', 'valproat', 'levetirasetam']],
     ['Að hætta að reykja', ['vareniklin', 'bupropion']],
     ['Svefn', ['zolpidem']],
-    ['Mígreni', ['sumatriptan', 'propranolol']],
+    ['Mígreni', ['sumatriptan', 'propranolol', 'amitriptylin']],
     ['Parkinsonsveiki', ['levodopa']],
     ['Alzheimer', ['donepezil']],
     ['MS', ['dimetylfumarat', 'fingolimod', 'interferonbeta', 'okrelizumab']],
   ],
-  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'parkodin']], ['Taugaverkir', ['gabapentin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon']]],
+  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'parkodin']], ['Taugaverkir', ['gabapentin', 'amitriptylin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon']]],
   gigt: [
     ['Liðagigt: hefðbundin lyf', ['metotrexat', 'sulfasalasin', 'leflunomid', 'hydroxyklorokin']],
     ['Liðagigt: mótefni', ['adalimumab', 'tosilizumab', 'rituximab']],

@@ -1068,3 +1068,9 @@ def belti(A):
 if vill('levetirasetam'):
     # SV2A úr mönnum með levetírasetami (UKX), 9OKG. OPM hefur ekki SV2A, svo legan í himnu er reiknuð með belti(). 90 gráður setja lyfið á hlið svo holrúmið í miðjunni sést.
     A = upp(belti([a for a in lesa('9OKG.pdb') if a[5] or a[1] == 'UKX'])); gera('levetirasetam', A, lambda a: a[1] == 'UKX', auka=90)
+if vill('amitriptylin'):
+    # Noradrenalínferja úr mönnum með amitriptýlíni (TP0), 8Y93, opin út á við. Ein keðja af tveimur. Lega í himnu tekin af serótónínferjunni í OPM (5I71), sem er náskyld.
+    B = [a for a in upp(lesa('opm_5i71.pdb')) if a[2] == 'A']; A = lesa('8Y93.cif'); l = [a for a in A if a[1] == 'TP0']; k = X(l[:21]).mean(0)
+    vk = min(set(a[2] for a in A if a[5]), key=lambda c: np.linalg.norm(X([a for a in A if a[2] == c and a[5]]) - k, axis=1).min()); print('keðja', vk, sorted({(a[2], a[3]) for a in l}))
+    A = [a for a in A if (a[2] == vk and a[5]) or (a[1] == 'TP0' and np.linalg.norm(np.array(a[6]) - k) < 12)]
+    gera('amitriptylin', leggja(A, B), lambda a: a[1] == 'TP0', hyrn=24000, fram=0.4)
