@@ -1,1 +1,0 @@
-export{Veggur}from"./amoxicillin-D0KMF_1L.js";
