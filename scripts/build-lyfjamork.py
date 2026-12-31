@@ -1266,6 +1266,9 @@ if vill('oktreotid'):
 if vill('progesteron'):
     # Bindihluti prógesterónviðtakans úr mönnum með prógesteróni (STR), 1A28, keðja A.
     A = [a for a in lesa('1A28.pdb') if a[2] == 'A' and (a[5] or a[1] == 'STR')]; gera('progesteron', A, lambda a: a[1] == 'STR', himna=False, skali=1.5, fram=0.4, auka=-40)
+if vill('fludrokortison'):
+    # Bindihluti aldósterónviðtakans úr mönnum með aldósteróni (AS4), 2AA2, keðja A. Ekki flúdrókortisón sjálft.
+    A = [a for a in lesa('2AA2.pdb') if a[2] == 'A' and (a[5] or a[1] == 'AS4')]; gera('fludrokortison', A, lambda a: a[1] == 'AS4', himna=False, skali=1.5, fram=0.4, auka=-40)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
