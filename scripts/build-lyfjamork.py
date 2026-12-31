@@ -1136,6 +1136,9 @@ if vill('trimetoprim'):
 if vill('nitrofurantoin'):
     # NfsA, nítróredúktasi úr E. coli, með nítrófúrantóíni (U6Z) og FMN, 7NB9. Ensímið virkjar lyfið. FMN er sýnt sem fylgihlutur.
     A = [a for a in lesa('7NB9.pdb') if a[2] == 'A']; gera('nitrofurantoin', [a for a in A if a[5] or a[1] == 'U6Z'], lambda a: a[1] == 'U6Z', himna=False, hyrn=18000, fram=0.4, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'FMN']})
+if vill('baklofen'):
+    # Utanfrumuhluti GABA-B-viðtakans úr mönnum (4MS4): GB1 (A) með baklófeni (2C0) og GB2 (B). Himnuhlutinn er ekki í byggingunni.
+    A = [a for a in lesa('4MS4.pdb') if a[2] in 'AB' and (a[5] or a[1] == '2C0')]; gera('baklofen', A, lambda a: a[1] == '2C0', himna=False, hyrn=24000, fram=0.4)
 if vill('hydrokortison'):
     # Hormónabindihluti sykursteraviðtakans úr mönnum með kortisóli (4P6X). Hýdrókortisón er sama efni og kortisól.
     A = [a for a in lesa('4P6X.pdb') if a[2] == 'A' and (a[5] or a[1] == 'HCY')]; gera('hydrokortison', A, lambda a: a[1] == 'HCY', himna=False, skali=1.5, fram=0.4)

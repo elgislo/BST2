@@ -276,4 +276,5 @@ export default [
   w('Serínprótesi', 'serínprótesi, serínprótesa, serínprótesanum, serínprótesans', 'Ensím sem klippir prótein í sundur og notar serín í hvarfstöðinni til þess.', 'Al 145; GG 1264'),
   w('CD26', 'CD26', 'Annað heiti á DPP-4. Það situr á yfirborði T-eitilfrumna og tekur þátt í að ræsa þær.', 'GG 1264', ['sitcd26']),
   w('SDF-1', 'SDF-1, CXCL12', 'Boðefni sem kallar stofnfrumur og hvít blóðkorn á staðinn. DPP-4 klippir það líka, ekki bara inkretínin.', undefined, ['sitsdf', 'sitdpp']),
+  w('Síspenna', 'síspenna, síspennu, síspennan, síspennuna, síspennunni', 'Vöðvar eru stífir og fá krampa því hreyfitaugar í mænunni fá ekki lengur hömlun að ofan, til dæmis í MS eða eftir mænuskaða.', 'RD 591; GG 625'),
 ]
