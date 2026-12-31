@@ -1089,3 +1089,12 @@ if vill('melatonin'):
 if vill('suvorexant'):
     # Orexínviðtakinn OX2 úr mönnum með súvórexanti (SUV), 4S0V. Lega í himnu úr OPM.
     A = [a for a in upp(lesa('opm_4s0v.pdb')) if a[5] or a[1] == 'SUV']; gera('suvorexant', A, lambda a: a[1] == 'SUV', hyrn=24000, fram=0.4)
+if vill('erenumab'):
+    # CGRP-viðtakinn úr mönnum, CLR (R) og RAMP1 (E), í himnu úr OPM (6E3Y). CGRP og G-prótein tekin frá. Fab-armur erenúmabs (6UMG) lagður á viðtakann eftir utanfrumuhluta CLR (C) og RAMP1 (R).
+    B = [a for a in upp(lesa('opm_6e3y.pdb')) if a[5] and a[2] in 'RE']; F = [a for a in lesa('6UMG.pdb') if a[5] and a[2] in 'CRHL']
+    ca = lambda A: {(a[2], int(a[3])): np.array(a[6]) for a in A if a[0] == 'CA'}; p, q = ca(F), ca(B); n = ok = [k for k in p if k[0] in 'CR' and ({'C': 'R', 'R': 'E'}[k[0]], k[1]) in q]
+    for _ in range(6): R, t = kabsch(np.array([p[k] for k in ok]), np.array([q[({'C': 'R', 'R': 'E'}[k[0]], k[1])] for k in ok])); e = {k: np.linalg.norm(p[k] @ R + t - q[({'C': 'R', 'R': 'E'}[k[0]], k[1])]) for k in n}; ok = [k for k in n if e[k] < 3]
+    print('OFAN', len(ok), 'af', len(n), round(float(np.mean([e[k] for k in ok])), 2))
+    Fb = [a for a in F if a[2] in 'HL']; Fb = med(Fb, X(Fb) @ R + t); P = X(B)
+    snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('erenumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], hyrn=24000, fram=3, auka=90, fylgja={'fab': Fb})

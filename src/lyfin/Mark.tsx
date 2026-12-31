@@ -18,6 +18,8 @@ export interface MarkStill {
   uti?: string; inni?: string
   /** Hæð myndarinnar á sviðinu, miðja ganganna og hve stór hluti kemst framhjá lyfinu. */
   y?: number; gangur?: number; leki?: number
+  /** Lárétt staða myndarinnar ef hún er ósamhverf, til dæmis mótefni á hlið viðtakans. */
+  x?: number
   /** G-próteinið dregur úr boðefninu inni í frumunni í stað þess að auka það. */
   deyfir?: boolean
   /** Kjarnaviðtakinn er bundinn fylgipróteinum og sest ekki á DNA fyrr en hormónið kemur. */
@@ -30,6 +32,8 @@ export interface MarkStill {
   utur?: boolean
   /** Litur kolefnis í lyfinu ef sá venjulegi er of líkur öðru á myndinni. */
   kol?: string
+  /** Litur mótefnisins. Þegar líkanið hefur Fab-arm (fab) er hann teiknaður í stað sameindar. */
+  mot?: string
 }
 const SAMEINDIR = import.meta.glob<{ default: { lyf: Sameind; vasi: P3; kassi: [P3, P3] } }>('../data/mork/*.json', { eager: true })
 const lerp = THREE.MathUtils.lerp
@@ -37,16 +41,16 @@ const lerp = THREE.MathUtils.lerp
 /** Próteinið skorið í tvennt við vasann þar sem lyfið sest. */
 export function Mark({ m, lyf }: { m: MarkStill; lyf: boolean }) {
   const g = useNet(`mark-${m.skra}`), D = SAMEINDIR[`../data/mork/${m.skra}.json`].default, [a, b, c] = m.litir, V = D.vasi
-  const e = useVef({ a, b, tid: 2.4, hryf: 0.03 }), T = useTimi(lyf), L = useMjukt(lyf ? 1 : 0, 2), s = useRef<THREE.Group>(null), w = useRef<THREE.Group>(null)
+  const e = useVef({ a, b, tid: 2.4, hryf: 0.03 }), fe = useVef({ a: m.mot ?? '#58c8d8', b: '#1c4a58', tid: 3, hryf: 0.02 }), T = useTimi(lyf), L = useMjukt(lyf ? 1 : 0, 2), s = useRef<THREE.Group>(null), w = useRef<THREE.Group>(null)
   const kr = useMemo(() => new THREE.CatmullRomCurve3(([[0, 3.4, 1.6], [0.5, 1.7, 1.1], [0, 0, 0]] as P3[]).map((p) => new THREE.Vector3(...p))), [])
   useFrame(({ clock }) => {
     const u = lyf ? mjuk(0, 1.9, T.current) : 1 - mjuk(0, 1.4, T.current), o = s.current
     if (o) { o.visible = u > 0.02; kr.getPoint(u, o.position); o.scale.setScalar(Math.min(1, u * 5)) }
     if (w.current) w.current.rotation.z = (1 - L.current) * 0.022 * Math.sin(clock.elapsedTime * 1.5)
   })
-  return <group position={[0.8, m.y ?? 0, 0]} scale={m.skali}>
+  return <group position={[m.x ?? 0.8, m.y ?? 0, 0]} scale={m.skali}>
     {m.teg !== 'nemi' && <group ref={w}><mesh geometry={g.mark} material={e} raycast={() => null} /><mesh geometry={g.mark_flotur} raycast={() => null}><Flotur c={c} /></mesh></group>}
-    <group ref={s}>{m.teg === 'asetyl' ? <Asetyl m={D.lyf} T={T} lyf={lyf} /> : <Lyfjasameind m={D.lyf} r={0.075} kol={m.kol} />}</group>
+    <group ref={s}>{m.teg === 'asetyl' ? <Asetyl m={D.lyf} T={T} lyf={lyf} /> : g.fab ? <mesh geometry={g.fab} material={fe} raycast={() => null} /> : <Lyfjasameind m={D.lyf} r={0.075} kol={m.kol} />}</group>
     {m.himna && <Himna r={5.4 / m.skali} gat={m.himna} h={0.9} />}
     {m.teg === 'asetyl' && g.heme && <mesh geometry={g.heme} raycast={() => null}><meshPhysicalMaterial color="#e2483a" roughness={0.35} clearcoat={0.6} emissive="#e2483a" emissiveIntensity={0.2} /></mesh>}
     {(m.teg === 'ensim' || m.teg === 'asetyl') && <Hvarf m={m} V={V} L={L} />}
