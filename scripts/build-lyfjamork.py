@@ -1080,3 +1080,6 @@ if vill('haloperidol'):
 if vill('klozapin'):
     # Histamínviðtakinn H4 úr mönnum með klózapíni (VBU), 8JXV. Eina opna byggingin með lyfinu. G-próteininu er sleppt. OPM hefur hana ekki, svo legan er reiknuð með belti().
     A = upp(belti([a for a in lesa('8JXV.cif') if a[2] == 'R' and (a[5] or a[1] == 'VBU')], nut=True)); gera('klozapin', A, lambda a: a[1] == 'VBU', hyrn=24000, fram=0.4)
+if vill('memantin'):
+    # NMDA-viðtaki úr mönnum (GluN1a og GluN2B) með memantíni (377) í gangi gangsins, 7SAD. Aðeins hlutinn í himnunni og rétt ofan hennar (undir 30 Å) er hafður, svo gangurinn sjáist. Lega í himnu úr OPM.
+    A = [a for a in upp(lesa('opm_7sad.pdb')) if (a[5] and a[6][1] < 30) or a[1] == '377']; gera('memantin', A, lambda a: a[1] == '377', hyrn=32000, fram=0, auka=90)
