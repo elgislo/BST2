@@ -1052,8 +1052,8 @@ if vill('glimepirid'):
 if vill('pioglitazon'):
     # Bindihluti PPARγ úr mönnum með píóglítazóni (P1B), 2XKW. Keðja B af tveimur í kristallinum, með einni sameind lyfsins.
     A = [a for a in lesa('2XKW.pdb') if a[2] == 'B' and (a[5] or a[1] == 'P1B')]; gera('pioglitazon', A, lambda a: a[1] == 'P1B', himna=False, skali=1.5, auka=80)
-def belti(A):
-    """Lega í himnu fyrir prótein sem OPM hefur ekki: ásinn sem setur flestar vatnsfælnar amínósýrur í 30 Å belti. N-endinn fer í umfrymið (neikvætt z eins og í OPM)."""
+def belti(A, nut=False):
+    """Lega í himnu fyrir prótein sem OPM hefur ekki: ásinn sem setur flestar vatnsfælnar amínósýrur í 30 Å belti. N-endinn fer í umfrymið (neikvætt z eins og í OPM), eða út ef nut (G-próteinviðtakar)."""
     H = dict(ALA=.31, ILE=1.8, LEU=1.7, MET=1.2, PHE=1.8, VAL=1.5, TRP=.9, CYS=.6, PRO=-.7, THR=-.2, SER=-.6, HIS=-1.5, GLU=-2.5, GLN=-1.8, ASP=-2.6, ASN=-1.8, LYS=-2.8, ARG=-3.0)
     c = [a for a in A if a[0] == 'CA' and a[5]]; P = X(c); h = np.array([H.get(a[1], 0) for a in c]); m = P.mean(0); P = P - m; b = None
     for th in np.linspace(0, math.pi / 2, 46):
@@ -1063,7 +1063,7 @@ def belti(A):
                 s = h[np.abs(z - k) < 15].sum()
                 if b is None or s > b[0]: b = (s, n, k)
     _, n, k = b
-    if (P @ n - k)[int(np.argmin([a[3] for a in c]))] > 0: n, k = -n, -k
+    if ((P @ n - k)[int(np.argmin([a[3] for a in c]))] > 0) != nut: n, k = -n, -k
     e = snid(np.cross(n, [1, 0, 0])); R = np.stack([e, np.cross(n, e), n]); return med(A, (X(A) - m - k * n) @ R.T)
 if vill('levetirasetam'):
     # SV2A úr mönnum með levetírasetami (UKX), 9OKG. OPM hefur ekki SV2A, svo legan í himnu er reiknuð með belti(). 90 gráður setja lyfið á hlið svo holrúmið í miðjunni sést.
@@ -1077,3 +1077,6 @@ if vill('amitriptylin'):
 if vill('haloperidol'):
     # D2-viðtaki úr mönnum með halóperídóli (GMJ), 6LUQ. Lega í himnu úr OPM.
     A = [a for a in upp(lesa('opm_6luq.pdb')) if a[5] or a[1] == 'GMJ']; gera('haloperidol', A, lambda a: a[1] == 'GMJ', hyrn=24000, fram=0.4, auka=0)
+if vill('klozapin'):
+    # Histamínviðtakinn H4 úr mönnum með klózapíni (VBU), 8JXV. Eina opna byggingin með lyfinu. G-próteininu er sleppt. OPM hefur hana ekki, svo legan er reiknuð með belti().
+    A = upp(belti([a for a in lesa('8JXV.cif') if a[2] == 'R' and (a[5] or a[1] == 'VBU')], nut=True)); gera('klozapin', A, lambda a: a[1] == 'VBU', hyrn=24000, fram=0.4)
