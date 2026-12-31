@@ -67,7 +67,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Barksterar', ['prednisolon']],
     ['Karlhormón', ['finasterid', 'testosteron']],
   ],
-  thvag: [['Stækkaður blöðruhálskirtill', ['tamsulosin', 'finasterid']], ['Ofvirk þvagblaðra', ['solifenacin']], ['Næturvæta', ['desmopressin']]],
+  thvag: [['Stækkaður blöðruhálskirtill', ['tamsulosin', 'finasterid']], ['Ofvirk þvagblaðra', ['solifenacin', 'mirabegron']], ['Næturvæta', ['desmopressin']]],
   ondun: [['Astmi', ['salbutamol', 'formoterol', 'budesonid', 'montelukast', 'tiotropium', 'omalizumab', 'dupilumab', 'teofyllin']], ['Langvinn lungnateppa', ['tiotropium', 'formoterol', 'budesonid', 'salbutamol', 'teofyllin', 'asetylsystein']], ['Ofnæmi', ['loratadin', 'cetirizin', 'adrenalin', 'prednisolon', 'montelukast', 'omalizumab']], ['Kvef', ['guaifenesin', 'xylometazolin', 'nyquil']]],
   syking: [['Bakteríur', ['amoxicillin', 'penisillin', 'cefalexin', 'doxycyklin', 'azitromycin', 'ciprofloxacin', 'trimetoprim', 'nitrofurantoin', 'gentamicin', 'vankomycin', 'metronidazol', 'linezolid', 'berklalyf']], ['Veirur', ['aciclovir', 'oseltamivir', 'dolutegravir', 'tenofovir', 'sofosbuvir', 'nirmatrelvir']], ['Sveppir og sníkjudýr', ['flukonazol', 'amfoterisin', 'terbinafin', 'ivermektin', 'mebendazol', 'artemeter']]],
   hud: [['Exem', ['hydrokortison', 'dupilumab']], ['Þrymlabólur', ['isotretinoin', 'tretinoin', 'bensoylperoxid', 'doxycyklin']], ['Skalli', ['finasterid']], ['Gláka í auga', ['latanoprost']]],

@@ -1207,6 +1207,10 @@ if vill('atropin'):
     # M1-múskarínviðtaki úr mönnum með atrópíni (A1EBT), 9UAZ. Í stað innri lykkju 3 er hannað prótein (leifar 216 til 366); það er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('9UAZ.cif') if a[2] == 'B' and (not a[5] or not 216 <= a[3] <= 366)]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
     gera('atropin', A, lambda a: not a[5], hyrn=22000, fram=0.4)
+if vill('mirabegron'):
+    # Beta-3-viðtaki úr hundi (R) með mírabegróni (H6U) og Gs-próteini (A, B og G), 7DH5. Nanóbody (N) er ekki sýnt. Legan í himnu er reiknuð með belti().
+    A = lesa('7DH5.pdb'); R0 = [a for a in A if a[2] == 'R' and a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
+    gera('mirabegron', [a for a in A if (a[2] == 'R' and a[5]) or a[1] == 'H6U'], lambda a: a[1] == 'H6U', fylgja=gprot(A, 'A', 'BG'))
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
