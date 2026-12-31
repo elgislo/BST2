@@ -1301,6 +1301,9 @@ if vill('minoxidil'):
     # SUR2B, stýrihluti kalíumganga (K-ATP) í sléttum vöðvum æða, úr mönnum, með P1075 (ESV), opnara skyldum pínasidíli, 7VLS. Ekki mínoxídíl: bygging með mínoxídílsúlfati er ekki til. Lega í himnu úr OPM.
     A = upp([a for a in lesa('opm_7vls.pdb') if a[5] or a[1] == 'ESV'])
     gera('minoxidil', A, lambda a: a[1] == 'ESV', hyrn=30000, fram=0.4, auka=-90, skali=0.7)
+if vill('kaffin'):
+    # A2A-adenósínviðtaki úr mönnum (stöðgaður) með kaffíni (CFF), 5MZP. Lega í himnu úr OPM.
+    gera('kaffin', [a for a in upp(lesa('opm_5mzp.pdb')) if a[5] or a[1] == 'CFF'], lambda a: a[1] == 'CFF', hyrn=22000, fram=0.4)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
