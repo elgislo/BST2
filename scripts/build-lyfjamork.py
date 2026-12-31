@@ -1130,3 +1130,6 @@ if vill('oxytosin'):
 if vill('desmopressin'):
     # V2-vasópressínviðtaki úr mönnum með vasópressíni (keðja C, peptíð) og Gs-próteini, 7DW9. Engin bygging er til með desmópressíni, sem er breytt vasópressín. Lega í himnu úr OPM.
     A = upp(lesa('opm_7dw9.pdb')); gera('desmopressin', [a for a in A if a[2] in 'RC' and a[5]], lambda a: a[2] == 'C', fylgja=gprot(A, 'A', 'BY'))
+if vill('trimetoprim'):
+    # Díhýdrófólatredúktasi úr E. coli með trímetóprími (TOP) og NADPH, keðja A úr 7MYM. NADPH er sýnt sem fylgihlutur.
+    A = [a for a in lesa('7MYM.pdb') if a[2] == 'A']; gera('trimetoprim', [a for a in A if a[5] or a[1] == 'TOP'], lambda a: a[1] == 'TOP', himna=False, hyrn=16000, fram=0.4, skali=1.35, fylgja={'heme': [a for a in A if a[1] == 'NAP']})
