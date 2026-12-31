@@ -1211,6 +1211,10 @@ if vill('mirabegron'):
     # Beta-3-viðtaki úr hundi (R) með mírabegróni (H6U) og Gs-próteini (A, B og G), 7DH5. Nanóbody (N) er ekki sýnt. Legan í himnu er reiknuð með belti().
     A = lesa('7DH5.pdb'); R0 = [a for a in A if a[2] == 'R' and a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
     gera('mirabegron', [a for a in A if (a[2] == 'R' and a[5]) or a[1] == 'H6U'], lambda a: a[1] == 'H6U', fylgja=gprot(A, 'A', 'BG'))
+if vill('timolol'):
+    # Beta2-viðtaki úr mönnum með tímólóli (TIM), 3D4S. T4-lýsósím (1002 til 1161) er tekið burt. Lega í himnu eftir 7DHI í OPM, eins og própranólól.
+    B = [a for a in upp(lesa('opm_7dhi.pdb')) if a[2] == 'R' and a[5]]; A = [a for a in lesa('3D4S.pdb') if (a[2] == 'A' and a[5] and int(a[3]) < 1000) or a[1] == 'TIM']
+    gera('timolol', leggja(A, B), lambda a: a[1] == 'TIM', hyrn=22000, auka=-80)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
