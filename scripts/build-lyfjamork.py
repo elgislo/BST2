@@ -1161,3 +1161,7 @@ if vill('erytropoietin'):
     A = [a for a in lesa('1EER.pdb') if a[5]]; B = [a for a in A if a[2] in 'BC']; E = [a for a in A if a[2] == 'A']; P = X(B)
     snert = [a for a in E if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     gera('erytropoietin', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': E})
+if vill('ciklosporin'):
+    # Kalsíneurín úr mönnum (A og B) með cýklófílíni A (C) og cíklósporíni (D, hringpeptíð með breyttum amínósýrum), 1M63. Cíklósporín er lyfið, cýklófílínið er sýnt sem hluti próteinsins.
+    A = [a for a in lesa('1M63.pdb') if a[2] in 'ABCD' and a[1] not in ('HOH',)]; er = lambda a: a[2] == 'D'
+    gera('ciklosporin', [a for a in A if a[5] or er(a) or a[1] in ('ZN', 'FE')], er, himna=False, hyrn=24000, fram=0.4, skali=0.7)
