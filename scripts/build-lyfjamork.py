@@ -1254,3 +1254,6 @@ if vill('infliximab'):
     A = [a for a in lesa('4G3Y.pdb') if a[5]]; B = [a for a in A if a[2] == 'C']; P = X(B)
     Fb = [a for a in A if a[2] in 'LH']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     gera('infliximab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
+if vill('tretinoin'):
+    # Bindihluti RAR-gamma úr mönnum með all-trans retínósýru, sem er tretínóín (REA), 2LBD.
+    A = [a for a in lesa('2LBD.cif') if a[1] != 'HOH']; gera('tretinoin', A, lambda a: a[1] == 'REA', himna=False, skali=1.5, fram=0.4, auka=-40)
