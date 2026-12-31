@@ -1178,3 +1178,7 @@ if vill('bortesomib'):
     A = [a for a in lesa('5LF3.cif') if a[1] not in ('HOH', 'MG', 'CL', 'K', 'NA')]; er = lambda a: a[1] == 'BO2' and a[2] == 'K'; m = X([a for a in A if er(a)]).mean(0)
     print('BO2', len([a for a in A if er(a)]))
     gera('bortesomib', [a for a in A if er(a) or (a[5] and np.linalg.norm(np.array(a[6]) - m) < 30)], er, himna=False, hyrn=24000, fram=0.4, skali=0.75)
+if vill('lenalidomid'):
+    # Cereblon úr mönnum (keðja B) með lenalídómíði (LVY) og CK1-alfa (keðja C) sem lyfið dregur að, 5FQD. DDB1 (keðja A) er ekki sýnt. CK1-alfa er sýnt sem hluti próteinsins.
+    A = [a for a in lesa('5FQD.pdb') if a[2] in 'BC' and a[1] not in ('HOH',)]; er = lambda a: a[1] == 'LVY'
+    gera('lenalidomid', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=22000, fram=0.4, skali=0.85)

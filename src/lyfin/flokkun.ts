@@ -65,7 +65,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
   ondun: [['Astmi', ['salbutamol', 'budesonid', 'montelukast', 'tiotropium', 'omalizumab', 'teofyllin']], ['Langvinn lungnateppa', ['tiotropium', 'budesonid', 'salbutamol', 'teofyllin']], ['Ofnæmi', ['loratadin', 'cetirizin', 'adrenalin', 'prednisolon', 'montelukast', 'omalizumab']], ['Kvef', ['guaifenesin', 'xylometazolin', 'nyquil']]],
   syking: [['Bakteríur', ['amoxicillin', 'doxycyklin', 'azitromycin', 'ciprofloxacin', 'trimetoprim', 'nitrofurantoin', 'gentamicin', 'berklalyf']], ['Veirur', ['aciclovir', 'oseltamivir', 'dolutegravir', 'tenofovir', 'sofosbuvir', 'nirmatrelvir']], ['Sveppir og sníkjudýr', ['flukonazol', 'ivermektin', 'artemeter']]],
   hud: [['Þrymlabólur', ['isotretinoin', 'doxycyklin']], ['Skalli', ['finasterid']], ['Gláka í auga', ['latanoprost']]],
-  krabbi: [['Hormónalyf', ['tamoxifen']], ['Markviss lyf', ['imatinib']], ['Frumudrepandi lyf', ['krabbalyf']], ['Mótefni', ['rituximab', 'trastuzumab', 'pembrolizumab', 'bevacizumab']], ['Mergæxli', ['bortesomib']]],
+  krabbi: [['Hormónalyf', ['tamoxifen']], ['Markviss lyf', ['imatinib']], ['Frumudrepandi lyf', ['krabbalyf']], ['Mótefni', ['rituximab', 'trastuzumab', 'pembrolizumab', 'bevacizumab']], ['Mergæxli', ['bortesomib', 'lenalidomid']]],
 }
 
 export interface Hilla { n: string; lyf: Lyfjagogn[] }
