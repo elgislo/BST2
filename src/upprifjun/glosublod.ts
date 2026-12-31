@@ -264,7 +264,7 @@ export const NAMSGLOSUR: Glosublad[] = [
   ], ru: p('Gu 778, 782', 'Forefni sem endar á **-ógen** er óvirkt geymsluform (t.d. **pepsínógen** og **trypsínógen**) sem verndar kirtilinn sjálfan.') },
   { k: 'nyrun', kj: 'Nýrun sía mikinn vökva úr blóðinu og sækja svo næstum allt aftur.', p: [
     p('Gu 310', 'Fyrst er **síað** í hnoðranum. Í píplunum er það nýtilega **sogað upp** aftur og sumu er **seytt** út í viðbót.'),
-    p('Gu 319, 329', 'Um **180 lítrar** síast á dag en aðeins um **1,5** verða að þvagi.'),
+    p('510; Gu 319, 329', 'Um **150 lítrar** hjá konum og **180** hjá körlum síast á dag en aðeins um **1,5** verða að þvagi.'),
     p('Gu 314', 'Nettóþrýstingurinn sem síar er bara um **10 mmHg**. Þess vegna er síunin viðkvæm.'),
     p('Gu 326, 329', '**Nærpíplan** tekur mest til baka, þar á meðal allan **glúkósa** þegar blóðsykur er eðlilegur.'),
     p('Gu 337, 339', '**ADH** fjölgar vatnsgöngum. **Aldósterón** heldur í natríum og losar kalíum.'),

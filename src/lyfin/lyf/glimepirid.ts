@@ -10,7 +10,7 @@ export const glimepirid: Lyfjagogn = {
     munnur('Ein tafla á dag', 'Glímepíríð er súlfónýlúrealyf af annarri kynslóð. Það er tekið einu sinni á dag.', undefined),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst inn', x: 'Nánast allt lyfið frásogast. Það nær hámarki í blóði eftir 2 til 3 tíma. Matur og mjög hár blóðsykur geta tafið upptökuna.', b: 'GG 1256, 1936; RD 417', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
     hjarta(' Meira en 99,5% af lyfinu hanga á albúmíni í blóðinu.'),
-    { id: 'lifur', n: 'Lifur', h: 'Lifrin brýtur það niður', x: 'Lifrin breytir lyfinu í efni sem nýrun skila út. Magnið í blóði helmingast á um 3,4 tímum, en áhrifin á blóðsykurinn vara í 12 til 24 tíma.', b: 'GG 1256, 1936', vegur: 'lifur', fra: 'virkt', til: 'ovirkt', hlut: 0.6, lif: ['lifur'] },
+    { id: 'lifur', n: 'Lifur', h: 'Lifrin brýtur það niður', x: 'Lifrin breytir lyfinu í efni sem nýrun skila út. Magnið í blóði helmingast á um 7 til 9 tímum, en áhrifin á blóðsykurinn vara í 12 til 24 tíma.', b: 'GG 1256', r: ['glimkin25'], vegur: 'lifur', fra: 'virkt', til: 'ovirkt', hlut: 0.6, lif: ['lifur'] },
     { id: 'nyru', n: 'Út aftur', h: 'Nýrun skila niðurbrotsefnunum', x: 'Ef nýrun starfa illa safnast efnin fyrir og blóðsykurinn getur fallið of mikið. Það á helst við um eldra fólk.', b: 'GG 1256; RD 417', vegur: 'nyru', fra: 'ovirkt', til: 'ovirkt', lif: THVAG },
   ],
   skref: [

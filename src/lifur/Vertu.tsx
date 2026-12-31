@@ -165,11 +165,11 @@ const SPOLA = { a: false }
 /* ---------- Birgðaskápurinn ---------- */
 type Krukka = 'a' | 'd' | 'b12' | 'jarn' | 'k'
 /** x og b: venjulega. tom: þegar krukkan er tóm (h fyrirsögn). af: af hverju birgðirnar klárast. */
-const KRUKKUR: Record<Krukka, { n: string; s: string; c: string; p: P3; man: number; x: string; b: string; tom: { h: string; x: string; b: string }; af: { x: string; b: string } }> = {
-  d: { n: 'D-vítamín', s: 'D', c: '#ffd84a', p: [-3.6, 0, 0], man: 3.5, x: 'Líkaminn þarf D-vítamín til að taka upp kalk úr mat. Húðin býr það til í sólarljósi og lifrin geymir það. Birgðirnar duga í 3 til 4 mánuði.', b: 'Gu 840, 855, 960',
+const KRUKKUR: Record<Krukka, { n: string; s: string; c: string; p: P3; man: number; x: string; b: string; r?: string[]; tom: { h: string; x: string; b: string }; af: { x: string; b: string } }> = {
+  d: { n: 'D-vítamín', s: 'D', c: '#ffd84a', p: [-3.6, 0, 0], man: 3.5, x: 'Líkaminn þarf D-vítamín til að taka upp kalk úr mat. Húðin býr það til í sólarljósi og lifrin geymir það. Birgðirnar duga í 3 til 4 mánuði.', b: 'Gu 840, 855, 960', r: ['datta17'],
     tom: { h: 'Beinin verða mjúk og veik', x: 'Nú kemst of lítið kalk úr matnum. Líkaminn heldur kalkinu í blóðinu uppi með því að taka það úr beinunum. Börn geta fengið beinkröm og fullorðnir beinmeyru.', b: 'Gu 967, 968, 969; Ro 299' },
     af: { x: 'Birgðir frá sumrinu endast fram á vetur. Beinkröm kemur því helst fram á vorin hjá börnum sem eru lítið úti.', b: 'Gu 968' } },
-  a: { n: 'A-vítamín', s: 'A', c: '#ff9a3c', p: [-1.8, 0, 0.35], man: 10, x: 'Augað þarf A-vítamín til að sjá í litlu ljósi og þekjuvefur til að vaxa eðlilega. Mest er geymt af þessu vítamíni og það er í Ito-frumunum. Birgðirnar geta dugað í allt að 10 mánuði.', b: 'Gu 840, 853; Go 327',
+  a: { n: 'A-vítamín', s: 'A', c: '#ff9a3c', p: [-1.8, 0, 0.35], man: 10, x: 'Augað þarf A-vítamín til að sjá í litlu ljósi og þekjuvefur til að vaxa eðlilega. Mest er geymt af þessu vítamíni og það er í Ito-frumunum. Birgðirnar endast mjög misjafnlega. Þær voru reiknaðar um 9 mánuðir hjá hópi í Kína en tæp 3 ár hjá hópi í Bandaríkjunum.', b: 'Gu 840, 853; Go 327', r: ['green19'],
     tom: { h: 'Augað hættir að sjá í rökkri', x: 'Sjónhimnan getur ekki búið til nóg af ljósnæma efninu. Það kallast náttblinda. Húðin verður hreistruð, sýkingar verða algengari og hornhimnan getur orðið ógegnsæ.', b: 'Gu 612, 853' },
     af: { x: 'Af því að lifrin geymir svona mikið þarf fæðan að vera snauð af A-vítamíni mánuðum saman áður en náttblinda kemur fram.', b: 'Gu 612' } },
   b12: { n: 'B12-vítamín', s: 'B12', c: '#ff5a78', p: [0, 0, 0.5], man: 36, x: 'Beinmergurinn þarf B12 til að rauð blóðkorn þroskist. Birgðirnar duga í að minnsta kosti ár og oft í nokkur ár. Þess vegna kemur skortur seint í ljós.', b: 'Gu 417, 840',
@@ -203,10 +203,10 @@ export default function Vertu({ ramma }: { ramma: Rammi }) {
   const [syn, setSyn] = useState<Syn>(() => undirslod(['leikur', 'voruhus', 'skapur'] as const, 'leikur')), [spola, setSpola] = useState(false), [man, setMan] = useState(0), [k, setK] = useState(true), [blaeding, setBlaeding] = useState(false), [valin, setValin] = useState<Krukka>('d'), q = KRUKKUR[valin]
   const eftirman = q.man ? Math.max(0, 1 - man / q.man) : 0
   // Krukkan er tóm: sleðinn hefur gengið á birgðirnar, járnið er lánað út eða K-vítamínið er tekið burt.
-  const tom = q.man ? eftirman === 0 : valin === 'jarn' ? blaeding : valin === 'k' ? !k : false, t = tom ? q.tom : { h: q.n, x: q.x, b: q.b }
+  const tom = q.man ? eftirman === 0 : valin === 'jarn' ? blaeding : valin === 'k' ? !k : false, t = tom ? { ...q.tom, r: undefined } : { h: q.n, x: q.x, b: q.b, r: q.r }
   const blad = <><Takkar merki="Sýn" kostir={[['leikur', 'Leikurinn'], ['voruhus', 'Vöruhúsið'], ['skapur', 'Birgðaskápurinn']]} gildi={syn} velja={setSyn} />
     {syn === 'leikur' ? <Leikur /> : syn === 'voruhus' ? <Voruhus spola={spola} setSpola={setSpola} /> : <>
-      <h2>{t.h}</h2><Mal>{t.x} <H b={t.b} /></Mal>
+      <h2>{t.h}</h2><Mal>{t.x} <H b={t.b} r={t.r} /></Mal>
       {q.man > 0 && <><Sledi n="Mánuðir án nýrra birgða" gildi={String(man)} v={man} set={setMan} max={36} step={1} /><Mal className="smatt">{tom ? 'Krukkan er tóm.' : `Um ${Math.round(eftirman * 100)}% eftir ef birgðirnar minnka jafnt og þétt. Dragðu sleðann til að sjá hvað gerist þegar krukkan tæmist.`}</Mal></>}
       {valin === 'jarn' && <div className="takkar"><button type="button" className="adal" onClick={() => setBlaeding(!blaeding)}>{blaeding ? 'Borða járnríkan mat' : 'Hvað ef járn vantar í blóðið?'}</button></div>}
       {valin === 'k' && <div className="takkar"><button type="button" className="adal" onClick={() => setK(!k)}>{k ? 'Hvað ef K-vítamín vantar?' : 'Gefa K-vítamín'}</button></div>}

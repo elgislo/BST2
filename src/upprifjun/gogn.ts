@@ -64,7 +64,7 @@ export const TOLUR: Tala[] = [
   T('Lifur', 'gallbladra', 'Hve oft fer gallsaltsameind að meðaltali hringinn milli lifrar og þarma?', 17, 'Um 17 sinnum', 'sinnum', [1, 200], 'Um 94% eru tekin upp aftur í hverri ferð.', 'Gu 785'),
   T('Lifur', 'lifur', 'Hve mikið gall býr lifrin til á dag?', 800, '600 til 1000 ml', 'ml', [50, 5000], 'Gallblaðran tekur aðeins 30 til 60 ml en þykkir gallið svo 12 klukkustunda birgðir komast fyrir.', 'Gu 783, 784'),
   T('Nýru', 'nyru', 'Hve margir nýrungar eru í hvoru nýra?', 1e6, 'Um milljón', 'nýrungar', [100, 1e9], 'Þeir eru 800.000 til 1.000.000. Nýir myndast ekki og eftir fertugt fækkar þeim um 10% á áratug.', 'Gu 305'),
-  T('Nýru', 'nyru', 'Hve mikið frumþvag síast á sólarhring?', 180, 'Um 180 lítrar', 'l', [1, 2000], 'Aðeins um 1,5 lítrar enda sem þvag.', 'Gu 319'),
+  T('Nýru', 'nyru', 'Hve mikið frumþvag síast á sólarhring hjá körlum?', 180, 'Um 180 lítrar', 'l', [1, 2000], 'Hjá konum eru það um 150 lítrar. Aðeins um 1,5 lítrar enda sem þvag.', '510; Gu 319'),
   T('Nýru', 'nyru', 'Hve stór hluti vatnsins er endursogaður?', 99, 'Um 99%', '%', [5, 100], 'Um 65% fara til baka strax í nærpíplunni.', 'Gu 319, 329'),
   T('Nýru', 'nyru', 'Hve stór hluti útfalls hjartans fer til nýrna í hvíld, að mesta lagi?', 25, '20 til 25%', '%', [1, 90], 'Það eru um 1100 ml á mínútu.', 'Gu 399'),
   T('Nýru', 'thvagbladra', 'Hve mikið rúmar þvagblaðran?', 750, '700 til 800 ml', 'ml', [50, 5000], 'Hún er minni í konum því legið er rétt fyrir ofan.', '517'),

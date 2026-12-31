@@ -9,7 +9,7 @@ export const fentanyl: Lyfjagogn = {
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Plástur, sprauta eða munnsogstafla', x: 'Fentanýl er svo öflugt að lítið magn dugar. Því kemst nóg í gegnum húðina úr plástri, eða slímhúð munnsins.', b: 'RD 554, 556', vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Lyfið berst hratt til heilans.'),
-    { id: 'heili', n: 'Heili og mæna', h: 'Sest á μ-viðtaka', x: 'Verkunin byrjar hraðar og varir skemur en af morfíni. Magnið í blóðinu helmingast á 1 til 2 tímum eftir gjöf í æð.', b: 'RD 556, 557', vegur: 'heili', merki: 'Heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
+    { id: 'heili', n: 'Heili og mæna', h: 'Sest á μ-viðtaka', x: 'Verkunin byrjar hraðar og varir skemur en af morfíni. Áhrifin dvína fljótt því lyfið dreifist úr heilanum út í aðra vefi. Það fer hægar úr líkamanum og magnið í blóðinu helmingast á um 2 til 7 tímum eftir gjöf í æð.', b: 'RD 556, 557', r: ['mather83', 'streisand91'], vegur: 'heili', merki: 'Heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },

@@ -9,7 +9,7 @@ export const bortesomib: Lyfjagogn = {
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Gefið í æð', x: 'Bortesómíb er stutt peptíð með bóri. Það er gefið í æð nokkrum sinnum í hverri lotu, með hléi á milli.', b: 'GG 1742, 1743; RD 729', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     { ...hjarta(' Lyfið berst inn í frumur um allan líkamann.'), b: '367; GG 1743' },
-    { id: 'lifur', n: 'Lifur', h: 'Bórið losnar fyrst', x: 'Mest af lyfinu missir bórið og CYP3A4 og CYP2D6 brjóta það svo niður. Lyf sem hafa mikil áhrif á CYP3A4 geta því breytt magninu. Magnið í blóðinu helmingast á um 5,5 tímum, en áhrifin á próteasómið vara lengur.', b: 'GG 1743', vegur: 'lifur', fra: 'virkt', til: 'ovirkt', lif: ['lifur'] },
+    { id: 'lifur', n: 'Lifur', h: 'Bórið losnar fyrst', x: 'Mest af lyfinu missir bórið og CYP3A4 og CYP2D6 brjóta það svo niður. Lyf sem hafa mikil áhrif á CYP3A4 geta því breytt magninu. Magnið í blóðinu fellur hratt fyrst því lyfið fer út í vefina. Það sem eftir er helmingast hægt, á 3 til 8 sólarhringum þegar lyfið hefur verið gefið nokkrum sinnum.', b: 'GG 1743', r: ['reece11'], vegur: 'lifur', fra: 'virkt', til: 'ovirkt', lif: ['lifur'] },
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },

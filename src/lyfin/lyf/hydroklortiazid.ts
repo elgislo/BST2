@@ -10,7 +10,7 @@ export const hydroklortiazid: Lyfjagogn = {
     munnur('Taflan er gleypt', 'Lyfið er oft í sömu töflu og annað blóðþrýstingslyf, til dæmis losartan.', ['gghct']),
     { id: 'tharmar', n: 'Þarmar', h: 'Um 70% komast í blóðið', x: 'Lyfið frásogast úr þörmunum og fer óbreytt út í blóðið.', b: 'GG 688', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
     hjarta(' Lifrin brýtur lyfið ekki niður.', ['gghct']),
-    { id: 'nyru', n: 'Nýru', h: 'Lyfið kemur að innanverðu', x: 'Frumur í nýrnapíplunum dæla lyfinu úr blóðinu í þvagvökvann. Það flýtur með honum að ferjunni sem það stíflar og fer svo óbreytt út með þvagi. Magnið í blóði helmingast á um tveimur og hálfum tíma.', b: 'GG 688, 689; RD 389', vegur: 'nyru', fra: 'virkt', til: 'virkt', lif: THVAG },
+    { id: 'nyru', n: 'Nýru', h: 'Lyfið kemur að innanverðu', x: 'Frumur í nýrnapíplunum dæla lyfinu úr blóðinu í þvagvökvann. Það flýtur með honum að ferjunni sem það stíflar og fer svo óbreytt út með þvagi. Magnið í blóði helmingast á um 6 til 8 tímum ef nýrun starfa eðlilega.', b: 'GG 688, 689; RD 389', r: ['niemeyer83', 'giudicelli87'], vegur: 'nyru', fra: 'virkt', til: 'virkt', lif: THVAG },
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },

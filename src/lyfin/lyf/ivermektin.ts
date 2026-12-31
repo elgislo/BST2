@@ -11,7 +11,7 @@ export const ivermektin: Lyfjagogn = {
     { id: 'tharmar', n: 'Þarmar', h: 'Meira kemst inn með mat', x: 'Lyfið leysist í fitu en illa í vatni. Eftir máltíð fór 2,6 sinnum meira af því í blóðið en á fastandi maga.', b: 'GG 1455', r: ['ivhatt'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
     hjarta(' Mest er af því í blóði eftir fjóra til fimm tíma.'),
     { id: 'vefir', n: 'Vefir', h: 'Nær til húðar og þarma', x: 'Um 93% eru bundin próteinum í blóði. Dæla í æðaveggjum heilans heldur lyfinu utan við hann.', b: 'GG 1455', vegur: 'vefir', fra: 'virkt', til: 'virkt', lif: [] },
-    { id: 'gall', n: 'Út aftur', h: 'Nær ekkert fer í þvag', x: 'Ensímið CYP3A4 í lifur breytir lyfinu og það fer út með hægðum. Magnið í blóði helmingast á tæpum sólarhring eða rúmum tveimur, eftir rannsóknum.', b: 'GG 1455', r: ['ivhatt'], vegur: 'gall', fra: 'virkt', til: 'ovirkt', lif: ['lifur', 'gallbladra', ...SMA] },
+    { id: 'gall', n: 'Út aftur', h: 'Nær ekkert fer í þvag', x: 'Ensímið CYP3A4 í lifur breytir lyfinu og það fer út með hægðum. Magnið í blóði helmingast á einum og hálfum til tæpum fjórum sólarhringum, eftir rannsóknum.', b: 'GG 1455', r: ['ivhatt', 'munoz18', 'iveranoph23'], vegur: 'gall', fra: 'virkt', til: 'ovirkt', lif: ['lifur', 'gallbladra', ...SMA] },
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },

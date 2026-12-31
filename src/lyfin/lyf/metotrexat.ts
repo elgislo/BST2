@@ -11,7 +11,7 @@ export const metotrexat: Lyfjagogn = {
     { id: 'tharmar', n: 'Þarmar', h: 'Kemst vel inn', x: 'Litlir skammtar frásogast vel. Stórir skammtar, eins og við krabbameini, komast ekki allir í gegn og eru gefnir í æð.', b: 'GG 1693', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
     hjarta(' Um helmingur af lyfinu hangir á próteinum í blóðinu.', ['goodman']),
     { id: 'lidur', n: 'Liðurinn', h: 'Fer inn í frumur og situr þar', x: 'Frumurnar taka lyfið upp og festa við það hala úr glútamínsýrum. Þá kemst það illa út aftur.', b: 'GG 1691', r: ['mtxglu'], vegur: 'hne', fra: 'virkt', til: 'virkt', lif: [] },
-    { id: 'nyru', n: 'Út aftur', h: 'Nýrun skila lyfinu óbreyttu', x: 'Magnið í blóðinu helmingast á 8 til 12 tímum undir lokin. Ef nýrun starfa verr, til dæmis af bólgueyðandi verkjalyfjum, getur lyfið safnast upp.', b: 'GG 1693; RD 141', vegur: 'nyru', fra: 'virkt', til: 'virkt', lif: THVAG },
+    { id: 'nyru', n: 'Út aftur', h: 'Nýrun skila lyfinu óbreyttu', x: 'Magnið í blóðinu helmingast á 5 til 8 tímum við litla skammta eins og við gigt. Ef nýrun starfa verr, til dæmis af bólgueyðandi verkjalyfjum, getur lyfið safnast upp.', b: 'GG 1693; RD 141', r: ['bannwarth96'], vegur: 'nyru', fra: 'virkt', til: 'virkt', lif: THVAG },
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },

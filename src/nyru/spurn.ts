@@ -2,7 +2,7 @@ import type { Spurn } from '../svid/Prof'
 
 export const SPURN: Spurn[] = [
   { q: 'Í hvaða röð myndast þvag?', o: ['Síun, enduruppsog og seyting', 'Seyting, síun og enduruppsog', 'Enduruppsog, seyting og síun', 'Síun, melting og losun'], x: 'Síunin er í æðahnoðranum. Hitt gerist í píplunum á eftir.', b: 'Gu 310' },
-  { q: 'Hve mikið af vatninu sem síast fer aftur í blóðið?', o: ['Um 99%', 'Um 65%', 'Um 50%', 'Um 10%'], x: 'Af 180 lítrum verða aðeins um 1,5 lítrar að þvagi.', b: 'Gu 319; RD 382' },
+  { q: 'Hve mikið af vatninu sem síast fer aftur í blóðið?', o: ['Um 99%', 'Um 65%', 'Um 50%', 'Um 10%'], x: 'Af 150 til 180 lítrum verða aðeins um 1,5 lítrar að þvagi.', b: '510; Gu 319; RD 382' },
   { q: 'Hvers vegna er glúkósi í þvagi í sykursýki?', o: ['Ferjuprótein í bugapíplu nær hafa ekki undan', 'Safnpíplan seytir glúkósa', 'Glúkósi síast ekki', 'ADH klýfur glýkógen'], x: 'Glúkósinn sem verður eftir heldur í vatn í píplunni. Þess vegna eykst þvagið líka.', b: 'Gu 326, 397' },
   { q: 'Hvernig eykur ADH enduruppsog vatns?', o: ['Fjölgar vatnsgöngum í safnpíplum', 'Víkkar aðfærsluslagæðling', 'Hamlar aldósteróni', 'Lokar Henle-lykkjunni'], x: 'Án ADH eru göngin dregin inn í frumurnar og lítið vatn kemst til baka.', b: 'Gu 339' },
   { q: 'Hvað gerir aldósterón í safnpíplu?', o: ['Eykur upptöku natríums og seytingu kalíums', 'Eykur upptöku kalíums', 'Minnkar upptöku natríums', 'Eykur upptöku glúkósa'], x: 'Þetta skiptir hjartað máli, því of mikið kalíum í blóði getur ruglað taktinn.', b: 'Gu 337, 361' },

@@ -9,7 +9,7 @@ export const buprenorfin: Lyfjagogn = {
   ferd: [
     { ...munnur('Tafla undir tunguna eða plástur', 'Ef lyfinu er kyngt brýtur lifrin það nær allt niður strax. Því er það látið bráðna undir tungunni eða gefið í plástri.'), b: 'RD 555' },
     hjarta(' Lyfið berst til heilans.'),
-    { id: 'heili', n: 'Heili og mæna', h: 'Losnar hægt af viðtakanum', x: 'Lyfið situr lengi á μ-viðtakanum og verkunin byrjar hægt. Magnið í blóðinu helmingast á um 12 tímum.', b: 'RD 555, 558', vegur: 'heili', merki: 'Heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
+    { id: 'heili', n: 'Heili og mæna', h: 'Losnar hægt af viðtakanum', x: 'Lyfið situr lengi á μ-viðtakanum og verkunin byrjar hægt. Magnið í blóðinu helmingast á rúmum sólarhring að meðaltali þegar tafla er látin leysast upp undir tungu, en það er mjög misjafnt.', b: 'RD 555, 558', r: ['mcaleer03'], vegur: 'heili', merki: 'Heili', fra: 'virkt', til: 'virkt', lif: ['heili'] },
   ],
   skref: [
     { t: 'Ferðin', g: 'ferd' },
