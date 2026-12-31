@@ -1,0 +1,1 @@
+import{Saetid as e}from"./naloxon-DJRe6Me3.js";import{Pt as t}from"./index-dWvX0Dyz.js";var n=t(),r=t=>n.jsx(e,{...t,nafn:`Naloxón, ekki naltrexón`});export{r as Motlyfid};
