@@ -83,7 +83,7 @@ function Taugarkafli({ ramma, rod }: Kaflagerd) {
 const BID = 7
 const SKREF: Record<number, [string, ReactNode]> = {
   0: ['Boðið kemur eftir tauginni', <>Þegar það nær endanum opnast göng í himnunni og kalsíum flæðir inn. <H b="Gu 83, 84" /></>],
-  1: ['Asetýlkólín losnar', <>Kalsíumið fær um 125 blöðrur til að tæma boðefnið asetýlkólín út í bilið á milli taugar og vöðva. <H b="Gu 83, 84" /></>],
+  1: ['Asetýlkólín losnar', <>Kalsíumið fær um 20 til 30 blöðrur til að tæma boðefnið asetýlkólín út í bilið á milli taugar og vöðva. <H b="Gu 83, 84" r={['slater17']} /></>],
   2: ['Vöðvinn tekur við boðinu', <>Asetýlkólín opnar göng á vöðvanum og natríum streymir inn. Þá kviknar nýtt boð í vöðvanum sjálfum. <H b="Gu 84, 85" /></>],
   3: ['Vöðvinn dregst saman', <>Boðið fer eftir vöðvaþræðinum og djúpt inn í hann. Þar losnar kalsíum og vöðvinn dregst saman. <H b="Gu 87, 88" /></>],
   6: ['Boðefninu er eytt', <>Ensím í bilinu eyðir asetýlkólíninu á örfáum millisekúndum, svo hvert boð gefur aðeins einn samdrátt. Kalsíum er dælt til baka og vöðvinn slaknar. <H b="Gu 83, 85, 88" /></>],

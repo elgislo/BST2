@@ -203,9 +203,9 @@ export const POR_STOD: Par[] = [
     ['Lengdin', 'Styttist', 'Lengist'], ['Hvað hann gerir', 'Býr til hreyfinguna', 'Stýrir hraðanum'], ['Pottur á eldavél', 'Þú lyftir honum', 'Þú leggur hann rólega niður'], ['Axlarvöðvinn', 'Lyftir handleggnum', 'Lætur hann síga hægt'], ['Á ensku', 'Concentric', 'Eccentric']] },
 ]
 /* ---------- Tölur. l er svæði á beinagrindinni sem lýsist upp ---------- */
-const t = (l: string, q: string, v: number, svar: string, ein: string, bil: [number, number], x: string, b: string): Tala => ({ id: q, q, v, svar, ein, bil, x, b, l, efni: 'Stoðkerfi' })
+const t = (l: string, q: string, v: number, svar: string, ein: string, bil: [number, number], x: string, b: string, r?: string[]): Tala => ({ id: q, q, v, svar, ein, bil, x, b, r, l, efni: 'Stoðkerfi' })
 export const TOLUR_STOD: Tala[] = [
-  t('', 'Hve stór hluti líkamans er beinagrindarvöðvi?', 40, 'Um 40%', '%', [2, 90], 'Sléttir vöðvar og hjartavöðvi bæta um 10% við.', 'Gu 71'),
+  t('', 'Hve stór hluti af líkamsþyngd karla er beinagrindarvöðvi?', 38, 'Um 38%', '%', [2, 90], 'Hjá konum er hlutfallið um 31%. Sléttir vöðvar og hjartavöðvi bæta um 10% við.', 'Gu 71', ['janssen00']),
   t('', 'Hve stór hluti kalks í líkamanum er í beinum?', 99, 'Um 99%', '%', [5, 100], 'Um 1% er inni í frumum og aðeins 0,1% í utanfrumuvökva.', 'Gu 955'),
   t('', 'Hve stór hluti beinagrindarinnar er þétt bein?', 80, 'Um 80%', '%', [5, 100], 'Hin 20% eru frauðbein.', '114'),
   t('laerleggir', 'Hve stór hluti af þyngd þétts beins er kalksölt?', 70, 'Um 70%', '%', [5, 100], 'Hin 30% eru beingrunnur, nær eingöngu kollagen.', 'Gu 957'),

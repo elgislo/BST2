@@ -29,7 +29,7 @@ function Kynning({ ramma, rod }: Kaflagerd) {
   const [v, velja] = useVal(), h = STADIR.find((x) => x.id === v)
   const blad = <>{rod}{h ? <><h2>{h.n}</h2>{h.l && <p className="latina">{h.l}</p>}<Mal>{h.x}</Mal></> : <>
     <h2>Þarmarnir hafa eigið taugakerfi</h2><p className="latina">systema nervosum entericum</p>
-    <Mal>Í veggnum eru um 100 milljón taugafrumur, næstum jafn margar og í mænunni. Þær liggja í neti frá vélinda að endaþarmsopi. <H b="Gu 755" /></Mal>
+    <Mal>Í veggnum eru um 170 milljónir taugafrumna, litlu færri en í mænunni. Þær liggja í neti frá vélinda að endaþarmsopi. <H b="Gu 755" r={['michel22', 'pavlov25', 'bahney17']} /></Mal>
     <Mal>Þess vegna geta þarmarnir hreyft sig og seytt án þess að heilinn segi þeim til. Hann getur þó hert á þeim eða hægt á. <H b="Gu 755" /></Mal>
     <Mal className="smatt">Smelltu á nafn til að sjá hvað það gerir.</Mal></>}</>
   return <Leiksvid {...ramma} stadur={NAFN} lykill={`tharm-${v}`} blad={blad}>

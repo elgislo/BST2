@@ -115,7 +115,7 @@ export default function Hormonar({ heim }: { heim: () => void }) {
   )
   const kirtill = k && (
     <><button type="button" className="til-baka" onClick={() => velja(null, null)}>Allir kirtlar</button>
-      <h2>{k.n}</h2><Mal>{k.hvar} <H b={k.b} /></Mal>
+      <h2>{k.n}</h2><Mal>{k.hvar} <H b={k.b} r={k.r} /></Mal>
       <ul className="hormonaval" aria-label="Hormón">{k.h.map((x) => <li key={x.id}><button type="button" onClick={() => velja(k.id, x.id)}><i style={{ background: k.litur }} /><b>{x.n}</b><span>{x.gerir}</span></button></li>)}</ul></>
   )
   const ferdin = k && h && (

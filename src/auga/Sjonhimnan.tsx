@@ -14,11 +14,11 @@ import './auga.css'
 
 type Syn = 'jadar' | 'grof' | 'blettur'
 type Lag = 'litar' | 'nemar' | 'tvi' | 'hnod' | 'hlidar'
-const LOG: Record<Lag, { n: string; x: string; b: string }> = {
+const LOG: Record<Lag, { n: string; x: string; b: string; r?: string[] }> = {
   hnod: { n: 'Hnoðfrumur', x: 'Einu frumurnar hér sem senda alltaf boðspennur. Símar þeirra liggja efst, safnast saman og verða að sjóntaug.', b: 'Gu 617, 619' },
   tvi: { n: 'Tvískautafrumur', x: 'Þær bera boðin frá ljósnemunum til hnoðfrumnanna. Sumar örvast þegar ljós fellur á nemana en aðrar hamlast.', b: 'Gu 617, 618' },
   hlidar: { n: 'Láréttar frumur', x: 'Þær tengja ljósnema til hliðar og hamla nágrönnunum. Þess vegna skerpast brúnir þar sem ljóst mætir dökku.', b: 'Gu 618, 620' },
-  nemar: { n: 'Stafir og keilur', x: 'Ljósnemarnir sjálfir. Um 100 milljónir stafa greina ljós í rökkri og um 3 milljónir keilna greina liti og smáatriði.', b: 'Gu 609, 619' },
+  nemar: { n: 'Stafir og keilur', x: 'Ljósnemarnir sjálfir. Um 92 milljónir stafa greina ljós í rökkri og um 4,6 milljónir keilna greina liti og smáatriði.', b: 'Gu 609, 619', r: ['curcio90'] },
   litar: { n: 'Litarþekja', x: 'Svarta litarefnið gleypir ljósið sem fer fram hjá nemunum, svo það endurkastist ekki um augað. Hér er líka A-vítamín í geymslu.', b: 'Gu 609, 611, 612' },
 }
 const W = 4.7, DZ = 1.75, Y = { sim: 3.0, hnod: 2.25, tvi: 0.72, hlid: 0.02, kjarni: -0.62, innri: -1.35, ytri: -2.35, litar: -3.1 }
@@ -83,7 +83,7 @@ export default function Sjonhimnan({ ramma }: { ramma: Rammi }) {
       <div className="takkar"><button type="button" onClick={() => setVinstra(!vinstra)}>Prófa {vinstra ? 'hægra' : 'vinstra'} augað</button></div>
       <Mal className="smatt">Bletturinn er um 15 gráðum utan við það sem þú horfir á. Þar fer sjóntaugin út og hvorki stafir né keilur eru til staðar. Ef punkturinn hverfur ekki skaltu færa þig nær skjánum eða lengra frá. <H b="Gu 627; Gr 951" /></Mal></>
       : <><h2>{lag ? LOG[lag].n : syn === 'jadar' ? 'Sjónhimnan snýr öfugt' : 'Þar sem sjónin er skörpust'}</h2>
-        <Mal>{lag ? LOG[lag].x : syn === 'jadar' ? 'Hér verður ljós að taugaboðum. Það kemur að ofan og þarf að fara í gegnum öll hin lögin áður en það hittir ljósnemana neðst. Boðin fara svo sömu leið til baka. Sendu ljós og sjáðu það gerast.' : 'Í miðgrófinni hafa innri lögin færst til hliðar svo ljósið kemst beint að keilunum. Þær eru grannar, þétt pakkaðar og næstum engir stafir eru á milli þeirra.'} <H b={lag ? LOG[lag].b : 'Gu 609'} /></Mal>
+        <Mal>{lag ? LOG[lag].x : syn === 'jadar' ? 'Hér verður ljós að taugaboðum. Það kemur að ofan og þarf að fara í gegnum öll hin lögin áður en það hittir ljósnemana neðst. Boðin fara svo sömu leið til baka. Sendu ljós og sjáðu það gerast.' : 'Í miðgrófinni hafa innri lögin færst til hliðar svo ljósið kemst beint að keilunum. Þær eru grannar, þétt pakkaðar og næstum engir stafir eru á milli þeirra.'} <H b={lag ? LOG[lag].b : 'Gu 609'} r={lag ? LOG[lag].r : undefined} /></Mal>
         <Takkar merki="Frumugerð" kostir={Object.entries(LOG).map(([k, l]) => [k as Lag, l.n])} gildi={lag} velja={(l) => setLag(l === lag ? null : l)} />
         <div className="takkar"><button type="button" className="adal" onClick={() => { setLag(null); setSkot((x) => x + 1) }}>Senda ljós</button></div>
         <Mal className="smatt">{syn === 'jadar' ? 'Úti á jaðri senda allt að 200 stafir boð í sömu símaþræðina. Þess vegna er jaðarinn næmur í myrkri en sér illa smáatriði.' : 'Hér eru um 35.000 keilur og næstum ein hnoðfruma fyrir hverja þeirra. Þess vegna nærðu að lesa þetta.'} <H b="Gu 619" /></Mal></>}</>

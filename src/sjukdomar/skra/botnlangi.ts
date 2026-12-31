@@ -20,7 +20,7 @@ export const botnlangi: Sjukdomur = {
     sena: 'Botnlanginn', horn: HORN, lykill: LYKILL,
     stig: [
       { n: 'Heilbrigt', h: 'Slímið rennur út', x: 'Ekkert safnast fyrir á meðan opið er frjálst.', b: 'Ro 600' },
-      { n: 'Stífla', h: 'Harður köggull í opinu', x: 'Oftast er það saurkökkur. Hjá sumum finnst engin stífla.', b: 'Ro 600' },
+      { n: 'Stífla', h: 'Harður köggull í opinu', x: 'Stundum er það saurkökkur. Hann finnst hjá um fjórðungi. Hjá sumum finnst engin stífla.', b: 'Ro 600', r: ['tran21'] },
       { n: 'Þrýstingur', h: 'Bláæðarnar lokast', x: 'Slímið heldur áfram að myndast. Blóðið kemst ekki burt og veggurinn fær of lítið súrefni.', b: 'Ro 600' },
       { n: 'Bólga', h: 'Bakteríur í öllum veggnum', x: 'Daufkyrningar elta þær alla leið út í vöðvalagið. Nú ertist lífhimnan.', b: 'Ro 600–601' },
       { n: 'Rof', h: 'Veggurinn deyr og rofnar', x: 'Gröftur og bakteríur leka út í kviðarholið. Það er lífhimnubólga og hún er hættuleg.', b: 'Ro 601; 458, 482' },
@@ -48,7 +48,7 @@ export const botnlangi: Sjukdomur = {
     { id: 'syklalyf', n: 'Sýklalyf', hlekkur: 2, an: 3, med: 6, h: 'Bakteríurnar drepast', x: 'Sé botnlanginn órofinn getur bólgan hjaðnað án aðgerðar. Hluti fólks þarf þó aðgerð síðar og líkurnar eru meiri ef köggull situr í opinu.', r: ['botn_zag', 'botn_baa'] },
   ],
   spurn: [
-    { q: 'Hvað hrindir botnlangabólgu oftast af stað?', o: ['Stífla í opinu', 'Of mikil magasýra', 'Blóðtappi í fæti', 'Skortur á eitilvef'], x: 'Oftast er það saurkökkur.', b: 'Ro 600' },
+    { q: 'Hvað hrindir botnlangabólgu oftast af stað?', o: ['Stífla í opinu', 'Of mikil magasýra', 'Blóðtappi í fæti', 'Skortur á eitilvef'], x: 'Saurkökkur eða bólginn eitilvefur getur lokað opinu. Hjá sumum finnst þó engin stífla.', b: 'Ro 600', r: ['tran21'] },
     { q: 'Af hverju byrjar verkurinn við naflann?', o: ['Taugarnar koma inn í mænuna á sama stað', 'Botnlanginn byrjar við naflann', 'Naflinn bólgnar fyrst', 'Magasýra lekur þangað'], x: 'Þetta kallast tilvísaður verkur.', b: 'Gr 50' },
     { q: 'Hvenær færist verkurinn neðarlega til hægri?', o: ['Þegar lífhimnan ertist', 'Þegar stíflan losnar', 'Þegar maginn tæmist', 'Þegar hitinn lækkar'], x: 'Taugar lífhimnunnar segja nákvæmlega til um staðinn.', b: 'Gr 50' },
     { q: 'Hvað er hættulegast við að botnlanginn springi?', o: ['Bakteríur komast í kviðarholið', 'Ristillinn hættir að taka upp vatn', 'Lifrin stíflast', 'Þvagblaðran rofnar'], x: 'Þá verður lífhimnubólga.', b: 'Ro 601; 458' },

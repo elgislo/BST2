@@ -22,15 +22,15 @@ const HORN_EYJA: Horn = { fra: [1, 1.5, 13.5], a: [0, 0, 0] }
 
 const FYRST: Record<Sjonarhorn, string | null> = { allt: null, gangar: 'brisras', slag: 'miltisslagaed', blaa: 'portaed' }
 const BIL: Record<Bilun, { n: string; x: string; b?: string; r?: string[]; y: string; yb?: string; yr?: string[] }> = {
-  steinn: { n: 'Gallsteinn', x: 'Kólesteról getur fallið út í gallblöðrunni og myndað steina. Stífli steinn sameiginlega opið við skeifugörn kemst hvorki gall né brissafi niður.', b: 'Gu 786, 801', y: 'Gallsteinar (38%) og áfengi (36%) eru algengustu orsakir bráðrar brisbólgu í þróuðum löndum.', yr: ['walk'] },
+  steinn: { n: 'Gallsteinn', x: 'Kólesteról getur fallið út í gallblöðrunni og myndað steina. Stífli steinn sameiginlega opið við skeifugörn kemst hvorki gall né brissafi niður.', b: 'Gu 786, 801', y: 'Gallsteinar (um 42%) og áfengi (um 21%) eru algengustu orsakir bráðrar brisbólgu.', yr: ['zilio19'] },
   bolga: { n: 'Brisbólga', x: 'Trypsínógen safnast upp og yfirbugar trypsínhemilinn inni í brisinu svo ensímin fara að melta sjálfan kirtilinn.', b: 'Gu 781, 801', r: ['walk'], y: 'Greining krefst tveggja af þremur: dæmigerðra kviðverkja, lípasa eða amýlasa yfir þreföldum efri mörkum, eða einkennandi myndar.', yr: ['wang19'] },
   krabbi: { n: 'Krabbamein', x: 'Algengast eftir fimmtugt og oftar í körlum. Einkenni eru fá þar til það er langt gengið, oft komið í eitla, lifur eða lungu.', b: '467', y: 'Tengist feitum mat, miklu áfengi, erfðum, reykingum og langvinnri brisbólgu.', yb: '467' },
   hring: { n: 'Hringbris', x: 'Meðfæddur galli. Brisvefur umlykur skeifugörnina og getur þrengt að henni. Um eitt af hverjum 12.000 til 15.000 börnum.', r: ['ojo', 'takase'], y: 'Algengara er klofið bris, sem fannst hjá 4,5% af 8.260 manns. Þar renna gangar fósturbrumanna tveggja ekki saman.', yr: ['ojo', 'takase'] },
 }
-const FOLK: [Madur, string, string, string][] = [
+const FOLK: [Madur, string, string, string, string[]?][] = [
   ['heill', 'Heilbrigt bris', 'Beta-frumur losa insúlín þegar blóðsykur hækkar og alfa-frumur losa glúkagon þegar hann fellur, svo fastandi gildi haldist við 80–90 mg/dl.', 'Gu 939, 949'],
-  ['t1', 'Sykursýki 1', 'Eyðing beta-frumna (oft vegna sjálfsofnæmis) veldur algerum insúlínskorti; þetta eru um 5–10% sykursýkitilfella. Prófaðu að gefa mat og sprauta svo insúlíni.', 'Gu 950'],
-  ['t2', 'Sykursýki 2', 'Algengasta formið (90–95%). Vefir verða ónæmir fyrir insúlíni svo brisið losar æ meira þar til beta-frumurnar örmagnast. Hreyfing, megrun og lyf auka næmið.', 'Gu 951, 952'],
+  ['t1', 'Sykursýki 1', 'Eyðing beta-frumna (oft vegna sjálfsofnæmis) veldur algerum insúlínskorti; þetta eru um 2% sykursýkitilfella í heiminum en yfir 15% sums staðar í Norður-Evrópu. Prófaðu að gefa mat og sprauta svo insúlíni.', 'Gu 950', ['green21']],
+  ['t2', 'Sykursýki 2', 'Langalgengasta formið. Vefir verða ónæmir fyrir insúlíni svo brisið losar æ meira þar til beta-frumurnar örmagnast. Hreyfing, megrun og lyf auka næmið.', 'Gu 951, 952'],
 ]
 const HRING = {
   hatt: ['Blóðsykur er of hár', 'Beta-frumur losa insúlín', 'Glúkósi fer inn í vöðva. Lifur og vöðvar mynda glýkógen', 'Blóðsykur lækkar'],
@@ -47,8 +47,8 @@ const SKREF: { t: string; x: string; r: string[]; g: number }[] = [
   { t: 'Insúlín losnar', x: 'Ca²⁺ kemur af stað útfrymun. Seytikorn með insúlíni renna saman við himnuna og tæmast.', r: ['rorsman'], g: 1 },
 ]
 const FRUMUR: Record<Teg, { n: string; h: string; x: string; b?: string; r?: string[] }> = {
-  b: { n: 'Beta-fruma', h: 'Insúlín', x: 'Lækkar blóðsykur. Hár blóðsykur örvar losunina (um 60% frumna í eyjum).', b: 'Gu 939, 941' },
-  a: { n: 'Alfa-fruma', h: 'Glúkagon', x: 'Hækkar blóðsykur. Lágur blóðsykur örvar losunina (um 25% frumna í eyjum).', b: 'Gu 939, 948' },
+  b: { n: 'Beta-fruma', h: 'Insúlín', x: 'Lækkar blóðsykur. Hár blóðsykur örvar losunina (um 55 til 60% frumna í eyjum).', b: 'Gu 939, 941', r: ['todorov10'] },
+  a: { n: 'Alfa-fruma', h: 'Glúkagon', x: 'Hækkar blóðsykur. Lágur blóðsykur örvar losunina (um 25 til 35% frumna í eyjum).', b: 'Gu 939, 948', r: ['todorov10'] },
   d: { n: 'Delta-fruma', h: 'Sómatóstatín', x: 'Hamlar staðbundið losun bæði insúlíns og glúkagons (um 10% frumna í eyjum).', b: 'Gu 939, 949', r: ['xu'] },
   x: { n: 'Aðrar frumur', h: 'M.a. sómatóstatín og brisfjölpeptíð', x: 'Það sem eftir stendur af 100%, m.a. delta- og PP-frumur.', b: 'Gu 939', r: ['cabrera'] },
 }
@@ -173,7 +173,7 @@ export default function Brisid({ heim }: { heim: () => void }) {
   ) : ham === 'stjorn' ? (
     <>{hver === 'heill' && <Mal className="smatt">Heilinn getur varla notað annað en glúkósa. Blóðsykurinn má því ekki falla of lágt, en of hár blóðsykur skemmir æðar. <H b="Gu 949, 950" /></Mal>}<h2>{{ heill: 'Hvað heldur blóðsykrinum jöfnum?', t1: 'Hvað ef beta-frumurnar eyðast?', t2: 'Hvað ef frumurnar hætta að svara insúlíni?' }[hver]}</h2>
       <div className="valkostir i-rod" role="group" aria-label="Hver">{FOLK.map(([m, t]) => <button key={m} type="button" aria-pressed={m === hver} onClick={() => velja(m)}>{t}</button>)}</div>
-      <Mal>{f[2]} <H b={f[3]} /></Mal>
+      <Mal>{f[2]} <H b={f[3]} r={f[4]} /></Mal>
       <h3 className="lidan">Hvað á að gera?</h3>
       <div className="takkar"><button type="button" className="adal" onClick={() => { S.matur = Math.min(2, S.matur + 0.9) }}>Borða máltíð</button><button type="button" aria-pressed={hlaup} onClick={() => { S.hlaup = !hlaup; setHlaup(!hlaup) }}>{hlaup ? 'Hætta að hlaupa' : 'Hlaupa'}</button><button type="button" onClick={() => { S.matur = 0; S.fasta = 10 }}>Fasta</button>{hver !== 'heill' && <button type="button" onClick={() => { S.i = Math.min(1.6, S.i + (hver === 't2' ? 1.2 : 0.55)) }}>Sprauta insúlíni</button>}</div>
       <Nuna /></>

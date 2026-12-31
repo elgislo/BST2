@@ -16,7 +16,7 @@ export default [
   w('Hnoðfruma', 'hnoðfrum:va', 'Taugafruma innst í sjónhimnunni. Símarnir úr þeim öllum mynda saman sjóntaugina.', 'Gu 609, 619'),
   w('Tvískautafruma', 'tvískautafrum:va', 'Tengifruma sem ber boð frá ljósnemunum til hnoðfrumnanna.', 'Gu 609'),
   w('Litarþekja', 'litarþekj:va', 'Dökkt frumulag yst í sjónhimnunni. Það gleypir ljós sem annars endurkastaðist um augað.', 'Gu 609, 611'),
-  w('Sjóntaug', 'sjóntaug:kv', 'Flytur boð frá sjónhimnunni til heilans. Í henni er rúmlega milljón síma.', 'Gu 619; Gr 942'),
+  w('Sjóntaug', 'sjóntaug:kv', 'Flytur boð frá sjónhimnunni til heilans. Í henni er um milljón síma.', 'Gu 619; Gr 942'),
   w('Sjóntaugavíxl', 'sjóntaugavíxl, sjóntaugavíxlin, sjóntaugavíxlum, sjóntaugavíxlunum, sjóntaugavíxlanna', 'Staðurinn þar sem þræðir úr nefhelmingum sjónhimnanna fara yfir miðlínuna.', 'Gu 623'),
   w('Sjónbraut', 'sjónbraut:kv', 'Taugabrautin frá sjóntaugavíxlunum að stúkunni. Hún flytur gagnstæðan helming sjónsviðsins úr báðum augum.', 'Gu 623, 627'),
   w('Sjónbörkur', 'sjónbörkur, sjónbörk, sjónberki, sjónbarkar, sjónbörkurinn, sjónbörkinn, sjónberkinum, sjónbarkarins', 'Svæði aftast í heilanum þar sem boð frá augunum verða að meðvitaðri sjón.', 'Gu 624, 627'),

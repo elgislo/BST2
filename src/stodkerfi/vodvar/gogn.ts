@@ -9,8 +9,8 @@ export const TAUGNOFN: Record<Taug, [string, string]> = {
 }
 export type Svaedi = 'hals' | 'oxl' | 'armur' | 'fram' | 'hond' | 'bolur' | 'mjodm' | 'laeri' | 'leggur' | 'il'
 /** lag: 0 er yst og 3 innst. g: hvað hann gerir, f: hvar hann festist, t: taugin sem stjórnar honum. */
-export interface Vodvagogn { n: string; la: string; lag: 0 | 1 | 2 | 3; sv: Svaedi; g: string; f: string; t: Taug | null; b: string }
-type Rod = [string, string, 0 | 1 | 2 | 3, Svaedi, string, string, Taug | null, string]
+export interface Vodvagogn { n: string; la: string; lag: 0 | 1 | 2 | 3; sv: Svaedi; g: string; f: string; t: Taug | null; b: string; r?: string[] }
+type Rod = [string, string, 0 | 1 | 2 | 3, Svaedi, string, string, Taug | null, string, string[]?]
 const R: Record<Vodvi, Rod> = {
   sjal_efri: ['Sjalvöðvi, efri hluti', 'Trapezius', 0, 'oxl', 'Lyftir öxlinni og ber hana uppi þegar þú heldur á þungri tösku.', 'Hnakki og háls → viðbein og axlarhyrna', 'aukataug', 'TG 84, 129'],
   sjal_mid: ['Sjalvöðvi, miðhluti', 'Trapezius', 0, 'oxl', 'Dregur herðablaðið að hryggnum, til dæmis þegar þú teygir þig í bílbeltið.', 'Efri brjóstliðir → herðablaðskambur', 'aukataug', 'TG 84, 129'],
@@ -43,7 +43,7 @@ const R: Record<Vodvi, Rod> = {
   ferkant_rang: ['Ferhyrndi ranghverfir', 'Pronator quadratus', 3, 'fram', 'Snýr lófanum niður í léttum hreyfingum. Hann heldur beinunum saman ef þú dettur á höndina.', 'Neðst á öln → neðst á geislabeini', 'mid', 'TG 101, 127'],
   retthverfir: ['Rétthverfir', 'Supinator', 2, 'fram', 'Snýr lófanum rólega upp. Tvíhöfðinn tekur við þegar mótstaðan eykst.', 'Ytri hnúfa upphandleggs og öln → efst á geislabeini', 'geisla', 'TG 101; Gr 785'],
   ulf_sveif: ['Úlnliðsbeygir, þumalmegin', 'Flexor carpi radialis', 0, 'fram', 'Beygir úlnliðinn og hallar hendinni í átt að þumlinum.', 'Innri hnúfa upphandleggs → miðhandarbein 2 og 3', 'mid', 'TG 102, 105, 127'],
-  lofavodvi: ['Langi lófavöðvi', 'Palmaris longus', 0, 'fram', 'Beygir úlnliðinn aðeins. Hann vantar í um 15% fólks.', 'Innri hnúfa upphandleggs → sinafell í lófa', 'mid', 'TG 102, 127'],
+  lofavodvi: ['Langi lófavöðvi', 'Palmaris longus', 0, 'fram', 'Beygir úlnliðinn aðeins. Hann vantar hjá um 20% fólks.', 'Innri hnúfa upphandleggs → sinafell í lófa', 'mid', 'TG 102, 127', ['yammine13']],
   ulf_oln: ['Úlnliðsbeygir, litlafingursmegin', 'Flexor carpi ulnaris', 0, 'fram', 'Beygir úlnliðinn og hallar hendinni í átt að litla fingri.', 'Innri hnúfa upphandleggs og öln → baunarbein og miðhandarbein 5', 'oln', 'TG 102, 104, 127'],
   fing_grunnur: ['Grunni fingrabeygir', 'Flexor digitorum superficialis', 1, 'fram', 'Beygir miðkjúkur fingranna. Sinin klofnar svo djúpa sinin komist fram úr.', 'Innri hnúfa upphandleggs, öln og geislabein → miðkjúkur', 'mid', 'TG 108–109, 127'],
   fing_djupur: ['Djúpi fingrabeygir', 'Flexor digitorum profundus', 2, 'fram', 'Sinar hans ná alla leið fram í fingurgóma og beygja fremstu liðina.', 'Framan á öln → fremstu kjúkur', 'mid', 'TG 108–109, 126; Gr 779'],
@@ -116,4 +116,4 @@ const R: Record<Vodvi, Rod> = {
   il_grunnt: ['Grunnir iljarvöðvar', 'Þrír vöðvar í fyrsta lagi iljar', 0, 'il', 'Tengja hæl og tær og halda langboganum uppi á göngu.', 'Hælbein → tær', 'skoflungs', 'TG 149, 151, 160'],
   il_djupt: ['Djúpur iljarvöðvi', 'Quadratus plantae', 1, 'il', 'Togar í sinar langa táabeygisins frá hælnum.', 'Hælbein → sinar langa táabeygis', 'skoflungs', 'TG 152; Gr 653'],
 }
-export const VOD = Object.fromEntries(Object.entries(R).map(([k, [n, la, lag, sv, g, f, t, b]]) => [k, { n, la, lag, sv, g, f, t, b }])) as Record<Vodvi, Vodvagogn>
+export const VOD = Object.fromEntries(Object.entries(R).map(([k, [n, la, lag, sv, g, f, t, b, r]]) => [k, { n, la, lag, sv, g, f, t, b, r }])) as Record<Vodvi, Vodvagogn>

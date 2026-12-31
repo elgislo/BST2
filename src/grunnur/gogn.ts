@@ -96,12 +96,12 @@ export const NIU: { n: string; h: string }[] = [{ n: 'Right hypochondriac', h: '
 export const FJORIR: { n: string; h: string }[] = [{ n: 'RUQ', h: 'Hægri efri fjórðungur' }, { n: 'LUQ', h: 'Vinstri efri fjórðungur' }, { n: 'RLQ', h: 'Hægri neðri fjórðungur' }, { n: 'LLQ', h: 'Vinstri neðri fjórðungur' }]
 
 /* ---------- Öldrun ---------- */
-export const ALDUR: { a: number; n: string; h: string; x: string; b: string; l: string[] }[] = [
+export const ALDUR: { a: number; n: string; h: string; x: string; b: string; r?: string[]; l: string[] }[] = [
   { a: 10, n: 'Kynþroski', h: 'Hormónin fara af stað', x: 'Kynþroski byrjar oft um tíu ára aldur. Hóstarkirtillinn er stærstur í barnæsku og rýrnar eftir það.', b: '327, 557', l: ['hostarkirtill', 'eistu'] },
   { a: 30, n: 'Vöðvar', h: 'Rýrnun byrjar', x: 'Um 10% af vöðvamassanum tapast frá þrítugu til fimmtugs. Bandvefur og fita koma í staðinn. Hreyfing hægir á þessu.', b: '189', l: ['vodvar'] },
   { a: 40, n: 'Húð og nýru', h: 'Flestar breytingar í húð byrja', x: 'Kollageni fækkar og það stífnar, teygjuþræðir slappast og hrukkur myndast. Blóðflæði um nýrun byrjar að minnka.', b: '104, 518', l: ['hud', 'nyru'] },
-  { a: 50, n: 'Tíðahvörf', h: 'Eggbúin klárast', x: 'Hjá konum klárast eggbúin yfirleitt á aldrinum 40 til 50 ára. Estrógen lækkar og beintap verður hraðara.', b: '149, 557', l: ['bein'] },
-  { a: 55, n: 'Testósterón', h: 'Hægfara breyting hjá körlum', x: 'Um 55 ára aldur fer testósterón að minnka. Vöðvastyrkur dvínar og lífvænlegum sáðfrumum fækkar. Karlar eru samt oft frjóir fram á níræðisaldur.', b: '558', l: ['eistu', 'vodvar'] },
+  { a: 50, n: 'Tíðahvörf', h: 'Eggbúin klárast', x: 'Blæðingar hætta að meðaltali um 51 árs, oftast á milli 45 og 55 ára. Þá eru eggbúin að klárast, estrógen lækkar og beintap verður hraðara. Tortora segir að eggbúin klárist á milli 40 og 50 ára.', b: '149, 557', r: ['zhu18'], l: ['bein'] },
+  { a: 55, n: 'Testósterón', h: 'Hægfara breyting hjá körlum', x: 'Testósterón er mest um tvítugt og hefur lækkað dálítið um fertugt. Eftir það helst heildarmagnið nokkuð jafnt hjá hraustum körlum, en meira af því binst próteini í blóði svo minna er laust. Tortora segir að það fari að minnka um 55 ára. Vöðvastyrkur dvínar og lífvænlegum sáðfrumum fækkar. Karlar eru samt oft frjóir fram á níræðisaldur.', b: '558', r: ['kelsey14', 'marriott21'], l: ['eistu', 'vodvar'] },
   { a: 70, n: 'Hjarta og lungu', h: 'Allt verður stífara', x: 'Ósæðin stífnar, útfall hjartans minnkar og slagbilsþrýstingur hækkar. Lungu og brjóstveggur stífna líka og lífsrýmd getur minnkað um allt að 35%.', b: '400, 449', l: ['hjarta', 'osaed', 'lungu'] },
   { a: 80, n: 'Efri ár', h: 'Minni varasjóður', x: 'Heilinn vegur um 7% minna og taugamótum hefur fækkað. Ónæmiskerfið svarar bóluefnum verr og sýkingar verða tíðari.', b: '261, 422', l: ['heili', 'hostarkirtill', 'nyru'] },
 ]

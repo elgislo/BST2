@@ -102,7 +102,7 @@ function useSvaedin() {
 
 /* ---------- Sjálfstýringin ---------- */
 const STJORNKAFA: [string, ReactNode][] = [
-  ['Hvað er sjálfstýring?', <>Æðarnar þrengjast þegar þrýstingurinn hækkar og víkka þegar hann lækkar, svo flæðið helst nánast óbreytt milli 60 og 140 mmHg meðalslagæðaþrýstings. Hjá fólki með háþrýsting færist efri mörkin upp í 160 til 180. Undir 60 ræður hún ekki við það. <H b="Gu 745" /></>],
+  ['Hvað er sjálfstýring?', <>Æðarnar þrengjast þegar þrýstingurinn hækkar og víkka þegar hann lækkar, svo flæðið helst nánast óbreytt milli 60 og 140 mmHg meðalslagæðaþrýstings. Hjá fólki með háþrýsting færist efri mörkin upp í 160 til 180. Undir 60 ræður hún ekki við það. Deilt er um hve breitt bilið er. Samantekt á 143 rannsóknum fann jafnt flæði aðeins á milli um 80 og 100 mmHg. Aðrir telja að sú aðferð geri mörkin óskýr og að bilið sé breitt. <H b="Gu 745" r={['wang23sj', 'paulson24']} /></>],
   ['Af hverju víkkar koltvísýringur æðarnar?', <>Hann binst vatni og myndar kolsýru sem gefur frá sér vetnisjónir, og vetnisjónirnar víkka æðarnar. Um 70% hækkun á koltvísýringi í slagæðablóði um það bil tvöfaldar flæðið, en lengra kemst það ekki. Mjólkursýra og aðrar sýrur gera það sama. <H b="Gu 743, 744" /></>],
   ['Hvers vegna sortnar fyrir augum þegar fólk andar of hratt?', <>Hröð öndun blæs koltvísýringnum út. Þá fækkar vetnisjónunum, æðarnar þrengjast og flæðið minnkar. Sjónbörkurinn aftast er meðal þess sem finnur fyrst fyrir því. <H b="Gu 743, 744" /></>],
   ['Hvað gerir súrefnisskortur?', <>Heilinn notar um 3,5 ml af súrefni á 100 g á mínútu og það breytist lítið. Falli súrefnisþrýstingur í vefnum niður fyrir um 30 mmHg víkka æðarnar strax. Venjulegt gildi er 35 til 40 mmHg og undir 20 mmHg fer starfsemin úr lagi. <H b="Gu 744" /></>],
@@ -125,7 +125,7 @@ function useStjornin() {
     <Sledi n="Koltvísýringur í slagæðablóði" v={pco2} set={setPco2} min={15} max={100} step={1} gildi={`${pco2} mmHg`} />
     <Takkar merki="Svæðið" kostir={[['hvild', 'Í hvíld'], ['vinna', 'Að vinna']]} gildi={virkni > 0.5 ? 'vinna' : 'hvild'} velja={(k) => setVirkni(k === 'vinna' ? 1 : 0)} />
     <div className="takkar"><button type="button" onClick={() => { setThrystingur(90); setPco2(40); setVirkni(0) }}>Núllstilla</button></div>
-    <Mal className="smatt">Víddin á myndinni er ýkt svo breytingin sjáist. Hvíldarflæðið {HVILD} ml á 100 g á mínútu er miðja bilsins sem Guyton gefur, 50 til 65.</Mal>
+    <Mal className="smatt">Víddin á myndinni er ýkt svo breytingin sjáist. Hvíldarflæðið {HVILD} ml á 100 g á mínútu er miðja bilsins sem Guyton gefur, 50 til 65. Mörkin 60 og 140 mmHg eru líka þaðan, en ný samantekt bendir til að bilið geti verið mun þrengra. <H r={['wang23sj']} /></Mal>
     <Kafa sp={STJORNKAFA} />
   </>
   return { blad, a }

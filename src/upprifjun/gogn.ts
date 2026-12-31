@@ -19,7 +19,7 @@ export const POR: Par[] = [
     ['Frumur', 'T-frumur', 'B-frumur'], ['Þroskast í', 'Hóstarkirtli', 'Rauðum beinmerg'], ['Vopn', 'Drápsfrumur eyða sýktum frumum', 'Mótefni bindast vökum'], ['Gegn', 'Sýklum inni í frumum', 'Sýklum utan frumna']] },
   { id: 'skipting', n: 'Frumuskipting', a: 'Mítósa', b: 'Meiósa', ath: 'Mítósa afritar frumu. Meiósa býr til kynfrumur með helmingi litninganna.', bls: 'Al 622, 650, 651', r: [
     ['Skiptingar', 'Ein', 'Tvær'], ['Dótturfrumur', 'Tvær', 'Fjórar'], ['Litningar', '46, eins og í móðurfrumu', '23, helmingur'], ['Erfðaefnið', 'Eins í þeim öllum', 'Ólíkt á milli þeirra'], ['Tilgangur', 'Vöxtur og viðgerð', 'Myndun kynfrumna']] },
-  { id: 'sykur', n: 'Sykursýki', a: 'Tegund 1', b: 'Tegund 2', ath: 'Í tegund 1 (5–10%) vantar insúlínið. Í tegund 2 (90–95%) hlusta vefirnir illa á það.', bls: 'Gu 951, 952', r: [
+  { id: 'sykur', n: 'Sykursýki', a: 'Tegund 1', b: 'Tegund 2', ath: 'Í tegund 1 vantar insúlínið. Í tegund 2, sem er langalgengust, hlusta vefirnir illa á það.', bls: 'Gu 951, 952', r: [
     ['Orsök', 'Beta-frumur eyðast og hætta að mynda insúlín', 'Vefir verða ónæmir fyrir insúlíni'], ['Byrjar', 'Oftast í bernsku eða unglingsárum', 'Oftast eftir þrítugt eða seinna'], ['Algengi', 'Um 5 til 10% tilfella', 'Um 90 til 95% tilfella'], ['Meðferð', 'Insúlín alla ævi', 'Mataræði, hreyfing og lyf']] },
   { id: 'sviti', n: 'Svitakirtlar', a: 'Eccrine', b: 'Apocrine', ath: 'Annar kælir líkamann. Hinn vaknar við kynþroska.', bls: '99, 100', r: [
     ['Hvar', 'Nær alls staðar, mest á enni, lófum og iljum', 'Handarkrikar og nári'], ['Opnast', 'Beint á yfirborð húðar', 'Í hársekk'], ['Byrjar', 'Skömmu eftir fæðingu', 'Við kynþroska'], ['Kæling', 'Kælir líkamann með uppgufun', 'Tekur ekki þátt í kælingu']] },
@@ -44,7 +44,7 @@ export const TOLUR: Tala[] = [
   T('Hjarta', 'hjarta', 'Hve miklu blóði dælir hvor hvolfi á mínútu í hvíld?', 5, 'Um 5 lítrar', 'l', [0.5, 50], 'Það er slagmagn sinnum tíðni, um 70 ml sinnum 72 slög.', 'Gu 105, 106, 229'),
   T('Hjarta', 'hjarta', 'Hver er hjartsláttartíðnin í hvíld?', 75, 'Um 75 slög', 'slög/mín.', [20, 220], 'SA-hnúturinn slær 70 til 80 sinnum á mínútu. Hver hringur tekur um 0,8 sekúndur.', 'Gu 105, 119'),
   T('Hjarta', 'osaed', 'Frá hvaða slagbilsþrýstingi telst vera háþrýstingur?', 140, '140 mmHg', 'mmHg', [80, 240], 'Fyrsta stig er 140 til 159 yfir 90 til 99.', '399'),
-  T('Öndun', 'lungu', 'Hve margar lungnablöðrur eru í lungunum?', 4.8e8, 'Um 480 milljónir', 'blöðrur', [1e4, 1e11], 'Saman mynda þær um 70 fermetra yfirborð fyrir loftskiptin.', 'Gu 489, 490', ['ochs04']),
+  T('Öndun', 'lungu', 'Hve margar lungnablöðrur eru í lungunum?', 4.8e8, 'Um 480 milljónir', 'blöðrur', [1e4, 1e11], 'Saman mynda þær 70 til 140 fermetra yfirborð fyrir loftskiptin.', 'Gu 489, 490', ['ochs04', 'rao22']),
   T('Öndun', 'lungu', 'Hve oft andar þú á mínútu í hvíld?', 12, 'Um 12 sinnum', 'sinnum', [2, 60], 'Um 500 ml fara inn og út í hvert skipti, eða 6 lítrar á mínútu.', 'Gu 471'),
   T('Öndun', 'barki', 'Hve mikið af hverjum andardrætti kemst ekki í loftskipti?', 150, 'Um 150 ml', 'ml', [10, 1000], 'Þetta loft situr eftir í öndunarveginum. Það heitir dautt rými.', 'Gu 471'),
   T('Öndun', 'thind', 'Hve stóran hluta innöndunarloftsins dregur þindin inn í rólegri öndun?', 75, 'Um 75%', '%', [5, 100], 'Róleg öndun hvílir nær eingöngu á þindinni.', 'Gu 465; 438'),
@@ -60,7 +60,7 @@ export const TOLUR: Tala[] = [
   T('Melting', 'dausgorn', 'Hve lengi er maukið á leið um smáþarmana?', 4, '3 til 5 klukkustundir', 'klst.', [0.2, 48], 'Bylgjurnar deyja út eftir fáeina sentimetra svo maukið færist að jafnaði um einn sentimetra á mínútu.', 'Gu 768'),
   T('Lifur', 'lifur', 'Hve þung er lifur í fullorðinni manneskju?', 1.5, 'Um 1,5 kg', 'kg', [0.2, 10], 'Hún er um 2% af líkamsþyngdinni. Feit lifur getur vegið 4 til 6 kg.', 'Gu 837; Ro 621'),
   T('Lifur', 'lifur', 'Hve mikið blóð fer um lifrina á mínútu í hvíld?', 1350, 'Um 1350 ml', 'ml', [100, 6000], 'Um 1050 ml koma úr portæðinni og 300 ml úr lifrarslagæðinni. Þetta eru 27% af útfalli hjartans.', 'Gu 838'),
-  T('Lifur', 'lifur', 'Hve stóran hluta af lifrinni má fjarlægja án þess að hún hætti að geta vaxið aftur?', 70, 'Allt að 70%', '%', [5, 100], 'Það sem er eftir stækkar í fulla stærð, ef hvorki bólga né veirusýking er til staðar.', 'Gu 838'),
+  T('Lifur', 'lifur', 'Hve stóran hluta af lifrinni má fjarlægja án þess að hún hætti að geta vaxið aftur?', 70, 'Allt að 70%', '%', [5, 100], 'Það sem er eftir stækkar í nær fulla stærð, ef hvorki bólga né veirusýking er til staðar.', 'Gu 838', ['ibrahim05']),
   T('Lifur', 'gallbladra', 'Hve oft fer gallsaltsameind að meðaltali hringinn milli lifrar og þarma?', 17, 'Um 17 sinnum', 'sinnum', [1, 200], 'Um 94% eru tekin upp aftur í hverri ferð.', 'Gu 785'),
   T('Lifur', 'lifur', 'Hve mikið gall býr lifrin til á dag?', 800, '600 til 1000 ml', 'ml', [50, 5000], 'Gallblaðran tekur aðeins 30 til 60 ml en þykkir gallið svo 12 klukkustunda birgðir komast fyrir.', 'Gu 783, 784'),
   T('Nýru', 'nyru', 'Hve margir nýrungar eru í hvoru nýra?', 1e6, 'Um milljón', 'nýrungar', [100, 1e9], 'Þeir eru 800.000 til 1.000.000. Nýir myndast ekki og eftir fertugt fækkar þeim um 10% á áratug.', 'Gu 305'),

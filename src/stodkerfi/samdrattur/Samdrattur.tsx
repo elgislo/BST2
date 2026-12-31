@@ -27,16 +27,16 @@ const KYN: Hluti[] = [
 ]
 const STIGIN: Record<string, number> = { sin: 0, knippi: 1, thradur: 2, trefill: 3, sarkomer: 4 }
 const BILUN: [Bilun, string][] = [['botox', 'Hvað ef taugin fær bótox?'], ['kurare', 'Hvað ef eitur lokar viðtökunum?'], ['mg', 'Hvað ef mótefni ráðast á viðtakana?']]
-const SKYR: Record<Bilun, { t: string; b: string }> = {
+const SKYR: Record<Bilun, { t: string; b: string; r?: string[] }> = {
   heilt: { t: 'Hvert boð gefur um þrefalt sterkari endaplötuspennu en þarf. Þess vegna bregst heilbrigt taugavöðvamót nánast aldrei.', b: 'Gu 85' },
   botox: { t: 'Vöðvinn lamast. Bótúlíneitur hindrar að taugin losi asetýlkólín, svo boðið nær ekki yfir bilið. Þetta gerist í matareitrun og þá geta öndunarvöðvarnir líka lamast. Bótox er sama eitur, sprautað á einn stað til að slaka á fáum vöðvum í nokkra mánuði.', b: 'Gu 85; RD 191–192' },
   kurare: { t: 'Vöðvinn lamast. Kúrare sest í viðtakana, svo boðefnið losnar eðlilega en kemst ekki að. Kúrare er gamalt örvaeitur. Lyf sem virka eins eru notuð til að slaka á vöðvum í skurðaðgerðum.', b: 'Gu 85, 86; RD 187–188' },
-  mg: { t: 'Vöðvinn verður máttlaus. Mótefni loka viðtökunum eða eyða þeim og þá er boðið oft of veikt til að kveikja boðspennu. Þetta er vöðvaslensfár (myasthenia gravis). Það fær um einn af hverjum 20.000.', b: 'Gu 86' },
+  mg: { t: 'Vöðvinn verður máttlaus. Mótefni loka viðtökunum eða eyða þeim og þá er boðið oft of veikt til að kveikja boðspennu. Þetta er vöðvaslensfár (myasthenia gravis). Það er hjá um einum af hverjum 6.000 til 8.000.', b: 'Gu 86', r: ['salari21', 'sciancalepore24'] },
   mglyf: { t: 'Nú kemst boðið í gegn. Neóstigmín hindrar ensímið sem brýtur asetýlkólín niður. Boðefnið situr lengur í bilinu og dugir þótt viðtakarnir séu fáir.', b: 'Gu 86, 87' },
 }
-const ECSKREF: { h: string; t: string; b: string }[] = [
+const ECSKREF: { h: string; t: string; b: string; r?: string[] }[] = [
   { h: 'Boðið kemur', t: 'Boðspenna berst niður hreyfitaugina og opnar spennustýrð Ca²⁺-göng í taugaendanum.', b: 'Gu 83' },
-  { h: 'Boðefnið losnar', t: 'Ca²⁺ fær blöðrurnar til að renna saman við himnuna. Um 125 blöðrur tæmast við hvert boð. Það gefur um þrefalt sterkara boð en þarf, svo heilbrigð mót bregðast nánast aldrei.', b: 'Gu 83, 85' },
+  { h: 'Boðefnið losnar', t: 'Ca²⁺ fær blöðrurnar til að renna saman við himnuna. Hjá fólki tæmast um 20 til 30 blöðrur við hvert boð, færri en hjá flestum dýrum. Djúpar fellingar í vöðvahimnunni magna boðið. Það er því sterkara en þarf og heilbrigð mót bregðast nánast aldrei.', b: 'Gu 83, 85', r: ['slater17'] },
   { h: 'Viðtakarnir opnast', t: 'Boðefnið er asetýlkólín. Tvær sameindir af því opna hvern viðtaka. Na⁺ streymir inn og myndar endaplötuspennu.', b: 'Gu 84' },
   { h: 'Boðið fer inn', t: 'Boðspenna kviknar í vöðvanum. Hún breiðist út eftir himnunni og niður T-píplurnar, djúpt inn á milli vöðvatreflanna.', b: 'Gu 87, 88' },
   { h: 'Ca²⁺ losnar', t: 'Spennunemar (DHP-viðtakar) í T-píplunni opna ryanódíngöngin á endablöðrum frymisnetsins.', b: 'Gu 88' },
@@ -73,7 +73,7 @@ export default function Samdrattur({ heim }: { heim: () => void }) {
   const [bilun, setBilun] = useState<Bilun>('heilt'), [L, setL] = useState(2.1), [hz, setHz] = useState(5), [ca, setCa] = useState(true), [atp, setAtp] = useState(true)
   useTif(ham === 'bod' || ham === 'haus' ? 100 : 0)
   const kynning = useKynning(KYN, { n: 'Vöðvi er búnt af löngum frumum', allt: 'Allur vöðvinn', smatt: 'Smelltu á hluta til að fara inn í vöðvann.', texti: <>
-    <Mal>Beinagrindarvöðvar hreyfa líkamann, halda honum uppréttum og mynda hita. Þeir eru um 40% líkamans. <H b="174; Gu 71" /></Mal>
+    <Mal>Beinagrindarvöðvar hreyfa líkamann, halda honum uppréttum og mynda hita. Þeir eru um 38% af þyngd karla og 31% af þyngd kvenna. <H b="174; Gu 71" r={['janssen00']} /></Mal>
     <Mal>Vöðvinn skiptist í knippi, knippin í þræði og hver þráður í trefla. Treflarnir toga, en aðeins þegar boð berst frá taug. Ef boðið kemst ekki til skila lamast vöðvinn. <H b="Gu 71, 73, 85–86" /></Mal>
   </> })
   const stigid = PS.profa ? stig : STIGIN[kynning.valid ?? 'sin']
@@ -109,7 +109,7 @@ export default function Samdrattur({ heim }: { heim: () => void }) {
   ) : ham === 'bod' ? (
     <><h2>{biladBod ? biladBod[1] : MJO ? 'Hvernig berst boðið?' : 'Hvernig fær taugin vöðva til að toga?'}</h2>
       {!biladBod && <Takkar merki="Skref" kostir={ECSKREF.map((x, j): [string, string] => [String(j), `${j + 1}. ${x.h}`])} gildi={String(e)} velja={(x) => leikaEC(+x, true)} />}
-      <div className="skrefid"><Mal className="meginmal">{biladBod ? <>{SKYR[bilun].t} <H b={SKYR[bilun].b} /></> : <>{E.t} <H b={E.b} /></>}</Mal>
+      <div className="skrefid"><Mal className="meginmal">{biladBod ? <>{SKYR[bilun].t} <H b={SKYR[bilun].b} r={SKYR[bilun].r} /></> : <>{E.t} <H b={E.b} r={E.r} /></>}</Mal>
         {biladBod && EC.beint && <Mal>Vöðvinn svarar þegar hann er ertur beint. Bilunin er því í taugavöðvamótunum en ekki í vöðvanum. <H b="Gu 85, 86" /></Mal>}</div>
       {biladBod ? <div className="takkar"><button type="button" className="adal" onClick={heilt}>Til baka í skrefin</button><button type="button" onClick={() => nullEC(bilun)}>Senda boðið aftur</button><button type="button" onClick={() => nullEC(bilun, true)}>Erta vöðvann beint</button>{(bilun === 'mg' || bilun === 'mglyf') && <button type="button" onClick={() => { const n = bilun === 'mg' ? 'mglyf' : 'mg'; setBilun(n); nullEC(n) }}>{bilun === 'mg' ? 'Gefa neóstigmín' : 'Taka lyfið burt'}</button>}</div>
         : <div className="takkar"><button type="button" className="adal" onClick={() => leikaEC((e + 1) % ECSKREF.length)}>{e + 1 < ECSKREF.length ? 'Næsta skref' : 'Byrja aftur'}</button>{BILUN.map(([k, t]) => <button key={k} type="button" onClick={() => { setBilun(k); nullEC(k) }}>{t}</button>)}</div>}</>

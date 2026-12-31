@@ -18,7 +18,7 @@ import './tharma.css'
 
 const HORN: Horn = { fra: [0, 2.6, 31], a: [0, 2.2, 0] }, HORN_L: Horn = { fra: [0, 0.4, 25], a: [0, -1.2, 0] }
 const SPURT: [string, ReactNode][] = [
-  ['Hvað eru margar taugafrumur í þarmaveggnum?', <>Þarmataugakerfið (enteric nervous system) er í þarmaveggnum sjálfum. Í því eru um 100 milljónir taugafrumna, álíka margar og í allri mænunni. Það nær frá vélinda alla leið að endaþarmsopi. <H b="Gu 755; Gr 47" /></>],
+  ['Hvað eru margar taugafrumur í þarmaveggnum?', <>Þarmataugakerfið (enteric nervous system) er í þarmaveggnum sjálfum. Í því eru um 170 milljónir taugafrumna, litlu færri en í allri mænunni þar sem þær eru um 200 milljónir. Það nær frá vélinda alla leið að endaþarmsopi. <H b="Gu 755; Gr 47" r={['michel22', 'pavlov25', 'bahney17']} /></>],
   ['Hvað gera taugaflækjurnar tvær?', <>Myenteric plexus liggur á milli lengdar- og hringvöðvalagsins og stýrir mest hreyfingunum: tóninum, krafti samdráttanna, taktinum og hraða bylgjunnar. Submucosal plexus er undir slímhúðinni og stýrir mest seytinu og blóðflæðinu á staðnum. <H b="Gu 755, 756" /></>],
   ['Hvað er lögmál þarmanna?', <>Teygja á þarmaveggnum kallar á kreist um 2 til 3 sentimetra fyrir aftan bitann. Kreistið færist í átt að honum og ýtir innihaldinu 5 til 10 sentimetra í átt að endaþarmi. Þarmurinn slakar stundum á nokkra sentimetra fyrir framan (receptive relaxation). Án myenteric plexus er þetta veikt eða ekkert. <H b="Gu 759" /></>],
   ['Hvað gera flökkutaugin og driftaugarnar?', <>Seftaugarnar, þar á meðal flökkutaugin, auka virkni netsins og flest í meltingunni örvast. Driftaugarnar draga yfirleitt úr henni, mest með því að noradrenalín hamlar taugafrumum netsins. Mjög sterk örvun þeirra getur nánast stöðvað það sem er í þörmunum. <H b="Gu 757" /></>],
@@ -63,7 +63,7 @@ export default function Tharmar({ ramma }: { ramma: Rammi }) {
     ? <div className="th-spjald"><h2>Klipptu á taugarnar</h2><Mal>Flökkutaugin og driftaugarnar tengja heilann við þarmana. Klipptu á báðar og sjáðu hvað verður um bitann.</Mal>
       <div className="takkar"><button type="button" className="adal" onClick={klippaBada} disabled={!!g.sef.mark}>Klippa á báðar</button></div><Mal className="smatt">Þú getur líka smellt á taugarnar sjálfar.</Mal></div>
     : fasi === 'klipptur'
-    ? <div className="th-spjald"><p className="talning">Heilinn er úr sambandi</p><h2>Samt heldur bitinn áfram</h2><Mal>Í þarmaveggnum er þarmataugakerfið með um 100 milljónir taugafrumna. Teygja á veggnum nægir til að kreista fyrir aftan bitann. <H b="Gu 755, 759" /></Mal>
+    ? <div className="th-spjald"><p className="talning">Heilinn er úr sambandi</p><h2>Samt heldur bitinn áfram</h2><Mal>Í þarmaveggnum er þarmataugakerfið með um 170 milljónir taugafrumna. Teygja á veggnum nægir til að kreista fyrir aftan bitann. <H b="Gu 755, 759" r={['michel22', 'pavlov25']} /></Mal>
       <Mal className="smatt">Án flökkutaugarinnar vantar tóninn, svo ferðin er hægari og hægðatregða getur fylgt. <H b="Gu 737" /></Mal>
       <div className="takkar"><button type="button" className="adal" onClick={byrja}>Taka við af netinu</button></div></div>
     : fasi === 'leikur'

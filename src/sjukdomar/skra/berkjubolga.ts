@@ -23,7 +23,7 @@ export const berkjubolga: Sjukdomur = {
     stig: [
       { n: 'Heilbrigt', h: 'Hreint og opið', x: 'Þekjan er með bifhærðar frumur og bikarfrumur. Bikarfrumurnar búa til slímið.', b: '433' },
       { n: 'Veiran sest að', h: 'Byrjar oft sem kvef', x: 'Í um 9 af hverjum 10 tilvikum er veira að verki, oft sama veiran og veldur kvefi eða inflúensu.', b: '452', r: ['ber_rev'] },
-      { n: 'Bólga og slím', h: 'Nú er hóstað upp', x: 'Hósti getur blásið loftinu út á yfir 100 kílómetra hraða. Barkinn leggst þá saman í mjóa rifu og loftið tekur slímið með.', b: 'Gu 473', r: ['ber_rev'] },
+      { n: 'Bólga og slím', h: 'Nú er hóstað upp', x: 'Loftið þýtur út, að jafnaði á um 50 kílómetra hraða við munninn. Barkinn leggst þá saman í mjóa rifu og loftið tekur slímið með.', b: 'Gu 473', r: ['ber_rev', 'han21'] },
       { n: 'Eftir sýkinguna', h: 'Hóstinn heldur áfram', x: 'Bifhærðar frumur hafa losnað af og vegurinn er viðkvæmur. Lítil erting dugar þá til að koma hósta af stað.', r: ['ber_vei', 'ber_rev'] },
       { n: 'Bati', h: 'Þekjan grær', x: 'Hósti stendur að meðaltali í tæpar þrjár vikur. Eftir inflúensu getur þekjan verið allt að sex vikur að ná sér.', r: ['ber_hosti', 'ber_vei'] },
     ],

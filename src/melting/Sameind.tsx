@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { H } from '../components/Smatt'
 import type { Matur, Stod } from './MaltidSena'
 
 type Efni = Exclude<Matur, 'samloka'>
@@ -51,7 +52,7 @@ function Fita({ stod, gert }: { stod: Stod; gert: boolean }) {
   )
 }
 export interface Skref { ur: string; ens?: string; ph?: string; hormon?: string; timi?: string }
-const TIMI: Partial<Record<Stod, string>> = { magi: '2 til 4 klst.', tharmar: '3 til 5 klst. í smáþörmum', ristill: '3 til 10 klst.' }
+const TIMI: Partial<Record<Stod, string>> = { magi: '2 til 4 klst.', tharmar: '3 til 5 klst. í smáþörmum', ristill: 'oftast sólarhringur eða lengur' }
 const PH: Partial<Record<Stod, string>> = { magi: 'um 2', skeifa: 'brissafi um 8' }
 const SKREF: Record<Efni, Record<Exclude<Stod, 'ristill'>, Skref>> = {
   kolvetni: { munnur: { ur: 'Sterkja verður maltósi, maltótríósi og dextrín', ens: 'Munnvatnsamýlasi' }, velinda: { ur: 'Amýlasinn heldur áfram í tuggunni' }, magi: { ur: 'Amýlasinn virkar í um klukkustund, þar til sýran stöðvar hann' }, skeifa: { ur: 'Það sem eftir er af sterkju verður maltósi', ens: 'Brisamýlasi', hormon: 'Sekretín' }, tharmar: { ur: 'Maltósi verður tveir glúkósar', ens: 'Maltasi, súkrasi, laktasi' }, frasog: { ur: 'Glúkósi fer í blóðið' } },
@@ -62,7 +63,7 @@ const HEITI: Record<Efni, string> = { kolvetni: 'Sterkja', protein: 'Prótein', 
 
 /** Stækkunargler sem sýnir hvað gerist við sameindirnar á hverri stöð. */
 export function Staekkun({ matur, stod, gert }: { matur: Matur; stod: Stod; gert: boolean }) {
-  if (stod === 'ristill') return <aside className="staekkun"><dl><div><dt>Dvalartími</dt><dd>{TIMI.ristill}</dd></div><div><dt>Tekið upp</dt><dd>Vatn og jónir</dd></div><div><dt>Bakteríur mynda</dt><dd>B- og K-vítamín</dd></div></dl></aside>
+  if (stod === 'ristill') return <aside className="staekkun"><dl><div><dt>Dvalartími</dt><dd>{TIMI.ristill} <H r={['jiang20']} /></dd></div><div><dt>Tekið upp</dt><dd>Vatn og jónir</dd></div><div><dt>Bakteríur mynda</dt><dd>B- og K-vítamín</dd></div></dl></aside>
   const allt = matur === 'samloka', efni: Efni[] = allt ? ['kolvetni', 'protein', 'fita'] : [matur], s = efni.map((e) => SKREF[e][stod])
   return (
     <aside className={`staekkun ${allt ? 'thrjar' : ''}`}>

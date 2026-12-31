@@ -171,7 +171,7 @@ export default function Bregst({ heim }: { heim: () => void }) {
       <div className="skipting"><span style={{ flexGrow: DY.vodvi, background: '#e0707a' }}>{DY.vodvi > 0.2 ? 'Vöðvi' : ''}</span><span style={{ flexGrow: DY.fita, background: '#f0c64a' }}>{DY.fita > 0.14 ? 'Fita' : ''}</span><span style={{ flexGrow: DY.or, background: '#c9a58f' }}>{DY.or > 0.2 ? 'Örvefur' : ''}</span></div>
     </>}
     <div className="valkostir i-rod"><button type="button" aria-pressed={!syni} onClick={() => setSyni(false)}>Himnan</button><button type="button" aria-pressed={syni} onClick={() => setSyni(true)}>Vöðvasýni</button></div>
-    <Mal className="smatt">Genið er á X-litningi og leggst því nánast bara á drengi, um 1 af hverjum 3.500. Einkennin sjást fyrir fimm ára aldur og flestir nota hjólastól á unglingsárum. Hjartavöðvinn skemmist líka. <H b="Ro 802–803" /></Mal>
+    <Mal className="smatt">Genið er á X-litningi og leggst því nánast bara á drengi, um 1 af hverjum 5.000. Einkennin sjást fyrir fimm ára aldur og flestir nota hjólastól á unglingsárum. Hjartavöðvinn skemmist líka. <H b="Ro 802–803" r={['crisafulli20']} /></Mal>
   </>
   const sjuk = SL.S
   const slRofi = <div className="valkostir i-rod">{SLE.map(([k, n]) => <button key={k} type="button" aria-pressed={sl === k} onClick={() => { setSl(k); setLyf(false) }}>{n}</button>)}</div>
