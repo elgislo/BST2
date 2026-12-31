@@ -1140,3 +1140,8 @@ if vill('gentamicin'):
     # Litla eining netkorns úr E. coli með gentamícíni (LLL), 8CGU. Gentamícínið í A-sætinu, um 9 Å frá A1408 í 16S-RNA, er valið. Aðeins það sem er innan 32 Å frá lyfinu er tekið með, breyttir kirnisgrunnar líka.
     A = [a for a in lesa('8CGU.cif') if a[1] not in ('HOH', 'MG', 'K')]; er = lambda a: a[1] == 'LLL' and a[2] == 'A' and a[3] == 1603; m = X([a for a in A if er(a)]).mean(0)
     gera('gentamicin', [a for a in A if er(a) or (a[1] != 'LLL' and np.linalg.norm(np.array(a[6]) - m) < 32)], er, himna=False, hyrn=24000, fram=0.4, skali=0.75)
+if vill('omalizumab'):
+    # IgE-Fc úr mönnum (keðjur G og I) með Fab-armi ómalízúmabs (A og B), 5HYS. Aðrir Fab-armar í kristallinum snerta Fc-hlutann lítið (talið innan 4,5 Å) og eru ekki með. Fab-armurinn er teiknaður sem mótefnið.
+    A = [a for a in lesa('5HYS.pdb') if a[5]]; B = [a for a in A if a[2] in 'GI']; P = X(B)
+    Fb = [a for a in A if a[2] in 'AB']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('omalizumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
