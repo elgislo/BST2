@@ -1265,3 +1265,7 @@ if vill('osimertinib'):
     # Týrósínkínasahluti EGFR úr mönnum með osimertíníbi (YY3) föstu á cysteini 797, 4ZAU.
     A = [a for a in lesa('4ZAU.cif') if a[1] != 'HOH']; er = lambda a: a[1] == 'YY3'; k = [a[2] for a in A if er(a)][0]
     gera('osimertinib', [a for a in A if a[2] == k and (a[5] or er(a))], er, himna=False, fram=0.4, auka=30, skali=1.2)
+if vill('flumazenil'):
+    # GABA-A-viðtaki úr mönnum (alfa1, beta2, gamma2) með flúmazeníli (FYP) milli alfa- og gamma-einingar og GABA (ABU), 6D6U. Lega í himnu: OPM. Sykrum og mótefnabútum er sleppt.
+    A = [a for a in upp(lesa('opm_6d6u.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('FYP', 'ABU'))]; print({c: sum(1 for a in A if a[2] == c) for c in 'ABCDE'})
+    er = lambda a: a[1] == 'FYP'; gera('flumazenil', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'gaba': [a for a in A if a[1] == 'ABU']})
