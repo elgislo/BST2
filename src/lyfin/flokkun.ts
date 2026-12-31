@@ -36,10 +36,10 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Líffæraígræðsla', ['ciklosporin', 'mykofenolat']],
   ],
   hjarta: [
-    ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol', 'propranolol', 'hydroklortiazid', 'spironolakton', 'verapamil', 'klonidin']],
+    ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol', 'propranolol', 'hydroklortiazid', 'spironolakton', 'verapamil', 'klonidin', 'hydralasin']],
     ['Hjartaöng', ['nitroglyserin', 'metoprolol', 'propranolol', 'amlodipin', 'verapamil', 'ivabradin']],
     ['Hjartsláttartruflanir', ['propranolol', 'verapamil', 'digoxin', 'amiodaron', 'atropin', 'flekainid']],
-    ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'sakubitril', 'metoprolol', 'empagliflozin', 'spironolakton', 'ivabradin', 'dobutamin']],
+    ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'sakubitril', 'metoprolol', 'empagliflozin', 'spironolakton', 'ivabradin', 'dobutamin', 'hydralasin']],
     ['Blóðtappar', ['magnyl', 'klopidogrel', 'tikagrelor', 'warfarin', 'apixaban', 'rivaroxaban', 'heparin', 'alteplasi']],
     ['Blæðingar', ['tranexamsyra', 'kvitamin']],
     ['Kólesteról', ['atorvastatin', 'ezetimib', 'evolokumab']],
