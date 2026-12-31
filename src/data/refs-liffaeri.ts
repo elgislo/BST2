@@ -80,5 +80,9 @@ export const REFS_LIFF: Heimild[] = [
   g('oral02', 'Oral, E. A., Simha, V., Ruiz, E., o.fl. (2002). Leptin-Replacement Therapy for Lipodystrophy. New England Journal of Medicine, 346(8), 570–578.', '10.1056/nejmoa012437'),
   g('safarzadeh13', 'Safar Zadeh, E., Lungu, A. O., Cochran, E. K., o.fl. (2013). The liver diseases of lipodystrophy: The long-term effect of leptin treatment. Journal of Hepatology, 59(1), 131–137.', '10.1016/j.jhep.2013.02.007'),
   g('guglielmo21', 'Guglielmo, M., Lin, A., Dey, D., o.fl. (2021). Epicardial fat and coronary artery disease: Role of cardiac imaging. Atherosclerosis, 321, 30–38.', '10.1016/j.atherosclerosis.2021.02.008'),
+  g('nnr23', 'Blomhoff, R., Andersen, R., Arnesen, E. K., o.fl. (2023). Nordic Nutrition Recommendations 2023. Nordic Council of Ministers.', '10.6027/nord2023-003'),
+  { id: 'rds24', tegund: 'gogn', texti: 'Embætti landlæknis (2024). Ráðlagðir dagskammtar og nægjanleg neysla af vítamínum og steinefnum. Byggt á Nordic Nutrition Recommendations 2023.', url: 'https://island.is/mataraedi-radleggingar-landlaeknis' },
+  g('sakurai21', 'Sakurai-Yageta, M., Mashimo, Y., Kuroishi, T., o.fl. (2021). Association between Serum Biotin Levels and Cedar Pollinosis in Japanese Schoolchildren. Journal of Nutritional Science and Vitaminology, 67(4), 211–216.', '10.3177/jnsv.67.211'),
+  g('trueb16', 'Trüeb, R. M. (2016). Serum biotin levels in women complaining of hair loss. International Journal of Trichology, 8(2), 73.', '10.4103/0974-7753.188040'),
   g('fedorenko12', 'Fedorenko, A., Lishko, P. V. og Kirichok, Y. (2012). Mechanism of fatty-acid-dependent UCP1 uncoupling in brown fat mitochondria. Cell, 151(2), 400–413.', '10.1016/j.cell.2012.09.010'),
 ]

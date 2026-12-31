@@ -25,6 +25,7 @@ import { SPURN as lyf } from '../lyfin/spurn'
 import { SPURN as magi } from '../magi/spurn'
 import { SPURN as tharmar } from '../tharmar/spurn'
 import { SPURN as melting } from '../melting/spurn'
+import { SPURN as naering } from '../naering/spurn'
 import { SPURN as ensim } from '../melting/spurnensim'
 import { SPURN as nyrun } from '../nyru/spurn'
 import { SPURN as ondun } from '../ondun/spurn'
@@ -47,14 +48,14 @@ export const hormonaspurn = (): Spurn[] => { const K = [...new Set(HORMON.map((x
   { q: `Hvað gerir ${h.n}?`, o: [h.gerir, ...val(G, 3, h.gerir)], x: `${h.n} kemur úr: ${k.n.toLowerCase()}.`, b: h.b },
 ]) }
 export interface Pottspurn extends Spurn { k: string }
-const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, fitan, sogaedar, ondun, munnur, rodd, taugar, heili, maena, auga, eyra, snertiskyn, nef, utkirtlar, melting, magi, tharmar, botnlangi, lifur, bris, nyrun, aexlun, brjostid, kirtlar: hormonaspurn(), innkirtlar, ensim, varnir, ofnaemi, jafnvaegi, sjukdomar, raskanir: RASKANIR.flatMap((s) => s.spurn), heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir, ...SPURN_STOD }
+const SAFN: Record<string, Spurn[]> = { grunnur, hjarta, blodras, blodid, hudin, fitan, sogaedar, ondun, munnur, rodd, taugar, heili, maena, auga, eyra, snertiskyn, nef, utkirtlar, melting, naering, magi, tharmar, botnlangi, lifur, bris, nyrun, aexlun, brjostid, kirtlar: hormonaspurn(), innkirtlar, ensim, varnir, ofnaemi, jafnvaegi, sjukdomar, raskanir: RASKANIR.flatMap((s) => s.spurn), heilkenni: HEILKENNI.flatMap((s) => s.spurn), lyf, fruman, vefir, ...SPURN_STOD }
 export const POTTUR: Pottspurn[] = Object.entries(SAFN).flatMap(([k, s]) => s.map(({ q, o, x, b, r }) => ({ q, o, x, b, r, k })))
 export const PKAFLAR = Object.keys(SAFN)
 export const erStod = (k: string) => k.startsWith('stod-')
 /** Svæðin á líkamanum sem lýsast þegar spurt er úr stoðkerfinu. */
 export const svaediKafla = (k: string) => STODKAFLAR.flatMap((f) => f.k).find((x) => x.slod === k)?.hluti ?? []
 export const nafnKafla = (k: string) => ALLIR_KAFLAR.find((x) => x.slod === k)?.nafn ?? k
-export const LIFKAFLA: Record<string, string> = { hjarta: 'hjarta', blodras: 'osaed', blodid: 'beinmergur', sogaedar: 'milta', ondun: 'lungu', munnur: 'tunga', rodd: 'barkakyli', taugar: 'maena', heili: 'heili', maena: 'maena', auga: 'augu', eyra: 'eyru', snertiskyn: 'heili', nef: 'nef', utkirtlar: 'munnvatn', melting: 'magi', magi: 'magi', tharmar: 'dausgorn', botnlangi: 'botnlangi', lifur: 'lifur', bris: 'bris', nyrun: 'nyru', aexlun: 'leg', kirtlar: 'heiladingull', innkirtlar: 'skjaldkirtill', ensim: 'bris', varnir: 'hostarkirtill', ofnaemi: 'berkjur', jafnvaegi: 'hjarta', sjukdomar: 'berkjur', raskanir: 'heili', heilkenni: 'heili', lyf: 'heili' }
+export const LIFKAFLA: Record<string, string> = { hjarta: 'hjarta', blodras: 'osaed', blodid: 'beinmergur', sogaedar: 'milta', ondun: 'lungu', munnur: 'tunga', rodd: 'barkakyli', taugar: 'maena', heili: 'heili', maena: 'maena', auga: 'augu', eyra: 'eyru', snertiskyn: 'heili', nef: 'nef', utkirtlar: 'munnvatn', melting: 'magi', naering: 'dausgorn', magi: 'magi', tharmar: 'dausgorn', botnlangi: 'botnlangi', lifur: 'lifur', bris: 'bris', nyrun: 'nyru', aexlun: 'leg', kirtlar: 'heiladingull', innkirtlar: 'skjaldkirtill', ensim: 'bris', varnir: 'hostarkirtill', ofnaemi: 'berkjur', jafnvaegi: 'hjarta', sjukdomar: 'berkjur', raskanir: 'heili', heilkenni: 'heili', lyf: 'heili' }
 
 /* ---------- Árangur, geymdur í vafranum ---------- */
 const LYKILL = 'liffaerin-prof'

@@ -1,0 +1,19 @@
+import type { Spurn } from '../svid/Prof'
+
+/** Spurningar um næringuna, samdar fyrir þessa síðu. Rétta svarið er alltaf fyrst og svörunum er ruglað í Prof. */
+export const SPURN: Spurn[] = [
+  { q: 'Hvaða orkuefni gefur mesta orku í hverju grammi?', o: ['Fita, um 9 kkal', 'Kolvetni, um 4 kkal', 'Prótein, um 4 kkal', 'Þau gefa öll jafn mikið'], x: 'Kolvetni og prótein gefa um 4 kkal á gramm en fita um 9.', b: 'Gu 843' },
+  { q: 'Hvert fer stærsti hluti orkunnar sem kyrrsetumaður notar á dag?', o: ['Í grunnefnaskipti', 'Í hreyfingu', 'Í meltingu matarins', 'Í að halda á sér hita'], x: 'Grunnefnaskiptin eru um 60%, hreyfing um 30% og melting um 8%.', b: 'Gu 863, 865' },
+  { q: 'Hvers vegna er D-vítamín ólíkt flestum öðrum vítamínum?', o: ['Húðin getur búið það til í sólarljósi', 'Það leysist í vatni', 'Bakteríur í ristli búa það til', 'Líkaminn geymir ekkert af því'], x: 'Útfjólubláir geislar breyta efni í húðinni í D-vítamín.', b: 'Gu 960' },
+  { q: 'Hvaða vítamín vantar helst eftir mikla sýklalyfjagjöf?', o: ['K-vítamín', 'A-vítamín', 'D-vítamín', 'B12-vítamín'], x: 'Bakteríur ristilsins búa til K-vítamín. Drepist þær storknar blóðið seint.', b: 'Gu 855' },
+  { q: 'Af hverju dugar A-vítamínforðinn í marga mánuði en B-vítamínin stutt?', o: ['A leysist í fitu og geymist í lifrinni, B-vítamínin leysast í vatni', 'B-vítamínin eyðileggjast í maganum', 'A-vítamín er búið til í húðinni', 'Lifrin geymir ekki vítamín'], x: 'Forði A-vítamíns í lifrinni dugar í 5 til 10 mánuði, en skortur á B-vítamínum getur sést á fáum dögum.', b: 'Gu 852, 853' },
+  { q: 'Hver er algengasta orsök B12-skorts?', o: ['Maginn myndar ekki innri þátt', 'Of lítið B12 í matnum', 'Lifrin geymir það ekki', 'Brisið myndar ekki lípasa'], x: 'Án innri þáttar tekur dausgörnin B12 ekki upp. Þá kemur blóðkornafár.', b: 'Gu 854' },
+  { q: 'Hvað gerist í skyrbjúgi?', o: ['Kollagen verður veikt svo sár gróa ekki og æðar rofna', 'Beinin verða lin vegna kalkskorts', 'Sjónin hverfur í rökkri', 'Skjaldkirtillinn stækkar'], x: 'Skyrbjúgur stafar af skorti á C-vítamíni, sem þarf til að búa til sterkt kollagen.', b: 'Gu 855' },
+  { q: 'Hvaða skortur veldur taugakröm (beriberi)?', o: ['Þíamín (B1)', 'Níasín (B3)', 'C-vítamín', 'Járn'], x: 'Án þíamíns vinna frumurnar illa orku úr kolvetnum. Taugar og hjarta gefa eftir.', b: 'Gu 853' },
+  { q: 'Hvers vegna er ráðlagður járnskammtur kvenna á barneignaraldri hærri en karla?', o: ['Þær tapa járni með tíðablæðingum', 'Þær taka járn verr upp', 'Þær hafa meiri blóðrauða', 'Estrógen eyðir járni'], x: 'Konur tapa um 1,3 mg af járni á dag en karlar um 0,6 mg.', b: 'Gu 419' },
+  { q: 'Hvað gerist þegar joð vantar lengi?', o: ['Skjaldkirtillinn stækkar og verður struma', 'Beinin verða lin', 'Blóðið storknar seint', 'Tennurnar losna'], x: 'Heiladingullinn rekur á eftir kirtlinum, sem stækkar þegar hann nær ekki að mynda nóg af hormónum.', b: 'Gu 917' },
+  { q: 'Hvað gerist fyrst þegar maður hættir alveg að borða?', o: ['Glýkógenið klárast á um hálfum degi', 'Próteinin eru brotin niður strax', 'Fitan er öll notuð fyrsta daginn', 'Heilinn hættir að nota glúkósa'], x: 'Kolvetnaforðinn er aðeins nokkur hundruð grömm. Síðan tekur fitan við og lifrin myndar ketóna.', b: 'Gu 852' },
+  { q: 'Hvaða ensím er sínk hluti af?', o: ['Kolsýruanhýdrasi í rauðum blóðkornum', 'Pepsín', 'Amýlasi í munnvatni', 'Lípasi í brisinu'], x: 'Kolsýruanhýdrasi hraðar því að koltvísýringur bindist vatni. Sínk er líka í peptíðösum sem melta prótein.', b: 'Gu 856' },
+  { q: 'Hvar í líkamanum er nær allt kalíum?', o: ['Inni í frumunum', 'Í blóðvökvanum', 'Í beinunum', 'Í lifrinni'], x: 'Yfir 98% af kalíum líkamans eru inni í frumunum og aðeins um 2% utan þeirra.', b: 'Gu 361' },
+  { q: 'Lækki kalk í blóði, hvað gerist í taugunum?', o: ['Þær senda boð af sjálfu sér og vöðvar krampast', 'Þær hætta að senda boð', 'Mýlið eyðist', 'Ekkert, beinin bæta strax upp'], x: 'Lágt kalk gerir taugaþræði óstöðuga og veldur krampa.', b: 'Gu 856' },
+]
