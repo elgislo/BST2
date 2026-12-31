@@ -61,10 +61,10 @@ export const sefunar: Heilkenni = {
     {
       t: 'Hve margir', h: 'Sjaldgæft en alvarlegt', x: 'Tölur eru misjafnar því þetta er sjaldgæft og væg tilvik greinast ekki alltaf.', b: 'Go 1037', r: ['nms_dauda', 'nms_loraz'], vissa: 'liklegt', sena: 'Fjoldinn',
       kostir: [
-        { n: 'Af þúsund á lyfinu', x: 'Á milli 2 og 14 af hverjum 1000 sem taka geðrofslyf. Hér lýsa 8.', b: 'Go 1037' },
+        { n: 'Af þúsund á lyfinu', x: 'Um 1 af hverjum 1000 eða færri í þremur stórum rannsóknum. Eldri tölur eru 2 til 14 af 1000.', b: 'Go 1037', r: ['nms_hongkong', 'nms_danmork', 'nms_moskva', 'nms_skekkja'] },
         { n: 'Lifa ekki af', x: 'Um 8 af hverjum 100 dóu í safni 683 birtra tilvika.', r: ['nms_dauda'] },
       ],
-      smatt: 'Aðrar rannsóknir hafa fundið bæði lægri og hærri tölur.',
+      smatt: 'Stóru rannsóknirnar náðu til 79 til 298 þúsund manns hver. Samantekt á 26 mælingum sýndi að því minni sem rannsóknin var, því hærri varð talan.',
     },
   ],
   breytt: [

@@ -5,7 +5,7 @@ const HORN: Sjukdomur['bilun']['horn'] = { fra: [0.8, 0.8, 14], a: [0.4, 0, 0] }
 export const blodtappi: Sjukdomur = {
   id: 'blodtappi', n: 'Blóðtappi í fæti og lungum', flokkur: 'hjarta', lina: 'Tappi í bláæð getur borist til lungna', litur: '#8a2a4a', leit: 'djúpbláæðasegi segarek lungnablóðrek DVT blóðsegi storknun flug rúmlega',
   hvar: {
-    h: 'Ein leið úr fæti í lungu', x: 'Yfir 95% blóðtappa sem berast til lungna koma úr djúpum bláæðum fótanna. Smelltu á stað.', b: 'Ro 90, 482',
+    h: 'Ein leið úr fæti í lungu', x: 'Flestir blóðtappar sem berast til lungna koma úr djúpum bláæðum fótanna. Hjá fólki með lungnatappa finnst tappi þar þó aðeins hjá um 7 af hverjum 10. Smelltu á stað.', b: 'Ro 90, 482', r: ['lee21pe'],
     stadir: [
       { id: 'faetur', n: 'Fótur', p: [0.9, -4.2, 0], hl: 90, sv: 'blettur', d: 11, m: 'Tappi myndast', an: { h: 'Vöðvarnir dæla', x: 'Þegar þú gengur kreista vöðvarnir bláæðarnar. Lokur hindra að blóðið renni til baka.', b: '375' }, med: { h: 'Djúpbláæð stíflast', x: 'Hættan er mest þegar tappinn nær upp í hné eða ofar.', b: 'Ro 89, 90' } },
       { id: 'hjarta', n: 'Hægra hjarta', p: [0.15, 3.65, 0.75], hl: -90, lif: ['hjarta'], d: 9, m: 'Fer hér í gegn', med: { h: 'Aukið álag', x: 'Bitinn fer í gegnum hægri hlutann. Festist hann í lungunum þarf hjartað að dæla á móti stíflu.', b: 'Ro 90, 482, 483' } },
@@ -46,7 +46,7 @@ export const blodtappi: Sjukdomur = {
   kedja: ['Blóðið stendur kyrrt', 'Lifrin býr til storkuþætti', 'Þrombín býr til fíbrín', 'Tappinn vex og getur losnað'],
   lyf: [{ id: 'warfarin', skref: 'Ensímið', hlekkur: 1 }, { id: 'apixaban', skref: 'Ensímið', hlekkur: 2 }, { id: 'heparin', skref: 'Brúin', hlekkur: 2 }],
   spurn: [
-    { q: 'Hvaðan koma flestir blóðtappar sem enda í lungum?', o: ['Úr djúpum bláæðum fótanna', 'Úr ósæðinni', 'Úr heilanum', 'Úr slagæðum handanna'], x: 'Yfir 95% þeirra koma þaðan.', b: 'Ro 90, 482' },
+    { q: 'Hvaðan koma flestir blóðtappar sem enda í lungum?', o: ['Úr djúpum bláæðum fótanna', 'Úr ósæðinni', 'Úr heilanum', 'Úr slagæðum handanna'], x: 'Flestir koma þaðan. Í rannsókn á 1.012 manns með lungnatappa fannst tappi í djúpum bláæðum hjá um 7 af hverjum 10.', b: 'Ro 90, 482', r: ['lee21pe'] },
     { q: 'Hvað hjálpar blóðinu mest upp úr fótunum?', o: ['Vöðvarnir og lokurnar í bláæðunum', 'Slagæðarnar', 'Nýrun', 'Þyngdaraflið'], x: 'Vöðvarnir kreista og lokurnar hindra bakflæði.', b: '375' },
     { q: 'Í hvaða átt vex tappi í bláæð?', o: ['Í átt að hjartanu', 'Frá hjartanu', 'Út í húðina', 'Hann vex aldrei'], x: 'Hann vex með straumnum. Endinn er laus í sér og getur brotnað af.', b: 'Ro 88' },
     { q: 'Hvaða hluti hjartans lendir fyrst í vanda við stórt lungnablóðrek?', o: ['Hægri hlutinn', 'Vinstri hlutinn', 'Kransæðarnar', 'Ósæðarlokan'], x: 'Hann dælir blóðinu til lungnanna.', b: 'Ro 90, 483' },

@@ -49,7 +49,7 @@ export const hvitblaedi: Sjukdomur = {
     { q: 'Hvað einkennir sprengifrumurnar?', o: ['Þær skipta sér en þroskast ekki', 'Þær þroskast of hratt', 'Þær skipta sér aldrei', 'Þær eru stækkuð rauðkorn'], x: 'Þroskastöðvunin er kjarninn í sjúkdómnum.', b: 'Ro 431' },
     { q: 'Hvers vegna fær fólk marbletti?', o: ['Það vantar blóðflögur', 'Það vantar járn', 'Æðarnar eru stíflaðar', 'Blóðið er of þykkt'], x: 'Mergurinn býr til of fáar.', b: '347; Ro 431' },
     { q: 'Er fjöldi hvítra blóðkorna alltaf mjög hár?', o: ['Nei, oft er hann undir 10.000', 'Já, alltaf yfir 100.000', 'Já, annars er þetta ekki hvítblæði', 'Nei, hann er alltaf núll'], x: 'Þess vegna þarf stundum mergsýni.', b: 'Ro 431' },
-    { q: 'Hvert er markmið meðferðarinnar?', o: ['Að fækka sprengifrumum svo mergurinn nái sér', 'Að auka fjölda sprengifrumna', 'Að fjarlægja öll beinin', 'Að þynna blóðið'], x: 'Allt að 80% barna á aldrinum 2 til 10 ára læknast af eitilfrumugerðinni.', b: 'Ro 431, 433' },
+    { q: 'Hvert er markmið meðferðarinnar?', o: ['Að fækka sprengifrumum svo mergurinn nái sér', 'Að auka fjölda sprengifrumna', 'Að fjarlægja öll beinin', 'Að þynna blóðið'], x: 'Um 90% barna og unglinga með eitilfrumugerðina eru á lífi fimm árum eftir greiningu.', r: ['hunger12'] },
   ],
   visb: ['Barn er óvenju þreytt og fölt.', 'Það fær hita aftur og aftur og er með verki í fótleggjum.', 'Marblettir koma án skýringar.', 'Óþroskaðar frumur fylla beinmerginn.'],
 }

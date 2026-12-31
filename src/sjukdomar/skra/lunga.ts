@@ -7,7 +7,7 @@ export const lunga: Sjukdomur = {
   hvar: {
     h: 'Yst í lungunum', x: 'Sýkingin sest í lungnablöðrurnar, þar sem súrefnið fer yfir í blóðið. Smelltu á stað.', b: '451',
     stadir: [
-      { id: 'kok', n: 'Nef og kok', p: [0.05, 5.9, 0.7], hl: 90, sv: 'blettur', d: 7, m: 'Hér byrjar það oft', an: { h: 'Pneumókokkar án einkenna', x: 'Um 20% fullorðinna eru með bakteríuna í kokinu.', b: 'Ro 488' }, med: { h: 'Kvef á undan', x: 'Veirusýking í efri öndunarvegi kemur oft á undan. Svo berst bakterían niður, til dæmis í svefni.', b: '451; Ro 486, 488' } },
+      { id: 'kok', n: 'Nef og kok', p: [0.05, 5.9, 0.7], hl: 90, sv: 'blettur', d: 7, m: 'Hér byrjar það oft', an: { h: 'Pneumókokkar án einkenna', x: 'Um 6 til 10% fullorðinna eru með bakteríuna í nefi eða koki. Hún er algengari hjá þeim sem umgangast ung börn.', r: ['safadi25', 'tinggaard26'] }, med: { h: 'Kvef á undan', x: 'Veirusýking í efri öndunarvegi kemur oft á undan. Svo berst bakterían niður, til dæmis í svefni.', b: '451; Ro 486, 488' } },
       { id: 'blodrur', n: 'Lungnablöðrur', p: [-0.95, 3.6, 0.5], hl: -90, lif: ['lungu'], m: 'Fyllast af vökva', an: { h: 'Þunnur veggur milli lofts og blóðs', x: 'Átfrumur éta það sem kemst alla leið hingað.', b: '435' }, med: { h: 'Lungað verður þétt', x: 'Vökvi, frumur og fíbrín koma í stað loftsins. Þetta er oftast neðarlega í lunganu.', b: '451; Ro 488' } },
       { id: 'fleidra', n: 'Fleiðra', p: [1.15, 3, 0.55], hl: 90, sv: 'blettur', d: 8, m: 'Takverkur', med: { h: 'Bólgan nær út í fleiðruna', x: 'Þá stingur við djúpan andardrátt. Stundum safnast gröftur á milli laganna.', b: 'Ro 486, 488' } },
     ],

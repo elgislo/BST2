@@ -24,7 +24,7 @@ export const slimseigja: Sjukdomur = {
       { n: 'Heilbrigt', h: 'Þunnt slím á ferð', x: 'Ryk og bakteríur festast í slíminu og berast upp.', b: 'Ja 44' },
       { n: 'Rásin bilar', h: 'Galli í báðum genum', x: 'Algengasta stökkbreytingin gerir próteinið örlítið rangt í laginu. Fruman eyðir því áður en það kemst í himnuna.', b: 'Ro 224; Al 509' },
       { n: 'Seigt slím', h: 'Færibandið stoppar', x: 'Vökvalagið hverfur og slímið límist við bifhárin.', b: 'Ro 225; Ja 44' },
-      { n: 'Sýking', h: 'Bakteríurnar fara ekki', x: 'Um 80% eru með Pseudomonas aeruginosa í lungum við 18 ára aldur.', b: 'Ro 225, 226' },
+      { n: 'Sýking', h: 'Bakteríurnar fara ekki', x: 'Pseudomonas aeruginosa getur sest að í lungunum fyrir fullt og allt. Í Bandaríkjunum fengu 14% slíka sýkingu á ári árið 2003 en 6% árið 2012.', b: 'Ro 225, 226', r: ['crull18'] },
       { n: 'Langvinn bólga', h: 'Loftvegirnir skemmast', x: 'Bólgan víkkar berkjurnar og skemmir þær til frambúðar.', b: 'Ro 225, 227' },
     ],
     smatt: 'Sjúkdómurinn erfist víkjandi. Það þarf gallað gen frá báðum foreldrum. Um 1 af 3200 fæddum er með hann þar sem hann er algengastur. Fólk lifir mun lengur með hann nú en áður.',
@@ -39,7 +39,7 @@ export const slimseigja: Sjukdomur = {
     h: 'Hvernig finnst þetta?', x: 'Svitinn segir söguna og genin staðfesta hana.', b: 'Ro 226',
     lidir: [
       { id: 'sviti', n: 'Svitapróf', heil: 'Lítið klóríð í svita.', x: 'Klóríðið mælist hátt oftar en einu sinni.', b: 'Ro 226', s: 0.5 },
-      { id: 'gen', n: 'Erfðapróf', heil: 'Að minnsta kosti eitt heilt CFTR-gen.', x: 'Stökkbreyting finnst í báðum genum. Yfir 1300 slíkar eru þekktar.', b: 'Ro 224, 226', s: 0.5 },
+      { id: 'gen', n: 'Erfðapróf', heil: 'Að minnsta kosti eitt heilt CFTR-gen.', x: 'Stökkbreyting finnst í báðum genum. Yfir 2.000 afbrigði af geninu eru þekkt en þau valda ekki öll sjúkdómi.', b: 'Ro 224, 226', r: ['depaolis23'], s: 0.5 },
       { id: 'hrakar', n: 'Hrákasýni', heil: 'Engar sjúkdómsvaldandi bakteríur.', x: 'Pseudomonas, Staphylococcus aureus og Haemophilus influenzae eru algengastar.', b: 'Ro 225', s: 1 },
     ],
   },

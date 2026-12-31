@@ -47,7 +47,7 @@ export const magasar: Sjukdomur = {
     { q: 'Hvernig lifir H. pylori af í súrum maga?', o: ['Myndar ammoníak sem deyfir sýruna', 'Felur sig í blóðkornum', 'Hefur þykka skel úr kalki', 'Stöðvar alla sýrumyndun'], x: 'Ensímið úreasi klippir þvagefni og ammoníakið hækkar sýrustigið í kringum bakteríuna.', b: '482; Ro 566' },
     { q: 'Hvar eru þessi sár algengust?', o: ['Fremst í skeifugörn', 'Í vélinda', 'Í ristli', 'Í munni'], x: 'Þau eru um fjórum sinnum algengari þar en í maga.', b: 'Ro 568' },
     { q: 'Hvernig auka bólgueyðandi lyf hættu á magasári?', o: ['Þau draga úr prostaglandínum sem verja slímhúðina', 'Þau eru bakteríur', 'Þau auka slímið', 'Þau loka magaopinu'], x: 'Prostaglandín örva slím og bíkarbónat.', b: 'Ro 564, 568' },
-    { q: 'Hve margir af þeim sem eru smitaðir af H. pylori fá sár?', o: ['5 til 10%', 'Allir', 'Um 70%', 'Enginn'], x: 'Meira en 70% sára tengjast bakteríunni en fæstir smitaðir fá sár.', b: 'Ro 568' },
+    { q: 'Hve margir af þeim sem eru smitaðir af H. pylori fá sár?', o: ['5 til 10%', 'Allir', 'Um 70%', 'Enginn'], x: 'Fæstir smitaðir fá sár. Bakterían er samt algengasta orsök þeirra. Í Suður-Kóreu átti hún þátt í 42% sára á árunum 2010 til 2019 og hlutfallið fór lækkandi.', b: 'Ro 568', r: ['choi23sar'] },
   ],
   visb: ['Manneskja vaknar um nótt með sviða ofarlega í kviðnum.', 'Verkurinn skánar þegar hún fær sér að borða.', 'Hún hefur oft tekið bólgueyðandi lyf.', 'Útöndunarpróf finnur bakteríu í maganum.'],
 }

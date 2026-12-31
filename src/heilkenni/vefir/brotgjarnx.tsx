@@ -116,7 +116,7 @@ export function Nabbar({ v }: Senueigindi) {
   </group><Merki key={v} position={[0, -2.05, 0]} texti={v ? 'Langir og mjóir' : 'Stuttir með breiðan haus'} flokkur="fremst" /><Merki position={[3.2, 1.35, 0]} texti="Gripla" flokkur="daufur" /></group>
 }
 
-export const Forstigid = ({ v }: Senueigindi) => <Hundrad hlutlaust fjoldi={v ? 33 : 30} lit={v ? '#6fc4f0' : '#ff9ac0'} />
+export const Forstigid = ({ v }: Senueigindi) => <Hundrad hlutlaust fjoldi={v ? 47 : 20} lit={v ? '#6fc4f0' : '#ff9ac0'} />
 
 /* ---------- Lyfin ---------- */
 /** Tveir jafn stórir hópar. Jafn margir lýsa í báðum. */

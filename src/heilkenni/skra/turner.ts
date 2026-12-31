@@ -6,7 +6,7 @@ export const turner: Heilkenni = {
     {
       t: 'Litningarnir', h: 'Einn X í stað tveggja', x: 'Flestar konur eru með tvo X-litninga. Í Turner vantar annan þeirra, allan eða hluta af honum. Um 1 af hverjum 2.000 til 2.500 stúlkum fæðist með það.', b: 'Ro 240', r: ['turn_best'], vissa: 'stadfest', sena: 'Litningarnir',
       kostir: [
-        { n: 'Annan X vantar', x: 'Þannig er það hjá rúmlega helmingi. Litningarnir eru 45 í stað 46.', b: 'Ro 240' },
+        { n: 'Annan X vantar', x: 'Þannig er það hjá 40 til 50 af hverjum 100. Litningarnir eru 45 í stað 46.', r: ['turn_leid'] },
         { n: 'Blandaðar frumur', x: 'Sumar frumur eru með einn X og aðrar með tvo. Einkennin eru þá oft færri.', b: 'Ro 240' },
         { n: 'Bút vantar', x: 'Báðir X eru til staðar en stutta arminn vantar á annan þeirra.', b: 'Ro 240' },
       ],
@@ -72,7 +72,7 @@ export const turner: Heilkenni = {
     { n: 'Lífsgæðin', adur: 'Lágur vöxtur gerir lífið verra.', nu: 'Í lítilli rannsókn á ungum konum voru lífsgæðin svipuð og hjá öðrum og tengdust ekki hæð.', vissa: 'ovist', r: ['turn_lif'] },
   ],
   spurn: [
-    { q: 'Hvaða litningagerð er algengust í Turner?', o: ['45,X', '47,XXY', '46,XX', '47,XX,+21'], x: 'Annan X-litninginn vantar alveg hjá um 57%.', b: 'Ro 240' },
+    { q: 'Hvaða litningagerð er algengust í Turner?', o: ['45,X', '47,XXY', '46,XX', '47,XX,+21'], x: 'Annan X-litninginn vantar alveg hjá 40 til 50%.', r: ['turn_leid'] },
     { q: 'Af hverju veldur eitt eintak af SHOX minni hæð, þótt slökkt sé á öðrum X hjá flestum konum?', o: ['SHOX sleppur og er virkt á báðum X', 'SHOX er á litningi 21', 'SHOX er aðeins á Y', 'SHOX er virkt í einni frumu af tíu'], x: 'Tvö virk eintök eru því venjulegi skammturinn.', b: 'Ro 240' },
     { q: 'Hvað verður um eggin í Turner?', o: ['Þau eyðast mun hraðar en venjulega', 'Þau myndast aldrei', 'Þau verða of mörg', 'Þau myndast fyrst við kynþroska'], x: 'Eggjastokkarnir byrja að þroskast á venjulegan hátt.', b: 'Ro 240' },
     { q: 'Hvernig er FSH þegar eggjastokkarnir gefa lítið estrógen?', o: ['Hátt', 'Lágt', 'Ekkert', 'Óbreytt'], x: 'Hemillinn á heiladinglinum er þá farinn.', b: 'Gu 991, 997', r: ['turn_best'] },

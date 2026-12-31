@@ -32,7 +32,7 @@ export const legslimuflakk: Sjukdomur = {
   einkenni: [
     { id: 'tidir', n: 'Miklir tíðaverkir', p: [0, -0.7, 0.35], x: 'Verkurinn getur hindrað fólk í daglegu lífi.', kedja: ['Prostaglandín og blóð erta vefinn.', 'Blettirnir brotna niður á sama tíma og slímhúðin.', 'Þeir svara sömu hormónum.'], b: 'Ro 690; 548' },
     { id: 'grind', n: 'Verkir í grindarholi', p: [0.5, -0.4, 0.3], x: 'Líka á milli tíða og við samfarir.', kedja: ['Líffærin toga hvert í annað.', 'Örvefur festir þau saman.', 'Blæðingar hafa endurtekið sig.'], b: 'Ro 690; GG 1840' },
-    { id: 'ofrjo', n: 'Erfitt að verða þunguð', p: [-0.5, -0.35, 0.3], x: 'Sjúkdómurinn finnst hjá 25 til 40% kvenna sem glíma við ófrjósemi.', kedja: ['Eggið kemst síður í leiðarann.', 'Leiðari eða eggjastokkur er fastur í örvef.'], b: 'GG 1840; Ro 690' },
+    { id: 'ofrjo', n: 'Erfitt að verða þunguð', p: [-0.5, -0.35, 0.3], x: 'Sjúkdómurinn finnst hjá um 38% kvenna sem glíma við ófrjósemi. Tölur á milli rannsókna eru þó ólíkar.', kedja: ['Eggið kemst síður í leiðarann.', 'Leiðari eða eggjastokkur er fastur í örvef.'], b: 'GG 1840; Ro 690', r: ['wangendo25'] },
     { id: 'haegdir', n: 'Verkur við hægðir', p: [-0.3, -0.9, 0.1], x: 'Oft verstur í kringum tíðir.', kedja: ['Þarmurinn þrýstir á aumt svæði.', 'Blettir sitja á endaþarminum.'], b: 'Ro 690' },
   ],
   maeling: {
@@ -40,7 +40,7 @@ export const legslimuflakk: Sjukdomur = {
     lidir: [
       { id: 'kvidsja', n: 'Kviðspeglun', heil: 'Himnan er slétt og glansandi.', x: 'Myndavél er sett inn um lítið gat. Blettirnir sjást sem rauðbrúnir hnútar.', b: 'GG 1840; Ro 690', s: 0.75 },
       { id: 'syni', n: 'Sýni', heil: 'Enginn slímhúðarvefur utan legsins.', x: 'Tvennt af þrennu þarf að finnast: kirtlar, stoðvefur úr slímhúð eða járn úr gömlu blóði.', b: 'Ro 690', s: 0.75 },
-      { id: 'algengi', n: 'Hve algengt?', heil: 'Slímhúðin er aðeins í leginu.', x: 'Hjá 0,5 til 5% frjósamra kvenna, mest á þeim árum sem tíðir eru.', b: 'GG 1840', s: 0.5 },
+      { id: 'algengi', n: 'Hve algengt?', heil: 'Slímhúðin er aðeins í leginu.', x: 'Hjá um 5% kvenna, mest á þeim árum sem tíðir eru.', b: 'GG 1840', r: ['wangendo25'], s: 0.5 },
       { id: 'vodvi', n: 'Ekki það sama', heil: 'Mörkin við legvöðvann eru skýr.', x: 'Þegar slímhúð vex inn í sjálfan legvöðvann er það annar sjúkdómur. Þar er engin blæðing í takt við hringinn.', b: 'Ro 691', s: 0.25 },
     ],
   },

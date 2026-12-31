@@ -40,4 +40,4 @@ export function Vodvinn({ v }: Senueigindi) {
 }
 export const Timinn = ({ v }: Senueigindi) => <Ferlar l={[TIMAR[1], TIMAR[0]]} v={v} dagar={DAGAR} merki={['Kemur hægt og varir lengi', 'Kemur og fer á um sólarhring'][v]} />
 export const Medferdin = ({ v }: Senueigindi) => v === 1 ? <Kroppur a={{ hiti: 0.12, stif: 0.15 }} lykill={v} my={0} merki="Hitinn lækkar" /> : <Taugamot m={v ? { magn: 0.95, ferja: 0.5, brot: 1, los: 0.8, tappar: 0.35 } : { magn: 0.4, ferja: 0.7, brot: 1, los: 0.5 }} litur={DOP} vidt={VD} efni="Dópamín" vidtaki="D2-viðtaki" lykill={v} merki={v ? 'Meiri dópamínboð' : 'Viðtakarnir losna hægt'} />
-export const Fjoldinn = ({ v }: Senueigindi) => v ? <Punktar n={100} b={12} lit={8} c="#ff8a8a" merki="Um 8 af 100 birtum tilvikum" /> : <Punktar n={1000} b={40} lit={8} c="#a89af0" merki="2 til 14 af 1000" />
+export const Fjoldinn = ({ v }: Senueigindi) => v ? <Punktar n={100} b={12} lit={8} c="#ff8a8a" merki="Um 8 af 100 birtum tilvikum" /> : <Punktar n={1000} b={40} lit={1} c="#a89af0" merki="Um 1 af 1000" />

@@ -17,9 +17,9 @@ export const krabbaliki: Heilkenni = {
       lykill: [['#e0a040', 'Serótónín'], ['#8a8298', 'Óvirkt niðurbrotsefni'], ['#8a5a9a', 'Æxli']],
       kostir: [
         { n: 'Æxli í þarmi', x: 'Lifrin eyðir efnunum áður en þau komast lengra. Oftast finnst ekkert.', b: 'Ro 572' },
-        { n: 'Meinvörp í lifur', x: 'Æxlin losa nú beint í blóðið sem fer til hjartans. Þá kemur heilkennið fram.', b: 'Ro 572', r: ['krb_yfirlit'] },
+        { n: 'Meinvörp í lifur', x: 'Æxlin losa nú beint í blóðið sem fer til hjartans. Þá kemur heilkennið fram. Um fimmtungur fólks með taugainnkirtlaæxli er með það við greiningu.', b: 'Ro 572', r: ['krb_yfirlit', 'krb_tidni', 'krb_utbreitt'] },
       ],
-      smatt: 'Færri en 10 af hverjum 100 með krabbalíki fá heilkennið (Robbins 572).',
+      smatt: 'Bandarísk rannsókn á 9.512 manns fann 19 af hverjum 100. Önnur rannsókn á 128 manns með útbreidd æxli fann 24. Heilkennið er algengast þegar æxlið á upptök í smáþörmum.',
     },
     {
       t: 'Hjartað', h: 'Lokurnar stífna', x: 'Hægri hlið hjartans fær efnin fyrst. Þar sest hvítur örvefur á blöð þríblöðkulokunnar.', b: 'Ro 395', vissa: 'stadfest', sena: 'Lokan',

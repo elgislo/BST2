@@ -53,7 +53,7 @@ export const andfosfolipid: Heilkenni = {
     {
       t: 'Greiningin', h: 'Tvö próf með löngu bili', x: 'Mótefnin ein duga ekki. Fólk þarf líka að hafa fengið blóðtappa eða ákveðin vandamál á meðgöngu.', r: ['and_ferli'], vissa: 'stadfest', sena: 'Profin',
       kostir: [
-        { n: 'Eitt próf', x: 'Mótefni finnast hjá 5 til 15 af hverjum 100 sem virðast alveg hraustir. Þau ein duga því ekki til að valda heilkenninu.', b: 'Ro 88' },
+        { n: 'Eitt próf', x: 'Mótefni finnast hjá 1 til 5 af hverjum 100 sem virðast alveg hraustir. Þau ein duga því ekki til að valda heilkenninu.', r: ['and_tidni'] },
         { n: 'Tvö próf', x: 'Mótefnin þurfa að finnast aftur eftir að minnsta kosti 12 vikur.', r: ['and_ferli'] },
       ],
       smatt: 'Leitað er að þremur gerðum: lupus anticoagulant, mótefnum gegn cardiolipin og mótefnum gegn β2-glýkóprótein I.',

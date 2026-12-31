@@ -22,7 +22,7 @@ export const eistnakrabbamein: Sjukdomur = {
     sena: 'Eistad', horn: HORN, lykill: LYKILL,
     stig: [
       { n: 'Heilbrigt', h: 'Kímfrumur verða að sáðfrumum', x: 'Hver sáðpípla er með þykkan vegg af frumum á ólíku þroskastigi.', b: '537' },
-      { n: 'Byrjun', h: 'Frumur sem þroskast ekki', x: 'Þær sitja við vegg píplunnar. Launeista þrefaldar til fimmfaldar hættuna.', b: 'Ro 659' },
+      { n: 'Byrjun', h: 'Frumur sem þroskast ekki', x: 'Þær sitja við vegg píplunnar. Launeista þrefaldar til fimmfaldar hættuna.', b: 'Ro 659', r: ['florou23'] },
       { n: 'Hnútur', h: 'Hnúturinn finnst', x: 'Hann er oftast sársaukalaus. Þá er meinið aðeins í eistanu hjá 70–75%.', b: 'Ro 662', r: ['eis_jama'] },
       { n: 'Eitlar', h: 'Upp að ósæð', x: 'Um 20% eru með mein í eitlum aftan við kviðarholið þegar það greinist.', b: 'Ro 662', r: ['eis_jama'] },
       { n: 'Lungu', h: 'Út með blóðinu', x: 'Flestir læknast samt með lyfjum.', b: 'Ro 662–663', r: ['eis_jama'] },
@@ -53,7 +53,7 @@ export const eistnakrabbamein: Sjukdomur = {
     { q: 'Hvaða frumur mynda langflest eistnakrabbamein?', o: ['Kímfrumur', 'Vöðvafrumur', 'Rauð blóðkorn', 'Taugafrumur'], x: 'Það eru frumurnar sem eiga að verða sáðfrumur.', b: 'Ro 659; 558' },
     { q: 'Í hvaða eitla fer meinið fyrst?', o: ['Eitla við ósæðina', 'Eitla á hálsi', 'Eitla í handarkrika', 'Kokeitla'], x: 'Eistun mynduðust ofar í fóstrinu og sogæðarnar fylgdu þeim niður.', b: 'Ro 662; 537' },
     { q: 'Hvers vegna er ekki stungið nál í hnútinn?', o: ['Frumur gætu dreifst', 'Hnúturinn er of harður', 'Nálin sæist ekki', 'Sáðfrumur myndu frjósa'], x: 'Eistað er tekið í heilu lagi og svo skoðað.', b: 'Ro 662' },
-    { q: 'Hvað eykur hættuna?', o: ['Eista sem gekk ekki niður', 'Heitur matur', 'Kvef í æsku', 'Þröngir skór'], x: 'Launeista eykur hana þrefalt til fimmfalt.', b: 'Ro 659' },
+    { q: 'Hvað eykur hættuna?', o: ['Eista sem gekk ekki niður', 'Heitur matur', 'Kvef í æsku', 'Þröngir skór'], x: 'Launeista eykur hana þrefalt til fimmfalt.', b: 'Ro 659', r: ['florou23'] },
   ],
   visb: ['Hann er 28 ára og fann þetta í sturtu.', 'Hann finnur ekkert til.', 'Læknirinn vill ekki stinga nál í hnútinn.', 'AFP og hCG eru há í blóðinu.'],
 }

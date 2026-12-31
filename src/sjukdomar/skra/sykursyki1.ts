@@ -24,7 +24,7 @@ export const sykursyki1: Sjukdomur = {
       { n: 'Heilbrigt', h: 'Nóg af betafrumum', x: 'Sumir eru með gen sem auka hættuna. Flestir þeirra fá samt aldrei sykursýki 1.', b: 'Ro 741' },
       { n: 'Árásin hefst', h: 'Ekkert finnst enn', x: 'T-frumur eru komnar í eyjuna. Mótefni gegn eigin betafrumum geta mælst í blóði en insúlínið dugar.', b: 'Ro 741' },
       { n: 'Þögul ár', h: 'Betafrumum fækkar', x: 'Insúlínlosunin minnkar smám saman en blóðsykurinn er enn eðlilegur.', b: 'Ro 741' },
-      { n: 'Einkenni', h: 'Yfir 90% eru horfin', x: 'Þá fyrst kemur sjúkdómurinn í ljós, oft skyndilega. Sýking getur komið honum af stað því þá þarf líkaminn meira insúlín.', b: 'Ro 741, 748' },
+      { n: 'Einkenni', h: 'Of fáar eru eftir', x: 'Sjúkdómurinn kemur oft skyndilega í ljós. Hjá ungum börnum eru þá flestar betafrumurnar horfnar. Hjá þeim sem veikjast eftir 13 ára aldur eru þær enn í um 40% briseyjanna. Sýking getur komið honum af stað því þá þarf líkaminn meira insúlín.', b: 'Ro 741, 748', r: ['klinke08', 'leete16'] },
       { n: 'Án insúlíns', h: 'Forðinn er búinn', x: 'Lítil eigin framleiðsla getur enst fyrsta árið eða tvö. Eftir það þarf líkaminn insúlín utan frá til að lifa.', b: 'Ro 741, 748' },
     ],
   },
@@ -46,7 +46,7 @@ export const sykursyki1: Sjukdomur = {
   lyf: [{ id: 'insulin', skref: 'Vöðvafruman', hlekkur: 1 }],
   spurn: [
     { q: 'Hvaða frumur eiga mestan þátt í að eyða betafrumunum í sykursýki 1?', o: ['T-frumur', 'Rauð blóðkorn', 'Alfafrumur', 'Blóðflögur'], x: 'Þol T-frumna gagnvart eigin vef hefur brostið.', b: 'Ro 741' },
-    { q: 'Hversu stór hluti betafrumna er horfinn þegar sykursýki 1 kemur í ljós?', o: ['Yfir 90%', 'Um 10%', 'Um 30%', 'Um helmingur'], x: 'Árásin hefst oftast mörgum árum á undan einkennum.', b: 'Ro 741' },
+    { q: 'Hversu stór hluti betafrumna er horfinn þegar sykursýki 1 kemur í ljós?', o: ['Það fer eftir aldri, mest hjá þeim yngstu', 'Alltaf um 10%', 'Allar hjá öllum', 'Engar, þær hætta bara að starfa'], x: 'Hjá unglingum og fullorðnum eru enn betafrumur í um 40% briseyjanna. Árásin hefst oftast mörgum árum á undan einkennum.', b: 'Ro 741', r: ['klinke08', 'leete16'] },
     { q: 'Hvaðan koma ketónar?', o: ['Úr fitusýrum í lifur', 'Úr sykri í vöðvum', 'Úr próteinum í nýrum', 'Úr glýkógeni í heila'], x: 'Insúlínskortur lætur fitu brotna niður og lifrin breytir fitusýrunum í ketóna.', b: 'Ro 748; Gu 951' },
     { q: 'Af hverju andar fólk djúpt og hratt í ketónblóðsýringu?', o: ['Til að losa koltvísýring og minnka sýruna', 'Til að kæla líkamann', 'Því berkjurnar þrengjast', 'Því súrefni vantar í loftið'], x: 'Koltvísýringur myndar sýru í blóði. Með því að anda honum út dregur líkaminn úr sýringunni.', b: 'Gu 951' },
   ],

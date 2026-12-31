@@ -57,8 +57,8 @@ export const brotgjarnx: Heilkenni = {
     {
       t: 'Forstigið', h: 'Forstig getur líka haft áhrif', x: 'Hér standa 100 manns með forstig. Þau eru ekki með heilkennið en sum finna fyrir öðru síðar.', b: 'Ro 242, 243', vissa: 'liklegt', sena: 'Forstigid', horn: { fra: [1.4, 5.6, 13], a: [0.45, 0, 0] },
       kostir: [
-        { n: 'Konur', x: 'Hjá um 30 af hverjum 100 hætta eggjastokkarnir að starfa fyrir fertugt.', b: 'Ro 242, 243' },
-        { n: 'Karlar', x: 'Um þriðjungur fær skjálfta og óstöðugt göngulag, oftast eftir fimmtugt.', b: 'Ro 242, 243' },
+        { n: 'Konur', x: 'Um 20 af hverjum 100 greinast með of snemmbúna bilun í eggjastokkum, fyrir fertugt. Fleiri fá hana án greiningar: í einni rannsókn voru 35 af 100 hættar á blæðingum.', r: ['fx_poi', 'fx_greining'] },
+        { n: 'Karlar', x: 'Líkur á skjálfta og óstöðugu göngulagi aukast með aldri. Um 17 af hverjum 100 eru með það á sextugsaldri en 47 á áttræðisaldri. Hér sjást 47.', r: ['fx_fxtas'] },
       ],
     },
     {
@@ -81,6 +81,6 @@ export const brotgjarnx: Heilkenni = {
     { q: 'Hvað gerir FMRP í taugamótum?', o: ['Heldur aftur af próteinsmíð', 'Brýtur niður glútamat', 'Flytur kalk inn', 'Býr til DNA'], x: 'Það binst mRNA og hemur lestur þess.', b: 'Me 240' },
     { q: 'Hvenær lengist CGG-röðin mest?', o: ['Þegar egg verða til', 'Þegar sáðfrumur verða til', 'Við kynþroska', 'Á efri árum'], x: 'Þess vegna kemur heilkennið frá móður með forstig.', b: 'Ro 242, 243' },
     { q: 'Hvers vegna eru áhrifin oft vægari hjá stelpum?', o: ['Hluti frumnanna notar hinn X-litninginn', 'Þær eru ekki með FMR1', 'Þær eru með auka Y', 'Genið er á litningi 21'], x: 'Hvor X er notaður ræðst af tilviljun í hverri frumu.', b: 'Ro 241, 242' },
-    { q: 'Hvað getur fylgt forstigi hjá konum?', o: ['Eggjastokkar hætta snemma að starfa', 'Of mikið kalk í blóði', 'Ónæmisbilun', 'Ósæðarþrengsli'], x: 'Það gerist fyrir fertugt hjá um 30%.', b: 'Ro 242, 243' },
+    { q: 'Hvað getur fylgt forstigi hjá konum?', o: ['Eggjastokkar hætta snemma að starfa', 'Of mikið kalk í blóði', 'Ónæmisbilun', 'Ósæðarþrengsli'], x: 'Það gerist fyrir fertugt hjá um 20%.', r: ['fx_poi'] },
   ],
 }

@@ -38,7 +38,7 @@ export const alzheimer: Sjukdomur = {
     lidir: [
       { id: 'mynd', n: 'Heilinn allur', heil: 'Fellingarnar eru þykkar og heilahólfin lítil.', x: 'Fellingar þynnast og skorurnar á milli víkka. Heilahólfin stækka þegar vefurinn hverfur.', b: 'Ro 838', s: 1 },
       { id: 'smasja', n: 'Í smásjá', heil: 'Fáar eða engar skellur sjást.', x: 'Skellur eru 20 til 200 míkrómetrar í þvermál. Flækjurnar fylla frumubolinn og geta orðið eftir þegar fruman deyr.', b: 'Ro 838', s: 0.75 },
-      { id: 'aldur', n: 'Aldur', heil: 'Sjúkdómurinn er sjaldgæfur fyrir fimmtugt nema hann sé ættgengur.', x: 'Um 3% fólks á aldrinum 65 til 74 ára, 19% við 75 til 84 ára og 47% eftir það.', b: 'Ro 837', s: 0.5 },
+      { id: 'aldur', n: 'Aldur', heil: 'Sjúkdómurinn er sjaldgæfur fyrir fimmtugt nema hann sé ættgengur.', x: 'Í Bandaríkjunum eru um 5% fólks á aldrinum 65 til 74 ára með sjúkdóminn, 14% við 75 til 84 ára og 35% eftir það.', r: ['rajan21'], s: 0.5 },
     ],
   },
   kedja: ['Beta-amýlóíð safnast í skellur', 'Tau flækist inni í frumum', 'Frumur sem losa asetýlkólín hverfa', 'Boð í minnisstöðvum veikjast'],

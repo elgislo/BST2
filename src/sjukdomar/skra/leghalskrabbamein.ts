@@ -23,7 +23,7 @@ export const leghalskrabbamein: Sjukdomur = {
       { n: 'Heilbrigt', h: 'Regluleg lög', x: 'Grunnhimnan skilur þekjuna frá vefnum undir.', b: 'Ro 687' },
       { n: 'HPV-smit', h: 'Veiran fer í grunnfrumurnar', x: 'Hún smitast við kynlíf. Ónæmiskerfið hreinsar hana oftast burt.', b: 'Ro 686; 561' },
       { n: 'Vægar', h: 'Vægar breytingar', x: 'Um 60% þeirra hverfa af sjálfu sér, 30% standa í stað og 10% versna.', b: 'Ro 686–687' },
-      { n: 'Miklar', h: 'Miklar breytingar', x: 'Þetta er forstig, ekki krabbamein. Um 10% þeirra verða að krabbameini á tíu árum.', b: 'Ro 686–687' },
+      { n: 'Miklar', h: 'Miklar breytingar', x: 'Þetta er forstig, ekki krabbamein. Um 10% þeirra verða að krabbameini á tíu árum. Hættan vex með tímanum: án fullrar meðferðar fengu 31 af hverjum 100 konum með mestu breytingarnar krabbamein innan 30 ára.', b: 'Ro 686–687', r: ['mccredie08'] },
       { n: 'Krabbamein', h: 'Frumur fara í gegnum grunnhimnuna', x: 'Nú komast þær að æðum og geta dreift sér. Þetta er algengast um 45 ára aldur.', b: 'Ro 686–688' },
     ],
     smatt: 'HPV-smit er mjög algengt og fæst þeirra sem smitast fá krabbamein. Veiran dugar ekki ein. Fleiri breytingar verða í erfðaefninu fyrst.',

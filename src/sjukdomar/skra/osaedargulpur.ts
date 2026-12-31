@@ -23,7 +23,7 @@ export const osaedargulpur: Sjukdomur = {
       { n: 'Heilbrigt', h: 'Jafnvíð æð', x: 'Veggurinn endurnýjar þræðina jafnóðum.', b: 'Ro 345' },
       { n: 'Æðakölkun', h: 'Veggurinn fær minni næringu', x: 'Fituskellur gera leiðina úr blóðinu inn í miðlagið lengri. Átfrumur safnast fyrir í þeim.', b: 'Ro 345' },
       { n: 'Lítill gúlpur', h: 'Þræðirnir brotna', x: 'Veggurinn þynnist og æðin víkkar hringinn í kring. Undir 4 cm rofnar gúlpurinn nær aldrei.', b: 'Ro 345, 346' },
-      { n: 'Stór gúlpur', h: 'Hættan vex með stærðinni', x: 'Um 1 af hverjum 100 rofnar á ári þegar hann er 4–5 cm en 11 af 100 þegar hann er 5–6 cm.', b: 'Ro 346' },
+      { n: 'Stór gúlpur', h: 'Hættan vex með stærðinni', x: 'Um 1 af hverjum 100 rofnar á ári þegar hann er 4–5 cm. Í rannsókn á 3.248 manns rofnuðu 2 af 100 á þremur árum við 5,5–6 cm en 18 af 100 yfir 7 cm.', b: 'Ro 346', r: ['lancaster22'] },
       { n: 'Rof', h: 'Mikil blæðing á skömmum tíma', x: 'Skyndilegur, mikill verkur í kvið eða baki og lost. Þetta er bráð lífshætta.', b: 'Ro 346; 402' },
     ],
     smatt: 'Skyndilegur, mikill verkur í kvið eða baki með yfirliði eða svita er neyðartilvik og þá er hringt í 112. Flysjun ósæðar er annað ástand: þá rifnar innsta lagið og blóð flettir veggnum í sundur.',

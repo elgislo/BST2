@@ -5,7 +5,7 @@ const HORN: Sjukdomur['bilun']['horn'] = { fra: [0.8, 0.9, 14], a: [0.45, -0.1, 
 export const flogaveiki: Sjukdomur = {
   id: 'flogaveiki', n: 'Flogaveiki', flokkur: 'heili', lina: 'Taugafrumur skjóta allar í takt', litur: '#ffb03a', leit: 'flog epilepsy krampi alflog störuflog heilarit eeg',
   hvar: {
-    h: 'Einkennin fara eftir staðnum', x: 'Um 1% fólks fær endurtekin flog. Það sem gerist í floginu ræðst af því hvaða hluti heilans tekur þátt. Smelltu á stað.', b: '236; RD 580',
+    h: 'Einkennin fara eftir staðnum', x: 'Um 6 af hverjum 1.000 eru með virka flogaveiki. Tortora segir um 1%. Það sem gerist í floginu ræðst af því hvaða hluti heilans tekur þátt. Smelltu á stað.', b: '236; RD 580', r: ['fiest17'],
     stadir: [
       { id: 'hreyfi', n: 'Hreyfibörkur', p: [-0.35, 7.6, -0.1], hl: -90, lif: ['heili'], m: 'Kippir', an: { h: 'Stýrir vöðvunum', x: 'Hver líkamshluti á sinn blett í hreyfiberkinum.', b: '255' }, med: { h: 'Kippir hinum megin í líkamanum', x: 'Flogið getur byrjað í þumli eða munnviki og skriðið svo um líkamshelminginn.', b: 'Gu 726; RD 581' } },
       { id: 'gagnauga', n: 'Gagnaugablað', p: [0.6, 6.9, 0.1], hl: 90, lif: ['heili'], m: 'Undarleg upplifun', an: { h: 'Heyrn, lykt og minni', x: 'Gagnaugablaðið liggur næst dreka og möndlu.', b: '253, 254–255' }, med: { h: 'Fjarræn um stund', x: 'Fólk finnur kannski lykt sem er ekki til, smjattar eða fitlar við föt. Oft man það ekkert eftir á.', b: '236; RD 581; GG 584' } },

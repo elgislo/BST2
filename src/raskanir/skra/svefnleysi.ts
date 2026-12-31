@@ -22,7 +22,7 @@ export const svefnleysi: Roskun = {
     stig: [
       { n: 'Góð nótt', h: 'Djúpsvefninn kemur fyrst', x: 'Hann er mestur í byrjun nætur. Undir morgun lengjast draumarnir.', b: 'Gu 721' },
       { n: 'Fáeinar nætur', h: 'Próf á morgun', x: 'Stutt álag eða hávaði tefur svefninn. Það líður oftast hjá á innan við þremur dögum.', b: 'GG 476' },
-      { n: 'Nokkrar vikur', h: 'Álagið heldur áfram', x: 'Veikindi, sorg eða vandi í vinnu geta truflað svefn í allt að þrjár vikur.', b: 'GG 476' },
+      { n: 'Nokkrar vikur', h: 'Álagið heldur áfram', x: 'Veikindi, sorg eða vandi í vinnu geta truflað svefn vikum saman. Það telst skammvinnt í allt að þrjá mánuði.', b: 'GG 476', r: ['riemann26'] },
       { n: 'Langvinnt', h: 'Rúmið vekur', x: 'Heilinn getur lært að tengja rúmið við vöku og áhyggjur. Þá helst vandinn þótt álagið sé farið.', b: 'GG 476' },
       { n: 'Ný venja', h: 'Takturinn lagast', x: 'Reglulegur háttatími, birta á daginn og minna koffein hjálpa klukkunni. Oft dugar að breyta venjum.', b: 'GG 476; RD 578' },
     ],
@@ -37,7 +37,7 @@ export const svefnleysi: Roskun = {
   maeling: {
     h: 'Hvað er kannað?', x: 'Spurt er hve lengi vandinn hefur staðið og hvað gæti haldið honum við.', b: 'GG 476; RD 578',
     lidir: [
-      { id: 'timi', n: 'Hve lengi?', heil: 'Ein og ein andvökunótt kemur hjá öllum.', x: 'Undir 3 dögum er skammvinnt. Lengra en 3 vikur er langvinnt og þá er leitað að orsök.', b: 'GG 476', s: 0.25 },
+      { id: 'timi', n: 'Hve lengi?', heil: 'Ein og ein andvökunótt kemur hjá öllum.', x: 'Þegar vandinn hefur staðið í 3 mánuði telst hann langvinnur og þá er leitað að orsök.', r: ['riemann26'], s: 0.25 },
       { id: 'orsok', n: 'Annað undirliggjandi', heil: 'Ekkert sem truflar svefninn.', x: 'Verkir, mæði, þunglyndi, kvíði, áfengi og sum lyf geta haldið fólki vakandi.', b: 'GG 476; RD 578', s: 0.5 },
       { id: 'venjur', n: 'Svefnvenjur', heil: 'Svipaður háttatími alla daga.', x: 'Koffein, áfengi, skjár í rúminu og óreglulegur tími halda vandanum við.', b: 'GG 476', s: 0.75 },
       { id: 'rit', n: 'Svefnrannsókn', heil: 'Regluleg svefnhringrás.', x: 'Heilarit sýnir svefnstigin. Fæstir með svefnleysi þurfa slíka rannsókn.', b: 'Gu 724; GG 476', s: 0.75 },

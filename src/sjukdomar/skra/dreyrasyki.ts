@@ -5,7 +5,7 @@ const HORN: Sjukdomur['bilun']['horn'] = { fra: [0.6, 0.6, 14], a: [0.4, 0, 0] }
 export const dreyrasyki: Sjukdomur = {
   id: 'dreyrasyki', n: 'Dreyrasýki', flokkur: 'hjarta', lina: 'Storkuþátt vantar og fíbrínnetið myndast ekki', litur: '#b8323a', leit: 'hemophilia haemophilia blæðari blæðarasjúkdómur storkuþáttur VIII IX storknun liðblæðing arfgengur X-litningur emicizumab',
   hvar: {
-    h: 'Í blóðinu', x: 'Um 1 af hverjum 10.000 körlum er með algengustu gerðina, þar sem þátt VIII vantar. Smelltu á stað.', b: 'Gu 458',
+    h: 'Í blóðinu', x: 'Um 1 af hverjum 4.000 drengjum fæðist með algengustu gerðina, þar sem þátt VIII vantar. Smelltu á stað.', b: 'Gu 458', r: ['iorio19'],
     stadir: [
       { id: 'hne', n: 'Hné', p: [0.82, -4.5, 0.2], hl: 80, sv: 'blettur', d: 10, m: 'Blæðir inn í liðinn', an: { h: 'Verður fyrir álagi', x: 'Liðhimnan inni í liðnum er full af litlum æðum.', b: 'Ro 455' }, med: { h: 'Algengasti blæðingarstaðurinn er liður', x: 'Sjö til átta af hverjum tíu blæðingum eru í liði, oftast í hné, ökkla eða olnboga.', r: ['drs_lid', 'drs_einkenni'] } },
       { id: 'lifur', n: 'Lifur', p: [-0.95, 2.9, 0.6], hl: -90, lif: ['lifur'], d: 10, m: 'Þáttur VIII verður til hér', an: { h: 'Býr til flesta storkuþætti', x: 'Þáttur VIII ferðast svo í blóðinu bundinn við annað prótein, vWF.', b: 'Ro 454' }, med: { h: 'Uppskriftin er gölluð', x: 'Genið fyrir þátt VIII er á X-litningi. Um 3 af hverjum 10 tilfellum eru nýjar stökkbreytingar.', b: 'Ro 455' } },
