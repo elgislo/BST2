@@ -1,0 +1,1 @@
+import{Thrystibylgja as e}from"./loperamid-WwaTyaRM.js";import{Pt as t}from"./index-Bd0M1HG2.js";var n=t(),r=t=>n.jsx(e,{...t,peg:!0});export{r as Vatnid};
