@@ -20,7 +20,7 @@ const useSima = () => useThree((q) => q.size.width < q.size.height)
 
 /* ---------- Sætið: ópíóíðinn heldur viðtakanum opnum, naloxón sest í staðinn og hann lokast ---------- */
 const TMQ = (() => { const r = D.tm6.r, m = new THREE.Matrix4().set(r[0], r[3], r[6], 0, r[1], r[4], r[7], 0, r[2], r[5], r[8], 0, 0, 0, 0, 1); return new THREE.Quaternion().setFromRotationMatrix(m) })(), TMT = new THREE.Vector3(...(D.tm6.t as P3)), QI = new THREE.Quaternion()
-export function Saetid({ lyf }: Senueigindi) {
+export function Saetid({ lyf, nafn }: Senueigindi & { nafn?: string }) {
   const sima = useSima(), g = useNet('mark-naloxon'), T = useTimi(lyf), op = useRef<THREE.Group>(null), na = useRef<THREE.Group>(null), t6 = useRef<THREE.Group>(null), gp = useRef<THREE.Group>(null), lok = useRef(0), [st, setSt] = useState(0), sid = useRef(0)
   const e = { m: useVef({ a: MU, b: '#3c4690', tid: 2.4, hryf: 0.04 }), h: useVef({ a: '#c58af0', b: '#6a3a98', tid: 2.4, hryf: 0.04 }), a: useVef({ a: GP, b: '#1f6a3c', tid: 2.4, hryf: 0.04 }), b: useVef({ a: '#9fd8a8', b: '#3f7a50', tid: 2.4, hryf: 0.04 }) }
   useFrame(({ clock }) => {
@@ -44,7 +44,7 @@ export function Saetid({ lyf }: Senueigindi) {
     {/* Fleiri sameindir á sveimi yfir himnunni */}
     <Agnir n={9} litur={lyf ? NAL : OPI} ljos={0.4} r={0.1} f={(i, t, o) => { const a = i * 0.7 + 0.12 * t, r = 2 + 1.6 * slembi(i, 1693); o.position.set(Math.cos(a) * r, 2.35 + 0.55 * slembi(i, 1694) + 0.08 * Math.sin(t + i), Math.sin(a) * 0.9); return Math.abs(o.position.x) > 0.8 }}><dodecahedronGeometry args={[0.1, 0]} /></Agnir>
     <Merki position={[1.15, 1.35, 0.5]} hlid={sima ? 0 : 60} texti="μ-viðtaki" flokkur={sima ? '' : 'lina'} />
-    <Merki position={sima ? [-0.2, 2.55, 0.4] : [D.vasi[0], D.vasi[1], 0.2]} hlid={sima ? 0 : -130} texti={st < 2 ? (st ? 'Naloxón ýtir sér inn' : 'Ópíóíði') : 'Naloxón'} flokkur={sima ? 'fremst' : 'lina fremst'} />
+    <Merki position={sima ? [-0.2, 2.55, 0.4] : [D.vasi[0], D.vasi[1], 0.2]} hlid={sima ? 0 : -130} texti={st < 2 ? (st ? (nafn ? 'Mótlyfið ýtir sér inn' : 'Naloxón ýtir sér inn') : 'Ópíóíði') : (nafn ?? 'Naloxón')} flokkur={sima ? 'fremst' : 'lina fremst'} />
     <Merki position={[1.1, -1.75, 0.9]} hlid={sima ? 0 : 60} texti={st === 2 ? 'Lokast' : 'Opið'} flokkur={sima ? '' : 'lina'} />
     <Merki position={[sima ? 1.6 : 1.2, -3.2, 0.6]} hlid={sima ? 0 : 60} texti="G-prótein" flokkur={sima ? '' : 'lina'} />
     <Merki position={[-0.2, sima ? -6.1 : -5.25, 0.8]} texti={st === 2 ? 'Engin boð' : 'Boð: hemdu frumuna'} flokkur="fremst" />
