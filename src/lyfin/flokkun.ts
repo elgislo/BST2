@@ -54,7 +54,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Skjaldkirtill', ['levotyroxin']],
     ['Getnaðarvörn', ['pillan', 'levonorgestrel']],
     ['Barksterar', ['prednisolon']],
-    ['Karlhormón', ['finasterid']],
+    ['Karlhormón', ['finasterid', 'testosteron']],
   ],
   thvag: [['Stækkaður blöðruhálskirtill', ['tamsulosin', 'finasterid']], ['Ofvirk þvagblaðra', ['solifenacin']]],
   ondun: [['Astmi', ['salbutamol', 'budesonid', 'montelukast', 'tiotropium']], ['Langvinn lungnateppa', ['tiotropium', 'budesonid', 'salbutamol']], ['Ofnæmi', ['loratadin', 'cetirizin', 'adrenalin', 'prednisolon', 'montelukast']], ['Kvef', ['guaifenesin', 'xylometazolin', 'nyquil']]],
