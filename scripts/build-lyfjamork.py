@@ -1136,6 +1136,9 @@ if vill('trimetoprim'):
 if vill('nitrofurantoin'):
     # NfsA, nítróredúktasi úr E. coli, með nítrófúrantóíni (U6Z) og FMN, 7NB9. Ensímið virkjar lyfið. FMN er sýnt sem fylgihlutur.
     A = [a for a in lesa('7NB9.pdb') if a[2] == 'A']; gera('nitrofurantoin', [a for a in A if a[5] or a[1] == 'U6Z'], lambda a: a[1] == 'U6Z', himna=False, hyrn=18000, fram=0.4, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'FMN']})
+if vill('folinsyra'):
+    # Díhýdrófólatredúktasi úr mönnum (1DHF) með fólínsýru í virka setinu, sama sæti og metótrexat situr í (1U72).
+    A = [a for a in lesa('1DHF.pdb') if a[2] == 'A' and (a[5] or a[1] == 'FOL')]; gera('folinsyra', A, lambda a: a[1] == 'FOL', himna=False, skali=1.45, fram=0.5, auka=-20)
 if vill('jarn'):
     # Transferrín úr blóði manna með tveimur járnatómum (FE) og karbónati (CO3), 3QYT. Eitt járn í hvorum helmingi.
     A = [a for a in lesa('3QYT.pdb') if a[2] == 'A']; gera('jarn', [a for a in A if a[5] or a[1] in ('FE', 'CO3')], lambda a: a[1] in ('FE', 'CO3'), himna=False, hyrn=24000, fram=0.4)
