@@ -1173,3 +1173,8 @@ if vill('bevacizumab'):
     A = [a for a in lesa('1BJ1.pdb') if a[5]]; B = [a for a in A if a[2] in 'VW']; P = X(B)
     Fb = [a for a in A if a[2] in 'LHJK']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     gera('bevacizumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
+if vill('bortesomib'):
+    # 20S-próteasóm úr mönnum með bortesómíbi (BO2), 5LF3. Bortesómíbið í beta-5-einingunni (keðja K) er valið. Aðeins það sem er innan 30 Å frá lyfinu er tekið með.
+    A = [a for a in lesa('5LF3.cif') if a[1] not in ('HOH', 'MG', 'CL', 'K', 'NA')]; er = lambda a: a[1] == 'BO2' and a[2] == 'K'; m = X([a for a in A if er(a)]).mean(0)
+    print('BO2', len([a for a in A if er(a)]))
+    gera('bortesomib', [a for a in A if er(a) or (a[5] and np.linalg.norm(np.array(a[6]) - m) < 30)], er, himna=False, hyrn=24000, fram=0.4, skali=0.75)
