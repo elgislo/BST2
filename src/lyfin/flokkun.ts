@@ -21,7 +21,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Vöðvaspennutruflun', ['botulin']],
     ['Parkinsonsveiki', ['levodopa', 'pramipexol']],
     ['Alzheimer', ['donepezil', 'memantin']],
-    ['MS', ['dimetylfumarat', 'fingolimod', 'interferonbeta', 'okrelizumab']],
+    ['MS', ['dimetylfumarat', 'fingolimod', 'interferonbeta', 'okrelizumab', 'natalizumab']],
   ],
   verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'parkodin']], ['Taugaverkir', ['gabapentin', 'pregabalin', 'amitriptylin', 'duloxetin', 'karbamazepin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon', 'atropin']]],
   gigt: [
@@ -49,7 +49,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Brjóstsviði', ['gaviscon', 'famotidin', 'omeprazol']],
     ['Niðurgangur', ['loperamid', 'pepto']],
     ['Ógleði', ['ondansetron']],
-    ['Bólga í þörmum', ['sulfasalasin', 'adalimumab', 'tofasitinib']],
+    ['Bólga í þörmum', ['sulfasalasin', 'adalimumab', 'tofasitinib', 'natalizumab']],
     ['Laktósaóþol', ['laktasi']],
   ],
   hormon: [

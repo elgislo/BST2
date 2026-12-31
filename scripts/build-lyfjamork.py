@@ -1205,3 +1205,8 @@ if vill('atomoxetin'):
     # Noradrenalínferja (NET) úr mönnum með atómoxetíni (A1LX4), 8Z1L. OPM hefur ekki færsluna, svo legan í himnu er reiknuð með belti().
     A = [a for a in lesa('8Z1L.cif') if a[5] or a[1] == 'A1LX4']; R0 = [a for a in A if a[5]]; Rb = belti(R0); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
     gera('atomoxetin', A, lambda a: a[1] == 'A1LX4', hyrn=24000, fram=0.4, auka=-30)
+if vill('natalizumab'):
+    # Haus α4-integríns (keðja A) með Fab-armi natalízúmabs (L og H), 4IRZ. Beta-einingin er ekki í byggingunni. Fab-armurinn er teiknaður sem mótefnið.
+    A = [a for a in lesa('4IRZ.pdb') if a[5]]; B = [a for a in A if a[2] == 'A']; P = X(B)
+    Fb = [a for a in A if a[2] in 'LH']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('natalizumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
