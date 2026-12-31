@@ -1251,6 +1251,10 @@ if vill('vaxtarhormon'):
     A = [a for a in lesa('3HHR.pdb') if a[5]]; B = [a for a in A if a[2] in 'BC']; P = X(B)
     Fb = [a for a in A if a[2] == 'A']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     gera('vaxtarhormon', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
+if vill('leuprorelin'):
+    # GnRH-viðtaki úr svíni (R) með náttúrulegu GnRH (keðja F) og Gq, 9U4W. Ekki leuprórelín sjálft, sem er breytt GnRH. Legan í himnu er reiknuð með belti().
+    A = lesa('9U4W.cif'); R0 = [a for a in A if a[2] == 'R' and a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
+    gera('leuprorelin', [a for a in A if (a[2] == 'R' and a[5]) or a[2] == 'F'], lambda a: a[2] == 'F', fylgja=gprot(A, 'A', 'BG'))
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
