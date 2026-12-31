@@ -78,6 +78,6 @@ export function Cfrumur({ v }: Senueigindi) {
   </Rammi>
 }
 
-const HLUTF = [[['Kalkkirtlar', 0.9, '#e0b050'], ['Gastrínæxli', 0.4, '#c8785a'], ['Heiladingull', 0.35, '#8a7ac8']], [['C-frumur', 1, CF], ['Nýrnahettur', 0.5, ADR], ['Kalkkirtlar', 0.15, '#e0b050']]] as [string, number, string][][]
+const HLUTF = [[['Kalkkirtlar', 0.9, '#e0b050'], ['Gastrínæxli', 0.4, '#c8785a'], ['Heiladingull', 0.35, '#8a7ac8']], [['C-frumur', 1, CF], ['Nýrnahettur', 0.32, ADR], ['Kalkkirtlar', 0.15, '#e0b050']]] as [string, number, string][][]
 export const Hlutfoll = ({ v }: Senueigindi) => <Sulur key={v} s={HLUTF[v].map(([n, h, c]) => ({ n, h, c }))} merki={v ? 'MEN2A, af hverjum 100' : 'MEN1 um fertugt, af hverjum 100'} />
 export const Fjoldinn = () => <Punktar n={1000} b={40} lit={1} c="#d86a9a" merki="Einn í 30 svona hópum" />

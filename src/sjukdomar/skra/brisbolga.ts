@@ -8,7 +8,7 @@ export const brisbolga: Sjukdomur = {
     h: 'Bak við magann', x: 'Brisið býr til ensím sem melta mat. Í brisbólgu kvikna þau of snemma. Smelltu á stað.', b: '467; Gu 781; Ro 647',
     stadir: [
       { id: 'bris', n: 'Bris', p: [0.35, 2.05, 0.35], hl: 95, lif: ['bris'], d: 8, m: 'Ensím kvikna hér', an: { h: 'Geymir óvirk ensím', x: 'Frumurnar losa líka hemil sem heldur trypsíni óvirku.', b: 'Gu 781' }, med: { h: 'Sjálfsmelting', x: 'Trypsín kviknar og kveikir á hinum ensímunum.', b: 'Ro 647; Gu 781' } },
-      { id: 'gall', n: 'Gallrás', p: [-0.35, 2.15, 0.6], hl: -90, lif: ['gallbladra'], d: 8, m: 'Steinn á ferð', an: { h: 'Deilir útgangi með brisinu', x: 'Gallrásin og brisgangurinn enda á sama stað í skeifugörn.', b: '467' }, med: { h: 'Steinn lokar', x: 'Gallsteinar koma við sögu í 35 til 60% tilfella.', b: 'Ro 646' } },
+      { id: 'gall', n: 'Gallrás', p: [-0.35, 2.15, 0.6], hl: -90, lif: ['gallbladra'], d: 8, m: 'Steinn á ferð', an: { h: 'Deilir útgangi með brisinu', x: 'Gallrásin og brisgangurinn enda á sama stað í skeifugörn.', b: '467' }, med: { h: 'Steinn lokar', x: 'Gallsteinar eru orsökin í um 42% tilfella.', r: ['zilio19'] } },
       { id: 'bak', n: 'Bak', p: [0.02, 2.4, -0.55], hl: -90, sv: 'blettur', d: 9, m: 'Verkur leiðir hingað', med: { h: 'Stöðugur verkur', x: 'Verkurinn er í kviðnum en leiðir oft ofarlega í bak.', b: 'Ro 649' } },
       { id: 'lungu', n: 'Lungu', p: [-0.95, 3.9, 0.45], hl: -80, lif: ['lungu'], m: 'Fylgikvilli', med: { h: 'Háræðar leka', x: 'Í alvarlegri brisbólgu fara ensím og bólguboð út í blóðið. Þá geta lungu og nýru bilað.', b: 'Ro 649' } },
     ],
@@ -22,7 +22,7 @@ export const brisbolga: Sjukdomur = {
     sena: 'Kirtilblodrur', horn: HORN, lykill: LYKILL,
     stig: [
       { n: 'Heilbrigt', h: 'Safinn rennur út', x: 'Ensímin eru geymd óvirk í kornum inni í frumunum.', b: 'Gu 781; Ro 645' },
-      { n: 'Stífla', h: 'Steinn í útganginum', x: 'Gallsteinar og áfengi eru að baki um 80% tilfella.', b: 'Ro 646' },
+      { n: 'Stífla', h: 'Steinn í útganginum', x: 'Gallsteinar eru að baki um 42% tilfella og áfengi um 21%. Hjá um 18% finnst engin orsök.', r: ['zilio19'] },
       { n: 'Virkjun', h: 'Trypsín kviknar', x: 'Það kveikir á sjálfu sér og hinum ensímunum. Vökvi lekur úr háræðum.', b: 'Ro 647' },
       { n: 'Sjálfsmelting', h: 'Vefurinn leysist upp', x: 'Lípasi ræðst á fituna og önnur ensím á frumurnar.', b: 'Ro 647, 648' },
       { n: 'Drep og blæðing', h: 'Æðar bresta', x: 'Fitusýrur bindast kalki og mynda hvíta bletti. Svona langt gengur það aðeins í alvarlegum tilfellum.', b: 'Ro 647' },
@@ -51,7 +51,7 @@ export const brisbolga: Sjukdomur = {
   ],
   spurn: [
     { q: 'Hvar á trypsín að kvikna?', o: ['Í skeifugörn', 'Í brisinu', 'Í maganum', 'Í gallblöðrunni'], x: 'Ensím í slímhúð garnarinnar kveikir á því.', b: 'Gu 781' },
-    { q: 'Hvað er að baki flestum tilfellum?', o: ['Gallsteinar og áfengi', 'Kaffi og te', 'Járnskortur', 'Ofnæmi'], x: 'Um 80% tilfella.', b: 'Ro 646' },
+    { q: 'Hvað er að baki flestum tilfellum?', o: ['Gallsteinar og áfengi', 'Kaffi og te', 'Járnskortur', 'Ofnæmi'], x: 'Um 63% tilfella. Gallsteinar eru tvöfalt algengari orsök en áfengi.', r: ['zilio19'] },
     { q: 'Hvað ver brisið venjulega?', o: ['Hemill sem heldur trypsíni óvirku', 'Þykkt slímlag eins og í maga', 'Magasýra', 'Mótefni'], x: 'Sömu frumur losa ensímin og hemilinn.', b: 'Gu 781' },
     { q: 'Hvers vegna getur kalk í blóði lækkað?', o: ['Það binst fitusýrum í skemmdri fitu', 'Nýrun hætta að sía', 'Beinin taka það allt', 'Það fer út með svita'], x: 'Þar myndast krítarhvítir blettir.', b: 'Ro 647, 649' },
   ],

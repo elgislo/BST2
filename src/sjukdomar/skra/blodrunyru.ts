@@ -8,7 +8,7 @@ export const blodrunyru: Sjukdomur = {
     h: 'Bæði nýrun stækka', x: 'Blöðrur geta líka myndast í lifur, brisi og milta. Smelltu á stað.', b: '520',
     stadir: [
       { id: 'nyru', n: 'Nýru', p: [0.55, 2.35, 0.1], hl: 90, lif: ['nyru'], d: 8, m: 'Hundruð blaðra', med: { h: 'Geta orðið 4 kg hvort', x: 'Heili vefurinn klemmist á milli blaðranna og rýrnar.', b: 'Ro 543; 520' } },
-      { id: 'lifur', n: 'Lifur', p: [-0.95, 2.75, 0.6], hl: -90, lif: ['lifur'], d: 9, m: 'Blöðrur hjá þriðjungi', med: { h: 'Yfirleitt án einkenna', x: 'Þriðjungur er með blöðrur í lifrinni og fæstir vita af þeim.', b: 'Ro 543' } },
+      { id: 'lifur', n: 'Lifur', p: [-0.95, 2.75, 0.6], hl: -90, lif: ['lifur'], d: 9, m: 'Blöðrur hjá flestum', med: { h: 'Yfirleitt án einkenna', x: 'Segulómun fann blöðrur í lifrinni hjá 58% ungs fólks og 94% þeirra sem voru komnir yfir 35 ára. Fæstir vita af þeim.', b: 'Ro 543', r: ['bae06'] } },
       { id: 'heili', n: 'Heilaslagæðar', p: [0.05, 6.6, 0.2], hl: 90, lif: ['heili'], d: 7, m: 'Æðagúlpar hjá sumum', med: { h: 'Gúlpur getur sprungið', x: 'Bókin segir að 10–30% séu með slíkan gúlp. Í rannsókn á 355 manns voru það 12%.', b: 'Ro 543', r: ['blo_gulp'] } },
       { id: 'aedar', n: 'Æðar', p: [0.4, 1.0, 0.2], hl: -90, sv: 'aedar', d: 12, m: 'Háþrýstingur', med: { h: 'Þrýstingurinn hækkar snemma', x: 'Um 75% fá háþrýsting, oft á meðan nýrun starfa enn vel.', b: 'Ro 543', r: ['blo_yfir'] } },
     ],

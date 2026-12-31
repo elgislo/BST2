@@ -51,7 +51,7 @@ export const miturleki: Sjukdomur = {
     { q: 'Hvenær lekur blóð til baka um míturlokuna?', o: ['Þegar slegillinn slær', 'Þegar slegillinn fyllist', 'Aðeins við innöndun', 'Þegar gáttin dregst saman'], x: 'Þá er þrýstingurinn miklu hærri í sleglinum en í gáttinni.', b: 'Gu 268' },
     { q: 'Hvað gera sinastrengirnir?', o: ['Halda lokublöðunum svo þau fari ekki upp í gáttina', 'Draga slegilinn saman', 'Senda rafboð til hjartans', 'Opna ósæðarlokuna'], x: 'Ef strengur slitnar getur brúnin flest upp í gáttina.', b: '356; Ro 390, 391' },
     { q: 'Af hverju þenst vinstri gáttin?', o: ['Hún fær blóð bæði frá lungum og slegli', 'Hún fær ekkert blóð', 'Kalk sest í vegginn', 'Hún slær of hægt'], x: 'Blóðið sem lekur upp bætist við það sem kemur frá lungunum.', b: 'Gu 269' },
-    { q: 'Hvað á við um flesta sem eru með míturlokuframfall?', o: ['Þeir finna ekkert fyrir því', 'Þeir þurfa aðgerð strax', 'Þeir hafa fengið gigtsótt', 'Þeir eru með stíflaðar kransæðar'], x: 'Um 3% fá alvarlega fylgikvilla.', b: 'Ro 390' },
+    { q: 'Hvað á við um flesta sem eru með míturlokuframfall?', o: ['Þeir finna ekkert fyrir því', 'Þeir þurfa aðgerð strax', 'Þeir hafa fengið gigtsótt', 'Þeir eru með stíflaðar kransæðar'], x: 'Um 3% fá alvarlega fylgikvilla. Séu vægari atvik talin með eru þeir fleiri: um 20% á tíu árum í rannsókn á 833 manns.', b: 'Ro 390', r: ['avierinos02'] },
   ],
   visb: ['Læknir heyrir smell í miðju slagi.', 'Óhljóðið er blásandi og heyrist best yst við hjartabroddinn.', 'Bandvefur er slakari en hann á að vera.', 'Lokublöð bunga upp í vinstri gátt.'],
 }

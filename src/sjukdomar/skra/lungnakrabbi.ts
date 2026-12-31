@@ -10,7 +10,7 @@ export const lungnakrabbi: Sjukdomur = {
       { id: 'lungu', n: 'Lungu', p: [-0.95, 3.9, 0.45], hl: -90, lif: ['lungu'], m: 'Hér byrjar meinið', an: { h: 'Bifhár hreinsa loftið', x: 'Þekjan í berkjunum er með bifhár sem sópa slími og ryki upp í kok.', b: '435' }, med: { h: 'Miðlægt eða utarlega', x: 'Flöguþekjukrabbamein byrjar oftast í stórri berkju. Kirtilkrabbamein er oftar utar í lunganu.', b: 'Ro 506' } },
       { id: 'eitlar', n: 'Eitlar', p: [0.05, 4.4, 0.4], hl: 90, sv: 'blettur', d: 9, m: 'Fyrsti viðkomustaður', med: { h: 'Frumur berast með sogæðum', x: 'Um fjórðungur er með mein í eitlum í grenndinni við greiningu.', b: 'Ro 505, 509' } },
       { id: 'heili', n: 'Heili', p: [0.4, 7.2, 0.4], hl: 90, lif: ['heili'], m: 'Meinvörp', med: { h: 'Fyrstu einkennin geta komið héðan', x: 'Meinvarp í heila getur valdið höfuðverk, rugli eða breyttri hegðun.', b: 'Ro 510', r: ['lung_mur'] } },
-      { id: 'bein', n: 'Bein', p: [0.02, 1.4, -0.3], hl: -90, sv: 'blettur', d: 10, m: 'Verkir í beinum', med: { h: 'Meinvörp í beinum', x: 'Meira en helmingur er kominn með fjarlæg meinvörp þegar meinið finnst.', b: 'Ro 505, 510' } },
+      { id: 'bein', n: 'Bein', p: [0.02, 1.4, -0.3], hl: -90, sv: 'blettur', d: 10, m: 'Verkir í beinum', med: { h: 'Meinvörp í beinum', x: 'Um 40 til 53% eru komin með fjarlæg meinvörp þegar meinið finnst.', b: 'Ro 505, 510', r: ['nations20', 'ontario26'] } },
     ],
   },
   bilun: {

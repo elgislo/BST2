@@ -25,9 +25,9 @@ export const stevensjohnson: Heilkenni = {
     {
       t: 'Umfang', h: 'Sama ástand, misstórt sár', x: 'Heitið fer eftir því hve stór hluti húðarinnar losnar. Alvarlegri gerðin heitir toxic epidermal necrolysis á ensku, stytt TEN.', b: 'Go 275', vissa: 'stadfest', sena: 'Umfangid',
       kostir: [
-        { n: 'SJS', x: 'Minna en 10% húðarinnar losnar. Um 5 af hverjum 100 deyja.', b: 'Go 275' },
+        { n: 'SJS', x: 'Minna en 10% húðarinnar losnar. Um 5 af hverjum 100 dóu í bandarískri rannsókn en 17 í ítalskri.', b: 'Go 275', r: ['sjs_usa', 'sjs_italia'] },
         { n: 'Á milli', x: 'Þegar 10 til 30% losna er talað um blöndu af SJS og TEN.', b: 'Go 275' },
-        { n: 'TEN', x: 'Meira en 30% losna. Um 25 til 50 af hverjum 100 deyja en færri þar sem reynsla af brunasárum er mikil.', b: 'Go 275' },
+        { n: 'TEN', x: 'Meira en 30% losna. Um 15 af hverjum 100 dóu í bandarískri rannsókn. Í ítalskri voru það 29 af 100 en hún náði aðeins til 17 manns með TEN.', b: 'Go 275', r: ['sjs_usa', 'sjs_italia'] },
       ],
       smatt: 'Rauðu flekkirnir þekja 8%, 20% og 45% líkansins. Lögun þeirra er teiknuð til skýringar.',
     },

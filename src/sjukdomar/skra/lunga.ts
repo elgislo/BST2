@@ -40,7 +40,7 @@ export const lunga: Sjukdomur = {
       { id: 'mynd', n: 'Röntgenmynd', heil: 'Lungun eru dökk því þau eru full af lofti.', x: 'Ljós skuggi er þar sem vökvi er kominn í stað lofts. Hann getur náð yfir heilt lungnablað eða verið í dreifðum blettum.', b: 'Ro 486', s: 0.75 },
       { id: 'mettun', n: 'Súrefnismettun', heil: 'Blóðið er um 97% mettað.', x: 'Hún lækkar. Í dæmi úr kennslubók er blóð frá þétta lunganu aðeins 60% mettað og blandan í ósæðinni 78%.', b: 'Gu 519', s: 0.75 },
       { id: 'hraki', n: 'Hrákasýni', heil: 'Bakteríur geta verið í kokinu án þess að valda veikindum.', x: 'Smásjáin sýnir daufkyrninga með pneumókokkum, tveimur og tveimur saman. Næmispróf sýnir hvaða sýklalyf virka.', b: 'Ro 488', s: 0.5 },
-      { id: 'blod', n: 'Blóðræktun', heil: 'Ekkert vex.', x: 'Hún er jákvæð hjá 20–30% snemma í veikindunum. Þá er bakterían komin í blóðið.', b: 'Ro 488', s: 0.5 },
+      { id: 'blod', n: 'Blóðræktun', heil: 'Ekkert vex.', x: 'Hún er jákvæð hjá um 7% fullorðinna með lungnabólgu utan spítala. Þá er bakterían komin í blóðið.', b: 'Ro 488', r: ['wu25'], s: 0.5 },
     ],
   },
   kedja: ['Bakteríur berast í lungnablöðrur', 'Þær fjölga sér', 'Bólgan fyllir blöðrurnar', 'Minna súrefni fer í blóðið'],

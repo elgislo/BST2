@@ -47,7 +47,7 @@ export const cml: Sjukdomur = {
   inngrip: [
     { id: 'kinasa', n: 'Kínasahemlar', hlekkur: 1, an: 2, med: 5, h: 'Mergurinn jafnar sig', x: 'Ímatíníb var fyrsta lyfið af þessari gerð. Um 83% voru á lífi eftir tíu ár. Áður dóu 10 til 20% á hverju ári en nú 1 til 2%.', r: ['imlangt', 'cml_yfir'] },
     { id: 'haetta', n: 'Lyfjum hætt undir eftirliti', hlekkur: 2, an: 2, med: 6, h: 'Sumir halda árangrinum', x: 'Hjá um helmingi þeirra sem höfðu lengi haft nær ekkert BCR-ABL kom sjúkdómurinn ekki aftur á tveimur árum.', r: ['cml_stopp'] },
-    { id: 'skipti', n: 'Stofnfrumuskipti', hlekkur: 3, an: 4, med: 7, h: 'Nýr mergur frá gjafa', x: 'Notað þegar lyfin hætta að verka. Um 70% þeirra læknast en áhættan er mikil.', b: 'Ro 447' },
+    { id: 'skipti', n: 'Stofnfrumuskipti', hlekkur: 3, an: 4, med: 7, h: 'Nýr mergur frá gjafa', x: 'Notað þegar lyfin hætta að verka. Um 56% voru á lífi eftir fimm ár í rannsókn á 383 manns.', b: 'Ro 447', r: ['masouridi22'] },
   ],
   spurn: [
     { q: 'Hvað er Fíladelfíulitningurinn?', o: ['Styttur litningur 22 með BCR-ABL', 'Auka eintak af litningi 21', 'Litningur sem vantar', 'Kynlitningur með galla'], x: 'Litningar 9 og 22 skiptust á bútum.', b: 'Ro 174' },

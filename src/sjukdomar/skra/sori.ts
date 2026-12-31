@@ -9,7 +9,7 @@ export const sori: Sjukdomur = {
     stadir: [
       { id: 'olnbogi', n: 'Olnbogi', p: [2.25, 1.2, 0.3], hl: 80, sv: 'blettur', d: 11, m: 'Blettur með hreistri', an: { h: 'Húðin endurnýjast hægt', x: 'Frumur skipta sér neðst í húðinni, færast upp og flagna af.', b: '95, 96' }, med: { h: 'Hvítt hreistur á rauðri húð', x: 'Olnbogar, hné, hársvörður og mjóbak verða oftast fyrir þessu.', b: 'Ro 854; 109' } },
       { id: 'hne', n: 'Hné', p: [0.82, -4.5, 0.3], hl: 80, sv: 'blettur', d: 11, m: 'Þykk húð', med: { h: 'Húðin þykknar', x: 'Áverki á húð getur kveikt nýjan blett hjá þeim sem hafa sóra.', b: 'Ro 854' } },
-      { id: 'neglur', n: 'Neglur', p: [2.95, -1.75, 0.45], hl: 80, sv: 'blettur', d: 9, m: 'Breyttar neglur', med: { h: 'Hjá um 30%', x: 'Neglur á fingrum og tám geta breyst.', b: 'Ro 854' } },
+      { id: 'neglur', n: 'Neglur', p: [2.95, -1.75, 0.45], hl: 80, sv: 'blettur', d: 9, m: 'Breyttar neglur', med: { h: 'Hjá um 40%', x: 'Neglur á fingrum og tám geta breyst.', b: 'Ro 854', r: ['augustin10'] } },
       { id: 'lidir', n: 'Liðir', p: [-2.88, -1.35, 0.45], hl: -80, sv: 'blettur', d: 9, m: 'Liðbólga', med: { h: 'Hjá um 20%', x: 'Sumir fá líka bólgu í liði. Hún getur orðið slæm.', b: 'Ro 854', r: ['alinaghi19'] } },
     ],
   },

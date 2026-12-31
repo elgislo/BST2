@@ -24,7 +24,7 @@ export const bakflaedi: Sjukdomur = {
       { n: 'Slökun', h: 'Lokan slaknar', x: 'Áfengi, reykingar, offita og meðganga eru meðal þess sem eykur bakflæði. Oft finnst engin ein orsök.', b: '462; Ro 560' },
       { n: 'Brjóstsviði', h: 'Sýran nær upp', x: 'Verkurinn er á bak við bringubeinið. Slímhúðin getur samt litið nær eðlilega út.', b: '462; Ro 560' },
       { n: 'Bólga', h: 'Þekjan skemmist', x: 'Bólgufrumur flykkjast að. Sár geta myndast, blætt eða skilið eftir ör sem þrengir vélindað.', b: 'Ro 560, 561' },
-      { n: 'Barrett', h: 'Ný þekja vex upp', x: 'Þekja sem líkist þarmaþekju kemur í staðinn. Það gerist hjá allt að 10% fólks með einkenni. Hún eykur hættu á krabbameini, en flestir fá það aldrei.', b: 'Ro 561' },
+      { n: 'Barrett', h: 'Ný þekja vex upp', x: 'Þekja sem líkist þarmaþekju kemur í staðinn. Hún finnst hjá um 7% fólks með bakflæði. Hún eykur hættu á krabbameini, en flestir fá það aldrei.', b: 'Ro 561', r: ['eusebi21'] },
     ],
     smatt: 'Styrkur einkenna segir lítið um hve miklar skemmdirnar eru. Brjóstverkur getur komið frá hjarta og þarf þá að hringja í 112.',
   },

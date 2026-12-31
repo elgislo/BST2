@@ -56,7 +56,7 @@ export const brjostakrabbamein: Sjukdomur = {
     { q: 'Hvað skilur staðbundið mein frá ífarandi?', o: ['Grunnhimnan er heil', 'Það er alltaf minna en 1 cm', 'Það er sársaukafullt', 'Það er í eitlum'], x: 'Um leið og frumurnar brjótast í gegnum himnuna kallast meinið ífarandi.', b: 'Ro 710' },
     { q: 'Hvert dreifist meinið oftast fyrst?', o: ['Í eitla í holhönd', 'Í heila', 'Í nýru', 'Í hinn handlegginn'], x: 'Frumurnar berast þangað með sogæðum.', b: 'Ro 713' },
     { q: 'Hvernig virkar tamoxífen?', o: ['Sest í estrógenviðtakann', 'Eyðir eitlum', 'Lækkar blóðþrýsting', 'Bætir við estrógeni'], x: 'Þess vegna virkar það helst á mein sem hafa estrógenviðtaka.', b: 'RD 459', r: ['br_tamox'] },
-    { q: 'Hvert er hlutverk BRCA1 og BRCA2 í heilbrigðri frumu?', o: ['Taka þátt í viðgerð á DNA', 'Mynda mjólk', 'Flytja súrefni', 'Búa til estrógen'], x: 'Gallar í þeim finnast í um þriðjungi arfgengra brjóstakrabbameina.', b: 'Ro 709, 713' },
+    { q: 'Hvert er hlutverk BRCA1 og BRCA2 í heilbrigðri frumu?', o: ['Taka þátt í viðgerð á DNA', 'Mynda mjólk', 'Flytja súrefni', 'Búa til estrógen'], x: 'Þau eiga um helming þeirra arfgengu galla sem finnast hjá konum með brjóstakrabbamein. Hinn helmingurinn er í öðrum genum.', b: 'Ro 709, 713', r: ['buys17'] },
   ],
   visb: ['Kona á sextugsaldri fer í skimun.', 'Hún finnur engin einkenni.', 'Á myndinni er þéttur blettur með kalki.', 'Sýni sýnir krabbameinsfrumur úr mjólkurgangi.'],
 }

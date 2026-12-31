@@ -33,7 +33,7 @@ export const aedakolkun: Sjukdomur = {
     { id: 'angina', n: 'Verkur við áreynslu', p: [0.3, 3.65, 0.75], x: 'Hjartaöng. Þrýstingur fyrir brjósti sem líður hjá við hvíld.', kedja: ['Hjartavöðvinn fær of lítið súrefni um stund.', 'Hjartað þarf meira blóð við áreynslu.', 'Skella hefur lokað meira en 70% af kransæð.', 'LDL hefur safnast í æðavegginn í áratugi.'], b: '365; Ro 375, 376' },
     { id: 'afall', n: 'Verkur sem fer ekki', p: [0.3, 3.65, 0.75], x: 'Þungur verkur sem getur leitt út í háls, kjálka eða vinstri handlegg. Hvíld dugar ekki.', kedja: ['Frumur í hjartavöðvanum eru að deyja.', 'Blóðtappi lokar kransæðinni.', 'Hetta á skellu rifnaði.', 'Bólga hafði þynnt hettuna.'], b: 'Ro 377, 382' },
     { id: 'maedi', n: 'Mæði', p: [-0.95, 3.95, 0.45], x: 'Algeng í hjartaáfalli.', kedja: ['Vökvi safnast í lungun.', 'Vinstri slegill dælir illa.', 'Hluti vöðvans fær ekkert blóð.'], b: 'Ro 382, 383' },
-    { id: 'engin', n: 'Engin einkenni', p: [0.3, 3.65, 0.75], x: 'Um 10 til 15% hjartaáfalla eru óvenjuleg eða alveg þögul.', kedja: ['Verkurinn finnst ekki.', 'Taugar til hjartans geta verið skemmdar.', 'Þetta er algengara í sykursýki og hjá eldra fólki.'], b: 'Ro 382' },
+    { id: 'engin', n: 'Engin einkenni', p: [0.3, 3.65, 0.75], x: 'Mörg hjartaáföll uppgötvast aldrei. Hjá 936 Íslendingum, 67 ára og eldri, fannst ör eftir óþekkt hjartaáfall hjá 17%. Um 10% höfðu fengið greint hjartaáfall. Um fjórðungur hópsins var valinn vegna sykursýki.', kedja: ['Verkurinn finnst ekki.', 'Taugar til hjartans geta verið skemmdar.', 'Þetta er algengara í sykursýki og hjá eldra fólki.'], b: 'Ro 382', r: ['schelbert12'] },
   ],
   maeling: {
     h: 'Hvernig sést þetta?', x: 'Ein mæling sýnir áhættuna, önnur skaðann.', b: '492; Ro 382',

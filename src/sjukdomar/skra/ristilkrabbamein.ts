@@ -34,12 +34,12 @@ export const ristilkrabbamein: Sjukdomur = {
     { id: 'haegdir', n: 'Breyttar hægðir', p: [1.05, 0.5, 0.5], x: 'Hægðatregða, niðurgangur eða krampar.', kedja: ['Innihaldið kemst illa fram hjá.', 'Ristillinn er þröngur.', 'Æxlið vex í hring.'], b: '482; Ro 598' },
   ],
   maeling: {
-    h: 'Stærð sepans skiptir máli', x: 'Dragðu sleðann. Líkur á krabbameini í sepa aukast með stærðinni.', b: 'Ro 595', heiti: 'Þvermál sepa', eining: 'mm', min: 0, max: 50, skref: 1, byrjun: 6,
+    h: 'Stærð sepans skiptir máli', x: 'Dragðu sleðann. Líkur á krabbameini í sepa aukast með stærðinni.', b: 'Ro 595', r: ['ahlawat11'], heiti: 'Þvermál sepa', eining: 'mm', min: 0, max: 50, skref: 1, byrjun: 6,
     bil: [
       { til: 1, n: 'Enginn sepi', litur: '#5fd6a0', x: 'Slímhúðin er slétt.', s: 0 },
       { til: 10, n: 'Lítill sepi', litur: '#ffd24a', x: 'Krabbamein er mjög sjaldgæft í svona litlum sepa.', s: 0.5 },
       { til: 40, n: 'Stærri sepi', litur: '#ff9a4a', x: 'Líkurnar aukast eftir því sem sepinn stækkar.', s: 0.75 },
-      { til: 50, n: 'Mjög stór sepi', litur: '#ff5a6a', x: 'Í sumum rannsóknum finnst krabbamein í nærri 40% sepa sem eru stærri en 4 cm.', s: 0.75 },
+      { til: 50, n: 'Mjög stór sepi', litur: '#ff5a6a', x: 'Í eldri rannsóknum fannst krabbamein í nærri 40% sepa yfir 4 cm. Þar voru líka separ sem þurfti skurðaðgerð til að fjarlægja. Í 183 sepum, 2 cm eða stærri, sem teknir voru í ristilspeglun var hlutfallið 10%.', s: 0.75 },
     ],
   },
   kedja: ['APC-genið bilar', 'Sepi vex', 'Sepinn verður illkynja', 'Meinið fer í gegnum vegginn og dreifist'],

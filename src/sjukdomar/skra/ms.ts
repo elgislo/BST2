@@ -46,7 +46,7 @@ export const ms: Sjukdomur = {
   spurn: [
     { q: 'Hvað skemmist fyrst og fremst í MS?', o: ['Mýlið í heila og mænu', 'Vöðvafrumurnar', 'Mýlið í úttaugum', 'Æðar heilans'], x: 'Úttaugar hafa mýli úr annarri frumugerð og sleppa.', b: '235; Ro 832, 833' },
     { q: 'Hvers vegna hægist á boðum þegar mýlið vantar?', o: ['Boðið getur ekki lengur stokkið milli hnúta', 'Síminn styttist', 'Taugaboðefnið klárast', 'Blóðið kólnar'], x: 'Stökkleiðni byggist á því að síminn sé einangraður á milli hnúta.', b: '231, 235' },
-    { q: 'Hverjir fá oftast MS?', o: ['Fólk á milli tvítugs og fertugs', 'Börn undir tíu ára', 'Fólk yfir áttrætt', 'Aðeins karlar'], x: 'Konur fá sjúkdóminn um tvöfalt oftar en karlar.', b: '235; Ro 832' },
+    { q: 'Hverjir fá oftast MS?', o: ['Fólk á milli tvítugs og fertugs', 'Börn undir tíu ára', 'Fólk yfir áttrætt', 'Aðeins karlar'], x: 'Konur fá sjúkdóminn oftar en karlar. Á Íslandi voru 73 af hverjum 100 með MS konur, nærri þrjár á móti einum karli. Tortora segir tvöfalt oftar.', b: '235', r: ['eliasdottir18'] },
     { q: 'Hvað mynda stjarnfrumur þar sem bólgan er gengin yfir?', o: ['Ör', 'Nýjar taugafrumur', 'Dópamín', 'Blóðkorn'], x: 'Nafnið sclerosis vísar í þessa hörðu bletti.', b: '235; Ro 833' },
   ],
   visb: ['Þrítug manneskja sér allt í einu tvöfalt.', 'Einkennin hverfa á nokkrum vikum.', 'Ári síðar dofnar annar fóturinn.', 'Segulómun sýnir marga bletti í hvíta efninu.'],

@@ -24,7 +24,7 @@ export const felagskvidi: Roskun = {
     stig: [
       { n: 'Í hópi', h: 'Enginn sérstakur áhugi', x: 'Flestir eru uppteknir af sjálfum sér.', r: ['rask_fel_yf'] },
       { n: 'Tilhugsunin', h: 'Byrjar dögum áður', x: 'Kvíðinn vex við það að hugsa um viðburðinn og hvað gæti farið úrskeiðis.', r: ['rask_fel_yf', 'rask_fel_nejm'] },
-      { n: 'Í sviðsljósinu', h: 'Roði, skjálfti og tómur hugur', x: 'Röskunin byrjar oft snemma. Nærri helmingur hefur fengið einkenni fyrir 11 ára aldur.', b: 'Me 582' },
+      { n: 'Í sviðsljósinu', h: 'Roði, skjálfti og tómur hugur', x: 'Röskunin byrjar oft snemma. Helmingur hefur fengið hana 11 til 17 ára, eftir löndum.', b: 'Me 582', r: ['rask_fel_who'] },
       { n: 'Öryggishegðun', h: 'Horft niður og talað lágt', x: 'Það virðist hjálpa en kemur í veg fyrir að fólk sjái að ekkert hræðilegt gerist.', r: ['rask_fel_yf', 'rask_fel_nejm'], vissa: 'liklegt' },
       { n: 'Meðferð', h: 'Athyglin út á við', x: 'Einstaklingsmeðferð með hugrænni atferlismeðferð hafði mest áhrif í stórri samantekt.', r: ['rask_fel_medf'], vissa: 'stadfest' },
     ],
@@ -58,7 +58,7 @@ export const felagskvidi: Roskun = {
     { q: 'Við hvað er fólk með félagskvíða hræddast?', o: ['Að vera dæmt af öðrum', 'Að kafna', 'Að smitast', 'Að sofna'], x: 'Óttinn snýst um gagnrýni og niðurlægingu.', b: 'Me 582' },
     { q: 'Hvers vegna viðheldur öryggishegðun kvíðanum?', o: ['Fólk sér ekki að óttinn rætist ekki', 'Hún hækkar blóðsykur', 'Hún lamar möndluna', 'Hún eykur svefn'], x: 'Þá leiðréttist hugmyndin ekki.', r: ['rask_fel_yf'] },
     { q: 'Hvað hafði mest áhrif í stórri samantekt?', o: ['Hugræn atferlismeðferð fyrir einstaklinga', 'Enginn munur var á neinu', 'Vítamín', 'Hvíld'], x: 'SSRI-lyf komu líka vel út.', r: ['rask_fel_medf'] },
-    { q: 'Hvenær byrjar félagskvíði oft?', o: ['Í æsku eða á unglingsárum', 'Eftir fimmtugt', 'Aðeins eftir áfall', 'Við tíðahvörf'], x: 'Nærri helmingur hefur einkenni fyrir 11 ára aldur.', b: 'Me 582' },
+    { q: 'Hvenær byrjar félagskvíði oft?', o: ['Í æsku eða á unglingsárum', 'Eftir fimmtugt', 'Aðeins eftir áfall', 'Við tíðahvörf'], x: 'Helmingur hefur fengið röskunina 11 til 17 ára, eftir löndum.', r: ['rask_fel_who'] },
   ],
   visb: ['Nemandi hefur ekki sofið í viku vegna fyrirlestrar.', 'Hann roðnar og hendurnar titra.', 'Hann er viss um að allir hugsi illa um hann.', 'Bekkjarfélagarnir tóku ekki eftir neinu.'],
 }

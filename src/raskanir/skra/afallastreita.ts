@@ -41,7 +41,7 @@ export const afallastreita: Roskun = {
       { id: 'endur', n: 'Upplifun', heil: 'Minningin er sár en liðin.', x: 'Minningar og draumar ryðjast fram án þess að fólk vilji það.', b: 'Me 583; RD 569', s: 0.5 },
       { id: 'fordun', n: 'Forðun', heil: 'Getur talað um atburðinn.', x: 'Fólk forðast allt sem minnir á áfallið.', b: 'Me 583', s: 0.5 },
       { id: 'lidan', n: 'Líðan', heil: 'Getur glaðst og slakað á.', x: 'Dofi, pirringur, sektarkennd eða fjarlægð frá öðrum.', b: 'Me 583', s: 0.5 },
-      { id: 'fjoldi', n: 'Hve algengt?', heil: 'Flestir fá ekki röskunina eftir áfall.', x: 'Um 1 til 10% fólks í Bandaríkjunum á ævinni. Eftir nauðgun eða pyntingar er hlutfallið miklu hærra.', b: 'Me 583', s: 0.25 },
+      { id: 'fjoldi', n: 'Hve algengt?', heil: 'Flestir fá ekki röskunina eftir áfall.', x: 'Um 6% fólks í Bandaríkjunum fá röskunina á ævinni. Í könnunum á 71.083 manns víða um heim voru það um 4%. Eftir nauðgun eða pyntingar er hlutfallið miklu hærra.', b: 'Me 583', r: ['goldstein16', 'koenen17'], s: 0.25 },
     ],
   },
   kedja: ['Áfall', 'Minningin fær ekki sinn stað', 'Kveikja vekur möndluna', 'Endurupplifun og forðun'],

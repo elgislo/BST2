@@ -4,14 +4,14 @@ export const lifraumeni: Heilkenni = {
   id: 'lifraumeni', n: 'Li-Fraumeni heilkenni', lina: 'Vörðurinn sem stöðvar skemmdar frumur er veikur', litur: '#5ab4c8', leit: 'li fraumeni lfs p53 tp53 krabbamein arfgengt æxlisbæligen sarkmein fílar geislar segulómun',
   skref: [
     {
-      t: 'Vörðurinn', h: 'p53 passar upp á erfðaefnið', x: 'Þegar DNA skemmist virkjast próteinið p53. Það stöðvar frumuskiptinguna og ákveður hvað gerist næst.', b: 'Ro 186–187; Al 615–616', vissa: 'stadfest', sena: 'Vordurinn',
+      t: 'Vörðurinn', h: 'p53 passar upp á erfðaefnið', x: 'Þegar DNA skemmist virkjast próteinið p53. Það stöðvar frumuskiptinguna og ákveður hvað gerist næst.', b: 'Ro 186–187; Al 615–616', r: ['lfs_tidni'], vissa: 'stadfest', sena: 'Vordurinn',
       lykill: [['#5ab4c8', 'p53'], ['#e8553a', 'Skemmd í DNA'], ['#9a5fb0', 'Æxlisfrumur']],
       kostir: [
         { n: 'Viðgerð', x: 'p53 kveikir á próteininu p21 sem stöðvar skiptinguna. Þá fæst tími til að laga skemmdina.', b: 'Ro 186–187; Al 616' },
         { n: 'Frumudauði', x: 'Ef ekki er hægt að laga skemmdina lætur p53 frumuna deyja eða hætta að skipta sér.', b: 'Ro 186–187' },
         { n: 'Án p53', x: 'Enginn stöðvar frumuna. Hún skiptir sér með skemmdina og getur orðið að æxli.', b: 'Ro 187' },
       ],
-      smatt: 'Genið heitir TP53. Galli í því finnst í meira en 70 af hverjum 100 krabbameinum hjá fólki almennt.',
+      smatt: 'Genið heitir TP53. Galli í því fannst í 41 af hverjum 100 krabbameinum hjá um 10.000 manns með langt gengið mein.',
     },
     {
       t: 'Genið', h: 'Eitt högg í viðbót', x: 'Hver fruma er með tvö eintök af TP53. Oftast þurfa bæði að bila til að vörðurinn hverfi.', b: 'Ro 187', r: ['lfs_leid'], vissa: 'stadfest', sena: 'Eintokin',

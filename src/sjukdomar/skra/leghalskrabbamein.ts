@@ -36,7 +36,7 @@ export const leghalskrabbamein: Sjukdomur = {
   maeling: {
     h: 'Hvernig finnast breytingarnar?', x: 'Skimun finnur þær mörgum árum áður en krabbamein verður til.', b: 'Ro 686–687',
     lidir: [
-      { id: 'hpv', n: 'HPV-próf', heil: 'Engin hááhættuveira finnst.', x: 'Tvær gerðir, HPV 16 og 18, valda um 70% leghálskrabbameina.', b: 'Ro 686', s: 1 },
+      { id: 'hpv', n: 'HPV-próf', heil: 'Engin hááhættuveira finnst.', x: 'Tvær gerðir, HPV 16 og 18, valda um 77% leghálskrabbameina.', r: ['wei24'], s: 1 },
       { id: 'strok', n: 'Frumustrok', heil: 'Flatar frumur með litla kjarna.', x: 'Frumur eru teknar af leghálsinum og skoðaðar í smásjá. Stórir og dökkir kjarnar eru merki um breytingar.', b: 'Ro 687', s: 0.8 },
       { id: 'syni', n: 'Vefjasýni', heil: 'Breytingar ná hvergi upp í þekjuna.', x: 'Sýnið sýnir hve mörg lög eru breytt og hvort grunnhimnan er heil.', b: 'Ro 687', s: 1 },
     ],

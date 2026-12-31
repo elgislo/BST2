@@ -29,7 +29,7 @@ export const lidagigt: Sjukdomur = {
   einkenni: [
     { id: 'throti', n: 'Þrútnir, sárir liðir', p: [2.88, -1.35, 0.45], x: 'Oftast sömu liðir á báðum höndum.', kedja: ['Vökvi og frumur safnast í liðinn og vefinn í kring.', 'Bólguboð kalla á fleiri hvít blóðkorn.', 'Ónæmisfrumur í liðhimnunni telja eigin prótein framandi.'], b: 'Ro 784, 785' },
     { id: 'skekkja', n: 'Skakkir fingur', p: [-2.88, -1.35, 0.45], x: 'Fingurnir geta sveigst í átt að litlafingri.', kedja: ['Brjósk og bein eyðast og liðurinn skekkist.', 'Pannus og beinætur éta sig inn í liðinn.', 'Langvinn bólga er í liðhimnunni.'], b: 'Ro 784, 785' },
-    { id: 'hnutar', n: 'Hnútar undir húð', p: [2.25, 1.2, 0.3], x: 'Um fjórðungur fær þétta, eymslalausa hnúta, einkum á framhandlegg.', kedja: ['Átfrumur raðast utan um dauðan vef.', 'Hnútarnir koma þar sem þrýstingur er á vefinn.', 'Sjúkdómurinn nær út fyrir liðina.'], b: 'Ro 785' },
+    { id: 'hnutar', n: 'Hnútar undir húð', p: [2.25, 1.2, 0.3], x: 'Um 10% fá þétta, eymslalausa hnúta, einkum á framhandlegg.', kedja: ['Átfrumur raðast utan um dauðan vef.', 'Hnútarnir koma þar sem þrýstingur er á vefinn.', 'Sjúkdómurinn nær út fyrir liðina.'], b: 'Ro 785', r: ['ljung24'] },
     { id: 'stif', n: 'Skert hreyfing', p: [0.82, -4.5, 0.2], x: 'Hreyfingin minnkar smám saman ef bólgan heldur áfram.', kedja: ['Vefur getur vaxið á milli beinendanna og fest liðinn.', 'Brjóskið á milli þeirra er eytt.', 'Pannus hefur lagst yfir það.', 'Langvinn bólga er í liðhimnunni.'], b: 'Ro 784, 785' },
   ],
   maeling: {

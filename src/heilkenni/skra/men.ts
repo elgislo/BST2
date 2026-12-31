@@ -49,7 +49,7 @@ export const men: Heilkenni = {
       smatt: 'Hvenær það er gert fer meðal annars eftir því hvaða breyting er í RET.',
     },
     {
-      t: 'Adrenalín', h: 'Hviður úr nýrnahettu', x: 'Um helmingur fólks með MEN2A fær litfíklaæxli, æxli í nýrnahettumerg. Það losar adrenalín og noradrenalín.', b: 'Ro 760, 762', vissa: 'stadfest', sena: 'Adrenalin',
+      t: 'Adrenalín', h: 'Hviður úr nýrnahettu', x: 'Um þriðjungur fólks með MEN2A fær litfíklaæxli, æxli í nýrnahettumerg. Með algengustu breytinguna í RET er það helmingur. Æxlið losar adrenalín og noradrenalín.', b: 'Ro 760, 762', r: ['men2_litf'], vissa: 'stadfest', sena: 'Adrenalin',
       lykill: [['#e86a50', 'Adrenalín'], ['#8a4a90', 'Æxli']],
       kostir: [
         { n: 'Án æxlis', x: 'Nýrnahettan losar adrenalín þegar líkaminn þarf á því að halda.', b: 'Gu 737' },
@@ -60,7 +60,7 @@ export const men: Heilkenni = {
       t: 'Hlutföllin', h: 'Gerðirnar eru ólíkar', x: 'Súlurnar sýna hve margir af hverjum 100 fá æxli eða ofvöxt í hverjum kirtli.', b: 'Ro 762', r: ['men1_hud'], vissa: 'liklegt', sena: 'Hlutfoll',
       kostir: [
         { n: 'MEN1', x: 'Kalkkirtlar um 90, gastrínæxli um 40 og heiladingull 30 til 40. Miðað er við fertugt.', r: ['men1_hud'] },
-        { n: 'MEN2A', x: 'C-frumur nær allir án meðferðar, nýrnahettur um 50 og kalkkirtlar 10 til 20.', b: 'Ro 762' },
+        { n: 'MEN2A', x: 'C-frumur nær allir án meðferðar, nýrnahettur um 32 og kalkkirtlar 10 til 20.', b: 'Ro 762', r: ['men2_litf'] },
       ],
       smatt: 'Þriðja gerðin er MEN2B. Þar eru kalkkirtlarnir ekki með en litlir hnútar myndast á taugum í slímhúð.',
     },

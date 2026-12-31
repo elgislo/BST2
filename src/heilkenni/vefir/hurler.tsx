@@ -89,4 +89,4 @@ export function Ensimgjof({ v }: Senueigindi) {
 
 export const Erfdir = ({ v }: Senueigindi) => <Xerfdir v={v} haed={-0.42} merki={[['Heilt gen', 'Hunter'], ['Heilt gen', 'Arfberi']]} />
 export const Frumuskipti = ({ v }: Senueigindi) => <Hundrad hlutlaust fjoldi={[85, 56][v]} lit={['#5aa8c8', '#6ab890'][v]} />
-export const Fjoldinn = () => <Punktar n={1000} b={40} lit={1} c={A} merki="Um 1 af 25.000, allar gerðir" />
+export const Fjoldinn = () => <Punktar n={1000} b={40} lit={1} c={A} merki="Um 1 af 25.000 á Norður-Írlandi" />

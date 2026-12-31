@@ -36,11 +36,11 @@ export const huntington: Sjukdomur = {
     { id: 'kynging', n: 'Óskýrt tal og svelging', p: [0, 5.55, 0.7], x: 'Lungnabólga eftir svelging er algengasta dánarorsökin.', kedja: ['Vöðvar í munni og koki vinna ekki saman.', 'Boðin frá djúpkjörnum eru trufluð.', 'Frumur í rákakjarna deyja.'], b: 'Me 686', r: ['hd_kyng'] },
   ],
   maeling: {
-    h: 'Hve langur er kaflinn?', x: 'Blóðsýni nægir til að telja endurtekningarnar í geninu. Talan segir ekki hvenær einkenni byrja hjá hverjum og einum.', b: 'GG 623; Me 685', heiti: 'CAG-endurtekningar í lengra eintakinu', eining: 'sinnum', min: 10, max: 70, skref: 1, byrjun: 19,
+    h: 'Hve langur er kaflinn?', x: 'Blóðsýni nægir til að telja endurtekningarnar í geninu. Talan segir ekki hvenær einkenni byrja hjá hverjum og einum.', b: 'GG 623; Me 685', r: ['kay16'], heiti: 'CAG-endurtekningar í lengra eintakinu', eining: 'sinnum', min: 10, max: 70, skref: 1, byrjun: 19,
     bil: [
       { til: 26, n: 'Venjuleg lengd', litur: '#7fe0b0', x: 'Miðgildið er 19 endurtekningar.', s: 0 },
       { til: 35, n: 'Löng en veldur ekki einkennum', litur: '#c8d86a', x: 'Kaflinn getur lengst þegar sáðfrumur myndast. Þá getur barnið fengið lengra eintak.', s: 0 },
-      { til: 39, n: 'Sumir veikjast', litur: '#ffc45a', x: 'Um fjórðungur veikist við 36 endurtekningar en um 90% við 39.', s: 0.25 },
+      { til: 39, n: 'Sumir veikjast', litur: '#ffc45a', x: 'Í fjölskyldum með sjúkdóminn veikist um fjórðungur við 36 endurtekningar en um 90% við 39. Hjá fólki almennt eru líkurnar minni við 36 til 38.', s: 0.25 },
       { til: 999, n: 'Veldur sjúkdómnum', litur: '#ff6a5a', x: 'Nær allir veikjast ef þeir lifa nógu lengi. Lengri kafla fylgja einkenni oftast fyrr á ævinni.', s: 0.75 },
     ],
   },

@@ -6,9 +6,9 @@ export const down: Heilkenni = {
     {
       t: 'Litningarnir', h: 'Einn litningur í viðbót', x: 'Flestir eru með 46 litninga í hverri frumu. Fólk með Down er með þrjú eintök af litningi 21 í stað tveggja. Um 1 af hverjum 800 börnum fæðist með það.', b: 'Ro 237', r: ['down_aevi'], vissa: 'stadfest', sena: 'Litningarnir',
       kostir: [
-        { n: 'Heill litningur', x: 'Um 95% eru með heilan aukalitning í öllum frumum. Litningarnir eru þá 47.', b: 'Ro 237' },
-        { n: 'Fluttur bútur', x: 'Hjá um 4% er langi armur litnings 21 fastur á öðrum litningi, oft nr. 14. Þetta getur erfst frá foreldri.', b: 'Ro 237' },
-        { n: 'Blandaðar frumur', x: 'Hjá um 1% er aukalitningurinn aðeins í sumum frumum. Áhrifin eru þá oft minni.', b: 'Ro 237' },
+        { n: 'Heill litningur', x: 'Um 97% eru með heilan aukalitning. Litningarnir eru þá 47.', b: 'Ro 237', r: ['down_gerd'] },
+        { n: 'Fluttur bútur', x: 'Hjá um 3% er langi armur litnings 21 fastur á öðrum litningi, oft nr. 14. Þetta getur erfst frá foreldri.', b: 'Ro 237', r: ['down_gerd'] },
+        { n: 'Blandaðar frumur', x: 'Hjá um 1% er aukalitningurinn aðeins í sumum frumum. Áhrifin eru þá oft minni.', b: 'Ro 237', r: ['down_gerd'] },
       ],
     },
     {

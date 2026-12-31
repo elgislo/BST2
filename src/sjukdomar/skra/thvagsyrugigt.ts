@@ -7,7 +7,7 @@ export const thvagsyrugigt: Sjukdomur = {
   hvar: {
     h: 'Úr blóðinu í tána', x: 'Þvagsýra er úrgangsefni sem á að fara út með þvagi. Ef hún safnast fyrir getur hún kristallast þar sem kalt er. Smelltu á stað.', b: '505; RD 356; Ro 786, 787',
     stadir: [
-      { id: 'tain', n: 'Stóratá', p: [1.05, -8.9, 1.1], hl: 70, sv: 'bolga', d: 9, m: 'Rauð og sár', an: { h: 'Lítill liður með mikið álag', x: 'Grunnliðurinn tengir stórutá við ristarbeinið.', b: '148' }, med: { h: 'Helmingur fyrstu kasta er hér', x: 'Þvagsýra kristallast fremur í kulda og táin er fjarri hlýjum kroppnum.', b: 'Ro 788; RD 356; GG 994' } },
+      { id: 'tain', n: 'Stóratá', p: [1.05, -8.9, 1.1], hl: 70, sv: 'bolga', d: 9, m: 'Rauð og sár', an: { h: 'Lítill liður með mikið álag', x: 'Grunnliðurinn tengir stórutá við ristarbeinið.', b: '148' }, med: { h: 'Flestir fá kast hér', x: 'Um 73% höfðu fengið kast í þennan lið í samantekt á 2.325 manns. Þvagsýra kristallast fremur í kulda og táin er fjarri hlýjum kroppnum.', b: 'Ro 788; RD 356; GG 994', r: ['stewart16'] } },
       { id: 'nyru', n: 'Nýru', p: [0.55, 2.35, 0.1], hl: 80, lif: ['nyru'], m: 'Skila of litlu út', an: { h: 'Sía og endurheimta', x: 'Þvagsýran síast út í frumþvag. Mest af henni fer aftur inn í blóðið og aðeins lítill hluti út.', b: '510; Ro 787; RD 392' }, med: { h: 'Oftast sitja nýrun á henni', x: 'Hjá flestum er vandinn sá að of lítið skilst út. Kristallar geta líka myndað nýrnasteina.', b: 'GG 994; Ro 787' } },
       { id: 'hnutar', n: 'Hnútar undir húð', p: [1.95, 1.1, 0.4], hl: 60, sv: 'blettur', d: 8, m: 'Eftir mörg ár', med: { h: 'Hvítar útfellingar', x: 'Kristallar safnast í hnúta í liðum, sinum og jafnvel á eyrum.', b: 'Ro 787; RD 356' } },
     ],

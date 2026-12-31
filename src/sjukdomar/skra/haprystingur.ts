@@ -24,7 +24,7 @@ export const haprystingur: Sjukdomur = {
       { n: 'Þykkur', h: 'Þrengslin festast', x: 'Langvinnur herpingur getur látið vegginn þykkna varanlega.', b: 'Ro 333' },
       { n: 'Glerkennd hersli', h: 'Prótein leka í vegginn', x: 'Þrýstingurinn skaddar æðaþelið. Prótein úr blóðvökva síast inn í vegginn, hann verður einsleitur og holið þröngt.', b: 'Ro 334' },
     ],
-    smatt: 'Hjá um 95% finnst engin ein orsök. Erfðir, salt, streita, offita og reykingar eiga þátt í því.',
+    smatt: 'Hjá um 90 til 95% finnst engin ein orsök. Erfðir, salt, streita, offita og reykingar eiga þátt í því.',
   },
   einkenni: [
     { id: 'ekkert', n: 'Oftast engin', p: [0.25, 3.8, 0.7], x: 'Þrýstingurinn getur skemmt líffæri árum saman án þess að neitt finnist.', kedja: ['Skemmdirnar koma hægt og valda ekki verkjum.', 'Þrýstingurinn er of hár árum saman.', 'Viðnám í slagæðlingum er aukið eða nýrun halda í of mikið salt.'], b: '399; Ro 333' },
@@ -43,7 +43,7 @@ export const haprystingur: Sjukdomur = {
   kedja: ['Hjartað dælir kröftuglega', 'Angíótensín II verður til', 'Angíótensín II sest á æðavegginn', 'Slagæðlingar herpast', 'Þrýstingurinn helst hár'],
   lyf: [{ id: 'amlodipin', skref: 'Æðin', hlekkur: 3 }, { id: 'lisinopril', skref: 'Lungun', hlekkur: 1 }, { id: 'losartan', skref: 'Æðin', hlekkur: 2 }, { id: 'metoprolol', skref: 'Hjartað', hlekkur: 0 }, { id: 'hydroklortiazid', skref: 'Æðarnar', hlekkur: 3 }, { id: 'verapamil', skref: 'Æðin', hlekkur: 3 }, { id: 'spironolakton', skref: 'Safnpíplan', hlekkur: 4 }],
   spurn: [
-    { q: 'Hver er orsök háþrýstings hjá flestum?', o: ['Engin ein orsök finnst', 'Æxli í nýrnahettu', 'Þrengd nýrnaslagæð', 'Ofvirkur skjaldkirtill'], x: 'Hjá 90 til 95% er hann frumkominn og margt leggst á eitt.', b: 'Ro 333, 334; 399' },
+    { q: 'Hver er orsök háþrýstings hjá flestum?', o: ['Engin ein orsök finnst', 'Æxli í nýrnahettu', 'Þrengd nýrnaslagæð', 'Ofvirkur skjaldkirtill'], x: 'Hjá um 90% er hann frumkominn og margt leggst á eitt. Algengasta þekkta orsökin er of mikið aldósterón úr nýrnahettum. Hún fannst hjá um 6% í rannsókn á 1.672 manns.', b: 'Ro 333, 334; 399', r: ['omura04', 'monticone17'] },
     { q: 'Hvað verður um vinstri slegil við langvinnan háþrýsting?', o: ['Veggurinn þykknar', 'Veggurinn þynnist strax', 'Hann hættir að slá', 'Hann færist til hægri'], x: 'Hann þarf að yfirvinna hærri þrýsting og vöðvafrumurnar stækka.', b: 'Ro 367; 399' },
     { q: 'Hvaða þrýstingur telst háþrýstingur á 1. stigi hjá Tortora?', o: ['140–159 / 90–99', '120–139 / 80–89', '110–119 / 70–79', '100–109 / 60–69'], x: '120–139 er forstig en 140 og hærra er háþrýstingur.', b: '399' },
     { q: 'Hvað einkennir glerkennd hersli í slagæðlingum?', o: ['Prótein úr blóðvökva síast inn í vegginn', 'Fita myndar skellu', 'Bakteríur setjast í vegginn', 'Æðin víkkar út'], x: 'Skaddað æðaþel lekur og sléttir vöðvar mynda meira millifrumuefni.', b: 'Ro 334' },

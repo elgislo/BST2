@@ -65,8 +65,8 @@ export const hurler: Heilkenni = {
       smatt: 'Tölurnar eru um 146 börn með Hurler sem fengu frumur í Evrópu á árunum 1994 til 2004.',
     },
     {
-      t: 'Fjöldinn', h: 'Hluti af stærri fjölskyldu', x: 'Heilkennin tilheyra hópi sem kallast mucopolysaccharidosis. Samtals fæðist um 1 af hverjum 25.000 með eitthvert þeirra.', b: 'Ro 218, 232', vissa: 'stadfest', sena: 'Fjoldinn',
-      smatt: 'Hver punktur stendur fyrir 25 fædd börn.',
+      t: 'Fjöldinn', h: 'Hluti af stærri fjölskyldu', x: 'Heilkennin tilheyra hópi sem kallast mucopolysaccharidosis. Á Norður-Írlandi fæddist um 1 af hverjum 25.000 með eitthvert þeirra en um 1 af 65.000 í Sviss og Japan.', b: 'Ro 218, 232', r: ['mps_nirl', 'mps_sviss'], vissa: 'stadfest', sena: 'Fjoldinn',
+      smatt: 'Hver punktur stendur fyrir 25 fædd börn. Myndin sýnir töluna frá Norður-Írlandi.',
     },
   ],
   breytt: [
