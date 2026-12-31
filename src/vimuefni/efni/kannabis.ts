@@ -98,7 +98,7 @@ const hhc: Vara = {
 }
 
 export const kannabis: Efni = {
-  id: 'kannabis', n: 'Kannabis', virkt: 'THC', flokkur: 'kannabis', lina: 'Reykt, borðað, CBD og HHC', leit: 'gras hass maríjúana hampur edibles spice cbd kannabídíól cannabidiol cbd-olía hhc hexahýdrókannabínól', litur: '#a6e05a', stadir: [AN, VIMA, LANGT], vorur: [reykt, bordad, cbd, hhc],
+  id: 'kannabis', n: 'Kannabis', virkt: 'THC', flokkur: 'kannabis', lina: 'Reykt, borðað og HHC', leit: 'gras hass maríjúana hampur edibles spice hhc hexahýdrókannabínól', litur: '#a6e05a', stadir: [AN, VIMA, LANGT], vorur: [reykt, bordad, hhc],
   mark: { skra: 'kannabis', teg: 'orvi', deyfir: true, skali: 0.72, y: 0.8, himna: 1.6, litir: ['#9a86d8', '#43306e', '#d9cff4'], n: ['CB1-viðtaki', [1.1, 1.3, 0.3], 60], inn: ['#7fd0ff', 'cAMP'], lyf: ['THC', -120], uti: 'Utan frumu', inni: 'Inni í taugaenda' },
   spurn: [
     { q: 'Á hvaða viðtaka sest THC í heilanum?', o: ['CB1', 'GABA-A', 'μ-viðtaka', 'Nikótínviðtaka'], x: 'CB1-viðtakar eru aðallega á taugaendum og draga úr losun boðefna.', r: ['kanidur'] },
@@ -106,5 +106,14 @@ export const kannabis: Efni = {
     { q: 'Hvers vegna veikist fólk oft af því að borða kannabis?', o: ['Áhrifin koma seint og fólk fær sér meira', 'Maginn brýtur THC niður í nikótín', 'Efnið fer beint í lungun', 'Það fer aldrei út í blóðið'], x: 'Hámarkið kemur oft eftir 1,5 til 3 tíma og áhrifin geta varað í allt að 12 tíma.', r: ['kabordb', 'kaborda'] },
     { q: 'Hvers vegna finnst THC í þvagi löngu eftir að víman er horfin?', o: ['Það geymist í fituvef og lekur hægt út', 'Nýrun búa það til', 'Það festist við bein', 'Hjartað geymir það'], x: 'THC er mjög fituleysanlegt og fitan skilar því smám saman.', r: ['kafita'] },
     { q: 'Hvað gerðist við CB1-viðtaka hjá þeim sem reyktu daglega og hættu svo?', o: ['Þeim fjölgaði aftur á um fjórum vikum', 'Þeir hurfu alveg', 'Þeir breyttust í dópamínviðtaka', 'Þeim fækkaði enn meira'], x: 'Færri viðtakar mældust í heilaberki en fjöldinn var aftur eðlilegur eftir um fjórar vikur.', r: ['kanidur'] },
+  ],
+}
+
+/** CBD sem sér efni undir Annað. */
+export const cbdEfni: Efni = {
+  id: 'cbd', n: 'CBD', virkt: 'CBD', flokkur: 'annad', lina: 'Kannabídíól, án vímu', leit: 'kannabídíól cannabidiol cbd-olía', litur: '#a8d88a', stadir: [AN, VIMA, LANGT], vorur: [cbd],
+  spurn: [
+    { q: 'Veldur CBD vímu eins og THC?', o: ['Nei, það binst CB1-viðtökum illa', 'Já, sterkari en THC', 'Já, en aðeins reykt', 'Aðeins með áfengi'], x: 'CBD kemur úr sömu plöntu en veldur ekki vímu.', r: ['bkanrd', 'bkanrd2'] },
+    { q: 'Hvers vegna getur CBD breytt áhrifum annarra lyfja?', o: ['Það hefur áhrif á lifrarensímin sem brjóta lyfin niður', 'Það eyðir lyfjunum í maganum', 'Það stöðvar nýrun', 'Það breytir sýrustigi blóðsins'], x: 'Önnur lyf geta þá virkað meira eða minna en til stóð.', r: ['bkanrd'] },
   ],
 }
