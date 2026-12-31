@@ -1109,3 +1109,6 @@ if vill('propofol'):
     # GABA-A-viðtaki úr mönnum með GABA og própófóli (PFL), 6X3T, lega úr OPM. Própófól situr í himnunni milli beta- og alfa-einingar, í tveimur sætum. Annað er valið. Mótefnabútum er sleppt.
     A = [a for a in upp(lesa('opm_6x3t.pdb')) if a[2] in 'ABCDE' and (a[5] or a[1] in ('PFL', 'ABU'))]
     er = lambda a: a[1] == 'PFL' and a[2] == 'B'; gera('propofol', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'gaba': [a for a in A if a[1] == 'ABU']})
+if vill('ketamin'):
+    # NMDA-viðtaki úr mönnum (GluN1 og GluN2A) með S-ketamíni (JC9) í gangi gangsins, 7EU7. Skorið eins og memantín: aðeins hlutinn undir 30 Å. Lega í himnu úr OPM.
+    A = [a for a in upp(lesa('opm_7eu7.pdb')) if (a[5] and a[6][1] < 30) or a[1] == 'JC9']; gera('ketamin', A, lambda a: a[1] == 'JC9', hyrn=32000, fram=0, auka=90)

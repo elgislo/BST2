@@ -7,7 +7,7 @@ import { LYF, LYFIN } from './skra'
 
 const HILLUR: Record<Flokkur, [string, string[]][]> = {
   heili: [
-    ['Þunglyndi', ['zoloft', 'escitalopram', 'fluoxetin', 'venlafaxin', 'mirtazapin', 'bupropion', 'aripiprasol', 'amitriptylin']],
+    ['Þunglyndi', ['zoloft', 'escitalopram', 'fluoxetin', 'venlafaxin', 'mirtazapin', 'bupropion', 'aripiprasol', 'amitriptylin', 'ketamin']],
     ['Kvíði', ['zoloft', 'escitalopram', 'venlafaxin', 'diazepam']],
     ['ADHD', ['concerta', 'elvanse']],
     ['Geðklofi', ['quetiapin', 'aripiprasol', 'haloperidol', 'klozapin']],
@@ -15,7 +15,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Flog', ['lamotrigin', 'gabapentin', 'diazepam', 'valproat', 'levetirasetam']],
     ['Að hætta að reykja', ['vareniklin', 'bupropion']],
     ['Svefn', ['zolpidem', 'melatonin', 'suvorexant']],
-    ['Svæfing', ['propofol']],
+    ['Svæfing', ['propofol', 'ketamin']],
     ['Mígreni', ['sumatriptan', 'propranolol', 'amitriptylin', 'erenumab', 'botulin']],
     ['Vöðvaspennutruflun', ['botulin']],
     ['Parkinsonsveiki', ['levodopa']],
