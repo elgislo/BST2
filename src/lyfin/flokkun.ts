@@ -16,7 +16,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Að hætta að reykja', ['vareniklin', 'bupropion']],
     ['Svefn', ['zolpidem', 'melatonin', 'suvorexant']],
     ['Svæfing', ['propofol', 'sevofluran', 'ketamin', 'neostigmin']],
-    ['Sterkir verkir', ['morfin', 'fentanyl', 'metadon', 'buprenorfin', 'tramadol', 'ketamin']], ['Ópíóíðafíkn', ['metadon', 'buprenorfin', 'naltrexon']], ['Áfengisfíkn', ['naltrexon']],
+    ['Sterkir verkir', ['morfin', 'fentanyl', 'metadon', 'buprenorfin', 'tramadol', 'ketamin']], ['Ópíóíðafíkn', ['metadon', 'buprenorfin', 'naltrexon', 'klonidin']], ['Áfengisfíkn', ['naltrexon']],
     ['Mígreni', ['sumatriptan', 'propranolol', 'amitriptylin', 'erenumab', 'botulin']],
     ['Vöðvaspennutruflun', ['botulin']],
     ['Síspenna', ['baklofen']],
@@ -36,7 +36,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Líffæraígræðsla', ['ciklosporin', 'mykofenolat']],
   ],
   hjarta: [
-    ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol', 'propranolol', 'hydroklortiazid', 'spironolakton', 'verapamil']],
+    ['Háþrýstingur', ['lisinopril', 'losartan', 'amlodipin', 'metoprolol', 'propranolol', 'hydroklortiazid', 'spironolakton', 'verapamil', 'klonidin']],
     ['Hjartaöng', ['nitroglyserin', 'metoprolol', 'propranolol', 'amlodipin', 'verapamil']],
     ['Hjartsláttartruflanir', ['propranolol', 'verapamil', 'digoxin', 'amiodaron', 'atropin']],
     ['Hjartabilun', ['furosemid', 'digoxin', 'lisinopril', 'sakubitril', 'metoprolol', 'empagliflozin', 'spironolakton']],
