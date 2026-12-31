@@ -1361,6 +1361,11 @@ if vill('takrolimus'):
     # Kalsíneurín úr nautgripum (A og B) með FKBP12 (C) og takrólímusi (FK5), 1TCO. Takrólímus er lyfið, FKBP12 er sýnt sem hluti próteinsins.
     A = [a for a in lesa('1TCO.pdb') if a[2] in 'ABC' and a[1] not in ('HOH', 'PO4', 'MYR', 'CA')]; er = lambda a: a[1] == 'FK5'
     gera('takrolimus', [a for a in A if a[5] or er(a) or a[1] in ('ZN', 'FE')], er, himna=False, hyrn=24000, fram=0.4, skali=0.7)
+if vill('nikotin'):
+    # Nikótínviðtaki (alfa4-beta2) úr mönnum með nikótíni (NCT), 5KXI. Lega í himnu úr OPM. Sýnt er annað af tveimur sætum.
+    A = upp(lesa('opm_5kxi.pdb')); l = sorted({(a[2], a[3]) for a in A if a[1] == 'NCT'}); print('NCT', l); er = lambda a: a[1] == 'NCT' and (a[2], a[3]) == l[0]
+    gera('nikotin', [a for a in A if a[5] or er(a)], er, hyrn=30000, fram=0.4, auka=-90, skali=0.8, fylgja={'mitt': [a for a in A if a[5] and a[0] == 'CA' and abs(a[6][2]) < 8]})
+    v = np.array([v.co for v in D.objects['mitt'].data.vertices]); print('MITT', np.round(v.mean(0), 2).tolist()); D.objects.remove(D.objects['mitt'])
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
