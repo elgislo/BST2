@@ -41,7 +41,7 @@ const lauf: Vara = {
   ahrif: AHRIF, langt: LANGTIMA, brad: BRAD,
 }
 const sjo: Vara = {
-  id: '7oh', n: '7-OH', tolur: [],
+  id: '7oh', n: '7-OH', virkt: '7-OH', tolur: [],
   ferd: [{ id: 'munnur', n: 'Munnur', h: 'Efni úr kratom', x: '7-OH er eitt af virku efnunum í kratom. Í náttúrunni er lítið af því. Í sumum vörum hefur fundist miklu meira af því en laufin geta innihaldið, svo því hefur verið bætt út í.', b: '462', r: ['bkrahb'], vegur: 'munnur', fra: 'tafla', til: 'virkt', lif: ['tunga', 'velinda'] }, ...FERD],
   skref: [{ t: 'Ferðin', g: 'ferd' }, vidtaki('7-OH', '7-OH binst ópíóíðviðtökum mun fastar en mítragynín. Í dýratilraunum var það sterkara verkjalyf en morfín, líka þegar það var gefið um munn.'), ...LOK],
   ahrif: AHRIF, langt: LANGTIMA, brad: BRAD,

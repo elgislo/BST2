@@ -87,13 +87,13 @@ const CBD_A: Ahrif[] = [
   { id: 'heili', n: 'Heili', p: HOFUD, hl: 90, lif: ['heili'], m: 'Engin víma', an: { h: 'Taugafrumurnar í jafnvægi', x: 'Í heila sem starfar eðlilega senda taugafrumurnar ekki allar boð í einu.', b: '234' }, med: { h: 'Færri flog, engin víma', x: 'CBD hefur áhrif gegn flogum. Í slembirannsókn á börnum með Dravet-heilkenni fækkaði flogum meira á CBD en lyfleysu, en aukaverkanir voru líka algengari.', r: ['bkanrd', 'cbddrav'] } },
   { id: 'lifur', n: 'Lifur', p: [-0.8, 2.75, 0.6], hl: -90, lif: ['lifur'], m: 'Breytir áhrifum lyfja', med: { h: 'Milliverkanir við lyf', x: 'CBD hefur áhrif á lifrarensímin sem brjóta niður lyf. Sá sem tekur lyf ætti að segja lækni frá CBD.', r: ['bkanrd'] } },
 ]
-const cbd: Vara = { id: 'cbd', n: 'CBD', ferd: CBD_FERD, skref: [{ t: 'Ferðin', g: 'ferd' }, { t: 'Líkaminn', g: 'likami' }], ahrif: CBD_A, langt: [CBD_A[1]], brad: [], tolur: [] }
+const cbd: Vara = { id: 'cbd', n: 'CBD', virkt: 'CBD', ferd: CBD_FERD, skref: [{ t: 'Ferðin', g: 'ferd' }, { t: 'Líkaminn', g: 'likami' }], ahrif: CBD_A, langt: [CBD_A[1]], brad: [], tolur: [] }
 
 const HHC_VIDTAKI: Skref = { ...VIDTAKI, lykill: [['#ffd24a', 'THC'], ['#7fd0ff', 'cAMP']], smatt: 'Raunveruleg bygging CB1-viðtaka úr mönnum, skorin í tvennt. Engin mæld bygging er til með HHC, svo myndin sýnir THC á staðnum þar sem náskylt efni mældist.', st: [
   VIDTAKI.st![0],
   { n: VIMA, h: 'HHC kveikir á sama viðtaka', x: 'HHC er búið til úr CBD með efnahvörfum. Í frumutilraunum kveikti það að hluta á CB1-viðtakanum, eins og THC. HHC er til í tveimur gerðum sem eru ólíkar á einum stað í sameindinni. Önnur þeirra er miklu virkari.', r: ['hhcvirk', 'hhcsmid'] }] }
 const hhc: Vara = {
-  id: 'hhc', n: 'HHC', ferd: [{ ...REYKT[0], h: 'Selt sem löglegt kannabis', x: 'HHC er selt í veipum, gúmmíi og kannabisblómum með litlu THC. Í byrjun árs 2024 hafði það fundist í 24 Evrópulöndum.', b: undefined, r: ['hhcvirk'] }, ...REYKT.slice(1)],
+  id: 'hhc', n: 'HHC', virkt: 'HHC', ferd: [{ ...REYKT[0], h: 'Selt sem löglegt kannabis', x: 'HHC er selt í veipum, gúmmíi og kannabisblómum með litlu THC. Í byrjun árs 2024 hafði það fundist í 24 Evrópulöndum.', b: undefined, r: ['hhcvirk'] }, ...REYKT.slice(1)],
   skref: [{ t: 'Ferðin', g: 'ferd' }, HHC_VIDTAKI, { t: 'Líkaminn', g: 'likami' }, { t: 'Bráð hætta', g: 'brad' }], ahrif: AHRIF, langt: langt(false), brad: BRAD, tolur: [],
 }
 

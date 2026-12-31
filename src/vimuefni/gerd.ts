@@ -16,6 +16,8 @@ export interface Vara {
   /** Áhrif á líffærin í vímu, eftir langa notkun og við bráða hættu. */
   ahrif: Ahrif[]; langt: Ahrif[]; brad: Ahrif[]
   tolur: Aukaverkun[]
+  /** Heiti virka efnisins í lyklinum ef það er annað en hjá efninu. */
+  virkt?: string
   /** Viðtaki vörunnar ef hann er annar en viðtaki efnisins. */
   mark?: MarkStill
 }

@@ -87,7 +87,7 @@ const fentanyl: Vara = {
 }
 
 const valmua: Vara = {
-  id: 'valmua', n: 'Valmúafræ', tolur: [], langt: [], brad: [],
+  id: 'valmua', n: 'Valmúafræ', virkt: 'Morfín og kódín', tolur: [], langt: [], brad: [],
   ferd: [
     { id: 'magi', n: 'Magi', h: 'Fræ á brauði og kökum', x: 'Valmúafræ koma af valmúanum, sömu plöntu og ópíum. Í þeim er bæði morfín og kódín.', b: '467', r: ['bvalgf'], vegur: 'magi', fra: 'tafla', til: 'virkt', lif: ['magi'] },
     { id: 'tharmar', n: 'Smáþarmar', h: 'Örlítið kemst í blóðið', x: 'Eftir eitt brauð með valmúafræjum mælist stundum morfín og kódín í blóði. Það gerist þó sjaldan.', b: '470', r: ['bvalgf'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

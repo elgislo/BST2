@@ -73,7 +73,7 @@ export default function Vimuefni({ heim }: { heim: () => void }) {
       horn = hornStodvar(y); sena = <Ferd key={L} lyf={L} stodvar={F} i={stod} onStod={setStod} />
       blad = <>
         <p className="stodvanumer">{y.n} · {stod + 1} af {F.length}</p><h2>{y.h}</h2><Mal>{y.x} <H b={y.b} r={y.r} /></Mal>
-        <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(L, f) }} />{f === 'virkt' ? e.virkt : f === 'forlyf' ? 'Óvirkt forlyf' : 'Niðurbrotsefni'}</li>)}</ul>
+        <ul className="lykill i-rod">{form.map((f) => <li key={f}><i style={{ background: FORMLITUR(L, f) }} />{f === 'virkt' ? v.virkt ?? e.virkt : f === 'forlyf' ? 'Óvirkt forlyf' : 'Niðurbrotsefni'}</li>)}</ul>
         <div className="takkar afram">
           <button type="button" disabled={stod === 0} onClick={() => setStod(stod - 1)}>Til baka</button>
           {stod < F.length - 1 ? <button type="button" className="adal" onClick={() => setStod(stod + 1)}>Áfram: {F[stod + 1].n}</button> : <button type="button" className="adal" onClick={() => fara(i + 1)}>Næst: {T[i + 1]}</button>}
