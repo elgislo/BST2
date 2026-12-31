@@ -1168,3 +1168,8 @@ if vill('ciklosporin'):
 if vill('mykofenolat'):
     # IMP-dehýdrógenasi af gerð II úr hamstri með mýkófenólsýru (MOA), keðja A úr 1JR1. IMP í sama seti er ekki sýnt.
     A = [a for a in lesa('1JR1.pdb') if a[2] == 'A']; gera('mykofenolat', [a for a in A if a[5] or a[1] == 'MOA'], lambda a: a[1] == 'MOA', himna=False, hyrn=18000, fram=0.4, skali=1.0)
+if vill('bevacizumab'):
+    # VEGF-A úr mönnum (tvennd, keðjur V og W) með tveimur Fab-örmum mennskaða mótefnisins (L+H og J+K), 1BJ1. Fab-armarnir eru teiknaðir sem mótefnið.
+    A = [a for a in lesa('1BJ1.pdb') if a[5]]; B = [a for a in A if a[2] in 'VW']; P = X(B)
+    Fb = [a for a in A if a[2] in 'LHJK']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('bevacizumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
