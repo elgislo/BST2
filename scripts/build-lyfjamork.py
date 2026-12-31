@@ -1304,6 +1304,11 @@ if vill('minoxidil'):
 if vill('kaffin'):
     # A2A-adenósínviðtaki úr mönnum (stöðgaður) með kaffíni (CFF), 5MZP. Lega í himnu úr OPM.
     gera('kaffin', [a for a in upp(lesa('opm_5mzp.pdb')) if a[5] or a[1] == 'CFF'], lambda a: a[1] == 'CFF', hyrn=22000, fram=0.4)
+if vill('mmr'):
+    # Hemagglútínín mislingaveirunnar (H, tvenna, keðjur D og F) með Fab-hluta hlutleysandi mótefnis úr manni, 1C02 (keðjur A og B), 9Q1Z. Seinni Fab-hlutanum (C, E) og sykrum er sleppt.
+    A = [a for a in lesa('9Q1Z.cif') if a[5]]; B = [a for a in A if a[2] in 'DF']; P = X(B)
+    Fb = [a for a in A if a[2] in 'AB']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('mmr', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=30000, fram=3, fylgja={'fab': Fb})
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
