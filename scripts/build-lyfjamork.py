@@ -1357,6 +1357,10 @@ if vill('meningo'):
     A = [a for a in lesa('6XZW.pdb') if a[5]]; B = [a for a in A if a[2] == 'D']; P = X(B)
     Fb = [a for a in A if a[2] in 'HL']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     gera('meningo', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=30000, fram=3, fylgja={'fab': Fb})
+if vill('takrolimus'):
+    # Kalsíneurín úr nautgripum (A og B) með FKBP12 (C) og takrólímusi (FK5), 1TCO. Takrólímus er lyfið, FKBP12 er sýnt sem hluti próteinsins.
+    A = [a for a in lesa('1TCO.pdb') if a[2] in 'ABC' and a[1] not in ('HOH', 'PO4', 'MYR', 'CA')]; er = lambda a: a[1] == 'FK5'
+    gera('takrolimus', [a for a in A if a[5] or er(a) or a[1] in ('ZN', 'FE')], er, himna=False, hyrn=24000, fram=0.4, skali=0.7)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
