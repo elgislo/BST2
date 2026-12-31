@@ -1244,3 +1244,13 @@ if vill('mebendazol'):
 if vill('formoterol'):
     # Beta-2-viðtaki úr mönnum (R) með formóteróli (H98) og Gs-próteini (A, B og G), 7BZ2. Lega í himnu: OPM. Nanóbody (N) er ekki sýnt.
     A = upp(lesa('opm_7bz2.pdb')); gera('formoterol', [a for a in A if (a[2] == 'R' and a[5]) or a[1] == 'H98'], lambda a: a[1] == 'H98', fylgja=gprot(A, 'A', 'BG'))
+if vill('dupilumab'):
+    # IL-4-viðtaki alfa úr mönnum (C) með Fab-armi dúpílúmabs (A og B), 6WGL. Fab-armurinn er teiknaður sem mótefnið.
+    A = [a for a in lesa('6WGL.pdb') if a[5]]; B = [a for a in A if a[2] == 'C']; P = X(B)
+    Fb = [a for a in A if a[2] in 'AB']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('dupilumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
+if vill('infliximab'):
+    # Ein eining TNF úr mönnum (C) með Fab-armi ínflixímabs (L og H), 4G3Y. Í líkamanum er TNF þrennd. Fab-armurinn er teiknaður sem mótefnið.
+    A = [a for a in lesa('4G3Y.pdb') if a[5]]; B = [a for a in A if a[2] == 'C']; P = X(B)
+    Fb = [a for a in A if a[2] in 'LH']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('infliximab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
