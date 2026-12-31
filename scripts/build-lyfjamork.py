@@ -1272,6 +1272,9 @@ if vill('fludrokortison'):
 if vill('azatioprin'):
     # Þíópúrín-S-metýltransferasi (TPMT) úr mús með 6-merkaptópúríni (PM6), 3BGD, keðja A. SAH (hjálparsameindin) er sleppt. Ekki azatíóprín sjálft.
     A = [a for a in lesa('3BGD.pdb') if a[2] == 'A' and (a[5] or a[1] == 'PM6')]; gera('azatioprin', A, lambda a: a[1] == 'PM6', himna=False, skali=1.45, fram=0.5, auka=-20)
+if vill('palbociklib'):
+    # Sýklínháður kínasi 6 (CDK6) úr mönnum með palbósíklíbi (LQQ) í ATP-vasanum, 5L2I, keðja A. Sýklín D er ekki í byggingunni.
+    A = [a for a in lesa('5L2I.pdb') if a[2] == 'A' and (a[5] or a[1] == 'LQQ')]; gera('palbociklib', A, lambda a: a[1] == 'LQQ', himna=False, hyrn=18000, fram=0.4, skali=1.0)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
