@@ -1,0 +1,1 @@
+export{Veggur}from"./amoxicillin-Ca1g9wMP.js";
