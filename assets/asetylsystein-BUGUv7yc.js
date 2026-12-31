@@ -1,1 +1,0 @@
-import{Napqi as e}from"./parasetamol-CG8f1LUM.js";import{Pt as t}from"./index-D803SyBE.js";var n=t(),r=({lyf:t})=>n.jsx(e,{lyf:t,nac:!0});export{r as Napqi};
