@@ -1,1 +1,0 @@
-export{Beinid}from"./alendronat-CEsMkAS5.js";
