@@ -1145,3 +1145,6 @@ if vill('omalizumab'):
     A = [a for a in lesa('5HYS.pdb') if a[5]]; B = [a for a in A if a[2] in 'GI']; P = X(B)
     Fb = [a for a in A if a[2] in 'AB']; snert = [a for a in Fb if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
     gera('omalizumab', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': Fb})
+if vill('teofyllin'):
+    # A2A-adenósínviðtaki úr mönnum (stöðgaður, StaR2) með þeófýllíni (TEP), 5MZJ. Lega í himnu úr OPM, þar sem bRIL-hlutinn er ekki með.
+    gera('teofyllin', [a for a in upp(lesa('opm_5mzj.pdb')) if a[5] or a[1] == 'TEP'], lambda a: a[1] == 'TEP', hyrn=22000, fram=0.4)
