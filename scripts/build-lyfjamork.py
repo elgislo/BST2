@@ -1156,3 +1156,8 @@ if vill('latanoprost'):
     # FP-viðtaki (PTGFR) úr mönnum með latanóprostsýru (7WT), virka forminu, og Gq-próteini, 8XJM. OPM hefur ekki færsluna, svo legan í himnu er reiknuð með belti() á viðtakanum og sama færsla sett á allt.
     A = lesa('8XJM.cif'); R0 = [a for a in A if a[2] == 'R' and a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
     gera('latanoprost', [a for a in A if (a[2] == 'R' and a[5]) or a[1] == '7WT'], lambda a: a[1] == '7WT', fylgja=gprot(A, 'A', 'BC'))
+if vill('erytropoietin'):
+    # Erýtrópóíetín úr mönnum (keðja A) á utanfrumuhlutum tveggja EPO-viðtaka (B og C), 1EER. Hormónið er teiknað sem yfirborð (fab), viðtakarnir sem próteinið. Himnan er ekki í byggingunni.
+    A = [a for a in lesa('1EER.pdb') if a[5]]; B = [a for a in A if a[2] in 'BC']; E = [a for a in A if a[2] == 'A']; P = X(B)
+    snert = [a for a in E if a[0] == 'CA' and np.linalg.norm(P - np.array(a[6]), axis=1).min() < 8]; print('SNERT', len(snert))
+    gera('erytropoietin', B + [(*a[:5], False, *a[6:]) for a in snert], lambda a: not a[5], himna=False, hyrn=24000, fram=3, fylgja={'fab': E})
