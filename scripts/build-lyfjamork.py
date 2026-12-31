@@ -1229,3 +1229,7 @@ if vill('cefalexin'):
     # PBP1 úr Staphylococcus aureus með cefalexíni (63U) föstu á seríninu í virka setinu (8VBV). Ein af tveimur keðjum.
     A = [a for a in lesa('8VBV.cif') if a[1] != 'HOH']; print(sorted({(a[2], a[1]) for a in A if not a[5]})); k = [a[2] for a in A if a[1] == '63U'][0]; er = lambda a: a[1] == '63U'
     gera('cefalexin', [a for a in A if a[2] == k and (a[5] or er(a))], er, himna=False, fram=0.4, auka=0)
+if vill('linezolid'):
+    # Stóra eining netkorns úr Staphylococcus aureus með linezólíði (ZLD) í peptíðtengingarsetinu, 4WFA. Aðeins það sem er innan 32 Å frá lyfinu er tekið með.
+    A = [a for a in lesa('4WFA.cif') if a[1] not in ('HOH', 'MG', 'MN', 'K', 'NA', 'SPD', 'MPD', 'EPE', 'EOH')]; er = lambda a: a[1] == 'ZLD'; m = X([a for a in A if er(a)]).mean(0)
+    gera('linezolid', [a for a in A if er(a) or (a[1] != 'ZLD' and np.linalg.norm(np.array(a[6]) - m) < 32)], er, himna=False, hyrn=24000, fram=0.4, skali=0.75)
