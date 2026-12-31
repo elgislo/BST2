@@ -1086,3 +1086,6 @@ if vill('memantin'):
 if vill('melatonin'):
     # Melatónínviðtakinn MT1 úr mönnum með 2-joðmelatóníni (ML2) og Gi-próteini, 7VGY. Engin bygging er til með melatóníni sjálfu í MT1; 2-joðmelatónín er melatónín með einu joðatómi. Lega í himnu úr OPM.
     A = upp(lesa('opm_7vgy.pdb')); gera('melatonin', [a for a in A if a[2] == 'A' and (a[5] or a[1] == 'ML2')], lambda a: a[1] == 'ML2', fylgja=gprot(A, 'B', 'CD'))
+if vill('suvorexant'):
+    # Orexínviðtakinn OX2 úr mönnum með súvórexanti (SUV), 4S0V. Lega í himnu úr OPM.
+    A = [a for a in upp(lesa('opm_4s0v.pdb')) if a[5] or a[1] == 'SUV']; gera('suvorexant', A, lambda a: a[1] == 'SUV', hyrn=24000, fram=0.4)
