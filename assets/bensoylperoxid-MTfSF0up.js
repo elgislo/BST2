@@ -1,1 +1,0 @@
-import{Harsekkur as e}from"./thrymlabolur-DX7Wfyq4.js";import{Pt as t}from"./index-C7QZH5wL.js";var n=t(),r=({lyf:t})=>n.jsx(e,{s:1,stig:t?6:3});export{r as Bakterian};

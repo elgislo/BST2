@@ -1,0 +1,1 @@
+import{Thrystibylgja as e}from"./loperamid-BAhVu4Xx.js";import{Pt as t}from"./index-BNNtcp4f.js";var n=t(),r=t=>n.jsx(e,{...t,orv:!0});export{r as Orvun};
