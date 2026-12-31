@@ -1218,3 +1218,6 @@ if vill('diklofenak'):
     # COX-2 (mús) með díklófenaki (DIF), keðja A úr 1PXX, í sömu stöðu og selekoxíb. Hem er sýnt sem fylgihlutur.
     A = [a for a in lesa('1PXX.pdb') if a[2] == 'A']; er = lambda a: a[1] == 'DIF'
     gera('diklofenak', [a for a in A if a[5] or er(a)], er, himna=False, hyrn=24000, fram=0.4, auka=30, skali=1.2, fylgja={'heme': [a for a in A if a[1] == 'HEM']})
+if vill('estradiol'):
+    # Bindihluti estrógenviðtakans (ER-alfa) úr mönnum með estradíóli (1GWR, keðja A).
+    A = [a for a in lesa('1GWR.cif') if a[2] == 'A' and (a[5] or a[1] == 'EST')]; gera('estradiol', A, lambda a: a[1] == 'EST', himna=False, skali=1.5, fram=0.4, auka=-40)
