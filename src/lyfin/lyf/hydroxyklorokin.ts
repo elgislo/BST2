@@ -6,6 +6,7 @@ const LYF = '#a8e05a', IFN = '#ff7a6a'
 
 export const hydroxyklorokin: Lyfjagogn = {
   id: 'hydroxyklorokin', n: 'Hýdroxýklórókín', efni: 'Hýdroxýklórókín', serheiti: ['Plaquenil'], flokkur: 'gigt', lina: 'Rauðir úlfar og liðagigt', litur: LYF,
+  systur: [['Klórókín'], 'RD 352'],
   ferd: [
     munnur('Taflan er gleypt', 'Lyfið var upphaflega búið til gegn malaríu. Nú er það mest notað við gigt og rauðum úlfum.', ['goodman', 'hcqverk']),
     { id: 'tharmar', n: 'Þarmar', h: 'Kemst vel inn', x: 'Um 70 til 80% af lyfinu komast í blóðið.', r: ['hcqkin'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

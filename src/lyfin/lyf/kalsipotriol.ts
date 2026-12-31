@@ -4,6 +4,7 @@ const LYF = '#f6d36b', HUD: [number, number, number] = [2.1, 0.2, 0.5], NYRU: [n
 
 export const kalsipotriol: Lyfjagogn = {
   id: 'kalsipotriol', n: 'Kalsípótríól', efni: 'Kalsípótríól', heiti: 'Kalsípótríól', flokkur: 'hud', lina: 'Sóri', litur: LYF, stadbundid: 'Lyfið verkar í húðinni', ekkiBlod: true,
+  systur: [['Kalsítríól', 'Takalsítól'], 'RD 363'],
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Borið á skellurnar', x: 'Kalsípótríól er krem eða smyrsl sem er borið á skellurnar. Oft er það notað með sterakremi.', b: 'GG 1813', vegur: 'hud', merki: 'Húð', fra: 'virkt', til: 'virkt', lif: [] },
     { id: 'frumur', n: 'Húðfrumurnar', h: 'Viðtaki í kjarnanum', x: 'Lyfið er smíðað eftir virku D-vítamíni. Það sest í D-vítamínviðtakann inni í húðfrumunum og breytir því hvaða gen eru virk. Frumurnar þroskast eðlilegar og bólgan minnkar.', b: 'GG 1813', r: ['kpbygg'], vegur: 'frumur', fra: 'virkt', til: 'virkt', lif: [] },

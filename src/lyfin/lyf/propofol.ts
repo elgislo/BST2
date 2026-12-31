@@ -4,6 +4,7 @@ import { hjarta, HJ, THVAG } from '../gogn'
 
 export const propofol: Lyfjagogn = {
   id: 'propofol', n: 'Própófól', efni: 'Própófól', serheiti: ['Diprivan'], flokkur: 'heili', lina: 'Svæfing', litur: '#f2f2e8',
+  systur: [['Þíópental'], 'RD 124'],
   ferd: [
     { id: 'aed', n: 'Bláæð', h: 'Hvítur vökvi í æð', x: 'Própófól leysist illa í vatni. Það er því blandað í olíu sem gerir vökvann hvítan eins og mjólk. Olían getur sviðið í æðinni.', b: 'RD 534; GG 534', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     { ...hjarta(' Nær allt lyfið, um 98%, er bundið próteinum í blóðinu.'), b: '367; GG 534' },

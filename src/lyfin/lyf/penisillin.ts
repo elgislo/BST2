@@ -4,7 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const penisillin: Lyfjagogn = {
   id: 'penisillin', n: 'Penisillín V', efni: 'Fenoxýmetýlpenisillín', flokkur: 'syking', lina: 'Hálsbólga af völdum baktería', litur: '#ffd27a',
-  systur: [['Flúkloxasillín'], 'RD 664'],
+  systur: [['Flúkloxasillín', 'Bensýlpenisillín', 'Bensatínbensýlpenisillín', 'Prókaínbensýlpenisillín', 'Kloxasillín', 'Díkloxasillín', 'Oxasillín', 'Nafsillín'], 'RD 128, 664; GG 1482'],
   ferd: [
     { ...munnur('Lyfið er gleypt', 'Penisillín G eyðileggst í súrum magasafa. Penisillín V þolir sýruna betur og er því gefið í töflum.', undefined), b: '462; GG 1483' },
     { id: 'tharmar', n: 'Þarmar', h: 'Betra frásog en penisillín G', x: 'Í blóðið kemst tvisvar til fimm sinnum meira en af penisillíni G í sama skammti. Matur getur dregið úr frásoginu.', b: 'GG 1483', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

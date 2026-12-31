@@ -6,6 +6,7 @@ const LYF = '#ff9ad0'
 
 export const lenalidomid: Lyfjagogn = {
   id: 'lenalidomid', n: 'Lenalídómíð', efni: 'Lenalídómíð', serheiti: ['Revlimid'], flokkur: 'krabbi', lina: 'Mergæxli', litur: LYF,
+  systur: [['Talídómíð'], 'RD 729; GG 1022'],
   ferd: [
     { ...munnur('Hylki', 'Lenalídómíð er skylt talídómíði. Það frásogast hratt og nær hámarki í blóði á um einum og hálfum tíma.'), b: '462; GG 1741, 1742' },
     hjarta(' Lyfið berst í beinmerginn og aðra vefi.'),

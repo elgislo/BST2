@@ -7,7 +7,7 @@ const SAMAN = 'Fólk með langvinna lungnateppu, úr 35 rannsóknum. 12.929 á l
 
 export const tiotropium: Lyfjagogn = {
   id: 'tiotropium', n: 'Tíótrópíum', efni: 'Tíótrópíum', serheiti: ['Spiriva'], flokkur: 'ondun', lina: 'Langvinn lungnateppa og astmi', litur: LYF,
-  systur: [['Glýkópyrróníum', 'Úmeklidíníum', 'Aklidíníum'], 'RD 377'],
+  systur: [['Glýkópyrróníum', 'Úmeklidíníum', 'Aklidíníum', 'Ipratrópíum'], 'RD 184, 377; GG 226'],
   ferd: [
     { id: 'lungu', n: 'Lungu', h: 'Andað beint á staðinn', x: 'Um fimmtungur af duftinu nær lungunum. Hitt lendir í munni og koki.', r: ['tiopk'], vegur: 'loft', fra: 'virkt', til: 'virkt', lif: ['barki', 'lungu'] },
     { id: 'tharmar', n: 'Þarmar', h: 'Hitt er gleypt en nýtist lítið', x: 'Sameindin er hlaðin og kemst illa gegnum frumuhimnur. Lítið fer því úr þörmum í blóðið.', b: 'GG 230; RD 377', r: ['tiopk'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', hlut: 0.9, lif: SMA },

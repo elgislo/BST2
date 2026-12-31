@@ -6,6 +6,7 @@ const LYF = '#ff6fc8', HEILI: [number, number, number] = [0.05, 7.4, 0.6], EITLA
 
 export const ivermektin: Lyfjagogn = {
   id: 'ivermektin', n: 'Ívermektín', efni: 'Ívermektín', serheiti: ['Stromectol'], flokkur: 'syking', lina: 'Kláðamaur, þráðormar og fleiri sníkjudýr', litur: LYF,
+  systur: [['Moxídektín'], 'GG 1456'],
   ferd: [
     munnur('Lyfið er gleypt', 'Það er líka til sem krem á húð.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Meira kemst inn með mat', x: 'Lyfið leysist í fitu en illa í vatni. Eftir máltíð fór 2,6 sinnum meira af því í blóðið en á fastandi maga.', b: 'GG 1455', r: ['ivhatt'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

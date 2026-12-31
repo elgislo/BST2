@@ -4,7 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const cefalexin: Lyfjagogn = {
   id: 'cefalexin', n: 'Cefalexín', efni: 'Cefalexín', flokkur: 'syking', lina: 'Bakteríusýkingar', litur: '#9fe07a',
-  systur: [['Cefúroxím', 'Cefadroxíl'], 'RD 669'],
+  systur: [['Cefúroxím', 'Cefadroxíl', 'Cefasólín', 'Cefótaxím', 'Ceftríaxón', 'Cefixím', 'Ceftazidím'], 'RD 665, 669; GG 1493'],
   ferd: [
     { ...munnur('Lyfið er gleypt', 'Cefalexín er cefalósporín af fyrstu kynslóð. Það er skylt penisillíni og þolir magasýruna.', undefined), b: '462; GG 1497' },
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst inn', x: 'Um 90% af lyfinu frásogast úr þörmunum.', b: 'GG 1496, 1912', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

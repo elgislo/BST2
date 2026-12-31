@@ -6,6 +6,7 @@ const LYF = '#ff8ab0'
 
 export const osimertinib: Lyfjagogn = {
   id: 'osimertinib', n: 'Osimertíníb', efni: 'Osimertíníb', serheiti: ['Tagrisso'], flokkur: 'krabbi', lina: 'Lungnakrabbamein með EGFR-stökkbreytingu', litur: LYF, form: { virkt: 'Osimertíníb', ovirkt: 'Niðurbrotsefni' },
+  systur: [['Erlótiníb', 'Gefitiníb'], 'GG 51'],
   ferd: [
     { ...munnur('Tafla einu sinni á dag', 'Lyfið er aðeins gefið ef sýni úr meininu sýnir stökkbreytingu í EGFR.', ['osiflaura']), b: '462; GG 1735' },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast úr þörmunum', x: 'Lyfið er lítil sameind sem kemst gegnum þarmavegginn.', r: ['osimek'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

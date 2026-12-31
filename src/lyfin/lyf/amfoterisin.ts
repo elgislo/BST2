@@ -6,6 +6,7 @@ const LYF = '#4fd0e8', ERG = '#e6bd2c', KAL = '#b070ff', NYRA: [number, number, 
 
 export const amfoterisin: Lyfjagogn = {
   id: 'amfoterisin', n: 'Amfóterisín B', efni: 'Amfóterisín B', serheiti: ['AmBisome', 'Fungizone'], flokkur: 'syking', lina: 'Alvarlegar sveppasýkingar í líffærum', litur: LYF,
+  systur: [['Nýstatín', 'Natamýsín'], 'RD 654; GG 1572, 1783'],
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Gefið hægt í æð', x: 'Nær ekkert af lyfinu frásogast úr þörmunum. Við sýkingu í líffærum er það því gefið í æð, oftast pakkað inn í fitu. Þá þola nýrun það betur.', b: 'GG 1572, 1573; RD 691', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(),

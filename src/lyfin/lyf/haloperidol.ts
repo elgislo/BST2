@@ -6,6 +6,7 @@ const DOP = '#ffe27a'
 
 export const haloperidol: Lyfjagogn = {
   id: 'haloperidol', n: 'Halóperídól', efni: 'Halóperídól', serheiti: ['Haldol'], flokkur: 'heili', lina: 'Geðrof', litur: '#f09a1e',
+  systur: [['Klórprómasín', 'Flúfenasín', 'Súklópentixól'], 'RD 595'],
   ferd: [
     { ...munnur('Tafla, dropar eða sprauta', 'Halóperídól er eitt af eldri geðrofslyfjunum. Það var smíðað út frá verkjalyfinu petidíni.'), b: 'GG 429; RD 595' },
     { id: 'tharmar', n: 'Þarmar', h: 'Rúmur helmingur nýtist', x: 'Um 60% af lyfinu í töflunni komast inn í blóðið.', b: 'GG 1937', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

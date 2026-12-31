@@ -57,9 +57,13 @@ const AFBRIGDI: Afbrigdi[] = [
     auka: { id: 'serstakt', n: 'Hjartaskaði', kort: 'hjarta', alv: true },
   }),
 ]
+AFBRIGDI[0].systur = [['Dócetaxel'], 'RD 721']
+AFBRIGDI[1].systur = [['Karbóplatín', 'Oxalíplatín'], 'RD 120']
+AFBRIGDI[2].systur = [['Daunórúbisín'], 'RD 721']
 
 export const krabbalyf: Lyfjagogn = {
   ...AFBRIGDI[0], id: 'krabbalyf', n: 'Krabbameinslyf', efni: 'Paklítaxel, cisplatín, doxórúbisín', flokkur: 'krabbi', lina: 'Frumur sem skipta sér hratt', heiti: 'Krabbalyf',
+  systur: [['Karbóplatín', 'Oxalíplatín', 'Dócetaxel', 'Daunórúbisín'], 'RD 120, 721'],
   afbrigdi: AFBRIGDI,
   spurn: [
     { q: 'Af hverju missa margir hárið í krabbameinslyfjameðferð?', o: ['Frumur í hársekkjum skipta sér hratt', 'Lyfin leysa upp hárið', 'Blóðþrýstingur lækkar', 'Æxlið tekur næringu hársins'], x: 'Lyfin hitta allar frumur sem skipta sér hratt.', b: '63, 99' },

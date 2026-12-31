@@ -6,6 +6,7 @@ const LYF = '#a080e0'
 
 export const atropin: Lyfjagogn = {
   id: 'atropin', n: 'Atrópín', efni: 'Atrópín', serheiti: [], flokkur: 'verkir', lina: 'Eitrun og hægur hjartsláttur', litur: LYF,
+  systur: [['Hómatrópín', 'Cýklópentólat', 'Trópíkamíð'], 'RD 184; GG 225'],
   ferd: [
     { id: 'aed', n: 'Æð eða vöðvi', h: 'Gefið með sprautu', x: 'Atrópín kemur úr jurtinni sem heitir belladonna. Við eitrun er það gefið í æð, eða í vöðva ef ekki næst í æð.', b: 'GG 224, 249; RD 184', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Lyfið berst að líffærum sem ósjálfráða taugakerfið stýrir.'),

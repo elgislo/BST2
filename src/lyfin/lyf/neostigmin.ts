@@ -6,6 +6,7 @@ const LYF = '#7fd4a0', VODVI: [number, number, number] = [0.6, 5.6, 0.4]
 
 export const neostigmin: Lyfjagogn = {
   id: 'neostigmin', n: 'Neostigmín', efni: 'Neostigmín', serheiti: [], flokkur: 'verkir', lina: 'Vöðvaslökun eftir svæfingu og vöðvaslensfár', litur: LYF,
+  systur: [['Pýridóstigmín'], 'RD 190'],
   ferd: [
     { id: 'aed', n: 'Æð', h: 'Oftast gefið í æð', x: 'Neostigmín ber fasta jákvæða hleðslu. Það kemst því illa í gegnum þarmavegginn og inn í heilann. Í töflu þarf margfalt meira af því en í æð.', b: 'GG 247; RD 190, 193', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Lyfið verkar mest á mótin þar sem taugar mæta vöðvum.'),

@@ -5,6 +5,7 @@ const LYF = '#ff9aa8'
 
 export const oxytosin: Lyfjagogn = {
   id: 'oxytosin', n: 'Oxýtósín', efni: 'Oxýtósín', serheiti: ['Syntocinon'], flokkur: 'hormon', lina: 'Fæðing og blæðing eftir fæðingu', litur: LYF,
+  systur: [['Karbetósín'], 'GG 1851'],
   ferd: [
     { id: 'aed', n: 'Bláæð', h: 'Dreypi í æð', x: 'Oxýtósín er hormón úr aftari hluta heiladinguls, stutt peptíð úr níu amínósýrum. Það er oftast gefið hægt í æð, en líka má sprauta því í vöðva.', b: 'RD 465', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(),

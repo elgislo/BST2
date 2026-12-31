@@ -7,7 +7,7 @@ const START = 'Fólk 5 til 66 ára með vægan astma, í þrjú ár. Alls 7.221 
 
 export const budesonid: Lyfjagogn = {
   id: 'budesonid', n: 'Búdesóníð', efni: 'Búdesóníð', serheiti: ['Pulmicort', 'Rhinocort', 'Entocort'], flokkur: 'ondun', lina: 'Astmi, innúðasteri', litur: LYF,
-  systur: [['Flútíkasón', 'Beklómetasón', 'Mómetasón'], 'GG 1038, 1047, 1050'],
+  systur: [['Flútíkasón', 'Beklómetasón', 'Mómetasón', 'Síklesóníð'], 'GG 1038, 1047, 1049, 1050'],
   ferd: [
     { id: 'lungu', n: 'Lungu', h: 'Andað beint á staðinn', x: 'Um þriðjungur skammts úr duftinnúðatæki kemst í lungun. Úr eldri úðatækjum var það um helmingi minna.', b: 'GG 1049', r: ['budlunga'], vegur: 'loft', fra: 'virkt', til: 'virkt', lif: ['barki', 'lungu'] },
     { id: 'tharmar', n: 'Þarmar', h: 'Hitt lendir í munni og koki', x: 'Það er gleypt með munnvatninu og fer úr þörmum í lifur.', b: 'GG 1049', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

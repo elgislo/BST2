@@ -6,6 +6,7 @@ const INH = '#4fe0c0', RIF = '#ff7a2a', HEILI: [number, number, number] = [0.05,
 
 export const berklalyf: Lyfjagogn = {
   id: 'berklalyf', n: 'Ísóníasíð og rífampisín', efni: 'Ísóníasíð og rífampisín', flokkur: 'syking', lina: 'Berklar', litur: RIF, heiti: 'Lyfin',
+  systur: [['Pýrasínamíð', 'Etambútól', 'Rífabútín', 'Rífapentín'], 'RD 670; GG 1550'],
   ferd: [
     { ...munnur('Tvö lyf, oft í einni töflu', 'Fyrstu tvo mánuðina bætast oft tvö önnur berklalyf við.'), b: '462; GG 1552; RD 673' },
     { id: 'tharmar', n: 'Þarmar', h: 'Matur dregur úr rífampisíni', x: 'Ísóníasíð fer nær allt inn. Hámark rífampisíns í blóði verður þriðjungi lægra með mat.', b: 'GG 1550, 1556', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

@@ -6,7 +6,7 @@ const LYF = '#8fb6ff'
 
 export const ensalutamid: Lyfjagogn = {
   id: 'ensalutamid', n: 'Ensalútamíð', efni: 'Ensalútamíð', heiti: 'Ensalútamíð', flokkur: 'krabbi', lina: 'Andandrógen við blöðruhálskirtilskrabbameini', litur: LYF,
-  systur: [['Bíkalútamíð'], 'GG 1766; RD 727'],
+  systur: [['Bíkalútamíð', 'Flútamíð', 'Nílútamíð'], 'RD 721, 727; GG 1205, 1766'],
   ferd: [
     munnur('Tafla', 'Ensalútamíð er gleypt. Það er oftast gefið með lyfi sem lækkar testósterón, til dæmis GnRH-lyfi.', ['enzaffirm']),
     hjarta(),

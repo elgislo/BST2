@@ -6,7 +6,7 @@ const LYF = '#59dbe6', NA = '#ffa06a', KL = '#7ee0a0', KALK = '#cfc6a8'
 
 export const hydroklortiazid: Lyfjagogn = {
   id: 'hydroklortiazid', n: 'Hýdróklórtíazíð', efni: 'Hýdróklórtíazíð', serheiti: ['HydroDiuril', 'Esidrix', 'Microzide'], flokkur: 'hjarta', lina: 'Háþrýstingur og bjúgur', litur: LYF,
-  systur: [['Klórtalídón', 'Indapamíð'], 'RD 390'],
+  systur: [['Klórtalídón', 'Indapamíð', 'Klórtíasíð'], 'RD 390; GG 688'],
   ferd: [
     munnur('Taflan er gleypt', 'Lyfið er oft í sömu töflu og annað blóðþrýstingslyf, til dæmis losartan.', ['gghct']),
     { id: 'tharmar', n: 'Þarmar', h: 'Um 70% komast í blóðið', x: 'Lyfið frásogast úr þörmunum og fer óbreytt út í blóðið.', b: 'GG 688', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

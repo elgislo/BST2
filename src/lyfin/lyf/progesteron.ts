@@ -5,6 +5,7 @@ const LYF = '#ffc08a'
 
 export const progesteron: Lyfjagogn = {
   id: 'progesteron', n: 'Prógesterón', efni: 'Prógesterón', serheiti: ['Utrogestan', 'Crinone'], flokkur: 'hormon', lina: 'Kvenhormón', litur: LYF,
+  systur: [['Medroxýprógesterón', 'Noretísterón'], 'RD 459'],
   ferd: [
     { ...munnur('Hylki, skeiðarhlaup eða sprauta', 'Hormónið er gefið sem fínmalað hylki, í leggöng eða í olíu með sprautu.'), b: 'GG 1183' },
     { id: 'lifur', n: 'Lifur', h: 'Mest brotnar niður strax', x: 'Lifrin brýtur nær allt prógesterón niður áður en það nær út í blóðið. Þess vegna þarf stóra skammta í hylkjum, eða að gefa það í leggöng eða með sprautu.', b: 'GG 1183; RD 459', vegur: 'lifur', fra: 'virkt', til: 'ovirkt', hlut: 0.9, lif: ['lifur'] },

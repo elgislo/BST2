@@ -67,4 +67,4 @@ export interface Lyfjagogn extends Kafli {
   /** Fleiri en eitt lyf undir sama nafni. Hvert hefur þá sína ferð, skref og áhrif. */
   afbrigdi?: Afbrigdi[]
 }
-export type Afbrigdi = Pick<Lyfjagogn, 'id' | 'n' | 'efni' | 'litur' | 'ferd' | 'skref' | 'ahrif' | 'auka'>
+export type Afbrigdi = Pick<Lyfjagogn, 'id' | 'n' | 'efni' | 'litur' | 'ferd' | 'skref' | 'ahrif' | 'auka' | 'systur'>

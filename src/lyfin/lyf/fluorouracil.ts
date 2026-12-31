@@ -6,6 +6,7 @@ const LYF = '#ffb36a'
 
 export const fluorouracil: Lyfjagogn = {
   id: 'fluorouracil', n: 'Flúoróúrasíl', efni: 'Flúoróúrasíl (5-FU)', flokkur: 'krabbi', lina: 'Krabbamein í ristli, maga og brjóstum', litur: LYF, form: { forlyf: '5-FU', virkt: 'FdUMP', ovirkt: 'Óvirkt niðurbrotsefni' },
+  systur: [['Kapesítabín'], 'RD 160'],
   ferd: [
     { id: 'aed', n: 'Bláæð', h: 'Gefið í æð', x: 'Úr töflu frásogast lyfið óreglulega og illa. Því er það gefið í æð, oft í stöðugu innrennsli í marga daga.', b: 'GG 1697', vegur: 'handleggur', fra: 'forlyf', til: 'forlyf', lif: [] },
     { ...hjarta(' Það hverfur hratt úr blóðinu og helmingast á 10 til 20 mínútum.'), b: '367; GG 1697' },

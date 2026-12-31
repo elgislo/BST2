@@ -4,7 +4,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const diazepam: Lyfjagogn = {
   id: 'diazepam', n: 'Díazepam', efni: 'Díazepam', serheiti: ['Valium'], flokkur: 'heili', lina: 'Kvíði, flog og vöðvakrampar', litur: '#7fd6ff', form: { virkt: 'Díazepam', ovirkt: 'Niðurbrotsefni' },
-  systur: [['Oxazepam', 'Alprazólam', 'Lórazepam', 'Klónazepam'], 'RD 484, 571'],
+  systur: [['Oxazepam', 'Alprazólam', 'Lórazepam', 'Klónazepam', 'Mídazólam'], 'RD 484, 536, 571'],
   ferd: [
     munnur('Taflan er gleypt', 'Vélindað ýtir töflunni niður í maga með bylgjusamdrætti.'),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt frásogast', x: 'Á fastandi maga kemst nær allt lyfið hratt inn í blóðið. Matur getur tafið það.', r: ['diafras'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

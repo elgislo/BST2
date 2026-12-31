@@ -6,6 +6,7 @@ const LYF = '#ff8aa8'
 
 export const alteplasi: Lyfjagogn = {
   id: 'alteplasi', n: 'Alteplasi', efni: 'Alteplasi (tPA)', serheiti: ['Actilyse'], flokkur: 'hjarta', lina: 'Segaleysandi lyf', litur: LYF,
+  systur: [['Streptókínasi'], 'RD 331'],
   ferd: [
     { id: 'aed', n: 'Í æð', h: 'Gefið með dreypi', x: 'Alteplasi er prótein, sama efni og æðaþelið býr sjálft til, framleitt með erfðatækni. Það er gefið í æð.', b: 'GG 866; RD 331', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(' Lyfið berst að tappanum.'),

@@ -5,6 +5,7 @@ const LYF = '#ff8fb3'
 
 export const dobutamin: Lyfjagogn = {
   id: 'dobutamin', n: 'Dóbútamín', efni: 'Dóbútamín', serheiti: ['Dobutrex'], flokkur: 'hjarta', lina: 'Hjartabilun', litur: LYF,
+  systur: [['Dópamín'], 'GG 279'],
   ferd: [
     { id: 'aed', n: 'Í æð', h: 'Gefið með dreypi', x: 'Lyfið er aðeins gefið í æð, oftast á gjörgæslu. Það helmingast á um tveimur mínútum, svo áhrifin hverfa fljótt ef dreypið er stöðvað.', b: 'RD 204', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     { id: 'hjarta', n: 'Hjarta', h: 'Sest á beta-1-viðtaka', x: 'Lyfið sest beint á viðtakana. Það losar ekki noradrenalín úr taugaendum.', b: 'GG 290', vegur: 'hjarta', fra: 'virkt', til: 'virkt', lif: ['hjarta'] },

@@ -6,6 +6,7 @@ const LYF = '#ff7a7a'
 
 export const erytropoietin: Lyfjagogn = {
   id: 'erytropoietin', n: 'Erýtrópóíetín', efni: 'Epóetín alfa', serheiti: ['Eprex'], flokkur: 'hjarta', lina: 'Blóðleysi í nýrnabilun', litur: LYF,
+  systur: [['Epóetín beta', 'Epóetín þeta', 'Darbepóetín', 'Metoxýpólýetýlenglýkól-epóetín beta'], 'RD 340'],
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Sprautað undir húð eða í æð', x: 'Lyfið er sama hormón og nýrun búa til, framleitt í frumum á rannsóknarstofu. Sykrurnar á því eru örlítið öðruvísi, en það virkar eins.', b: 'GG 1071', vegur: 'kvidur', fra: 'virkt', til: 'virkt', lif: [] },
     { ...hjarta(' Magnið í blóði helmingast á 4 til 8 tímum eftir gjöf í æð, en áhrifin á beinmerginn endast mun lengur.'), b: '367; GG 1071' },

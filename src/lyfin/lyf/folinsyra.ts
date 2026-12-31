@@ -5,6 +5,7 @@ const LYF = '#8fd0ff', LIFUR: [number, number, number] = [-0.6, 2.7, 0.75]
 
 export const folinsyra: Lyfjagogn = {
   id: 'folinsyra', n: 'Fólínsýra', efni: 'Fólínsýra (B9-vítamín)', flokkur: 'hjarta', lina: 'Fólatskortur og meðganga', litur: LYF,
+  systur: [['Kalsíumfólínat'], 'RD 337'],
   ferd: [
     { ...munnur('Tafla með fólínsýru', 'Fólínsýra er tilbúið form af B-vítamíninu fólati.'), b: 'RD 337' },
     { id: 'tharmar', n: 'Smáþarmar', h: 'Tekin upp í smáþörmunum', x: 'Sjúkdómar í smáþörmum trufla upptökuna og eru algeng orsök fólatskorts.', b: 'RD 337; GG 1093', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

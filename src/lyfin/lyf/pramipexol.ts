@@ -6,7 +6,7 @@ const LYF = '#ff9ad0'
 
 export const pramipexol: Lyfjagogn = {
   id: 'pramipexol', n: 'Pramipexól', efni: 'Pramipexól', serheiti: ['Sifrol'], flokkur: 'heili', lina: 'Parkinsonsveiki', litur: LYF,
-  systur: [['Rópíníról'], 'RD 524'],
+  systur: [['Rópíníról', 'Brómókriptín', 'Kabergólín'], 'RD 524, 526'],
   ferd: [
     { ...munnur('Tafla', 'Pramipexól líkir eftir dópamíni. Ólíkt levódópa þarf heilinn ekki að breyta því fyrst.'), b: '462; GG 616, 617' },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast vel', x: 'Meira en 90% af lyfinu komast í blóðið.', b: 'GG 617, 1964', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
