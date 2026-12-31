@@ -1239,6 +1239,9 @@ if vill('dobutamin'):
     # Beta1-viðtaki úr kalkún með dóbútamíni (Y00), 2Y00, keðja A. Lega í himnu eftir mennska beta1-viðtakanum 7BVQ í OPM.
     B = [a for a in upp(lesa('opm_7bvq.pdb')) if a[2] == 'A' and a[5] and a[3] > 1053]; A = [a for a in lesa('2Y00.cif') if a[2] == 'A' and (a[5] or a[1] == 'Y00')]
     gera('dobutamin', leggja(A, B), lambda a: a[1] == 'Y00', hyrn=22000, auka=-80)
+if vill('meropenem'):
+    # PBP3 úr Pseudomonas aeruginosa með merópenemi (MER) föstu á seríni virka setsins, 3PBR.
+    gera('meropenem', [a for a in lesa('3PBR.cif') if a[2] == 'A' and (a[5] or a[1] == 'MER')], lambda a: a[1] == 'MER', himna=False, fram=0.4, auka=0)
 if vill('skopolamin'):
     # M3-múskarínviðtaki úr rottu með metýlskópólamíni (3C0), 4U16. T4-lýsósím í innri lykkju 3 (leifar 1000 til 1199) er tekið út. Legan í himnu er reiknuð með belti().
     A = [a for a in lesa('4U16.pdb') if a[2] == 'A' and ((a[5] and not 1000 <= a[3] <= 1199) or a[1] == '3C0')]; R0 = [a for a in A if a[5]]; Rb = belti(R0, nut=True); Ro, t = kabsch(X(R0), X(Rb)); A = upp(med(A, X(A) @ Ro + t))
