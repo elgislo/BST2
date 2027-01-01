@@ -25,7 +25,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Alzheimer', ['donepezil', 'memantin']],
     ['MS', ['dimetylfumarat', 'fingolimod', 'interferonbeta', 'okrelizumab', 'natalizumab', 'glatiramer', 'kladribin']],
   ],
-  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'diklofenak', 'parkodin']], ['Taugaverkir', ['gabapentin', 'pregabalin', 'amitriptylin', 'duloxetin', 'karbamazepin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon', 'atropin', 'flumazenil', 'neostigmin', 'asetylsystein', 'lyfjakol', 'fomepisol', 'metylenblatt', 'thiosulfat']], ['Málmeitrun', ['dimerkaprol', 'succimer', 'edetat', 'penisillamin', 'prussbla']]],
+  verkir: [['Verkjalyf', ['parasetamol', 'ibufen', 'diklofenak', 'parkodin']], ['Taugaverkir', ['gabapentin', 'pregabalin', 'amitriptylin', 'duloxetin', 'karbamazepin']], ['Staðdeyfing', ['lidokain']], ['Særindi í hálsi', ['bensydamin']], ['Móteitur', ['naloxon', 'atropin', 'flumazenil', 'neostigmin', 'asetylsystein', 'lyfjakol', 'fomepisol', 'metylenblatt', 'thiosulfat']], ['Málmeitrun', ['dimerkaprol', 'succimer', 'edetat', 'penisillamin', 'prussbla']], ['Súrt blóð og eitranir', ['bikarbonat']]],
   gigt: [
     ['Liðagigt: hefðbundin lyf', ['metotrexat', 'sulfasalasin', 'leflunomid', 'hydroxyklorokin', 'azatioprin']],
     ['Liðagigt: mótefni', ['adalimumab', 'infliximab', 'tosilizumab', 'rituximab']],
@@ -52,11 +52,12 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Hjartagallar nýbura', ['alprostadil']],
     ['Blóðleysi', ['jarn', 'folinsyra', 'b12', 'erytropoietin', 'deferoxamin']],
     ['Kalíumskortur', ['kalium']],
+    ['Vökvi í æð', ['saltvatn', 'glukosi']],
   ],
   melting: [
     ['Magasýra og magasár', ['omeprazol', 'famotidin', 'misoprostol']],
     ['Brjóstsviði', ['gaviscon', 'famotidin', 'omeprazol', 'magnesium']],
-    ['Niðurgangur', ['loperamid', 'pepto', 'sink']],
+    ['Niðurgangur', ['ors', 'sink', 'loperamid', 'pepto']],
     ['Hægðatregða', ['makrogol', 'bisakodyl', 'magnesium', 'dokusat']],
     ['Ógleði', ['ondansetron', 'metoklopramid', 'aprepitant', 'syklisin']],
     ['Bólga í þörmum', ['sulfasalasin', 'mesalasin', 'azatioprin', 'adalimumab', 'infliximab', 'tofasitinib', 'natalizumab', 'ustekinumab']],
