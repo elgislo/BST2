@@ -1,1 +1,0 @@
-export{Beinid}from"./alendronat-pb_Q-lMQ.js";
