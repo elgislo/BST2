@@ -17,7 +17,7 @@ export default [
   w('IgE', 'IgE, IgE-mótefn:efni', 'Mótefni sem situr á mastfrumum og kemur ofnæmisviðbrögðum af stað.', 'Gu 443; Ja 603'),
   w('Von Willebrand-þáttur', 'von Willebrand-þátt, von Willebrand-þáttur, von Willebrand-þáttar', 'Prótein sem límir blóðflögur við skemmdan æðavegg.', 'Gu 452, 458'),
   w('Þromboxan', 'þromboxan A₂, þromboxan:hk', 'Efni frá blóðflögum sem kallar á fleiri blóðflögur og þrengir æðina.', 'Gu 451, 452'),
-  w('Þrombín', 'þrombín:hk', 'Ensím sem breytir uppleystu próteini í blóðinu í storkuþræði.', 'Gu 453, 454'),
+  w('Þrombín', 'trombín:hk, þrombín:hk', 'Ensím sem breytir uppleystu próteini í blóðinu í storkuþræði.', 'Gu 453, 454'),
   w('Próþrombín', 'próþrombín:hk, prótrombín:hk', 'Óvirkt form þrombíns, ensímsins sem lætur blóðið storkna. Lifrin býr það til.', 'Gu 453'),
   w('Plasmín', 'plasmín:hk', 'Ensím sem leysir upp storku þegar sárið hefur gróið.', 'Gu 457'),
   w('Storkuþáttur', 'storkuþáttur, storkuþátt, storkuþætti, storkuþættir, storkuþáttum, storkuþátta, storkuþáttanna, storkuþættina, storkuþættirnir', 'Prótein í blóðinu sem virkja hvert annað í röð þar til blóðið storknar.', 'Gu 453, 455'),

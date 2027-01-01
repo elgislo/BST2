@@ -6,7 +6,9 @@ export const myndir = (m: string): string[] => m.split(',').flatMap((x) => {
   const [stofn, fl] = x.trim().split(':')
   if (!fl) return [stofn]
   if (!BEYGING[fl]) throw new Error(`Óþekktur beygingarflokkur: ${x}`)
-  return BEYGING[fl].split(' ').map((e) => stofn + (e === '_' ? '' : e))
+  const ut = BEYGING[fl].split(' ').map((e) => stofn + (e === '_' ? '' : e))
+  // „viðtaki“ fær ö í þágufalli fleirtölu: viðtökum.
+  return fl === 'ki' && stofn.endsWith('viðtak') ? [...ut, ...['ökum', 'ökunum'].map((e) => stofn.slice(0, -2) + e)] : ut
 })
 
 /** Fyrsta orð hverrar orðmyndar vísar á allar myndir sem byrja á því, þá lengstu fyrst. */

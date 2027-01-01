@@ -6,7 +6,7 @@ export default [
   w('Húðbeður', 'húðbeð, húðbeður, húðbeði, húðbeðs, húðbeðnum, húðbeðinn, húðbeðurinn, húðbeðsins', 'Mjúka lagið undir húðinni, mest fita og laus bandvefur.', 'Gr 24'),
   w('Hársekkur', 'hársekkur, hársekk, hársekkir, hársekki, hársekkjum, hársekkja, hársekkinn, hársekkurinn, hársekknum, hársekksins', 'Slíður í húðinni þar sem hárið vex.', '98'),
   w('Melanín', 'melanín:hk', 'Brúnt litarefni í húð og hári. Það gleypir útfjólubláa geisla og hlífir frumunum.', '95'),
-  w('Sortufruma', 'sortufrum:va', 'Fruman sem býr til litarefnið melanín í húðinni.', '95'),
+  w('Sortufruma', 'sortufrum:va, litfrum:va', 'Fruman sem býr til litarefnið melanín í húðinni.', '95'),
   w('Keratínfruma', 'keratínfrum:va', 'Algengasta fruma yfirhúðarinnar. Hún fyllist af seigu próteini, deyr og flagnar af.', 'Al 707; 95'),
   w('Langerhansfruma', 'langerhansfrum:va', 'Varnarfruma í yfirhúðinni sem tekur upp sýkla og sýnir ónæmiskerfinu.', 'Ja 360; 95'),
   w('Meinvarp', 'meinvarp, meinvörp, meinvarpa, meinvörpum, meinvarpi, meinvörpin', 'Krabbamein sem hefur dreift sér frá upphafsstaðnum í annan hluta líkamans.', 'Al 713'),

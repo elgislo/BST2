@@ -26,5 +26,5 @@ export default [
   w('Melatónín', 'melatónín:hk, melatónínlosun', 'Hormón sem líkaminn losar í myrkri. Það segir honum að nóttin sé komin.', 'Gu 986; 325'),
   w('Nýrnahettumergur', 'nýrnahettumerg:ur, nýrnahettumerg', 'Innsti hluti nýrnahettunnar. Hann losar adrenalín þegar mikið liggur við.', 'Gu 736, 921'),
   w('ADH', 'ADH, vasópressín:hk', 'Hormón sem lætur nýrun halda vatni í líkamanum. Það heitir líka vasópressín.', 'Gu 333, 904'),
-  w('β3-viðtaki', 'β3-viðtak:ki', 'Viðtaki fyrir noradrenalín og adrenalín, einkum á fituvef. Hann kveikir varmamyndun.', 'Gu 733'),
+  w('β3-viðtaki', 'β3-viðtak:ki, beta-3-viðtak:ki', 'Viðtaki fyrir noradrenalín og adrenalín, einkum á fituvef. Hann kveikir varmamyndun.', 'Gu 733'),
 ]

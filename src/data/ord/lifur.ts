@@ -3,7 +3,7 @@ import { w } from './gerd'
 export default [
   w('Fasi I', 'fasi I, fasa I', 'Fyrra skrefið þegar lifrin vinnur úr lyfi. Ensím setja hóp á sameindina sem hægt er að festa í.', 'RD 133'),
   w('Fasi II', 'fasi II, fasa II', 'Seinna skrefið. Lifrin festir vatnsleysið merki á sameindina svo hún komist út.', 'RD 135'),
-  w('CYP-ensím', 'CYP, CYP-ensím:hk, CYP2D6, CYP2E1', 'Ensím í lifrinni sem breyta lyfjum og öðrum aðskotaefnum. Gerðirnar eru margar.', 'RD 133, 134'),
+  w('CYP-ensím', 'CYP, CYP-ensím:hk, CYP2D6, CYP2E1, CYP2B6, CYP2C8, CYP2A6, CYP3A5, CYP3A, CYP4F2', 'Ensím í lifrinni sem breyta lyfjum og öðrum aðskotaefnum. Gerðirnar eru margar.', 'RD 133, 134'),
   w('Glúkúrónsýra', 'glúkúrónsýr:va', 'Sykursýra sem lifrin festir á efni. Þá leysast þau betur í vatni og komast út.', 'RD 135'),
   w('NAPQI', 'NAPQI', 'Hvarfgjarnt eiturefni sem verður til úr litlum hluta af parasetamóli. Glútaþíon gerir það óvirkt.', 'Go 473, 474'),
   w('Glútaþíon', 'glútaþíon:hk', 'Lítil sameind í frumunum sem grípur hvarfgjörn eiturefni áður en þau skemma prótein.', 'RD 735, 736'),

@@ -11,6 +11,6 @@ export default [
   w('Liddle', 'Liddle, Liddle-heilkenni, Liddle-heilkennis', 'Arfgeng ofvirkni í ENaC-göngum í nýra. Veldur háum blóðþrýstingi og lágu kalíum.', 'Gu 409'),
   w('ENaC', 'ENaC, ENaC-göng, ENaC-göngum, ENaC-gangna, ENaC-göngin', 'Natríumgöng aftast í nýrnapíplunni. Aldósterón eykur virkni þeirra og amíloríð stíflar þau.', 'Gu 332, 337', ['lid_yfirlit']),
   w('Amíloríð', 'amíloríð, amíloríðs, amíloríði', 'Lyf sem stíflar natríumgöng (ENaC) í nýranu. Meira natríum fer í þvag en minna kalíum.', 'Gu 332'),
-  w('Tíazíð', 'tíazíð, tíazíðs, tíazíðum, tíazíðlyf', 'Flokkur þvagræsilyfja sem stíflar ferju fyrir natríum og klóríð í bugapíplu fjær.', 'Gu 332'),
+  w('Tíazíð', 'tíazíð, tíazíðs, tíazíðum, tíazíðlyf, tíazíðlyfi, tíazíðlyfjum', 'Flokkur þvagræsilyfja sem stíflar ferju fyrir natríum og klóríð í bugapíplu fjær.', 'Gu 332'),
   w('Legvatn', 'legvatn, legvatni, legvatns, legvatnið, legvatninu', 'Vökvinn sem umlykur fóstrið í leginu. Þvag fóstursins fer út í hann.', 'Gu 1011, 1020'),
 ]

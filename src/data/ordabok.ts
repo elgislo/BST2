@@ -67,7 +67,6 @@ const RADIR: Rod[] = [
   ['Kalk', 'Steinefnið sem herðir beinin. Vöðvar, taugar og blóðstorknun þurfa það líka.', '120'],
 
   /* Nýru og blaðra */
-  ['Aðfærsluslagæðlingur', 'Hann ber blóð inn í æðahnoðrann þar sem það síast.', '506'],
   ['Þvag', 'Það sem er eftir þegar nýrun hafa síað blóðið og tekið það nýtilega til baka. Yfirleitt um 1,5 lítrar á dag.', 'Gu 319'],
   ['Innri hringvöðvi', 'Sléttur vöðvi við op þvagrásar. Þú stjórnar honum ekki með viljanum.', '517, 518'],
   ['Ytri hringvöðvi', 'Beinagrindarvöðvi neðan við þann innri. Honum stjórnar þú með viljanum.', '517, 518'],

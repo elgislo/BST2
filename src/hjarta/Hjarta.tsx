@@ -105,7 +105,7 @@ function Nuna() {
   const [f, setF] = useState<Fasi>(() => astand().fasi)
   useEffect(() => { const id = setInterval(() => setF(astand().fasi), 40); return () => clearInterval(id) }, [])
   const T: Record<Fasi, [string, string]> = { slokun: ['Hjartað slakar á', 'Blóð rennur um opnar AV-lokur niður í hvolfin'], gattir: ['Gáttir dragast saman', 'Síðasta blóðið þrýstist niður í hvolfin'], hvolf: ['Hvolf dragast saman', 'AV-lokur lokast og blóð fer út um hálfmánalokur'] }
-  return <div className="nuna">{(['slokun', 'gattir', 'hvolf'] as Fasi[]).map((x) => <p key={x} className={x === f ? 'virkt' : ''} style={{ ['--c' as string]: LITIR[x] }}><b>{T[x][0]}</b><span>{T[x][1]}</span></p>)}</div>
+  return <Mal sem="div" className="nuna">{(['slokun', 'gattir', 'hvolf'] as Fasi[]).map((x) => <p key={x} className={x === f ? 'virkt' : ''} style={{ ['--c' as string]: LITIR[x] }}><b>{T[x][0]}</b><span>{T[x][1]}</span></p>)}</Mal>
 }
 
 const stokka = <T,>(a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]] } return b }

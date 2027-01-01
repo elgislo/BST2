@@ -23,7 +23,7 @@ export default function Fyrstu({ ham, hamir, onHam, heim, skapur }: { ham: Ham; 
   const fara = (n: number) => { setI(n); setAdr(false) }
   const texti = (s: Skref) => <><h2>{s.h}</h2><Mal>{s.x} <H b={s.b} r={s.r} /></Mal></>
   const afram = (n: number) => <button type="button" className="adal" onClick={() => fara(n)}>Áfram</button>
-  const blad: ReactNode = i === 4 ? <><h2>{OF[4].h}</h2><ul className="radir">{GERD.map(([n, x, d]) => <li key={n}><b>{n}.</b> {x} <span className="smatt">{d}.</span></li>)}</ul><Mal className="smatt"><H b="Ro 110, 111, 116–119; 425" /></Mal></>
+  const blad: ReactNode = i === 4 ? <><h2>{OF[4].h}</h2><Mal sem="ul" className="radir">{GERD.map(([n, x, d]) => <li key={n}><b>{n}.</b> {x} <span className="smatt">{d}.</span></li>)}</Mal><Mal className="smatt"><H b="Ro 110, 111, 116–119; 425" /></Mal></>
       : <>{adr ? <><h2>Adrenalín virkar strax</h2><Mal>Adrenalín slakar á berkjuvöðvum gegnum β-viðtaka og þrengir æðar gegnum α-viðtaka til að snúa blóðþrýstingsfallinu við. <H b="Ja 621" /></Mal></> : texti(OF[i])}<div className="takkar">{i === 3 && <button type="button" className={adr ? '' : 'adal'} aria-pressed={adr} onClick={() => setAdr(!adr)}>Sprauta adrenalíni</button>}{i !== 3 ? afram(i + 1) : <button type="button" onClick={() => fara(4)}>Áfram</button>}</div></>
   return (
     <Leiksvid titill="Sjúkdómar" heim={heim} ham={ham} hamir={hamir} onHam={onHam} lykill={`${ham}${i}${adr}`} blad={blad} nidri={<Strengur s={OF} i={i} fara={fara} />}>

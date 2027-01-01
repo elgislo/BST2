@@ -97,7 +97,7 @@ function useAstand() {
 }
 function Nuna() {
   const { a, n } = useAstand()
-  return <ol className="radir" aria-live="off">{((a === 'hatt' && HATT[S.madur]) || HRING[a]).map((x, i) => <li key={a + i} className={n < 0 || i === n ? 'nu' : i < n ? 'buid' : ''}>{x}</li>)}</ol>
+  return <Mal sem="ol" className="radir" aria-live="off">{((a === 'hatt' && HATT[S.madur]) || HRING[a]).map((x, i) => <li key={a + i} className={n < 0 || i === n ? 'nu' : i < n ? 'buid' : ''}>{x}</li>)}</Mal>
 }
 
 const LENGD = 60

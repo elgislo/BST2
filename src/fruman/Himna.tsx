@@ -28,7 +28,7 @@ function Daeluskref() {
     const id = setInterval(() => { let r = 0; DAELA.forEach(([t], j) => { if (daelan.t >= t) r = j }); setI(r) }, 100)
     return () => clearInterval(id)
   }, [])
-  return <ol className="radir">{DAELA.map(([, x], j) => <li key={x} className={i === j ? 'nu' : ''}>{x}</li>)}</ol>
+  return <Mal sem="ol" className="radir">{DAELA.map(([, x], j) => <li key={x} className={i === j ? 'nu' : ''}>{x}</li>)}</Mal>
 }
 const Lykill = ({ a }: { a: [string, string][] }) => <ul className="lykill">{a.map(([c, t]) => <li key={t}><i style={{ background: c }} />{t}</li>)}</ul>
 

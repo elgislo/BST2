@@ -22,7 +22,7 @@ export default [
   w('Noradrenalín', 'noradrenalín:hk', 'Boðefni og hormón sem eykur árvekni, herðir á hjartanu og þrengir æðar.', 'Me 177; Gu 736'),
   w('Serótónín', 'serótónín:hk', 'Boðefni sem hefur áhrif á skap, svefn og matarlyst.', 'Me 189, 196'),
   w('Endurupptaka boðefnis', 'endurupptökuferj:va, endurupptöku serótóníns', 'Taugafruman sogar boðefnið aftur inn í sig og endar þannig boðið.', 'Me 192'),
-  w('SSRI-lyf', 'SSRI, SSRI-lyf, SSRI-lyfin, SSRI-lyfja', 'Lyf sem hindra að taugafrumur sogi serótónín aftur upp. Þá er meira af því á milli frumnanna.', 'Me 192'),
+  w('SSRI-lyf', 'SSRI, SSRI-lyf, SSRI-lyfin, SSRI-lyfja, SSRI-lyfi, SSRI-lyfjum, SSRI-lyfjunum', 'Lyf sem hindra að taugafrumur sogi serótónín aftur upp. Þá er meira af því á milli frumnanna.', 'Me 192'),
   w('Ópíóíðaviðtaki', 'ópíóíðaviðtak:ki, ópíóíðaviðtökum, ópíóíðviðtak:ki, ópíóíðviðtökum, ópíóíðviðtökunum', 'Viðtaki sem dregur úr sársauka þegar endorfín eða morfínskyld lyf bindast honum.', 'Me 374, 382'),
   w('Taugapeptíð', 'taugapeptíð:hk', 'Boðefni úr stuttri keðju amínósýra. Það verkar hægar og lengur en önnur boðefni.', 'Gu 551, 552'),
   w('Umbunarbraut', 'umbunarbraut:kv, umbunarkerf:efni', 'Taugabraut í heilanum sem bregst við því sem er gott eða mikilvægt og hvetur okkur til að gera það aftur.', 'Me 74, 166'),

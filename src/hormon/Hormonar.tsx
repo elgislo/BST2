@@ -122,7 +122,7 @@ export default function Hormonar({ heim }: { heim: () => void }) {
     <><button type="button" className="til-baka" onClick={() => velja(k.id, null)}>{k.n}</button>
       <h2>{h.n}</h2>{h.langt && <p className="undirtitill">{h.langt}</p>}
       <Mal><strong>Losnar þegar:</strong> {h.kveikja}</Mal>
-      {!buin && <ol className="radir">{faslisti.map((t, i) => <li key={t} className={i === nuF ? 'nu' : i < nuF ? 'buid' : ''}>{t}</li>)}</ol>}
+      {!buin && <Mal sem="ol" className="radir">{faslisti.map((t, i) => <li key={t} className={i === nuF ? 'nu' : i < nuF ? 'buid' : ''}>{t}</li>)}</Mal>}
       {buin && <><Mal>{h.gerir} <H b={h.b} /></Mal>
         <div className="takkar"><button type="button" className="adal" onClick={() => opnaAhrif(0)}>Prófa áhrifin</button>{h.vatn !== null && <button type="button" onClick={() => opnaAhrif(-1)}>Viðtakinn</button>}<button type="button" onClick={byrja}>Senda aftur</button></div></>}</>
   )
