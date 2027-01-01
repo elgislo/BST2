@@ -17,6 +17,7 @@ export const dinoproston: Lyfjagogn = {
   ahrif: [
     { id: 'legh', n: 'Leghálsinn', p: [0.35, -0.6, 0.4], hl: 90, lif: ['leg'], d: 8, m: 'Mýkist og opnast', an: { h: 'Stífur legháls', x: 'Ef leghálsinn er stífur og lokaður gengur illa að koma fæðingu af stað.', b: 'GG 952' }, med: { h: 'EP4-viðtakinn', x: 'Á EP4-viðtökum mýkir prostaglandín E2 leghálsinn svo hann getur opnast. Það gagnast oft betur til þess en til að hefja hríðir.', b: 'RD 238; GG 952' } },
     { id: 'leg', n: 'Legið', p: [-0.1, -0.1, 0.25], hl: -90, lif: ['leg'], m: 'Samdrættir', an: { h: 'Legið verður næmara', x: 'Legið svarar prostaglandínum betur eftir því sem líður á meðgönguna.', b: 'RD 466' }, med: { h: 'EP3-viðtakinn', x: 'Á EP3-viðtökum lætur efnið þungað leg dragast saman í takti.', b: 'RD 238, 466' } },
+    { id: 'ductus', n: 'Ductus arteriosus', p: HJ, hl: 80, lif: ['hjarta'], m: 'Æðin helst opin hjá nýburum', an: { h: 'Æðin lokast eftir fæðingu', x: 'Í fóstri heldur prostaglandín E2 ductus arteriosus opinni. Eftir fæðingu minnkar það og æðin lokast. Hjá sumum börnum með hjartagalla kemst blóð þá ekki þangað sem það þarf.', b: 'GG 947' }, med: { h: 'Brú fram að aðgerð', x: 'Á EP4-viðtökum heldur efnið æðinni opinni, eins og alprostadíl. Það læknar ekki gallann en gefur tíma fram að aðgerð.', b: 'GG 947, 952' } },
   ],
   auka: [
     { id: 'verkir', n: 'Verkir og ógleði', p: [0, 1, 0.9], tala: 'Algengt', h: 'Prostaglandín verka líka á þarmana', x: 'Verkir í legi, ógleði, uppköst og niðurgangur.', b: 'RD 466' },
