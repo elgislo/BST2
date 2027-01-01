@@ -5,6 +5,8 @@ export default [
   w('Lípasi', 'líp:asi, brislíp:asi, tungulíp:asi', 'Ensím sem klýfur fitu. Mest af því kemur úr brisinu.', 'Gu 781, 792'),
   w('Laktasi', 'lakt:asi', 'Ensím á þarmafrumum sem klýfur mjólkursykur.', 'Gu 790'),
   w('Maltósi', 'maltósi, maltósa, maltósinn', 'Sykur úr tveimur glúkósasameindum. Hann verður til þegar sterkja brotnar niður.', 'Gu 790'),
+  w('Galaktósi', 'galaktósi, galaktósa, galaktósinn, galaktósann, galaktósanum', 'Einsykra sem losnar úr mjólkursykri. Hún fer sömu leið og glúkósi inn í blóðið.', 'Gu 790, 796'),
+  w('Gerjun', 'gerj:un, gerja, gerjar, gerjaður, gerjast', 'Bakteríur brjóta sykur niður án súrefnis. Þá myndast gas og sýrur.', 'Gu 798', ['laktosi_andi']),
   w('Tvísykra', 'tvísykr:va', 'Sykur úr tveimur einingum, til dæmis mjólkursykur. Þarmurinn þarf að kljúfa hana áður en hún kemst í blóðið.', 'Gu 789, 790'),
   w('Einsykra', 'einsykr:va', 'Minnsta gerð af sykri, ein eining. Glúkósi er einsykra og kemst beint í blóðið.', 'Gu 789, 790'),
   w('Þríglýseríð', 'þríglýseríð:hk', 'Venjuleg fita úr mat. Þrjár fitusýrur hanga á einu glýseróli.', 'Gu 789'),

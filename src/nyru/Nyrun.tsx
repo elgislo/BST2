@@ -8,6 +8,8 @@ import { SPURN } from './spurn'
 import { BL, Bladra, hosta, nullaBl } from './Bladra'
 import { EFNI, HLUTAR, NYRA, Nyrungur, type EfniId, type Hluti } from './Nyrungur'
 import { PARTAR, Sneid, Thrystisvid } from './Senur'
+import { styrkurUr, UTSKILJA, vatnslikan } from './Vatnslikan'
+import { Sledi } from '../lifur/efni'
 
 type Ham = 'lif' | 'efni' | 'vatn' | 'thryst' | 'sneid' | 'bladra' | 'prof'
 const SPA: Record<EfniId, { rett: number; t: string; tala: string; b: string; r?: string[] }> = {
@@ -54,7 +56,6 @@ const NOFN: Record<string, string> = { nyru: 'Nýrun', lifur: 'Lifrin', berkjur:
 const NAER: Record<Hluti, Horn> = { hnodri: { fra: [-2.6, 4.7, 7.2], a: [-3.5, 3.6, 0.2] }, bnaer: { fra: [-0.2, 5, 8.5], a: [-0.8, 3.9, 0] }, nidur: { fra: [1.2, -0.6, 11], a: [0.7, -1.4, 0] }, upp: { fra: [2, -0.6, 11], a: [1.1, -1, 0] }, bfjaer: { fra: [2.8, 5, 8.5], a: [2.3, 3.9, 0] }, safn: { fra: [4.8, -0.4, 10.5], a: [4.1, -1, 0] } }
 const LANGT: Horn = innerWidth < 760 ? { fra: [-0.1, 0.9, 32], a: [-0.2, -0.1, 0] } : { fra: [0.6, 0.2, 21], a: [0.4, 0, 0] }, VATN: Horn = { fra: [4.2, -2.9, 18.5], a: [2.2, -3, 0] }, SN: Horn = { fra: [1.6, 0.6, 14.6], a: [0.3, 0, 0] }, KR: Horn = { fra: [0.4, 4.3, 14.5], a: [0.15, 4.3, 0] }
 const BLH: Horn = innerWidth < 760 ? { fra: [0.4, 0.4, 15.5], a: [0, -0.7, 0] } : { fra: [0.8, 0.9, 15.5], a: [0.5, 0.35, 0] }
-const magn = (a: number) => (a > 0.85 ? 'um 0,5 l á dag' : a < 0.2 ? 'mikið og þunnt' : '1 til 2 l á dag')
 
 const KYN: Kynningarhluti[] = [
   { id: 'nyru', n: 'Nýrun', la: 'Renes', x: 'Sía vökva úr blóðinu í sífellu, skila því nýtilega aftur og láta úrganginn fara. Þau liggja aftan við lífhimnuna, sitt hvorum megin við hrygginn.', b: 'Gu 303; Gr 373', net: ['nyru'], p: [-0.75, 1.85, 0], hl: -120 },
@@ -67,9 +68,9 @@ const KYNH: Horn = MJO ? { fra: [0.4, 1.2, 15], a: [0, 0.4, 0] } : { fra: [1.2, 
 export default function Nyrun({ heim }: { heim: () => void }) {
   const kyn = useKynning(KYN, { n: 'Nýrun halda blóðinu hreinu', allt: 'Allt', texti: <><Mal>Frumurnar búa til úrgang allan sólarhringinn. Nýrun taka hann úr blóðinu og ráða líka hve mikið af vatni og söltum verður eftir í líkamanum. <H b="Gu 303" /></Mal><Mal>Hætti þau alveg að starfa safnast vatn, sölt og úrgangur fyrir í blóðinu. Það verður fólki að bana á 8 til 14 dögum ef það kemst ekki í blóðskilun. <H b="Gu 401" /></Mal></> })
   const [ham, setHam] = useState<Ham>('lif'), [efni, setEfni] = useState<EfniId>('vatn'), [spa, setSpa] = useState<number | null>(null), [syki, setSyki] = useState(false), [hl, setHl] = useState<Hluti | null>(null), [buid, setBuid] = useState<EfniId[]>([])
-  const [adh, setAdh] = useState(0.5), [til, setTil] = useState<number | null>(null), [sv, setSv] = useState<number | null>(null), [part, setPart] = useState('borkur')
+  const [drukkid, setDrukkid] = useState(2.1), [bilud, setBilud] = useState(false), [til, setTil] = useState<number | null>(null), [sv, setSv] = useState<number | null>(null), [part, setPart] = useState('borkur')
   const [ked, setKed] = useState<'lagur' | 'har' | null>(null), [k, setK] = useState(0), [sm, setSm] = useState(''), [vill, setVill] = useState(0)
-  NYRA.adh = ham === 'vatn' ? adh : 0.5; NYRA.syki = syki
+  NYRA.adh = ham === 'vatn' ? (bilud ? 0.5 : til !== null && sv !== null ? TILVIK[til].adh : vatnslikan(drukkid, false).adh) : 0.5; NYRA.syki = syki
   const E = SPA[efni], nyttEfni = (e: EfniId) => { setEfni(e); setSpa(null); setSyki(false); setHl(null) }
   const eBlad = (
     <><div className="valkostir i-rod">{(Object.keys(EFNI) as EfniId[]).map((e) => <button key={e} type="button" aria-pressed={e === efni} onClick={() => nyttEfni(e)}><i className="doppa" style={{ background: EFNI[e].litur }} />{EFNI[e].n}{buid.includes(e) ? ' ✓' : ''}</button>)}</div>
@@ -80,14 +81,24 @@ export default function Nyrun({ heim }: { heim: () => void }) {
           : <><p className={`domur ${spa === E.rett ? 'rett' : 'rangt'}`}>{spa === E.rett ? 'Rétt' : `Nei. Svarið er: ${SVOR[E.rett].toLowerCase()}`}</p><Mal>{E.t} <H b={E.b} r={E.r} /></Mal><p className="talning">{E.tala}</p>{efni === 'glukosi' && <div className="takkar"><button type="button" onClick={() => setSyki(true)}>Hvað ef blóðsykurinn er of hár?</button></div>}</>}
       {!hl && <div className="valkostir i-rod">{(Object.keys(HLUTAR) as Hluti[]).map((h) => <button key={h} type="button" onClick={() => setHl(h)}>{HLUTAR[h].n}</button>)}</div>}</>
   )
-  const T = til === null ? null : TILVIK[til]
+  const T = til === null ? null : TILVIK[til], V = vatnslikan(drukkid, bilud), yfir = !!T && sv !== null && !bilud
+  // Tilvikin stilla ADH beint. Annars ræður drykkjan, og í skemmdum nýrum skiptir ADH engu.
+  const styrkur = yfir ? styrkurUr(T.adh) : V.styrkur, magnNu = yfir ? UTSKILJA / styrkur : V.magn
+  const fyrir = bilud ? (V.halli < -0.1 ? 'Nýrun geta ekki sparað vatn' : V.halli > 0.1 ? 'Nýrun geta ekki losað umframvatn' : 'Þvagið er alltaf eins')
+    : V.halli < -0.05 ? 'Of lítið vatn: nýrun spara allt sem þau geta' : V.styrkur > 600 ? 'Nýrun halda í vatnið' : V.styrkur < 150 ? 'Nýrun losa umframvatnið' : 'Vatnið í jafnvægi'
+  const skyring = bilud ? <Mal>Í skemmdum nýrum streymir vökvinn of hratt um þá nýrunga sem eftir eru. Þeir ná hvorki að þykkja þvagið né þynna það, svo það verður álíka sterkt og blóðvökvinn hvað sem þú drekkur. Drekki fólk lítið þornar það og drekki það mikið safnast vatnið fyrir. <H b="Gu 406" r={['nyru_thetta', 'nyru_thynna']} /></Mal>
+    : V.halli < -0.05 ? <Mal>Þú missir um 0,9 l á dag með andardrætti, húð og hægðum. Nýrun þykkja þvagið mest fjórfalt miðað við blóðið en verða samt að losa um hálfan lítra til að koma úrganginum út. Það sem vantar upp á tekur líkaminn úr sjálfum sér og þorstinn vaknar. <H b="Gu 285, 347, 357" /></Mal>
+      : V.styrkur < 150 ? <Mal>ADH fellur og vatnsgöngin í safnpíplunni lokast. Þvagið getur orðið sex sinnum þynnra en blóðið, svo umframvatnið fer út án þess að söltin fylgi. <H b="Gu 339, 345, 346" /></Mal>
+        : <Mal>Sami úrgangur, um 600 mOsm á dag, fer út hvort sem þvagið er mikið eða lítið. ADH ræður hve mikið vatn fylgir honum, og því sést vatnsbúskapurinn á litnum. <H b="Gu 339, 347" r={['thvag_litur']} /></Mal>
   const vBlad = (
-    <><div className="valkostir i-rod">{TILVIK.map((x, i) => <button key={x.n} type="button" aria-pressed={i === til} onClick={() => { setTil(i); setSv(null); setAdh(0.5) }}>{x.n}</button>)}</div>
-      {!T ? <><h2>Hve mikið vatn viltu halda í?</h2><Mal>Bláu droparnir eru vatn á leið um safnpípluna. Þeir komast aðeins til baka í blóðið um vatnsgöng í frumunum. Hormónið ADH ræður hve mörg göng eru opin. <H b="Gu 339" /></Mal></>
-        : sv === null ? <><h2>{T.q}</h2><div className="valkostir">{T.o.map(([x], i) => <button key={x} type="button" onClick={() => { setSv(i); setAdh(T.adh) }}>{x}</button>)}</div></>
+    <>{!T ? <><h2>{fyrir}</h2>{skyring}</>
+        : sv === null ? <><h2>{T.q}</h2><div className="valkostir">{T.o.map(([x], i) => <button key={x} type="button" onClick={() => setSv(i)}>{x}</button>)}</div></>
           : <><p className={`domur ${sv === T.rett ? 'rett' : 'rangt'}`}>{sv === T.rett ? 'Rétt' : `Nei, það ${T.o[T.rett][0].toLowerCase()}`}</p><Mal>{T.t} <H b={T.b} /></Mal></>}
-      <div className="styrkur"><label>ADH í blóði<input type="range" min={0} max={1} step={0.01} value={adh} onChange={(e) => { setAdh(+e.target.value); if (sv === null) setTil(null) }} /></label></div>
-      <div className="maelar"><div><span>Þvag</span><b>{magn(adh)}</b></div><div><span>Litur</span><b>{adh > 0.7 ? 'dökkur' : adh < 0.3 ? 'nær glær' : 'gulur'}</b></div></div></>
+      <Sledi n="Drukkið á dag" min={0.3} max={6} step={0.1} v={drukkid} set={(v) => { setDrukkid(v); setTil(null); setSv(null) }} gildi={`${drukkid.toFixed(1).replace('.', ',')} l`} />
+      <div className="maelar"><div><span>Þvag</span><b>{magnNu.toFixed(1).replace('.', ',')} l á dag</b></div><div><span>Styrkur</span><b>{Math.round(styrkur / 10) * 10} mOsm/L</b></div>{!yfir && <div><span>Líkaminn</span><b>{Math.abs(V.halli) < 0.05 ? 'í jafnvægi' : `${V.halli < 0 ? 'tapar' : 'safnar'} ${Math.abs(V.halli).toFixed(1).replace('.', ',')} l á dag`}</b></div>}</div>
+      <div className="takkar"><button type="button" aria-pressed={bilud} onClick={() => { setBilud(!bilud); setTil(null); setSv(null) }}>{bilud ? 'Heil nýru' : 'Hvað ef nýrun eru illa farin?'}</button></div>
+      {!bilud && <div className="valkostir i-rod">{TILVIK.map((x, i) => <button key={x.n} type="button" aria-pressed={i === til} onClick={() => { setTil(i); setSv(null) }}>{x.n}</button>)}</div>}
+      <Mal className="smatt">Einfaldað líkan af 70 kg fullorðnum. Tapið utan nýrna er látið vera fast, 0,9 l á dag, og um 0,2 l myndast við bruna. Heil nýru ná styrknum frá 50 upp í 1200 mOsm/L. <H b="Gu 285, 345, 347" /></Mal></>
   )
   const K = ked ? KEDJA[ked] : null, S = K?.s[k], rett = !!S && sm === S.rett, bth = !K ? 0.8 : S && !rett ? (k ? K.s[k - 1].bth : ked === 'lagur' ? 0.3 : 1.25) : (S ?? K.s.at(-1)!).bth
   const mael = <div className="maelistikur"><div><span>Blóðþrýstingur{bth < 0.7 ? ', of lágur' : bth > 0.92 ? ', of hár' : ', eðlilegur'}</span><i className="bth"><u style={{ width: `${bth * 64}%`, background: bth < 0.7 || bth > 0.92 ? '#ffc45a' : '#7fe0b0' }} /></i></div></div>
@@ -113,7 +124,7 @@ export default function Nyrun({ heim }: { heim: () => void }) {
     <div className="takkar"><button type="button" aria-pressed={B.barn} onClick={() => nullaBl({ barn: !B.barn })}>{B.barn ? 'Aftur í fullorðna' : 'Hvað ef þetta er ungbarn?'}</button><button type="button" aria-pressed={B.veik} onClick={() => { B.barn = false; B.veik = !B.veik }}>{B.veik ? 'Styrkja hringvöðvana' : 'Hvað ef hringvöðvarnir eru veikir?'}</button></div></>
   const lyst = ['nyru', 'lifur', 'berkjur', 'nyrnahettur', 'heiladingull', 'hjarta', 'heili']
   return (
-    <Leiksvid titill="Nýrun" heim={heim} ham={ham} hamir={[['lif', 'Líffærið'], ['efni', 'Fylgdu efninu'], ['vatn', 'Stýrðu vatninu'], ['thryst', 'Blóðþrýstingur'], ['sneid', 'Nýrað í sneið'], ['bladra', 'Þvagblaðran'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); kyn.nulla() }} lykill={ham === 'lif' ? kyn.lykill : ham + (ham === 'efni' ? `${efni}${spa}${hl}` : ham === 'vatn' ? `${til}${sv}` : ham === 'thryst' ? `${ked}${k}${rett}` : ham === 'sneid' ? part : '')} blad={ham === 'lif' ? kyn.blad : ham === 'efni' ? eBlad : ham === 'vatn' ? vBlad : ham === 'thryst' ? kBlad : ham === 'sneid' ? sBlad : ham === 'bladra' ? blBlad : <Prof spurningar={SPURN} />}>
+    <Leiksvid titill="Nýrun" heim={heim} ham={ham} hamir={[['lif', 'Líffærið'], ['efni', 'Fylgdu efninu'], ['vatn', 'Stýrðu vatninu'], ['thryst', 'Blóðþrýstingur'], ['sneid', 'Nýrað í sneið'], ['bladra', 'Þvagblaðran'], ['prof', 'Prófa mig']]} onHam={(x) => { setHam(x); kyn.nulla() }} lykill={ham === 'lif' ? kyn.lykill : ham + (ham === 'efni' ? `${efni}${spa}${hl}` : ham === 'vatn' ? `${til}${sv}${bilud}${vatnslikan(drukkid, bilud).halli < -0.05}` : ham === 'thryst' ? `${ked}${k}${rett}` : ham === 'sneid' ? part : '')} blad={ham === 'lif' ? kyn.blad : ham === 'efni' ? eBlad : ham === 'vatn' ? vBlad : ham === 'thryst' ? kBlad : ham === 'sneid' ? sBlad : ham === 'bladra' ? blBlad : <Prof spurningar={SPURN} />}>
       {ham === 'lif' ? <Strigi key="k" horn={KYNH} hlidrun={0.1} ljomi={0.3} lysing="Nýrun, þvagleiðararnir og þvagblaðran á sínum stað í líkamanum"><Suspense fallback={null}><Bolur hlutar={KYN} valid={kyn.valid} onVelja={kyn.smella} sest={kyn.sest} /></Suspense></Strigi>
         : ham === 'thryst' ? <Strigi key="t" horn={KR} hlidrun={0.12} ljomi={0.35} lysing="Líffærin sem stýra blóðþrýstingi"><Suspense fallback={null}><Thrystisvid lyst={lyst} bida={!!S && !rett} hjalp={S && !rett && vill > 1 ? S.rett : undefined} onVelja={(n) => { if (S && !rett && NOFN[n]) { setSm(n); if (n !== S.rett) setVill(vill + 1) } }} straumar={rett ? S!.str ?? TOMT : TOMT} /></Suspense></Strigi>
         : ham === 'bladra' ? <Strigi key="b" horn={BLH} hlidrun={0.12} ljomi={0.35} lysing="Þvagblaðra í sneið með taugum og hringvöðvum"><Suspense fallback={null}><Bladra /></Suspense></Strigi>

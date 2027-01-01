@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useState, type ReactNode } from 'react'
 import { H } from '../components/Smatt'
 import { Mal } from '../components/Mal'
-import { Takkar } from '../lifur/efni'
+import { Sledi, Takkar } from '../lifur/efni'
+import { Fotur } from './Fotur'
 import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { useNafnaleikur } from '../svid/Nafnaleikur'
 import { Prof } from '../svid/Prof'
@@ -16,11 +17,15 @@ const HORN: Record<string, Horn> = {
 }
 const Strengur = ({ s, i, fara }: { s: string[]; i: number; fara: (n: number) => void }) => <ol className="leidarkort">{s.map((x, n) => <li key={x} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{x}</button></li>)}</ol>
 const VESSI = ['Háræðin', 'Sogæðaháræðin', 'Sogæðin', 'Eitillinn', 'Rásirnar', 'Aftur í blóðið'], LIFF = ['Beinmergur', 'Hóstarkirtill', 'Eitlar', 'Milta', 'Eitlingar']
-const BJ: Record<Orsok, { n: string; h: string; x: string; b: string; r?: string[] }> = {
+type Bjorsok = Orsok | 'protein'
+/** Sleðastaðan sem hver „Hvað ef“ setur: þrýstingur í háræðum (mmHg) og prótein í blóði (g/dl). */
+const FORSTILLT: Record<Bjorsok, [number, number]> = { engin: [17.3, 7.3], stifla: [17.3, 7.3], thrystingur: [38, 7.3], hreyfing: [36, 7.3], protein: [17.3, 2.2] }
+const BJ: Record<Bjorsok, { n: string; h: string; x: string; b: string; r?: string[] }> = {
   engin: { n: 'Eðlilegt', h: 'Af hverju bólgna fætur?', x: 'Hér er allt í jafnvægi. Sogæðarnar taka jafnmikinn vökva og síast út úr háræðunum. Síist meira út eða taki sogæðarnar minna verður vökvi eftir í vefnum og hann bólgnar. Það heitir bjúgur.', b: 'Gu 187, 189', r: ['woodcock12'] },
   stifla: { n: 'Hvað ef sogæð stíflast?', h: 'Hvað ef sogæð stíflast?', x: 'Próteinin sem leka úr blóðinu komast þá ekki burt. Þau safnast fyrir í vefnum og draga enn meira vatn til sín. Í hitabeltinu eru þráðormar í eitlum algeng ástæða.', b: 'Gu 297' },
   thrystingur: { n: 'Hvað ef þrýstingur hækkar?', h: 'Hvað ef þrýstingur í háræðum hækkar?', x: 'Þá þrýstist meira út en sogæðarnar ráða við. Þetta gerist í hjartabilun. Hjartað dælir ekki öllu blóðinu áfram, svo það safnast upp í bláæðunum og þrýstingurinn hækkar alla leið í háræðarnar.', b: 'Gu 188, 298' },
   hreyfing: { n: 'Hvað ef þú stendur kyrr?', h: 'Hvað ef þú stendur kyrr?', x: 'Vöðvar í fótleggjum dæla bæði bláæðablóði og vessa upp. Standirðu alveg kyrr stoppar dælan. Þrýstingurinn neðst í fótleggjunum fer í 90 mm Hg á um hálfri mínútu, vökvi lekur út og fæturnir bólgna.', b: 'Gu 173, 188' },
+  protein: { n: 'Hvað ef prótein vantar í blóðið?', h: 'Hvað ef prótein vantar í blóðið?', x: 'Próteinin í blóðinu, mest albúmín, halda vatninu í æðunum. Tapist þau með þvagi í nýrnasjúkdómi, eða myndi skemmd lifur of lítið af þeim, síast meira út. Fari þau niður fyrir um 2,5 g/dl verður bjúgur um allan líkamann.', b: 'Gu 184, 298' },
 }
 const MEIN: { h: string; x: string }[] = [
   { h: 'Hvert fer vessi brjóstsins?', x: 'Mestur hluti vessans (um 75%) frá efri og ytri hluta brjóstsins rennur út í holhandareitlana, en hluti frá innri brún fer að bringubeinseitlum.' },
@@ -39,7 +44,7 @@ const EITL: { n: string; h: string; x: string; lysa: string[]; nofn: string[]; h
   { n: 'Þarmarnir', h: 'Peyer-blettir og botnlangi', x: 'Peyer-blettir í smáþörmum og eitilvefur í botnlanga vakta þarmaslímhúðina. Sérstakar M-frumur sækja sýkla beint úr þarmaholinu handa eitilfrumunum.', lysa: ['botnlangi', 'dausgorn'], nofn: ['botnlangi', 'peyer'], horn: 'garnir' },
 ]
 export default function Sogaedar({ heim }: { heim: () => void }) {
-  const [ham, setHam] = useState<Ham>(() => (/^#\/?sogaedar\/liffaeri/.test(location.hash) ? 'liffaeri' : 'kort')), [i, setI] = useState(() => { const [, , u, n] = location.hash.split('/'); return u === 'liffaeri' ? Math.min(LIFF.length - 1, Number(n) || 0) : 0 }), [uti, setUti] = useState(true), [lokur, setLokur] = useState(true), [syk, setSyk] = useState(0), [ors, setOrs] = useState<Orsok>('engin'), [verk, setVerk] = useState<Miltaverk>('syklar'), [lota, setLota] = useState(0), [el, setEl] = useState(0), [valid, setValid] = useState<string | null>(null), [sv, setSv] = useState(false), [skil, setSkil] = useState(0)
+  const [ham, setHam] = useState<Ham>(() => (/^#\/?sogaedar\/liffaeri/.test(location.hash) ? 'liffaeri' : 'kort')), [i, setI] = useState(() => { const [, , u, n] = location.hash.split('/'); return u === 'liffaeri' ? Math.min(LIFF.length - 1, Number(n) || 0) : 0 }), [uti, setUti] = useState(true), [lokur, setLokur] = useState(true), [syk, setSyk] = useState(0), [ors, setOrs] = useState<Bjorsok>('engin'), [pc, setPc] = useState(17.3), [prot, setProt] = useState(7.3), [thumall, setThumall] = useState(0), [verk, setVerk] = useState<Miltaverk>('syklar'), [lota, setLota] = useState(0), [el, setEl] = useState(0), [valid, setValid] = useState<string | null>(null), [sv, setSv] = useState(false), [skil, setSkil] = useState(0)
   const leikur = useNafnaleikur(STADIR, { fjoldi: 12, lokatexti: 'Spurningar' }), daela = ham === 'vessi' && i === 2
   useEffect(() => { if (!daela) return; const id = setInterval(() => setSkil(DAELA.skil), 200); return () => clearInterval(id) }, [daela])
   const fara = (n: number) => { setI(n); setSyk(0); setLota(0); setUti(true); DAELA.skil = 0; DAELA.t = 9 }
@@ -61,8 +66,24 @@ export default function Sogaedar({ heim }: { heim: () => void }) {
     else if (i === 3) { const M = MV[verk]; horn = HORN.milta; lyk += verk; sena = <Milta hvad={verk} />; blad = <><T x={M.h} /><Mal>{M.x} <H b="Gu 175, 419; Ja 20, 21" /></Mal><div className="takkar">{(Object.keys(MV) as Miltaverk[]).map((k) => <button key={k} type="button" aria-pressed={k === verk} onClick={() => setVerk(k)}>{MV[k].n}</button>)}</div><Mal className="smatt">Miltað tengist ekki sogæðum heldur síar blóðið beint. <H b="Ja 20" /></Mal><Mal className="smatt">Hægt er að lifa án milta því lifrin og beinmergurinn taka við hluta af verkunum. Hættan á svæsnum sýkingum er samt meiri alla ævi, svo fólk er bólusett og tekur oft sýklalyf til varnar. <H b="410; Ja 559" /></Mal></> }
     else { const M = EITL[el]; horn = HORN[M.horn]; lyk += el; sena = <Kort lysa={M.lysa} nofn={M.nofn} straumur={false} />; blad = <><T x={M.h} /><Mal>{M.x} <H b="Ja 22" /></Mal><div className="takkar">{EITL.map((x, n) => <button key={x.n} type="button" aria-pressed={n === el} onClick={() => setEl(n)}>{x.n}</button>)}</div><Mal className="smatt">Slímhúðareitilvefur (MALT) hýsir samtals jafnmargar eitilfrumur og restin af líkamanum. <H b="Ja 22" /></Mal></> }
   } else if (ham === 'bjugur') {
-    const O = BJ[ors]; lyk += ors; sena = <Vefur orsok={ors} />
-    blad = <><h2>{O.h}</h2><Mal>{O.x} <H b={O.b} r={O.r} /></Mal><div className="takkar">{ors !== 'engin' && <button type="button" className="adal" onClick={() => setOrs('engin')}>Laga þetta</button>}{(Object.keys(BJ) as Orsok[]).filter((k) => k !== 'engin' && k !== ors).map((k) => <button key={k} type="button" className={ors === 'engin' && k === 'stifla' ? 'adal' : undefined} onClick={() => setOrs(k)}>{BJ[k].n}</button>)}</div></>
+    // Einfaldað líkan eftir Starling: síunin vex með þrýstingi í háræðum og minnkar með próteinum í blóði. Vefurinn þolir um 15 mmHg aukningu áður en bjúgur myndast, nema vessinn komist ekki burt.
+    const stif = ors === 'stifla', D = pc - 17.3 + 28 * (1 - prot / 7.3), E = Math.min(1, stif ? 0.45 + Math.max(0, D - 3) / 20 : Math.max(0, D - 15) / 15)
+    const O = BJ[ors], vid = ors !== 'engin' && ors !== 'stifla' && E === 0
+    lyk += `${ors}${E > 0}${D > 3}`; sena = <Vefur stig={{ b: E, thr: Math.min(1, Math.max(0, D) / 20), renn: stif ? 0.02 : 1, stif: stif ? 1 : 0 }} />
+    const saga = ors !== 'engin' ? <Mal>{O.x} <H b={O.b} r={O.r} /></Mal>
+      : D < 3 ? <Mal>{O.x} <H b={O.b} r={O.r} /></Mal>
+        : E === 0 ? <Mal>Meira síast út en vefurinn ver sig. Vessaflæðið margfaldast og skolar próteinum úr vefnum, svo minna vatn dregst út. Bólgan sést ekki fyrr en síunin hefur aukist um 12 til 17 mmHg. <H b="Gu 298, 299, 300" r={['vessi_oryggi', 'bjugur_millivefur']} /></Mal>
+          : <Mal>Varnirnar eru uppurnar og vökvinn safnast fyrir í vefnum. Hann er orðinn laus, svo þumall ýtir honum frá og skilur eftir holu í nokkrar sekúndur. <H b="Gu 299, 300" /></Mal>
+    const faera = (o: Bjorsok) => { setOrs(o); const [p, q] = FORSTILLT[o]; setPc(p); setProt(q) }
+    blad = <><h2>{stif ? 'Vessinn kemst ekki burt' : E > 0.5 ? 'Sogæðarnar hafa ekki undan' : E > 0 ? 'Ökklinn byrjar að bólgna' : D >= 3 ? 'Vessinn eykst og heldur í við' : 'Sogæðarnar hafa undan'}</h2>{saga}
+      <Fotur b={E} thrysta={thumall} />
+      <Sledi n="Þrýstingur í háræðum" min={10} max={45} step={0.5} v={pc} set={(v) => { setPc(v); if (!stif) setOrs('engin') }} gildi={`${Math.round(pc)} mmHg`} />
+      <Sledi n="Prótein í blóði" min={1.5} max={8} step={0.1} v={prot} set={(v) => { setProt(v); if (!stif) setOrs('engin') }} gildi={`${prot.toFixed(1).replace('.', ',')} g/dl`} />
+      <div className="maelar"><div><span>Síun umfram eðlilegt</span><b>{D < 0.5 ? 'engin' : `${Math.round(D)} mmHg`}</b></div><div><span>Vessaflæði</span><b>{stif ? 'stíflað' : D < 3 ? 'eðlilegt' : 'margfaldast'}</b></div></div>
+      <div className="takkar"><button type="button" className={E > 0 ? 'adal' : undefined} onClick={() => setThumall(thumall + 1)}>Þrýsta með þumli</button>{(ors !== 'engin' || Math.abs(pc - 17.3) > 0.6 || Math.abs(prot - 7.3) > 0.15) && <button type="button" onClick={() => faera('engin')}>Laga þetta</button>}</div>
+      <div className="takkar">{(Object.keys(BJ) as Bjorsok[]).filter((k) => k !== 'engin' && k !== ors).map((k) => <button key={k} type="button" onClick={() => faera(k)}>{BJ[k].n}</button>)}</div>
+      {vid && <Mal className="smatt">Færðu sleðann lengra til að sjá hvenær varnirnar bresta.</Mal>}
+      <Mal className="smatt">Einfaldað líkan. Eðlilegur meðalþrýstingur í háræðum er um 17 mmHg og próteinin, 7,3 g/dl, draga á móti með um 28 mmHg. Hér draga þau í beinu hlutfalli við magn sitt. <H b="Gu 184, 185" /></Mal></>
   } else if (ham === 'mein') {
     const M = MEIN[i]; horn = i === 4 ? HORN.dreift : HORN.brjost; sena = <Kort mein={i} lysa={['eitlar_holhond', 'eitlar_brjost']} straumur={false} />
     blad = <><p className="talning">{i + 1} / 5</p><h2>{M.h}</h2><Mal>{M.x} <H b="Gr 30, 140, 141" /></Mal><div className="takkar"><button type="button" className="adal" onClick={() => setI(i < 4 ? i + 1 : 0)}>{i < 4 ? 'Áfram' : 'Aftur frá byrjun'}</button>{i > 0 && i < 4 && <button type="button" onClick={() => setI(i - 1)}>Til baka</button>}</div>{(i === 2 || i === 3) && <div className="maelar"><div><span>Krabbamein í eitli</span><b>harður, fastur, ekki aumur</b></div><div><span>Sýking í eitli</span><b>mýkri, laus, aumur</b></div></div>}</>

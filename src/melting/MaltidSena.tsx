@@ -14,9 +14,9 @@ import { Merki } from '../svid/Merki'
 import { Nofn } from '../svid/Nofn'
 
 type P3 = [number, number, number]
-export type Matur = 'kolvetni' | 'protein' | 'fita' | 'samloka'
+export type Matur = 'kolvetni' | 'protein' | 'fita' | 'samloka' | 'mjolk'
 export type Stod = 'munnur' | 'velinda' | 'magi' | 'skeifa' | 'tharmar' | 'frasog' | 'ristill'
-export const EFNI = { kolvetni: '#ffc83d', protein: '#ff6f91', fita: '#cfe88a' }
+export const EFNI = { kolvetni: '#ffc83d', protein: '#ff6f91', fita: '#cfe88a', mjolk: '#f3efe2' }
 const L = LEIDIR as unknown as { port: Record<string, P3[]> }
 export const LEID: Record<Stod, { p: P3[]; d: number }> = {
   munnur: { p: [[0, 6.12, 1.15], [0, 6.12, 0.75], [0, 6.1, 0.45]], d: 6 },
@@ -38,7 +38,8 @@ const VESSI: P3[] = [[0.05, 0.1, 0.5], [0.05, 0.9, 0.1], [0.03, 1.9, -0.25], [0.
 const N = 84
 
 /** Fæðan ferðast um meltingarveginn. brot segir hve langt niðurbrotið er komið, 0 til 1. */
-export function Maltid({ matur, stod, ferd, brot, onKomid }: { matur: Matur; stod: Stod; ferd: boolean; brot: number; onKomid: () => void }) {
+/** gas: mjólkursykur sem komst óklofinn í ristilinn og bakteríurnar gerja. */
+export function Maltid({ matur, stod, ferd, brot, onKomid, gas = false }: { matur: Matur; stod: Stod; ferd: boolean; brot: number; onKomid: () => void; gas?: boolean }) {
   const cu = useMemo(() => Object.fromEntries(Object.entries(LEID).map(([k, l]) => [k, ferill(l.p)])) as Record<Stod, THREE.CatmullRomCurve3>, []), blod = useMemo(() => ferill(BLOD), []), vessi = useMemo(() => ferill(VESSI), [])
   const u = useRef(0), sid = useRef(''), buid = useRef(false), ref = useRef<THREE.InstancedMesh>(null), t = useRef(0), b = useRef(0)
   const controls = useThree((s) => s.controls) as CameraControls | null
@@ -66,9 +67,11 @@ export function Maltid({ matur, stod, ferd, brot, onKomid }: { matur: Matur; sto
           const y = Math.min(1, Math.max(0, u.current - slembi(i) * 0.3 * B * (stod === 'magi' ? 0.3 : 1))); c.getPointAt(y, w.o.position)
           const rr = Math.sqrt(Math.max(0, 1 - h * h)); w.o.position.x += Math.cos(a) * rr * bolus; w.o.position.y += h * bolus; w.o.position.z += Math.sin(a) * rr * bolus
         }
-        if (stod === 'ristill') s = i % 3 ? 0.03 : 0.05
+        // Gasbólur úr gerjuninni þenja ristilinn og stækka eftir því sem bakteríurnar vinna lengur.
+        if (stod === 'ristill' && gas) { const g = Math.min(1, u.current * 1.6); s = i % 2 ? 0.03 + 0.05 * g * slembi(i, 3) : 0.03; w.o.position.x += Math.cos(a * 1.7) * 0.09 * g; w.o.position.y += Math.sin(t.current * 2 + i) * 0.03 * g }
+        else if (stod === 'ristill') s = i % 3 ? 0.03 : 0.05
         w.o.rotation.set(a, i, 0); w.o.scale.setScalar(s); w.o.updateMatrix(); m.setMatrixAt(i, w.o.matrix)
-        m.setColorAt(i, w.c.set(stod === 'ristill' ? '#a5733e' : EFNI[tg]))
+        m.setColorAt(i, w.c.set(stod === 'ristill' ? (gas && i % 2 ? '#dff1ff' : '#a5733e') : EFNI[tg]))
       }
       m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true
     }
