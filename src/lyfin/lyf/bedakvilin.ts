@@ -5,7 +5,7 @@ const LYF = '#ff8f6a'
 
 export const bedakvilin: Lyfjagogn = {
   id: 'bedakvilin', n: 'Bedakvilín', efni: 'Bedakvilín', serheiti: ['Sirturo'], flokkur: 'syking', lina: 'Berklar sem eru ónæmir fyrir lyfjum', litur: LYF,
-  systur: [['Delamaníð', 'Sýklóserín', 'Pretómaníð'], 'RD 673', ['pretorev']],
+  systur: [['Delamaníð', 'Sýklóserín', 'Terisídón', 'Pretómaníð'], 'RD 673', ['terizcs', 'pretorev']],
   ferd: [
     { ...munnur('Töflur', 'Bedakvilín er gefið með öðrum berklalyfjum, aldrei eitt og sér.'), b: '462; RD 673' },
     hjarta(),

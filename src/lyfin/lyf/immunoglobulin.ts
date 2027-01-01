@@ -5,6 +5,7 @@ const LYF = '#b49cff', MILTA: [number, number, number] = [0.75, 2.3, 0.3], NYRU:
 
 export const immunoglobulin: Lyfjagogn = {
   id: 'immunoglobulin', n: 'Immúnóglóbúlín', efni: 'Immúnóglóbúlín (IgG úr blóðgjöfum)', heiti: 'Immúnóglóbúlín', flokkur: 'gigt', lina: 'Mótefnaskortur og sumir sjálfsofnæmissjúkdómar', litur: LYF,
+  systur: [['Mótefni gegn barnaveikieitri', 'Mótefni gegn slöngueitri'], '', ['datbarna', 'antivenom']],
   ferd: [
     { id: 'aed', n: 'Í æð', h: 'Mótefni úr þúsundum blóðgjafa', x: 'Lyfið er unnið úr blóðvökva þúsunda blóðgjafa. Yfir 90% þess er IgG, mótefnin sem eru mest í blóðinu. Það er gefið með dreypi í æð.', b: 'GG 1827; Ja 706', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(),
