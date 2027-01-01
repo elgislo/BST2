@@ -6,6 +6,7 @@ const LYF = '#ff9ad0'
 
 export const linezolid: Lyfjagogn = {
   id: 'linezolid', n: 'Linezólíð', efni: 'Linezólíð', flokkur: 'syking', lina: 'Ónæmar bakteríur', litur: LYF, form: { virkt: 'Linezólíð', ovirkt: 'Oxað niðurbrotsefni' },
+  systur: [['Tedísólíð'], '', ['tedizest']],
   ferd: [
     { ...munnur('Tafla eða í æð', 'Nær allt lyfið kemst í blóðið úr töflu, svo taflan gerir sama gagn og lyf í æð.', undefined), b: '462; GG 1537' },
     { id: 'tharmar', n: 'Þarmar', h: 'Nær 100% frásog', x: 'Matur breytir litlu. Hæsta þéttni næst eftir 1 til 2 tíma.', b: 'GG 1537', vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },

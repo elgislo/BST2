@@ -5,7 +5,7 @@ const LYF = '#7fe3c0'
 
 export const gentamicin: Lyfjagogn = {
   id: 'gentamicin', n: 'Gentamícín', efni: 'Gentamícín', serheiti: [], flokkur: 'syking', lina: 'Alvarlegar sýkingar', litur: LYF,
-  systur: [['Tóbramýcín', 'Amikasín', 'Streptómýcín', 'Kanamýcín', 'Netilmísín'], 'RD 191, 653, 667; GG 1297, 1505'],
+  systur: [['Tóbramýcín', 'Amikasín', 'Streptómýcín', 'Kanamýcín', 'Netilmísín', 'Plasómísín'], 'RD 191, 653, 667; GG 1297, 1505', ['plazocuti']],
   ferd: [
     { id: 'aed', n: 'Bláæð', h: 'Gefið í æð eða vöðva', x: 'Gentamícín er hlaðið og fer því nær ekkert gegnum þarmavegginn. Úr töflu kæmist minna en 1% í blóðið. Þess vegna er það gefið í æð eða vöðva.', b: 'GG 1509; RD 119', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     { ...hjarta(' Lyfið kemst illa inn í frumur, heila og augu og helst að mestu í vökvanum utan frumna.'), b: '367; GG 1510' },

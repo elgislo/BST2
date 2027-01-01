@@ -5,6 +5,7 @@ const LYF = '#9fe8d0'
 
 export const ceftazidim: Lyfjagogn = {
   id: 'ceftazidim', n: 'Ceftazidím og avíbaktam', efni: 'Ceftazidím og avíbaktam', flokkur: 'syking', lina: 'Bakteríur sem eru ónæmar fyrir flestum lyfjum', litur: LYF, heiti: 'Lyfin',
+  systur: [['Ceftólósan og tasóbaktam', 'Cefíderókól'], '', ['ceftolaspect', 'cefidapeks']],
   ferd: [
     { id: 'aed', n: 'Æð í handlegg', h: 'Gefið í æð', x: 'Lyfin tvö eru gefin saman í æð á sjúkrahúsi.', r: ['reprove'], vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(),

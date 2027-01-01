@@ -6,6 +6,7 @@ const LYF = '#5fdcb0', NIK = '#ffd24a', JON = '#7fb8ff', DOP = '#ff9ad0', HORN =
 
 export const vareniklin: Lyfjagogn = {
   id: 'vareniklin', n: 'Vareniklín', efni: 'Vareniklín', serheiti: ['Champix', 'Chantix'], flokkur: 'heili', lina: 'Að hætta að reykja', litur: LYF,
+  systur: [['Cýtisín'], '', ['cytisvar']],
   ferd: [
     munnur('Tafla sem er gleypt', 'Matur breytir engu um hve mikið af lyfinu kemst í blóðið.', ['varyfir']),
     { id: 'tharmar', n: 'Þarmar', h: 'Nær allt kemst í blóðið', x: 'Magnið í blóðinu er mest 3 til 4 klukkustundum eftir að taflan er tekin.', b: 'GG 1987', r: ['varyfir'], vegur: 'tharmar', fra: 'virkt', til: 'virkt', lif: SMA },
