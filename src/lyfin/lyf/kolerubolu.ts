@@ -11,7 +11,7 @@ export const kolerubolu: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'tharmar', n: 'Þarmarnir', p: [0.2, 1.9, 0.9], hl: 90, lif: ['dausgorn'], d: 9, m: '37% færri alvarleg tilfelli', an: { h: 'Kólera tæmir líkamann', x: 'Kólerueitrið lætur þarmana seyta miklu vatni og salti. Fólk getur þornað hættulega hratt.', b: 'RD 405' }, med: { h: 'Vernd í borginni', x: 'Í Dhaka í Bangladess fækkaði kóleru með alvarlegu vökvatapi um 37% þar sem bólusett var, og um 45% þegar líka var hvatt til handþvottar og hreins vatns.', r: ['kolbang'] } },
+    { id: 'tharmar', n: 'Þarmarnir', p: [0.2, 1.9, 0.9], hl: 90, lif: ['dausgorn'], d: 9, m: '37% færri alvarleg tilfelli', an: { h: 'Kólera tæmir líkamann', x: 'Kólerueitrið lætur þarmana seyta miklu vatni og salti. Fólk getur þornað hættulega hratt.', b: 'RD 405' }, med: { h: 'Vernd í borginni', x: 'Í Dhaka í Bangladess fækkaði kóleru með alvarlegu vökvatapi um 37% þar sem bólusett var, og um 45% þegar líka var hvatt til handþvottar og hreins vatns. Í yfirliti Cochrane yfir 5 rannsóknir á yfir 460.000 manns fækkuðu tveir skammtar kóleru um 37% fyrsta árið og um 80% á fimm árum.', r: ['kolbang', 'kolcoch'] } },
   ],
   auka: [
     { id: 'engar', n: 'Aukaverkanir', p: [0.2, 1.9, 0.9], tala: 'Engar alvarlegar', h: 'Þoldist vel', x: 'Engar alvarlegar aukaverkanir tengdust bóluefninu í rannsókninni.', r: ['kolbang'] },

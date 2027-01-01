@@ -11,10 +11,11 @@ export const bcg: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'lungu', n: 'Lungun', p: [0.35, 5.3, 0.6], hl: 90, lif: ['lungu'], d: 8, m: 'Vernd best hjá ungbörnum', an: { h: 'Berklar', x: 'Berklabakterían sýkir lungun. Hún getur líka borist í heilahimnur og dreifst um líkamann.', r: ['bcgmeta'] }, med: { h: 'Misgóð vernd', x: 'Í 18 rannsóknum fengu ungbörn um 59% færri lungnaberkla. Verndin var minni hjá eldra fólki og nær miðbaug.', r: ['bcgmeta'] } },
+    { id: 'lungu', n: 'Lungun', p: [0.5, 4.4, 0.6], hl: 90, lif: ['lungu'], d: 8, m: 'Vernd best hjá ungbörnum', an: { h: 'Berklar', x: 'Berklabakterían sýkir lungun. Hún getur líka borist í heilahimnur og dreifst um líkamann.', r: ['bcgmeta'] }, med: { h: 'Misgóð vernd', x: 'Í 18 rannsóknum fengu ungbörn um 59% færri lungnaberkla. Verndin var minni hjá eldra fólki og nær miðbaug.', r: ['bcgmeta'] } },
     { id: 'heili', n: 'Heilahimnurnar', p: [0.05, 7.4, 0.6], hl: 90, lif: ['heili'], m: 'Ver gegn berklum í heila', med: { h: 'Mest vernd gegn verstu myndinni', x: 'Hjá ungbörnum fækkaði berklum í heilahimnum og dreifðum berklum um 90%.', r: ['bcgmeta'] } },
   ],
   auka: [
+    { id: 'stad', n: 'Sár á stungustað', p: [1.05, 5.0, 0.5], tala: 'Algengt, gengur yfir', h: 'Bólga, ígerð eða bólginn eitill', x: 'Lifandi bakteríurnar valda bólgu þar sem stungið er. Verkur, roði og bólga eru algeng og kláði kom hjá um helmingi. Ígerð og bólgnir eitlar voru algengustu aukaverkanirnar. Flestar ígerðir og allir bólgnir eitlar gengu yfir á mánuði.', r: ['bcgbrace'] },
     { id: 'veikt', n: 'Sýking hjá ónæmisbældum', p: [0.25, 3.8, 0.6], alv: true, tala: 'Sjaldgæft', h: 'Lifandi bóluefni', x: 'Hjá fólki með veikt ónæmiskerfi getur lifandi bóluefni valdið dreifðri sýkingu.', b: 'Ja 730' },
   ],
   spurn: [
