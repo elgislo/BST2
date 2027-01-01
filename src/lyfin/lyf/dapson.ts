@@ -5,6 +5,7 @@ const LYF = '#e8c07a'
 
 export const dapson: Lyfjagogn = {
   id: 'dapson', n: 'Dapsón', efni: 'Dapsón', flokkur: 'syking', lina: 'Holdsveiki', litur: LYF,
+  systur: [['Klófasímín'], 'RD 675'],
   ferd: [
     { ...munnur('Töflur', 'Við holdsveiki er dapsón alltaf gefið með rífampisíni og klófasímíni.'), b: '462; GG 1567' },
     { id: 'tharmar', n: 'Þarmar', h: 'Allt fer inn', x: 'Lyfið frásogast að fullu úr þörmunum.', b: 'GG 1564', vegur: 'tharmar', fra: 'tafla', til: 'virkt', lif: SMA },
