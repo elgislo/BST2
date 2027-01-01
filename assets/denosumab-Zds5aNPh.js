@@ -1,0 +1,1 @@
+export{Beinid}from"./alendronat-DVQA_xB3.js";
