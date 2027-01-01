@@ -5,7 +5,7 @@ const LYF = '#a8d8f0'
 
 export const saltvatn: Lyfjagogn = {
   id: 'saltvatn', n: 'Saltvatn', efni: 'Natríumklóríð 0,9%', flokkur: 'hjarta', lina: 'Vökvatap', litur: LYF,
-  systur: [['Ringer-laktat (natríumlaktat)'], 'Go 567'],
+  systur: [['Ringer-laktat (natríumlaktat)', 'Vatn til inndælingar'], 'Go 567; Gu 292'],
   ferd: [
     { id: 'aed', n: 'Æð', h: 'Dreypi í æð', x: 'Í hverjum lítra eru 9 grömm af matarsalti. Vökvinn hefur sama styrk uppleystra efna og blóðið, um 300 mOsm/L.', b: 'Gu 291, 292', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     hjarta(),
