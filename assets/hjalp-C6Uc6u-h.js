@@ -1,0 +1,1 @@
+var e=e=>e.map(e=>[Math.random(),e]).sort((e,t)=>e[0]-t[0]).map(e=>e[1]),t=(e,t=150)=>{let n=e.match(/[^.?!]+[.?!]+(?=\s|$)\s*/g)??[e],r=n[0];for(let e of n.slice(1)){if((r+e).length>t)break;r+=e}return r.trim()},n=e=>/^\p{Lu}[\p{Lu}-]/u.test(e)?e:e[0].toLowerCase()+e.slice(1);export{e as n,t as r,n as t};
