@@ -11,7 +11,7 @@ export const hepa: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'lifur', n: 'Lifrin', p: [-0.6, 3, 0.7], hl: -80, lif: ['lifur'], d: 9, m: '25 tilfelli í 0', an: { h: 'Lifrarbólga A', x: 'Veiran sýkir lifrina og gengur oft í faröldrum.', r: ['hepaker'] }, med: { h: 'Einn skammtur verndaði', x: 'Í rannsókn á 1.037 börnum í faraldri fengu 25 lifrarbólgu A í lyfleysuhópnum en ekkert barn sem fékk bóluefnið, frá 50. degi.', r: ['hepaker'] } },
+    { id: 'lifur', n: 'Lifrin', p: [-0.6, 3, 0.7], hl: -80, lif: ['lifur'], d: 9, m: '25 tilfelli í 0', an: { h: 'Lifrarbólga A', x: 'Veiran sýkir lifrina og gengur oft í faröldrum.', r: ['hepaker'] }, med: { h: 'Einn skammtur verndaði', x: 'Í rannsókn á 1.037 börnum í faraldri fengu 25 lifrarbólgu A í lyfleysuhópnum en ekkert barn sem fékk bóluefnið, frá 50. degi. Í Argentínu var öllum börnum gefinn einn skammtur frá 2005. Áður olli lifrarbólga A um helmingi bráðrar lifrarbilunar hjá börnum, en frá lokum 2006 til 2008 kom ekkert slíkt tilfelli.', r: ['hepaker', 'hepaarg'] } },
   ],
   auka: [
     { id: 'stunga', n: 'Aukaverkanir', p: [0.85, -2.6, 0.5], tala: 'Engar alvarlegar', h: 'Þoldist vel', x: 'Bóluefnið þoldist vel og engar alvarlegar aukaverkanir sáust.', r: ['hepaker'] },

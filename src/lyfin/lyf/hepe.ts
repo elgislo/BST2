@@ -11,7 +11,7 @@ export const hepe: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'lifur', n: 'Lifrin', p: [-0.6, 3, 0.7], hl: -80, lif: ['lifur'], d: 9, m: '15 tilfelli í 0', an: { h: 'Þriðjungur hefur smitast', x: 'Um þriðjungur mannkyns hefur smitast af veirunni. Hún sýkir lifrina.', r: ['hepetri'] }, med: { h: 'Full vernd í ár', x: 'Í kínverskri rannsókn með yfir 97.000 fullorðnum fengu 15 lifrarbólgu E í lyfleysuhópnum en enginn sem fékk þrjá skammta af bóluefninu.', r: ['hepetri'] } },
+    { id: 'lifur', n: 'Lifrin', p: [-0.6, 3, 0.7], hl: -80, lif: ['lifur'], d: 9, m: '15 tilfelli í 0', an: { h: 'Þriðjungur hefur smitast', x: 'Um þriðjungur mannkyns hefur smitast af veirunni. Hún sýkir lifrina.', r: ['hepetri'] }, med: { h: 'Full vernd í ár', x: 'Í kínverskri rannsókn með yfir 97.000 fullorðnum fengu 15 lifrarbólgu E í lyfleysuhópnum en enginn sem fékk þrjá skammta af bóluefninu. Eftir 4,5 ár höfðu 7 bólusettir fengið lifrarbólgu E en 53 í samanburðarhópnum, og 87% bólusettra höfðu enn mótefni.', r: ['hepetri', 'hepelong'] } },
   ],
   auka: [
     { id: 'stunga', n: 'Vægar aukaverkanir', p: [0.85, -2.6, 0.5], tala: 'Kemur fyrir', h: 'Fáar og vægar', x: 'Aukaverkanir voru fáar og vægar. Engin alvarleg aukaverkun tengdist bóluefninu.', r: ['hepetri'] },

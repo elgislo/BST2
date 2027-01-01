@@ -11,7 +11,7 @@ export const rsvbolu: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'lungu', n: 'Lungun', p: [0.35, 5.3, 0.6], hl: 90, lif: ['lungu'], d: 9, m: '82% færri alvarleg tilfelli', an: { h: 'Sýking í neðri öndunarvegi', x: 'RS-veira veldur sýkingum í lungum, einkum hjá ungbörnum og eldra fólki.', r: ['rsvold', 'rsvmat'] }, med: { h: 'Vernd fyrir nýbura og eldra fólk', x: 'Bólusetning á meðgöngu fækkaði alvarlegum sýkingum hjá börnunum um 82% fyrstu 3 mánuðina. Hjá fólki 60 ára og eldra fækkaði lungnasýkingum um 83%.', r: ['rsvmat', 'rsvold'] } },
+    { id: 'lungu', n: 'Lungun', p: [0.5, 4.4, 0.6], hl: 90, lif: ['lungu'], d: 9, m: '82% færri alvarleg tilfelli', an: { h: 'Sýking í neðri öndunarvegi', x: 'RS-veira veldur sýkingum í lungum, einkum hjá ungbörnum og eldra fólki.', r: ['rsvold', 'rsvmat'] }, med: { h: 'Vernd fyrir nýbura og eldra fólk', x: 'Bólusetning á meðgöngu fækkaði alvarlegum sýkingum hjá börnunum um 82% fyrstu 3 mánuðina. Hjá fólki 60 ára og eldra fækkaði lungnasýkingum um 83%.', r: ['rsvmat', 'rsvold'] } },
   ],
   auka: [
     { id: 'stunga', n: 'Verkur og þreyta', p: [0.85, -2.6, 0.5], tala: 'Algengt', h: 'Skammvinnt', x: 'Bóluefnið olli oftar aukaverkunum en lyfleysa, en þær voru vægar og gengu yfir.', r: ['rsvold'] },

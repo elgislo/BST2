@@ -11,7 +11,7 @@ export const beinbruna: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'blod', n: 'Blóðið', p: [0.25, 3.8, 0.6], hl: 90, lif: ['hjarta'], d: 9, m: 'Um 80% færri tilfelli', an: { h: 'Veira úr moskítóbiti', x: 'Beinbrunasótt berst með moskítóflugum. WHO setti hana á lista yfir tíu helstu ógnir við heilsu árið 2019.', r: ['dengtak'] }, med: { h: 'Færri á sjúkrahús', x: 'Hjá 20.071 barni í Asíu og Rómönsku Ameríku fækkaði tilfellum um 81% og sjúkrahúsinnlögnum um 95%.', r: ['dengtak'] } },
+    { id: 'blod', n: 'Blóðið', p: [0.25, 3.8, 0.6], hl: 90, lif: ['hjarta'], d: 9, m: 'Um 80% færri tilfelli', an: { h: 'Veira úr moskítóbiti', x: 'Beinbrunasótt berst með moskítóflugum. WHO setti hana á lista yfir tíu helstu ógnir við heilsu árið 2019.', r: ['dengtak'] }, med: { h: 'Færri á sjúkrahús', x: 'Hjá 20.071 barni í Asíu og Rómönsku Ameríku fækkaði tilfellum um 81% og sjúkrahúsinnlögnum um 95%. Eftir 4,5 ár var verndin 61% gegn beinbrunasótt og 84% gegn innlögn. Hjá börnum sem höfðu aldrei smitast varði bóluefnið gegn gerðum 1 og 2 en ekki gerð 3.', r: ['dengtak', 'dengtak45'] } },
   ],
   auka: [
     { id: 'alv', n: 'Alvarleg atvik', p: [0.25, 3.8, 0.6], tala: 'Jafn oft og með lyfleysu', h: '3,1% á móti 3,8%', x: 'Alvarleg atvik voru jafn algeng í báðum hópum.', r: ['dengtak'] },
