@@ -1,0 +1,1 @@
+export{Taugamot}from"./quetiapin-yniWBc_k.js";
