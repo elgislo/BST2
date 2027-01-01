@@ -56,7 +56,7 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
   melting: [
     ['Magasýra og magasár', ['omeprazol', 'famotidin', 'misoprostol']],
     ['Brjóstsviði', ['gaviscon', 'famotidin', 'omeprazol', 'magnesium']],
-    ['Niðurgangur', ['loperamid', 'pepto']],
+    ['Niðurgangur', ['loperamid', 'pepto', 'sink']],
     ['Hægðatregða', ['makrogol', 'bisakodyl', 'magnesium', 'dokusat']],
     ['Ógleði', ['ondansetron', 'metoklopramid', 'aprepitant', 'syklisin']],
     ['Bólga í þörmum', ['sulfasalasin', 'mesalasin', 'azatioprin', 'adalimumab', 'infliximab', 'tofasitinib', 'natalizumab', 'ustekinumab']],
@@ -64,6 +64,8 @@ const HILLUR: Record<Flokkur, [string, string[]][]> = {
     ['Krampar í þörmum', ['skopolamin']],
     ['Gall og lifur', ['ursodeoxykolsyra']],
     ['Skortur á brisensímum', ['brisensim']],
+    ['Vítamínskortur', ['tiamin', 'riboflavin', 'nikotinamid', 'pyridoxin', 'b12', 'askorbinsyra', 'retinol', 'dvitamin', 'kvitamin']],
+    ['Steinefni', ['sink', 'fluor', 'jod', 'jarn', 'kalk', 'magnesium']],
   ],
   hormon: [
     ['Offita', ['orlistat', 'semaglutid', 'tirzepatid']],
