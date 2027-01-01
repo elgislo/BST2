@@ -1,1 +1,0 @@
-export{Beinid}from"./alendronat-But3At43.js";
