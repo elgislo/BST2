@@ -1,1 +1,0 @@
-export{Lengdin,Samanburdur}from"./heparin-CtoAtnK6.js";

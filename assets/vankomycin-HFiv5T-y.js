@@ -1,0 +1,1 @@
+export{Veggur}from"./amoxicillin-C8asWAln.js";
