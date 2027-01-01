@@ -27,7 +27,7 @@ export const sevofluran: Lyfjagogn = {
   auka: [
     { id: 'thrystingur', n: 'Lágur blóðþrýstingur', p: HJ, tala: 'Eykst með styrknum', h: 'Æðarnar víkka', x: 'Æðarnar víkka og hjartað dælir minna. Blóðþrýstingurinn fellur meira eftir því sem meira er gefið.', b: 'GG 546' },
     { id: 'ondun', n: 'Grunn öndun', p: LUNGU, tala: 'Eykst með styrknum', h: 'Minna loft í hverjum andardrætti', x: 'Fólk andar hraðar en grynnra. Það dugar ekki til og koltvísýringur hækkar í blóðinu.', b: 'GG 546' },
-    { id: 'orad', n: 'Óráð við vöknun', p: HOFUD, tala: 'Hjá börnum', h: 'Skammvinnt', x: 'Börn geta verið óróleg og rugluð þegar þau vakna. Orsökin er óljós og engin langtímaáhrif hafa verið skráð.', b: 'GG 546' },
+    { id: 'orad', n: 'Óráð við vöknun', p: HOFUD, tala: 'Hjá börnum', h: 'Skammvinnt', x: 'Börn geta verið óróleg og rugluð þegar þau vakna. Orsökin er óljós og engin langtímaáhrif hafa verið skráð. Í yfirliti yfir 158 rannsóknir á 14.045 börnum var óróinn sjaldnar eftir própófól, ketamín, ópíóíða eða alfa-2-örva en eftir sevóflúran eitt og sér.', b: 'GG 546', r: ['sevoea'] },
     { id: 'hiti', n: 'Malignant hyperthermia', p: VODVI, alv: true, tala: 'Mjög sjaldgæft, erfðir', h: 'Vöðvarnir herpast og hitinn rýkur upp', x: 'Hjá fólki með ákveðinn erfðagalla í kalsíumgöngum vöðvanna geta gufulyf kveikt á miklum vöðvasamdrætti. Hitinn og efnaskiptin rjúka upp. Þetta getur verið banvænt.', b: 'GG 542, 543; RD 55, 540' },
   ],
   spurn: [

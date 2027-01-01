@@ -16,7 +16,7 @@ export const edetat: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'bein', n: 'Beinin', p: [0.41, -0.6, 0.35], hl: 90, lif: [], d: 8, m: 'Skiptir kalki út fyrir blý', med: { h: 'Kló sem grípur málminn', x: 'Lyfið myndar hring utan um málm. Blý ýtir kalkinu úr hringnum og tekur sæti þess. Orðið chelat kemur úr grísku og merkir kló.', b: 'Go 1315' } },
+    { id: 'bein', n: 'Beinin', p: [0.41, -0.6, 0.35], hl: 90, lif: [], d: 8, m: 'Skiptir kalki út fyrir blý', med: { h: 'Kló sem grípur málminn', x: 'Lyfið myndar hring utan um málm. Blý ýtir kalkinu úr hringnum og tekur sæti þess. Orðið chelat kemur úr grísku og merkir kló. Í rannsókn á 37 fullorðnum með blýeitrun drógu bæði edetat og succimer úr einkennum og blýi í blóði. Edetat losaði meira blý úr vefjum út í þvagið.', b: 'Go 1315', r: ['edtadmsa'] } },
     { id: 'kalk', n: 'Kalkið', p: [0.25, 3.8, 0.6], hl: 90, lif: ['hjarta'], m: 'Tekur ekki kalk úr blóðinu', an: { h: 'Án kalks væri það hættulegt', x: 'EDTA án kalks, dínatríumedetat, getur dregið kalk úr blóðinu svo það verður lífshættulega lágt.', b: 'Go 1315' }, med: { h: 'Kalkið er þegar bundið', x: 'Kalkið sem fylgir lyfinu kemur í veg fyrir að það taki kalk líkamans.', b: 'Go 1315' } },
     { id: 'heili', n: 'Heilinn', p: [0.05, 7.4, 0.6], hl: 90, lif: ['heili'], m: 'Gefið með dímerkaprólí', an: { h: 'Blý getur færst til', x: 'Þegar lyfið hættir getur blý flust úr beinunum í mjúkvefi og heila.', b: 'Go 1315' }, med: { h: 'Dímerkapról fyrst', x: 'Í alvarlegri blýeitrun er dímerkapról gefið á undan svo minna blý flytjist í heilann.', b: 'Go 1251' } },
   ],

@@ -18,7 +18,7 @@ export const etoposid: Lyfjagogn = {
   ],
   ahrif: [
     { id: 'dna', n: 'DNA', p: [0.15, 2.2, 0.5], hl: 100, lif: [], m: 'DNA-strengir brotna', an: { h: 'DNA flækist við afritun', x: 'Ensímið tópóísómerasi II klippir DNA og límir það aftur saman.', b: 'GG 1715; RD 726' }, med: { h: 'Brotin límast ekki aftur', x: 'Lyfið sest á ensímið og DNA og hindrar að brotið sé límt aftur. Brotin safnast upp og fruman deyr.', b: 'GG 1715' } },
-    { id: 'eistu', n: 'Eistu', p: [0, -0.45, 0.6], hl: -90, lif: [], m: 'Hluti af læknandi meðferð', an: { h: 'Eistnakrabbamein', x: 'Lyfið er einkum notað við æxlum í eistum.', b: 'GG 1716' }, med: { h: 'Með bleómýcíni og cisplatíni', x: 'Saman geta þessi lyf læknað eistnakrabbamein sem hefur dreift sér.', b: 'GG 1716, 1717' } },
+    { id: 'eistu', n: 'Eistu', p: [0, -0.45, 0.6], hl: -90, lif: [], m: 'Hluti af læknandi meðferð', an: { h: 'Eistnakrabbamein', x: 'Lyfið er einkum notað við æxlum í eistum.', b: 'GG 1716' }, med: { h: 'Með bleómýcíni og cisplatíni', x: 'Saman geta þessi lyf læknað eistnakrabbamein sem hefur dreift sér. Í rannsókn á 261 karli kom etópósíð í stað vínblastíns. Hjá þeim sem höfðu mikið æxli urðu 77% laus við það en 61% áður, og færri fengu náladofa og vöðvaverki.', b: 'GG 1716, 1717', r: ['bepwill'] } },
     { id: 'lungu', n: 'Lungu', p: [-0.95, 3.9, 0.4], hl: -80, lif: ['lungu'], m: 'Smáfrumukrabbamein', an: { h: 'Smáfrumukrabbamein í lungum', x: 'Lyfið er notað við þessari tegund lungnakrabbameins.', b: 'GG 1716' }, med: { h: 'Með platínulyfjum', x: 'Lyfið er gefið með cisplatíni og ífosfamíði.', b: 'GG 1716' } },
   ],
   auka: [

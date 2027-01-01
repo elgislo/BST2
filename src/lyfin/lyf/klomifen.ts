@@ -20,7 +20,7 @@ export const klomifen: Lyfjagogn = {
   ],
   ahrif: [
     { id: 'heiladingull', n: 'Heiladingull', p: [0.05, 6.55, 0.2], hl: 80, lif: ['heiladingull'], d: 8, m: 'Meira FSH og LH', an: { h: 'Estrógen bremsar heiladingulinn', x: 'Estrógen úr eggjastokkunum segir heiladinglinum að losa minna af FSH og LH. Þetta er neikvæð afturvirkni.', b: 'RD 460' }, med: { h: 'Heilinn heldur að estrógen vanti', x: 'Lyfið lokar viðtökunum svo bremsan virkar ekki. Púlsar af LH og FSH verða stærri en jafn tíðir.', b: 'GG 1179; RD 460' } },
-    { id: 'eggjastokkar', n: 'Eggjastokkar', p: [0.41, -0.14, 0.2], hl: 70, lif: ['eggjastokkar'], m: 'Egglos', an: { h: 'Ekkert egg losnar', x: 'Sumar konur hafa ekki egglos, til dæmis við fjölblöðrueggjastokka.', b: 'GG 1178' }, med: { h: 'Eggbú vaxa', x: 'Meira FSH fær eggbú til að vaxa og egg losnar. Lyfið gagnast aðeins ef undirstúka, heiladingull og eggjastokkar starfa og líkaminn myndar estrógen.', b: 'GG 1178, 1179' } },
+    { id: 'eggjastokkar', n: 'Eggjastokkar', p: [0.41, -0.14, 0.2], hl: 70, lif: ['eggjastokkar'], m: 'Egglos', an: { h: 'Ekkert egg losnar', x: 'Sumar konur hafa ekki egglos, til dæmis við fjölblöðrueggjastokka.', b: 'GG 1178' }, med: { h: 'Eggbú vaxa', x: 'Meira FSH fær eggbú til að vaxa og egg losnar. Lyfið gagnast aðeins ef undirstúka, heiladingull og eggjastokkar starfa og líkaminn myndar estrógen. Hjá konum með fjölblöðrueggjastokka varð egglos í 48% tíðahringja með klómífeni og 62% með letrózóli. Lifandi barn fæddist hjá 19% og 27%.', b: 'GG 1178, 1179', r: ['klomlet'] } },
   ],
   auka: [
     { id: 'tvib', n: 'Fleirburar', p: [-0.1, -0.1, 0.25], tala: 'Oftar en annars', h: 'Fleiri egg losna', x: 'Stundum vaxa fleiri eggbú en eitt. Þá eykst líkur á tvíburum eða fleiri.', b: 'GG 1179' },

@@ -17,7 +17,7 @@ export const efedrin: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'hjarta', n: 'Hjartað', p: HJ, hl: 90, lif: ['hjarta'], d: 8, m: 'Blóðþrýstingur hækkar', an: { h: 'Þrýstingurinn fellur', x: 'Við mænudeyfingu getur blóðþrýstingur fallið.', b: 'GG 300' }, med: { h: 'Hjartað slær hraðar og kröftugar', x: 'Hjartað slær hraðar og dælir meira. Æðar þrengjast misjafnlega. Blóðþrýstingurinn hækkar því oftast.', b: 'GG 300' } },
+    { id: 'hjarta', n: 'Hjartað', p: HJ, hl: 90, lif: ['hjarta'], d: 8, m: 'Blóðþrýstingur hækkar', an: { h: 'Þrýstingurinn fellur', x: 'Við mænudeyfingu getur blóðþrýstingur fallið.', b: 'GG 300' }, med: { h: 'Hjartað slær hraðar og kröftugar', x: 'Hjartað slær hraðar og dælir meira. Æðar þrengjast misjafnlega. Blóðþrýstingurinn hækkar því oftast. Í 20 rannsóknum á mænudeyfingu í keisaraskurði var súrt blóð hjá barninu um fimm sinnum algengara eftir efedrín en eftir fenýlefrín. Hægur hjartsláttur móður var sjaldgæfari.', b: 'GG 300', r: ['efedfen'] } },
     { id: 'lungu', n: 'Lungun', p: [-0.95, 3.9, 0.4], hl: -80, lif: ['lungu'], m: 'Berkjur víkka', med: { h: 'Betaviðtakar', x: 'Áður var lyfið notað við astma. Sértækari lyf eins og salbútamól hafa tekið við.', b: 'GG 300' } },
     { id: 'nef', n: 'Nefið', p: [0.05, 6.4, 0.75], hl: 80, lif: [], m: 'Stíflað nef opnast', med: { h: 'Æðar í nefinu þrengjast', x: 'Efedrín er enn notað í nefdropa í stuttan tíma.', b: 'RD 209, 214' } },
   ],

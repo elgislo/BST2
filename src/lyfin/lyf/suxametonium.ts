@@ -17,7 +17,7 @@ export const suxametonium: Lyfjagogn = {
   ],
   ahrif: [
     { id: 'vodvar', n: 'Vöðvarnir', p: [0.85, -2.6, 0.5], hl: 90, lif: [], d: 8, m: 'Lömun eftir kippi', an: { h: 'Boðin koma í stuttum skömmtum', x: 'Asetýlkólín opnar nikótínviðtaka á vöðvanum í brot úr sekúndu og er svo brotið niður. Vöðvinn getur þá tekið við næstu boðum.', b: 'GG 188; RD 188' }, med: { h: 'Kveikt allan tímann', x: 'Lyfið opnar viðtakana eins og asetýlkólín en situr lengur. Himnan helst afskautuð og natríumgöngin festast í lokaðri stöðu. Vöðvinn svarar þá engum boðum. Neostigmín rýfur ekki þessa lömun, heldur getur gert hana verri.', b: 'RD 180, 186, 189' } },
-    { id: 'barki', n: 'Barkinn', p: [0.05, 5.55, 0.7], hl: -80, lif: [], m: 'Stutt og hratt', med: { h: 'Notað þegar hraði skiptir máli', x: 'Lyfið er enn notað í stuttar aðgerðir af því vöðvarnir ná sér svo fljótt.', b: 'RD 189, 190' } },
+    { id: 'barki', n: 'Barkinn', p: [0.05, 5.55, 0.7], hl: -80, lif: [], m: 'Stutt og hratt', med: { h: 'Notað þegar hraði skiptir máli', x: 'Lyfið er enn notað í stuttar aðgerðir af því vöðvarnir ná sér svo fljótt. Í yfirliti yfir 50 rannsóknir á 4.151 manni gaf það oftar mjög góðar aðstæður til að setja barkarennu en rókúróníum.', b: 'RD 189, 190', r: ['suxroc'] } },
   ],
   auka: [
     { id: 'lomun', n: 'Löng lömun', p: [-0.95, 3.9, 0.4], alv: true, tala: 'Um 1 af 3.500', h: 'Ensímið vantar', x: 'Sumir erfa ensím sem virkar illa. Þá getur lömunin varað í tvo tíma eða lengur og vél þarf að anda. Nýburar hafa líka stundum lítið af ensíminu.', b: 'RD 157, 190' },

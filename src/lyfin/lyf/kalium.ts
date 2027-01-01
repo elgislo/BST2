@@ -16,7 +16,7 @@ export const kalium: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'hjarta', n: 'Hjarta', p: HJ, hl: 90, lif: ['hjarta'], d: 9, m: 'Jafnari hjartsláttur', an: { h: 'Þvagræsilyf skola kalíum út', x: 'Lágt kalíum eykur hættu á hjartsláttartruflunum, sérstaklega með digoxíni eða amíódaróni.', b: 'RD 389, 391; GG 50' }, med: { h: 'Kalíum í blóði hækkar', x: 'Þá minnkar hættan á truflunum sem lágt kalíum veldur.', b: 'RD 389, 391' } },
+    { id: 'hjarta', n: 'Hjarta', p: HJ, hl: 90, lif: ['hjarta'], d: 9, m: 'Jafnari hjartsláttur', an: { h: 'Þvagræsilyf skola kalíum út', x: 'Lágt kalíum eykur hættu á hjartsláttartruflunum, sérstaklega með digoxíni eða amíódaróni. Hjá sjúklingum með brátt hjartadrep var dánartíðni lægst þegar kalíum í blóði var 3,5 til 4,5 mmól/l. Sleglatif og hjartastopp voru algengari undir 3,0 og yfir 5,0.', b: 'RD 389, 391; GG 50', r: ['kalami'] }, med: { h: 'Kalíum í blóði hækkar', x: 'Þá minnkar hættan á truflunum sem lágt kalíum veldur.', b: 'RD 389, 391' } },
     { id: 'vodvar', n: 'Vöðvar', p: [0.5, -2.3, 0.6], hl: 90, d: 8, m: 'Minni slappleiki', an: { h: 'Vöðvarnir slappast', x: 'Lágt kalíum veldur vöðvaslappleika og eykur hættu á krömpum.', b: 'Gu 925; GG 43' }, med: { h: 'Orsökin lagast', x: 'Slappleikinn stafar af skortinum sjálfum. Hann minnkar þegar kalíum í blóði hækkar.', b: 'Gu 925' } },
   ],
   auka: [

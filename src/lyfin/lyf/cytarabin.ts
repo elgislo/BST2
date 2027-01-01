@@ -18,7 +18,7 @@ export const cytarabin: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'dna', n: 'DNA', p: [0.15, 2.2, 0.5], hl: 100, lif: [], m: 'DNA-strengurinn lengist ekki', an: { h: 'Fruman smíðar DNA', x: 'Fyrir skiptingu raðar DNA-pólýmerasi byggingareiningum í nýjan streng. Ein þeirra heitir deoxýcýtidín.', b: 'GG 1698' }, med: { h: 'Fölsk byggingareining', x: 'Lyfið líkist deoxýcýtidíni. Fruman virkjar það og setur það í strenginn. Þá getur pólýmerasinn ekki haldið áfram. Ef brotið er ekki lagað deyr fruman.', b: 'GG 1698, 1699; RD 724' } },
+    { id: 'dna', n: 'DNA', p: [0.15, 2.2, 0.5], hl: 100, lif: [], m: 'DNA-strengurinn lengist ekki', an: { h: 'Fruman smíðar DNA', x: 'Fyrir skiptingu raðar DNA-pólýmerasi byggingareiningum í nýjan streng. Ein þeirra heitir deoxýcýtidín.', b: 'GG 1698' }, med: { h: 'Fölsk byggingareining', x: 'Lyfið líkist deoxýcýtidíni. Fruman virkjar það og setur það í strenginn. Þá getur pólýmerasinn ekki haldið áfram. Ef brotið er ekki lagað deyr fruman. Magn virka efnisins, ara-CTP, í frumunum er mjög misjafnt milli sjúklinga. Það ræðst af genum fyrir flutningsprótein og ensím sem virkja og brjóta niður lyfið, og tengist því hve vel meðferðin virkar.', b: 'GG 1698, 1699; RD 724', r: ['cytgen'] } },
     { id: 'mergur', n: 'Beinmergur', p: [0.85, -2.6, 0.5], hl: -90, lif: ['beinmergur'], m: 'Mikilvægasta lyfið við bráðu mergfrumuhvítblæði', an: { h: 'Bráðahvítblæði', x: 'Í bráðu mergfrumuhvítblæði fylla óþroskaðar frumur beinmerginn.', b: 'GG 1698' }, med: { h: 'Hreinsar merginn', x: 'Ekkert eitt lyf kemur fleirum í sjúkdómshlé. Hvítblæðisfrumur brjóta lyfið hægar niður en margar heilbrigðar frumur.', b: 'GG 1698, 1699' } },
   ],
   auka: [
