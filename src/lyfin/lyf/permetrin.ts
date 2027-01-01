@@ -6,6 +6,7 @@ const LYF = '#9fd86a'
 
 export const permetrin: Lyfjagogn = {
   id: 'permetrin', n: 'Permetrín', efni: 'Permetrín', heiti: 'Permetrín', flokkur: 'syking', lina: 'Kláðamaur og lús', litur: LYF, stadbundid: 'Lyfið verkar á húðinni', ekkiBlod: true,
+  systur: [['Bensýlbensóat', 'Malaþíon'], 'RD 363'],
   ferd: [
     { id: 'hud', n: 'Húð', h: 'Krem eða lausn á húð', x: 'Við kláðamaur er krem borið á húðina. Við lús er veikara krem eða lausn sett í hárið. Aðeins um 2% eða minna fara gegnum húðina í blóðið.', b: 'GG 1818; Go 1520', vegur: 'hud', merki: 'Húð', fra: 'virkt', til: 'virkt', lif: [] },
     { id: 'maur', n: 'Maurinn', h: 'Taugar skordýrsins lamast', x: 'Permetrín er smíðað eftir skordýraeitri úr krýsantemum. Það heldur natríumgöngum í taugum maursins eða lúsarinnar opnum, svo taugarnar senda boð í sífellu og lamast svo.', b: 'GG 1818; RD 568', vegur: 'hud', merki: 'Maurinn', fra: 'virkt', til: 'virkt', lif: [] },
