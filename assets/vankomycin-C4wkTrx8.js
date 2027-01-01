@@ -1,1 +1,0 @@
-export{Veggur}from"./amoxicillin-BVKSC_4j.js";
