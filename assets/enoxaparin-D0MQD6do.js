@@ -1,1 +1,0 @@
-export{Lengdin,Samanburdur}from"./heparin-CaR9m6Yk.js";
