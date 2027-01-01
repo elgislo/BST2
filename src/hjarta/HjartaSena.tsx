@@ -10,6 +10,7 @@ import { Ljomi, SKERPA } from './Ljomi'
 import { Klukkan, rauntimi } from '../svid/hradi'
 import { hreinsa, Merki } from '../svid/Merki'
 import { autt } from '../svid/Simi'
+import { Agnahjupur, type Straumur } from '../svid/Agnahjupur'
 import { HR } from '../svid/hradi'
 import { FRAMAN, NOFN, YFIRLIT, type Ham } from './gogn'
 
@@ -177,7 +178,7 @@ function Blod({ s }: { s: SenuStada }) {
 
 // Leiðslukerfið er teiknað eftir lýsingu bókarinnar; það er ekki í líkanasafninu.
 type V3 = [number, number, number]
-const BRAUTIR: { p: V3[]; t: [number, number]; r: number }[] = [
+export const BRAUTIR: { p: V3[]; t: [number, number]; r: number }[] = [
   { p: [[-0.36, 0.4, 0.0], [-0.24, 0.27, -0.08], [-0.17, 0.08, -0.12], [-0.15, -0.06, -0.09]], t: [0, 0.05], r: 0.007 },
   { p: [[-0.36, 0.4, 0.0], [-0.42, 0.2, 0.08], [-0.33, -0.02, 0.06], [-0.15, -0.06, -0.09]], t: [0, 0.055], r: 0.006 },
   { p: [[-0.36, 0.4, 0.0], [-0.2, 0.36, -0.2], [0.05, 0.3, -0.36], [0.2, 0.2, -0.4]], t: [0, 0.07], r: 0.006 },
@@ -252,11 +253,22 @@ function passa({ fra, a }: Sjonarhorn, heilt: boolean, w: number, h: number) {
   for (const p of PUNKTAR) { v.copy(p).sub(m); d = Math.max(d, v.dot(u) + Math.max(Math.abs(v.dot(y)) / tv, Math.abs(v.dot(x)) / th)) }
   return { m, u, d }
 }
+const q0 = new THREE.Vector3()
+/** Gatið og skurðurinn í hverjum ramma. */
+function opna(s: SenuStada, sjonarhorn: Sjonarhorn, dt: number) {
+    // Gatið opnast við staðinn og lokast áður en það færist annað.
+    const G = gatFyrir(s), R = GAT.uGatR, stadur0 = G && GAT.uGat.value.distanceToSquared(q0.set(...G[0])) < 1e-6
+    if (G && !stadur0 && R.value < 0.02) { GAT.uGat.value.set(...G[0]); GAT.uGatS.value.set(...sjonarhorn.fra).sub(q0.set(...sjonarhorn.a)).normalize() }
+    R.value += ((stadur0 ? G[1] : 0) - R.value) * (1 - Math.exp(-dt * (stadur0 ? 3.2 : 9))); if (!stadur0 && R.value < 0.02) R.value = 0
+    GAT.uInni.value = s.flug ? 1 : 0
+    const mark = s.opid && !s.flug && s.ham !== 'rafbod' ? 0.0 : 1.2
+    klippa.constant += (mark - klippa.constant) * (1 - Math.exp(-dt * 3.2))
+}
 function Stjorn({ s, sjonarhorn, flug, faersla, ny, hladid }: { ny: boolean; hladid: boolean; s: SenuStada; sjonarhorn: Sjonarhorn; flug: React.RefObject<number>; faersla: (i: number) => void }) {
   const cc = useRef<CameraControls>(null)
   const { camera, size } = useThree()
   const fyrst = useRef(true)
-  const p = useMemo(() => new THREE.Vector3(), []), m = useMemo(() => new THREE.Vector3(), []), upp = useMemo(() => new THREE.Vector3(0, 1, 0), []), q0 = useMemo(() => new THREE.Vector3(), [])
+  const p = useMemo(() => new THREE.Vector3(), []), m = useMemo(() => new THREE.Vector3(), []), upp = useMemo(() => new THREE.Vector3(0, 1, 0), [])
   const mjo = size.width < 760, heilt = sjonarhorn === FRAMAN || sjonarhorn === YFIRLIT
   const plass = useRef({ d: 1, h: 0 }), hlidrun = useRef(0), kula = useMemo(() => new THREE.Spherical(), [])
   useEffect(() => rauntimi(cc.current), [])
@@ -294,14 +306,8 @@ function Stjorn({ s, sjonarhorn, flug, faersla, ny, hladid }: { ny: boolean; hla
   useFrame((_, dt) => {
     tif(dt)
     if (ny) adlaga()
-    // Gatið opnast við staðinn og lokast áður en það færist annað.
-    const G = gatFyrir(s), R = GAT.uGatR, stadur0 = G && GAT.uGat.value.distanceToSquared(q0.set(...G[0])) < 1e-6
-    if (G && !stadur0 && R.value < 0.02) { GAT.uGat.value.set(...G[0]); GAT.uGatS.value.set(...sjonarhorn.fra).sub(q0.set(...sjonarhorn.a)).normalize() }
-    R.value += ((stadur0 ? G[1] : 0) - R.value) * (1 - Math.exp(-dt * (stadur0 ? 3.2 : 9))); if (!stadur0 && R.value < 0.02) R.value = 0
-    GAT.uInni.value = s.flug ? 1 : 0
+    opna(s, sjonarhorn, dt)
     if (ljos.current) { ljos.current.intensity = s.flug ? 0.55 : 0; ljos.current.position.copy(camera.position) }
-    const mark = s.opid && !s.flug && s.ham !== 'rafbod' ? 0.0 : 1.2
-    klippa.constant += (mark - klippa.constant) * (1 - Math.exp(-dt * 3.2))
     if (cc.current) cc.current.enabled = !s.flug
     const c = camera as THREE.PerspectiveCamera, sjon = s.flug ? 82 : 32
     if (Math.abs(c.fov - sjon) > 0.05) { c.fov += (sjon - c.fov) * (1 - Math.exp(-dt * 4)); c.updateProjectionMatrix() }
@@ -340,8 +346,29 @@ function Likan({ s, onVelja }: { s: SenuStada; onVelja?: (n: string) => void }) 
 }
 function Tilbuid({ lata }: { lata: () => void }) { useEffect(() => lata(), [lata]); return null }
 
+/** Fluginu er stýrt hér þegar sviðið á myndavélina. */
+function Flugvel({ flug, faersla }: { flug: React.RefObject<number>; faersla: (i: number) => void }) {
+  const camera = useThree((t) => t.camera) as THREE.PerspectiveCamera, V = useMemo(() => ({ p: camera.position.clone(), q: camera.quaternion.clone(), a: new THREE.Vector3(), b: new THREE.Vector3(), sidast: -1 }), [camera]), ljos = useRef<THREE.PointLight>(null)
+  useEffect(() => () => { camera.fov = 32; camera.updateProjectionMatrix() }, [camera])
+  useFrame((_, dt) => {
+    if (Math.abs(camera.fov - 82) > 0.05) { camera.fov += (82 - camera.fov) * (1 - Math.exp(-dt * 4)); camera.updateProjectionMatrix() }
+    if (!klukka.stopp) flug.current = (flug.current + dt * 17) % (N - 60)
+    stadur(leidir[0], flug.current, V.a); stadur(leidir[0], flug.current + 26, V.b)
+    V.p.lerp(V.a, 1 - Math.exp(-dt * 5)); camera.position.copy(V.p); camera.up.set(0, 1, 0); camera.lookAt(V.b)
+    V.q.slerp(camera.quaternion, 1 - Math.exp(-dt * 3)); camera.quaternion.copy(V.q); ljos.current?.position.copy(V.p)
+    const r = Math.round(flug.current / 4); if (r !== V.sidast) { V.sidast = r; faersla(flug.current) }
+  })
+  return <pointLight ref={ljos} distance={2.4} decay={1.1} color="#fff0e2" intensity={0.55} />
+}
+/** Hjartað sjálft án striga og myndavélar, fyrir símaútgáfuna. */
+export function Hjartamynd({ s, horn, onVelja, flug, faersla }: { s: SenuStada; horn: Sjonarhorn; onVelja?: (n: string) => void; flug: React.RefObject<number>; faersla: (i: number) => void }) {
+  useFrame((_, dt) => { tif(dt); opna(s, horn, dt) })
+  return <><Likan s={s} onVelja={onVelja} /><Blod s={s} />{!s.flug && s.ham !== 'rafbod' && !s.hofn && s.ham !== 'prof' && <Nofn s={s} onVelja={onVelja} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} />{s.flug && <Flugvel flug={flug} faersla={faersla} />}</>
+}
+
+const ENGIR: Straumur[] = []
 export default function HjartaSena({ ny = false, s, sjonarhorn, onVelja, flug, faersla, tilbuid }: { /** Nýja símaútlitið, sjá svid/Simi.tsx. */ ny?: boolean; s: SenuStada; sjonarhorn: Sjonarhorn; onVelja?: (n: string) => void; flug: React.RefObject<number>; faersla: (i: number) => void; tilbuid: () => void }) {
-  const [hladid, setHladid] = useState(false), lata = useCallback(() => { setHladid(true); tilbuid() }, [tilbuid])
+  const [hladid, setHladid] = useState(false), likan = useRef<THREE.Group>(null), lata = useCallback(() => { setHladid(true); tilbuid() }, [tilbuid])
   return (
     <Canvas dpr={SKERPA} camera={{ fov: 32, near: 0.01, far: 40, position: [1.6, 0.6, 4.4] }} gl={{ antialias: false, toneMapping: THREE.ACESFilmicToneMapping }}>
       <Klukkan />
@@ -349,7 +376,8 @@ export default function HjartaSena({ ny = false, s, sjonarhorn, onVelja, flug, f
       <directionalLight position={[2.5, 4, 5]} intensity={1.9} color="#fff1e6" />
       <directionalLight position={[-5, 1, -3]} intensity={1.5} color="#8fa6ff" />
       <directionalLight position={[3, -4, -2]} intensity={0.8} color="#ff6a5c" />
-      <Suspense fallback={null}><Likan s={s} onVelja={onVelja} /><Blod s={s} />{!s.flug && (s.ham === 'flaedi' || s.ham === 'hringur' || s.ham === 'hlutar') && <Nofn s={s} onVelja={onVelja} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} /><Tilbuid lata={lata} /></Suspense>
+      <Suspense fallback={null}><group ref={likan}><Likan s={s} onVelja={onVelja} /><Blod s={s} /></group>{!s.flug && (s.ham === 'flaedi' || s.ham === 'hringur' || s.ham === 'hlutar') && <Nofn s={s} onVelja={onVelja} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} /><Tilbuid lata={lata} /></Suspense>
+      {!s.flug && <Agnahjupur rot={likan} sena="hjarta" lykill={`${s.ham}|${s.valid ?? ''}`} stor={0} straumar={ENGIR} svif={0.8} fjarlaegd={6.9} />}
       <Stjorn ny={ny} hladid={hladid} s={s} sjonarhorn={sjonarhorn} flug={flug} faersla={faersla} />
       <Ljomi styrkur={s.ham === 'rafbod' ? 0.7 : 0.22} throskuldur={1} />
     </Canvas>

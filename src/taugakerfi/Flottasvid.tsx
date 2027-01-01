@@ -14,7 +14,7 @@ import { BOD_T, BREKKA, FERD_T, halli, nyr, skref, vandi, type Leikur, type Lif,
 /** Allt sem breytist í leiknum. Senan, takkarnir og stikan lesa þetta í hverjum ramma án þess að React teikni aftur. */
 export interface Flotti { s: Leikur; fasi: 'byrjun' | 'spil' | 'lok'; /** Sekúndur síðan stigið hófst. */ t: number; /** Tími síðan sýningin á öllu kerfinu hófst, eða -1. */ flass: number; L: Likamsastand; vandi: Orsok | null; /** Skjástaða líffæranna og mænunnar, fyrir taugina frá fingrinum. */ skjar: Partial<Record<Lif | 'maena', [number, number]>> }
 export const nyrFlotti = (): Flotti => ({ s: nyr(), fasi: 'byrjun', t: 0, flass: -1, L: hvild(TOM()), vandi: null, skjar: {} })
-const MJO = innerWidth < 760, ROLEGT = matchMedia('(prefers-reduced-motion: reduce)').matches
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches), ROLEGT = matchMedia('(prefers-reduced-motion: reduce)').matches
 const kl = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x)), nalg = (a: number, b: number, dt: number, T: number) => a + (b - a) * (1 - Math.exp(-dt / T))
 
 // ---- Umhverfi

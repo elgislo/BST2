@@ -8,7 +8,7 @@ import { glerefni, mjuk, slembi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
 
 type P3 = [number, number, number]
-const MJO = innerWidth < 760, cl = THREE.MathUtils.clamp
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches), cl = THREE.MathUtils.clamp
 /** Hermun á þvagblöðru. v er rúmmál í ml, k samdráttur blöðruveggjar, i og e opnun innri og ytri hringvöðva. Fyllingin er mjög hröð svo bíða megi eftir henni. */
 export const BL = { v: 90, k: 0, i: 0, e: 0, fl: 0, halda: true, barn: false, veik: false, hosti: 0, laeti: false, bunur: 0 }
 export const nullaBl = (u: Partial<typeof BL> = {}) => Object.assign(BL, { v: 90, k: 0, i: 0, e: 0, fl: 0, halda: true, barn: false, veik: false, hosti: 0, laeti: false, bunur: 0 }, u)

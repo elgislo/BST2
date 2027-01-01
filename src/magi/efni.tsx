@@ -6,7 +6,7 @@ import { useNet } from '../sjukdomar/Senur'
 import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 import { BUKUR, HVILD, innan, innri, Kantur, pipa, Plata, Skel, TOPPUR, VEGGUR, type Skelval, type Stada } from './form'
 
-export const MJO = innerWidth < 760
+export const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 export const LITIR = { hala: '#d98a7c', lang: '#c4504a', hring: '#a83440', ska: '#cf6a48', und: '#eec4ae', slim: '#e08a80', syra: '#e6ff4a', slimlag: '#a8e0e8', pepsin: '#b48cff', gastrin: '#ffb03a', hista: '#ff6fae', ach: '#6fc8ff', mauk: '#c99a4e' }
 export const GERD: Record<'hala' | 'lang' | 'hring' | 'ska' | 'und' | 'slim' | 'skurdur', Vefjagerd> = {
   hala: { a: '#d98a7c', b: '#a84c48', tid: 1.4, hryf: 0.02, gljai: 0.8 },

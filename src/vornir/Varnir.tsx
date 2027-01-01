@@ -93,6 +93,7 @@ function MinniBlad() {
     <Mal className="smatt">Einfaldað líkan. Lögun ferlanna fylgir mynd bókarinnar.</Mal></>
 }
 
+export { FLOKKAR, KYN, LEIDIR, Minnisrit, stokka, type Skref }
 export default function Varnir({ heim }: { heim: () => void }) {
   const [ham, setHam] = useState<Ham>('heild'), [leid, setLeid] = useState<Leid>('hud'), [k, setK] = useState(0)
   const [kl, setKl] = useState(() => ({ vaki: 3, rod: stokka([0, 1, 2, 3, 4, 5, 6, 7, 8]), stig: 'leita' as KlonStig, rangt: null as number | null, fundin: 0 }))

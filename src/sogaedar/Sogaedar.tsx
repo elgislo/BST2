@@ -11,35 +11,35 @@ import { Kort, STADIR } from './Kort'
 import { DAELA, dael, Eitill, Hurdin, Milta, Skolinn, Sogaed, Vefur, type Miltaverk, type Orsok } from './Vefur'
 
 type Ham = 'vessi' | 'liffaeri' | 'bjugur' | 'mein' | 'kort' | 'prof'
-const HORN: Record<string, Horn> = {
+export const HORN: Record<string, Horn> = {
   vefur: { fra: [1.8, 0.8, 17], a: [0.9, -0.5, 0] }, hurd: { fra: [1.9, 0.9, 13.4], a: [0.9, -0.35, 0] }, dael: { fra: [1.6, 0.4, 15.6], a: [0.6, -0.55, 0] }, eitill: { fra: [1, 0.4, 13.4], a: [0.5, -0.35, 0] },
   bolur: { fra: [1.2, 2.6, 17], a: [0.2, 1.7, 0] }, allur: { fra: [1.4, 1.2, 28], a: [0.3, -1.3, 0] }, mot: { fra: [0.6, 5, 5.6], a: [0.05, 4.65, 0.1] }, haus: { fra: [2.6, 6.1, 5.2], a: [0.1, 5.75, 0.2] }, garnir: { fra: [0.9, 1.4, 7.4], a: [0.1, 0.55, 0.3] }, mergur: { fra: [1.2, 2.4, 15], a: [0.1, 1.6, 0] }, milta: { fra: [1.4, 0.7, 13], a: [0.7, -0.2, 0] }, brjost: { fra: [2.6, 4.2, 6.6], a: [0.85, 3.85, 0.4] }, dreift: { fra: [1.8, 3.4, 11.5], a: [0.1, 2.95, 0] },
 }
 const Strengur = ({ s, i, fara }: { s: string[]; i: number; fara: (n: number) => void }) => <ol className="leidarkort">{s.map((x, n) => <li key={x} className={n < i ? 'rautt' : 'skipti'}><button type="button" aria-pressed={n === i} onClick={() => fara(n)}>{x}</button></li>)}</ol>
 const VESSI = ['Háræðin', 'Sogæðaháræðin', 'Sogæðin', 'Eitillinn', 'Rásirnar', 'Aftur í blóðið'], LIFF = ['Beinmergur', 'Hóstarkirtill', 'Eitlar', 'Milta', 'Eitlingar']
-type Bjorsok = Orsok | 'protein'
+export type Bjorsok = Orsok | 'protein'
 /** Sleðastaðan sem hver „Hvað ef“ setur: þrýstingur í háræðum (mmHg) og prótein í blóði (g/dl). */
-const FORSTILLT: Record<Bjorsok, [number, number]> = { engin: [17.3, 7.3], stifla: [17.3, 7.3], thrystingur: [38, 7.3], hreyfing: [36, 7.3], protein: [17.3, 2.2] }
-const BJ: Record<Bjorsok, { n: string; h: string; x: string; b: string; r?: string[] }> = {
+export const FORSTILLT: Record<Bjorsok, [number, number]> = { engin: [17.3, 7.3], stifla: [17.3, 7.3], thrystingur: [38, 7.3], hreyfing: [36, 7.3], protein: [17.3, 2.2] }
+export const BJ: Record<Bjorsok, { n: string; h: string; x: string; b: string; r?: string[] }> = {
   engin: { n: 'Eðlilegt', h: 'Af hverju bólgna fætur?', x: 'Hér er allt í jafnvægi. Sogæðarnar taka jafnmikinn vökva og síast út úr háræðunum. Síist meira út eða taki sogæðarnar minna verður vökvi eftir í vefnum og hann bólgnar. Það heitir bjúgur.', b: 'Gu 187, 189', r: ['woodcock12'] },
   stifla: { n: 'Hvað ef sogæð stíflast?', h: 'Hvað ef sogæð stíflast?', x: 'Próteinin sem leka úr blóðinu komast þá ekki burt. Þau safnast fyrir í vefnum og draga enn meira vatn til sín. Í hitabeltinu eru þráðormar í eitlum algeng ástæða.', b: 'Gu 297' },
   thrystingur: { n: 'Hvað ef þrýstingur hækkar?', h: 'Hvað ef þrýstingur í háræðum hækkar?', x: 'Þá þrýstist meira út en sogæðarnar ráða við. Þetta gerist í hjartabilun. Hjartað dælir ekki öllu blóðinu áfram, svo það safnast upp í bláæðunum og þrýstingurinn hækkar alla leið í háræðarnar.', b: 'Gu 188, 298' },
   hreyfing: { n: 'Hvað ef þú stendur kyrr?', h: 'Hvað ef þú stendur kyrr?', x: 'Vöðvar í fótleggjum dæla bæði bláæðablóði og vessa upp. Standirðu alveg kyrr stoppar dælan. Þrýstingurinn neðst í fótleggjunum fer í 90 mm Hg á um hálfri mínútu, vökvi lekur út og fæturnir bólgna.', b: 'Gu 173, 188' },
   protein: { n: 'Hvað ef prótein vantar í blóðið?', h: 'Hvað ef prótein vantar í blóðið?', x: 'Próteinin í blóðinu, mest albúmín, halda vatninu í æðunum. Tapist þau með þvagi í nýrnasjúkdómi, eða myndi skemmd lifur of lítið af þeim, síast meira út. Fari þau niður fyrir um 2,5 g/dl verður bjúgur um allan líkamann.', b: 'Gu 184, 298' },
 }
-const MEIN: { h: string; x: string }[] = [
+export const MEIN: { h: string; x: string }[] = [
   { h: 'Hvert fer vessi brjóstsins?', x: 'Mestur hluti vessans (um 75%) frá efri og ytri hluta brjóstsins rennur út í holhandareitlana, en hluti frá innri brún fer að bringubeinseitlum.' },
   { h: 'Æxlið verður til', x: 'Brjóstakrabbamein myndast í kirtilfrumum og mjólkurgöngum, oft ofarlega og utarlega þar sem stutt er í sogæðar holhandarinnar.' },
   { h: 'Fyrsti eitillinn', x: 'Krabbameinsfrumur berast með vessanum inn í fyrsta eitilinn. Af því að eitlar sía hægt festast frumurnar þar auðveldlega og vaxa í meinvörp.' },
   { h: 'Eitil fyrir eitil', x: 'Frumurnar geta haldið áfram gegnum næstu eitlahópa í holhönd og við viðbein. Slík dreifing um sogæðar er lykilatriði við stigsmat sjúkdómsins.' },
   { h: 'Fjarmeinvörp', x: 'Þegar sjúkdómurinn dreifist lengra með blóði og vessa leita meinvörp brjóstakrabbameins helst í lungu, lifur og bein.' },
 ]
-const MV: Record<Miltaverk, { n: string; h: string; x: string }> = {
+export const MV: Record<Miltaverk, { n: string; h: string; x: string }> = {
   syklar: { n: 'Sýklar', h: 'Hvíta kvikan verst', x: 'Í hvítu kvikunni umkringja T- og B-frumur smáar slagæðlinga. Stórætur og angafrumur fanga sýkla úr blóðinu og kveikja á ónæmissvari.' },
   korn: { n: 'Gömul blóðkorn', h: 'Rauða kvikan hreinsar', x: 'Rauð blóðkorn treðast um örþröngar glufur (um 3 µm) í rauðu kvikunni. Gamlir og viðkvæmir veggir gefa sig og stórætur endurvinna blóðrauðann.' },
   flogur: { n: 'Blóðflögur og forði', h: 'Rauða kvikan geymir', x: 'Rauða kvikan og bláæðastokkar miltans geyma einnig þéttan forða af blóðkornum og blóðflögum sem má kreista út í blóðrásina við álag.' },
 }
-const EITL: { n: string; h: string; x: string; lysa: string[]; nofn: string[]; horn: string }[] = [
+export const EITL: { n: string; h: string; x: string; lysa: string[]; nofn: string[]; horn: string }[] = [
   { n: 'Kokið', h: 'Hringur af hálskirtlum', x: 'Hálskirtlar mynda varnarhring um kokið (kokeitill, gómeitlar og tungueitlar) og grípa sýkla sem berast inn með lofti og fæðu.', lysa: ['halskirtlar'], nofn: ['halskirtlar'], horn: 'haus' },
   { n: 'Þarmarnir', h: 'Peyer-blettir og botnlangi', x: 'Peyer-blettir í smáþörmum og eitilvefur í botnlanga vakta þarmaslímhúðina. Sérstakar M-frumur sækja sýkla beint úr þarmaholinu handa eitilfrumunum.', lysa: ['botnlangi', 'dausgorn'], nofn: ['botnlangi', 'peyer'], horn: 'garnir' },
 ]

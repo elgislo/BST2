@@ -46,6 +46,8 @@ const STADIR: { id: Stadur; n: string; p: P3; hlid: number; h: string; x: string
   { id: 'vbraut', n: 'Vinstri sjónbraut', p: [0.226, 6.908, 0], hlid: -70, h: 'Hægri helmingurinn hverfur', x: 'Hér eru saman komnir þræðir úr báðum augum sem horfa til hægri. Þess vegna missa bæði augun sama helming.', b: 'Gu 627' },
   { id: 'borkur', n: 'Sjónbörkur', p: [0, 6.95, -0.88], hlid: 95, h: 'Engin meðvituð sjón', x: 'Augun eru heil en ekkert sést. Sumir snúa samt augunum að hreyfingu án þess að vita af því, líklega um eldri leið í miðheilanum.', b: 'Gu 627' },
 ]
+/** Á síma er bilið á milli nafnanna aukið svo þau leggist ekki hvert á annað. */
+const MJOP: Partial<Record<Stadur, P3>> = { htaug: [-0.25, 6.752, 0.5], vtaug: [0.25, 6.752, 0.5], hbraut: [-0.28, 6.908, -0.13], vbraut: [0.28, 6.908, -0.13] }
 const LINUR = STADIR.map((s) => s.id)
 function Senan({ c, giska, onVelja, synaRett }: { c: Stadur | null; giska: boolean; onVelja: (s: Stadur) => void; synaRett: boolean }) {
   const g = useNet('sjonbraut'), h = useNet('heili'), B = useMemo(brautir, []), gler = useMemo(() => glerefni('#ff9a90', 0.085), []), syna = giska && !synaRett ? null : c, ax = useRef<THREE.Group>(null), hr = useRef<THREE.Mesh>(null), D = useMemo(() => { h.heiladingull.computeBoundingBox(); return h.heiladingull.boundingBox!.getCenter(new THREE.Vector3()) }, [h])
@@ -61,7 +63,7 @@ function Senan({ c, giska, onVelja, synaRett }: { c: Stadur | null; giska: boole
     {B.map((b, i) => (['taug', 'braut', 'geislun'] as const).map((bit, j) => { const l = litur(b, j), lif = l !== DAUD; return <Aed key={`${i}${bit}`} geo={b.bitar[bit]} litur={l} dokk={lif ? undefined : '#241f26'} ljos={l} puls={lif ? 1.1 : 0} hradi={0.55} /> }))}
     <group position={D}><group ref={ax}><group position={[-D.x, -D.y, -D.z]}><Hluti geo={h.heiladingull} gerd={{ a: '#ff9ab0', b: '#b04a68', tid: 6, hryf: 0.01 }} litur={syna === 'vixl' ? '#ff5a6a' : '#e8a0b0'} birta={syna === 'vixl' ? 1 : 0.7} /></group></group></group>
     {val && <mesh ref={hr} position={val.p} rotation={[val.id === 'borkur' ? 0 : 0.2, 0, 0]}><torusGeometry args={[val.id === 'borkur' ? 0.12 : val.id === 'vixl' ? 0.08 : 0.042, 0.005, 12, 48]} /><meshStandardMaterial color="#ff3a4a" emissive="#ff2a3a" emissiveIntensity={1.4} /></mesh>}
-    {STADIR.map((s) => (!MJO || !val || s.id === val.id) && <Merki key={s.id} position={s.p} hlid={s.hlid} texti={s.n} flokkur={`lina${syna === s.id ? ' valinn' : ''}`} onSmell={() => onVelja(s.id)} />)}
+    {STADIR.map((s) => (!MJO || !val || s.id === val.id) && <Merki key={s.id} position={MJO ? MJOP[s.id] ?? s.p : s.p} hlid={s.hlid} texti={s.n} flokkur={`lina${syna === s.id ? ' valinn' : ''}`} onSmell={() => onVelja(s.id)} />)}
   </group>
 }
 /** Sjónsvið hvors auga eins og manneskjan sjálf sér það. Vinstra augað er vinstra megin. */
@@ -92,3 +94,6 @@ export default function Sjonbrautin({ ramma }: { ramma: Rammi }) {
     </Suspense></Strigi>
   </Leiksvid>
 }
+
+/* Senurnar eru líka notaðar í símaútgáfunni, src/simi. */
+export { BLA, GUL, K as BRAUTARKVARDI, naer as brautarstopp, O as BRAUTARMIDJA, Senan as Brautin, type Stadur, STADIR, Svidin }

@@ -90,3 +90,6 @@ export default function Litirnir({ ramma }: { ramma: Rammi }) {
     </Strigi>
   </Leiksvid>
 }
+
+/* Senurnar eru líka notaðar í símaútgáfunni, src/simi. */
+export { Berjamor, BL, Frumur as Keilur, KEILUR, YO, HORN as LITAHORN, litarheiti, Ljosagnir, NB, svar as keilusvar }

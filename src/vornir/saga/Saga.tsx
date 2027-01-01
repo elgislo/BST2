@@ -9,7 +9,8 @@ import { autt, LAUST, useNytt } from '../../svid/Simi'
 import { Klukkan, rauntimi } from '../../svid/hradi'
 import { Aftur, dagur, Drap, Leit, Mergur, Minni, Eftirlystur, Orvar, Plasma, rit, Skipun, Skolinn, STADIR, T, Taktur, Verkin, type Verk } from './Stodvar'
 import { Ljos, Penni } from './penni'
-import { Ferd, Umhverfi } from './Ferd'
+import { Ferd, skotalok, Umhverfi } from './Ferd'
+import { Bio } from '../../simi/Bio'
 import { BLEK, LJOS } from './form'
 import './saga.css'
 
@@ -142,11 +143,22 @@ export default function Saga({ heim, flipar }: { heim: () => void; flipar?: { ti
   const simarod = leid && <nav className="skrefalisti s-rod" aria-label="Fletta sögunni">
     <button type="button" aria-label={b || i ? 'Til baka' : 'Velja aðra leið'} onClick={() => (b ? sida(b - 1) : i ? setI(i - 1) : fara(null))}>‹</button>
     <button type="button" className={`s-afram ${leitar ? '' : 'adal'} ${gerir || (!enn && sidast) ? 'langt' : ''}`} onClick={() => (enn ? sida(b + 1) : gerir ? gera() : naesta())}>{gerir ? s.hn : leitar ? 'Sleppa' : !enn && sidast ? TILLAGA[LEIDIR[leid].naest] : 'Áfram'}</button></nav>
-  return <div className="saga"><Leiksvid simablad={simablad} {...(flipar ?? { titill: 'Kórónan', ham: 'saga', hamir: [['saga', '']], onHam: () => {} })} heim={heim} lykill={`${leid}${k}${seinna}${v}`} blad={blad}
-    nidri={ny ? simarod : leid && <nav className="skrefalina" aria-label="Skref"><button type="button" className="velja" onClick={() => fara(null)}>Velja leið</button>{rod.map((n, j) => <button key={n} type="button" aria-pressed={j === i} aria-label={SKREF[n].t} title={SKREF[n].t} onClick={() => setI(j)}>{j + 1}</button>)}</nav>}>
-    <Canvas flat dpr={[1, 2]} camera={{ fov: 32, near: 0.1, far: 200, position: [0, -9.2, 88] }} role="img" aria-label={`${s.t}. ${s.x}`}>
+  const mynd = <Canvas flat dpr={[1, 2]} camera={{ fov: 32, near: 0.1, far: 200, position: [0, -9.2, 88] }} role="img" aria-label={`${s.t}. ${s.x}`}>
       <Klukkan /><Taktur /><color attach="background" args={['#100a18']} /><Ljos /><Penni blek={BLEK} ljos={LJOS} />
       <Suspense fallback={null}>{stodvar.map((x, i) => <Stod key={i} n={i + 1} k={k}>{x}</Stod>)}</Suspense>
       <Stod n={0} k={k}><Orvar /></Stod>{film && k > 0 && <Umhverfi key={k} k={k} />}{film ? <Ferd /> : <Vel k={k} />}
-    </Canvas></Leiksvid></div>
+    </Canvas>
+  if (ny) {
+    const val = (l: Leid, x?: string, adal = true) => ({ t: x ? LEIDIR[l].n : TILLAGA[l], x, adal, f: () => fara(l) })
+    return <div className="saga"><Bio titill="Sagan af kórónunni" lykill={`${leid}${k}${gert}${umf}`} i={i} heiti={rod.map((n) => (an && n === 5 ? AN : SKREF[n]).t)} b={b} setB={sida} fara={setI} aftur={() => setUmf(umf + 1)}
+      atridi={leid && { heiti: (seinna ? s.t2 : s.t) ?? '', textar: k === 7 ? VK.map((x) => ({ x: <Mal><b>{VERK[x][0]}.</b> {VERK[x][1]}</Mal>, lengd: VERK[x][1].length + 45 })) : [...texti.map((x) => ({ x: <Mal>{x}</Mal>, lengd: x.length })), ...(k === 10 ? [{ x: <Samanburdur />, lengd: 130 }] : [])],
+        buid: () => (gert || (k === 7 && v !== 'klasa') ? T.a : T.t) >= skotalok(k, gert || (k === 7 && v !== 'klasa'), an), gera: s.hn && !gert ? [s.hn, gera] : undefined, snerta: k === 3 && !gert ? (rangt === null ? 'Ýttu á frumu í myndinni' : 'Þessi passar ekki. Prófaðu aðra.') : undefined,
+        meira: <>{k === 7 ? VK.map((x) => <Mal key={x}><b>{VERK[x][0]}.</b> {VERK[x][1]} <H b={VERK[x][2]} /></Mal>) : <><Mal>{s.x} <H b={s.b} /></Mal>{seinna && <Mal>{s.x2} <H b={s.b2!} /></Mal>}</>}</> }}
+      forsida={{ t: 'Hverri viltu fylgja?', x: <Mal>B- og T-frumur finna einn ákveðinn sýkil, stúta honum og muna eftir honum.</Mal>, val: [val('b', 'Afkomendur hennar búa til mótefnin'), val('t', 'Sumar hjálpa, aðrar drepa sýktar frumur'), val('allt', 'Öll sagan')], aukaheiti: 'Hvað ef …', auka: [val('aftur', 'Minnið tekur við', false), val('an', 'Svarið fer varla af stað', false)] }}
+      lok={leid ? [val(LEIDIR[leid].naest), { t: 'Horfa aftur', f: () => { fara(leid); setUmf(umf + 1) } }, { t: 'Velja aðra leið', f: () => fara(null) }, { t: 'Aftur í Ónæmiskerfið', f: () => { location.hash = '/varnir' } }] : []}
+      ut={[...(leid ? [['Velja aðra leið', () => fara(null)] as [string, () => void]] : []), ['Ónæmiskerfið', () => { location.hash = '/varnir'; flipar?.onHam('heild') }], ['Forsíðan', heim]]}>{mynd}</Bio></div>
+  }
+  return <div className="saga"><Leiksvid simablad={simablad} {...(flipar ?? { titill: 'Kórónan', ham: 'saga', hamir: [['saga', '']], onHam: () => {} })} heim={heim} lykill={`${leid}${k}${seinna}${v}`} blad={blad}
+    nidri={ny ? simarod : leid && <nav className="skrefalina" aria-label="Skref"><button type="button" className="velja" onClick={() => fara(null)}>Velja leið</button>{rod.map((n, j) => <button key={n} type="button" aria-pressed={j === i} aria-label={SKREF[n].t} title={SKREF[n].t} onClick={() => setI(j)}>{j + 1}</button>)}</nav>}>
+{mynd}</Leiksvid></div>
 }

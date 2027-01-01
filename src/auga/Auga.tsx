@@ -7,7 +7,7 @@ import { glerefni, slembi } from '../svid/Leiksvid'
 import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 import { AUGA, brarP, festing, hlaupP, hornhimnaP, hvitaP, linsaP, litaP, MM, skel, Snid } from './form'
 
-export const MJO = innerWidth < 760
+export const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 export const GERD = {
   hvita: { a: '#cfc3b6', b: '#a8907e', tid: 3, hryf: 0.006, gljai: 0.7, tvihlida: true }, aeda: { a: '#8a3a2c', b: '#4a1a16', tid: 9, hryf: 0.02, tvihlida: true }, sjona: { a: '#e88a5a', b: '#c4603c', tid: 3, hryf: 0.008, gljai: 0.6, tvihlida: true },
   brar: { a: '#a8564a', b: '#5e2c2a', tid: 8, hryf: 0.02, gljai: 0.6, tvihlida: true }, lita: { a: '#5f93b8', b: '#2c5274', tid: 9, hryf: 0.03, gljai: 0.4, tvihlida: true }, taug: { a: '#f0dcae', b: '#c8a468', tid: 5, hryf: 0.012, gljai: 0.4, tvihlida: true },

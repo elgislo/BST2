@@ -17,10 +17,10 @@ import { FASAR, FLAEDI, FRAMAN, LEID, NOFN, PROFHLUTAR, RAFBOD, YFIRLIT, type Ha
 import { leidir, N } from './blod'
 
 const HAMIR: [Ham, string][] = [['hlutar', 'Líffærið'], ['flaedi', 'Blóðflæði'], ['rafbod', 'Rafboð'], ['hringur', 'Hjartahringur'], ['prof', 'Prófa mig']]
-const LITIR: Record<Fasi, string> = { slokun: '#c9b3c0', gattir: '#ffc45a', hvolf: '#ff5a55' }
+export const LITIR: Record<Fasi, string> = { slokun: '#c9b3c0', gattir: '#ffc45a', hvolf: '#ff5a55' }
 
 /** Rafritið er teiknað eftir sömu klukku og hjartað slær eftir. */
-function Rit({ skrubba }: { skrubba: boolean }) {
+export function Rit({ skrubba }: { skrubba: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const c = ref.current!, x = c.getContext('2d')!
@@ -66,7 +66,7 @@ function Rit({ skrubba }: { skrubba: boolean }) {
 }
 
 /** Hljóðin tvö koma af lokunum: lúbb (AV-lokur) og dúbb (hálfmánalokur). Búin til í vafranum. */
-function useHljod(a: boolean) {
+export function useHljod(a: boolean) {
   useEffect(() => {
     if (!a) return
     const ac = new AudioContext()

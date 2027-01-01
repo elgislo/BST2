@@ -88,6 +88,7 @@ export const STODKAFLAR: { hopur: string; k: Kaflaheiti[] }[] = [
   ] },
 ]
 export const ALLIR_KAFLAR = [...KAFLAR, ...STODKAFLAR].flatMap((h) => h.k)
+export const naestiKafli = () => { const s = location.hash.replace(/^#\/?/, '').split('/')[0], i = ALLIR_KAFLAR.findIndex((k) => k.slod === s); return i < 0 ? undefined : ALLIR_KAFLAR[i + 1] }
 /** Kafli hvers svæðis á stoðkerfislíkamanum. */
 export const SLOD_SVAEDIS: Record<string, string> = {
   v_hofud: 'stod-vodvar', v_brjost: 'stod-vodvar', v_kvidur: 'stod-vodvar', v_bak: 'stod-vodvar', v_rass: 'stod-vodvar', v_laeri: 'stod-vodvar', v_kalfi: 'stod-vodvar',

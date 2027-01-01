@@ -14,14 +14,14 @@ import { AFANGAR, Ferdalag } from './Ferdalag'
 import Haraed, { type HaraedSyn } from './Haraed'
 
 type Ham = 'heild' | 'ferd' | 'aedar' | 'haraed' | 'prof'
-const HEILL: Horn = { fra: [0, 0.6, 32.5], a: [0, -0.7, 0] }, BYRJUN: Horn = { fra: [1.6, 4.3, 7.5], a: [0.42, 3.5, 0.4] }
-const HH: Horn = { fra: [-2.5, 2.2, 21], a: [0, 0.2, 0] }
-const HARAED: [HaraedSyn, string, string, string, string[]?][] = [
+export const HEILL: Horn = { fra: [0, 0.6, 32.5], a: [0, -0.7, 0] }, BYRJUN: Horn = { fra: [1.6, 4.3, 7.5], a: [0.42, 3.5, 0.4] }
+export const HH: Horn = { fra: [-2.5, 2.2, 21], a: [0, 0.2, 0] }
+export const HARAED: [HaraedSyn, string, string, string, string[]?][] = [
   ['loft', 'Súrefni og koltvísýringur', 'Háræðar eru aðeins 4 til 9 míkrómetrar að þvermáli, svo rauð blóðkorn þurfa að treðast í gegn í einfaldri röð. Veggurinn er örþunnur og súrefni og koltvísýringur eru fituleysanleg og smjúga beint gegnum frumuhimnurnar, hvert í sína áttina eftir styrkfallandanum.', 'Gu 177, 179, 180'],
   ['vokvi', 'Vökvinn síast út og fer í sogæðarnar', 'Blóðþrýstingurinn ýtir vökva út um glufur á milli frumna í veggnum. Það gerist eftir allri háræðinni en mest fremst, því þar er þrýstingurinn hæstur. Próteinin í blóðinu hægja á vökvanum en draga hann yfirleitt ekki aftur inn. Sogæðarnar skila honum í blóðið. Geri þær það ekki safnast hann fyrir í vefnum og hann bólgnar.', 'Gu 177, 184, 187', ['woodcock12', 'michel04']],
   ['allt', 'Allt í einu', 'Blóðið er aðeins eina til þrjár sekúndur í háræðinni, en á þeim tíma skiptir það um lofttegundir og missir dálítinn vökva. Vökvinn fer í sogháræðar ásamt þeim próteinum sem sluppu út, og heitir þar vessi.', 'Gu 158, 187', ['woodcock12', 'michel04']],
 ]
-const GERDIR: { id: Gerd; n: string; t: string; x: string; b: string; mm: string; horn: Horn }[] = [
+export const GERDIR: { id: Gerd; n: string; t: string; x: string; b: string; mm: string; horn: Horn }[] = [
   { id: 'slag', n: 'Slagæð', t: 'Slagæð', x: 'Flytur blóð frá hjartanu undir háum þrýstingi. Sterkur og teygjanlegur veggurinn þenst út við hvert slag og jafnar flæðið á milli slaga. Þessi þrýstibylgja er púlsinn, en viðnám og teygjanleiki deyfa hana þar til hún hverfur í háræðunum.', b: 'Gu 157, 167, 170; Gr 27', mm: 'um 120/80 mm Hg', horn: { fra: [-9.6, 2.6, 12.5], a: [-11, -0.75, 0] } },
   { id: 'lingur', n: 'Slagæðlingur', t: 'Slagæðlingur', x: 'Þetta er kraninn í kerfinu. Þykkir sléttir vöðvar í veggnum geta þrengt æðina eða víkkað hana margfalt. Örlítil breyting á þvermáli ræður gríðarlegu um viðnámið, og hér fellur þrýstingurinn mest áður en blóðið nær háræðunum.', b: 'Gu 157, 163, 164', mm: 'fellur í um 35 mm Hg', horn: { fra: [-3.6, 2.2, 10], a: [-4.4, -0.6, 0] } },
   { id: 'har', n: 'Háræð', t: 'Háræð', x: 'Veggurinn er aðeins eitt lag af æðaþelsfrumum á þunnri grunnhimnu, um hálfur míkrómetri á þykkt. Háræðarnar eru svo margar að samanlagður þverskurður þeirra er gífurlegur. Þess vegna hægir blóðið á sér niður í brot úr millimetra á sekúndu og gefur tíma fyrir efnaskiptin.', b: 'Gu 158, 177', mm: '35 til 10 mm Hg', horn: { fra: [0.8, 1, 11.5], a: [0, -0.7, 0] } },
@@ -29,17 +29,17 @@ const GERDIR: { id: Gerd; n: string; t: string; x: string; b: string; mm: string
   { id: 'blaa', n: 'Bláæð', t: 'Bláæð', x: 'Holrýmið er vítt, vöðvalagið þunnt og útlagið þykkast. Yfir sextíu prósent alls blóðs eru í bláæðum hverju sinni og þær virka sem forðabúr. Þrýstingurinn er lágur, svo lokur í veggnum hindra að blóðið renni til baka.', b: 'Gu 157, 173, 175; Gr 27', mm: 'nálægt 0 við hjartað', horn: { fra: [10.4, 2.4, 14], a: [10.6, -0.6, 0] } },
 ]
 const NONA: number[] = []
-const lesaMerkt = (): string[] => { try { return JSON.parse(localStorage.getItem('ferdir') ?? '[]') } catch { return [] } }
+export const lesaMerkt = (): string[] => { try { return JSON.parse(localStorage.getItem('ferdir') ?? '[]') } catch { return [] } }
 
 const aSlagaed = LEIDIR.slag.fotv[Math.round(LEIDIR.slag.fotv.length * 0.55)] as [number, number, number], aBlaaed = LEIDIR.blaa.foth[Math.round(LEIDIR.blaa.foth.length * 0.2)] as [number, number, number], ihendi = LEIDIR.blaa.handv[0] as [number, number, number]
-const KYN: Hluti[] = [
+export const KYN: Hluti[] = [
   { id: 'hjarta', n: 'Hjartað', la: 'Cor', x: 'Dælan sem heldur blóðinu á hreyfingu. Það fer allan hringinn á um það bil mínútu í hvíld en allt að sex sinnum á mínútu í mikilli áreynslu, því þá þurfa vöðvarnir meira súrefni.', b: 'Gu 4', p: [0.35, 3.75, 0.5], hl: 130 },
   { id: 'slag', n: 'Slagæðar', la: 'Arteriae', x: 'Flytja blóðið frá hjartanu út í vefina. Þrýstingurinn er hár og blóðið fer hratt, svo veggurinn er sterkur.', b: 'Gu 157', p: aSlagaed, hl: 120 },
   { id: 'har', n: 'Háræðar', la: 'Vasa capillaria', x: 'Örþunnar æðar sem tengja slagæðar og bláæðar, svo smáar að þær sjást ekki hér. Aðeins í þeim komast súrefni og næring út til frumnanna og úrgangur inn í blóðið. Nær engin fruma er lengra en 50 míkrómetra frá háræð.', b: 'Gu 5, 157', p: ihendi, hl: 100 },
   { id: 'blaa', n: 'Bláæðar', la: 'Venae', x: 'Flytja blóðið aftur til hjartans undir lágum þrýstingi og geyma meira en helming alls blóðs. Þær geta dregist saman og skilað hluta af forðanum þegar líkaminn þarf á því að halda.', b: 'Gu 157', p: aBlaaed, hl: -120 },
   { id: 'lungna', n: 'Lungnahringrás', s: 'Lungun', la: 'Circulatio pulmonalis', x: 'Hægra hvolfið sendir blóðið til lungnanna. Þar losnar það við koltvísýring og sækir nýtt súrefni áður en vinstra hvolfið dælir því út um líkamann.', b: 'Gu 5, 101, 157', p: [-0.75, 4.35, 0.2], hl: -130 },
 ]
-const AEDASYN: Record<string, string[]> = { slag: ['slagaedar'], blaa: ['blaaedar'], lungna: ['lungnaslagaedar', 'lungnablaaedar'] }
+export const AEDASYN: Record<string, string[]> = { slag: ['slagaedar'], blaa: ['blaaedar'], lungna: ['lungnaslagaedar', 'lungnablaaedar'] }
 
 export default function Blodras({ heim }: { heim: () => void }) {
   const kyn = useKynning(KYN, { n: 'Blóðið fer í lokaðan hring', allt: 'Allt', texti: <><Mal>Hjartað dælir blóðinu út um slagæðar og það kemur aftur um bláæðar. Á leiðinni færir það frumunum súrefni, næringu og hormón og tekur við úrgangi. <H b="Gu 157" /></Mal><Mal>Þetta má ekki stöðvast, því frumurnar eiga nær engan forða af súrefni. Fái heilinn ekkert blóð missir fólk meðvitund á fáeinum sekúndum. <H b="Gu 149, 557" /></Mal></> })

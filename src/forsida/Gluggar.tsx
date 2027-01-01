@@ -5,7 +5,8 @@ import { hlustaGoogle, naGoogle } from '../glosur/google'
 import { SIDUR } from './sidur'
 import { einfalt, flokkurKafla, YFIRLIT, type FlokkurId } from './skipan'
 import { ALLIR_KAFLAR, type Kaflaheiti } from '../heim/kaflar'
-import { THEMU, useThema, veljaThema } from './themu'
+import { useNytt } from '../svid/Simi'
+import { SVART, THEMU, useThema, veljaThema } from './themu'
 
 function Gluggi({ heiti, flokkur, loka, children }: { heiti: string; flokkur: string; loka: () => void; children: ReactNode }) {
   const d = useRef<HTMLDialogElement>(null)
@@ -58,7 +59,7 @@ export function Leit({ loka, opna, flokkur }: { loka: () => void; opna: (s: stri
 }
 
 export function Litaval() {
-  const [opid, setOpid] = useState(false), thema = useThema(), go = useSyncExternalStore(hlustaGoogle, naGoogle), e = useRef<HTMLDivElement>(null)
+  const [opid, setOpid] = useState(false), thema = useThema(), simi = useNytt(), go = useSyncExternalStore(hlustaGoogle, naGoogle), e = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!opid) return
     const f = (x: PointerEvent) => { if (!e.current?.contains(x.target as Node)) setOpid(false) }
@@ -69,7 +70,7 @@ export function Litaval() {
     <div className="f-litir" ref={e} onKeyDown={(x) => { if (x.key === 'Escape' && opid) { x.nativeEvent.stopImmediatePropagation(); x.stopPropagation(); setOpid(false); e.current?.querySelector('button')?.focus() } }}>
       <button type="button" className="f-takki" aria-expanded={opid} aria-label="Litir" onClick={() => setOpid(!opid)}><i style={{ background: `linear-gradient(135deg, ${thema.v.aks} 50%, ${thema.v.flot2} 50%)` }} /><span>Litir</span></button>
       {opid && <div className="f-litaspjald">
-        {[false, true].map((l) => <fieldset key={String(l)}><legend>{l ? 'Ljóst' : 'Dökkt'}</legend>{THEMU.filter((t) => t.ljost === l).map((t) => (
+        {[false, true].map((l) => <fieldset key={String(l)}><legend>{l ? 'Ljóst' : 'Dökkt'}</legend>{(simi ? [SVART, ...THEMU] : THEMU).filter((t) => t.ljost === l).map((t) => (
           <label key={t.id} style={{ background: t.v.bg, color: t.v.blek, borderColor: t.v.lina }}><input type="radio" name="f-thema" checked={thema.id === t.id} onChange={() => veljaThema(t.id)} /><i style={{ background: t.v.aks }} />{t.nafn}</label>
         ))}</fieldset>)}
         <p>{go.stada === 'tengt' || go.stada === 'tengist' ? 'Valið fylgir þér milli tækja með Google Drive.' : go.stada === 'utrunnid' ? 'Tengdu Google aftur í glósuboxinu svo valið fylgi þér milli tækja.' : 'Valið geymist í þessum vafra.'}</p>

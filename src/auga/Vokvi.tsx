@@ -66,10 +66,15 @@ export default function Vokvi({ ramma }: { ramma: Rammi }) {
     </Strigi>
   </Leiksvid>
 }
-const KYRR = { linsa: () => 0, ljosop: () => 1.7 }, NULL = { nu: false }
+const KYRR = { linsa: () => 0, ljosop: () => 1.7 }, NULL = { nu: false, p: false }
 interface Mael { p: number; ut: number; eftir: number; t: number }
 function Hermun({ jafn, mot, inn, onM, children }: { jafn: number; mot: number; inn: number; onM: (m: Mael) => void; children: (s: React.RefObject<Mael>) => React.ReactNode }) {
   const s = useRef<Mael>({ p: 15, ut: 2.5, eftir: 1, t: 0 }), b = useMjukt(1)
-  useFrame((_, dt0) => { const dt = Math.min(dt0, 0.05), S = s.current; if (NULL.nu) { NULL.nu = false; S.eftir = 1 } S.p += (jafn - S.p) * Math.min(1, dt * 0.7) * b.current; S.ut = S.p / (VIDNAM * mot); S.eftir = Math.max(0.04, S.eftir - dt * (S.p > 25 ? 0.0009 * (S.p - 24) : 0)); S.t += dt; if (S.t > 0.25) { S.t = 0; onM({ ...S }) } void inn })
+  useFrame((_, dt0) => { const dt = Math.min(dt0, 0.05), S = s.current; if (NULL.nu) { NULL.nu = false; S.eftir = 1; if (NULL.p) { NULL.p = false; S.p = 15 } } S.p += (jafn - S.p) * Math.min(1, dt * 0.7) * b.current; S.ut = S.p / (VIDNAM * mot); S.eftir = Math.max(0.04, S.eftir - dt * (S.p > 25 ? 0.0009 * (S.p - 24) : 0)); S.t += dt; if (S.t > 0.25) { S.t = 0; onM({ ...S }) } void inn })
   return <>{children(s as React.RefObject<Mael>)}</>
 }
+
+/* Senurnar eru líka notaðar í símaútgáfunni, src/simi. */
+/** Símarnir koma aftur, aðeins til að geta byrjað upp á nýtt. */
+const nyirSimar = () => { NULL.nu = NULL.p = true }
+export { Hermun, nyirSimar, LEID as VOKVALEID, HORN as VOKVAHORN, KYRR, Sian, Streymi, Thraedirnir, VIDNAM }

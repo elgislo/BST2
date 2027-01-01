@@ -7,7 +7,7 @@ import { Merki } from '../svid/Merki'
 import type { Aukaverkun } from './aukaverkanir'
 
 export const LYFLEYSA = '#efe2c8'
-const MJO = innerWidth < 760
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 export const HORN_FOLK: Horn = MJO ? { fra: [2.2, 11.4, 25], a: [0, 0.1, -4.2] } : { fra: [3.4, 10, 23], a: [0, 1.7, -4.5] }
 /** Uppröðun: 100 manns í 10 röðum eða 1000 í 25 röðum. Líkanið er 16 einingar á hæð. */
 const RADIR = { 100: { net: 'mid', b: 10, r: 10, dx: 1.06, dz: 1.32, s: 0.125 }, 1000: { net: 'litil', b: 40, r: 25, dx: 0.272, dz: 0.52, s: 0.036 } } as const

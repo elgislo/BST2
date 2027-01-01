@@ -1,9 +1,10 @@
-import { Children, cloneElement, Fragment, isValidElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Children, cloneElement, Fragment, isValidElement, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { H, Ostadfest } from './Smatt'
 import { finnaOrd } from '../data/ordmyndir'
 import type { Ordfaersla } from '../data/ord/gerd'
 import { loka as lokaKastljosi } from '../svid/kastljos'
+import { Stytt, stytta } from '../svid/stytt'
 
 /** Málsgrein þar sem fræðiorð verða sjálfkrafa smellanleg og opna stutta skýringu í búbblu. Kemur í stað <p>.
  *  Orðin eru skráð í src/data/ord/. Ekki nota í prófspurningum, skýringin gæti gefið svarið.
@@ -20,7 +21,9 @@ export function Mal({ children, className = 'meginmal', sem: Sem = 'p', 'aria-li
     if (isValidElement<{ children?: ReactNode }>(b) && (b.type === Fragment || ['b', 'strong', 'em', 'i', 'span', 'table', 'tbody', 'tr', 'td', 'dl', 'dd', 'div', 'li', 'p'].includes(b.type as string)) && b.props.children) return cloneElement(b, {}, merkja(b.props.children))
     return b
   })
-  return <Sem className={className} aria-live={lesa}>{merkja(opid ? opid.texti : children)}{opid && createPortal(<Bubbla id={id} e={opid.e} s={opid.o} loka={loka} />, opid.e.closest('.leiksvid') ?? document.body)}</Sem>
+  // Í síma sjást fyrstu setningarnar og allur textinn er í Meira.
+  const stutt = useContext(Stytt) && Sem === 'p' && !className.includes('smatt') ? stytta(opid ? opid.texti : children) : null
+  return <Sem className={className} aria-live={lesa}>{stutt && <span data-stytt>{merkja(stutt)}</span>}{stutt ? <span data-heilt>{(sed.clear(), merkja(opid ? opid.texti : children))}</span> : merkja(opid ? opid.texti : children)}{opid && createPortal(<Bubbla id={id} e={opid.e} s={opid.o} loka={loka} />, opid.e.closest('.leiksvid') ?? document.body)}</Sem>
 }
 
 function Ordhlekkur({ ord, o, opid, smella }: { ord: string; o: Ordfaersla; opid?: string; smella: (e: HTMLElement, o: Ordfaersla) => void }) {

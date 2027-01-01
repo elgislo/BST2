@@ -1,4 +1,4 @@
-import { lazy, StrictMode, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
+import { lazy, StrictMode, Suspense, useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/schibsted-grotesk'
 import '@fontsource-variable/literata'
@@ -15,6 +15,8 @@ import { Heimildagluggi } from './components/Smatt'
 import { Villuvorn } from './svid/Hledsla'
 import Glosur from './glosur/Glosur'
 import { Heimildir } from './heim/Profun'
+import { SIMAR } from './simi/skra'
+import { useNytt } from './svid/Simi'
 
 const SVID = Object.fromEntries(Object.entries(SAEKJA).map(([s, f]) => [s, lazy(f)]))
 const FLIPAR: Record<string, [string, () => ReactNode][]> = {
@@ -62,7 +64,8 @@ function Sida() {
     else scrollTo(0, 0)
   }, [slod, undir])
   const heim = useCallback(() => { location.hash = `/${forsidustadur(slod)}` }, [slod])
-  const S = SVID[slod]
+  const simi = useNytt(), S = (simi && SIMAR[slod]) || SVID[slod]
+  useLayoutEffect(() => { document.documentElement.classList.toggle('axon', simi) }, [simi])
   if (S) return <Villuvorn key={slod} heim={heim}><Suspense fallback={<div className="leiksvid"><p className="hledsla">Sæki kaflann</p></div>}><S heim={heim} /></Suspense></Villuvorn>
   if (FLIPAR[slod]) return <Lestur slod={slod} flipi={Number(undir) || 0} heim={heim} />
   return <Forsida flokkur={flokkur?.id} valinn={flokkur && undir} fara={(s) => { location.hash = `/${s}` }} />

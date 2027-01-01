@@ -11,7 +11,7 @@ import { AttaSena, HeildSena, heiti, HolSena, nullaSam, OldrunSena, SAM, Samvaeg
 import { LAG, PLON, Snidsena, type Plan } from './Snid'
 
 type Ham = 'heild' | 'stig' | 'attir' | 'svaedi' | 'snid' | 'hol' | 'samv' | 'old' | 'prof'
-const MJO = innerWidth < 760
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 const HORN: Record<string, Horn> = {
   stig: { fra: [1, 1, 19], a: [-0.6, 0, 0] }, heill: { fra: [2, -0.2, 36], a: [-1.1, -1.9, 0] }, liggur: { fra: [6, 11, 28], a: [-1, 0, 0] },
   framan: { fra: [1.5, 3.4, 20], a: [-0.6, 2.4, 0] }, hlid: { fra: [-13.6, 5.6, 4.4], a: [0, 4.6, -0.5] }, brjost: { fra: [0.8, 4.2, 15.5], a: [-0.4, 3.6, 0] }, hond: { fra: [-3, 0.6, 25], a: [-2, -1.6, 0] },

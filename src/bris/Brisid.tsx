@@ -12,7 +12,7 @@ import { SPURN } from './spurnbris'
 
 type Ham = 'hlutar' | 'safi' | 'stjorn' | 'leikur' | 'eyja' | 'bilun' | 'prof'
 const HAMIR: [Ham, string][] = [['hlutar', 'Líffærið'], ['safi', 'Safarnir'], ['stjorn', 'Blóðsykur'], ['leikur', 'Vertu brisið'], ['eyja', 'Briseyja og beta-fruma'], ['bilun', 'Þegar það bregst'], ['prof', 'Prófa mig']]
-const MJO = innerWidth < 760
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 const HORN: Record<'hlutar' | 'safi' | 'krabbi', Horn> = MJO
   ? { hlutar: { fra: [0.3, 0.8, 5.2], a: [0.02, -0.4, 0] }, safi: { fra: [0.1, 0.6, 4.1], a: [-0.14, -0.32, 0] }, krabbi: { fra: [0.2, 0.8, 5.2], a: [-0.1, -0.2, 0] } }
   : { hlutar: { fra: [0.5, 0.9, 5], a: [-0.28, 0.02, 0] }, safi: { fra: [0.1, 0.55, 3.7], a: [-0.38, 0.06, 0] }, krabbi: { fra: [0.3, 0.8, 5], a: [-0.5, 0.25, 0] } }

@@ -21,7 +21,7 @@ export interface Likamsastand {
 }
 /** Rólegur líkami. Sef- og dulhlutarnir geta byrjað hér. */
 export const hvild = (stada: Stada): Likamsastand => ({ puls: 68, kraftur: 0.1, berkjur: 0.25, ondun: 14, dypt: 0.35, vodvablod: 0.3, kvidblod: 0.9, melting: 0.9, lifur: 0.1, adr: 0, ljosop: 0.3, sviti: 0, sur: 1, orka: 0.7, bod: [], ferd: [], taug: {}, allt: 0, stada, skor: [true, true] })
-const MJO = innerWidth < 760
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 export const TAUGLITUR: Record<Lif, string> = { hjarta: '#ff5a5a', aedar: '#ff8a4a', lifur: '#ffd34a', berkjur: '#7fd8ff', melting: '#c79bff', mergur: '#ffb52e' }
 /** Fylki liðanna eins og þau eru núna, fyrir merki og snertingu utan við líkamann. */
 export const LIDFYLKI: { F: THREE.Matrix4[] | null } = { F: null }

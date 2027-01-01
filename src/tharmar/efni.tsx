@@ -6,7 +6,7 @@ import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 import { BOTNL, BOTNLANGI, geisli, HLUTAR, Pipa, rak, stadur, type Hluti } from './form'
 
 export type { P3 } from './form'
-export const MJO = innerWidth < 760
+export const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 export const LITIR = { mauk: '#c9a45a', slim: '#a8e4ec', glu: '#ffcf4a', na: '#c48bff', k: '#7fe0a0', cl: '#6fe08a', vatn: '#6fc8ff', amino: '#ff7a5c', fita: '#ffd27a', blod: '#c8323c', vessi: '#e8e2a8', kjarni: '#6a4a96' }
 export const TAUGAR = '#ffd84a'
 

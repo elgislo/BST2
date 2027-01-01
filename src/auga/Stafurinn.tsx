@@ -120,3 +120,8 @@ export default function Stafurinn({ ramma }: { ramma: Rammi }) {
     </Strigi>
   </Leiksvid>
 }
+
+/* Senurnar eru líka notaðar í símaútgáfunni, src/simi. */
+/** Ein ljóseind fer í diskana. */
+const sendaLjoseind = () => { S.skot = Math.min(0.62, S.skot + 0.42); S.sidast = S.t }
+export { Cgmp, Ferill, Frumubolur, Glutamat, Gongin, Hermir, HORN as STAFHORN, Ljoseindir, naemi, Natrium, Nott, sendaLjoseind }

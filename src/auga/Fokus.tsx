@@ -101,3 +101,6 @@ export default function Fokus({ ramma }: { ramma: Rammi }) {
     </Strigi>
   </Leiksvid>
 }
+
+/* Senurnar eru líka notaðar í símaútgáfunni, src/simi. */
+export { HAED, HORN as FOKUSHORN, NG, NODE, Sena as Fokussena, senux, Sjonin }

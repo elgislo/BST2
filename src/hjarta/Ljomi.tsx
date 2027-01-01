@@ -11,7 +11,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { KASTLJOS } from '../svid/kastljos'
 import { HR } from '../svid/hradi'
 
-const SIMI = matchMedia('(max-width: 760px)').matches
+const SIMI = matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)').matches
 /** Hámarksskerpa. Sími fær léttari mynd frá byrjun. */
 export const SKERPA: [number, number] = [1, SIMI ? 1.5 : 1.75]
 /** Allt utan við smellta nafnið dofnar. */

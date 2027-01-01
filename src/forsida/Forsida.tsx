@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { Strigi, type Horn } from '../svid/Leiksvid'
-import { LAUST } from '../svid/Simi'
+import { SjalfAgnir, Strigi, type Horn } from '../svid/Leiksvid'
+import { LAUST, useNytt } from '../svid/Simi'
 import { Merki } from '../svid/Merki'
 import Kroppur, { HEITI, type KroppStada } from '../heim/Kroppur'
 import { forsaekja, forsaekjaHeila, forsaekjaStod } from '../heim/forsott'
@@ -13,6 +13,8 @@ import { AUKA, BANKINN, erIBanka, FLOKKAR, flokkurKafla, hlutar, hopurFyrir, kaf
 import { sidaFyrir } from './sidur'
 import { useThema } from './themu'
 import './forsida.css'
+
+const HEIMA = { lykill: '' }
 
 const Stodgrind = lazy(() => import('../heim/Stodgrind')), Fruma = lazy(() => import('./Fruma')), Taugakerfi = lazy(() => import('./Taugakerfi')), Kerfamynd = lazy(() => import('./Kerfamynd')), Stodnofn = lazy(() => import('./Kerfamynd').then((m) => ({ default: m.Stodnofn })))
 const LOG: [Lag, string][] = [['bein', 'Beinagrind'], ['vodvar', 'Vöðvar'], ['baedi', 'Bæði']]
@@ -90,7 +92,7 @@ function Listi({ f, mjo, rofi, valinn, bent, opinn, bendaHop, velja, benda, opna
 let KYN: 'kona' | 'karl' = 'kona'
 /** flokkur er tómur á forsíðunni sjálfri. valinn er kaflinn sem smellt var á á líkamanum. */
 export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) => void; flokkur?: FlokkurId; valinn?: string }) {
-  const thema = useThema(), mjo = useMjo(), [w, h] = useStaerd(), f = FLOKKAR.find((x) => x.id === flokkur), stod = flokkur === 'stodkerfi', opinn = hopurFyrir(f, valinn), [kyn, setKyn] = useState(KYN), kerfi = opinn?.kerfi, lif = kerfi && (kyn === 'karl' ? kerfi.karl ?? kerfi.lif : kerfi.lif)
+  const ny = useNytt(), thema = useThema(), mjo = useMjo(), [w, h] = useStaerd(), f = FLOKKAR.find((x) => x.id === flokkur), stod = flokkur === 'stodkerfi', opinn = hopurFyrir(f, valinn), [kyn, setKyn] = useState(KYN), kerfi = opinn?.kerfi, lif = kerfi && (kyn === 'karl' ? kerfi.karl ?? kerfi.lif : kerfi.lif)
   const [yfirFlokki, setYfirFlokki] = useState<FlokkurId | null>(null), [yfirKafla, setYfirKafla] = useState<Kaflaheiti | null>(null), [yfirLif, setYfirLif] = useState<string | null>(null)
   const [yfirHop, setYfirHop] = useState<Hopur | null>(null), [lag, setLag] = useState<Lag>('baedi'), [kafa, setKafa] = useState(false), [gluggi, setGluggi] = useState<'leit' | 'kaflar' | null>(null), [skuffa, setSkuffa] = useState(!!flokkur)
   const timi = useRef(0), rot = useRef<HTMLDivElement>(null)
@@ -169,7 +171,7 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
   return (
     <div className={`forsida ${f ? 'i-flokki' : ''} ${kafa ? 'kafar' : ''}`} ref={rot} style={{ colorScheme: thema.ljost ? 'light' : 'dark', ['--listi' as string]: `${listabreidd}px` }}>
       <div className="f-svid">
-        <Myndavorn><Strigi key={likan} horn={horn} hlidrun={hlidrun} min={likan === 'heili' ? 3 : 1} max={likan === 'heili' ? 50 : 120} simavidd={kerfi?.rammi ? 0.78 : likan === 'fruma' ? 1.35 : 1} maela={!kerfi?.rammi} bakgrunnur={bakgrunnur} ljomi={thema.ljost ? 0 : likan === 'heili' ? 0.14 : likan === 'likami' ? 0.4 : 0.3} lysing={f ? `Þrívíddarmynd: ${f.heiti}. Smelltu á hluta til að opna kafla.` : 'Þrívíður líkami. Smelltu á hann til að velja flokk.'}>
+        <Myndavorn><SjalfAgnir value={!thema.ljost ? HEIMA : null}><Strigi key={likan} horn={horn} hlidrun={hlidrun} min={likan === 'heili' ? 3 : 1} max={likan === 'heili' ? 50 : 120} simavidd={kerfi?.rammi ? 0.78 : likan === 'fruma' ? 1.35 : 1} maela={!kerfi?.rammi} bakgrunnur={bakgrunnur} ljomi={thema.ljost ? 0 : likan === 'heili' ? 0.14 : likan === 'likami' ? 0.4 : 0.3} lysing={f ? `Þrívíddarmynd: ${f.heiti}. Smelltu á hluta til að opna kafla.` : 'Þrívíður líkami. Smelltu á hann til að velja flokk.'}>
           <Litvinnsla ljost={thema.ljost} stod={stod || likan === 'heili'} />
           {likan === 'fruma' ? <Suspense fallback={null}><Fruma bent={yfirKafla?.slod} opna={opna} /></Suspense>
             : likan !== 'likami' ? <Suspense fallback={null}><Taugakerfi ljost={thema.ljost} bent={yfirKafla?.slod} yfirHop={yfirHop?.sida ?? yfirHop?.id} opna={opna} /></Suspense>
@@ -180,7 +182,7 @@ export default function Forsida({ fara, flokkur, valinn }: { fara: (s: string) =
               {stod && opinn && <Suspense fallback={null}><Stodnofn key={opinn.id} hopur={opinn} kafli={yfirKafla?.slod} onVelja={opna} topp={topp} nedst={nedst} /></Suspense>}
               {!f && VISAR.map((v) => <Merki key={v.id} position={v.p} hlid={v.h} texti={FLOKKAR.find((x) => x.id === v.id)!.nafn} flokkur={`f-visar lina ${yfirFlokki === v.id ? 'fremst' : ''}`} onSmell={() => fara(v.id)} />)}
             </Kroppur></Suspense>}
-        </Strigi></Myndavorn>
+        </Strigi></SjalfAgnir></Myndavorn>
       </div>
 
       <header className="f-topp">

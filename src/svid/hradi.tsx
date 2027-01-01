@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react'
 import { useThree } from '@react-three/fiber'
+import { Agnatakki } from './agnastilling'
 
 /** Sameiginlegur hraði á öllum hreyfimyndum. raun er rauntíminn sem leið á milli ramma. */
 export const HR = { k: 1, stopp: false, raun: 0, senur: 0 }
@@ -63,6 +64,7 @@ export function Hradastilling() {
         <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">{HR.stopp ? <path d="M4 2.2v11.6L13.6 8z" fill="currentColor" /> : <path d="M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z" fill="currentColor" />}</svg>
       </button>
       <button type="button" className={HR.k < 1 ? 'haegt' : ''} title="Breyta hraða" onClick={() => stilla({ k: VAL[(VAL.indexOf(HR.k) + 1) % 3], stopp: false })}>Hraði {HEITI[HR.k]}</button>
+      <Agnatakki />
     </div>
   )
 }

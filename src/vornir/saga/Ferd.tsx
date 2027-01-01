@@ -36,6 +36,8 @@ const SKOTM: Record<number, { t: Skotm[]; a?: Skotm[]; an?: Skotm[] }> = {
   9: { t: [[-2, [-2.3, 2.3, -0.6, 4.2], 0.3, 0.2], [1.2, [-2.7, 2.7, -0.8, 4.4], -0.3, 0.04, 2], [3.4, [-3, 3.2, -4.4, 0.4], 0.25, -0.08, 0], [6.8, [-3.3, 3.3, -4.4, 4.2], 0.15, 0.05, 2]] },
   10: { t: [[-2, [-3.4, 1, -3.4, 3.6], -0.3, -0.3], [0.8, [-3.5, 3.5, -3.8, 3.8], 0.15, -0.2, 4], [6.5, [-3.5, 3.5, -3.8, 3.8], -0.1, -0.06, 4]] },
 }
+/** Hvenær síðasta skotið í atriðinu er komið á sinn stað í síma. */
+export const skotalok = (k: number, a: boolean, an: boolean) => { const S = SKOTM[k], l = (a ? (an && S?.an) || S?.a : S?.t)?.at(-1); return l ? l[0] + Math.min(3, l[4] ?? 0) : 0 }
 const FOV = 45, HALF = Math.tan((16 * Math.PI) / 180), HL = Math.tan((16 * Math.PI) / 180) / Math.tan((FOV * Math.PI) / 360), L = (a: number, b: number, u: number) => a + (b - a) * u
 const hreyf = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0)
 

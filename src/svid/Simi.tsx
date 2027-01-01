@@ -6,7 +6,10 @@ import './simi-ny.css'
 
 /** Símaútlit kaflanna. Líkanið fær skjáinn, spjaldið er ein lína sem má draga upp
  *  og stillingarnar eru undir einum takka. Leiksvid sér um þetta, kaflarnir þurfa ekkert að gera. */
-const MJO = matchMedia('(max-width: 760px)')
+/** Sími, líka þegar hann liggur á hliðinni. */
+import { SIMAMAL } from './simamal'
+export { SIMAMAL }
+const MJO = matchMedia(SIMAMAL)
 const hlusta = (f: () => void) => { MJO.addEventListener('change', f); return () => MJO.removeEventListener('change', f) }
 export const useNytt = () => useSyncExternalStore(hlusta, () => MJO.matches)
 

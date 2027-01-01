@@ -89,3 +89,6 @@ export default function Vodvar({ ramma }: { ramma: Rammi }) {
     </Suspense></Strigi>
   </Leiksvid>
 }
+
+/* Senurnar eru líka notaðar í símaútgáfunni, src/simi. */
+export { Augad as Augun, Fidrildi, HORN as VODVAHORN, S as HORFT, Stjorn, Tvisyn }

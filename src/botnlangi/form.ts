@@ -3,7 +3,7 @@ import { BOTNLANGI } from '../tharmar/form'
 
 /** Botnlanginn í hnitum líkamans, 1 er 10 cm. Festingin er sú sama og í líkaninu en totan er dregin í meðallengd, 8 cm, og lögð eins og hún liggur oftast. */
 export type P3 = [number, number, number]
-export const MJO = innerWidth < 760
+export const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 export type Lega = 'bak' | 'grind' | 'dausg' | 'likan'
 const F: P3 = [-0.86, 0.27, 0.24], N = 60
 const LEGUR: Record<Exclude<Lega, 'likan'>, P3[]> = {

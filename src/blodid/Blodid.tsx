@@ -10,18 +10,18 @@ import { SPURN } from './spurn'
 import { Aettartre, Blodgjof, FR, Skilvinda, ST, STMORK, Storknun, stSkref, type Flokkur, type FrumuId, type Lag, type Truflun } from './Senur'
 
 type Ham = 'heild' | 'skil' | 'frumur' | 'storkna' | 'flokkar' | 'prof'
-const SYNI: Record<string, { n: string; h: number; t: string; b: string }> = {
+export const SYNI: Record<string, { n: string; h: number; t: string; b: string }> = {
   heil: { n: 'Heilbrigð', h: 0.45, t: 'Blóðkornaskil (hematocrit) sýna hve stór hluti blóðsins er frumur, venjulega um 40 til 45%. Nær allar þessar frumur eru rauð blóðkorn.', b: 'Gu 413' },
   leysi: { n: 'Blóðleysi', h: 0.27, t: 'Of fá rauð blóðkorn eða of lítill blóðrauði. Seigja blóðsins lækkar og hjartað þarf að dæla mun hraðar til að skila vefjunum nægu súrefni, en í erfiði þrýtur orkuna fljótt.', b: 'Gu 420, 421' },
   epo: { n: 'EPO-svindl', h: 0.63, t: 'Of mörg rauð blóðkorn geta aukið seigju blóðsins margfalt. Blóðið rennur þá seint um æðarnar, smáar háræðar geta stíflast og blóðþrýstingur hækkar oft.', b: 'Gu 416, 421' },
   thurr: { n: 'Vökvatap', h: 0.56, t: 'Þegar blóðvökvinn minnkar en rauðkornin eru jafn mörg hækkar hlutfall þeirra af heildarrúmmálinu og blóðkornaskilin stíga.', b: 'Gu 290, 413' },
 }
-const LOG: Record<Lag, { h: string; t: string; b: string; r?: string[]; m?: [string, number, string][] }> = {
+export const LOG: Record<Lag, { h: string; t: string; b: string; r?: string[]; m?: [string, number, string][] }> = {
   vokvi: { h: 'Blóðvökvi, um 55%', t: 'Um 7% blóðvökvans eru prótein, flest mynduð í lifrinni. Albúmín heldur uppi 80% af osmótískum dráttarkrafti blóðsins, glóbúlín bera meðal annars mótefni og fíbrínógen myndar storkunetið.', b: 'Gu 184, 446, 453', m: [['Vatn', 91.5, '#7fc4ff'], ['Prótein', 7, '#ffd27a'], ['Önnur uppleyst efni', 1.5, '#e8a0c8']] },
   hvit: { h: 'Hvít blóðkorn og flögur, innan við 1%', t: 'Þunnt ljóst lag á milli vökvans og rauðkornanna. Í hverjum míkrólítra eru um 7000 hvít blóðkorn og 150.000 til 400.000 blóðflögur, á móti um 5 milljónum rauðkorna.', b: 'Gu 423; 340', r: ['mounce24'] },
   raud: { h: 'Rauð blóðkorn', t: 'Þau eru þyngst og sökkva til botns í skilvindunni. Þau fylla nær allt frumulagið og flytja blóðrauða með súrefni til vefjanna.', b: 'Gu 413' },
 }
-const FT: Record<FrumuId, { t: string; f?: string; b: string; r?: string[] }> = {
+export const FT: Record<FrumuId, { t: string; f?: string; b: string; r?: string[] }> = {
   stofn: { t: 'Fjölhæf blóðmyndandi stofnfruma í beinmerg. Allar blóðfrumur líkamans eiga uppruna sinn í henni.', b: 'Gu 414; Ja 3' }, myeloid: { t: 'Kyrninga- og rauðkornalínan. Af henni koma rauð blóðkorn, blóðflögur, kornfrumur og einkirningar.', b: 'Gu 414, 424; Ja 3' }, lymphoid: { t: 'Eitilfrumulínan. Af henni koma B-, T- og NK-frumur sem bera uppi sérhæfða og hluta meðfædda ónæmisins.', b: 'Gu 414, 434; Ja 3, 5' },
   raud: { t: 'Sveigjanleg tvíhvolf skífa án kjarna og hvatbera sem treðst um þröngar háræðar. Full af blóðrauða og kolsýruanhýdrasa sem flytja súrefni og CO₂. Án kjarna er meira pláss fyrir súrefnið en kornin geta ekki skipt sér. Þau slitna og bresta, svo mergurinn þarf sífellt að búa til ný.', f: 'Um 4,7 til 5,2 milljónir í µl. Lifir um 120 daga', b: 'Gu 413, 414, 419; 336' },
   flogur: { t: 'Lítil frumubrot án kjarna sem losna af risakjarnafrumum í beinmerg. Límast við rofinn æðavegg, mynda tappa og draga sárbarma saman. Séu þær færri en um 50.000 í µl getur farið að blæða úr minnstu æðunum og fjólubláir blettir sjást á húðinni.', f: '150.000 til 400.000 í µl. Lifa um 8 til 10 daga', b: 'Gu 424, 451, 454, 458; 340', r: ['mounce24', 'schmidt85'] },
@@ -31,32 +31,32 @@ const FT: Record<FrumuId, { t: string; f?: string; b: string; r?: string[] }> = 
   mono: { t: 'Óþroskað í blóðinu, en þegar það smýgur inn í vef þenst það allt að fimmfalt út í stórætu sem étur mikið af sýklum og frumurusli og lifir mánuðum saman.', f: 'Um 5,3% hvítra blóðkorna', b: 'Gu 423, 424, 425' },
   b: { t: 'Þroskast í beinmerg og breytist við virkjun í plasmafrumu sem framleiðir mótefni í vökvabundnu ónæmi.', f: 'Eitilfrumur eru um 30% hvítra blóðkorna', b: 'Gu 423, 434' }, t: { t: 'Þroskast í hóstarkirtli og sér um frumubundið ónæmi gegn sýktum frumum og framandi vef.', f: 'Eitilfrumur eru um 30% hvítra blóðkorna', b: 'Gu 423, 434' }, nk: { t: 'Meðfædd eitilfruma sem þekkir og drepur sýktar frumur og æxlisfrumur hratt áður en sérhæfða ónæmið tekur við.', f: 'Eitilfrumur eru um 30% hvítra blóðkorna', b: 'Gu 423; Ja 5' },
 }
-const LEIT: { q: string; s: FrumuId[] }[] = [
+export const LEIT: { q: string; s: FrumuId[] }[] = [
   { q: 'Bakteríur komast í sár. Hver mætir fyrst?', s: ['neutro'] }, { q: 'Hver berst við sníkjuorma?', s: ['eosino'] }, { q: 'Hver losar histamín og heparín?', s: ['baso'] }, { q: 'Hver verður að stórætu?', s: ['mono'] }, { q: 'Hver verður að plasmafrumu?', s: ['b'] },
   { q: 'Hver flytur súrefni en á engan kjarna?', s: ['raud'] }, { q: 'Hver er brot úr risakjarnafrumu?', s: ['flogur'] }, { q: 'Hver er forfaðir allra hinna?', s: ['stofn'] }, { q: 'Hver er sameiginleg móðir B-, T- og NK-frumna?', s: ['lymphoid'] },
 ]
-const STX: [string, string, string][] = [
+export const STX: [string, string, string][] = [
   ['Heil æð', 'Slétt æðaþelið og yfirborðslag þess hrinda blóðflögum frá sér svo blóðið helst fljótandi. Komi gat á æðina þarf að loka því fljótt svo blóðið renni ekki út. Skerðu í hana.', 'Gu 451, 457'], ['Æðin rofnar', 'Blóð streymir út um rofið og undirliggjandi kollagen verður bert.', 'Gu 451, 452'], ['Æðasamdráttur', 'Slétti vöðvinn í veggnum dregst strax saman við áverkann og taugaboð. Það dregur úr blóðtapi í mínútur eða klukkustundir á meðan næstu skref taka við.', 'Gu 451'], ['Blóðflögutappi', 'Blóðflögurnar límast við kollagen og von Willebrand-þátt, bólgna út og losa ADP og þromboxan A₂ sem kalla á fleiri flögur í tappa.', 'Gu 452; RD 327'],
   ['Storknun', 'Próþrombínvirki klýfur próþrombín í þrombín með hjálp kalsíums. Þrombínið breytir fíbrínógeni í fíbrínþræði sem fléttast í sterkt net yfir tappann.', 'Gu 453, 454'], ['Tappinn leysist upp', 'Eftir að sárið grær virkjar t-PA ensímið plasmín, sem meltir fíbrínnetið og opnar æðina á ný. Tappi getur líka myndast í heilli æð, til dæmis í fæti eftir langa rúmlegu, því blóð sem stendur kyrrt storknar. Í um einu af hverjum tíu skiptum losnar stór hluti hans, berst til lungnanna og getur lokað æðunum þar.', 'Gu 457, 459'],
 ]
-const TRF: Record<Truflun, { n: string; s: number; x: string; b: string }> = {
+export const TRF: Record<Truflun, { n: string; s: number; x: string; b: string }> = {
   engin: { n: 'Eðlilegt', s: 0, x: 'Blæðingin stöðvaðist. Samdráttarprótein í blóðflögunum toga fíbrínþræðina saman innan klukkustundar og þrýsta sárbrúnunum saman.', b: 'Gu 454' },
   aspirin: { n: 'Hvað ef aspirín er í blóðinu?', s: 2, x: 'Lágir skammtar hindra ensímið COX-1 óafturkræft í blóðflögum svo þær mynda ekki þromboxan A₂. Flögurnar kekkjast síður alla ævi sína og tappinn verður veikari.', b: 'RD 328, 329' },
   warfarin: { n: 'Hvað ef warfarín er í blóðinu?', s: 3, x: 'Lyfið blokkar endurnýjun K-vítamíns í lifrinni svo próþrombín og storkuþættir VII, IX og X verða óvirkir. Fíbrínnetið myndast illa.', b: 'Gu 458, 459; RD 327' },
   dreyrasyki: { n: 'Hvað ef storkuþátt vantar?', s: 3, x: 'Þetta er dreyrasýki, arfgengur skortur á storkuþætti VIII (oftast) eða IX í innri storknunarleiðinni. Tappinn myndast en netið yfir honum ekki, svo það getur blætt lengi eftir lítið hnjask.', b: 'Gu 458' },
 }
-const LETUR = (f: Flokkur) => `${f.a && f.b ? 'AB' : f.a ? 'A' : f.b ? 'B' : 'O'}${f.d ? '+' : '−'}`
-const ALLIR: Flokkur[] = [[0, 0], [1, 0], [0, 1], [1, 1]].flatMap(([a, b]) => [false, true].map((d) => ({ a: !!a, b: !!b, d })))
-const domur = (g: Flokkur, t: Flokkur): { ok: boolean; x: string; b: string } => {
+export const LETUR = (f: Flokkur) => `${f.a && f.b ? 'AB' : f.a ? 'A' : f.b ? 'B' : 'O'}${f.d ? '+' : '−'}`
+export const ALLIR: Flokkur[] = [[0, 0], [1, 0], [0, 1], [1, 1]].flatMap(([a, b]) => [false, true].map((d) => ({ a: !!a, b: !!b, d })))
+export const domur = (g: Flokkur, t: Flokkur): { ok: boolean; x: string; b: string } => {
   const m = [g.a && !t.a ? 'A' : '', g.b && !t.b ? 'B' : ''].filter(Boolean)
   if (m.length) return { ok: false, x: `Í blóðvökva þegans eru mótefni gegn ${m.join(' og ')}. Þau bindast gjafakornunum, klumpa þau saman og valda blóðrofi.`, b: 'Gu 446, 448' }
   if (g.d && !t.d) return { ok: false, x: 'ABO passar, en þeginn er Rh-neikvæður og vantar D-vakann. Hann myndar þá hægt mótefni gegn Rh og næsta gjöf getur valdið alvarlegum viðbrögðum.', b: 'Gu 447' }
   return { ok: true, x: `Blóðvökvi þegans hefur engin mótefni gegn vökunum á þessum kornum.${LETUR(g) === 'O−' ? ' O− kornin bera hvorki A-, B- né D-vaka.' : ''}`, b: 'Gu 446, 447' }
 }
-const SK: Horn = { fra: [0.6, 1.2, 17], a: [0, 0, 0] }, TR: Horn = { fra: [0.3, 1.2, 21.5], a: [0.5, 0.55, 0] }, SO: Horn = { fra: [1.2, 3.4, 14.5], a: [0, -0.5, 0] }, BF: Horn = { fra: [0, 0.4, 15], a: [0, 0.1, 0] }
+export const SK: Horn = { fra: [0.6, 1.2, 17], a: [0, 0, 0] }, TR: Horn = { fra: [0.3, 1.2, 21.5], a: [0.5, 0.55, 0] }, SO: Horn = { fra: [1.2, 3.4, 14.5], a: [0, -0.5, 0] }, BF: Horn = { fra: [0, 0.4, 15], a: [0, 0.1, 0] }
 const sam = <T,>(a: T[]) => [...a].map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1])
 
-const KYN: Hluti[] = [
+export const KYN: Hluti[] = [
   { id: 'vokvi', n: 'Blóðvökvi', la: 'Plasma', x: 'Er að mestu vatn og ber næringu, hormón og úrgang um líkamann. Próteinin í honum halda vatninu inni í æðunum. Séu þau of lítil lekur vökvi út í vefina og þeir bólgna.', b: 'Gu 184, 298; 333' },
   { id: 'hvit', n: 'Hvít blóðkorn og blóðflögur', s: 'Hvít og flögur', la: 'Leucocyti, thrombocyti', x: 'Hvítu blóðkornin ráðast á sýkla. Hætti mergurinn að búa þau til er líkaminn varnarlaus gegn bakteríum. Blóðflögurnar loka götum sem koma á æðarnar, svo blóðið renni ekki út.', b: 'Gu 423, 431, 451' },
   { id: 'raud', n: 'Rauð blóðkorn', la: 'Erythrocyti', x: 'Full af blóðrauða, sem tekur upp súrefni í lungunum og sleppir því í vefjunum. Séu þau of fá þarf hjartað að dæla meira blóði til að frumurnar fái nóg.', b: 'Gu 413, 420' },

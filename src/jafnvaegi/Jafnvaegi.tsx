@@ -9,7 +9,7 @@ import { ATVIK, EF, HATH, SPURN, SYRA, type Atvik, type Syra } from './gogn'
 import { BTH, bthSkref, BthSena, HVILD, KerfaSena, LITIR, nullaBth, nullaSyra, ofBth, SY, SyruSena } from './Senur'
 
 type Ham = 'heild' | 'bth' | 'syra' | 'ef' | 'prof'
-const MJO = innerWidth < 760
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 /** Kynningin fremst: líffærin sem halda jafnvæginu og hvað hvert þeirra gerir. */
 const KYN: Hluti[] = [
   { id: 'heili', n: 'Heilinn', x: 'Fær boð frá nemum um allan líkamann og svarar án þess að þú takir eftir því. Hann lætur hjartað slá hraðar, æðarnar þrengjast og kirtlana losa hormón eftir því hvað vantar.', b: 'Gu 5, 205', net: ['heili'], p: [0.5, 7.1, 0.2], hl: 110 },

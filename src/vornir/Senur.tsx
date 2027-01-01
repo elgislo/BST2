@@ -64,6 +64,7 @@ export function Hudvefur({ id }: { id: Skrefid }) {
     })
     D.forEach((d, i) => {
       const st = i >= N, virk = st ? storar : daufir
+      if (st && id === 'vidgerd') { d.p.lerp(v.set([-2.3, 0.4, 2.6][i - N], [-0.7, 0.3, -0.5][i - N] + Math.sin(T * 0.5 + i) * 0.15, 0), Math.min(1, dt)); d.v += (1 - d.v) * dt * 2; return }
       if (!virk) { d.p.lerp(v.set((slembi(i, 3) - 0.5) * 7, -3.1, 0), Math.min(1, dt)); d.v += (0 - d.v) * dt * 3; return }
       d.v += (1 - d.v) * dt * 2
       let naest: (typeof B)[0] | null = null, nd = 99
@@ -91,7 +92,7 @@ export function Hudvefur({ id }: { id: Skrefid }) {
       {id === 'bolga' && <><Merki position={[-1.6, 0.45, 0]} texti="Mastfruma" /><Merki position={[-3.2, -1.7, 0]} hlid={0} texti="Histamín" flokkur="efni" breyta={(e) => e.style.setProperty('--c', '#ffd23d')} /></>}
       {id === 'dauf' && <Elta d={D[0].p} texti="Daufkyrningur" />}{storar && id !== 'hratt' && <Elta d={D[N].p} texti="Stóræta" hatt={1} />}
       {id === 'stor' && <Merki position={[3.4, 1.35, 0]} hlid={40} texti="Þáttaprótein" flokkur="efni" breyta={(e) => e.style.setProperty('--c', '#ff8a3d')} />}
-      {id === 'hiti' && <Merki position={[-1.6, -1.9, 0]} hlid={-10} texti="Interleukin-1 til undirstúku" flokkur="efni" breyta={(e) => e.style.setProperty('--c', '#ff5a3d')} />}
+      {id === 'hiti' && <Merki position={[-1.6, innerWidth < 760 ? -1.35 : -1.9, 0]} hlid={-10} texti="Interleukin-1 til undirstúku" flokkur="efni" breyta={(e) => e.style.setProperty('--c', '#ff5a3d')} />}
       {motef && <Merki position={[-1.7, 1.35, 0]} texti="Mótefni" flokkur="efni" breyta={(e) => e.style.setProperty('--c', FL.mot)} />}
     </group>
   )
@@ -142,14 +143,14 @@ export function Ondunarvefur({ id }: { id: Skrefid }) {
 
 const spiral = (i: number, r: number, p: THREE.Vector3) => { const a = i * 2.39996, d = Math.sqrt(i + 0.4) * r; return p.set(Math.cos(a) * d, Math.sin(a) * d * 0.8, Math.sin(i * 1.9) * 0.6) }
 /** Eitill: sýnifruma kemur inn, rétta fruman finnst og fjölgar sér. */
-export function Eitilsena({ id, veira }: { id: Skrefid; veira: boolean }) {
+export function Eitilsena({ id, veira, inn }: { id: Skrefid; veira: boolean; /** Hve langt sýnifruman er komin, 0 til 1. Ef því er sleppt kemur hún af sjálfri sér. */ inn?: number }) {
   const gler = useGler('#d8a0ff', 0.8), syni = useMemo(() => stjornugeo(15, 0.95), []), t0 = useRef(0), sid = useRef(''), apc = useRef<THREE.Group>(null), mot = useProtein('motefni')
   const TH: P3 = [-0.6, 0.35, 0.6], BF: P3 = veira ? [2.1, -0.6, 0.6] : [1.9, -0.3, 0.6]
   const eitill = useMemo(() => { const g = new THREE.SphereGeometry(1, 72, 48), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setXYZ(i, x * 5.3, y * 3.3 + 0.9 - 0.9 * Math.cos(x * 1.4) * (y < 0 ? 1.4 : 0.55), p.getZ(i) * 2.2) } g.computeVertexNormals(); return g }, [])
   const rodin = ['syna', 'hjalp', 'plasma', 'tdrap', 'minni', 'muna'].indexOf(id), aktiv = (x: Skrefid) => id === x
   useFrame((_, dt) => {
     if (sid.current !== id) { sid.current = id; t0.current = 0 }
-    t0.current += Math.min(dt, 0.05); const u = aktiv('syna') ? mjuk(0.2, 3.2, t0.current) : 1
+    t0.current += Math.min(dt, 0.05); const u = inn !== undefined ? inn : aktiv('syna') ? mjuk(0.2, 3.2, t0.current) : 1
     if (apc.current) { apc.current.position.set(lerp(-9.5, TH[0] - 1.55, u), lerp(1.6, TH[1] + 0.1, u), 0.6); apc.current.rotation.z = Math.sin(t0.current * 0.8) * 0.08; apc.current.visible = id === 'syna' || id === 'hjalp'; apc.current.scale.setScalar(0.95) }
   })
   const klon = (n: number, o: P3, r: number, tf: number) => (i: number, _t: number, p: THREE.Vector3) => { spiral(i, r, p); const k = mjuk(tf + i * 0.16, tf + 0.8 + i * 0.16, t0.current); p.multiplyScalar(k); p.x += o[0]; p.y += o[1]; p.z += o[2]; return i < n ? Math.max(i ? 0 : 1, k > 0.02 ? 1 : 0) : 0 }
@@ -181,9 +182,9 @@ export const LOGUN: [string, ReactNode][] = [
 ]
 const AT = Array.from({ length: 10 }, (_, i) => { const y = 1 - (2 * i + 1) / 10, r = Math.sqrt(1 - y * y), a = i * 2.39996; return new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a)) })
 const Y = new THREE.Vector3(0, 1, 0)
-function Bfruma({ i, stad, log, ham, onVelja }: { i: number; stad: P3; log: number; ham: 'bid' | 'rangt' | 'rett' | 'hverfur'; onVelja: () => void }) {
+function Bfruma({ i, stad, rett = [1.1, 0, 0], log, ham, onVelja }: { i: number; stad: P3; /** Þar sem rétta fruman bindur vakann. */ rett?: P3; log: number; ham: 'bid' | 'rangt' | 'rett' | 'hverfur'; onVelja: () => void }) {
   const g = useRef<THREE.Group>(null), t = useRef(i), [yfir, setYfir] = useState(false), m = useGler(FL.b, 1)
-  useFrame((_, dt) => { t.current += Math.min(dt, 0.05); const e = g.current; if (!e) return; const k = Math.min(1, dt * 4), mark = ham === 'rett' ? 1.35 : ham === 'hverfur' ? 0.0001 : yfir ? 1.12 : 1; e.scale.setScalar(lerp(e.scale.x, mark, k)); e.position.x = lerp(e.position.x, ham === 'rett' ? 1.1 : stad[0], k) + (ham === 'rangt' ? Math.sin(t.current * 34) * 0.05 : 0); e.position.y = lerp(e.position.y, ham === 'rett' ? 0 : stad[1] + Math.sin(t.current + i) * 0.05, k); e.rotation.y = Math.sin(t.current * 0.4 + i) * 0.35 })
+  useFrame((_, dt) => { t.current += Math.min(dt, 0.05); const e = g.current; if (!e) return; const k = Math.min(1, dt * 4); e.visible = ham !== 'hverfur' || e.scale.x > 0.02; const mark = ham === 'rett' ? 1.35 : ham === 'hverfur' ? 0.0001 : yfir ? 1.12 : 1; e.scale.setScalar(lerp(e.scale.x, mark, k)); e.position.x = lerp(e.position.x, ham === 'rett' ? rett[0] : stad[0], k) + (ham === 'rangt' ? Math.sin(t.current * 34) * 0.05 : 0); e.position.y = lerp(e.position.y, ham === 'rett' ? rett[1] : stad[1] + Math.sin(t.current + i) * 0.05, k); e.rotation.y = Math.sin(t.current * 0.4 + i) * 0.35 })
   return (
     <group ref={g} position={stad} onClick={(e) => { e.stopPropagation(); if (ham === 'bid' || ham === 'rangt') onVelja() }} onPointerOver={(e) => { e.stopPropagation(); setYfir(true); document.body.style.cursor = 'pointer' }} onPointerOut={() => { setYfir(false); document.body.style.cursor = '' }}>
       <mesh material={m} renderOrder={3}><sphereGeometry args={[0.72, 36, 26]} /></mesh><mesh><sphereGeometry args={[0.42, 28, 20]} /><meshPhysicalMaterial color={ham === 'rett' ? FL.minni : '#7a52c8'} roughness={0.45} envMapIntensity={0.3} /></mesh>
@@ -193,20 +194,23 @@ function Bfruma({ i, stad, log, ham, onVelja }: { i: number; stad: P3; log: numb
 }
 export type KlonStig = 'leita' | 'bundin' | 'fjolgun' | 'motefni' | 'bilud'
 /** Klónval: smelltu á B-frumuna sem hefur viðtaka sem passar við mótefnavakann. */
-export function Klonsena({ vaki, rod, stig, rangt, onVelja }: { vaki: number; rod: number[]; stig: KlonStig; rangt: number | null; onVelja: (i: number) => void }) {
-  const t0 = useRef(0), sid = useRef(''), mot = useProtein('motefni'), syk = useRef<THREE.Group>(null)
-  useFrame((_, dt) => { if (sid.current !== stig) { sid.current = stig; t0.current = 0 } t0.current += Math.min(dt, 0.05); if (syk.current) { syk.current.rotation.y += dt * 0.35; const n = stig === 'leita' ? -4 : -1.35; syk.current.position.x += (n - syk.current.position.x) * Math.min(1, dt * 2.4); const s = stig === 'motefni' ? 1 - mjuk(5, 7, t0.current) : 1; syk.current.scale.setScalar(s + 0.0001) } })
+const KLONB = { a: [-4, 0] as const, b: [-1.35, 0] as const, rett: [1.1, 0, 0] as P3, kl: [2.4, 0] as const, st: (i: number): P3 => [0.4 + (i % 3) * 2.15, (1 - Math.floor(i / 3)) * 2.25, (slembi(i) - 0.5) * 0.6], nafn: [2.55, 3.5, 0] as P3, nv: -1.85 }
+/** Sama sena fyrir síma: sýkillinn er efst og frumurnar undir honum. */
+const KLONL = { a: [0, 3] as const, b: [0, 2.1] as const, rett: [0, -0.35, 0] as P3, kl: [0, -1.2] as const, st: (i: number): P3 => [(i % 3 - 1) * 2.1, 0.35 - Math.floor(i / 3) * 2.15, (slembi(i) - 0.5) * 0.4], nafn: [0, -3.45, 0] as P3, nv: 1.65 }
+export function Klonsena({ vaki, rod, stig, rangt, onVelja, lodrett }: { lodrett?: boolean; vaki: number; rod: number[]; stig: KlonStig; rangt: number | null; onVelja: (i: number) => void }) {
+  const L = lodrett ? KLONL : KLONB, t0 = useRef(0), sid = useRef(''), mot = useProtein('motefni'), syk = useRef<THREE.Group>(null)
+  useFrame((_, dt) => { if (sid.current !== stig) { sid.current = stig; t0.current = 0 } t0.current += Math.min(dt, 0.05); if (syk.current) { syk.current.rotation.y += dt * 0.35; const n = stig === 'leita' ? L.a : L.b, kk = Math.min(1, dt * 2.4); syk.current.position.x += (n[0] - syk.current.position.x) * kk; syk.current.position.y += (n[1] - syk.current.position.y) * kk; const s = stig === 'motefni' ? 1 - mjuk(5, 7, t0.current) : 1; syk.current.scale.setScalar(s + 0.0001) } })
   const V = useMemo(() => new THREE.Vector3(), [])
   return (
     <group>
-      <group ref={syk} position={[-4, 0, 0]}><mesh><icosahedronGeometry args={[1, 10]} /><meshPhysicalMaterial color="#6fae3a" roughness={0.5} clearcoat={0.4} envMapIntensity={0.3} /></mesh>{AT.map((v, k) => <group key={k} position={v.clone().multiplyScalar(1)} quaternion={new THREE.Quaternion().setFromUnitVectors(Y, v)}><mesh position={[0, 0.2, 0]} scale={1.15}>{LOGUN[vaki][1]}<meshPhysicalMaterial color="#ffd23d" emissive="#ffb03d" emissiveIntensity={0.25} roughness={0.35} clearcoat={0.6} envMapIntensity={0.35} /></mesh></group>)}</group>
-      {rod.map((l, i) => <Bfruma key={`${vaki}-${i}`} i={i} log={l} stad={[0.4 + (i % 3) * 2.15, (1 - Math.floor(i / 3)) * 2.25, (slembi(i) - 0.5) * 0.6]} ham={stig === 'leita' ? (rangt === i ? 'rangt' : 'bid') : l === vaki && (stig === 'bundin' || stig === 'bilud') ? 'rett' : 'hverfur'} onVelja={() => onVelja(i)} />)}
-      <Hopur n={22} litur={FL.plasma} r={0.5} f={(i, _t, p) => { if (stig !== 'fjolgun' && stig !== 'motefni') return 0; const k = stig === 'motefni' ? 1 : mjuk(0.1 + i * 0.14, 0.9 + i * 0.14, t0.current); spiral(i, 0.72, p).multiplyScalar(k); p.x += 2.4; return i % 5 === 2 ? 0 : 1 }} />
-      <Hopur n={22} litur={FL.minni} r={0.46} f={(i, _t, p) => { if (stig !== 'fjolgun' && stig !== 'motefni') return 0; const k = stig === 'motefni' ? 1 : mjuk(0.1 + i * 0.14, 0.9 + i * 0.14, t0.current); spiral(i, 0.72, p).multiplyScalar(k); p.x += 2.4; return i % 5 === 2 ? 1 : 0 }} />
-      {stig === 'motefni' && <Agnir n={60} litur={FL.mot} ljos={0.25} f={(i, _t, o) => { const u = mjuk(i * 0.04, 1.6 + i * 0.05, t0.current), v = AT[i % 10]; spiral(i % 22, 0.72, V); o.position.set(lerp(2.4 + V.x, -1.35 + v.x * 1.5, u), lerp(V.y, v.y * 1.5, u) + Math.sin(u * 3) * 0.6, lerp(V.z, v.z * 1.5, u)); o.rotation.set(i, i * 1.6 + u * 3, i * 2.2); o.scale.setScalar(0.12 * mjuk(0, 0.1, u) * (1 - mjuk(5, 7, t0.current))) }}><primitive object={mot} attach="geometry" /></Agnir>}
-      {stig === 'fjolgun' && <Fljot leid={[[2.4, 3.6, 0.8], [2.4, 1.8, 0.8], [2.4, 0, 0.8]]} n={40} litur="#fff08a" r={0.07} ljos={1} magn={() => 1} hradi={0.4} dreif={0.7} />}
-      <Merki position={[stig === 'leita' ? -4 : -1.35, -1.85, 0]} texti="Mótefnavaki" />
-      {stig === 'leita' ? <Merki position={[2.55, 3.5, 0]} texti="B-frumur, hver með sinn viðtaka" flokkur="daufur" /> : stig === 'bundin' || stig === 'bilud' ? <Merki position={[1.1, 1.5, 0]} texti="Rétta B-fruman" /> : <><Merki position={[2.4, -3.2, 0]} hlid={-10} texti="Plasmafrumur" flokkur="efni" breyta={(e) => e.style.setProperty('--c', FL.plasma)} /><Merki position={[2.4, -3.2, 0]} hlid={10} texti="Minnisfrumur" flokkur="efni" breyta={(e) => e.style.setProperty('--c', FL.minni)} /></>}
+      <group ref={syk} position={[stig === 'leita' ? L.a[0] : L.b[0], L.a[1], 0]}><mesh><icosahedronGeometry args={[1, 10]} /><meshPhysicalMaterial color="#6fae3a" roughness={0.5} clearcoat={0.4} envMapIntensity={0.3} /></mesh>{AT.map((v, k) => <group key={k} position={v.clone().multiplyScalar(1)} quaternion={new THREE.Quaternion().setFromUnitVectors(Y, v)}><mesh position={[0, 0.2, 0]} scale={1.15}>{LOGUN[vaki][1]}<meshPhysicalMaterial color="#ffd23d" emissive="#ffb03d" emissiveIntensity={0.25} roughness={0.35} clearcoat={0.6} envMapIntensity={0.35} /></mesh></group>)}</group>
+      {rod.map((l, i) => <Bfruma key={`${vaki}-${i}`} i={i} log={l} stad={L.st(i)} rett={L.rett} ham={stig === 'leita' ? (rangt === i ? 'rangt' : 'bid') : l === vaki && (stig === 'bundin' || stig === 'bilud') ? 'rett' : 'hverfur'} onVelja={() => onVelja(i)} />)}
+      <Hopur n={22} litur={FL.plasma} r={0.5} f={(i, _t, p) => { if (stig !== 'fjolgun' && stig !== 'motefni') return 0; const k = stig === 'motefni' ? 1 : mjuk(0.1 + i * 0.14, 0.9 + i * 0.14, t0.current); spiral(i, 0.72, p).multiplyScalar(k); p.x += L.kl[0]; p.y += L.kl[1]; return i % 5 === 2 ? 0 : 1 }} />
+      <Hopur n={22} litur={FL.minni} r={0.46} f={(i, _t, p) => { if (stig !== 'fjolgun' && stig !== 'motefni') return 0; const k = stig === 'motefni' ? 1 : mjuk(0.1 + i * 0.14, 0.9 + i * 0.14, t0.current); spiral(i, 0.72, p).multiplyScalar(k); p.x += L.kl[0]; p.y += L.kl[1]; return i % 5 === 2 ? 1 : 0 }} />
+      {stig === 'motefni' && <Agnir n={60} litur={FL.mot} ljos={0.25} f={(i, _t, o) => { const u = mjuk(i * 0.04, 1.6 + i * 0.05, t0.current), v = AT[i % 10]; spiral(i % 22, 0.72, V); o.position.set(lerp(L.kl[0] + V.x, L.b[0] + v.x * 1.5, u), lerp(L.kl[1] + V.y, L.b[1] + v.y * 1.5, u) + Math.sin(u * 3) * 0.6, lerp(V.z, v.z * 1.5, u)); o.rotation.set(i, i * 1.6 + u * 3, i * 2.2); o.scale.setScalar(0.12 * mjuk(0, 0.1, u) * (1 - mjuk(5, 7, t0.current))) }}><primitive object={mot} attach="geometry" /></Agnir>}
+      {stig === 'fjolgun' && <Fljot leid={[[L.kl[0], L.kl[1] + 3.6, 0.8], [L.kl[0], L.kl[1] + 1.8, 0.8], [L.kl[0], L.kl[1], 0.8]]} n={40} litur="#fff08a" r={0.07} ljos={1} magn={() => 1} hradi={0.4} dreif={0.7} />}
+      <Merki position={lodrett ? [stig === 'leita' ? L.a[0] : L.b[0], (stig === 'leita' ? L.a[1] : L.b[1]) + L.nv, 0] : [stig === 'leita' ? -4 : -1.35, L.nv, 0]} texti="Mótefnavaki" />
+      {stig === 'leita' ? <Merki position={L.nafn} texti="B-frumur, hver með sinn viðtaka" flokkur={lodrett ? 'daufur i-leik' : 'daufur'} /> : stig === 'bundin' || stig === 'bilud' ? <Merki position={lodrett ? [0, -1.75, 0] : [1.1, 1.5, 0]} texti="Rétta B-fruman" /> : <><Merki position={lodrett ? [-1.5, -4.1, 0] : [2.4, -3.2, 0]} hlid={-10} texti="Plasmafrumur" flokkur="efni" breyta={(e) => e.style.setProperty('--c', FL.plasma)} /><Merki position={lodrett ? [1.5, -4.1, 0] : [2.4, -3.2, 0]} hlid={10} texti="Minnisfrumur" flokkur="efni" breyta={(e) => e.style.setProperty('--c', FL.minni)} /></>}
     </group>
   )
 }

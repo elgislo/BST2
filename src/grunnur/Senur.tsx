@@ -10,7 +10,7 @@ import { Merki } from '../svid/Merki'
 import { KubbSena } from '../vefir/Kubbar'
 import { FJORIR, GILDI, HEILD, HOL, ISL, NIU, PUNKTAR, POR, SVAEDI, type Hol } from './gogn'
 
-const MJO = innerWidth < 760, lerp = THREE.MathUtils.lerp, V = (p: P3) => new THREE.Vector3(...p), YY = new THREE.Vector3(0, 1, 0)
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches), lerp = THREE.MathUtils.lerp, V = (p: P3) => new THREE.Vector3(...p), YY = new THREE.Vector3(0, 1, 0)
 const L = (id: string) => LIFFAERI.find((x) => x.id === id)!
 type Likan = ReturnType<typeof useLikan>
 const midja = (m: Likan, id: string): P3 => PUNKTAR[id]?.p ?? L(id).p ?? (m.kassi[id].getCenter(new THREE.Vector3()).toArray() as P3)

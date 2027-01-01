@@ -10,7 +10,7 @@ import { Nofn } from '../svid/Nofn'
 import type { Atvik, Skref, Straumteg, Syra } from './gogn'
 
 type P3 = [number, number, number]
-const MJO = innerWidth < 760, V = (p: P3) => new THREE.Vector3(...p), L = (id: string) => LIFFAERI.find((x) => x.id === id)!
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches), V = (p: P3) => new THREE.Vector3(...p), L = (id: string) => LIFFAERI.find((x) => x.id === id)!
 export const LITIR: Record<Straumteg, string> = { taug: '#ffd84a', hormon: '#d884ff', vatn: '#5ab8ff', blod: '#ff4a4a', loft: '#b4c4d4' }
 /** Æskileg gildi líkamans. Senan eltir þau mjúklega. */
 export interface Lif { puls: number; ond: number; thr: number; vod: number; mag: number }

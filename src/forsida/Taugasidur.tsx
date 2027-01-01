@@ -4,7 +4,8 @@ import { hopurSidu } from './skipan'
 import { SkynSena, TaugarSena } from './Taugakerfi'
 import { Haus } from '../svid/Haus'
 import { Hledsla } from '../svid/Hledsla'
-import { Strigi, type Horn } from '../svid/Leiksvid'
+import { Mal } from '../components/Mal'
+import { Leiksvid, Strigi, type Horn } from '../svid/Leiksvid'
 import { LAUST, useNytt, useSnerting } from '../svid/Simi'
 import { Skuffa } from '../svid/Skuffa'
 import '../svid/kaflaforsida.css'
@@ -67,6 +68,15 @@ function HopSida({ slod, lysing, heim, horn, min, max, ljomi, sena }: {
     </ol>
   )
 
+  // Í síma er þetta eitt spjald eins og í köflunum. Áfram opnar fyrsta kaflann.
+  if (ny) return (
+    <Leiksvid titill={titill} heim={heim} hamir={[['yfirlit', titill]]} ham="yfirlit" onHam={() => {}} lykill={slod} blad={<>
+      <h2>{titill}</h2><Mal>{lysing}</Mal>
+      <div className="takkar kaflarod">{kaflar.map((k) => <button key={k.slod} type="button" onClick={() => opna(k.slod)}><b>{k.nafn}</b><small>{k.x}</small></button>)}</div>
+      <div className="takkar"><button type="button" onClick={() => opna(kaflar[0].slod)}>Áfram</button></div></>}>
+      <Strigi horn={horn} hlidrun={0.14} min={min} max={max} ljomi={ljomi} lysing={`Þrívíddarmynd: ${titill}. Smelltu á hluta til að opna kafla.`}><Suspense fallback={null}>{sena(bent, opna)}</Suspense></Strigi>
+    </Leiksvid>
+  )
   return (
     <div className={`leiksvid k-fram ${ny ? 's-ny' : ''}`} ref={rot}>
       <div className={`svidsmynd ${inn ? 'inn' : ''}`}>

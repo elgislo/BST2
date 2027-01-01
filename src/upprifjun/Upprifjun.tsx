@@ -17,7 +17,7 @@ import { Mal } from '../components/Mal'
 const Beinin = lazy(() => import('./Beinin')), Stodmynd = lazy(() => import('./Stodmynd'))
 type Ham = 'prof' | 'spjold' | 'glosur' | 'par' | 'tolur' | 'ord' | 'kort'
 const HAMIR: [Ham, string][] = [['prof', 'Stóra prófið'], ['spjold', 'Æfingaspjöld'], ['glosur', 'Námsglósur'], ['par', 'Samanburður'], ['tolur', 'Tölur'], ['kort', 'Hormónakort'], ['ord', 'Orðasafn']]
-const MJO = innerWidth < 760
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 const HEILL: Horn = { fra: [0.5, 2.6, 21], a: [0, 2.4, 0] }, PARH: Horn = MJO ? { fra: [0, 0.6, 19.5], a: [0, -0.9, 0] } : { fra: [0, 0.7, 17], a: [0, -0.1, 0] }
 const stokka = <T,>(a: T[]) => a.map((x) => [Math.random(), x] as const).sort((p, q) => p[0] - q[0]).map((x) => x[1])
 

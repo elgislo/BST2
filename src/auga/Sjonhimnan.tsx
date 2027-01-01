@@ -97,3 +97,6 @@ function Tjald({ skot, grof, lag }: { skot: number; grof: boolean; lag: Lag | nu
   const t = useTimi(skot), f = () => (skot ? t.current : 0)
   return <><Frumur grof={grof} lag={lag} ljos={f} /><Ljosfall t={f} grof={grof} />{!lag && <><Merki position={[W, Y.sim + 0.05, 1.2]} hlid={24} texti="Símar að sjóntaug" flokkur="lina" /><Merki position={[W - 0.1, Y.hnod - 0.1, 1.4]} hlid={24} texti="Hnoðfrumur" flokkur="lina" /><Merki position={[W - 0.1, Y.tvi, 1.5]} hlid={24} texti="Tvískautafrumur" flokkur="lina" /><Merki position={[W - 0.1, Y.ytri + 0.1, 1.6]} hlid={24} texti="Stafir og keilur" flokkur="lina" /><Merki position={[W - 0.1, Y.litar, 1.6]} hlid={24} texti="Litarþekja" flokkur="lina" /></>}</>
 }
+
+/* Senurnar eru líka notaðar í símaútgáfunni, src/simi. */
+export { Blettprof, dyfi, ryma, W as HIMNUBREIDD, HORN as HIMNUHORN, type Lag, LOG, Tjald }

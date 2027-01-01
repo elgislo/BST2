@@ -76,3 +76,6 @@ export default function Ljosop({ ramma }: { ramma: Rammi }) {
     </Strigi>
   </Leiksvid>
 }
+
+/* Senurnar eru líka notaðar í símaútgáfunni, src/simi. */
+export { Eitt, HAEKK, HORN as LJOSOPSHORN, LEID as VIDBRAGDSLEID, thvermal, Vidbragd }

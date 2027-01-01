@@ -10,7 +10,7 @@ import { LIFFAERI } from './gogn'
 import { Eitt, useLikan } from './Senur'
 
 type P3 = [number, number, number]
-export const MJO = innerWidth < 760
+export const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 /** Hluti sem hægt er að smella á í kynningu kafla. net eru líffæri úr gogn.ts, notuð í Bolur. */
 export interface Hluti { id: string; n: string; /** Styttra heiti á takka í síma. */ s?: string; la?: string; x: string; b: string; r?: string[]; net?: string[]; p?: P3; hl?: number }
 

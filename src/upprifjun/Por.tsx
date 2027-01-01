@@ -13,7 +13,7 @@ import type { ParIdOfn } from '../ofnaemi/PorOfn'
 
 const PorStod = lazy(() => import('./PorStod')), PorOfn = lazy(() => import('../ofnaemi/PorOfn'))
 
-const MJO = innerWidth < 760, X = MJO ? 1.95 : 3, YY = new THREE.Vector3(0, 1, 0)
+const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches), X = MJO ? 1.95 : 3, YY = new THREE.Vector3(0, 1, 0)
 export const HLID = ['#5ab8ff', '#ffb45a']
 const gler = (c: string, s = 1) => glerefni(c, s)
 const useGler = (c: string, s = 1) => useMemo(() => gler(c, s), [])

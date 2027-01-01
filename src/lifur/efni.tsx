@@ -7,7 +7,7 @@ import { Undirsidur } from '../svid/Haus'
 
 /** Það sem allir flipar kaflans fá frá Lifur.tsx og setja beint á Leiksvid. */
 export interface Rammi { titill: string; heim: () => void; hamir: [string, string][]; ham: string; onHam: (h: string) => void }
-export const MJO = innerWidth < 760
+export const MJO = innerWidth < 760 || (innerHeight <= 500 && matchMedia('(pointer: coarse)').matches)
 export const useLifur = () => useNet('lifur')
 export const LITIR = { lifur: '#8c3a30', lifur2: '#5a1d1a', port: '#5f63cf', slag: '#dc3b3b', blaaed: '#3d6cc0', gall: '#93b83c', glu: '#ffcf4a', nh: '#c48bff', bili: '#ff9d2e', thvag: '#6fd0ff', bakt: '#6fe08a' }
 export const LIFRARGERD: Vefjagerd = { a: LITIR.lifur, b: LITIR.lifur2, tid: 2.6, hryf: 0.012, blodrur: 0.22, btid: 15, gljai: 0.55 }
