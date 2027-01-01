@@ -6,7 +6,7 @@ const LYF = '#9fe0c8'
 
 export const prasikvantel: Lyfjagogn = {
   id: 'prasikvantel', n: 'Prasíkvantel', efni: 'Prasíkvantel', flokkur: 'syking', lina: 'Ormar í blóði og bandormar', litur: LYF,
-  systur: [['Níklósamíð', 'Oxamníkín'], 'RD 712; GG 1448'],
+  systur: [['Níklósamíð', 'Oxamníkín', 'Arprasíkvantel'], 'RD 712; GG 1448', ['arpzq']],
   ferd: [
     { ...munnur('Töflur', 'Töflurnar eru gleyptar heilar með vatni því lyfið er beiskt.'), b: '462; GG 1457' },
     { id: 'tharmar', n: 'Þarmar', h: 'Fer hratt inn', x: 'Lyfið frásogast vel og nær hámarki í blóði eftir eina til tvær klukkustundir.', b: 'GG 1457; RD 712', vegur: 'tharmar', fra: 'tafla', til: 'virkt', lif: SMA },

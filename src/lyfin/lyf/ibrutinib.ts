@@ -5,7 +5,7 @@ const LYF = '#ffc0a0'
 
 export const ibrutinib: Lyfjagogn = {
   id: 'ibrutinib', n: 'Íbrútíníb', efni: 'Íbrútíníb', flokkur: 'krabbi', lina: 'Langvinnt eitilfrumuhvítblæði', litur: LYF,
-  systur: [['Akalabrútíníb'], 'RD 728'],
+  systur: [['Akalabrútíníb', 'Zanúbrútiníb'], 'RD 728', ['zanalpine']],
   ferd: [
     { ...munnur('Hylki', 'Lyfið er tekið inn.'), b: '462', r: ['ibrres'] },
     { id: 'tharmar', n: 'Þarmar', h: 'Frásogast', x: 'Lyfið frásogast úr þörmunum og fer með blóðinu um líkamann.', r: ['ibrres'], vegur: 'tharmar', fra: 'tafla', til: 'virkt', lif: SMA },

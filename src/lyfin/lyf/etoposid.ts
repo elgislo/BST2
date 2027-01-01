@@ -6,7 +6,7 @@ const LYF = '#ffd08a'
 
 export const etoposid: Lyfjagogn = {
   id: 'etoposid', n: 'Etópósíð', efni: 'Etópósíð', flokkur: 'krabbi', lina: 'Eistnakrabbamein og smáfrumukrabbamein í lungum', litur: LYF,
-  systur: [['Teníposíð'], 'GG 1716'],
+  systur: [['Teníposíð', 'Írínótekan'], 'GG 1716; RD 721'],
   ferd: [
     { id: 'handleggur', n: 'Æð eða töflur', h: 'Hægt í æð', x: 'Lyfið er gefið hægt í æð, annars getur blóðþrýstingur fallið. Í töflum frásogast að meðaltali um helmingur.', b: 'GG 1715, 1716', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     { ...hjarta(' Það er smíðað úr efni sem finnst í plöntunni Podophyllum peltatum.'), b: '367; GG 1715' },

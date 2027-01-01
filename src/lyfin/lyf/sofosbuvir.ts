@@ -8,7 +8,7 @@ const ASTRAL = '1.035 manns á sófosbúvíri og velpatasvíri og 116 á lyfleys
 
 export const sofosbuvir: Lyfjagogn = {
   id: 'sofosbuvir', n: 'Sófosbúvír', efni: 'Sófosbúvír', serheiti: ['Sovaldi'], flokkur: 'syking', lina: 'Lifrarbólga C', litur: SOF, heiti: 'Sófosbúvír',
-  systur: [['Daklatasvír', 'Glecaprevír og píbrentasvír', 'Ravídasvír'], 'RD 683', ['glecapib', 'ravidstorm']],
+  systur: [['Daklatasvír', 'Ledípasvír', 'Glecaprevír og píbrentasvír', 'Ravídasvír'], 'RD 683', ['glecapib', 'ravidstorm']],
   ferd: [
     { ...munnur('Gefið með öðru veirulyfi', 'Sófosbúvír er gefið með lyfi sem stöðvar annað prótein í veirunni, til dæmis velpatasvíri.', ['hcvastral']), b: '462; RD 683' },
     { id: 'tharmar', n: 'Þarmar', h: 'Hlífar koma því inn', x: 'Sófosbúvír er forlyf. Á því eru tvær hlífar sem fela hleðslu þess svo það komist gegnum frumuhimnur.', r: ['hcvvirkjun'], vegur: 'tharmar', fra: 'forlyf', til: 'forlyf', lif: SMA },

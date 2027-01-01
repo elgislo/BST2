@@ -3,7 +3,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const formoterol: Lyfjagogn = {
   id: 'formoterol', n: 'Formóteról', efni: 'Formóteról', serheiti: ['Oxis', 'Symbicort'], flokkur: 'ondun', lina: 'Astmi og langvinn lungnateppa', litur: '#5fc8f0',
-  systur: [['Salmeteról'], 'RD 199'],
+  systur: [['Salmeteról', 'Vílanteról'], 'RD 199', ['vilsummit']],
   ferd: [
     { id: 'lungu', n: 'Lungu', h: 'Andað beint á staðinn', x: 'Lyfið fer með loftinu niður í berkjurnar. Í astma er það gefið með barkstera í sama innöndunartæki.', b: '435; GG 1038', vegur: 'loft', fra: 'virkt', til: 'virkt', lif: ['barki', 'lungu'] },
     { id: 'himna', n: 'Frumuhimnan', h: 'Lyfið geymist í himnunni', x: 'Formóteról er fituleysanlegt og smýgur inn í himnu vöðvafrumunnar. Þaðan seytlar það hægt að viðtakanum. Þess vegna varir verkunin í um 12 tíma en ekki 3 til 6 eins og hjá salbútamóli.', b: 'GG 293, 1036', vegur: 'loft', fra: 'virkt', til: 'virkt', lif: ['lungu'] },

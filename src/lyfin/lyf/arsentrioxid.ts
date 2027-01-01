@@ -5,6 +5,7 @@ const LYF = '#d0d0a0'
 
 export const arsentrioxid: Lyfjagogn = {
   id: 'arsentrioxid', n: 'Arsentríoxíð', efni: 'Arsentríoxíð', flokkur: 'krabbi', lina: 'Bráðahvítblæði af gerðinni APL', litur: LYF,
+  systur: [['Realgar-Indigo naturalis formulation'], '', ['rifapl']],
   ferd: [
     { id: 'handleggur', n: 'Æð', h: 'Innrennsli', x: 'Arsen er þekkt eitur. Lyfið frásogast vel úr þörmum en er gefið í æð við krabbameini.', b: 'GG 1723', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     { ...hjarta(' Það fer inn í frumur um sykurflutningsprótín.'), b: '367; GG 1723' },
