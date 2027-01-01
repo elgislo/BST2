@@ -11,10 +11,11 @@ export const hib: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'heili', n: 'Heilahimnurnar', p: [0.05, 7.4, 0.6], hl: 90, lif: ['heili'], d: 9, m: '30 tilfelli í 0', an: { h: 'Heilahimnubólga í ungum börnum', x: 'Hib var algengasta orsök heilahimnubólgu af völdum baktería hjá börnum. Allt að 5 af 100 dóu í ríkum löndum, tífalt fleiri í fátækum.', r: ['hibfin'] }, med: { h: 'Sjúkdómurinn hvarf', x: 'Í Helsinki fækkaði tilfellum hjá börnum yngri en 5 ára úr 30 árið 1986 í ekkert árið 1991 eftir að öll ungbörn voru bólusett.', r: ['hibfin'] } },
+    { id: 'lungu', n: 'Lungun', p: [0.5, 4.4, 0.6], hl: 90, lif: ['lungu'], m: '10 tilfelli í 0', an: { h: 'Lungnabólga', x: 'Hib veldur líka lungnabólgu hjá ungum börnum.', r: ['hibgam'] }, med: { h: 'Engin Hib-lungnabólga', x: 'Í Gambíu fékk ekkert bólusett barn lungnabólgu af völdum Hib en 10 í samanburðarhópnum. Lungnabólgum alls fækkaði um fimmtung, svo Hib veldur um fimmtungi lungnabólgu þar.', r: ['hibgam'] } },
+    { id: 'heili', n: 'Heilahimnurnar', p: [0.05, 7.4, 0.6], hl: 90, lif: ['heili'], d: 9, m: '30 tilfelli í 0', an: { h: 'Heilahimnubólga í ungum börnum', x: 'Hib var algengasta orsök heilahimnubólgu af völdum baktería hjá börnum. Allt að 5 af 100 dóu í ríkum löndum, tífalt fleiri í fátækum.', r: ['hibfin'] }, med: { h: 'Sjúkdómurinn hvarf', x: 'Í Helsinki fækkaði tilfellum hjá börnum yngri en 5 ára úr 30 árið 1986 í ekkert árið 1991 eftir að öll ungbörn voru bólusett. Í Gambíu voru 42.848 ungbörn valin af handahófi. Eftir þrjá skammta fékk 1 bólusett barn alvarlega Hib-sýkingu en 19 í samanburðarhópnum.', r: ['hibfin', 'hibgam'] } },
   ],
   auka: [
-    { id: 'engin', n: 'Aukaverkanir', p: [0.85, -2.6, 0.5], tala: 'Ekki lýst í heimildinni', h: 'Engar lifandi bakteríur', x: 'Bóluefnið er aðeins sykur og prótein. Það getur því ekki valdið sýkingu eins og lifandi bóluefni geta hjá fólki með veikt ónæmiskerfi.', b: 'Ja 730, 737' },
+    { id: 'engin', n: 'Engin sýking', p: [0.85, -2.6, 0.5], tala: 'Ekki lifandi', h: 'Engar lifandi bakteríur', x: 'Bóluefnið er aðeins sykur og prótein. Það getur því ekki valdið sýkingu eins og lifandi bóluefni geta hjá fólki með veikt ónæmiskerfi.', b: 'Ja 730, 737' },
   ],
   spurn: [
     { q: 'Af hverju er sykurinn tengdur próteini?', o: ['Svo T-hjálparfrumur hjálpi B-frumunum', 'Svo hann frásogist', 'Svo hann endist lengur í glasinu', 'Svo hann drepi bakteríuna'], x: 'Þetta kallast samtengt bóluefni.', b: 'Ja 737' },

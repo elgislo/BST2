@@ -15,6 +15,7 @@ export const gulusott: Lyfjagogn = {
   ],
   auka: [
     { id: 'veikt', n: 'Sýking hjá ónæmisbældum', p: [0.25, 3.8, 0.6], alv: true, tala: 'Sjaldgæft', h: 'Lifandi bóluefni', x: 'Lifandi bóluefni geta valdið alvarlegri sýkingu hjá fólki með veikt ónæmiskerfi. Hjá þeim dvínar verndin líka.', b: 'Ja 730', r: ['gulmeta'] },
+    { id: 'liffaeri', n: 'Veiran dreifist í líffæri', p: [-0.6, 3, 0.7], alv: true, tala: 'Mjög sjaldgæft', h: 'Bóluefnisveiran veldur líffærabilun', x: 'Örsjaldan fjölgar bóluefnisveiran sér eins og villt veira og skemmir líffæri, til dæmis lifur. Í birtum greinum fundust 62 staðfest tilfelli og 35 þeirra dóu. Öll komu eftir fyrstu bólusetningu.', r: ['yelvisc'] },
   ],
   spurn: [
     { q: 'Hvers konar bóluefni er gulusóttarbóluefnið?', o: ['Lifandi veikluð veira', 'Óvirk veira', 'Prótein', 'Eitur'], x: 'Veiran fjölgar sér illa í mönnum.', b: 'Ja 733' },
