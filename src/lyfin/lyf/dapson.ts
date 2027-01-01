@@ -25,7 +25,7 @@ export const dapson: Lyfjagogn = {
   auka: [
     { id: 'blod', n: 'Rauð blóðkorn springa', p: [0.25, 3.8, 0.6], kort: 'blod', alv: true, tala: 'Fer eftir skammti', h: 'Rauð blóðkorn brotna niður', x: 'Dapsón oxar rauð blóðkorn. Fólk með G6PD-skort, sem er nærri hálfur milljarður manna, ver blóðkornin verr og þau springa. Því er prófað fyrir skortinum áður ef hægt er.', b: 'GG 1564' },
     { id: 'methem', n: 'Methemóglóbín í blóði', p: [-0.55, 3.9, 0.8], tala: 'Algengt', h: 'Blóðið flytur minna súrefni', x: 'Efnið sem lifrin býr til breytir blóðrauða svo hann bindur ekki súrefni.', b: 'GG 1564' },
-    { id: 'einkirni', n: 'Hiti og eitlabólga', p: [0, 6.0, 0.6], alv: true, tala: 'Sjaldgæft', h: 'Veikindi sem líkjast einkirningasótt', x: 'Stundum koma veikindi sem líkjast einkirningasótt og geta verið banvæn.', b: 'GG 1564' },
+    { id: 'einkirni', n: 'Hiti og eitlabólga', p: [0, 6.0, 0.6], alv: true, tala: 'Sjaldgæft', h: 'Veikindi sem líkjast einkirningasótt', x: 'Stundum koma veikindi sem líkjast einkirningasótt og geta verið banvæn. Í Kína var genið HLA-B*13:01 sterkasti áhættuþátturinn. Hjá þeim sem höfðu það ekki var hættan 0,2% en 1,4% hjá öllum. Genið er algengt í Asíu en nær óþekkt í Evrópu og Afríku.', b: 'GG 1564', r: ['dapshla'] },
   ],
   spurn: [
     { q: 'Hvaða efni líkist dapsón?', o: ['PABA', 'Fólati', 'Glúkósa', 'Kólesteróli'], x: 'Það keppir við PABA um ensím í fólatsmíðinni.', b: 'GG 1563' },

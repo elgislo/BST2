@@ -19,7 +19,7 @@ export const fenobarbital: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'flog', n: 'Flog', p: HOFUD, hl: 90, lif: ['heili'], m: 'GABA hamlar lengur', an: { h: 'Rafboð breiðast út', x: 'Í flogi kveikja taugafrumur hver í annarri og boðin breiðast um heilann. GABA er helsta hamlandi boðefnið.', b: 'GG 593' }, med: { h: 'Göngin opin lengur', x: 'Lyfið sest á GABA-A-viðtakann. Klóríðgöngin haldast lengur opin í hvert sinn sem GABA sest á hann. Taugafrumurnar verða tregari til að kveikja.', b: 'GG 593, 594; RD 588' } },
+    { id: 'flog', n: 'Flog', p: HOFUD, hl: 90, lif: ['heili'], m: 'GABA hamlar lengur', an: { h: 'Rafboð breiðast út', x: 'Í flogi kveikja taugafrumur hver í annarri og boðin breiðast um heilann. GABA er helsta hamlandi boðefnið.', b: 'GG 593' }, med: { h: 'Göngin opin lengur', x: 'Lyfið sest á GABA-A-viðtakann. Klóríðgöngin haldast lengur opin í hvert sinn sem GABA sest á hann. Taugafrumurnar verða tregari til að kveikja. Hjá nýburum með flog voru 80% floglaus í sólarhring eftir fenóbarbítal en 28% eftir levetírasetam. Aukaverkanir voru þó algengari eftir fenóbarbítal.', b: 'GG 593, 594; RD 588', r: ['fenonyb'] } },
     { id: 'gerd', n: 'Tegundir floga', p: [0.05, 7.4, 0.6], hl: -90, lif: ['heili'], m: 'Krampaflog og staðflog', an: { h: 'Margar gerðir floga', x: 'Flog eru af ólíkum gerðum og lyfin duga misvel á þær.', b: 'GG 594' }, med: { h: 'Ekki á störuflog', x: 'Lyfið dugar á krampaflog og staðflog en ekki á störuflog. Það dregur úr flogum í skömmtum sem svæfa ekki.', b: 'GG 593, 594' } },
   ],
   auka: [

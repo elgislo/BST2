@@ -19,7 +19,7 @@ export const stiboglukonat: Lyfjagogn = {
     { t: 'Áhrifin', g: 'ahrif' },
   ],
   ahrif: [
-    { id: 'milta', n: 'Milta', p: MILTA, hl: 90, lif: ['milta'], m: 'Sníkjudýrin í átfrumunum deyja', an: { h: 'Leishmania í innri líffærum', x: 'Sníkjudýrið býr í átfrumum í innri líffærum, svo sem miltanu. Án meðferðar dregur sýkingin til dauða.', b: 'GG 1423' }, med: { h: 'Varnir sníkjudýrsins bregðast', x: 'Eitraða antímonið truflar efnið sem ver sníkjudýrið gegn oxun. Áður læknuðust yfir 85 af 100.', b: 'GG 1436' } },
+    { id: 'milta', n: 'Milta', p: MILTA, hl: 90, lif: ['milta'], m: 'Sníkjudýrin í átfrumunum deyja', an: { h: 'Leishmania í innri líffærum', x: 'Sníkjudýrið býr í átfrumum í innri líffærum, svo sem miltanu. Án meðferðar dregur sýkingin til dauða.', b: 'GG 1423' }, med: { h: 'Varnir sníkjudýrsins bregðast', x: 'Eitraða antímonið truflar efnið sem ver sníkjudýrið gegn oxun. Áður læknuðust yfir 85 af 100. Í Austur-Afríku læknuðust enn um 94%. Með paromomýsíni læknuðust jafn margir á styttri tíma.', b: 'GG 1436', r: ['ssgpm'] } },
     { id: 'onaemi', n: 'Ónæmi', p: [-0.6, 2.7, 0.75], hl: -90, lif: ['lifur'], m: 'Gagnslaust á Indlandi', an: { h: 'Lengi aðallyfið', x: 'Antímonlyf hafa verið notuð síðan 1945.', b: 'GG 1435' }, med: { h: 'Sníkjudýrin urðu ónæm', x: 'Á Indlandi hefur ónæmi gert lyfið gagnslaust. Þar eru amfóterisín B og miltefósín notuð. Annars staðar gagnast það enn.', b: 'GG 1423, 1436' } },
     { id: 'hud', n: 'Húð', p: [2.1, 0.2, 0.5], hl: -70, sv: 'blettur', d: 8, m: 'Sár í húð gróa', an: { h: 'Sár í húð', x: 'Sárin gróa oft sjálf á mánuðum en geta skilið eftir ör.', b: 'GG 1423' }, med: { h: 'Líka sprautað í sárið', x: 'Lyfið er gefið í æð eða vöðva, eða því er sprautað beint í sárið.', b: 'GG 1436' } },
   ],
