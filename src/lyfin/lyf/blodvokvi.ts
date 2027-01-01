@@ -2,7 +2,7 @@ import type { Lyfjagogn } from '../gerd'
 
 export const blodvokvi: Lyfjagogn = {
   id: 'blodvokvi', n: 'Blóðvökvi úr blóðgjöf', efni: 'Ferskfrosinn blóðvökvi (plasma)', flokkur: 'hjarta', lina: 'Mikil blæðing og storkuvandi', litur: '#f0d070',
-  systur: [['Cryoprecipitate'], '', ['cryostat']],
+  systur: [['Cryoprecipitate', 'Pathogen-reduced cryoprecipitate'], '', ['cryostat', 'cryopr']],
   ferd: [
     { id: 'aed', n: 'Æð', h: 'Blóðgjöf í æð', x: 'Blóðvökvi úr blóðgjöfum er gefinn í æð, við mikla blæðingu oft með rauðkornum og blóðflögum.', r: ['proppr'], vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     { id: 'hjarta', n: 'Hjartað', h: 'Dreifist um líkamann', x: 'Storkuþættirnir berast með blóðinu.', b: 'Gu 454', vegur: 'hjarta', fra: 'virkt', til: 'virkt', lif: ['hjarta'] },

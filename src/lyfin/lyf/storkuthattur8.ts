@@ -5,7 +5,7 @@ const LYF = '#ff9090'
 
 export const storkuthattur8: Lyfjagogn = {
   id: 'storkuthattur8', n: 'Storkuþáttur VIII', efni: 'Storkuþáttur VIII', flokkur: 'hjarta', lina: 'Dreyrasýki A', litur: LYF,
-  systur: [['Storkuþáttur IX'], 'Ro 455'],
+  systur: [['Storkuþáttur IX', 'Coagulation factor IX complex'], 'Ro 455', ['pcccoch']],
   ferd: [
     { id: 'handleggur', n: 'Æð', h: 'Innrennsli', x: 'Storkuþátturinn er prótín og er gefinn í æð. Hann var áður unninn úr blóðvökva manna en er nú oft smíðaður með erfðatækni.', b: 'Ro 455; Gu 458', vegur: 'handleggur', fra: 'virkt', til: 'virkt', lif: [] },
     { ...hjarta(' Í blóðinu tekur hann sæti þáttarins sem vantar.'), b: '367; Gu 458' },
