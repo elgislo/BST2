@@ -1,1 +1,0 @@
-export{Beinid}from"./alendronat-DOkiex0k.js";
