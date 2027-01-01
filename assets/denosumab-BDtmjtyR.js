@@ -1,1 +1,0 @@
-export{Beinid}from"./alendronat-BUfQ9coa.js";
