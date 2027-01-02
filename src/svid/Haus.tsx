@@ -20,9 +20,9 @@ const SIMI = matchMedia('(max-width: 760px)')
 const useSimi = () => useSyncExternalStore((f) => { SIMI.addEventListener('change', f); return () => SIMI.removeEventListener('change', f) }, () => SIMI.matches)
 
 /** Allar síður kaflans undir einum takka uppi í horninu, með ör sitt hvorum megin sem fer á síðuna á undan og þá næstu. */
-function Efni<T extends string>({ hamir, ham, onHam, fram, yfirlit, orvar }: { orvar: boolean; /** Forsíða kaflans er opin. */ fram: boolean; yfirlit?: () => void; hamir: [T, string][]; ham: T; onHam: (h: T) => void }) {
+function Efni<T extends string>({ hamir, ham, onHam, fram, yfirlit, orvar }: { orvar: boolean; /** Forsíða kaflans er opin. */ fram: boolean; yfirlit?: () => void; hamir: [T, string][]; ham: T; onHam: (h: T, /** Örin sem ýtt var á. */ takki?: string) => void }) {
   const [opid, setOpid] = useState(false), e = useRef<HTMLElement>(null), nu = fram ? 'Yfirlit' : hamir.find(([h]) => h === ham)?.[1] ?? ''
-  const i = hamir.findIndex(([h]) => h === ham), or = (d: 1 | -1) => { const til = hamir[i + d]; return <button type="button" className="e-or" disabled={!til} title={til?.[1]} aria-label={til ? `${d < 0 ? 'Fyrri síða' : 'Næsta síða'}: ${til[1]}` : d < 0 ? 'Fyrsta síðan' : 'Síðasta síðan'} onClick={() => { setOpid(false); if (til) onHam(til[0]) }}><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><path d={d < 0 ? 'M8 2 2 8l6 6' : 'M2 2l6 6-6 6'} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></button> }
+  const i = hamir.findIndex(([h]) => h === ham), or = (d: 1 | -1) => { const til = hamir[i + d]; return <button type="button" className={`e-or ${d < 0 ? 'e-fyrri' : 'e-naesta'}`} disabled={!til} title={til?.[1]} aria-label={til ? `${d < 0 ? 'Fyrri síða' : 'Næsta síða'}: ${til[1]}` : d < 0 ? 'Fyrsta síðan' : 'Síðasta síðan'} onClick={() => { setOpid(false); if (til) onHam(til[0], d < 0 ? '.e-fyrri' : '.e-naesta') }}><svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><path d={d < 0 ? 'M8 2 2 8l6 6' : 'M2 2l6 6-6 6'} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></button> }
   useLoka(opid, e, () => setOpid(false))
   useEffect(() => { if (opid) e.current?.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }) }, [opid])
   return (
@@ -40,7 +40,7 @@ function Efni<T extends string>({ hamir, ham, onHam, fram, yfirlit, orvar }: { o
 }
 
 /** Efsta röð kaflans: til baka, heitið og ☰ Efni. Sjá tilBaka í leid.ts. */
-export function Haus<T extends string>({ titill, bak, hamir, ham, onHam, fram = false, yfirlit }: { fram?: boolean; yfirlit?: () => void; titill: string; bak: Bak; hamir: [T, string][]; ham: T; onHam: (h: T) => void }) {
+export function Haus<T extends string>({ titill, bak, hamir, ham, onHam, fram = false, yfirlit }: { fram?: boolean; yfirlit?: () => void; titill: string; bak: Bak; hamir: [T, string][]; ham: T; onHam: (h: T, takki?: string) => void }) {
   const simi = useSimi(), orvar = !fram && hamir.length > 1 && (ORVAR_I_SIMA || !simi), sida = orvar && simi ? hamir.find(([h]) => h === ham)?.[1] : undefined
   return (
     <header className={`topp ${orvar ? 't-orvar' : ''}`}>

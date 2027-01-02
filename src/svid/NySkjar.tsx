@@ -6,7 +6,7 @@ import { Undirrod } from './Haus'
 import { Kastljos } from './kastljos'
 import { LAUST } from './Simi'
 import { Stytt } from './stytt'
-import { useSprengja } from './agnastilling'
+import { fletta, useSprengja } from './agnastilling'
 import { SjalfAgnir } from './Leiksvid'
 
 /** Símaútlit síðna sem eiga ekki sérsmíðuð spjöld. Spjaldið úr tölvunni er lesið og raðað upp á nýtt: takkar efst, svo fyrirsögn og
@@ -93,10 +93,10 @@ export function NySkjar({ titill, heim, hamir, ham, onHam, blad, lykill, stillin
     if (sk >= 0 && sk < s.skref.length - 1) return ['Áfram', () => smella(skrefin(), sk + 1)]
     const h = hopur(1); if (h) return ['Áfram', h]
     if (nu >= 0 && nu < s.syn.length - 1) return ['Áfram', () => smella(ytri(), nu + 1)]
-    if (i < hamir.length - 1) return ['Áfram', sprengja(() => onHam(hamir[i + 1][0]))]
+    if (i < hamir.length - 1) return ['Áfram', sprengja(() => onHam(hamir[i + 1][0]), '.n-rod .adal')]
     const n = naestiKafli(); return n ? [`Næst: ${n.nafn}`, () => { location.hash = `/${n.slod}` }] : ['Forsíðan', heim]
   }
-  const fyrra = s.bak ? () => lest.current?.bak?.click() : sk > 0 ? () => smella(skrefin(), sk - 1) : hopur(-1) ?? (nu > 0 ? () => smella(ytri(), nu - 1) : i > 0 ? sprengja(() => { aftast.current = true; onHam(hamir[i - 1][0]) }) : undefined)
+  const fyrra = s.bak ? () => lest.current?.bak?.click() : sk > 0 ? () => smella(skrefin(), sk - 1) : hopur(-1) ?? (nu > 0 ? () => smella(ytri(), nu - 1) : i > 0 ? sprengja(() => { aftast.current = true; onHam(hamir[i - 1][0]) }, '.n-rod button') : undefined)
   // Þegar farið er til baka á fyrri síðu opnast síðasta sýnin þar.
   useEffect(() => { if (!aftast.current || !s.syn.length) return; aftast.current = false; if (nu < s.syn.length - 1) smella(ytri(), s.syn.length - 1) }, [ham, s.syn.length])
   const [o, fara] = naest(), heiti = nu >= 0 ? s.syn[nu].heiti : hamir[i]?.[1] || titill, undir = nu >= 0 ? `${hamir[i]?.[1] || titill} · ${nu + 1} af ${s.syn.length}` : hamir.length > 1 ? `${titill} · ${i + 1} af ${hamir.length}` : titill
@@ -113,7 +113,7 @@ export function NySkjar({ titill, heim, hamir, ham, onHam, blad, lykill, stillin
     <div className={`n-nedri ${s.spurn ? `sj-spurn ${svarad ? 'svarad' : ''}` : s.listi ? 'sj-listi' : ''}`} ref={nedri}>
       <div className={meira ? 'n-yfir' : 'sj-lokad'} onClick={(x) => { if (meira && x.target === x.currentTarget) K.loka() }}>
         <div className="n-spjaldhaus" hidden={!meira}><h2>{heiti}</h2><button type="button" aria-label="Loka" onClick={() => K.loka()}>✕</button></div>
-        <div className="sj-blad" ref={b} aria-live="polite" onPointerDown={(e) => { st.current = (e.target as Element).closest('input, .i-rod') || meira ? null : [e.clientX, e.clientY] }} onPointerCancel={() => { st.current = null }} onPointerUp={(e) => { const p = st.current; st.current = null; if (!p) return; const x = e.clientX - p[0]; if (Math.abs(x) > 56 && Math.abs(x) > 1.6 * Math.abs(e.clientY - p[1])) { if (x > 0) fyrra?.(); else if (!s.framLokad) fara() } }}>
+        <div className="sj-blad" ref={b} aria-live="polite" onPointerDown={(e) => { st.current = (e.target as Element).closest('input, .i-rod') || meira ? null : [e.clientX, e.clientY] }} onPointerCancel={() => { st.current = null }} onPointerUp={(e) => { const p = st.current; st.current = null; if (!p) return; const x = e.clientX - p[0]; if (Math.abs(x) > 56 && Math.abs(x) > 1.6 * Math.abs(e.clientY - p[1])) { fletta(); if (x > 0) fyrra?.(); else if (!s.framLokad) fara() } }}>
           <Stytt value={true}><Undirrod value={rod}><div>{nidri}</div><div>{blad}</div>{stillingar && <div>{stillingar}</div>}</Undirrod></Stytt></div>
       </div>
       <nav className="n-rod" aria-label="Fletta kaflanum"><button type="button" aria-label="Til baka" disabled={!fyrra} onClick={fyrra}><Or v /></button>{s.sidur > 1 && !s.spurn && <button type="button" onClick={() => setSida((sida + 1) % s.sidur)} aria-label={`Fleiri stillingar, ${sida + 1} af ${s.sidur}`}>{sida + 1}/{s.sidur}</button>}{s.meira && !s.spurn && <button type="button" onClick={() => K.opna('meira')}>Meira</button>}<button type="button" className="adal" disabled={s.framLokad} onClick={fara}>{o} <Or /></button></nav>

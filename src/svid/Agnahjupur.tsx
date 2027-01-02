@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { agnamagn, HULA, HULUR, maelaRamma, nullaRamma, rolegt, useAgnir } from './agnastilling'
+import { agnamagn, erHratt, FLETT, HULA, HULUR, maelaRamma, nullaRamma, rolegt, useAgnir } from './agnastilling'
 import { HR, hr } from './hradi'
 
 /** Agnir sem búa í sama rými og líkanið. Þær sitja á yfirborði þess og fylgja því, verða að ljósi, vökva eða boðum
@@ -99,7 +99,7 @@ export function Agnahjupur({ rot, sena, lykill, stor, straumar, lifandi, hreint 
     const S = A.s.array as Float32Array, F = A.fra.array as Float32Array, C = A.c.array as Float32Array
     for (let i = 0; i < N; i++) { S.set([Math.random(), 0, -1, Math.random()], i * 4); const z = Math.random() * 2 - 1, w = Math.random() * 6.283, r = Math.sqrt(1 - z * z), d = fjarlaegd; F.set([r * Math.cos(w) * d * 0.13, r * Math.sin(w) * d * 0.13, -d + z * d * 0.13], i * 3); C.set([0.4, 0.25, 1], i * 3) }
     const tex = (b: number, h: number) => { const t = new THREE.DataTexture(new Float32Array(b * h * 4), b, h, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t }, tM = tex(4, MH), tL = tex(LB, LH)
-    const u = { tM: { value: tM }, tL: { value: tL }, uT: { value: 0 }, uM: { value: 0 }, uTau: { value: 0 }, uSp: { value: 0.1 }, uD: { value: 1 }, uR: { value: 3 }, uF: { value: 1 }, uBy: { value: 1 }, uSv: { value: 0 }, uFr: { value: 800 }, uMi: { value: new THREE.Vector3() }, uB: { value: new THREE.Vector2(1, 1) }, uFi: { value: Array.from({ length: NF }, () => new THREE.Vector4(-999, -999, 0, 0)) } }
+    const u = { tM: { value: tM }, tL: { value: tL }, uT: { value: 0 }, uM: { value: 0 }, uTau: { value: 0 }, uSp: { value: 0.1 }, uD: { value: 1 }, uR: { value: 3 }, uF: { value: erHratt() ? 0 : 1 }, uBy: { value: 1 }, uSv: { value: 0 }, uFr: { value: 800 }, uMi: { value: new THREE.Vector3() }, uB: { value: new THREE.Vector2(1, 1) }, uFi: { value: Array.from({ length: NF }, () => new THREE.Vector4(-999, -999, 0, 0)) } }
     const m = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: FS, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })
     const p = new THREE.Points(g, m); p.frustumCulled = false; p.renderOrder = 901; p.raycast = () => {}
     // Tjaldið felur nýja líkanið á meðan agnirnar raða sér. Það er undir ögnunum en yfir öllu öðru.
@@ -107,7 +107,7 @@ export function Agnahjupur({ rot, sena, lykill, stor, straumar, lifandi, hreint 
     const hop = new THREE.Group(); hop.add(tj, p)
     return { thyd: new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 2 }), A, g, u, m, p, tj, hop, tM, tL, mark: new Float32Array(LB * LH * 4), I: new Int32Array(N * 4), B: new Float32Array(N * 3), fl: [] as Flot[] }
   }, [])
-  const Z = useRef({ fasi: 'bid' as 'bid' | 'kyrr', t: 0, sidast: null as Map<THREE.Mesh, Float32Array> | null, nS: sena, nL: lykill, nT: stor, lengd: 1.3, endur: 0, syn: new THREE.Matrix4(), skot: new Map<number, { n: number; t: number }>(), breytt: 2, undirskrift: '', hula: 1, springur: false, umf: 0, thydd: 0 })
+  const Z = useRef({ fasi: 'bid' as 'bid' | 'kyrr', t: 0, sidast: null as Map<THREE.Mesh, Float32Array> | null, nS: sena, nL: lykill, nT: stor, lengd: 1.3, endur: 0, syn: new THREE.Matrix4(), skot: new Map<number, { n: number; t: number }>(), breytt: 2, undirskrift: '', hula: 1, springur: false, umf: 0, thydd: 0, /** Flett er hratt: líkanið birtist strax en agnirnar bíða. */ hratt: erHratt(), /** Nýir hlutar innan sömu myndar bíða eftir skjákortinu. */ bidur: 0 })
   useEffect(() => { HULUR.add(Q.hop); return () => { HULUR.delete(Q.hop); HULA.k = 0; Q.g.dispose(); Q.m.dispose(); Q.thyd.dispose(); Q.tM.dispose(); Q.tL.dispose(); Q.tj.geometry.dispose(); (Q.tj.material as THREE.Material).dispose() } }, [Q])
   // Músin eða fingurinn skilur eftir sig slóð af litlum stjökum. Hver þeirra fer mjúklega af stað og deyr út.
   const FI = useRef({ x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, sidast: -1e9, mus: true, bid: 0, k: 0, s: Array.from({ length: NF }, () => ({ x: 0, y: 0, t: 9 })) })
@@ -180,11 +180,23 @@ export function Agnahjupur({ rot, sena, lykill, stor, straumar, lifandi, hreint 
   }
 
   const taka = () => new Map(fletir(rot.current!).filter((m) => (m as THREE.InstancedMesh).isInstancedMesh).map((m) => [m, Float32Array.from((m as THREE.InstancedMesh).instanceMatrix.array)]))
+  /** Skjákortið þýðir efnin til hliðar, svo síðan frjósi ekki á meðan. */
+  const thyda = (o: THREE.Object3D, buid: () => void) => { const f = gl.getRenderTarget(); gl.setRenderTarget(Q.thyd); gl.compileAsync(o, camera, scene).then(buid, buid); gl.setRenderTarget(f) }
+  /** Hlutar sem bætast við innan sömu myndar eru faldir þar til skjákortið er tilbúið. Agnirnar halda gamla forminu á meðan. */
+  const undirbua = () => {
+    const R = rot.current, z = Z.current; if (!R?.visible || z.fasi !== 'kyrr') return
+    const nyir: [THREE.Object3D, number][] = []
+    R.traverseVisible((o) => { const e = (o as THREE.Mesh).material; if (e && o.layers.mask && (Array.isArray(e) ? e : [e]).some((x) => !(gl.properties.get(x) as { programs?: unknown }).programs)) nyir.push([o, o.layers.mask]) })
+    if (!nyir.length) return
+    nyir.forEach(([o]) => { o.layers.mask = 0 }); z.bidur++
+    let lokid = false; const buid = () => { if (lokid) return; lokid = true; clearTimeout(id); nyir.forEach(([o, m]) => { o.layers.mask = m }); z.bidur--; if (z.fasi === 'kyrr') { z.endur = 0.1; z.sidast = null } }, id = setTimeout(buid, 6000)
+    thyda(R, buid)
+  }
   useLayoutEffect(() => {
     const z = Z.current; if (z.nS === sena && z.nL === lykill) return
     nullaRamma()
-    if (z.nS !== sena) { if (z.springur) kvarda(); else { frysta(true); Q.u.uTau.value = 0; Q.u.uSp.value = 0.24 } const s = z.nT !== stor; Q.fl = []; Object.assign(z, { fasi: 'bid', t: 0, sidast: null, lengd: s ? 1.7 : 1.2, endur: 0, springur: false, thydd: 0, umf: z.umf + 1 }); Q.u.uM.value = 0; z.hula = 1; if (rot.current) rot.current.visible = false }
-    else if (!rolegt()) Q.u.uBy.value = 0
+    if (z.nS !== sena) { z.hratt = erHratt(); if (z.springur) kvarda(); else { frysta(true); Q.u.uTau.value = 0; Q.u.uSp.value = 0.24 } const s = z.nT !== stor; Q.fl = []; Object.assign(z, { fasi: 'bid', t: 0, sidast: null, lengd: s ? 1.7 : 1.2, endur: 0, springur: false, thydd: 0, umf: z.umf + 1 }); Q.u.uM.value = 0; z.hula = 1; if (rot.current) rot.current.visible = false }
+    else { if (!rolegt()) Q.u.uBy.value = 0; undirbua() }
     z.nS = sena; z.nL = lykill; z.nT = stor
   }, [sena, lykill])
   // Fyrsta líkanið er líka falið þar til skjákortið hefur undirbúið það. Annars frýs síðan á meðan.
@@ -211,14 +223,18 @@ export function Agnahjupur({ rot, sena, lykill, stor, straumar, lifandi, hreint 
     // Fingurinn hylur það sem er undir honum, svo hann nær lengra en músin.
     u.uFr.value = e.mus ? 700 : 1700
     // Bíða þar til líkanið er komið og stendur, þá finna agnirnar sér sæti.
+    if (z.hratt && R?.visible) z.hula = Math.max(0, z.hula - dt * 8)
     if (z.springur) z.hula = Math.min(1, z.hula + dt / 0.38)
     else if (z.fasi === 'bid' && R && !R.visible) {
       // Efnin eru þýdd til hliðar svo agnirnar stoppi ekki á meðan.
-      if (!z.thydd) { R.visible = true; let til = false; R.traverseVisible((o) => { if ((o as THREE.Mesh).material) til = true }); R.visible = false; if (til) { z.thydd = 1; const n = z.umf, f = gl.getRenderTarget(), bua = () => { if (Z.current.umf === n && rot.current) { rot.current.visible = true; Z.current.thydd = 2 } }; gl.setRenderTarget(Q.thyd); gl.compileAsync(R, camera, scene).then(bua, bua); gl.setRenderTarget(f) } }
+      if (!z.thydd && (!z.hratt || z.t > 0.12)) { R.visible = true; let til = false; R.traverseVisible((o) => { if ((o as THREE.Mesh).material) til = true }); R.visible = false; if (til) { z.thydd = 1; const n = z.umf; thyda(R, () => { if (Z.current.umf === n && rot.current) { rot.current.visible = true; Z.current.thydd = 2 } }) } }
       if (z.t > 6) R.visible = true
     } else if (z.fasi === 'bid' && R) {
-      if (!z.sidast) { if (fletir(R).length) { z.sidast = taka(); z.t = 0 } } else if (z.t > 0.2) { nullaRamma(); if (!magn || setjast(z.sidast) || z.t > 1) { z.fasi = 'kyrr'; z.sidast = null } }
-    } else if (z.endur > 0) { if (!z.sidast) z.sidast = taka(); z.endur -= dt; if (z.endur <= 0) { if (magn) { if (u.uM.value >= 1) { frysta(false); u.uM.value = 0; u.uSp.value = 0; z.lengd = 0.9 } setjast(z.sidast) } z.sidast = null } }
+      // Á hraðri ferð fá agnirnar ekki sæti fyrr en staldrað er við.
+      if (!z.hratt || performance.now() - FLETT.t > 700) {
+      if (!z.sidast) { if (fletir(R).length) { z.sidast = taka(); z.t = 0 } } else if (z.t > 0.2) { nullaRamma(); if (!magn || setjast(z.sidast) || z.t > 1) { z.fasi = 'kyrr'; z.sidast = null; if (z.hratt) { z.hratt = false; u.uM.value = 1 } } }
+      }
+    } else if (z.endur > 0 && !z.bidur) { if (!z.sidast) z.sidast = taka(); z.endur -= dt; if (z.endur <= 0) { if (magn) { if (u.uM.value >= 1) { frysta(false); u.uM.value = 0; u.uSp.value = 0; z.lengd = 0.9 } setjast(z.sidast) } z.sidast = null } }
     if (z.fasi === 'kyrr' && !z.springur) { u.uM.value = g ? 1 : Math.min(1, u.uM.value + dt / z.lengd); z.hula = magn && !g ? Math.min(z.hula, 1 - Math.min(1, Math.max(0, u.uM.value - 0.3) / 0.6)) : Math.max(0, z.hula - dt * 4) }
     // Þegar kveikt er aftur á ögnunum eiga þær engin sæti.
     if (z.fasi === 'kyrr' && magn && !Q.fl.length && R) { const s = taka(); if (setjast(s)) { u.uM.value = 0; u.uSp.value = 0.1 } }
@@ -226,7 +242,7 @@ export function Agnahjupur({ rot, sena, lykill, stor, straumar, lifandi, hreint 
     if (scene.background instanceof THREE.Color) (Q.tj.material as THREE.ShaderMaterial).uniforms.c.value.copy(scene.background)
     ;(Q.tj.material as THREE.ShaderMaterial).uniforms.k.value = z.hula; Q.tj.visible = z.hula > 0.002
     u.uSv.value += (svif - u.uSv.value) * Math.min(1, dt * 2.5)
-    const F = u.uF; F.value += ((hreint && z.fasi === 'kyrr' ? 0 : 1) - F.value) * Math.min(1, dt * 3); if (F.value < 0.01) Q.p.visible = false
+    const F = u.uF; F.value += ((z.hratt || (hreint && z.fasi === 'kyrr') ? 0 : 1) - F.value) * Math.min(1, dt * (z.hratt ? 12 : 3)); if (F.value < 0.01) Q.p.visible = false
     if (!magn) return
     const M = tM.image.data as Float32Array; let ny = false
     Q.fl.forEach((f, i) => { f.m.matrixWorld.toArray(M, i * 16); const v = stadaVer(f.m); if (v < 0) { if (f.ver >= 0) { f.ver = v; z.endur = 0.35; z.sidast = null } } else if (v !== f.ver) { f.ver = v; stada(f); ny = true } })

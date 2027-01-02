@@ -6,7 +6,7 @@ import { Agnahjupur, type Straumur } from '../svid/Agnahjupur'
 import { Agnasky } from '../svid/Agnasky'
 import { naestiKafli } from '../heim/kaflar'
 import { Kastljos } from '../svid/kastljos'
-import { agnamagn, rolegt } from '../svid/agnastilling'
+import { erHratt, fletta, agnamagn, rolegt } from '../svid/agnastilling'
 import { Strigi } from '../svid/Leiksvid'
 import { saekja } from '../svid/net'
 import type { Spurn } from '../svid/Prof'
@@ -33,16 +33,16 @@ export function Kaflasimi<S extends Grunnur>({ heim, k: { slod, heiti, hlutar: H
   const N = SPJOLD.length + 1, HOPAR = useMemo(() => HLUTAR.map((n, h) => ({ n, l: [...SPJOLD.filter((s) => s.h === h).map((s) => s.n), ...(h === HLUTAR.length - 1 ? ['Prófa mig'] : [])] })), [HLUTAR, SPJOLD])
   const lesa = () => { const u = location.hash.split('/')[2]; return u === 'prof' ? N - 1 : Math.max(0, SPJOLD.findIndex((s) => s.id === u)) }, upphaf = (n: number): S => { const f = SPJOLD[n]?.fra; return { ...TOMT, ...(typeof f === 'function' ? f() : f) } }
   const [i, setI] = useState(lesa), [s, setS] = useState<S>(() => upphaf(i)), efri = useRef<HTMLDivElement>(null), nedri = useRef<HTMLDivElement>(null), K = useSpjald(), prof = i === N - 1
-  const likan = useRef<Group>(null), nuI = useRef(i), set = useMemo(() => (b: Partial<S>) => setS((g) => ({ ...g, ...b })), []), setja = set as (b: Partial<Grunnur>) => void
+  const likan = useRef<Group>(null), nuI = useRef(i), /** Flett með takka á skjánum en ekki bakktakka símans. */ eigin = useRef(false), set = useMemo(() => (b: Partial<S>) => setS((g) => ({ ...g, ...b })), []), setja = set as (b: Partial<Grunnur>) => void
   // Hvert spjald er eigin staður í vafranum, svo bakktakkinn fer á spjaldið á undan en ekki út úr kaflanum.
   useEffect(() => {
-    const f = () => { const n = lesa(); if (location.hash.split('/')[1] !== slod || n === nuI.current) return; nuI.current = n; setI(n); setS(upphaf(n)); dispatchEvent(new Event('agnabylgja')) }
+    const f = () => { const n = lesa(); if (location.hash.split('/')[1] !== slod || n === nuI.current) return; if (!eigin.current) fletta(); eigin.current = false; nuI.current = n; setI(n); setS(upphaf(n)); dispatchEvent(new Event('agnabylgja')) }
     addEventListener('hashchange', f); return () => { removeEventListener('hashchange', f); document.body.style.cursor = '' }
   }, [])
-  const fara = (n: number) => { if (n >= 0 && n < N) location.hash = `/${slod}/${SPJOLD[n]?.id ?? 'prof'}` }
+  const fara = (n: number) => { if (n >= 0 && n < N) { if (n !== nuI.current) eigin.current = true; location.hash = `/${slod}/${SPJOLD[n]?.id ?? 'prof'}` } }
   const q = prof ? null : SPJOLD[i].f(s, set), P = SPJOLD[i], h = P?.h ?? HLUTAR.length - 1
   // Textinn skiptir strax en gamla líkanið fær hálfa sekúndu til að springa áður en það næsta er smíðað.
-  const synd = useRef<{ q: Syn; i: number; h: number } | null>(null), [, buid] = useState(0), klukka = useRef(0), springur = !!q && !!synd.current && synd.current.q.sena !== q.sena && klukka.current >= 0 && agnamagn() > 0 && !rolegt()
+  const synd = useRef<{ q: Syn; i: number; h: number } | null>(null), [, buid] = useState(0), klukka = useRef(0), springur = !!q && !!synd.current && synd.current.q.sena !== q.sena && klukka.current >= 0 && agnamagn() > 0 && !rolegt() && !erHratt()
   if (!q) synd.current = null; else if (!springur) { synd.current = { q, i, h }; klukka.current = 0 }
   useEffect(() => { if (!springur) return; const id = setTimeout(() => { klukka.current = -1; buid((n) => n + 1) }, 520); return () => clearTimeout(id) }, [springur, q?.sena])
   // Líkönin sem koma seinna eru sótt á meðan fyrsta spjaldið er lesið.
@@ -95,7 +95,7 @@ export function Kaflasimi<S extends Grunnur>({ heim, k: { slod, heiti, hlutar: H
         {q.takki && <div className="n-val"><button type="button" onClick={q.takki[1]}>{q.takki[0]}</button></div>}
         {!dr && !q.val && !q.rofar && !q.takki && <p className="n-visa">{q.frjalst?.ord ?? q.visa}</p>}
       </div>}
-      {q && <section key={i} className="n-texti" aria-live="polite" onPointerDown={(e) => { t.current = [e.clientX, e.clientY] }} onPointerCancel={() => { t.current = null }} onPointerUp={(e) => { const o = t.current; t.current = null; if (!o) return; const x = e.clientX - o[0]; if (Math.abs(x) > 56 && Math.abs(x) > 1.6 * Math.abs(e.clientY - o[1])) fara(i + (x < 0 ? 1 : -1)) }}><h2>{q.t}</h2><Mal>{q.x}</Mal></section>}
+      {q && <section key={i} className="n-texti" aria-live="polite" onPointerDown={(e) => { t.current = [e.clientX, e.clientY] }} onPointerCancel={() => { t.current = null }} onPointerUp={(e) => { const o = t.current; t.current = null; if (!o) return; const x = e.clientX - o[0]; if (Math.abs(x) > 56 && Math.abs(x) > 1.6 * Math.abs(e.clientY - o[1])) { fletta(); fara(i + (x < 0 ? 1 : -1)) } }}><h2>{q.t}</h2><Mal>{q.x}</Mal></section>}
       <nav className="n-rod" aria-label="Fletta kaflanum"><button type="button" aria-label="Til baka" disabled={!i} onClick={() => fara(i - 1)}><Or v /></button>{q && <button type="button" onClick={() => K.opna('meira')}>Meira</button>}<button type="button" className="adal" disabled={!gera} onClick={gera}>{ord} <Or /></button></nav>
     </div>
     {K.opid === 'kort' && <Yfirspjald heiti={heiti} loka={() => K.loka()}><Kortlisti hopar={HOPAR} nu={i} velja={(n) => K.loka(() => fara(n))} ut={[...(auka ?? []).map(([t, u]): [string, () => void] => [t, () => K.loka(() => { location.hash = `/${u}` })]), ['Allir kaflar', () => K.loka(heim)]]} /></Yfirspjald>}

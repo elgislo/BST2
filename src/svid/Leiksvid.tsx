@@ -32,7 +32,7 @@ export function Leiksvid<T extends string>({ titill, heim, hamir, ham, onHam, bl
   const [inn, setInn] = useState(false), [rod, setRod] = useState<HTMLElement | null>(null), rot = useRef<HTMLDivElement>(null)
   const ny = useNytt(), Spjald = ny ? SimaBlad : Blad, F = useKaflaforsida(hamir, ham, onHam, lykill), bak = tilBaka(heim, F.a ? undefined : F.yfirlit), upp = useRef(bak.fara)
   upp.current = bak.fara
-  const [springa, sprengja] = useSprengja(), velja: typeof F.velja = (h) => (h === ham ? F.velja(h) : sprengja(() => F.velja(h))())
+  const [springa, sprengja] = useSprengja(), velja = (h: T, takki?: string) => (h === ham ? F.velja(h) : sprengja(() => F.velja(h), takki)())
   useSimavidmot(rot, `${ham} ${lykill} ${F.a}`)
   useSnerting(rot, ny)
   useEffect(() => {

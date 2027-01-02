@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
 import type * as THREE from 'three'
 
 /** Hve mikið er af ögnum. Sjálfvirkt fækkar þeim í þrepum ef hreyfingin hikstar. Val notandans ræður alltaf. */
@@ -15,11 +16,24 @@ const KYRRT = matchMedia('(prefers-reduced-motion: reduce)')
 export const rolegt = () => KYRRT.matches && AG.val !== 'fullar'
 export function veljaAgnir(val: Agnaval) { AG.val = val; AG.threp = 0; M.fyrir = 0; M.laest = false; try { localStorage.setItem('agnir', val) } catch { /* geymsla lokuð */ } segja() }
 
+/** Flettingin. Hratt er satt þegar ýtt er aftur á áfram eða til baka áður en síðasta mynd náði að koma. Þá sleppa agnirnar úr þangað til staldrað er við. */
+export const FLETT = { t: -1e9, hratt: false }
+export function fletta() { const n = performance.now(); if (n - FLETT.t > 30) FLETT.hratt = n - FLETT.t < 1200; FLETT.t = n }
+/** Gildir aðeins rétt á eftir smellinum, svo næsti kafli sem er opnaður fái sínar agnir. */
+export const erHratt = () => FLETT.hratt && performance.now() - FLETT.t < 1500
+addEventListener('click', (e) => { if (e.target instanceof Element && e.target.closest('.e-or, .n-rod button')) fletta() }, true)
+
 /** Agnirnar fá að springa út áður en næsta líkan kemur. Þar sem líkanið er það sama fer aðeins bylgja yfir þær. */
-export function useSprengja(): [boolean, (f: () => void) => () => void] {
-  const [springa, setSpringa] = useState(false), timi = useRef(0)
+export function useSprengja(): [boolean, (f: () => void, /** Takkinn sem flettir. Sé ýtt á hann aftur í miðri sprengingu er farið um eina síðu enn. */ takki?: string) => () => void] {
+  const [springa, setSpringa] = useState(false), timi = useRef(0), bidur = useRef<{ f: () => void; takki?: string } | null>(null)
   useEffect(() => () => clearTimeout(timi.current), [])
-  return [springa, (f) => () => { clearTimeout(timi.current); /* Sá sem flettir hratt bíður ekki. */ if (springa || !agnamagn() || rolegt()) { f(); setSpringa(false); return } setSpringa(true); timi.current = window.setTimeout(() => { f(); setSpringa(false) }, 430) }]
+  return [springa, (f, takki) => () => {
+    clearTimeout(timi.current); const b = bidur.current; bidur.current = null
+    // Sá sem flettir hratt bíður ekki. Síðan sem beið er opnuð strax og svo er ýtt aftur, því næsta síða er önnur þaðan.
+    if (b && takki && b.takki === takki) { flushSync(() => { b.f(); setSpringa(false) }); setTimeout(() => document.querySelector<HTMLButtonElement>(takki)?.click(), 60); return }
+    if (b || erHratt() || !agnamagn() || rolegt()) { f(); setSpringa(false); return }
+    bidur.current = { f, takki }; setSpringa(true); timi.current = window.setTimeout(() => { bidur.current = null; f(); setSpringa(false) }, 430)
+  }]
 }
 
 const M = { n: 0, t: 0, /** Rammar áður en fækkað var. */ fyrir: 0, laest: false, /** Fyrsta mælingin eftir nýja mynd er ekki marktæk. */ sleppa: true }
