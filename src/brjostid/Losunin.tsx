@@ -10,10 +10,11 @@ import { useNet, type P3 } from '../sjukdomar/Senur'
 import { Agnir, Fljot } from '../svid/Agnir'
 import { glerefni, Leiksvid, mjuk, slembi, Strigi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
-import { bladra, gangur, kjarnar, saman } from '../utkirtlar/frumur'
+import { kjarnar, saman, bladraVerk, gangurVerk } from '../utkirtlar/frumur'
 import { LIT } from '../utkirtlar/hlutar'
 import { Brjostid, MJO } from './Likon'
 import { Maelar } from '../utkirtlar/Maelar'
+import { iSneidum } from '../svid/sneidar'
 
 type Syn = 'leidin' | 'bladran'; type Kveikja = 'ekkert' | 'sog' | 'gratur'
 const OXY = '#ffb24a', VPF = '#ff6a5a', HRADI = 7
@@ -73,11 +74,12 @@ function karfa(n: number, syna: (d: THREE.Vector3) => boolean) {
 }
 const A: P3 = [-3.1, 1.5, 0], B: P3 = [3.1, 1.5, 0]
 function Bladran({ s }: { s: MutableRefObject<Stada> }) {
-  const g = useMemo(() => {
-    const nidur = (c: THREE.Vector3) => c.y < 0 && Math.hypot(c.x, c.z) < 0.85, a = bladra(32, 1.45, R1, (c) => !nidur(c)), b = bladra(32, 1.45, R1, (c) => !nidur(c) && c.z < 0.75), kj = (c: THREE.Vector3) => c.clone().multiplyScalar(1.14).toArray() as P3
+  const g = useMemo(() => iSneidum('mjólkurblaðra', function* () {
+    const nidur = (c: THREE.Vector3) => c.y < 0 && Math.hypot(c.x, c.z) < 0.85, a = yield* bladraVerk(32, 1.45, R1, (c) => !nidur(c)), b = yield* bladraVerk(32, 1.45, R1, (c) => !nidur(c) && c.z < 0.75), kj = (c: THREE.Vector3) => c.clone().multiplyScalar(1.14).toArray() as P3
     const hals = (p: P3) => { const x = ror([[p[0], p[1] - 1.75, 0], [p[0], p[1] - 2.6, 0], [p[0], p[1] - 3.4, 0]], 0.6, 30, 26); return x }
-    return { a: saman(a), b: saman(b), kb: kjarnar(b, 0.24, kj), ka: karfa(11, (d) => d.y > -0.8), kk: karfa(11, (d) => d.z < 0.1 && d.y > -0.8), hals: mergeGeometries([hals(A), hals(B)])!, g: saman(gangur(-6.6, 15.6, 0.75, 1.5, 12, 9, 1.2, { k: 0.13, bil: 0.02 })), mjolk: new THREE.SphereGeometry(1.42, 48, 32), ae: ror([[-9, 5.2, -2.4], [-4, 4.7, -2.2], [0, 3.4, -1.8], [4, 4.8, -2.3], [9, 5.4, -2.6]], 0.42, 90, 16) }
-  }, [])
+    const gn = yield* gangurVerk(-6.6, 15.6, 0.75, 1.5, 12, 9, 1.2, { k: 0.13, bil: 0.02 })
+    return { a: saman(a), b: saman(b), kb: kjarnar(b, 0.24, kj), ka: karfa(11, (d) => d.y > -0.8), kk: karfa(11, (d) => d.z < 0.1 && d.y > -0.8), hals: mergeGeometries([hals(A), hals(B)])!, g: saman(gn), mjolk: new THREE.SphereGeometry(1.42, 48, 32), ae: ror([[-9, 5.2, -2.4], [-4, 4.7, -2.2], [0, 3.4, -1.8], [4, 4.8, -2.3], [9, 5.4, -2.6]], 0.42, 90, 16) }
+  }), [])
   const F = { a: '#e8a08c', b: '#b06a5c', tid: 1.8, hryf: 0.012, gljai: 0.5 }, V = { a: VPF, b: '#a8302a', tid: 3, hryf: 0.008, gljai: 0.6 }, G = { a: '#d8a48a', b: '#96644e', tid: 1.6, hryf: 0.012 }
   const kreista = (o: THREE.Group, x: Stada, t: number) => { const k = x.tak * (0.85 + 0.15 * Math.sin(t * 1.3)); o.scale.setScalar(1 - 0.17 * k) }
   return <group position={[0, 0.4, 0]}>

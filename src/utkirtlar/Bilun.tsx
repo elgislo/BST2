@@ -11,10 +11,11 @@ import { useMjukt, useNet, type P3 } from '../sjukdomar/Senur'
 import { Agnir, Fljot } from '../svid/Agnir'
 import { Leiksvid, slembi, Strigi, type Horn } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
-import { bladra, gangur, kjarnar, saman, type Fruman } from './frumur'
+import { kjarnar, saman, type Fruman, bladraVerk, gangurVerk } from './frumur'
 import { BEIN, TONN, VANGAGANGUR } from './hlutar'
 import { GERDIR, Hofudid, MJO } from './Likon'
 import { Maelar } from './Maelar'
+import { iSneidum } from '../svid/sneidar'
 
 type Syn = 'thurrkur' | 'steinn' | 'hettusott'
 const SYNIR: [Syn, string][] = [['thurrkur', 'Munnþurrkur'], ['steinn', 'Steinn í gangi'], ['hettusott', 'Hettusótt']]
@@ -24,12 +25,12 @@ const EITIL = '#7aa8ff', HREIN = '#9adcff'
 const MIDJUR: P3[] = [[-4.4, 0, 0], [-5.4, 4.9, -2.6], [-1.2, 5, -3.2], [-5.6, -4.8, -2.6], [-0.8, -4.7, -3]], HOPAR = 6, EITLAR = 230
 function Vefurinn({ p, orva }: { p: number; orva: boolean }) {
   /** Frumunum er skipt í hópa eftir því hvenær þær hverfa. */
-  const g = useMemo(() => {
+  const g = useMemo(() => iSneidum('kirtilvefur', function* () {
     const hopar: Fruman[][] = Array.from({ length: HOPAR }, () => []), mid = new Map<Fruman, THREE.Vector3>(); let n = 0
-    MIDJUR.forEach((m, j) => { const M = new THREE.Vector3(...m); for (const f of bladra(28, 0.8, 2.25, (c) => (j ? true : c.z < 0.75 && !(c.x > 1.05 && Math.hypot(c.y, c.z) < 1.05)), { nakv: j ? 5 : 7 })) { f.geo.translate(...m); mid.set(f, M); f.c.add(M); hopar[Math.floor(slembi(n++, 21) * HOPAR)].push(f) } })
-    const d = gangur(-2, 11, 0.78, 1.75, 10, 9, 1.05, { k: 0.13, bil: 0.02 })
+    for (const [j, m] of MIDJUR.entries()) { const M = new THREE.Vector3(...m); for (const f of yield* bladraVerk(28, 0.8, 2.25, (c) => (j ? true : c.z < 0.75 && !(c.x > 1.05 && Math.hypot(c.y, c.z) < 1.05)), { nakv: j ? 5 : 7 })) { f.geo.translate(...m); mid.set(f, M); f.c.add(M); hopar[Math.floor(slembi(n++, 21) * HOPAR)].push(f) } }
+    const d = yield* gangurVerk(-2, 11, 0.78, 1.75, 10, 9, 1.05, { k: 0.13, bil: 0.02 })
     return { f: hopar.map(saman), k: hopar.map((h) => saman(h.map((x) => { const m = mid.get(x)!, q = x.c.clone().sub(m).multiplyScalar(1.26).add(m); return { c: x.c, geo: new THREE.SphereGeometry(0.25, 14, 10).translate(q.x, q.y, q.z) } }))), d: saman(d), dk: kjarnar(d, 0.22, (c) => [c.x, c.y * 1.05, c.z * 1.05]) }
-  }, [])
+  }), [])
   /** Eitilfrumurnar safnast fyrst í kringum ganginn og síðan að blöðrunum. */
   const stadir = useMemo(() => Array.from({ length: EITLAR }, (_, i) => {
     if (i < 90) { const w = 0.9 + slembi(i, 4) * 4.4, r = 2.15 + 0.9 * slembi(i, 5); return new THREE.Vector3(-1.6 + slembi(i, 6) * 9, Math.sin(w) * r, Math.cos(w) * r) }

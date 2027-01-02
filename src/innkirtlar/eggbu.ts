@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { slembi } from '../svid/Leiksvid'
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js'
+import type { Verk } from '../svid/sneidar'
 
 const smax = (a: number, b: number, k: number) => { const h = Math.max(0, k - Math.abs(a - b)) / k; return Math.max(a, b) + h * h * k * 0.25 }
 /** Þrjú ástönd frumnanna: flatar, teningslaga og háar. Fyrri talan er geisli holsins og sú seinni ytra borð eggbúsins. */
@@ -9,12 +10,12 @@ const mid = (a: readonly [number, number]) => (a[0] + a[1]) / 2
 /** Frumurnar eru í slembinni röð í netinu, svo hægt er að láta þær hverfa eina af annarri. saeti segir hvar í röðinni frumurnar á skurðinum eru, 0 til 1. */
 export interface Eggbu { geo: THREE.BufferGeometry; brun: THREE.Vector3[]; saeti: number[] }
 /** Skjaldkirtilseggbú: eitt lag af frumum utan um hol. Formin þrjú eru í sama neti svo frumurnar geti hækkað og lækkað. skurdur sker framan af kúlunni við það z-hnit. */
-export function eggbu(n: number, nakv: number, skurdur?: number): Eggbu {
+export function* eggbu(n: number, nakv: number, skurdur?: number): Verk<Eggbu> {
   const att = Array.from({ length: n }, (_, i) => { const y = 1 - (2 * i + 1) / n, r = Math.sqrt(1 - y * y), w = i * 2.399963; return new THREE.Vector3(Math.cos(w) * r, y, Math.sin(w) * r) })
   const synd = att.filter((a) => skurdur === undefined || a.z * mid(ASTAND.venja) < skurdur + 0.24).map((a, i) => ({ a, r: slembi(i, 77) })).sort((x, y) => x.r - y.r).map((x) => x.a)
   const grunnur = new THREE.IcosahedronGeometry(1, nakv); grunnur.deleteAttribute('uv'); grunnur.deleteAttribute('normal')
   const ku = mergeVertices(grunnur, 1e-4), Q = ku.attributes.position, u = new THREE.Vector3(), q = new THREE.Vector3()
-  const smida = (stig: readonly [number, number]) => mergeGeometries(synd.map((a) => {
+  const smida = function* (stig: readonly [number, number]): Verk<THREE.BufferGeometry> { const net: THREE.BufferGeometry[] = []; for (const a of synd) {
     const R = mid(stig), g = ku.clone(), P = g.attributes.position, c = a.clone().multiplyScalar(R)
     if (skurdur !== undefined) { const h = skurdur - 0.07; if (c.z > h) c.z = h }
     const gr = att.filter((b) => b !== a && b.distanceTo(a) < 0.62).map((b) => { const nn = b.clone().sub(a); const l = nn.length(); nn.divideScalar(l); return { n: nn, h: nn.dot(q.copy(a).add(b).multiplyScalar(0.5)) } }), G = gr.length, nc = new Float64Array(G), nu = new Float64Array(G), H = Float64Array.from(gr, (x) => x.h)
@@ -26,9 +27,9 @@ export function eggbu(n: number, nakv: number, skurdur?: number): Eggbu {
       return skurdur === undefined ? d : smax(d, z - skurdur, 0.05)
     }
     for (let i = 0; i < P.count; i++) { u.fromBufferAttribute(Q, i); gr.forEach((x, j) => { nc[j] = x.n.dot(c); nu[j] = x.n.dot(u) }); let lo = 0, hi = 0.05; while (hi < 2.2 && f(hi) < 0) { lo = hi; hi += 0.07 } for (let j = 0; j < 9; j++) { const t = (lo + hi) / 2; if (f(t) < 0) lo = t; else hi = t } P.setXYZ(i, c.x + u.x * lo, c.y + u.y * lo, c.z + u.z * lo) }
-    g.computeVertexNormals(); return g
-  }))!
-  const a = smida(ASTAND.venja), b = smida(ASTAND.lagt), c = smida(ASTAND.hatt)
+    g.computeVertexNormals(); net.push(g); yield
+  } return mergeGeometries(net)! }
+  const a = yield* smida(ASTAND.venja), b = yield* smida(ASTAND.lagt), c = yield* smida(ASTAND.hatt)
   a.morphAttributes.position = [b.attributes.position as THREE.BufferAttribute, c.attributes.position as THREE.BufferAttribute]; a.morphAttributes.normal = [b.attributes.normal as THREE.BufferAttribute, c.attributes.normal as THREE.BufferAttribute]; a.morphTargetsRelative = false
   const br = skurdur === undefined ? [] : synd.map((x, i) => ({ x, i })).filter(({ x }) => Math.abs(x.z * mid(ASTAND.venja) - skurdur) < 0.3)
   return { geo: a, brun: br.map((q) => q.x), saeti: br.map((q) => q.i / synd.length) }

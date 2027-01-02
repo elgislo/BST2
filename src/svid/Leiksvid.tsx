@@ -69,12 +69,13 @@ function lesaStriga(c: HTMLCanvasElement, hlutfall: number) {
   return endamork(blad2d.getImageData(0, 0, W, H).data, W, H)
 }
 let maelimynd: THREE.WebGLRenderTarget | null = null
-/** Sama mæling þegar agnir eru í rýminu. Senan er teiknuð smækkuð án þeirra, svo þær víkki ekki rammann. */
-function lesaAnAgna(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, hlutfall: number) {
+/** Sama mæling þegar agnir eru í rýminu. Senan er teiknuð smækkuð án þeirra, svo þær víkki ekki rammann. Svarið kemur þegar skjákortið er búið, svo síðan þarf ekki að bíða eftir því. */
+async function lesaAnAgna(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera, hlutfall: number) {
   const W = 192, H = Math.round(W * hlutfall)
   if (maelimynd?.height !== H) { maelimynd?.dispose(); maelimynd = new THREE.WebGLRenderTarget(W, H) }
   const a = new Uint8Array(W * H * 4), b = new Uint8ClampedArray(W * H * 4), fyrra = gl.getRenderTarget()
-  HULUR.forEach((o) => { o.visible = false }); gl.setRenderTarget(maelimynd); gl.clear(); gl.render(scene, camera); gl.readRenderTargetPixels(maelimynd, 0, 0, W, H, a); gl.setRenderTarget(fyrra); HULUR.forEach((o) => { o.visible = true })
+  HULUR.forEach((o) => { o.visible = false }); gl.setRenderTarget(maelimynd); gl.clear(); gl.render(scene, camera); const svar = gl.readRenderTargetPixelsAsync(maelimynd, 0, 0, W, H, a); gl.setRenderTarget(fyrra); HULUR.forEach((o) => { o.visible = true })
+  await svar
   // Myndin kemur á hvolfi og í línulegum litum.
   for (let y = 0; y < H; y++) for (let i = 0; i < W * 4; i++) b[y * W * 4 + i] = 255 * (a[(H - 1 - y) * W * 4 + i] / 255) ** (1 / 2.2)
   return endamork(b, W, H)
@@ -97,7 +98,7 @@ function Vel({ horn, hlidrun, min, max, simavidd, maela }: { maela: boolean; hor
   const mjo = size.width < 760, fellt = useFellt()
   const ny = useNytt(), plass = useRef(0), hlidrunY = useRef(0), kula = useMemo(() => new THREE.Spherical(), []), fyrriStada = useMemo(() => new THREE.Vector3(), [])
   // Í síma er fjarlægðin miðuð við auða hlutann af skjánum, svo líkanið minnki þegar spjaldið er dregið upp.
-  const lykill = JSON.stringify([horn, size.width]), maeling = useRef({ lykill: '', t: 0, magn: -1, snert: false })
+  const lykill = JSON.stringify([horn, size.width]), maeling = useRef({ lykill: '', t: 0, magn: -1, snert: false, bidur: false, svar: null as { r: ReturnType<typeof endamork>; lykill: string; stada: THREE.Vector3 } | null })
   const d0 = () => Math.hypot(horn.fra[0] - horn.a[0], horn.fra[1] - horn.a[1], horn.fra[2] - horn.a[2])
   // Fast sjónarhorn er stillt fyrir uppréttan síma. Þegar hann liggur er myndin jafn breið en helmingi lægri, svo farið er nær.
   const fjarlaegd = () => {
@@ -135,16 +136,24 @@ function Vel({ horn, hlidrun, min, max, simavidd, maela }: { maela: boolean; hor
   useFrame(() => {
     const M = maeling.current, c = cc.current, nu = performance.now()
     if (!ny || !c || !maela) return
-    if (M.lykill !== lykill) Object.assign(M, { lykill, t: nu + (HULUR.size ? 250 : 650), magn: -1, snert: false })
+    if (M.lykill !== lykill) Object.assign(M, { lykill, t: nu + (HULUR.size ? 250 : 650), magn: -1, snert: false, svar: null })
     const ferd = fyrriStada.distanceTo(camera.position) > 0.0006 * c.distance; fyrriStada.copy(camera.position)
     const g = MAELT.get(lykill)
-    if (M.snert || nu < M.t || (g && (!g.b || g.n > 7))) return
+    if (M.snert || (!M.svar && (M.bidur || nu < M.t)) || (g && (!g.b || g.n > 7))) return
     const hulid = HULUR.size > 0 && HULA.k > 0.5
     M.t = nu + (hulid ? 70 : g ? 700 : 250)
     const w = size.width, h = size.height
     // Eftir stökk án hreyfingar segist c.active stundum vera á ferð til frambúðar. Þar sem agnir eru er staðan borin saman í staðinn.
     if ((HULUR.size ? ferd : c.active) || Math.abs(hlidrunY.current - h / 2 + autt(h).midja) > 1) return
-    const r = HULUR.size ? lesaAnAgna(gl, scene, camera, h / w) : lesaStriga(gl.domElement, h / w)
+    if (HULUR.size && !M.svar) {
+      const stada = camera.position.clone(); M.bidur = true
+      lesaAnAgna(gl, scene, camera, h / w).then((r) => { M.bidur = false; M.svar = { r, lykill, stada } }, () => { M.bidur = false })
+      return
+    }
+    const S = M.svar; M.svar = null
+    // Svarið gildir aðeins ef sjónarhornið er enn það sama.
+    if (S && (S.lykill !== lykill || S.stada.distanceTo(camera.position) > 0.002 * c.distance)) return
+    const r = S ? S.r : lesaStriga(gl.domElement, h / w)
     if (!r || (!g && Math.abs(r.magn - M.magn) > 0.06 * r.magn)) { M.magn = r?.magn ?? -1; return }
     const px = (2 * TAN * c.distance) / h, au = autt(h), V = r.x0 < 0.012, H = r.x1 > 0.988, U = r.y0 < 0.008, N = r.y1 > 0.992
     const X = (f: number) => (g?.x ?? 0) + (f - 0.5) * w * px, Y = (f: number) => (g?.y ?? 0) - (f * h - au.midja) * px

@@ -13,6 +13,7 @@ import { Merki } from '../svid/Merki'
 import { Aed, GALLGERD, Hluti, LIFRARGERD, LITIR, MJO, ror, Sledi, Takkar, undirslod, useLifur, type Rammi } from './efni'
 import { BUKUR, DREIF, flaekja, V } from './Liffaerid'
 import { Ritid } from './Sameind'
+import { geislaleit } from '../svid/geisli'
 
 type Syn = 'skera' | 'seint' | 'afleid'
 const lerp = THREE.MathUtils.lerp, ATTA = [1, 2, 3, 4, 5, 6, 7, 8], ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
@@ -131,7 +132,7 @@ function Bukurinn({ afl, veik }: { afl: Afl; veik: boolean }) {
   const M = useMemo(() => {
     const kvid = new THREE.LatheGeometry(Array.from({ length: 26 }, (_, i) => { const u = i / 25, a = -Math.PI / 2 + u * 1.9; return new THREE.Vector2(u === 0 ? 0 : Math.cos(a) * 2.75, Math.sin(a) * 2.6) }).concat([new THREE.Vector2(0, Math.sin(-Math.PI / 2 + 1.9) * 2.6)]), 60).scale(1, 1, 0.62)
     // Stjörnulaga æðar sem leggjast á húðina.
-    const sk = new THREE.Mesh(L.hud), R = new THREE.Raycaster(), a = (x: number, y: number): P3 | null => { R.set(new THREE.Vector3(x, y, 4), new THREE.Vector3(0, 0, -1)); const h = R.intersectObject(sk)[0]; return h ? [h.point.x, h.point.y, h.point.z + 0.012] : null }
+    const leit = geislaleit(L.hud, 4), a = (x: number, y: number): P3 | null => { const z = leit(x, y); return z === null ? null : [x, y, z + 0.012] }
     const stj = [[-0.55, 4], [0.35, 3.75], [0.7, 4.15], [-0.2, 3.5]].map(([x, y], s) => ({ m: V(a(x, y) ?? [x, y, 0.8]), g: Array.from({ length: 9 }, (_, k) => { const t = k * 0.698 + s, pt: P3[] = []; for (let i = 0; i <= 5; i++) { const u = i / 5, l = 0.17 * u * (0.7 + 0.5 * slembi(k, s)), q = a(x + Math.cos(t + 0.5 * u * Math.sin(k * 3)) * l, y + Math.sin(t + 0.5 * u * Math.sin(k * 3)) * l); if (q) pt.push(V(q)) } return pt.length > 2 ? ror(pt, 0.016, 20, 5) : null }).filter((q): q is THREE.TubeGeometry => !!q) }))
     return { kvid, vel: flaekja(A.velinda, 2.72, 4.2, 0.075, 0.2), stj }
   }, [L, A])

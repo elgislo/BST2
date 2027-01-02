@@ -60,27 +60,31 @@ class Reikni {
     for (let l = 0; l <= efst; l++) {
       const [w, h, dome, horn, kj] = q.slice(5 + l * 5, 10 + l * 5); if (h < 0.012) continue
       const nx = Math.ceil(W / w) + 1, nz = Math.ceil(D / (w * 0.87)) + 1
-      const mid = (i: number, j: number): [number, number, number] => { const id = (i + 40) * 97 + (j + 9) * 13 + l * 311; return [(i + (((j % 2) + 2) % 2) * 0.5 + (slembi(id, 1) - 0.5) * 0.36) * w + (l % 3) * 0.13, -(j + 0.12 + (slembi(id, 2) - 0.5) * 0.36) * w * 0.87, id] }
-      const gerd = (id: number) => { const s = slembi(id, 5); return { bas: falsk > 0 && s < 0.36, bik: bikar > 0 && s > 1 - 0.17 * bikar } }
+      const reitir = new Map<number, [number, number, number]>(), gerdir = new Map<number, { bas: boolean; bik: boolean; s6: number }>()
+      const mid = (i: number, j: number) => { const l0 = (i + 500) * 1000 + j + 500; let m = reitir.get(l0); if (!m) { m = midja(i, j); reitir.set(l0, m) } return m }
+      const midja = (i: number, j: number): [number, number, number] => { const id = (i + 40) * 97 + (j + 9) * 13 + l * 311; return [(i + (((j % 2) + 2) % 2) * 0.5 + (slembi(id, 1) - 0.5) * 0.36) * w + (l % 3) * 0.13, -(j + 0.12 + (slembi(id, 2) - 0.5) * 0.36) * w * 0.87, id] }
+      const gerd = (id: number) => { let g = gerdir.get(id); if (!g) { const s = slembi(id, 5); g = { bas: falsk > 0 && s < 0.36, bik: bikar > 0 && s > 1 - 0.17 * bikar, s6: slembi(id, 6) }; gerdir.set(id, g) } return g }
       // Grannaþungi: grunnfrumur í falskri þekju mjókka upp og hverfa, bikarfrumur bólgna efst.
-      const thungi = (g: { bas: boolean; bik: boolean }, id: number, u: number) => (g.bas ? falsk * w * w * (0.32 - 1.55 * mjuk(0.05, 0.3 + slembi(id, 6) * 0.2, u)) : 0) + (g.bik ? w * w * 0.34 * (mjuk(0.45, 0.8, u) - 0.55 * (1 - mjuk(0.1, 0.5, u))) : 0)
+      const thungi = (g: { bas: boolean; bik: boolean; s6: number }, u: number) => (g.bas ? falsk * w * w * (0.32 - 1.55 * mjuk(0.05, 0.3 + g.s6 * 0.2, u)) : 0) + (g.bik ? w * w * 0.34 * (mjuk(0.45, 0.8, u) - 0.55 * (1 - mjuk(0.1, 0.5, u))) : 0)
       for (let j = -1; j <= nz; j++) for (let i = -nx; i <= nx; i++) {
         const [cx, cz, id] = mid(i, j); if (Math.abs(cx) > W + w * 0.7 || cz > w * 0.7 || cz < -D - w * 0.7) continue
         const ox = Math.max(-W + 0.03, Math.min(W - 0.03, cx)), oz = Math.max(-D + 0.03, Math.min(-0.03, cz))
         const fremst = cz > -w * 1.9 || Math.abs(cx) > W - w * 1.6; if (l < efst && !fremst) continue
-        const g = gerd(id), gr: { a: number; b: number; d2: number; d: number; g: ReturnType<typeof gerd>; id: number }[] = []
-        for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { if (!a && !b) continue; const [mx, mz, mid2] = mid(i + a, j + b), dx = mx - cx, dz = mz - cz, d2 = dx * dx + dz * dz; if (d2 < w * w * 4.5) { const d = Math.sqrt(d2); gr.push({ a: dx / d, b: dz / d, d2, d, g: gerd(mid2), id: mid2 }) } }
+        const g = gerd(id), gr: { a: number; b: number; d2: number; d: number; g: ReturnType<typeof gerd> }[] = []
+        for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { if (!a && !b) continue; const [mx, mz, mid2] = mid(i + a, j + b), dx = mx - cx, dz = mz - cz, d2 = dx * dx + dz * dz; if (d2 < w * w * 4.5) { const d = Math.sqrt(d2); gr.push({ a: dx / d, b: dz / d, d2, d, g: gerd(mid2) }) } }
         const hc = g.bas ? h * (1 + falsk * (0.28 + slembi(id, 6) * 0.2 - 1)) : h * (l === efst ? 1 : 1), rc = Math.min(0.07, hc * 0.45), bil = Math.min(0.014, w * 0.03), gN = gr.length, cc = new Float32Array(gN), start = nv
         // Hringir: botn, rúnnun, sex í miðju, rúnnun og hvolfþak
-        let ok = true; const rmax = new Float32Array(K)
+        let ok = true; const rmax = new Float32Array(K), birta = 0.9 + slembi(id, 8) * 0.2
+        // Stefna hvers geisla að hverjum granna er sú sama í öllum hringjum
+        const att = new Float64Array(K * gN); for (let k = 0; k < K; k++) for (let n = 0; n < gN; n++) att[k * gN + n] = gr[n].a * cos[k] + gr[n].b * sin[k]
         for (let R = 0; R < HR; R++) {
           let y: number, inn: number, rs: number
           if (R < 5) { y = RINGIR[R][0] * rc; inn = RINGIR[R][1] * rc; rs = RINGIR[R][2] } else if (R < 9) { y = rc + ((hc - 2 * rc) * (R - 4)) / 5; inn = 0; rs = 1 } else { const S = RINGIR[HR - 1 - R]; y = hc - S[0] * rc; inn = S[1] * rc; rs = S[2] }
-          const u = y / h, ti = thungi(g, id, u)
-          for (let n = 0; n < gN; n++) { const e = gr[n]; cc[n] = (e.d2 + ti - thungi(e.g, e.id, u)) / (2 * e.d) - (e.a * (ox - cx) + e.b * (oz - cz)) - bil - inn; if (cc[n] < 0.004) { if (R === 4) ok = false; cc[n] = 0.004 } }
+          const u = y / h, ti = thungi(g, u)
+          for (let n = 0; n < gN; n++) { const e = gr[n]; cc[n] = (e.d2 + ti - thungi(e.g, u)) / (2 * e.d) - (e.a * (ox - cx) + e.b * (oz - cz)) - bil - inn; if (cc[n] < 0.004) { if (R === 4) ok = false; cc[n] = 0.004 } }
           for (let k = 0; k < K; k++) {
             let s = 0; const ca = cos[k], sa = sin[k]
-            for (let n = 0; n < gN; n++) { const v = gr[n].a * ca + gr[n].b * sa; if (v > 0) { const z = v / cc[n], z2 = z * z, z4 = z2 * z2; s += z4 * z4 * z2 } }
+            for (let n = 0; n < gN; n++) { const v = att[k * gN + n]; if (v > 0) { const z = v / cc[n], z2 = z * z, z4 = z2 * z2; s += z4 * z4 * z2 } }
             let r = s > 0 ? Math.pow(s, -0.1) : w
             if (sa > 0) r = Math.min(r, -oz / sa); else if (sa < 0) r = Math.min(r, (-D - oz) / sa)
             if (ca > 0) r = Math.min(r, (W - ox) / ca); else if (ca < 0) r = Math.min(r, (-W - ox) / ca)
@@ -88,9 +92,9 @@ class Reikni {
             r *= rs; const x = ox + r * ca, z = oz + r * sa, b = nv * 3
             const hv = R >= 9 ? dome * (l === efst ? 1 : 0.2) * (1 - Math.min(1, ((x - cx) ** 2 + (z - cz) ** 2) / (w * w * 0.3))) : 0
             const yy = y0 + y + hv
-            P[b] = x; P[b + 1] = yy + byl * bylgjan(x, z) * Math.max(0, 1 - yy / H); P[b + 2] = z
+            P[b] = x; P[b + 1] = byl ? yy + byl * bylgjan(x, z) * Math.max(0, 1 - yy / H) : yy; P[b + 2] = z
             const upp = yy / H; c.copy(l === 0 ? LIT.grunn : LIT.djup).lerp(LIT.fruma, l === 0 ? (efst === 0 ? 0.75 : 0.15) : 0.3 + 0.7 * upp); if (g.bas) c.lerp(LIT.grunn, 0.8 * falsk); if (horn > 0) c.lerp(LIT.horn, horn); if (g.bik) c.lerp(LIT.slim, mjuk(0.4, 0.55, u) * 0.95)
-            c2.copy(c).multiplyScalar(0.9 + slembi(id, 8) * 0.2); C[b] = c2.r; C[b + 1] = c2.g; C[b + 2] = c2.b
+            c2.copy(c).multiplyScalar(birta); C[b] = c2.r; C[b + 1] = c2.g; C[b + 2] = c2.b
             L[nv * 2] = rs === 0 ? 0 : Math.abs(cx) > W - w * 0.6 && cz < -w * 0.6 ? sa : ca; L[nv * 2 + 1] = (y / hc) * 2 - 1; nv++
           }
         }

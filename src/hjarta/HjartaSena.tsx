@@ -347,8 +347,8 @@ function Likan({ s, onVelja }: { s: SenuStada; onVelja?: (n: string) => void }) 
 function Tilbuid({ lata }: { lata: () => void }) { useEffect(() => lata(), [lata]); return null }
 
 /** Fluginu er stýrt hér þegar sviðið á myndavélina. */
-function Flugvel({ flug, faersla }: { flug: React.RefObject<number>; faersla: (i: number) => void }) {
-  const camera = useThree((t) => t.camera) as THREE.PerspectiveCamera, V = useMemo(() => ({ p: camera.position.clone(), q: camera.quaternion.clone(), a: new THREE.Vector3(), b: new THREE.Vector3(), sidast: -1 }), [camera]), ljos = useRef<THREE.PointLight>(null)
+function Flugvel({ flug, faersla, ljos }: { ljos: React.RefObject<THREE.PointLight | null>; flug: React.RefObject<number>; faersla: (i: number) => void }) {
+  const camera = useThree((t) => t.camera) as THREE.PerspectiveCamera, V = useMemo(() => ({ p: camera.position.clone(), q: camera.quaternion.clone(), a: new THREE.Vector3(), b: new THREE.Vector3(), sidast: -1 }), [camera])
   useEffect(() => () => { camera.fov = 32; camera.updateProjectionMatrix() }, [camera])
   useFrame((_, dt) => {
     if (Math.abs(camera.fov - 82) > 0.05) { camera.fov += (82 - camera.fov) * (1 - Math.exp(-dt * 4)); camera.updateProjectionMatrix() }
@@ -358,12 +358,14 @@ function Flugvel({ flug, faersla }: { flug: React.RefObject<number>; faersla: (i
     V.q.slerp(camera.quaternion, 1 - Math.exp(-dt * 3)); camera.quaternion.copy(V.q); ljos.current?.position.copy(V.p)
     const r = Math.round(flug.current / 4); if (r !== V.sidast) { V.sidast = r; faersla(flug.current) }
   })
-  return <pointLight ref={ljos} distance={2.4} decay={1.1} color="#fff0e2" intensity={0.55} />
+  return null
 }
 /** Hjartað sjálft án striga og myndavélar, fyrir símaútgáfuna. */
 export function Hjartamynd({ s, horn, onVelja, flug, faersla }: { s: SenuStada; horn: Sjonarhorn; onVelja?: (n: string) => void; flug: React.RefObject<number>; faersla: (i: number) => void }) {
+  const ljos = useRef<THREE.PointLight>(null)
   useFrame((_, dt) => { tif(dt); opna(s, horn, dt) })
-  return <><Likan s={s} onVelja={onVelja} /><Blod s={s} />{!s.flug && s.ham !== 'rafbod' && !s.hofn && s.ham !== 'prof' && <Nofn s={s} onVelja={onVelja} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} />{s.flug && <Flugvel flug={flug} faersla={faersla} />}</>
+  // Flugljósið er alltaf til en slökkt utan flugs. Nýtt ljós í senunni kostar nýja þýðingu á öllum efnum og þá frýs síðan.
+  return <><pointLight ref={ljos} distance={2.4} decay={1.1} color="#fff0e2" intensity={s.flug ? 0.55 : 0} /><Likan s={s} onVelja={onVelja} /><Blod s={s} />{!s.flug && s.ham !== 'rafbod' && !s.hofn && s.ham !== 'prof' && <Nofn s={s} onVelja={onVelja} />}<Leidslukerfi syna={s.ham === 'rafbod' && !s.flug} valid={s.valid} />{s.flug && <Flugvel ljos={ljos} flug={flug} faersla={faersla} />}</>
 }
 
 const ENGIR: Straumur[] = []

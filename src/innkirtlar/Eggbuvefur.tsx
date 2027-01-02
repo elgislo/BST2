@@ -8,10 +8,10 @@ import { Agnir } from '../svid/Agnir'
 import { slembi } from '../svid/Leiksvid'
 import { vefjaefni, type Vefjagerd } from '../svid/vefur'
 import { eggbu, geislar, vaegi, type Eggbu } from './eggbu'
+import { iSneidum } from '../svid/sneidar'
 
 export const SKURDUR = 0.3
-let kljuf: Eggbu | null = null, heilt: Eggbu | null = null
-export const kloid = () => (kljuf ??= eggbu(170, 5, SKURDUR)), heilt_ = () => (heilt ??= eggbu(170, 3))
+export const kloid = () => iSneidum('eggbu skorid', () => eggbu(170, 5, SKURDUR)), heilt_ = () => iSneidum('eggbu heilt', () => eggbu(170, 3))
 const FRUMA: Vefjagerd = { a: '#d8786a', b: '#96423e', tid: 2.4, hryf: 0.01, gljai: 0.5 }
 const KVODA: Vefjagerd = { a: '#e8a04a', b: '#c0702a', tid: 0.9, hryf: 0.006, gljai: 1 }
 const VEIK = new THREE.Color('#9a7068')

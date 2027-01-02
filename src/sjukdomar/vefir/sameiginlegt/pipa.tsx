@@ -1,6 +1,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import { reiknaVigra } from '../../../svid/vigrar'
 
 type P3 = [number, number, number]
 /** Bogi pípunnar. Hún er opin að framan svo sjáist inn í hana. */
@@ -28,7 +29,7 @@ export function Lag({ x0 = -6.8, x1 = 6.8, n = 56, m = 44, inn, ut, efni, lykill
     for (const uti of [true, false]) for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) setja(i, j, uti)
     for (const j of [0, m]) for (const uti of [true, false]) for (let i = 0; i <= n; i++) setja(i, j, uti)
     for (const i of [0, n]) for (const uti of [true, false]) for (let j = 0; j <= m; j++) setja(i, j, uti)
-    g.attributes.position.needsUpdate = true; g.computeVertexNormals()
+    g.attributes.position.needsUpdate = true; reiknaVigra(g)
   })
   return <mesh geometry={g} material={efni} frustumCulled={false} raycast={() => null} />
 }

@@ -9,8 +9,9 @@ import { useMjukt, type P3 } from '../sjukdomar/Senur'
 import { Agnir } from '../svid/Agnir'
 import { glerefni, Leiksvid, slembi, Strigi } from '../svid/Leiksvid'
 import { Merki } from '../svid/Merki'
-import { bladra, gangur, kjarnar, saman, type Fruman } from './frumur'
+import { kjarnar, saman, type Fruman, bladraVerk, gangurVerk } from './frumur'
 import { MJO } from './Likon'
+import { iSneidum } from '../svid/sneidar'
 
 type Kirtill = 'vanga' | 'kjalka' | 'tungu' | 'kinn'
 /** thunnt er hlutfall frumna sem losa þunnan vökva með amýlasa. Hinar losa slím. */
@@ -45,12 +46,12 @@ function Afurdir({ s, thunnt }: { s: number; thunnt: number }) {
 }
 function Senan({ s, kirtill }: { s: number; kirtill: Kirtill }) {
   const th = KIRTLAR[kirtill].thunnt
-  const { thunnar, slimug, kj, gg, gk, ytri } = useMemo(() => {
-    const b = bladra(30, 0.8, 2.35, (c) => c.z < 0.75 && !(c.x > 1.05 && Math.hypot(c.y, c.z) < 1.05)), flyt = (f: Fruman[]) => { f.forEach((x) => { x.geo.translate(X0, 0, 0); x.c.x += X0 }); return f }
-    flyt(b); const A = b.filter((_, i) => slembi(i, 31) < th), B = b.filter((_, i) => slembi(i, 31) >= th), g = gangur(BYRJUN, LOK - BYRJUN, R0, R1, 9, 9, 1.05, { k: 0.13, bil: 0.02 }), m = new THREE.Vector3(X0, 0, 0)
+  const { thunnar, slimug, kj, gg, gk, ytri } = useMemo(() => iSneidum(`munnvatn ${th}`, function* () {
+    const b = yield* bladraVerk(30, 0.8, 2.35, (c) => c.z < 0.75 && !(c.x > 1.05 && Math.hypot(c.y, c.z) < 1.05)), flyt = (f: Fruman[]) => { f.forEach((x) => { x.geo.translate(X0, 0, 0); x.c.x += X0 }); return f }
+    flyt(b); const A = b.filter((_, i) => slembi(i, 31) < th), B = b.filter((_, i) => slembi(i, 31) >= th), g = yield* gangurVerk(BYRJUN, LOK - BYRJUN, R0, R1, 9, 9, 1.05, { k: 0.13, bil: 0.02 }), m = new THREE.Vector3(X0, 0, 0)
     return { thunnar: saman(A), slimug: saman(B), kj: kjarnar(b, 0.26, (c) => { const d = c.clone().sub(m); return d.multiplyScalar(1.28).add(m).toArray() as P3 }), gg: saman(g), gk: kjarnar(g, 0.22, (c) => [c.x, c.y * 1.05, c.z * 1.05]), ytri: glerefni('#ffb0c0', 0.5) }
-  }, [th])
-  const auka = useMemo(() => [new THREE.Vector3(-6.6, 3.7, -2.6), new THREE.Vector3(-6.9, -3.5, -2.2), new THREE.Vector3(-3.2, 4.4, -4)], []), aukag = useMemo(() => saman(bladra(26, 0.6, 2, () => true)), [])
+  }), [th])
+  const auka = useMemo(() => [new THREE.Vector3(-6.6, 3.7, -2.6), new THREE.Vector3(-6.9, -3.5, -2.2), new THREE.Vector3(-3.2, 4.4, -4)], []), aukag = useMemo(() => iSneidum('munnvatn aukablöðrur', function* () { return saman(yield* bladraVerk(26, 0.6, 2, () => true)) }), [])
   return <group>
     <Hluti key={`a${th}`} geo={thunnar} gerd={{ a: THUNN, b: '#8a3a54', tid: 3.4, hryf: 0.012, blodrur: 0.5, btid: 7 }} birta={0.94} /><Hluti key={`b${th}`} geo={slimug} gerd={{ a: SLIM, b: '#8ea6bc', tid: 2, hryf: 0.01, blodrur: 0.7, btid: 4 }} birta={0.94} />
     <Hluti key={`k${th}`} geo={kj} gerd={{ a: '#5a3a8a', b: '#341e5c', tid: 5 }} /><Hluti key={`g${th}`} geo={gg} gerd={{ a: '#d8a070', b: '#8e5c3c', tid: 1.6, hryf: 0.012 }} birta={0.95} /><Hluti key={`h${th}`} geo={gk} gerd={{ a: '#5a3a8a', b: '#341e5c', tid: 5 }} />

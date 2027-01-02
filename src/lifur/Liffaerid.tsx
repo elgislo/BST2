@@ -10,6 +10,7 @@ import { Merki } from '../svid/Merki'
 import type { Hlutur } from '../svid/Nafnaleikur'
 import { Nofn } from '../svid/Nofn'
 import { Aed, GALLGERD, Hluti, LIFRARGERD, LITIR, MJO, ror, Sledi, Takkar, undirslod, useLifur, type Rammi } from './efni'
+import { geislaleit } from '../svid/geisli'
 
 type Syn = 'yfirlit' | 'geirar' | 'blod' | 'thryst'
 type Leik = 'geymir' | 'sviti' | 'klemma'
@@ -129,7 +130,7 @@ function Hjaleidir({ klemma, valid, onVelja }: { klemma: boolean; valid: string 
   const g = useLifur(), L = useNet('likami'), F = useNet('atlas'), gler = useMemo(() => glerefni('#caa7b8', 0.3), []), liff = useMemo(() => glerefni('#ffb59e', 0.55), []), til = klemma ? 1 : 0
   const Q = useMemo(() => {
     // Æðarnar í kviðveggnum leggjast á húðina út frá naflanum.
-    const hud = new THREE.Mesh(L.hud), R = new THREE.Raycaster(), N: [number, number] = [0.03, 0.95], a = (x: number, y: number): P3 | null => { R.set(new THREE.Vector3(x, y, 4), new THREE.Vector3(0, 0, -1)); const h = R.intersectObject(hud)[0]; return h ? [h.point.x, h.point.y, h.point.z + 0.012] : null }
+    const leit = geislaleit(L.hud, 4), N: [number, number] = [0.03, 0.95], a = (x: number, y: number): P3 | null => { const z = leit(x, y); return z === null ? null : [x, y, z + 0.012] }
     const kvidur = Array.from({ length: 9 }, (_, k) => { const w = (k / 9) * 6.283 + 0.35, l = 0.75 + 0.35 * slembi(k, 1), pt: P3[] = []; for (let i = 0; i <= 11; i++) { const u = i / 11, s = 0.16 * Math.sin(u * 8 + k * 1.7) * u, q = a(N[0] + Math.cos(w + s) * l * u, N[1] + Math.sin(w + s) * l * u); if (q) pt.push(V(q)) } return pt.length > 3 ? ror(pt, 0.035, 60, 7) : null }).filter((x): x is THREE.TubeGeometry => !!x)
     const nafli = V(a(...N) ?? [0, 0.95, 1.2]), m = midja(F.velinda, 3.4, 0.2)
     return { vel: flaekja(F.velinda, 2.72, 4.2, 0.075, 0.2), enda: flaekja(F.endatharmur, -0.2, -0.86, 0.13, 0.12), kvidur, nafli, naflaaed: ror([[0.5, 0.35, 1.35], [0.45, -0.3, 2], [0.5, -1.2, 2.15], [0.48, -2.4, nafli[2] - 0.3], nafli], 0.045, 60, 9), velmid: V([m[0] + 0.1, 3.4, m[2] + 0.1]), endam: V([0.15, -0.5, midja(F.endatharmur, -0.5, 0.12)[2]]) }

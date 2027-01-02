@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { reiknaVigra } from '../svid/vigrar'
 
 const T = new THREE.Vector3(), N = new THREE.Vector3(), B = new THREE.Vector3(), A = new THREE.Vector3(), C = new THREE.Vector3()
 export type Mal2 = (k: number, h: number) => number
@@ -28,6 +29,6 @@ export class Renna {
         if (k === 0) { set(o5 + j, A); set(o5 + w + j, C) } if (k === n) { set(o6 + j, A); set(o6 + w + j, C) }
       }
     }
-    this.geo.attributes.position.needsUpdate = true; this.geo.computeVertexNormals(); this.geo.boundingSphere = new THREE.Sphere(c[n >> 1].clone(), 40)
+    this.geo.attributes.position.needsUpdate = true; reiknaVigra(this.geo); this.geo.boundingSphere = new THREE.Sphere(c[n >> 1].clone(), 40)
   }
 }
