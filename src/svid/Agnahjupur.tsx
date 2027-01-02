@@ -183,10 +183,12 @@ export function Agnahjupur({ rot, sena, lykill, stor, straumar, lifandi, hreint 
   useLayoutEffect(() => {
     const z = Z.current; if (z.nS === sena && z.nL === lykill) return
     nullaRamma()
-    if (z.nS !== sena) { if (z.springur) kvarda(); else { frysta(true); Q.u.uTau.value = 0; Q.u.uSp.value = 0.24 } const s = z.nT !== stor; Q.fl = []; Object.assign(z, { fasi: 'bid', t: 0, sidast: null, lengd: s ? 1.7 : 1.2, endur: 0, springur: false, thydd: 0, umf: z.umf + 1 }); Q.u.uM.value = 0; z.hula = 1; if (agnamagn() && !rolegt() && rot.current) rot.current.visible = false }
+    if (z.nS !== sena) { if (z.springur) kvarda(); else { frysta(true); Q.u.uTau.value = 0; Q.u.uSp.value = 0.24 } const s = z.nT !== stor; Q.fl = []; Object.assign(z, { fasi: 'bid', t: 0, sidast: null, lengd: s ? 1.7 : 1.2, endur: 0, springur: false, thydd: 0, umf: z.umf + 1 }); Q.u.uM.value = 0; z.hula = 1; if (rot.current) rot.current.visible = false }
     else if (!rolegt()) Q.u.uBy.value = 0
     z.nS = sena; z.nL = lykill; z.nT = stor
   }, [sena, lykill])
+  // Fyrsta líkanið er líka falið þar til skjákortið hefur undirbúið það. Annars frýs síðan á meðan.
+  useLayoutEffect(() => { if (rot.current) rot.current.visible = false; return () => { Z.current.umf++ } }, [])
   // Gamla líkanið leysist upp á meðan ekkert annað er í gangi. Það næsta er smíðað þegar agnirnar eru komnar á flug.
   useLayoutEffect(() => {
     const z = Z.current
@@ -212,8 +214,8 @@ export function Agnahjupur({ rot, sena, lykill, stor, straumar, lifandi, hreint 
     if (z.springur) z.hula = Math.min(1, z.hula + dt / 0.38)
     else if (z.fasi === 'bid' && R && !R.visible) {
       // Efnin eru þýdd til hliðar svo agnirnar stoppi ekki á meðan.
-      if (!z.thydd) { R.visible = true; const til = fletir(R).length > 0; R.visible = false; if (til) { z.thydd = 1; const n = z.umf, f = gl.getRenderTarget(), bua = () => { if (Z.current.umf === n && rot.current) { rot.current.visible = true; Z.current.thydd = 2 } }; gl.setRenderTarget(Q.thyd); gl.compileAsync(R, camera, scene).then(bua, bua); gl.setRenderTarget(f) } }
-      if (z.t > 1.5) R.visible = true
+      if (!z.thydd) { R.visible = true; let til = false; R.traverseVisible((o) => { if ((o as THREE.Mesh).material) til = true }); R.visible = false; if (til) { z.thydd = 1; const n = z.umf, f = gl.getRenderTarget(), bua = () => { if (Z.current.umf === n && rot.current) { rot.current.visible = true; Z.current.thydd = 2 } }; gl.setRenderTarget(Q.thyd); gl.compileAsync(R, camera, scene).then(bua, bua); gl.setRenderTarget(f) } }
+      if (z.t > 6) R.visible = true
     } else if (z.fasi === 'bid' && R) {
       if (!z.sidast) { if (fletir(R).length) { z.sidast = taka(); z.t = 0 } } else if (z.t > 0.2) { nullaRamma(); if (!magn || setjast(z.sidast) || z.t > 1) { z.fasi = 'kyrr'; z.sidast = null } }
     } else if (z.endur > 0) { if (!z.sidast) z.sidast = taka(); z.endur -= dt; if (z.endur <= 0) { if (magn) { if (u.uM.value >= 1) { frysta(false); u.uM.value = 0; u.uSp.value = 0; z.lengd = 0.9 } setjast(z.sidast) } z.sidast = null } }

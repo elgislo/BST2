@@ -23,12 +23,33 @@ export function fo(p: THREE.Vector3, k: number) {
 const LK: P3 = [0.87, -1.72, 0.78], SI: P3 = [0.5, -1.12, 0.36]
 /** Efra opið: geislar frá miðju í fleti sem fer um spjaldbrún og efri brún lífbeinssambryskju. */
 export function efraOp(H: Record<string, THREE.Mesh>) {
-  const A = V(0, -0.98, 0.72), B = V(0, -1.96, 1.24), c = A.clone().lerp(B, 0.5), u = A.clone().sub(B).normalize(), x = V(1, 0, 0), L = ['mjodmV', 'mjodmH', 'spjald'].map((n) => new THREE.Mesh(H[n].geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }))), ray = new THREE.Raycaster(), P: THREE.Vector3[] = []
+  const A = V(0, -0.98, 0.72), B = V(0, -1.96, 1.24), c = A.clone().lerp(B, 0.5), u = A.clone().sub(B).normalize(), x = V(1, 0, 0), L = ['mjodmV', 'mjodmH', 'spjald'].map((n) => H[n].geometry), P: THREE.Vector3[] = []
   // Barmurinn er þrengsti staðurinn í hverja átt, lítið eitt ofan eða neðan við flötinn.
   const nm = u.clone().cross(x).normalize(), o = V(0, 0, 0)
+  // Geislarnir í hverri hæð liggja allir í sama fleti. Beinin eru því skorin með fletinum einu sinni og aðeins leitað í skurðinum.
+  const skurdir: { o: THREE.Vector3; s: number[] }[] = [], D = [0, 0, 0], q = [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)]
+  for (let h = -0.42; h <= 0.18; h += 0.05) skurdir.push({ o: o.copy(c).addScaledVector(nm, nm.y > 0 ? h : -h).clone(), s: [] })
+  for (const g of L) {
+    const p = g.attributes.position as THREE.BufferAttribute, ix = g.index, n = ix ? ix.count : p.count
+    for (let t = 0; t + 2 < n; t += 3) {
+      for (let j = 0; j < 3; j++) q[j].fromBufferAttribute(p, ix ? ix.getX(t + j) : t + j)
+      for (const k of skurdir) {
+        for (let j = 0; j < 3; j++) D[j] = (q[j].x - k.o.x) * nm.x + (q[j].y - k.o.y) * nm.y + (q[j].z - k.o.z) * nm.z
+        if ((D[0] > 0 && D[1] > 0 && D[2] > 0) || (D[0] < 0 && D[1] < 0 && D[2] < 0)) continue
+        const S: number[] = []
+        for (let j = 0; j < 3 && S.length < 4; j++) { const e = (j + 1) % 3; if (D[j] > 0 === D[e] > 0) continue; o.lerpVectors(q[j], q[e], D[j] / (D[j] - D[e])).sub(k.o); S.push(o.dot(u), o.dot(x)) }
+        if (S.length === 4) k.s.push(...S)
+      }
+    }
+  }
   for (let i = 0; i < 72; i++) {
     const f = (i / 72) * Math.PI * 2, d = u.clone().multiplyScalar(Math.cos(f)).addScaledVector(x, Math.sin(f)); let b: THREE.Vector3 | null = null, br = 9
-    for (let h = -0.42; h <= 0.18; h += 0.05) { o.copy(c).addScaledVector(nm, nm.y > 0 ? h : -h); ray.set(o, d); const t = ray.intersectObjects(L)[0]; if (t && t.distance < br) { br = t.distance; b = t.point.clone().addScaledVector(d, -0.015) } }
+    const du = Math.cos(f), dx = Math.sin(f)
+    for (const k of skurdir) for (let j = 0; j < k.s.length; j += 4) {
+      const pu = k.s[j], px = k.s[j + 1], eu = k.s[j + 2] - pu, ex = k.s[j + 3] - px, n = du * ex - dx * eu; if (!n) continue
+      const t = (pu * ex - px * eu) / n, s = (pu * dx - px * du) / n
+      if (t >= 0 && s >= 0 && s <= 1 && t < br) { br = t; b = k.o.clone().addScaledVector(d, t - 0.015) }
+    }
     P.push(b ?? c.clone().addScaledVector(d, 0.55))
   }
   for (let k = 0; k < 6; k++) { const Q = P.map((p) => p.clone()); P.forEach((p, i) => p.multiplyScalar(2).add(Q[(i + 71) % 72]).add(Q[(i + 1) % 72]).multiplyScalar(0.25)) }

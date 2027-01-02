@@ -17,8 +17,19 @@ export function Kjalki() {
   const { nodes: K } = useLikanskra('./models/stod-kupa.glb') as unknown as { nodes: Record<string, THREE.Mesh> }, { nodes: H } = useLikanskra('./models/stod-hryggur.glb') as unknown as { nodes: Record<string, THREE.Mesh> }
   const G = useMemo(() => {
     const kupa = sameina(['enni', 'hvirfilV', 'hvirfilH', 'hnakki', 'gagnV', 'gagnH', 'fleyg', 'andlit'].map((n) => K[n].geometry)), kjalki = K.kjalki.geometry
-    const mesh = new THREE.Mesh(kupa, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), kj = new THREE.Mesh(kjalki, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), ray = new THREE.Raycaster()
-    const yf = (m: THREE.Mesh, y: number, z: number, s: number, ut: number, vara: number): P3 => { ray.set(V(2 * s, y, z), V(-s, 0, 0)); const h = ray.intersectObject(m)[0]; return [(h ? Math.abs(h.point.x) + ut : vara) * s, y, z] }
+    const mesh = kupa, kj = kjalki
+    /** Ysti staður beinsins til hliðar í hæð y og dýpt z. */
+    const yst = (g: THREE.BufferGeometry, y: number, z: number, s: number) => {
+      const p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count; let m = -Infinity
+      for (let t = 0; t + 2 < n; t += 3) {
+        const a = ix ? ix.getX(t) : t, b = ix ? ix.getX(t + 1) : t + 1, c = ix ? ix.getX(t + 2) : t + 2, ay = p.getY(a) - y, by = p.getY(b) - y, cy = p.getY(c) - y; if ((ay > 0 && by > 0 && cy > 0) || (ay < 0 && by < 0 && cy < 0)) continue
+        const az = p.getZ(a) - z, bz = p.getZ(b) - z, cz = p.getZ(c) - z, d = (by - ay) * (cz - az) - (bz - az) * (cy - ay); if (!d) continue
+        const u = (az * (cy - ay) - ay * (cz - az)) / d, v = (ay * (bz - az) - az * (by - ay)) / d
+        if (u >= -1e-6 && v >= -1e-6 && u + v <= 1 + 1e-6) m = Math.max(m, s * (p.getX(a) + u * (p.getX(b) - p.getX(a)) + v * (p.getX(c) - p.getX(a))))
+      }
+      return m
+    }
+    const yf = (m: THREE.BufferGeometry, y: number, z: number, s: number, ut: number, vara: number): P3 => { const h = yst(m, y, z, s); return [(h > -Infinity ? Math.abs(h) + ut : vara) * s, y, z] }
     const voðvar = ([1, -1] as const).map((s) => {
       const gA: P3[] = [], gB: P3[] = []
       for (let i = 0; i < 24; i++) { const u = i / 23, w = Math.PI * (1.02 - 0.98 * u), z = 0.1 + 0.44 * Math.cos(w), y = 0.0 + 0.36 * Math.sin(w); gA.push(yf(mesh, y, z, s, 0.015, 0.68)); gB.push([(0.435 + 0.01 * (i % 2)) * s, -0.5 - 0.03 * Math.abs(u - 0.6), 0.47 + 0.11 * u]) }
