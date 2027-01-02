@@ -1,0 +1,1 @@
+var e=new Map,t=9;function n(n,r){let i=e.get(n);if(!i){let a=r(),o={buid:!1};i=o,e.set(n,o),o.p=new Promise(e=>{let n=()=>{try{let n=performance.now();do{let t=a.next();if(t.done){o.v=t.value,o.buid=!0,e();return}}while(performance.now()-n<t)}catch(t){o.villa=t,e();return}setTimeout(n,0)};setTimeout(n,0)})}if(i.villa)throw i.villa;if(!i.buid)throw i.p;return i.v}export{n as t};
